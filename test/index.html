@@ -693,6 +693,33 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webki
 .albfw{transition:transform .55s cubic-bezier(.5,0,.75,0),opacity .55s}
 .albnew.zoom{z-index:2300}
 @keyframes alcin{from{opacity:0}}
+/* round 114: reading roles (phone cue, my-script button and page, host list, Lab rows) */
+#rdfab{direction:ltr;position:fixed;top:58px;inset-inline-end:10px;z-index:880;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:14px;border:2px solid var(--gold);background:rgba(22,26,46,.94);color:var(--cream);font:700 15px var(--body);box-shadow:0 4px 14px rgba(0,0,0,.45)}
+#rdfab span{direction:rtl}
+#rdov{position:fixed;inset:0;z-index:1900;overflow:auto;background:#161A2E;color:var(--cream);padding:14px 20px 40px;-webkit-overflow-scrolling:touch}
+.rdsec{border-top:1px solid rgba(255,255,255,.14);padding:14px 0 6px}
+.rdroles{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 10px}.rdroles span{display:flex;align-items:center;gap:8px;background:rgba(242,201,76,.12);border:1px solid rgba(242,201,76,.5);border-radius:12px;padding:4px 10px 4px 6px}
+.rdroles small{color:var(--muted,#aab);font-size:12px}
+.rdfc{display:inline-block;flex:none;vertical-align:middle;image-rendering:pixelated;object-fit:contain}
+.rdit{background:rgba(255,255,255,.05);border-radius:12px;padding:10px 12px;margin:0 0 10px}
+.rdwhen{margin:0 0 6px;font-size:13px;color:var(--gold)}
+.rdcue{margin:0 0 8px;font-size:14px;opacity:.7;line-height:1.45}.rdcue small{display:inline-block;background:rgba(255,255,255,.12);border-radius:6px;padding:0 6px;margin-inline-end:4px}
+.rdmy{display:flex;gap:10px;align-items:flex-start}.rdmy p{margin:0;font-size:18px;line-height:1.5}
+.rdhint{font-size:13px;margin:0 0 8px}
+.rdscript{display:flex;flex-direction:column;gap:6px}
+.rdsl{margin:0;font-size:15px;line-height:1.45;opacity:.6}.rdsl.me{opacity:1;background:#F2C94C;color:#161A2E;border-radius:8px;padding:6px 10px;font-size:17px}.rdsl.fold{font-style:italic;opacity:.45}
+.rdpart{margin:10px 0 2px;font-size:13px;color:var(--gold);font-weight:700}
+#rdcue.now{position:fixed;inset:0;z-index:2000;background:rgba(10,12,24,.96);display:flex;align-items:center;justify-content:center;padding:18px}
+#rdcue .rdnow{background:#F2C94C;color:#161A2E;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;width:100%;max-width:520px;animation:rkpop .45s cubic-bezier(.3,1.5,.5,1)}
+#rdcue .rdnow h2{margin:0;font-size:24px;color:#161A2E}
+#rdcue .rdwho{display:flex;align-items:center;gap:12px;font-size:28px}
+#rdcue .rdline{font-size:30px;line-height:1.4;font-weight:700;margin:0}
+#rdcue .rdwith{margin:0;font-size:15px}
+#rdcue.next{position:fixed;left:10px;right:10px;bottom:10px;z-index:1950;animation:rkpop .4s cubic-bezier(.3,1.5,.5,1)}
+#rdcue .rdnext{display:flex;gap:10px;align-items:center;background:rgba(22,26,46,.97);color:var(--cream);border:3px solid #F2C94C;border-radius:14px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+#rdcue .rdnext small{color:#F2C94C;font-size:14px;font-weight:700}#rdcue .rdnext p{margin:2px 0 0;font-size:18px;line-height:1.4}
+.rdhs{margin:10px 0 4px;font-size:13px;color:var(--gold)}
+.rdhr,.rdlr{display:flex;align-items:center;gap:10px;padding:3px 0}.rdhr span{flex:1}.rdlr b{min-width:96px}.rdlr small{color:var(--muted,#aab);min-width:52px}.rdlr select{flex:1;min-width:0}
 #albov{position:fixed;inset:0;z-index:1900;overflow:auto;background:#161A2E;color:var(--cream);padding:14px 20px 40px;-webkit-overflow-scrolling:touch}
 .albtop{position:sticky;top:-14px;z-index:5;display:flex;align-items:center;gap:12px;background:#161A2E;padding:10px 0;margin-bottom:6px}
 .albtop>div{flex:1}.albn{font:700 20px var(--body);white-space:nowrap;direction:ltr}.albn i{font-style:normal;color:#9ff}
@@ -2196,7 +2223,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1795877373';
+const BUILDV='1795908225';
 // background music: one track at a time, crossfaded
 const BGM={cur:null,a:null},MUS_OGG=new Set(['mus-route29','mus-cycling','mus-surfing','mus-lab','mus-wild','mus-trainer']);
 function fadeAudio(a,to,ms,done){if(!a)return;clearInterval(a._f);const from=a.volume,t0=performance.now();a._f=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k>=1){clearInterval(a._f);done&&done()}},40)}
@@ -2299,7 +2326,7 @@ async function boot(){
   // presenter remote: the phone sends next/back to stage/ctl, the screen publishes where it is to stage/deck
   S.db.doc('stage/ctl').onSnapshot(sn=>{if(!isScreen())return;const d=sn.exists?sn.data():null;if(S.ctlN==null){S.ctlN=d?.n||0;return}if(d&&d.n!==S.ctlN){S.ctlN=d.n;if(S.screenOn){if(d.cmd)ctlCmd(d);else go(d.d>0?1:-1)}}},()=>{});
   S.db.doc('stage/seq').onSnapshot(sn=>{if(isScreen())return;S.seqL=sn.exists?sn.data().l:null;ctlJumpFill()},()=>{});
-  S.db.doc('stage/cast').onSnapshot(sn=>{if(isScreen())return;const was=S.cast;S.cast=sn.exists?sn.data():null;if(cpCastNow(person(S.me))&&was?.now?.k!==S.cast.now.k){try{navigator.vibrate?.([40,60,40])}catch(e){}sfx('sfx-excl',.5)}render()},()=>{});
+  S.db.doc('stage/cast').onSnapshot(sn=>{if(isScreen())return;const was=S.cast;S.cast=sn.exists?sn.data():null;const me=person(S.me);if(rdOn(me)&&rdHit(S.cast?.now,me)&&was?.now?.k!==S.cast.now.k){try{navigator.vibrate?.([40,60,40])}catch(e){}sfx('sfx-excl',.5)}rdCueTick();rdHostFill()},()=>{});
   S.db.doc('stage/note').onSnapshot(sn=>{if(isScreen())return;S.note=sn.exists?sn.data().t||'':'';noteFill()},()=>{});
   S.db.doc('stage/deck').onSnapshot(sn=>{const d=sn.exists?sn.data():null;if(isScreen()){if(!S.deckLoaded){S.deck=d;S.deckLoaded=true}return}const had=!!S.deck?.t0,os=S.deck?.seg;S.deck=d;if((!had&&d?.t0)||os!==d?.seg)render();else deckLabels()},()=>{});
   S.db.doc('stage/league').onSnapshot(sn=>{const lg0=S.league;S.league=sn.exists?clone(sn.data()):{};if(!isScreen())lgPhoneDiff(lg0,S.league);if(isScreen()&&cur()?.kind==='league'&&!S.lgRun)$('#cv').innerHTML=leagueHTML()},()=>{});
@@ -2416,7 +2443,7 @@ function castLabHTML(L){
   const bank=`<div class="card"><h3 style="margin:0 0 4px">📚 הבנק: כל העולמות וכל הדמויות</h3><p class="muted" style="margin:0 0 8px;font-size:13px">${Object.keys(CAST.chars).length} דמויות ב־${CAST.worlds.length} עולמות. בערב עולם נותן עד 6 דמויות למשחקים, ולאלבום צריך 6 בכל עולם. לחיצה על עולם פותחת את הדמויות שלו (* = מימד משני, ✓ = בליהוק הנוכחי).</p>
     <div class="bkws">${CAST.worlds.map(wRow).join('')}</div>
     <details class="bkw" style="margin-top:8px"><summary><b>עומק לפי מושב</b><small>כמה מועמדים חזקים יש לכל מימד (באדום: פחות ממספר המושבים + 1)</small></summary><div class="bkd">${Object.entries(CAST.dims).map(dRow).join('')}</div></details></div>`;
-  if(!C.seats)return `<div class="cst">${head}${bank}</div>`;
+  if(!C.seats)return `<div class="cst">${head}${rdLabHTML(C)}${bank}</div>`;
   const S2=C.seats,all=Object.entries(CAST.dims),need=all.reduce((a,[d,v])=>a+v[3],0),empties=[],low=[];let got=0;
   all.forEach(([d,v])=>{const L2=S2[d]||[];got+=L2.filter(Boolean).length;for(let i=0;i<v[3];i++)if(!L2[i])empties.push(castDimHe(d));L2.forEach(id=>{const r=id&&castRow(id,d);if(r&&r[3]<=5)low.push(`${ch(id).n[0]} (${castDimHe(d)}, ${r[3]})`)})});
   const rep=`<div class="cstrep ${empties.length?'bad':'ok'}"><b>${empties.length?`⚠️ ${got} מתוך ${need} מושבים מלאים`:`✅ כל ${need} המושבים מלאים, בלי כפילויות`}</b>
@@ -2434,12 +2461,13 @@ function castLabHTML(L){
   const evo=all.filter(([d,v])=>v[0]==='evo').map(([d])=>`<div class="cstrow"><div class="csth">${esc(castDimHe(d))} <small>${esc(CAST.dims[d][1])}</small></div><div class="csts">${seat(d,0)}</div>${cands(d)}</div>`).join('');
   const inW={};Object.entries(S2).forEach(([d,L2])=>(L2||[]).forEach(id=>{if(id)(inW[ch(id).w]=inW[ch(id).w]||[]).push(ch(id).n[0])}));
   const wl=`<div class="card"><h3 style="margin:0 0 8px">מי נכנס מכל עולם</h3><div class="cstwl">${C.worlds.map(k=>`<div><b>${esc(wName(k))}</b> (${(inW[k]||[]).length}): ${(inW[k]||[]).map(esc).join(', ')||'—'}</div>`).join('')}</div></div>`;
-  return `<div class="cst">${head}${bank}${rep}<div class="card"><h3 style="margin:0">סוגים · 54</h3>${types}</div><div class="card"><h3 style="margin:0">סטטים · 12</h3>${stats}</div><div class="card"><h3 style="margin:0">התפתחות · 7</h3>${evo}</div>${wl}</div>`}
+  return `<div class="cst">${head}${rdLabHTML(C)}${bank}${rep}<div class="card"><h3 style="margin:0">סוגים · 54</h3>${types}</div><div class="card"><h3 style="margin:0">סטטים · 12</h3>${stats}</div><div class="card"><h3 style="margin:0">התפתחות · 7</h3>${evo}</div>${wl}</div>`}
 async function castSave(){const C=S.cs;if(!C.room||!C.seats)return;C.saved=false;try{await S.db.raw.doc('setup/'+C.room+'~asset-cast').set({worlds:C.worlds,seats:C.seats,at:Date.now()});C.saved=true}catch(e){console.error(e);toast('לא נשמר')}if(S.labTab==='cast')roomsView()}
-async function castPickRoom(code){const C=S.cs;C.room=code;C.sel=null;C.saved=false;
+async function castPickRoom(code){const C=S.cs;C.room=code;C.sel=null;C.saved=false;rdLabLoad(code);
   if(code){const d=await rawOnce('setup/'+code+'~asset-cast');if(d&&d.seats){C.worlds=d.worlds||CAST.worlds.map(w=>w[0]);C.seats=d.seats;C.saved=true}else{C.seats=castSolveAlbum(C.worlds);castSave()}}
   roomsView()}
 async function castLabClick(b){const C=S.cs;if(!C)return false;const ds=b.dataset;
+  if(ds.rdauto&&C.rd){C.rd.roles={...Object.fromEntries(RD_KEYS.map(k=>[k,''])),...rdAuto(C.rd.ppl,C.rd.sj,C.room+Date.now())};rdLabSave();return true}
   if(ds.cw){const i=C.worlds.indexOf(ds.cw);if(i>=0)C.worlds.splice(i,1);else C.worlds.push(ds.cw);C.worlds.sort((a,b)=>CAST.worlds.findIndex(w=>w[0]===a)-CAST.worlds.findIndex(w=>w[0]===b));roomsView();return true}
   if(ds.call){C.worlds=C.worlds.length===CAST.worlds.length?[]:CAST.worlds.map(w=>w[0]);roomsView();return true}
   if(ds.crun){if(!C.worlds.length){toast('קודם בוחרים עולם');return true}C.seats=castSolveAlbum(C.worlds);C.sel=null;roomsView();castSave();return true}
@@ -2741,6 +2769,7 @@ function render(){
   try{mirPaint()}catch(e){} // round 92: the whole phone is a Game Boy
   try{if(S.myIntro==null){try{const r=RAWSTORE.get('psp-intro')||'';S.myIntro=/^\{/.test(r)?JSON.parse(r):r}catch(e){S.myIntro=''}}introBtn()}catch(e){}
   try{albTick()}catch(e){console.error(e)}
+  try{rdFab();rdCueTick()}catch(e){console.error(e)}
   try{lgPhonePaint()}catch(e){}
   if(!S.remoteMode&&S.game?.hand&&!S.game.g&&S.me&&person(S.me))app.querySelector('.col').insertAdjacentHTML('beforeend',`<button class="handbtn" onclick="twHand()">✋ ${ll('יש לי משהו להגיד','I have something to say')}</button>`);
   if(!S.remoteMode&&S.intro?.live&&S.me&&person(S.me))app.querySelector('.col').insertAdjacentHTML('beforeend',`<button class="btn ghost small" data-act="switch" style="margin-top:10px">${ll(`לא ${esc(person(S.me).name)}? החלפת שם`,`Not ${esc(person(S.me).name)}? Switch name`)}</button>`);
@@ -2766,12 +2795,13 @@ function remoteClock(){const I=schedInfo(S.deck,Date.now());
   document.querySelectorAll('.rcmini .rmn').forEach(e=>e.textContent=I?I.name:'');
   document.querySelectorAll('.rcmini .rml').forEach(e=>{const lt=I?Math.round(I.late):0;e.textContent=!I?'':lt>0?`${ll(`מאחרים ${lt} דק׳`,`${lt} min behind`)}`:lt<0?`${ll(`מקדימים ${-lt} דק׳`,`${-lt} min ahead`)}`:ll('בזמן','on time');e.style.color=lt>0?'#FF8A80':'#6EE7A0'});
   document.querySelectorAll('.rcmini .rmt').forEach(e=>{e.textContent=I?mmss(I.left):'';e.style.color=I&&I.left<0?'#FF6B6B':'var(--gold)'})}
-function deckLabels(){remoteClock();ctlJumpFill();const t=S.deck?.label||'',n=S.deck?`${S.deck.pos} / ${S.deck.len}`:'';document.querySelectorAll('.rcl').forEach(e=>e.textContent=t);document.querySelectorAll('.rcn').forEach(e=>e.textContent=n);noteFill();btCardFill()}
+function deckLabels(){remoteClock();ctlJumpFill();rdHostFill();const t=S.deck?.label||'',n=S.deck?`${S.deck.pos} / ${S.deck.len}`:'';document.querySelectorAll('.rcl').forEach(e=>e.textContent=t);document.querySelectorAll('.rcn').forEach(e=>e.textContent=n);noteFill();btCardFill()}
 function remoteCtlView(me){return `<p class="eyebrow">REMOTE · ${esc(me.name)}</p>${ll(`<h1 style="margin:0">שלט המצגת</h1>`,`<h1 style="margin:0">Presentation remote</h1>`)}
   <div class="card" style="text-align:center;padding:16px"><p class="muted" style="margin:0;font-size:13px">${ll(`על המסך עכשיו <span`,`On screen now <span`)} class="rcn"></span></p><p class="rcl" style="margin:6px 0 0;font-weight:700;font-size:19px;min-height:1.4em"></p></div>
   <div class="card rcnote" ${S.note?'':'hidden'} style="padding:14px 16px;border-color:var(--gold)"><p class="muted" style="margin:0 0 6px;font-size:13px">${ll('📝 מה להגיד','📝 What to say')}</p><p class="rcnt" style="margin:0;font-size:17px;line-height:1.5">${esc(S.note||'')}</p></div>
   <div class="card rctime" style="padding:14px 16px"><div class="row" style="justify-content:space-between;align-items:baseline"><b class="rtn"></b><span class="rtl" style="font:400 26px var(--pixel)"></span></div><div class="rtrow">${ll(`<span>זמן</span>`,`<span>Time</span>`)}<div class="rtbar"><i></i></div></div><div class="rtrow">${ll(`<span>שקפים</span>`,`<span>Slides</span>`)}<div class="rtbar sl"><i></i></div></div><p class="rts muted" style="margin:8px 0 0;font-size:14px"></p></div>
   ${glHost()}
+  <div id="rcrd" class="card" style="padding:14px 16px"${rdHostHTML()?'':' hidden'}>${rdHostHTML()}</div>
   <div id="rcmem" class="card" style="padding:14px 16px;border:2px solid var(--gold)"${memCardHTML()?'':' hidden'}>${memCardHTML()}</div>
   <div id="rcey" class="card" style="padding:14px 16px;border:2px solid var(--gold)"${eyCardHTML()?'':' hidden'}>${eyCardHTML()}</div>
   <div id="rcbt" class="card" style="padding:14px 16px;border:2px solid var(--gold)"${btCardHTML()?'':' hidden'}>${btCardHTML()}</div>
@@ -4931,7 +4961,7 @@ function scFlyTile(t,run){const C=S.sc,vis=$('#scvis');$('#scbar0').style.displa
   t.style.transformOrigin=`${ox}px ${oy}px`;t.classList.add('scflying');void t.offsetWidth;t.style.transform=`translate(${tx}px,${ty}px) scale(${dr.width/ir.width})`;
   setTimeout(()=>{if(C.run!==run)return;[t,...($('#sctiles')?.querySelectorAll('.sctile')||[])].forEach(x=>{x.style.display='none';x.classList.remove('scflying');x.style.transform=''});
     $('#scbar0').style.display='none';$('#scbar1').style.display='';sfx('sfx-dex-page-added');if(vis){vis.style.display='';vis.classList.add('in')}if(SC[C.id].music)music(SC[C.id].music,{loop:false,vol:.3})},850)}
-function scType(t,anim){const el=$('#sctx'),C=S.sc;clearInterval(S.scT);el.classList.remove('done');if(!anim){el.textContent=t;el.classList.add('done');$('#scst')?.classList.remove('talk');return}
+function scType(t,anim){if(isScreen())setTimeout(()=>{try{cpCastPub()}catch(e){}},0);const el=$('#sctx'),C=S.sc;clearInterval(S.scT);el.classList.remove('done');if(!anim){el.textContent=t;el.classList.add('done');$('#scst')?.classList.remove('talk');return}
   C.typing=1;let i=0;el.textContent='';sfx('sfx-a',.25);$('#scst')?.classList.add('talk');S.scT=setInterval(()=>{if(!el.isConnected){clearInterval(S.scT);return}i+=2;el.textContent=t.slice(0,i);if(i>=t.length){clearInterval(S.scT);el.classList.add('done');C.typing=0;$('#scst')?.classList.remove('talk')}},30)}
 // a click while the line is typing or Dragonite is flying finishes it at once; otherwise the next beat (or back)
 function scGo(d){const it=cur(),C=S.sc;if(!C||C.id!==it?.id)return false;
@@ -5439,23 +5469,105 @@ function cpPanel(b,stepIn){const key=cpKey(b),sec=cpSec(b),K=CP_K,Q=cpQ(key);
     if(ask&&stepIn)cpRead(S.sc.run)}
   if(show==='w')$('#cpw').innerHTML=cpPie(key==='m0'?K.w3:b,stepIn&&key!=='m0');
   if(show==='m'){const L={ty:K.m2,st:K.m3,ev:K.m4,ex:K.m4,mw:K.m5};$('#lspan').querySelectorAll('.cpml').forEach(e=>{const at=L[e.dataset.k],on=b>=at;e.classList.toggle('on',on);e.classList.toggle('now',b===at);if(stepIn&&b===at){e.classList.remove('in');void e.offsetWidth;e.classList.add('in')}});}}
-// ---------- reading roles: the subject is Monica, the rest of the friends' lines go round the others (not remote, not the host) ----------
+// ---------- round 114: READING ROLES. Every frame-story character is read aloud by a participant (the text stays on the screen too).
+// Eyal casts them per evening in the Lab's 🎭 tab: setup/<code>~asset-roles {roles:{role:pid|''}} ('' = Eyal reads it). With no casting saved
+// the room suggests one (rdAuto: the subject is Monica, the Team Rocket trio goes to three different people, the rest evenly by lines).
+// Phones: the 🎭 "my script" button (#rdfab) opens all their lines in advance (#rdov); one spoken line before theirs a "coming up" strip,
+// on their line the whole phone is the line (#rdcue). The host's remote lists who reads what (rdHostHTML), never the big screen.
+// The screen publishes stage/cast {sid, sc, roles:{pid:[role]}, now:{r,w,he,en,k}, next} while a reading scene is on.
 const cpH=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return h};
-function cpRoles(){const pl=gamePlayers().filter(p=>!p.remote&&!isPresenter(p)),no=id=>!!S.gIn?.[id]?.cpNo,sj=subjId(),R={},ks=['cha','pho','ros','joe','rac','gun'];
-  const others=pl.filter(p=>p.id!==sj&&!no(p.id)).sort((a,b)=>cpH(a.id+S.cp.sid)-cpH(b.id+S.cp.sid));
-  if(sj&&pl.some(p=>p.id===sj)&&!no(sj))R[sj]=['mon'];else ks.unshift('mon');
-  if(others.length)ks.forEach((k,i)=>{const p=others[i%others.length];(R[p.id]||(R[p.id]=[])).push(k)});return R}
-function cpCastPub(){if(!S.db||!isScreen())return;const it=cur();let d={sid:''};
-  if(it?.id==='ep-2'&&S.sc?.id==='ep-2'&&S.cp){S.cp.roles=cpRoles();const L=CP_L(),b=S.sc.b,l=L[b],nx=L.slice(b+1).find(x=>x[3]!=='eyal'&&x[3]!=='sys'&&x[0][0]!=='x');
-    const on=b>=CP_K.c0&&b<CP_K.m0;d={sid:S.cp.sid,roles:on?S.cp.roles:{},now:on&&CP_ROLE.includes(l[3])&&l[0][0]!=='x'?{w:l[3],he:l[1],en:l[2],k:l[0]}:null,next:on&&nx&&CP_ROLE.includes(nx[3])?nx[3]:''}}
+const RD_SC={'ep-2':[2,['פרק ״חברים״','The Friends episode']],'s-lpar':[3,['אגם הזעם · פיקאצ׳ו מסרב','Lake of Rage · Pikachu refuses']],'rk-4':[4,['למה דווקא פוקימון?','Why Pokémon?']]},RD_SCS=Object.keys(RD_SC);
+const RD_ROLES=[['mon','ep-2'],['cha','ep-2'],['pho','ep-2'],['ros','ep-2'],['joe','ep-2'],['rac','ep-2'],['gun','ep-2'],['jenny','s-lpar'],['joy','s-lpar'],['ash','s-lpar'],
+  ['jes','rk-4'],['jam','rk-4'],['meo','rk-4'],['gio','rk-4'],['hat','rk-4'],['elsa','rk-4'],['kat','rk-4'],['bey','rk-4']];
+const RD_KEYS=RD_ROLES.map(r=>r[0]),RD_CHORUS={rkt:['jes','jam','meo']},rdScOf=k=>(RD_ROLES.find(r=>r[0]===k)||[])[1];
+const rdWhoOf=w=>CP_WHO[w]||LS_WHO[w]||RK_WHO[w];
+function rdName(w){if(w==='eyal')return ll('אייל','Eyal');if(w==='sys')return ll('על המסך','On screen');const x=rdWhoOf(w);return x?ll(...x[0]):''}
+function rdFace(w,sz){sz=sz||44;if(CP_FILE[w]){const fw=Math.round(sz*64/84);return `<i class="cpfc rdfc" style="width:${fw}px;height:${sz}px;background-size:${fw*3}px ${sz*5}px;background-image:url(img/cp-${CP_FILE[w]}.png)"></i>`}
+  const src=w==='rkt'?'img/tr-rocket.webp':w==='eyal'?'img/av-f-eyal.webp':rdWhoOf(w)?.[1];return src?`<img class="rdfc" src="${src}" alt="" style="height:${sz}px">`:''}
+// every beat of a reading scene: who says it, and which roles read it (none for Eyal, the lecturers, the screen, Friends' silent "…" beats)
+function rdRaw(sc){const L=sc==='ep-2'?CP_L():sc==='rk-4'?RK_L():SC[sc].lines();
+  return L.map((l,b)=>{const w=l[3]||'oak',t=String(l[1]||'').trim(),said=!!t&&t!=='…'&&!(sc==='ep-2'&&l[0][0]==='x'),r=RD_CHORUS[w]||(RD_KEYS.includes(w)?[w]:[]);
+    return {sc,b,k:l[0],w,he:l[1],en:l[2],said,r:said?r:[]}})}
+function rdLoad(){const n={};RD_SCS.forEach(sc=>rdRaw(sc).forEach(l=>l.r.forEach(k=>n[k]=(n[k]||0)+1)));return n}
+function rdAuto(ppl,sj,seed){const R={},load={},n=rdLoad(),ids=ppl.map(p=>p.id).sort((a,b)=>cpH(a+seed)-cpH(b+seed));if(!ids.length)return Object.fromEntries(RD_KEYS.map(k=>[k,'']));
+  ids.forEach(i=>load[i]=0);const has=(i,sc)=>Object.entries(R).some(([k,v])=>v===i&&rdScOf(k)===sc)?1:0,give=(k,i)=>{R[k]=i;load[i]+=n[k]||1},low=L=>L.slice().sort((a,b)=>load[a]-load[b])[0];
+  if(sj&&ids.includes(sj))give('mon',sj);
+  const others=ids.filter(i=>i!==sj),pool=others.length>=3?others:ids;
+  ['jes','jam','meo'].forEach(k=>give(k,low(pool.filter(x=>!has(x,'rk-4')))||low(pool)));
+  const cnt=(i,sc)=>Object.entries(R).filter(([k,v])=>v===i&&rdScOf(k)===sc).length,cost=(i,sc)=>load[i]+cnt(i,sc)*4;
+  RD_KEYS.filter(k=>!(k in R)).sort((a,b)=>(n[b]||0)-(n[a]||0)).forEach(k=>{const sc=rdScOf(k);give(k,ids.slice().sort((a,b)=>cost(a,sc)-cost(b,sc))[0])});
+  return R}
+const rdPeople=()=>inRoom().filter(p=>!isPresenter(p));
+function rdRoles(){const A=S.assets?.roles?.roles,R=A&&typeof A==='object'?{...A}:rdAuto(rdPeople(),subjId(),String(ROOM.code||''));
+  RD_KEYS.forEach(k=>{if(!R[k]||!person(R[k]))R[k]=''});return R}
+const rdMine=pid=>{const R=rdRoles();return RD_KEYS.filter(k=>pid&&R[k]===pid)};
+function rdOn(me){return !!me&&!ROOM.legacy&&!isScreen()&&!S.remoteMode&&!me.remote&&!isPresenter(me)}
+// the screen: who reads now and next
+function cpCastPub(){if(!S.db||!isScreen())return;const it=cur(),sc=it?.id;let d={sid:''};
+  if(RD_SC[sc]&&S.sc?.id===sc&&!ROOM.legacy){const L=rdRaw(sc),b=S.sc.b,R=rdRoles(),by={};Object.entries(R).forEach(([k,p])=>{if(p&&rdScOf(k)===sc)(by[p]||(by[p]=[])).push(k)});
+    const pk=x=>x&&x.r.length?{r:x.r,w:x.w,he:x.he,en:x.en,k:x.k}:null;
+    d={sid:sc+'|'+(S.state?.eve||''),sc,roles:by,now:pk(L[b]),next:pk(L.slice(b+1).find(x=>x.said))}}
   const k=JSON.stringify(d);if(k===S.castKey)return;S.castKey=k;S.db.doc('stage/cast').set(d).catch(()=>{})}
-setInterval(()=>{try{if(isScreen()&&cur()?.id==='ep-2')cpCastPub()}catch(e){}},1500);
-// the phone: who you read; when it's your line, the whole phone is the line
-function cpCastCard(me){const C=S.cast;if(!C?.sid||!me||me.remote||isPresenter(me))return '';const mine=C.roles?.[me.id]||[],nm=k=>ll(...CP_WHO[k][0]);
-  if(C.now&&mine.includes(C.now.w))return `<div class="cpcard now"><h2 class="cpturn">${ll('התור שלך! להקריא בקול','Your turn! Read it out loud')}</h2><div class="cpcw"><i class="cpfc" style="background-image:url(img/cp-${CP_FILE[C.now.w]}.png)"></i><b>${nm(C.now.w)}</b></div><p class="cpline" dir="auto">${esc(ll(C.now.he,C.now.en))}</p></div>`;
-  if(!mine.length)return '';
-  return `<div class="cpchip">${mine.map(k=>`<i class="cpfc" style="background-image:url(img/cp-${CP_FILE[k]}.png)"></i>`).join('')}<span>${ll(gx('אתה מקריא:','את מקריאה:'),'You read:')} <b>${mine.map(nm).join(' · ')}</b>${C.next&&mine.includes(C.next)?`<em>${ll('עוד רגע תורך!','Your turn is next!')}</em>`:''}</span><button data-cpno="1">${ll(gx('מעדיף לא','מעדיפה לא'),'Rather not')}</button></div>`}
-function cpCastNow(me){const C=S.cast;return !!(C?.sid&&C.now&&me&&!me.remote&&!isPresenter(me)&&(C.roles?.[me.id]||[]).includes(C.now.w))}
+setInterval(()=>{try{if(isScreen()&&RD_SC[cur()?.id])cpCastPub()}catch(e){}},1500);
+// the round-111 pilot's phone cards are replaced by the overlay below
+function cpCastCard(){return ''}
+function cpCastNow(){return false}
+function rdHit(x,me){const C=S.cast,mine=C?.roles?.[me?.id]||[];return x&&x.r?x.r.find(k=>mine.includes(k)):null}
+function rdReader(k){const C=S.cast,p=Object.entries(C?.roles||{}).find(([id,L])=>(L||[]).includes(k))?.[0];return p?esc(person(p)?.name||''):''}
+function rdCueTick(){const me=S.me&&person(S.me),C=S.cast;let el=document.getElementById('rdcue');
+  const on=rdOn(me)&&C?.sc,kn=on&&rdHit(C.now,me),kx=on&&!kn&&rdHit(C.next,me);
+  if(!kn&&!kx){el?.remove();return}
+  const x=kn?C.now:C.next,k=kn||kx,title=x.r.length>1?rdName(x.w):rdName(k),oth=x.r.filter(r=>r!==k);
+  const withH=oth.length?`<p class="rdwith">${ll('ביחד עם','Together with')}: ${oth.map(r=>`${esc(rdName(r))}${rdReader(r)?' ('+rdReader(r)+')':''}`).join(' · ')}</p>`:'';
+  const h=kn?`<div class="rdnow"><h2>${ll('התור שלך! להקריא בקול','Your turn! Read it out loud')}</h2><div class="rdwho">${rdFace(k,64)}<b>${esc(title)}</b></div><p class="rdline" dir="auto">${esc(ll(x.he,x.en))}</p>${withH}</div>`
+    :`<div class="rdnext">${rdFace(k,40)}<div><small>${ll(gx('תיכף אתה אומר','תיכף את אומרת'),'Coming up, you say')} · ${esc(title)}</small><p dir="auto">${esc(ll(x.he,x.en))}</p></div></div>`;
+  if(!el){el=document.createElement('div');el.id='rdcue';document.body.appendChild(el)}
+  el.className=kn?'now':'next';el.dir=EN?'ltr':'rtl';if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}}
+// the 🎭 button beside the album, and the script page
+function rdFab(){const me=S.me&&person(S.me);let b=document.getElementById('rdfab');const n=rdOn(me)&&!S.intro?.live&&S.setupLoaded?rdMine(me.id).length:0;
+  if(!n){b?.remove();return}if(!b){b=document.createElement('button');b.id='rdfab';b.onclick=rdOpen;b.setAttribute('aria-label',ll('התסריט שלי','My script'));document.body.appendChild(b)}
+  const h=`🎭 <span>${ll('התסריט שלי','My script')}</span>`;if(b.innerHTML!==h)b.innerHTML=h}
+const RD_PART={a:['בספארי','At the Safari'],g:['בספארי','At the Safari'],v:['בספארי','At the Safari'],b:['בקזינו של סלדון','At the Celadon casino'],c:['בקזינו של סלדון','At the Celadon casino'],w:['בקזינו של סלדון','At the Celadon casino'],d:['בהר הירח','At Mt. Moon'],m:['בהר הירח','At Mt. Moon'],x:['בהר הירח','At Mt. Moon']};
+function rdPartOf(l){if(l.sc==='rk-4')return RD_PART[l.k[0]]||null;if(l.sc==='ep-2')return l.k[0]==='w'?['בחלוקת המשקל','The weights']:['בשאלון','The questionnaire'];return null}
+function rdWhen(l,L){const p=rdPartOf(l),g=L.filter(x=>x.said&&String(rdPartOf(x))===String(p)),i=g.indexOf(l),f=i/Math.max(1,g.length-1),
+  pos=g.length<3?null:f<.34?['בהתחלה','near the start']:f<.67?['באמצע','in the middle']:['לקראת הסוף','near the end'];
+  return [p?ll(...p):'',pos?ll(...pos):''].filter(Boolean).join(' · ')}
+function rdItem(L,l,mine){const prev=L.slice(0,l.b).reverse().find(x=>x.said),k=l.r.find(r=>mine.includes(r));
+  return `<div class="rdit"><p class="rdwhen">${esc(rdWhen(l,L))}</p>${prev?`<p class="rdcue"><small>${ll('לפניך','Before you')}</small> <b>${esc(rdName(prev.w))}:</b> ${esc(ll(prev.he,prev.en))}</p>`:''}
+    <div class="rdmy">${rdFace(k,40)}<p><b>${esc(l.r.length>1?rdName(l.w)+' ('+ll('ביחד','together')+')':rdName(k))}:</b> ${esc(ll(l.he,l.en))}</p></div></div>`}
+function rdScript(L,mine){const out=[],lect=x=>x.w==='oak'||x.w==='eyal';let run=[],part='';
+  const line=x=>`<p class="rdsl${x.r.some(k=>mine.includes(k))?' me':''}"><b>${esc(rdName(x.w))}:</b> ${esc(ll(x.he,x.en))}</p>`;
+  const flush=()=>{if(run.length>=3)out.push(`<p class="rdsl fold">[${esc(rdName(run[0].w))} ${ll('מסביר','explains')} · ${run.length} ${ll('שורות','lines')}]</p>`);else run.forEach(x=>out.push(line(x)));run=[]};
+  L.filter(x=>x.said).forEach(x=>{const p=rdPartOf(x),pl=p?ll(...p):'';if(pl&&pl!==part){flush();part=pl;out.push(`<p class="rdpart">${esc(pl)}</p>`)}if(lect(x))run.push(x);else{flush();out.push(line(x))}});flush();
+  return `<p class="muted rdhint">${ll('התפקיד שלך כאן גדול, אז הנה כל הסצנה. השורות שלך בצהוב.','Your part here is big, so here is the whole scene. Your lines are in yellow.')}</p><div class="rdscript">${out.join('')}</div>`}
+function rdOpen(){const me=person(S.me);if(!me)return;document.getElementById('rdov')?.remove();const mine=rdMine(me.id);
+  const secs=RD_SCS.map(sc=>{const L=rdRaw(sc),my=L.filter(l=>l.r.some(k=>mine.includes(k)));if(!my.length)return '';const roles=mine.filter(k=>rdScOf(k)===sc),cnt=k=>L.filter(l=>l.r.includes(k)).length;
+    return `<section class="rdsec"><p class="eyebrow" style="margin:0">${ll('קורס','COURSE')} ${RD_SC[sc][0]} · ${esc(ll(...RD_SC[sc][1]))}</p>
+      <div class="rdroles">${roles.map(k=>`<span>${rdFace(k,44)}<b>${esc(rdName(k))}</b><small>${cnt(k)} ${ll(cnt(k)===1?'שורה':'שורות',cnt(k)===1?'line':'lines')}</small></span>`).join('')}</div>
+      ${roles.some(k=>cnt(k)>=3)?rdScript(L,mine):my.map(l=>rdItem(L,l,mine)).join('')}</section>`}).join('');
+  const ov=document.createElement('div');ov.id='rdov';ov.dir=EN?'ltr':'rtl';
+  ov.innerHTML=`<div class="albtop"><div><p class="eyebrow" style="margin:0">PSP · MY SCRIPT</p><h2 style="margin:2px 0 0">${ll('🎭 התסריט שלי','🎭 My script')}</h2></div><button class="x" data-rdx="1" aria-label="${ll('סגירה','Close')}">✕</button></div>
+    <p class="muted" style="margin:0 0 14px;font-size:15px;line-height:1.5">${ll(gx('כל מה שתקריא הערב, לפי הסדר. כדאי לעבור על זה מראש. כשיתקרב התור שלך יופיע למטה ״תיכף אתה אומר״, וכשהוא יגיע, כל הטלפון יהפוך לשורה שלך. הטקסט מופיע גם על המסך.','כל מה שתקריאי הערב, לפי הסדר. כדאי לעבור על זה מראש. כשיתקרב התור שלך יופיע למטה ״תיכף את אומרת״, וכשהוא יגיע, כל הטלפון יהפוך לשורה שלך. הטקסט מופיע גם על המסך.'),'Everything you will read tonight, in order. Worth going over in advance. When your turn gets close, “coming up” appears at the bottom, and when it comes the whole phone becomes your line. The text is on the screen too.')}</p>${secs}`;
+  ov.onclick=e=>{if(e.target.closest('[data-rdx]'))ov.remove()};document.body.appendChild(ov)}
+// the host's remote: who reads now, next, and the whole list in advance (⚠️ = hasn't joined yet)
+function rdHostHTML(){if(ROOM.legacy||!ROOM.code)return '';const R=rdRoles(),C=S.cast,nm=p=>p?esc(person(p)?.name||'?')+(S.joinedLoaded&&!S.joined?.has(p)?' ⚠️':''):`<i>${ll('אתה','You')}</i>`;
+  const who=x=>x?x.r.map(k=>`${esc(rdName(k))} · <b>${nm(R[k])}</b>`).join(', '):'';
+  const live=C?.sc?`<p style="margin:0 0 4px;font-size:18px">🎙️ ${ll('עכשיו','Now')}: ${who(C.now)||'—'}</p><p class="muted" style="margin:0 0 8px;font-size:15px">${ll('הבא','Next')}: ${who(C.next)||'—'}</p>`:'';
+  const list=RD_SCS.map(sc=>`<p class="rdhs">${ll('קורס','Course')} ${RD_SC[sc][0]} · ${esc(ll(...RD_SC[sc][1]))}</p>${RD_ROLES.filter(r=>r[1]===sc).map(([k])=>`<div class="rdhr">${rdFace(k,30)}<span>${esc(rdName(k))}</span><b>${nm(R[k])}</b></div>`).join('')}`).join('');
+  return `<p class="eyebrow" style="margin:0 0 6px">${ll('🎭 מי מקריא מה','🎭 WHO READS WHAT')}</p>${live}<details ${S.rdHO?'open':''} ontoggle="S.rdHO=this.open"><summary class="muted">${ll('כל התפקידים','All the roles')}</summary>${list}<p class="muted" style="font-size:12px;margin:8px 0 0">${ll('⚠️ = עוד לא נכנס לערב. משנים בלשונית 🎭 ליהוק במעבדה.','⚠️ = not in the evening yet. Change it in the Lab’s 🎭 casting tab.')}</p></details>`}
+function rdHostFill(){const el=$('#rcrd');if(!el)return;const h=rdHostHTML();el.hidden=!h;if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}}
+// the Lab: the roles card in the 🎭 casting tab, for the evening picked there
+function rdLabHTML(C){if(!C.room)return '';if(!C.rd)return `<div class="card"><p class="muted" style="margin:0">טוען את תפקידי ההקראה…</p></div>`;const n=rdLoad(),R=C.rd.roles,P=C.rd.ppl;
+  const opt=k=>`<option value="">אני (אייל)</option>${P.map(p=>`<option value="${esc(p.id)}" ${R[k]===p.id?'selected':''}>${esc(p.name)}${p.id===C.rd.sj?' (הנבדק)':''}</option>`).join('')}`;
+  const rows=RD_SCS.map(sc=>`<p class="np-h" style="margin:14px 0 6px">קורס ${RD_SC[sc][0]} · ${esc(RD_SC[sc][1][0])}</p>${RD_ROLES.filter(r=>r[1]===sc).map(([k])=>`<div class="rdlr">${rdFace(k,36)}<b>${esc(rdName(k))}</b><small>${n[k]||0} ${n[k]===1?'שורה':'שורות'}</small><select onchange="rdLabSet('${k}',this.value)">${opt(k)}</select></div>`).join('')}`).join('');
+  const sum=P.map(p=>{const ks=RD_KEYS.filter(k=>R[k]===p.id);return `<div><b>${esc(p.name)}</b>: ${ks.map(k=>esc(rdName(k))).join(', ')||'—'} <small class="muted">(${ks.reduce((a,k)=>a+(n[k]||0),0)} שורות)</small></div>`}).join('');
+  return `<div class="card"><h3 style="margin:0 0 4px">🎬 תפקידי ההקראה</h3><p class="muted" style="margin:0 0 10px;font-size:13px">מי מקריא כל דמות מסיפור המסגרת. כל אחד רואה בטלפון, תחת ״🎭 התסריט שלי״, את כל השורות שלו מראש, ובערב עצמו ״תיכף אתה אומר״. ״אני״ = אתה מקריא. השמות מופיעים רק אצלך בשלט, לא על המסך.</p>
+    <button class="btn ghost small" data-rdauto="1">🎲 הצעה חדשה</button>${rows}<p class="np-h" style="margin:14px 0 6px">לפי משתתף</p><div class="cstwl">${sum}</div>${C.rd.saved?`<p class="muted" style="font-size:12px;margin:8px 0 0">✓ נשמר לערב ${esc(C.room)}</p>`:''}</div>`}
+async function rdLabLoad(code){const C=S.cs;C.rd=null;if(!code)return;const [st,su,ro]=await Promise.all([rawOnce('state/'+code),rawOnce('setup/'+code),rawOnce('setup/'+code+'~asset-roles')]);
+  if(S.cs?.room!==code)return;const pres=String(st?.presenter||'').trim(),all=su?.roster||[],ppl=all.filter(p=>p&&p.id&&!p.remote&&!(pres&&String(p.name||'').trim()===pres)),sj=all.find(p=>p.role==='self')?.id;
+  C.rd={ppl,sj,roles:{...Object.fromEntries(RD_KEYS.map(k=>[k,''])),...(ro?.roles||rdAuto(ppl,sj,code))},saved:!!ro};if(!ro)await rdLabSave();else if(S.labTab==='cast')roomsView()}
+async function rdLabSave(){const C=S.cs;if(!C?.room||!C.rd)return;C.rd.saved=false;try{await S.db.raw.doc('setup/'+C.room+'~asset-roles').set({roles:C.rd.roles,at:Date.now()});C.rd.saved=true}catch(e){console.error(e);toast('לא נשמר')}if(S.labTab==='cast')roomsView()}
+function rdLabSet(k,v){const C=S.cs;if(!C?.rd)return;C.rd.roles[k]=v;rdLabSave()}
 // ---------- round 106: COURSE 4 "WHY POKÉMON?" (rk-4; new rooms; replaces c-thinkers, the glasses game and the sorting table, and Mt. Moon
 // moves here from course 3). Oak in Celadon's gym: a table with three closed Poké Balls, each with a pair of glasses; the subject walks to the
 // table with the phone's pad and opens one (whichever ball is picked, the order of what's inside is fixed: the fathers of sociology, Hogwarts'
@@ -5545,8 +5657,8 @@ SC['rk-4']={rk:1,part:2,label:['למה דווקא פוקימון?','Why Pokémon
     ['m9','בסרט שלי, האהבה שמצילה היא בין אחיות. לא צריך נסיך.','In my film, the love that saves is between sisters. No prince needed.','elsa'],
     ['m10','ואני נערה שמובילה מהפכה. הסרט שלי הוא הרווחי ביותר של 2013 בארה״ב.','And I\'m a girl who leads a revolution. My film is the top-grossing film of 2013 in the US.','kat'],
     ['m11','ואני הכנסתי לשיר שלי נאום: כולנו צריכים להיות פמיניסטים.','And I put a speech into my song: We should all be feminists.','bey'],
-    ['m12','המגזין שלכם לא מעודכן. זמן קצר אחריו העולם השתנה, ופוקימון השתנתה איתו: נולד סוג חדש, פיה.','Your magazine is out of date. Soon after it the world changed, and Pokémon changed with it: a new type was born, Fairy.','bey','full'],
-    ['m13','נשי, ורוד ועדין. והדרקון ה״גברי״? לא יכול לגעת בו.','Feminine, pink and gentle. And the "manly" Dragon? It can\'t touch it.','bey','full'],
+    ['m12','המגזין שלכם לא מעודכן. זמן קצר אחריו העולם השתנה, ופוקימון השתנתה איתו: נולד סוג חדש, פיה.','Your magazine is out of date. Soon after it the world changed, and Pokémon changed with it: a new type was born, Fairy.','kat','full'],
+    ['m13','נשי, ורוד ועדין. והדרקון ה״גברי״? לא יכול לגעת בו.','Feminine, pink and gentle. And the "manly" Dragon? It can\'t touch it.','elsa','full'],
     ['m14','בפעם הבאה תגנבו מגזין מעודכן!','Next time, steal an up-to-date magazine!','meo','full'],
     ['m15','צוות רוקט שוב מתעופף!','Team Rocket\'s blasting off again!','rkt','full'],
     ['x0','האסטרולוגיה לא השתנתה אלפיים שנה, גם כשהשמיים עצמם זזו.','Astrology hasn\'t changed in 2,000 years, even when the sky itself moved.','oak'],
@@ -5775,7 +5887,7 @@ function rkMoon(b,into,run){const K=RK_K,P=MN_P.moon,live=()=>S.sc?.run===run,G=
   else if(into===K.m5){mnPut('drago',null);setTimeout(()=>{if(!live())return;sfx('sfx-ball-toss',.6);mnShot('ball',[O[0]-6,O[1]-18],[G[0],G[1]-12],450,()=>{if(!live())return;sfx('sfx-ball-poof',.6);mnFlash(G);mnPut('drago',G,0,0);cmtCry(149,.6)})},500)}
   else mnPut('drago',G,0,0);
   // Elsa, Katniss and Beyoncé: out of the cave on m8 (one after another), the one speaking a step forward
-  const F=RK_MN.fem,spk=x=>x>=K.m11?'bey':x===K.m10?'kat':x===K.m9?'elsa':'',at=(k,x)=>spk(x)===k?RK_MN.fwd[k]:F[k];
+  const F=RK_MN.fem,spk=x=>x===K.m13?'elsa':x===K.m12?'kat':x>=K.m11?'bey':x===K.m10?'kat':x===K.m9?'elsa':'',at=(k,x)=>spk(x)===k?RK_MN.fwd[k]:F[k];
   ['elsa','kat','bey'].forEach((k,i)=>{if(b<K.m8){mnPut(k,null);return}
     if(into===K.m8){mnPut(k,null);setTimeout(()=>{if(live())mnGo(k,RK_MN.fem0,F[k],'l',80)},600+i*900);return}
     const to=at(k,b),fr=at(k,b-1);if(into===b&&fr!==to)mnGo(k,fr,to,'l',70);else mnAt(k,to,'l')});
