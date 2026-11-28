@@ -1527,6 +1527,40 @@ body:has(.intronudge) #introfab{display:none}
 @keyframes expulse{50%{box-shadow:0 0 0 3px #fff,0 0 20px 6px rgba(238,153,172,.85)}}
 .exbar b{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:6px;font:700 18px 'Rubik',Arial,sans-serif;white-space:nowrap}
 .exbar.pl b{color:#C2457A}
+.bsst .lspan{max-height:520px;gap:8px}
+.bsjr{display:none;background:#F3EBD8;border:2px solid #C9B68B;border-radius:12px;padding:14px 22px;transform:rotate(-1deg);box-shadow:3px 4px 0 rgba(0,0,0,.12)}
+.bsjr.on{display:block;animation:scriin .5s cubic-bezier(.2,.8,.3,1)}
+.bsjr b{font:400 15px var(--pixel);color:#8A6D3B}
+.bsjr p{margin:8px 0 0;font:400 32px/1.25 var(--display);color:#4A3A20;text-align:start}
+.bsjr i{font-style:normal;color:#C2457A}
+.bsch{display:none;position:relative;flex-direction:row;align-items:center;gap:14px;border-radius:16px;padding:4px 8px;transition:box-shadow .5s,background .5s}
+.bsch.on{display:flex}
+.bsch.gl{background:#FFF7DC;box-shadow:0 0 0 3px #F2C94C,0 0 18px 2px rgba(242,201,76,.55)}
+.bssvg{width:380px;height:347px;flex:none}
+.bsgr{fill:none;stroke:#D9DCE8;stroke-width:1.5}
+.bsax{font:600 15px 'Rubik',Arial,sans-serif;fill:#6B7088}
+.bsnum{font:700 19px 'Rubik',Arial,sans-serif;fill:#161A2E}
+.bspa,.bspb{fill:var(--c);fill-opacity:.42;stroke:var(--c);stroke-width:4;stroke-linejoin:round}
+.bspa.dash,.bspb.dash{fill-opacity:.1;stroke-dasharray:10 7}
+.bsside{display:flex;flex-direction:column;gap:12px;flex:1;min-width:0}
+.bsgl{display:flex;align-items:center;gap:10px;visibility:hidden;font:700 19px 'Rubik',Arial,sans-serif;color:#8A6D10;line-height:1.2}
+.bsgl .rkgi{position:static;width:44px;image-rendering:pixelated;animation:none}
+.bsch.gl .bsgl{visibility:visible;animation:scriin .5s cubic-bezier(.2,.8,.3,1)}
+.bslg{display:flex;flex-direction:column;gap:12px}
+.bsl{display:grid;grid-template-columns:80px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;background:#F6F1E7;border:3px solid var(--c);border-radius:14px;padding:8px 14px;animation:scriin .5s cubic-bezier(.2,.8,.3,1)}
+.bsl.dash{border-style:dashed;opacity:.75}
+.bsl img{grid-row:1/3;width:80px;height:62px;object-fit:contain;image-rendering:pixelated}
+.bsl b{font-size:28px;line-height:1.1}
+.bsr{display:flex;align-items:center;gap:12px;min-height:34px}
+.bsl span{font:400 17px var(--pixel);color:#6B7088;text-align:start}
+.bsl em{display:flex;gap:6px;font-style:normal}
+.bsch.ty .bssvg{opacity:.45;transition:opacity .6s}
+.bsch.ty .bsl em .expl{font-size:21px;padding:6px 12px 5px;box-shadow:0 0 0 3px #fff,0 0 14px 3px var(--c);animation:bsty 1.3s ease-in-out infinite alternate}
+@keyframes bsty{from{transform:scale(1)}to{transform:scale(1.08)}}
+.bsnx{display:none;flex-wrap:wrap;align-items:center;gap:8px;background:#EEF0F8;border:2px dashed #9FA7C7;border-radius:12px;padding:8px 12px}
+.bsch.nx .bsnx{display:flex;animation:scriin .5s cubic-bezier(.2,.8,.3,1)}
+.bsnx b{font:400 13px var(--pixel);color:#6B7088;width:100%}
+.bsnx i{font:700 19px Rubik,Arial,sans-serif;font-style:normal;color:#3A3550;background:#fff;border-radius:9px;padding:5px 10px}
 .exmt{display:none;gap:20px;justify-content:center}
 .exmt.on{display:flex}.exmt.in{animation:scriin .5s cubic-bezier(.2,.8,.3,1)}
 .exmt p{margin:0;font:700 25px 'Rubik',Arial,sans-serif;background:#E9F7EE;border:2px solid #3DBE6A;border-radius:12px;padding:6px 16px;color:#1E7A43}
@@ -2162,7 +2196,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1795869593';
+const BUILDV='1795877700';
 // background music: one track at a time, crossfaded
 const BGM={cur:null,a:null},MUS_OGG=new Set(['mus-route29','mus-cycling','mus-surfing','mus-lab','mus-wild','mus-trainer']);
 function fadeAudio(a,to,ms,done){if(!a)return;clearInterval(a._f);const from=a.volume,t0=performance.now();a._f=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k>=1){clearInterval(a._f);done&&done()}},40)}
@@ -4807,7 +4841,7 @@ function scBeats(id){const cf=SC[id],nT=scRoute().filter(s=>s.t).length;
   const ti=cf.mid?(scSec(cf.div)?.querySelector('h1')?.textContent||'').replace(/\u202b/g,'').trim():'';
   return cf.lines(subjectName(),ll(...(TW_NAME[cf.town]||['',''])),nT,ti).map(([st,he,en])=>({st,t:ll(he,en)}))}
 function scStage(B,b){for(let i=b;i>=0;i--)if(B[i].st)return {st:B[i].st,at:i};return {st:'gym',at:0}}
-function scEnter(it,atEnd){const n=scBeats(it.id).length;S.sc={id:it.id,b:atEnd?n-1:0,run:(S.sc?.run||0)+1};if(SC[it.id].ep){epEnter(it,atEnd);return}if(SC[it.id].rk){rkEnter(it,atEnd);return}if(SC[it.id].moon){mnEnter(it,atEnd);return}if(SC[it.id].ex){exEnter(it,atEnd);return}if(SC[it.id].lake){lsBuild(it,!atEnd);lsApply(S.sc.b,!atEnd);if(!atEnd&&SC[it.id].lake!=='par')music(SC[it.id].lake==='sci'?'mus-surfing':null,{vol:.16});gamePub();return}scBuild(it,!atEnd);scApply(S.sc.b,!atEnd,true);if(!atEnd&&!SC[it.id].mid&&!SC[it.id].rules)music('mus-badge',{loop:false,vol:.4});else if(!atEnd&&SC[it.id].mid)music(null)}
+function scEnter(it,atEnd){const n=scBeats(it.id).length;S.sc={id:it.id,b:atEnd?n-1:0,run:(S.sc?.run||0)+1};if(SC[it.id].ep){epEnter(it,atEnd);return}if(SC[it.id].rk){rkEnter(it,atEnd);return}if(SC[it.id].moon){mnEnter(it,atEnd);return}if(SC[it.id].ex){exEnter(it,atEnd);return}if(SC[it.id].bs){bsEnter(it,atEnd);return}if(SC[it.id].lake){lsBuild(it,!atEnd);lsApply(S.sc.b,!atEnd);if(!atEnd&&SC[it.id].lake!=='par')music(SC[it.id].lake==='sci'?'mus-surfing':null,{vol:.16});gamePub();return}scBuild(it,!atEnd);scApply(S.sc.b,!atEnd,true);if(!atEnd&&!SC[it.id].mid&&!SC[it.id].rules)music('mus-badge',{loop:false,vol:.4});else if(!atEnd&&SC[it.id].mid)music(null)}
 // the town of the last walk before here (a rules scene comes after a save point, where the mini map's own lookup stops)
 function scTownBack(){for(let i=POS;i>=0;i--)if(SEQ[i].kind==='town'){const L=TW_LEGS[SEQ[i].id]||[];return L[L.length-1]?.town||null}return null}
 function scBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),tb=cf.rules?scTownBack():null,G=tb?(TOWN[TOWN.gymOf?.[tb]]||TOWN.gym):twGymOf(),A=scParts(cf),R=scRoute(),M=SC_M;
@@ -4854,7 +4888,7 @@ function scApplyRules(b,anim){const C=S.sc,B=scBeats(C.id),run=++C.run;clearInte
 // the wild-battle transition from a round's scene into the round: two flashes, then black bars close in
 function scWild(cb){document.getElementById('scsw')?.remove();const o=document.createElement('div');o.id='scsw';o.innerHTML='<i></i><i></i><i></i><i></i><i></i><i></i>';document.body.appendChild(o);
   music('mus-wild',{vol:.25});BGM.holdTo=Date.now()+4250;setTimeout(cb,1250);setTimeout(()=>o.remove(),1900)}
-function scApply(b,anim,first){if(SC[S.sc.id].ep)return epApply(b,anim);if(SC[S.sc.id].rk)return rkApply(b,anim);if(SC[S.sc.id].moon)return mnApply(b,anim);if(SC[S.sc.id].ex)return exApply(b,anim);if(SC[S.sc.id].lake)return lsApply(b,anim);if(SC[S.sc.id].rules)return scApplyRules(b,anim);if(SC[S.sc.id].mid)return scApplyMid(b,anim);const C=S.sc,cf=SC[C.id],B=scBeats(C.id),run=++C.run,M=SC_M,R=scRoute();clearTimeout(C.flyT);clearInterval(S.scT);C.typing=C.fly=0;
+function scApply(b,anim,first){if(SC[S.sc.id].ep)return epApply(b,anim);if(SC[S.sc.id].rk)return rkApply(b,anim);if(SC[S.sc.id].moon)return mnApply(b,anim);if(SC[S.sc.id].ex)return exApply(b,anim);if(SC[S.sc.id].bs)return bsApply(b,anim);if(SC[S.sc.id].lake)return lsApply(b,anim);if(SC[S.sc.id].rules)return scApplyRules(b,anim);if(SC[S.sc.id].mid)return scApplyMid(b,anim);const C=S.sc,cf=SC[C.id],B=scBeats(C.id),run=++C.run,M=SC_M,R=scRoute();clearTimeout(C.flyT);clearInterval(S.scT);C.typing=C.fly=0;
   const g=$('#scgym'),map=$('#scmap'),inner=$('#scmapin'),mini=$('#twmini'),tl=$('#sctiles'),dn=$('#scdn');if(!g)return;
   const {st,at}=scStage(B,b),stepIn=anim&&at===b,pk=st==='tr'?1:0,lv=pk?0:['gym','map','fly','zoom','tile'].indexOf(st);
   const atMap=lv>=1,side=lv>=3,P=cf.part,op1=P===1;
@@ -6135,6 +6169,109 @@ function exApply(b,anim){const C=S.sc,B=scBeats(C.id);++C.run;clearInterval(S.sc
   const lb=$('#exlab');lb.classList.toggle('on',k>=K.was);[K.was,K.do,K.dex].forEach((at,i)=>pop(lb.querySelector(`.exl[data-i="${i}"]`),k>=at,at));
   if(anim&&[K.was,K.do,K.dex,K.fairy,K.match].includes(k))sfx('sfx-dex-page-added',.45);
   scType(B[b].t,anim);clearTimeout(S.exAuto);if(anim)exAuto(run,b)}
+// ---------- round 113: MEW IN THE GYM (g-mew replaces the g-bst slide in walking-world rooms; ERI1 keeps the slide). Bill in Cinnabar's gym
+// after the six stats: the last trainer waits next door in the Pokémon Mansion, where Mew was first written about. Mew floats in, all six
+// stats 100 (a perfect hexagon on the web chart), then turns into Ditto (48 each): same shape, other size. The PSP glasses (Bill wears them,
+// the floor turns gold) show each stat as a share of the whole, and the two hexagons become one: the total tells how much, the shape who.
+// When two shapes are the same, the engine looks at what else differs: the type (Normal vs Psychic, lit on the cards), and the evolution
+// way and the pull, left for the last course (named, not explained). Bill: off to the Mansion, I'll wait for you in Viridian (he and Ditto
+// teleport away). Round 113b (Eyal): Seviper/Rayquaza and the legendaries line dropped.
+// Reuses the Mt. Moon actors (mnActorHTML/mnPut/mnWalk/mnCam on #mnin, world 'cgym'). Sprites: python app/mew_build.py.
+const BS_F=.625,BS_IMG='img/tw-gym8.webp',BS_CAM=[8,0,178,150];
+MN_MAP.cgym=[BS_IMG,1000*BS_F,727*BS_F];
+Object.assign(MN_SPR,{mew:['img/bs-mew.png',42,48,4,4,2,[0,1,2,3]],ditto:['img/bs-ditto.png',34,28,4,4,2,[0,1,2,3]]});
+Object.assign(MN_SC,{mew:.62,ditto:.46});
+// gym tiles (26 px in the picture, BS_F smaller here): Bill on the leader's rug, Mew/Ditto to his right
+const bsFeet=t=>[(t[0]+.5)*26*BS_F,(t[1]+.95)*26*BS_F];
+const BS_P={bill:[5.2,4.4],mon:[7.9,4.6],mIn:[11.5,3.2]};
+// [HP, Atk, Def, Sp. Atk, Sp. Def, Speed]
+const BS_MON={mew:{n:['מיו','Mew'],s:[100,100,100,100,100,100],img:'s151',t:['psychic'],c:'#EF8FC0'},ditto:{n:['דיטו','Ditto'],s:[48,48,48,48,48,48],img:'s132',t:['normal'],c:'#9B7FD4'}};
+SC['g-mew']={bs:1,part:4,drop:['g-bst'],bar:'g-bst',name:['ביל','BILL'],label:['מיו בג׳ים: הסכום והצורה','Mew in the gym: the total and the shape'],
+  lines:s=>[['open',`שש מתוך שש: הכרנו את כל הסטטים! והמאמן האחרון של ${s} כבר מחכה ממש פה ליד, באחוזת הפוקימונים.`,`Six out of six: we've met every stat! And ${s}'s last trainer is waiting right next door, in the Pokémon Mansion.`],
+    ['mansion','באחוזה הזאת, ביומן ישן, נכתב בפעם הראשונה על פוקימון חדש שהתגלה בג׳ונגל. קראו לו מיו.','In that mansion, in an old journal, someone first wrote about a new Pokémon found in the jungle. They called it Mew.'],
+    ['mew','רגע… אתם רואים את מה שאני רואה?! זה מיו! כאן, בג׳ים של סינבאר!','Wait… do you see what I see?! It\'s Mew! Right here, in the Cinnabar Gym!'],
+    ['equal','מיו מיוחד מאוד: כל ששת הסטטים שלו שווים. 100 בכל אחד, 600 ביחד. משושה מושלם.','Mew is very special: all six of its stats are equal. 100 each, 600 in all. A perfect hexagon.'],
+    ['ditto','…רגע. זה לא מיו. זה דיטו! הוא רק התחפש. 48 בכל סטט, 288 ביחד.','…Hold on. That\'s not Mew. It\'s Ditto! It was only transformed. 48 in each stat, 288 in all.'],
+    ['glasses','בואו נרכיב את המשקפיים: דרכם רואים כמה כל סטט תופס מתוך הכול. ותראו: אותה צורה בדיוק. הסכום מספר כמה, הצורה מספרת מי.','Let\'s put on the glasses: through them you see how much of the whole each stat takes. And look: exactly the same shape. The total tells how much, the shape tells who.'],
+    ['types','וכשלשני פוקימונים יש אותה צורה, המנוע בודק מה עוד שונה ביניהם. קודם כול, הסוג: כאן, נורמאל מול סייקיק.','And when two Pokémon have the same shape, the engine checks what else is different. First, the type: here, Normal against Psychic.'],
+    ['rest','ואחר כך, דרך ההתפתחות והאפיון הנוסף, שעליהם נעבור בקורס האחרון שלנו. ממש עוד מעט!','And then, the evolution way and the extra trait, which we\'ll get to in our last course. Very soon!'],
+    ['exit',`לכו לאחוזה, המאמן של ${s} מחכה לכם שם. ואני אחכה לכם בווירידיאן!`,`Off to the Mansion, ${s}'s trainer is waiting for you there. And I'll wait for you in Viridian!`]]};
+SC_DROP['g-mew']=SC['g-mew'].drop;
+const BS_K=Object.fromEntries(SC['g-mew'].lines('').map((l,i)=>[l[0],i]));
+const BS_H=k=>{const K=BS_K;return k<K.mansion?ll('הלאה: אחוזת הפוקימונים','Next: the Pokémon Mansion'):k===K.mansion?ll('היומן באחוזה','The journal in the mansion'):k<=K.equal?ll('מיו: הכול שווה','Mew: all equal')
+  :k===K.ditto?ll('דיטו?!','Ditto?!'):k===K.glasses?ll('אותה צורה, גודל אחר','Same shape, another size'):k===K.types?ll('אותה צורה? בודקים את הסוג','Same shape? Check the type')
+  :k===K.rest?ll('ועוד שניים בקורס האחרון','And two more in the last course'):ll('הסכום מספר כמה, הצורה מספרת מי','The total tells how much, the shape tells who')};
+// what the panel shows at beat k: the two slots of the chart ([mon, dashed]), glasses on, the numbers of the newest, the types, the last course
+function bsState(k){const K=BS_K,g=k>=K.glasses;
+  const A=k<K.mew?null:['mew',k>=K.ditto?1:0],B=k>=K.ditto?['ditto',0]:null;
+  return {g,A,B,num:k>=K.equal&&!g?(B||A):null,chart:k>=K.equal,journal:k===K.mansion,types:k>=K.types,next:k>=K.rest}}
+// after the first click the scene plays by itself, like h-extra
+function bsAuto(run,b){const K=BS_K,B=scBeats('g-mew');if(b>=B.length-1)return;const n=B[b].t.length;
+  const min={[K.mew]:5000,[K.ditto]:5500,[K.glasses]:5000}[b]||0;
+  clearTimeout(S.bsAuto);S.bsAuto=setTimeout(()=>{if(S.sc?.run===run&&S.sc.b===b&&cur()?.id==='g-mew')scGo(1)},Math.max(min,n*15+n*55+1800))}
+function bsEnter(it,atEnd){const C=S.sc,n=scBeats(it.id).length;C.b=atEnd?n-1:0;S.mn=S.mn||{ph:'ask',sid:'',world:''};S.bsR=null;bsBuild(it,!atEnd);bsApply(C.b,!atEnd)}
+const BS_AX=[0,1,2,5,4,3],BS_AXN=[['HP','HP'],['התקפה','Attack'],['הגנה','Defense'],['מהירות','Speed'],['הגנה מיוחדת','Sp. Def'],['התקפה מיוחדת','Sp. Atk']];
+const BS_C=[230,212],BS_RR=168;
+// a stat's radius (0..1): plain numbers out of 160, or through the glasses, its share of the total out of 25%
+const bsRad=(s,g)=>{const t=s.reduce((a,b)=>a+b,0);return BS_AX.map(i=>g?Math.min(1,s[i]/t/.25):Math.min(1,s[i]/160))};
+const bsPt=(i,r)=>{const a=-Math.PI/2+i*Math.PI/3;return [BS_C[0]+Math.cos(a)*r*BS_RR,BS_C[1]+Math.sin(a)*r*BS_RR]};
+const bsPts=r=>r.map((v,i)=>bsPt(i,v).map(x=>x.toFixed(1)).join(',')).join(' ');
+function bsBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),bar=scSec(cf.bar)?.querySelector('div[style*="top:1022px"]')?.outerHTML||'',ml=EN?1920-60-MN_BW:60;
+  const grid=[.25,.5,.75,1].map(f=>`<polygon class="bsgr" points="${bsPts([f,f,f,f,f,f])}"/>`).join('')+[0,1,2,3,4,5].map(i=>{const[x,y]=bsPt(i,1);return `<line class="bsgr" x1="${BS_C[0]}" y1="${BS_C[1]}" x2="${x}" y2="${y}"/>`}).join('');
+  const axl=BS_AXN.map((n,i)=>{const[x,y]=bsPt(i,1.17);return `<text class="bsax" x="${x}" y="${y+6}" text-anchor="middle">${ll(...n)}</text>`}).join('');
+  const nums=[0,1,2,3,4,5].map(i=>`<text class="bsnum" id="bsn${i}" text-anchor="middle"></text>`).join('');
+  const nx=[['דרך ההתפתחות','The evolution way'],['האפיון הנוסף','The extra trait']].map(t=>`<i>🔒 ${ll(...t)}</i>`).join('');
+  const pan=`<p class="sceb" dir="ltr">BASE STAT TOTAL · SHAPE</p><h2 id="bsh2"></h2>
+    <div class="bsjr" id="bsjr"><b>${ll('יומן · אחוזת הפוקימונים','JOURNAL · POKéMON MANSION')}</b><p>${ll('5 ביולי. התגלה פוקימון חדש, עמוק בג׳ונגל. קראנו לו <i>מיו</i>.','July 5. A new Pokémon was found deep in the jungle. We named it <i>Mew</i>.')}</p></div>
+    <div class="bsch" id="bsch"><svg viewBox="0 0 460 420" class="bssvg">${grid}<polygon class="bspa" id="bspa" points=""/><polygon class="bspb" id="bspb" points=""/>${axl}${nums}</svg>
+      <div class="bsside"><div class="bsgl" id="bsgl">${rkGi(3)}<span>${ll('דרך המשקפיים: החלק של כל סטט מתוך הסכום','Through the glasses: each stat’s share of the total')}</span></div><div class="bslg" id="bslg"></div><div class="bsnx" id="bsnx"><b>${ll('בקורס האחרון','In the last course')}</b>${nx}</div></div></div>`;
+  cv.innerHTML=`<div class="st scst lsst mnst exst bsst" id="scst" dir="${EN?'ltr':'rtl'}">
+    <div class="lsmap mnmap" id="lsmap" style="left:${ml}px;top:44px;width:${MN_BW}px;height:${MN_BH}px;background:#000"><div id="mnw"></div><div class="lsname">${ll('הג׳ים של סינבאר','CINNABAR GYM')}</div></div>
+    <div class="lspan" id="lspan">${pan}</div><div class="scbar0" id="scbar0">${bar}</div>
+    <img class="sclect${fresh?' rise':''}" id="sclect" src="img/tr-bill.webp" alt="">
+    <div class="scbox${fresh?' rise':''}"><b class="scname">${ll(...cf.name)}</b><p class="sctx" id="sctx"></p><div class="scmini off" id="twmini"></div></div></div>`;
+  S.mn.world=''}
+function bsWorldHTML(){const G=TOWN.gym8,pl=mnPpl().slice(0,G.seats.length);S.mnN={};pl.forEach(({p,n})=>S.mnN['p:'+p.id]=n);const[,w,h]=MN_MAP.cgym,W=w*MN_Z,H=h*MN_Z;
+  return `<div class="lsin exin bsin" id="mnin" style="width:${W}px;height:${H}px"><img class="lsimg" src="${BS_IMG}" alt="" style="width:${W}px;height:${H}px">${['bill','mew','ditto'].map(k=>mnActorHTML(k)).join('')}${pl.map(({p})=>mnActorHTML('p:'+p.id,p.name)).join('')}</div>`}
+// Mew into Ditto: both as white silhouettes, swapping faster and faster, then Ditto and a flash (Transform)
+function bsMorph(a,b,at,run,cb){const live=()=>S.sc?.run===run&&cur()?.id==='g-mew',A=mnEl(a),B=mnEl(b);if(!A||!B)return;
+  mnPut(a,at,'d');mnPut(b,at,'d');A.classList.add('exwhite');B.classList.add('exwhite');B.style.visibility='hidden';
+  const T=[380,320,260,210,170,140,110,90,80,70,60,60];let i=0,on=0;sfx('sfx-teleport',.4);
+  const step=()=>{if(!live())return;if(i>=T.length){mnPut(a,null);A.style.visibility='';A.classList.remove('exwhite','exfly');B.style.visibility='';B.classList.remove('exwhite');mnFlash(at);sfx('sfx-tink',.6);cb&&cb();return}
+    on=1-on;A.style.visibility=on?'hidden':'';B.style.visibility=on?'':'hidden';S.bsTo=setTimeout(step,T[i++])};S.bsTo=setTimeout(step,400)}
+// the chart: both polygons move from where they are to beat k's shape
+function bsChart(k,anim){const st=bsState(k),pa=$('#bspa'),pb=$('#bspb');if(!pa)return;cancelAnimationFrame(S.bsRaf);
+  const want=[st.A,st.B].map(s=>s?bsRad(BS_MON[s[0]].s,st.g):[0,0,0,0,0,0]),from=S.bsR||[[0,0,0,0,0,0],[0,0,0,0,0,0]];
+  [[pa,st.A],[pb,st.B]].forEach(([p,s])=>{p.style.display=s?'':'none';if(s){p.style.setProperty('--c',BS_MON[s[0]].c);p.classList.toggle('dash',!!s[1])}});
+  const draw=R=>{pa.setAttribute('points',bsPts(R[0]));pb.setAttribute('points',bsPts(R[1]))};S.bsR=want;
+  if(!anim){draw(want)}else{const t0=performance.now(),D=1100;const f=t=>{const u=Math.min(1,(t-t0)/D),e=1-Math.pow(1-u,3);draw(want.map((w,j)=>w.map((v,i)=>from[j][i]+(v-from[j][i])*e)));if(u<1)S.bsRaf=requestAnimationFrame(f)};S.bsRaf=requestAnimationFrame(f)}
+  // the numbers of the newest one, outside its corners (not through the glasses)
+  const m=st.num&&BS_MON[st.num[0]],r=m&&bsRad(m.s,false);BS_AX.forEach((si,i)=>{const e=$('#bsn'+i);if(!m){e.textContent='';return}const[x,y]=bsPt(i,Math.max(.2,r[i])+.1);e.setAttribute('x',x);e.setAttribute('y',y+7);e.textContent=m.s[si]});
+  const tot=s=>s.reduce((a,b)=>a+b,0),pill=t=>`<i class="expl" style="--c:${TYPE_COL[t]}">${EN?t.toUpperCase():TYPE_HE[t]}</i>`;
+  $('#bslg').innerHTML=[st.A,st.B].filter(Boolean).map(([id,d])=>{const m=BS_MON[id];return `<div class="bsl${d?' dash':''}" style="--c:${m.c}"><img src="img/${m.img}.webp" alt=""><b>${ll(...m.n)}</b><div class="bsr"><span dir="ltr">Σ ${tot(m.s)}</span>${st.types?`<em>${m.t.map(pill).join('')}</em>`:''}</div></div>`}).join('');
+  const ch=$('#bsch');ch.classList.toggle('on',st.chart);ch.classList.toggle('gl',st.g);ch.classList.toggle('ty',st.types);ch.classList.toggle('nx',st.next);$('#bsjr').classList.toggle('on',st.journal)}
+// the stage in the state of beat k; into = k when stepping into it
+function bsStage(k,into,run){const K=BS_K,P=BS_P,G=TOWN.gym8,st=bsState(k),live=()=>S.sc?.run===run&&cur()?.id==='g-mew',inn=$('#mnin');if(!inn)return;
+  clearTimeout(S.bsTo);clearTimeout(S.bsTo2);inn.querySelectorAll('.mna').forEach(e=>{e.classList.remove('exwhite');e.style.visibility=''});inn.querySelectorAll('.mnpoof').forEach(e=>e.remove());
+  mnCam(BS_CAM,false);const gone=k===K.exit&&into!==k;mnPut('bill',gone?null:bsFeet(P.bill),'d');
+  const pl=mnPpl().slice(0,G.seats.length);pl.forEach(({p},i)=>mnPut('p:'+p.id,bsFeet(G.seats[i]),'u'));
+  // the PSP glasses on Bill (everyone else has their back to us), the floor turns gold
+  inn.classList.toggle('pspc',st.g);{const e=mnEl('bill');let gl=e?.querySelector('.rkpg');if(e&&st.g&&!gl)e.insertAdjacentHTML('beforeend',`<i class="rkpg">${rkGi(3)}</i>`);else if(!st.g)gl?.remove()}
+  const at=bsFeet(P.mon);mnPut('mew',k>=K.mew&&k<K.ditto?at:null,'d');mnEl('mew')?.classList.add('exfly');mnPut('ditto',k>=K.ditto&&!gone?at:null,'d');
+  if(into!==k)return;
+  if(k===K.mew){music('mus-fr-legend',{vol:.26});mnWalk('mew',[bsFeet(P.mIn),at],'d',38,()=>{if(live())cmtCry(151,.5)})}
+  else if(k===K.ditto){music(null);mnPut('ditto',null);bsMorph('mew','ditto',at,run,()=>{if(live())cmtCry(132,.5)})}
+  else if(k===K.glasses||k===K.types||k===K.rest)sfx('sfx-dex-page-added',.45);
+  // Bill waves goodbye and teleports to Viridian, Ditto hops after him
+  else if(k===K.exit)S.bsTo2=setTimeout(()=>{if(!live())return;const bp=bsFeet(P.bill);mnFlash(bp);sfx('sfx-teleport',.5);mnPut('bill',null);
+    S.bsTo2=setTimeout(()=>{if(!live())return;mnFlash(at);sfx('sfx-ball-poof',.4);mnPut('ditto',null)},700)},2600)}
+function bsApply(b,anim){const C=S.sc,B=scBeats(C.id);++C.run;clearInterval(S.scT);C.typing=C.fly=0;const st=$('#scst');if(!st)return;
+  const run=C.run,into=anim?b:-1;st.dataset.k=b;
+  if(S.mn.world!=='cgym'||!$('#mnin')){S.mn.world='cgym';$('#mnw').innerHTML=bsWorldHTML()}
+  bsStage(b,into,run);$('#bsh2').textContent=BS_H(b);
+  // the chart waits for Ditto's transform before it changes
+  clearTimeout(S.bsCh);if(into===BS_K.ditto){S.bsCh=setTimeout(()=>{if(S.sc?.run===run)bsChart(b,true)},2300)}else bsChart(b,anim);
+  scType(B[b].t,anim);clearTimeout(S.bsAuto);if(anim)bsAuto(run,b)}
 // ---------- course 1: the friends' trainer cards. One click per person: their big sprite, name and how they know the subject, half a minute each; done cards line up below ----------
 function ofrList(){return gamePlayers().filter(p=>p.role!=='self'&&!isPresenter(p))}
 function ofrEnter(){S.ofr=S.ofr&&S.ofr.eve===S.state?.eve?S.ofr:{i:-1,eve:S.state?.eve};S.ofr.on=null;ofrPaint()}
