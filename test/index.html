@@ -683,8 +683,9 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webki
 @keyframes sjr{to{transform:rotate(360deg)}}
 .pkpic.sjpic .sjav{position:absolute;left:2%;bottom:0;height:92%;width:auto;max-width:60%;object-fit:contain;object-position:left bottom;filter:drop-shadow(0 .3em .4em rgba(0,0,0,.35))}
 .pkpic.sjpic .sjmon{position:absolute;right:0;bottom:4%;width:50%;height:auto;image-rendering:pixelated;filter:drop-shadow(0 .3em .4em rgba(0,0,0,.35))}
-#albfab{direction:ltr;position:fixed;top:10px;inset-inline-end:10px;z-index:880;display:flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;border-radius:14px;border:2px solid var(--gold);background:rgba(22,26,46,.94);color:var(--cream);font:700 18px var(--body);box-shadow:0 4px 14px rgba(0,0,0,.45)}
-#albfab img{height:30px;width:auto;display:block}#albfab i{font-style:normal;color:#9ff;font-size:15px}
+#albfab{direction:ltr;position:fixed;top:8px;inset-inline-end:8px;z-index:880;display:flex;align-items:center;gap:5px;padding:4px 9px 4px 6px;border-radius:12px;font-size:15px!important;border:2px solid var(--gold);background:rgba(22,26,46,.94);color:var(--cream);font:700 18px var(--body);box-shadow:0 4px 14px rgba(0,0,0,.45)}
+#albfab img{height:22px;width:auto;display:block}#albfab i{font-style:normal;color:#9ff;font-size:13px}#albfab u{text-decoration:none;font-size:15px;line-height:1;opacity:.85}#albfab .mfd{width:8px;height:8px;border-radius:50%;background:#F2C94C;margin-inline-start:-2px}
+#meov{position:fixed;inset:0;z-index:2100;background:rgba(10,12,24,.85);display:flex;align-items:flex-start;justify-content:center;padding:60px 20px 20px}#meov .card{width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px}#meov .btn{text-align:start}#meov h2{margin:0 0 4px}
 #albfab.bump{animation:albbump .5s cubic-bezier(.3,1.6,.5,1)}@keyframes albbump{40%{transform:scale(1.35)}}
 .albnew{position:fixed;inset:0;z-index:2200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(10,12,24,.82);animation:alcin .25s both}
 .albnew.clear{background:transparent}.albnew.out{background:transparent;transition:background .4s}
@@ -2235,7 +2236,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1795917439';
+const BUILDV='1795935660';
 // background music: one track at a time, crossfaded
 const BGM={cur:null,a:null},MUS_OGG=new Set(['mus-route29','mus-cycling','mus-surfing','mus-lab','mus-wild','mus-trainer']);
 function fadeAudio(a,to,ms,done){if(!a)return;clearInterval(a._f);const from=a.volume,t0=performance.now();a._f=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k>=1){clearInterval(a._f);done&&done()}},40)}
@@ -2792,7 +2793,7 @@ function render(){
   if(!S.remoteMode&&S.intro?.live&&S.me&&person(S.me))app.querySelector('.col').insertAdjacentHTML('beforeend',`<button class="btn ghost small" data-act="switch" style="margin-top:10px">${ll(`לא ${esc(person(S.me).name)}? החלפת שם`,`Not ${esc(person(S.me).name)}? Switch name`)}</button>`);
   if(randLeft())app.querySelector('.col').insertAdjacentHTML('afterbegin',`<button class="btn ghost small" data-act="randfill" style="margin-bottom:10px;border-style:dashed">${ll(`🎲 ניסוי: לענות בשבילי באקראי (${randLeft()})`,`🎲 Rehearsal: answer for me at random (${randLeft()})`)}</button>`);
   if(!S.remoteMode&&S.state&&person(S.me)&&!person(S.me).remote&&!(S.intro?.live)&&/^(tr|b|r)\d$/.test(S.deck?.seg||''))app.insertAdjacentHTML('beforeend',`<button class="saybtn" data-act="say">💬</button>`);
-  if(!S.remoteMode&&S.state&&S.deck?.t0&&!(S.intro?.live)&&!isPresenter(person(S.me))&&person(S.me)?.role==='self')app.insertAdjacentHTML('beforeend',`<div class="rcmini tonly"><span class="rmn"></span><span class="rml"></span><b class="rmt" style="font:400 15px var(--pixel)"></b></div>`);
+  if(!S.remoteMode&&S.state&&S.deck?.t0&&!(S.intro?.live)&&!isPresenter(person(S.me))&&person(S.me)?.role==='self'&&/^tr\d$/.test(S.deck?.seg||'')&&!app.querySelector('.eritime'))app.insertAdjacentHTML('beforeend',`<div class="rcmini tonly"><span class="rmn"></span><span class="rml"></span><b class="rmt" style="font:400 15px var(--pixel)"></b></div>`);
   if(!S.remoteMode&&S.state&&!app.querySelector('.rcbig')&&isPresenter(person(S.me))&&!(S.intro?.live))app.insertAdjacentHTML('beforeend',`<div class="rcmini"><button data-act="ctlprev">▶</button><span class="rcl"></span><b class="rmt" style="font:400 13px var(--pixel)"></b><button data-act="ctlnext">◀</button></div>`);
   bindPhone();deckLabels();clearInterval(S.qnT);if(app.querySelector('.qnext')){const t=()=>app.querySelectorAll('.qnext').forEach(e=>{const l=Math.max(0,Math.ceil((+e.dataset.next-Date.now())/1000));e.textContent=EN?(S.quiz?.n>=3?'Reveal':'Next character')+' in '+l+' s':(S.quiz?.n>=3?'חשיפה':'הדמות הבאה')+' בעוד '+l+' שניות'});t();S.qnT=setInterval(t,500)}
   clearInterval(S.geT);if(app.querySelector('.gend')){const t=()=>app.querySelectorAll('.gend').forEach(e=>{const l=Math.max(0,Math.ceil((+e.dataset.end-Date.now())/1000));e.textContent=ll(`נשארו ${l} שניות`,`${l} s left`)});t();S.geT=setInterval(t,500)}
@@ -5584,9 +5585,7 @@ function rdLive(C,me,mine){let el=document.getElementById('rdlive');document.bod
   const pos=String(at)+(C.said?'s':'');if(el.dataset.cur!==pos){el.dataset.cur=pos;el.querySelectorAll('.rdll').forEach((p,i)=>{p.classList.toggle('cur',i===at&&C.said);p.classList.toggle('past',i<at)});
     const cur=el.querySelectorAll('.rdll')[Math.max(0,at)],box=el.querySelector('.rdlb');if(cur&&box&&!S.rdMin)box.scrollTo({top:Math.max(0,cur.offsetTop-box.offsetTop-box.clientHeight*.3),behavior:el.dataset.seen?'smooth':'auto'});el.dataset.seen='1'}}
 // the 🎭 button beside the album, and the script page
-function rdFab(){const me=S.me&&person(S.me);let b=document.getElementById('rdfab');const n=rdOn(me)&&!S.intro?.live&&S.setupLoaded?rdMine(me.id).length:0;
-  if(!n){b?.remove();return}if(!b){b=document.createElement('button');b.id='rdfab';b.onclick=rdOpen;b.setAttribute('aria-label',ll('התסריט שלי','My script'));document.body.appendChild(b)}
-  const h=`🎭 <span>${ll('התסריט שלי','My script')}</span>`;if(b.innerHTML!==h)b.innerHTML=h}
+function rdFab(){const me=S.me&&person(S.me);S.rdN=rdOn(me)&&!S.intro?.live&&S.setupLoaded?rdMine(me.id).length:0;meFab()}
 const RD_PART={a:['בספארי','At the Safari'],g:['בספארי','At the Safari'],v:['בספארי','At the Safari'],b:['בקזינו של סלדון','At the Celadon casino'],c:['בקזינו של סלדון','At the Celadon casino'],w:['בקזינו של סלדון','At the Celadon casino'],d:['בהר הירח','At Mt. Moon'],m:['בהר הירח','At Mt. Moon'],x:['בהר הירח','At Mt. Moon']};
 function rdPartOf(l){if(l.sc==='rk-4')return RD_PART[l.k[0]]||null;if(l.sc==='ep-2')return l.k[0]==='w'?['בחלוקת המשקל','The weights']:['בשאלון','The questionnaire'];return null}
 function rdWhen(l,L){const p=rdPartOf(l),g=L.filter(x=>x.said&&String(rdPartOf(x))===String(p)),i=g.indexOf(l),f=i/Math.max(1,g.length-1),
@@ -7283,9 +7282,16 @@ function albMine(){const M=albModel();if(!M||!S.me)return null;const have=albHas
   const n=M.worlds.reduce((s,x)=>s+albAll(x).filter(i=>have.has(i)).length,0)+(subj?1:0);
   return {M,have,done,subj,n,tot:M.n+1,holos:done.filter(w=>M.worlds.find(x=>x.w===w)?.holo).length}}
 function albWho(){const me=person(S.me);return !isScreen()&&!S.remoteMode&&!!me&&!isPresenter(me)&&!me.remote}
-function albFab(A){let b=document.getElementById('albfab');if(!A||S.intro?.live){b?.remove();return}
-  if(!b){b=document.createElement('button');b.id='albfab';b.onclick=albOpen;b.setAttribute('aria-label',ll('אלבום הקלפים','Card album'));document.body.appendChild(b)}
-  const h=`<img src="img/card-back.webp" alt=""><b>${A.n}</b>${A.holos?`<i>✦${A.holos}</i>`:''}`;if(b.innerHTML!==h)b.innerHTML=h}
+function albFab(A){S.albA=A||null;meFab()}
+// round 114d: the album count and "my script" were two floating buttons that covered headings; now one small corner button opens a menu
+function meFab(){let b=document.getElementById('albfab');const me=S.me&&person(S.me),A=S.albA;
+  if(!me||S.remoteMode||S.intro?.live||!S.setupLoaded||isScreen()){b?.remove();document.getElementById('meov')?.remove();return}
+  if(!b){b=document.createElement('button');b.id='albfab';b.onclick=meMenu;b.setAttribute('aria-label',ll('תפריט','Menu'));document.body.appendChild(b)}
+  const h=(A?`<img src="img/card-back.webp" alt=""><b>${A.n}</b>${A.holos?`<i>✦${A.holos}</i>`:''}`:'')+`<u>☰</u>${S.rdN?'<span class="mfd"></span>':''}`;if(b.innerHTML!==h)b.innerHTML=h}
+function meMenu(){const me=S.me&&person(S.me);if(!me)return;document.getElementById('meov')?.remove();const A=S.albA,ov=document.createElement('div');ov.id='meov';ov.dir=EN?'ltr':'rtl';
+  ov.innerHTML=`<div class="card"><h2>${esc(me.name)}</h2>${A?`<button class="btn" data-me="alb">🃏 ${ll('אלבום הקלפים','Card album')} · ${A.n}${A.holos?' ✦'+A.holos:''}</button>`:''}${S.rdN?`<button class="btn" data-me="rd">🎭 ${ll('התסריט שלי','My script')} · ${S.rdN} ${ll('משפטים','lines')}</button>`:''}
+    <button class="btn ghost" data-me="sw">🔄 ${ll(`לא ${esc(me.name)}? החלפת שם`,`Not ${esc(me.name)}? Switch name`)}</button><button class="btn ghost" data-me="x">${ll('סגירה','Close')}</button></div>`;
+  ov.onclick=e=>{const k=e.target.closest('[data-me]')?.dataset.me;if(!k&&e.target!==ov)return;ov.remove();if(k==='alb')albOpen();else if(k==='rd')rdOpen();else if(k==='sw')selMenu()};document.body.appendChild(ov)}
 function albTick(){if(!albWho()){albFab(null);return}if(S.albEve!==S.state?.eve){S.albEve=S.state?.eve;S.albQ=[]}try{albTrades()}catch(e){console.error(e)}const A=albMine();albFab(A);if(!A||!S.stageLoaded)return;
   const k='psp-alb-'+ROOM.code+'-'+(S.state?.eve||'')+'-'+S.me,raw=RAWSTORE.get(k),cards=[...A.have].filter(i=>A.M.worlds.some(x=>albAll(x).includes(i)));
   const cur=[...cards,...A.done.map(w=>'C:'+w),...(A.subj?['_subj']:[])];
