@@ -956,7 +956,8 @@ html:not(.en) .ctrhint,html:not(.en) .facts,html:not(.en) .lgbreak{direction:rtl
 .gbscr.mirm{padding:0;flex:none;min-height:0;aspect-ratio:10/9;overflow:hidden;justify-content:flex-start}
 .mir{position:relative;width:100%;height:100%;overflow:hidden;background:#000;border-radius:0 0 30px 0}
 .mirw{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .45s linear,width .45s linear,height .45s linear}
-.mira{position:absolute;image-rendering:pixelated;background-repeat:no-repeat;transition:left .42s linear,top .42s linear,width .42s linear,height .42s linear,opacity .3s}
+/* round 114e: width/height don't glide: a sprite's box growing over a sheet shown at its new size showed the neighbouring frames (a row of little Chandlers) */
+.mira{position:absolute;image-rendering:pixelated;background-repeat:no-repeat;transition:left .42s linear,top .42s linear,opacity .3s}img.mira{transition:left .42s linear,top .42s linear,width .42s linear,height .42s linear,opacity .3s}
 img.mira{max-width:none}
 .mirt{display:grid;place-items:center;background:#fff;color:#22263A;border:2px solid #22263A;border-radius:8px;font-weight:800;line-height:1.1;text-align:center;overflow:hidden;padding:0 2px;box-sizing:border-box}
 .mirnm{position:absolute;left:0;right:0;bottom:0;background:rgba(22,26,46,.78);color:#F2C94C;font:700 12px var(--body);text-align:center;padding:3px 0;z-index:5}.mirnm:empty{display:none}
@@ -2236,7 +2237,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1795935660';
+const BUILDV='1795936650';
 // background music: one track at a time, crossfaded
 const BGM={cur:null,a:null},MUS_OGG=new Set(['mus-route29','mus-cycling','mus-surfing','mus-lab','mus-wild','mus-trainer']);
 function fadeAudio(a,to,ms,done){if(!a)return;clearInterval(a._f);const from=a.volume,t0=performance.now();a._f=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k>=1){clearInterval(a._f);done&&done()}},40)}
@@ -3259,14 +3260,15 @@ const MIR_ROOTS=['.lgp','#lkcam','.lsmap','.ofgym','#scmap','#scgym','#twgbox','
 function mirRoot(){for(const q of MIR_ROOTS){const e=document.querySelector(q);if(!e)continue;const r=e.getBoundingClientRect(),cs=getComputedStyle(e);if(r.width>40&&r.height>40&&+cs.opacity>.05&&cs.visibility!=='hidden'&&!e.classList.contains('off')&&!e.classList.contains('gone'))return e}return null}
 const MIR_IMG={};function mirNat(u){let im=MIR_IMG[u];if(!im){im=MIR_IMG[u]=new Image();im.src=u}return im.naturalWidth?[im.naturalWidth,im.naturalHeight]:null}
 function mirRel(u){u=String(u||'');const b=location.href.replace(/[#?].*$/,'').replace(/[^/]*$/,'');return u.startsWith(b)?u.slice(b.length):u}
-function mirSnap(){const root=mirRoot();if(!root)return '';const R=root.getBoundingClientRect(),W=R.width,f=v=>Math.round(v/W*10000)/10000,A=[],opC=new Map();
+function mirSnap(){const root=mirRoot();if(!root)return '';const R=root.getBoundingClientRect(),W=R.width,f=v=>Math.round(v/W*10000)/10000,A=[],opC=new Map(),seen={};
+  const K=(el,pid,x)=>{const b=(pid?pid:'e')+'/'+(el.id||String(el.className||el.tagName).split(' ')[0])+'/'+String(x||'').slice(-48),n=seen[b]=(seen[b]||0)+1;return n>1?b+'#'+n:b};
   const opOf=el=>{if(el===root||!el)return 1;if(opC.has(el))return opC.get(el);const v=(+getComputedStyle(el).opacity)*opOf(el.parentElement);opC.set(el,v);return v};
   const zOf=el=>{for(let e=el;e&&e!==root;e=e.parentElement){const z=getComputedStyle(e).zIndex;if(z!=='auto')return +z||0}return 0};
   [...root.querySelectorAll('*')].forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.width<1||r.height<1||r.right<R.left||r.left>R.right||r.bottom<R.top||r.top>R.bottom)return;
     const cs=getComputedStyle(el);if(cs.visibility==='hidden'||cs.display==='none')return;const op=opOf(el);if(op<.05)return;
-    const pid=el.closest('[data-p]')?.dataset.p,key=pid?pid+'/'+(String(el.className||el.tagName).split(' ')[0]):'n'+i,box=[f(r.left-R.left),f(r.top-R.top),f(r.width),f(r.height)],z=zOf(el),o=Math.round(op*100)/100;
-    if(el.matches(MIR_TXT)){const t=(el.textContent||'').trim().slice(0,60);if(t)A.push({k:key,t:'t',b:box,z,o,x:t});return}
-    if(el.tagName==='IMG'){const u=el.getAttribute('src')||'';if(!u||(u.startsWith('data:')&&u.length>400)||!el.naturalWidth)return;A.push({k:key,t:'i',b:box,z,o,u:mirRel(u)});return}
+    const pid=el.closest('[data-p]')?.dataset.p,box=[f(r.left-R.left),f(r.top-R.top),f(r.width),f(r.height)],z=zOf(el),o=Math.round(op*100)/100;
+    if(el.matches(MIR_TXT)){const t=(el.textContent||'').trim().slice(0,60);if(t)A.push({k:K(el,pid,'t'),t:'t',b:box,z,o,x:t});return}
+    if(el.tagName==='IMG'){const u=el.getAttribute('src')||'';if(!u||(u.startsWith('data:')&&u.length>400)||!el.naturalWidth)return;A.push({k:K(el,pid,u),t:'i',b:box,z,o,u:mirRel(u)});return}
     const bi=cs.backgroundImage;if(!bi||bi==='none'||!/^url\(/.test(bi))return;const u=bi.slice(4,-1).replace(/^["']|["']$/g,'');if(u.startsWith('data:')&&u.length>400)return;
     const ow=el.offsetWidth||r.width,oh=el.offsetHeight||r.height,sx=r.width/ow,sy=r.height/oh,nat=mirNat(u);const[bw,bh]=(cs.backgroundSize||'auto').split(' ');
     const px=v=>/px$/.test(v||'')?parseFloat(v):null;let BW=px(bw),BH=px(bh??'auto');
@@ -3275,7 +3277,7 @@ function mirSnap(){const root=mirRoot();if(!root)return '';const R=root.getBound
       else{if(!nat)return;if(BW==null&&BH==null){BW=nat[0];BH=nat[1]}else if(BW==null)BW=BH*nat[0]/nat[1];else BH=BW*nat[1]/nat[0]}}
     const[pxs,pys]=(cs.backgroundPosition||'0px 0px').split(' '),pp=(v,free)=>/%$/.test(v||'')?free*parseFloat(v)/100:(parseFloat(v)||0);
     const fl=/^matrix\(-/.test(cs.transform)?1:0;
-    A.push({k:key,t:'b',b:box,z,o,u:mirRel(u),s:[f(BW*sx),f(BH*sy)],p:[f(pp(pxs,ow-BW)*sx),f(pp(pys,oh-BH)*sy)],fl})});
+    A.push({k:K(el,pid,u),t:'b',b:box,z,o,u:mirRel(u),s:[f(BW*sx),f(BH*sy)],p:[f(pp(pxs,ow-BW)*sx),f(pp(pys,oh-BH)*sy)],fl})});
   A.forEach((a,i)=>a.n=i);A.sort((a,b)=>a.z-b.z||a.n-b.n);A.forEach(a=>{delete a.n;if(!a.z)delete a.z;if(a.o===1)delete a.o;if(!a.fl)delete a.fl});
   const nm=root.querySelector('.twmn,.twname')?.textContent||'';return JSON.stringify({h:f(R.height),nm:nm.slice(0,40),a:A})}
 function mirPub(){if(!isScreen()||!S.db||ROOM.legacy||!twOn()||!S.screenOn)return;const it=cur();if(!it||it.kind==='town'||/^x-break-/.test(it.id))return;
@@ -3299,7 +3301,7 @@ function mirPaint(){const box=$('#mir'),w=$('#mirw');if(!box||!w||!S.mir?.v)retu
     else if(a.t==='b'){const u=`url("${a.u}")`;if(e.style.backgroundImage!==u)e.style.backgroundImage=u;e.style.backgroundSize=`${a.s[0]*sc}px ${a.s[1]*sc}px`;e.style.backgroundPosition=`${a.p[0]*sc}px ${a.p[1]*sc}px`;e.style.transform=a.fl?'scaleX(-1)':''}
     else{e.textContent=a.x;e.style.fontSize=Math.max(9,bh*.55)+'px'}
     keep.push(e)});
-  old.forEach(e=>e.remove());keep.forEach((e,i)=>{if(w.children[i]!==e)w.insertBefore(e,w.children[i]||null)});
+  const ks=new Set(keep);[...w.children].forEach(e=>{if(!ks.has(e))e.remove()});keep.forEach((e,i)=>{if(w.children[i]!==e)w.insertBefore(e,w.children[i]||null)});
   requestAnimationFrame(()=>requestAnimationFrame(()=>{w.style.transition='';keep.forEach(e=>{if(e.style.transition==='none')e.style.transition=''})}))}
 // round 96: the phone's default screen is the frame story: the gym inside the Game Boy, everyone seated, you marked
 function mmOk(){const m=S.deck?.mm;return !ROOM.legacy&&!!m&&!!TOWN[TOWN.gymOf?.[m.t]]}
@@ -7285,7 +7287,7 @@ function albWho(){const me=person(S.me);return !isScreen()&&!S.remoteMode&&!!me&
 function albFab(A){S.albA=A||null;meFab()}
 // round 114d: the album count and "my script" were two floating buttons that covered headings; now one small corner button opens a menu
 function meFab(){let b=document.getElementById('albfab');const me=S.me&&person(S.me),A=S.albA;
-  if(!me||S.remoteMode||S.intro?.live||!S.setupLoaded||isScreen()){b?.remove();document.getElementById('meov')?.remove();return}
+  if(!me||S.remoteMode||isPresenter(me)||S.intro?.live||!S.setupLoaded||isScreen()){b?.remove();document.getElementById('meov')?.remove();return}
   if(!b){b=document.createElement('button');b.id='albfab';b.onclick=meMenu;b.setAttribute('aria-label',ll('תפריט','Menu'));document.body.appendChild(b)}
   const h=(A?`<img src="img/card-back.webp" alt=""><b>${A.n}</b>${A.holos?`<i>✦${A.holos}</i>`:''}`:'')+`<u>☰</u>${S.rdN?'<span class="mfd"></span>':''}`;if(b.innerHTML!==h)b.innerHTML=h}
 function meMenu(){const me=S.me&&person(S.me);if(!me)return;document.getElementById('meov')?.remove();const A=S.albA,ov=document.createElement('div');ov.id='meov';ov.dir=EN?'ltr':'rtl';
