@@ -6178,7 +6178,7 @@ function exApply(b,anim){const C=S.sc,B=scBeats(C.id);++C.run;clearInterval(S.sc
 // teleport away). Round 113b (Eyal): Seviper/Rayquaza and the legendaries line dropped.
 // Reuses the Mt. Moon actors (mnActorHTML/mnPut/mnWalk/mnCam on #mnin, world 'cgym'). Sprites: python app/mew_build.py.
 const BS_F=.625,BS_IMG='img/tw-gym8.webp',BS_CAM=[8,0,178,150];
-MN_MAP.cgym=[BS_IMG,1000*BS_F,727*BS_F];
+MN_MAP.bgym=[BS_IMG,1000*BS_F,727*BS_F];
 Object.assign(MN_SPR,{mew:['img/bs-mew.png',42,48,4,4,2,[0,1,2,3]],ditto:['img/bs-ditto.png',34,28,4,4,2,[0,1,2,3]]});
 Object.assign(MN_SC,{mew:.62,ditto:.46});
 // gym tiles (26 px in the picture, BS_F smaller here): Bill on the leader's rug, Mew/Ditto to his right
@@ -6231,7 +6231,7 @@ function bsBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),bar=scSec(cf.bar)?.que
     <img class="sclect${fresh?' rise':''}" id="sclect" src="img/tr-bill.webp" alt="">
     <div class="scbox${fresh?' rise':''}"><b class="scname">${ll(...cf.name)}</b><p class="sctx" id="sctx"></p><div class="scmini off" id="twmini"></div></div></div>`;
   S.mn.world=''}
-function bsWorldHTML(){const G=TOWN.gym8,pl=mnPpl().slice(0,G.seats.length);S.mnN={};pl.forEach(({p,n})=>S.mnN['p:'+p.id]=n);const[,w,h]=MN_MAP.cgym,W=w*MN_Z,H=h*MN_Z;
+function bsWorldHTML(){const G=TOWN.gym8,pl=mnPpl().slice(0,G.seats.length);S.mnN={};pl.forEach(({p,n})=>S.mnN['p:'+p.id]=n);const[,w,h]=MN_MAP.bgym,W=w*MN_Z,H=h*MN_Z;
   return `<div class="lsin exin bsin" id="mnin" style="width:${W}px;height:${H}px"><img class="lsimg" src="${BS_IMG}" alt="" style="width:${W}px;height:${H}px">${['bill','mew','ditto'].map(k=>mnActorHTML(k)).join('')}${pl.map(({p})=>mnActorHTML('p:'+p.id,p.name)).join('')}</div>`}
 // Mew into Ditto: both as white silhouettes, swapping faster and faster, then Ditto and a flash (Transform)
 function bsMorph(a,b,at,run,cb){const live=()=>S.sc?.run===run&&cur()?.id==='g-mew',A=mnEl(a),B=mnEl(b);if(!A||!B)return;
@@ -6267,7 +6267,7 @@ function bsStage(k,into,run){const K=BS_K,P=BS_P,G=TOWN.gym8,st=bsState(k),live=
     S.bsTo2=setTimeout(()=>{if(!live())return;mnFlash(at);sfx('sfx-ball-poof',.4);mnPut('ditto',null)},700)},2600)}
 function bsApply(b,anim){const C=S.sc,B=scBeats(C.id);++C.run;clearInterval(S.scT);C.typing=C.fly=0;const st=$('#scst');if(!st)return;
   const run=C.run,into=anim?b:-1;st.dataset.k=b;
-  if(S.mn.world!=='cgym'||!$('#mnin')){S.mn.world='cgym';$('#mnw').innerHTML=bsWorldHTML()}
+  if(S.mn.world!=='bgym'||!$('#mnin')){S.mn.world='bgym';$('#mnw').innerHTML=bsWorldHTML()}
   bsStage(b,into,run);$('#bsh2').textContent=BS_H(b);
   // the chart waits for Ditto's transform before it changes
   clearTimeout(S.bsCh);if(into===BS_K.ditto){S.bsCh=setTimeout(()=>{if(S.sc?.run===run)bsChart(b,true)},2300)}else bsChart(b,anim);
