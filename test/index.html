@@ -659,7 +659,9 @@ body:has(.gbcol){background:#C8C4BC;background-image:none}
 .gbscr{flex:1 1 auto;min-height:38vh;justify-content:center;background:var(--night);border:12px solid #4E5263;border-radius:12px 12px 42px 12px;padding:14px 14px 18px;box-shadow:0 2px 0 #3B3E4C,inset 0 0 0 2px #2B2F44;position:relative;display:flex;flex-direction:column;gap:10px}
 .gbscr::before{content:'';position:absolute;left:-8px;top:46%;width:7px;height:7px;border-radius:50%;background:#E0393E;box-shadow:0 0 6px #ff4b4b}
 /* phones: a press that drags a little must never select text (it froze the other buttons until the selection was cleared) */
-body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}.gb,.gb *{touch-action:none}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+/* round 115: iPhone zooms into any text box under 16 px */
+input,textarea,select{font-size:max(16px,1em)}.gb,.gb *{touch-action:none}
 .gbcol>.gb{margin-top:14px;flex:none;max-width:none;background:transparent;box-shadow:none;border-radius:0;padding-bottom:max(24px,env(safe-area-inset-bottom))}
 /* round 93: trading cards */
 .albtrb{margin:0 0 10px}
@@ -1151,7 +1153,9 @@ body:has(.intronudge) #introfab{display:none}
 .lsarc.on,.lspop.on,.lsrk.on,.lstwo.on{display:flex;animation:scriin .5s cubic-bezier(.2,.8,.3,1)}
 .lsdid.on{display:block}
 .lsarc{align-items:center;gap:20px;background:#161A2E;border-radius:18px;padding:14px 22px}
-.lsarc img{height:140px;width:auto;flex:none}
+.lsarc img{height:120px;width:auto;flex:none}
+/* round 115: Popper's card fits inside the panel under Arceus */
+.lspop.on{margin-top:2px}.lsarc.on~.lspop.on img{height:84px}.lspop{padding:6px 16px}.lspop p{font-size:21px}
 .lsarc em{display:block;font-style:normal;font-weight:700;font-size:22px;color:#F2C94C;text-align:start}
 .lsarc p{margin:4px 0;font:400 32px/1.2 var(--display);color:#F6F1E7;text-align:start}
 .lsarc small{display:block;font-size:21px;color:#C9CCE0;text-align:start}
@@ -1887,6 +1891,14 @@ body:has(.intronudge) #introfab{display:none}
 .cpst .scgif{display:none;flex:none;height:170px;max-width:290px;object-fit:cover;border-radius:10px;border:4px solid #2A2E45}
 .cpst.rkgifon .scgif{display:block;animation:rkpop .45s cubic-bezier(.3,1.5,.5,1)}
 .cpst .lsmap.cpmap{background:#1a1d2e}
+#cppz{position:absolute;inset:0;z-index:60;pointer-events:none;display:none}#cppz.on,#cppz.play{display:block}
+#cppz b{position:absolute;left:24px;top:20px;color:#fff;font:400 34px/1 var(--pixel,monospace);letter-spacing:2px;text-shadow:3px 3px 0 #000;direction:ltr;background:rgba(0,0,0,.55);padding:10px 16px 8px;border-radius:8px}
+#cppz.on{background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 2px,transparent 2px 5px)}
+#cppz.on i{position:absolute;left:0;right:0;height:26px;top:70%;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.16),rgba(255,255,255,0));animation:cppztr 3.2s linear infinite}@keyframes cppztr{from{top:-30px}to{top:100%}}
+#cppz.on b{animation:cppzbl 1.2s steps(1) infinite}@keyframes cppzbl{50%{opacity:.55}}
+#cppz.play b{animation:rdfade .2s}
+.cpmap.cppaused>*:not(#cppz){filter:grayscale(.85) brightness(.74) contrast(1.05)}.cpmap>*:not(#cppz){transition:filter .25s}
+.cpmap.cppaused #mnw *{animation-play-state:paused!important}
 .cpcafe .lsimg,.cpgym .lsimg,.cptop,.cpcup,.cptray{image-rendering:pixelated}
 .cptop{position:absolute;pointer-events:none}
 .cpscr{position:absolute;left:12px;top:14px;width:30px;height:24px;background:#1d2b2a;opacity:0}
@@ -1905,10 +1917,14 @@ body:has(.intronudge) #introfab{display:none}
 .cprun{position:absolute;inset:0;pointer-events:none}
 .cpr{position:absolute;width:0;height:0}
 .cpr i{position:absolute;left:-64px;top:-156px;width:128px;height:168px;background-size:384px 840px;background-repeat:no-repeat;image-rendering:pixelated}
-.cpttl{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:48px;opacity:0;transition:opacity .8s}
+.cpttl{position:absolute;inset:0;background:#000;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:48px;opacity:0;transition:opacity .8s}
 .cpop.ttl .cpttl{opacity:1}
 .cpttl{z-index:10}
-.cpttl img{width:620px;image-rendering:pixelated}
+/* round 115: New York behind the title card, the camera pans across it like the show's bumpers */
+.cpny{position:absolute;left:0;top:50%;width:2304px;height:1286px;margin-top:-643px;background:url(img/cp-ny.webp) center/cover;z-index:-1}.cpny::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.55),rgba(0,0,0,.15) 70%)}
+.cpop.ttl .cpny{animation:cpnypan 5.6s ease-in-out forwards}@keyframes cpnypan{from{transform:translateX(0)}to{transform:translateX(-384px)}}
+.cpttl{isolation:isolate}.cpttl h1{text-shadow:0 4px 0 #000,0 0 24px rgba(0,0,0,.8)}
+.cpttl img{width:620px;image-rendering:pixelated;filter:drop-shadow(0 6px 10px rgba(0,0,0,.7))}
 .cpttl h1{color:#fff;font:400 66px/1.3 var(--display);text-align:center;max-width:1500px;margin:0}
 .mna[data-k^="cp"] .lsbub{top:-74px}
 .mna[data-k="cpsq"] .lsbub{top:-40px}
@@ -2237,7 +2253,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1795936650';
+const BUILDV='1795972328';
 // background music: one track at a time, crossfaded
 const BGM={cur:null,a:null},MUS_OGG=new Set(['mus-route29','mus-cycling','mus-surfing','mus-lab','mus-wild','mus-trainer']);
 function fadeAudio(a,to,ms,done){if(!a)return;clearInterval(a._f);const from=a.volume,t0=performance.now();a._f=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k>=1){clearInterval(a._f);done&&done()}},40)}
@@ -2245,7 +2261,7 @@ function music(name,o={}){
   clearTimeout(BGM.ht);if(BGM.cur==='mus-wild'&&name!=='mus-wild'&&Date.now()<(BGM.holdTo||0)){BGM.ht=setTimeout(()=>music(name,o),BGM.holdTo-Date.now());return} // round 96: the wild-questions sound plays 3 s longer before the round's music
   if(name&&BGM.cur===name){if(BGM.a&&BGM.a.paused&&!BGM.a.ended)BGM.a.play().catch(()=>{});if(BGM.a&&o.vol!=null)fadeAudio(BGM.a,o.vol,700);return}
   const old=BGM.a;if(old)fadeAudio(old,0,old.loop?900:3500,()=>old.pause());BGM.cur=name||null;BGM.list=o.list||null;BGM.a=null;clearTimeout(BGM.t);if(!name)return;
-  BGM.t=setTimeout(()=>{if(BGM.cur!==name)return;const a=new Audio(name+(MUS_OGG.has(name)?'.ogg':'.mp3')+'?v='+BUILDV);a.loop=o.loop!==false;a.volume=0;BGM.a=a;a.play().catch(()=>{BGM.blocked=a});fadeAudio(a,o.vol??.35,o.fade??1200);
+  BGM.t=setTimeout(()=>{if(BGM.cur!==name)return;const a=(BGM.pre&&BGM.pre[name])||new Audio(name+(MUS_OGG.has(name)?'.ogg':'.mp3')+'?v='+BUILDV);if(BGM.pre)delete BGM.pre[name];a.currentTime=0;a.loop=o.loop!==false;a.volume=0;BGM.a=a;a.play().catch(()=>{BGM.blocked=a});fadeAudio(a,o.vol??.35,o.fade??1200);
     if(o.then||o.onend)a.onended=()=>{if(BGM.a===a){BGM.cur=null;o.onend?o.onend():music(o.then,{vol:o.vol})}}},o.delay||0)}
 // questionnaire rounds: each opens on its own track; when a track ends the next one starts
 const ROUND_MUS=['mus-route29','mus-natpark','mus-cycling','mus-surfing','mus-azalea','mus-lab','mus-newbark'];
@@ -4203,7 +4219,7 @@ function battleRun(){const T=S.bt;if(T.running)return;T.running=true;
 // the map is the real Lake of Rage inside a Switch: grass you can walk on, water you swim in, trees and cliffs that block. One letter per 16-px cell of img/lake.webp: w water, g ground, s shore you can cross, # blocked
 // the Lake of Rage map (img/lake2.webp, Eyal's sharper map brought to 16 px tiles), shown at 2x: one tile = 32 px of the world.
 // g grass, w water, # trees, cliffs, houses and rocks (sorted by colour from the picture). A camera follows the group.
-const LK={map:["####g###gg##########g####gg####gg####g#######g##g########################", "#######g####################g##gg###############g##g#g###########g#######", "#######################gg#g###gggg##################g#g#####gg#ggg##g####", "############################g##ggg###g###########gg#gggg#####g##gg##g##g#", "######gg#g#####################g#####g#############g##############gg#####", "#####g#gg#g####################gg####g##gg##g##gg#################gg#####", "g################g#########g###gg#######gg##g####################ggg####g", "g####g###########g#########g#gggg############g#####g####ggg#g####g#gg###g", "####gg#g###################g#gggg#####g############g####ggggg####g#gg####", "#g####gg#############g#####g###gg##################g####gggg#####gggg##g#", "#g#g#gg##########g##g##########gg####################gggggg##g#ggggg###g#", "#g##gg######gg#g#g#g##g########gg#####g#################g######ggg#####g#", "#####g#g###gg##g#g#g##g###gg###gggg##ggggg#g#g##g####gg#g########g#######", "##g##g#ggg#gg##g#gg#g###gggg##gggg##gg#ggggggg##gg###g##g##g#############", "#####g#ggg########g#####g#g###gggg#####gg##ggggggg##############g##g#####", "#####g#ggg############gg#######ggg#############gg###############g########", "#####g#gg#gg#gg#####ggg########gg#####################wwwwwwww##g########", "##g####g###g#gg###gg#g#ggggg#g####g####gg#g#########wwwwwwwwww##g######g#", "gg##g#########g##gg#####ggg#######g####ggg#########wwwwwwwwwww####g######", "################g#######gg############ggggg####wwwwwwwwwwwwwww#gg#ggg##g#", "g#########g##g########gg###w###########gg######wwww#wwwwwwwwww#gggggg##g#", "##g#gg#g######g#gg#g#ggg###w###################www###wwwwwwwww#ggggg#####", "#g##g##gg#g##g#g#gg###gg##gwwwwww###########wwwwwwwwwwwwwwwwww##gggg#####", "g###g##gggg#######g####ggg###wwwwwwww######wwwwwwwwwwwwwwwwwww##gg#######", "###g##ggg#gg############ggg###wwwwwwww####wwwwwwwwwwwwwwwwwwwww###gg#####", "##g###g###g#########g###ggg###wwwwwwwwwwwwwwwwwwwwwww##wwwwwwww###ggg####", "##########g####gg#ggg###ggg####g#wwwwwwwwwwwwwwwwwww##wwwwwwwww###ggg##g#", "##########g#########g#ggggg#g####wwwwwwwwwwwww#######wwwwwwwwww###ggg####", "##########gg#############g##g###wwwwwwwwwwwww#########wwwwwwwww###ggg##g#", "###########gg##gg######ggg######wwwwwwwwwwwwwwww####wwwwwwwwwww###ggg##g#", "####g###########ggg#####gg######wwwwww##wwwwwwww###wwwwwwwwwwww###ggg####", "#####g###########g##############wwwww###wwwwwwwwwwww#wwwwwwwwww#gggg#####", "#####g#############ggg##########www###wwwwwwwwww######wwwwwwwgg#g#ggggg##", "#####g#g############ggg###g##gwwwww##wwwwwwwwwwww##wwwwwwwwwwggg##ggg####", "###g#g###ggggg#######gg###g###wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww#gg##ggg###g", "##########gg##########gg#g###gwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww###g########", "#######gg######g#gg###gg######wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww###g#g##gggg", "###g#g#######g###gggggg#######wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww###gg###gg##", "######g##############gg#######wwwwwwwwwwwwwwwwwwwwwwwwwwwwww##ggg###gg###", "#gg######gggggg#g####ggg#####gwwwwwwwwwwwwwwwwwwwwwggww##w####ggg##ggggg#", "##############g######ggg######wwwwwwwww#gggg#wwwwwwggg########ggggg#g####", "##########g#####gg###ggg######g#www##w##ggggggggggggggg#####ggggggg#g####", "#####################ggg################ggg###gggggggggggggggg####g######", "################gg####ggg####g############g##ggggggg#ggg#ggg#####g#######", "###############g#ggg###g#####ggg##ggg#####gggggggg#############gg########", "#g###g###g##gg###gg#####gggggg###gg####ggggggg###########################", "#################g#ggg###gggggggg#######gggggg#########g#################", "###########g################g###########gggggggg#######g#################", "#########gg###########g##ggg#gg####g###ggggggggggggg###g#################", "########g##############g#gg######g######g#gggggggg##g####################", "##########g#########g#gg#g#############g###gggg##########################", "###################gg##ggg#################gggg##########################", "#####g##g###gg#g##gg####ggg###gg####g####g#ggg######g####################", "##################g##g##ggg###############gggg######g####################", "#####g#############gg#g#gggg###g###########gggg##########################", "##############g#########ggggg#######g######ggggg#########################", "######g##g######g#######ggg######g#gg##gg##gg####gg#gg###################", "###########g############ggg###g############ggg###########################", "ggggg####g#########g#####ggg##############g###g##########################"],t:32,W:2366,H:1912,sp:5.5,gsp:6,gd:68,start:[44,54],oak:32},lkSec=()=>S.fastOn?7:20;
+const LK={map:["####g###gg##########g####gg####gg####g#######g##g########################", "#######g####################g##gg###############g##g#g###########g#######", "#######################gg#g###gggg##################g#g#####gg#ggg##g####", "############################g##ggg###g###########gg#gggg#####g##gg##g##g#", "######gg#g#####################g#####g#############g##############gg#####", "#####g#gg#g####################gg####g##gg##g##gg#################gg#####", "g################g#########g###gg#######gg##g####################ggg####g", "g####g###########g#########g#gggg############g#####g####ggg#g####g#gg###g", "####gg#g###################g#gggg#####g############g####ggggg####g#gg####", "#g####gg#############g#####g###gg##################g####gggg#####gggg##g#", "#g#g#gg##########g##g##########gg####################gggggg##g#ggggg###g#", "#g##gg######gg#g#g#g##g########gg#####g#################g######ggg#####g#", "#####g#g###gg##g#g#g##g###gg###gggg##ggggg#g#g##g####gg#g########g#######", "##g##g#ggg#gg##g#gg#g###gggg##gggg##gg#ggggggg##gg###g##g##g#############", "#####g#ggg########g#####g#g###gggg#####gg##ggggggg##############g##g#####", "#####g#ggg############gg#######ggg#############gg###############g########", "#####g#gg#gg#gg#####ggg########gg#####################wwwwwwww##g########", "##g####g###g#gg###gg#g#ggggg#g####g####gg#g#########wwwwwwwwww##g######g#", "gg##g#########g##gg#####ggg#######g####ggg#########wwwwwwwwwww####g######", "################g#######gg############ggggg####wwwwwwwwwwwwwww#gg#ggg##g#", "g#########g##g########gg###w###########gg######wwww#wwwwwwwwww#gggggg##g#", "##g#gg#g######g#gg#g#ggg###w###################www###wwwwwwwww#ggggg#####", "#g##g##gg#g##g#g#gg###gg##gwwwwww###########wwwwwwwwwwwwwwwwww##gggg#####", "g###g##gggg#######g####ggg###wwwwwwww######wwwwwwwwwwwwwwwwwww##gg#######", "###g##ggg#gg############ggg###wwwwwwww####wwwwwwwwwwwwwwwwwwwww###gg#####", "##g###g###g#########g###ggg###wwwwwwwwwwwwwwwwwwwwwww##wwwwwwww###ggg####", "##########g####gg#ggg###ggg####g#wwwwwwwwwwwwwwwwwww##wwwwwwwww###ggg##g#", "##########g#########g#ggggg#g####wwwwwwwwwwwww#######wwwwwwwwww###ggg####", "##########gg#############g##g###wwwwwwwwwwwww#########wwwwwwwww###ggg##g#", "###########gg##gg######ggg######wwwwwwwwwwwwwwww####wwwwwwwwwww###ggg##g#", "####g###########ggg#####gg######wwwwww##wwwwwwww###wwwwwwwwwwww###ggg####", "#####g###########g##############wwwww###wwwwwwwwwwww#wwwwwwwwww#gggg#####", "#####g#############ggg##########www###wwwwwwwwww######wwwwwwwgg#g#ggggg##", "#####g#g############ggg###g##gwwwww##wwwwwwwwwwww##wwwwwwwwwwggg##ggg####", "###g#g###ggggg#######gg###g###wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww#gg##ggg###g", "##########gg##########gg#g###gwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww###g########", "#######gg######g#gg###gg######wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww###g#g##gggg", "###g#g#######g###gggggg#######wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww###gg###gg##", "######g##############gg#######wwwwwwwwwwwwwwwwwwwwwwwwwwwwww##ggg###gg###", "#gg######gggggg#g####ggg#####gwwwwwwwwwwwwwwwwwwwwwggww##w####ggg##ggggg#", "##############g######ggg######wwwwwwwww#gggg#wwwwwwggg########ggggg#g####", "##########g#####gg###ggg######g#www##w##ggggggggggggggg#####ggggggg#g####", "#####################ggg################gggggggggggggggggggggg####g######", "################gg####ggg####g############gggggggggg#ggg#ggg#####g#######", "###############g#ggg###g#####ggg##ggg#####gggggggg#############gg########", "#g###g###g##gg###gg#####gggggg###gg####ggggggg###########################", "#################g#ggg###gggggggg#######gggggg#########g#################", "###########g################g###########gggggggg#######g#################", "#########gg###########g##ggg#gg####g###ggggggggggggg###g#################", "########g##############g#gg######g######g#gggggggg##g####################", "##########g#########g#gg#g#############g###gggg##########################", "###################gg##ggg#################gggg##########################", "#####g##g###gg#g##gg####ggg###gg####g####g#ggg######g####################", "##################g##g##ggg###############gggg######g####################", "#####g#############gg#g#gggg###g###########gggg##########################", "##############g#########ggggg#######g######ggggg#########################", "######g##g######g#######ggg######g#gg##gg##gg####gg#gg###################", "###########g############ggg###g############ggg###########################", "ggggg####g#########g#####ggg##############g###g##########################"],t:32,W:2366,H:1912,sp:5.5,gsp:6,gd:68,start:[44,54],oak:32},lkSec=()=>S.fastOn?7:20;
 (()=>{LK.m=LK.map.map(r=>r.split(''));LK.R=LK.m.length;LK.C=LK.m[0].length;LK.tw=LK.th=LK.t;LK.x=LK.y=LK.ox=LK.oy=0;LK.w=LK.W;LK.h=LK.H;LK.k=1;
   const R=LK.R,C=LK.C,D4=[[1,0],[-1,0],[0,1],[0,-1]],bfs=src=>{const d=LK.m.map(r=>r.map(()=>-1)),q=[];src.forEach(([x,y])=>{d[y][x]=0;q.push([x,y])});for(let i=0;i<q.length;i++){const[x,y]=q[i];for(const[dx,dy]of D4){const a=x+dx,b=y+dy;if(a<0||b<0||a>=C||b>=R||d[b][a]>=0||LK.m[b][a]==='#')continue;d[b][a]=d[y][x]+1;q.push([a,b])}}return d};
   const W=[];LK.m.forEach((r,y)=>r.forEach((c,x)=>{if(c==='w')W.push([x,y])}));LK.dw=bfs(W);LK.reach=LK.dw.map(r=>r.map(v=>v>=0?1:0));
@@ -4870,7 +4886,7 @@ SC['sm-psp']={rules:1,part:2,drop:['s-psp'],src:'s-psp',bar:'s-psp',title:'PSP',
     ['i1','P, פוקימון: כי עולם בדיוני עשיר ועקבי מספיק מתחיל להקביל למציאות.','P, Pokémon: because a fictional world rich and consistent enough starts to parallel reality.'],
     ['i2','S, סוציולוגית: מסתכלים על אדם דרך העיניים של מי שמכיר אותו.','S, Sociological: we look at a person through the eyes of those who know them.'],
     ['i3','P, פרדיגמה: משקפיים שדרכם כולנו נלמד יחד איך מסתכלים.',"P, Paradigm: glasses through which we'll all learn, together, how to look."],
-    ['wild','ועכשיו מהר, חברים! יש לנו אונייה לתפוס!','And now hurry, friends! We have a ship to catch!']]};
+    ['wild','ועכשיו מהר, חברים! יש לכם אונייה לתפוס!','And now hurry, friends! You have a ship to catch!']]};
 // round 59: "the urge to sort" (c-urge) as Oak talking over the big gym. Round 60: every phone picks its star sign, then its Hogwarts
 // house (or "don't know"), in its own time from the first line; each answer pops up as an icon over that player's seat (urgePaint)
 SC['cu-4']={rules:1,part:2,drop:['c-urge'],src:'c-urge',bar:'c-urge',label:['הדחף למיין','The urge to sort'],items:()=>[],
@@ -5016,11 +5032,11 @@ SC['s-lsci']={lake:'sci',part:2,drop:['s-science'],bar:'s-science',label:['מד�
     ['c2','ואז השערה: כל הגיאראדוסים כחולים.','Then a hypothesis: all Gyarados are blue.'],
     ['c3','ניסוי: לא מחפשים עוד כחולים, אלא בכוונה את מה שיפיל אותה.','An experiment: you don\'t look for more blue ones. You look on purpose for what would bring it down.'],
     ['c4','ואז הוא הופיע. אדום אחד מפיל הכול, וחוזרים להתחלה.','And then it showed up. One red one brings it all down, and it\'s back to the start.'],
-    ['arc','ועכשיו טענה שאי אפשר להפריך: ארסאוס בקע מביצה בתוך הריק, וברא את העולם.','And now a claim you can\'t refute: Arceus hatched from an egg in the void, and created the world.'],
-    ['pop','זה לא אומר שזה לא נכון. זה אומר שזה לא מדע.','That doesn\'t mean it isn\'t true. It means it isn\'t science.']]};
+    ['arc','ועכשיו אטען טענה: ארסאוס בקע מביצה בתוך הריק, וברא את העולם. האם היא טענה מדעית?','And now a claim: Arceus hatched from an egg in the void, and created the world. Is it a scientific claim?'],
+    ['pop','התשובה היא לא, כי אי אפשר להפריך אותה. זה לא אומר שהיא לא נכונה, רק שהיא לא מדע.','The answer is no, because it can\'t be refuted. That doesn\'t mean it isn\'t true, only that it isn\'t science.']]};
 SC['s-lth']={lake:'th',part:2,drop:['s-why','s-theory'],bar:'s-theory',label:['תיאוריה: למה כל כך הרבה גיאראדוסים?','Theory: why so many Gyarados?'],
   lines:()=>[['q','ועכשיו תעלומה: למה יש פתאום כל כך הרבה גיאראדוסים באגם?','And now a mystery: why are there suddenly so many Gyarados in the lake?'],
-    ['run','כתבו בטלפון את התיאוריה שלכם. הרמזים יגיעו לבד.','Write your theory on your phone. The clues come by themselves.'],
+    ['run','כתבו בטלפון את התיאוריה שלכם.','Write your theory on your phone.'],
     ['rocket','והתשובה האמיתית: צוות רוקט! הם שידרו אות שמכריח מג׳יקארפים להתפתח.','And the real answer: Team Rocket! They broadcast a signal that forces Magikarp to evolve.'],
     ['def','וזה מה שעשיתם הרגע: לקחתם תצפיות מבולגנות, ובניתם מהן הסבר.','And that is what you just did: you took messy observations, and built an explanation out of them.'],
     ['two','נזק של גיאראדוס אפשר למדוד. בני אדם לא חוזרים על ניסוי, אז התיאוריה עוזרת לפרש.','A Gyarados\'s damage can be measured. People don\'t replay an experiment, so theory helps us interpret.'],
@@ -5335,26 +5351,25 @@ SC['ep-2']={ep:1,part:1,label:['הפרק שבו כולם מחפשים את הפ�
     ['g3','יש לי בדיוק את הפרק המתאים.','I have just the right episode.','eyal'],
     ['op','','','sys','auto'],
     ['c0','תקשיבו, חברים! יש שאלון שמגלה מה הפוקימון שלי. תענו עליו בשבילי. עכשיו. ובכנות. אני אבדוק.','Listen up, everyone! There\'s a questionnaire that finds out my Pokémon. Answer it for me. Now. Honestly. I\'ll check.','mon'],
-    ['c1','כל אחד מהם עונה על אותו שאלון על מוניקה, כולל מוניקה עצמה. וכל אחד מקבל את השאלות בסדר אקראי משלו.','Each of them answers the same questionnaire about Monica, Monica included. And each gets the questions in their own random order.','eyal'],
-    ['c3','הסוג הראשון: משפט, ומדרגים אותו מ־1 עד 5.','The first kind: a sentence, rated from 1 to 5.','eyal'],
+    ['c1',`בדיוק כמוהם, גם אנחנו הולכים לענות על שאלון, על ${n}, כולל ${n} ${sgF('עצמו','עצמה')}. וכל אחד מקבל את השאלות בסדר אקראי משלו.`,`Just like them, we're going to answer a questionnaire about ${n}, ${n} included. And each of us gets the questions in their own random order.`,'eyal'],
     ['xmon','…','…','mon','ask'],
     ['qmon','חצי כוח? לא מכירה. בכל קבוצה שאני מצטרפת אליה, הקבוצה שלי תמיד מנצחת. חמש. יש אפשרות לשש?','Halfway? Never heard of it. Whatever group I join, my team always wins. Five. Is there a six?','mon','lol'],
     ['xcha','…','…','cha','ask'],
-    ['qcha','הכול מסודר. חוץ מהארון שהיא נועלת. פתחתי אותו פעם. אני עדיין לא ישן טוב. אז ארבע.','Everything is in order. Except the closet she keeps locked. I opened it once. I still don’t sleep well. So, four.','cha','lol'],
+    ['qcha','הכול בבית מסודר. חוץ מהארון הנעול ליד השירותים. פתחתי אותו פעם. עד היום אני לא ישן טוב בלילות. ארבע.','Everything at home is in order. Except the locked closet by the bathroom. I opened it once. I still don’t sleep well at night. Four.','cha','lol'],
     ['xpho','…','…','pho','ask'],
     ['qpho','צדדים שאף אחד לא מכיר? בטח! למשל שהיא וצ׳נדלר… אוי. הם בעצם לא יודעים שאנחנו יודעים שהם יודעים שאנחנו יודעים. אממ… שלוש.','Sides nobody knows? Sure! Like how she and Chandler… oh. They actually don’t know that we know they know we know. Umm… three.','pho','lol'],
     ['xros','…','…','ros','ask'],
-    ['qros','מוניקה? ממש לא. היא לא כמו אנשים מסוימים שמתעקשים עשר שנים ש… היינו בהפסקה!','Monica? Not at all. She’s not like certain people who insist for ten years that… WE WERE ON A BREAK!','ros','lol'],
+    ['qros','מוניקה? ממש לא. היא לא כמו אנשים מסוימים שעדיין מתקשים לקבל את זה ש... היינו בהפסקה!','Monica? Not at all. She’s not like certain people who still can’t accept that... WE WERE ON A BREAK!','ros','lol'],
     ['xjoe','…','…','joe','ask'],
     ['qjoe','מוניקה עוצרת כל ויכוח בשנייה. לא בגלל שמישהו נפגע, בגלל שהאוכל מתקרר. ואני איתה. חמש.','Monica stops every argument in a second. Not because someone got hurt. Because the food is getting cold. And I’m with her. Five.','joe','lol'],
     ['xrac','…','…','rac','ask'],
     ['qrac','לא יודעת. בפעם האחרונה שניחשתי בחידון על חבר, אמרתי ״טרנספונסטר״ והפסדנו את הדירה.','Don’t know. The last time I guessed in a quiz about a friend, I said "transponster" and we lost the apartment.','rac','lol'],
-    ['c5','ותמיד אפשר לענות ״לא יודע״. עדיף חור בנתונים מאשר ניחוש.','And you can always answer "don’t know". Better a gap in the data than a guess.','eyal'],
+    ['c5','תמיד אפשר לענות ״לא יודע״. עדיף חור בנתונים מאשר ניחוש.','You can always answer "don’t know". Better a gap in the data than a guess.','eyal'],
     ['w0','רגע, מוניקה. איזה משקל כל אחד מאיתנו מקבל בשאלון הזה?','Wait, Monica. How much weight does each of us get in this questionnaire?','ros'],
     ['w1','הממ… כתוב כאן שלי תמיד יש 45%.','Hmm… it says here I always get 45%.','mon'],
     ['w1b','ואת השאר אני מחלקת איך שאני רוצה. מעולה. יש לי שיטה.','And the rest I split however I want. Perfect. I have a system.','mon'],
-    ['w2','אני מעביר את האחוזים שלי לרייצ׳ל.','I’m giving my percent to Rachel.','gun'],
-    ['w3','לא. ככה זה לא עובד.','No. That’s not how it works.','mon','aww'],
+    ['w2','אני מעביר את האחוזים שלי לרייצ׳ל.','I’m giving my percent to Rachel.','gun','aww'],
+    ['w3','לא. זה לא עובד ככה. אני קובעת את החוקים. חוקים נועדו לשלוט בכיף!','No. That’s not how it works. I make the rules. Rules are meant to control the fun!','mon','lol'],
     ['e0','המשך יבוא…','To be continued…','sys'],
     ['m0',`${n} כבר ${sgF('חילק','חילקה')} את העוגה ${sgF('שלו','שלה')} לפני הערב.`,`${n} already split ${sgF('his','her')} pie before tonight.`,'eyal'],
     ['m1','אז מה בעצם בודקות 151 השאלות? חמש שכבות, וכל אחת מהן היא תחנה במסע שלנו.','So what do the 151 questions actually check? Five layers, and each one is a stop on our journey.','eyal'],
@@ -5366,6 +5381,7 @@ SC['ep-2']={ep:1,part:1,label:['הפרק שבו כולם מחפשים את הפ�
 const CP_L=()=>SC['ep-2'].lines(subjectName()),CP_K=Object.fromEntries(CP_L().map((l,i)=>[l[0],i]));
 const cpKey=b=>CP_L()[b]?.[0]||'',cpSec=b=>{const k=cpKey(b);return k==='op'?'o':k[0]==='q'||k[0]==='x'?'q':k[0]};
 // a friend's turn: x<who> = their question (read word by word), q<who> = their punchline (and the laugh)
+const CP_CLIP={w3:'frg-monica-rules'},CP_PAUSE={c1:1,c5:1};
 const cpQ=k=>CP_Q[k]||(k[0]==='x'?CP_Q['q'+k.slice(1)]:null);
 const cpWorld=b=>({g:'cgym',o:'cgym',m:'cgym'})[cpSec(b)]||'cafe';
 // the gym: Eyal on the leader's spot, the TV comes along the platform from the right, Squirtle behind it (then asleep beside it)
@@ -5384,7 +5400,7 @@ function epEnter(it,atEnd){const C=S.sc,n=scBeats(it.id).length;C.b=atEnd?n-1:0;
 function epBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),bar=scSec(cf.bar)?.querySelector('div[style*="top:1022px"]')?.outerHTML||'',ml=EN?1920-60-MN_BW:60,n=subjectName();
   const runners=CP_READ.map(k=>`<div class="cpr" data-k="${k}"><i style="background-image:url(img/cp-${CP_FILE[k]}.png)"></i></div>`).join('');
   const op=`<div class="cpop" id="cpop"><div class="cpopst"><img class="cpbg" src="img/cp-open.webp" alt=""><i class="cplamp" id="cplamp"></i><div class="cprun" id="cprun">${runners}</div><i class="cpdark"></i></div>
-    <div class="cpttl"><img src="img/fr8-logo.webp" alt=""><h1>${ll('הפרק שבו כולם מחפשים את הפוקימון של מוניקה','The One Where Everyone Looks for Monica\'s Pokémon')}</h1></div></div>`;
+    <div class="cpttl"><i class="cpny"></i><img src="img/fr8-logo.webp" alt=""><h1>${ll('הפרק שבו כולם מחפשים את הפוקימון של מוניקה','The One Where Everyone Looks for Monica\'s Pokémon')}</h1></div></div>`;
   const model=[['ty','#EE8130',ll('סוגים','Types'),'40%',[5,6],ll('94 שאלות','94 questions')],['st','#6390F0',ll('סטטים','Stats'),'30%',[7],ll('36 שאלות','36 questions')],
     ['ev','#7AC74C',ll('אבולוציה','Evolution'),'18%',[8],ll('20 שאלות','20 questions')],['ex','#A98FF3',ll('אפיון נוסף','Extra trait'),'7%',[8],''],['mw','#F95587',ll('שאלת מיו','Mew\'s question'),'5%','hof',ll('שאלה אחת','1 question')]]
     .map(([k,c,t,p,at,q])=>`<div class="cpml" data-k="${k}" style="--c:${c}"><b>${p}</b><span>${t}<small>${q}</small></span><em>${at==='hof'?`<img src="img/it-poke-ball.webp" alt="">${ll('היכל התהילה','Hall of Fame')}`:at.map(x=>`<img src="img/badge-${x}.webp" alt="">`).join('')+ll(at.length>1?` תגים ${at.join('–')}`:` תג ${at[0]}`,at.length>1?` badges ${at.join('–')}`:` badge ${at[0]}`)}</em></div>`).join('');
@@ -5410,8 +5426,12 @@ function epApply(b,anim){const C=S.sc,B=scBeats(C.id),L=CP_L();++C.run;clearInte
   // who speaks: Eyal, a friend (their sprite, their name; a friend's line is a thought), or nobody
   {const nm=st.querySelector('.scname'),lc=$('#sclect'),w=CP_WHO[who],src=who==='eyal'?'img/av-f-eyal.webp':w?.[1];st.classList.toggle('mnsys',who==='sys');st.classList.toggle('cpthink',!!w&&sec==='q');
     if(nm)nm.textContent=who==='eyal'?ll(...SC['ep-2'].name):w?ll(...w[0])+(sec==='q'?' 💭':''):'';if(lc&&src&&!lc.src.endsWith(src)){lc.src=src;lc.classList.remove('rise');void lc.offsetWidth;lc.classList.add('rise')}
-    const clip=CP_Q[key]?.clip,v=$('#cpgif');st.classList.toggle('rkgifon',!!clip);if(v){if(clip){const s='img/'+clip+'.mp4';if(!v.src.endsWith(s)){v.src=s;v.play?.().catch(()=>{})}}else{v.pause?.();v.removeAttribute('src')}}}
+    const clip=CP_Q[key]?.clip||CP_CLIP[key],v=$('#cpgif');st.classList.toggle('rkgifon',!!clip);if(v){if(clip){const s='img/'+clip+'.mp4';if(!v.src.endsWith(s)){v.src=s;v.play?.().catch(()=>{})}}else{v.pause?.();v.removeAttribute('src')}}}
   st.classList.toggle('cpopon',key==='op');st.classList.toggle('cptbcon',key==='e0');
+  // round 115: Eyal's lines inside the episode = the tape is paused (▌▌ PAUSE, the café frozen and greyer); the next friend's line plays it again (▶ PLAY)
+  {const mp=document.querySelector('.cpmap');if(mp){let ov=document.getElementById('cppz');if(!ov){ov=document.createElement('div');ov.id='cppz';mp.appendChild(ov)}
+    const pz=!!CP_PAUSE[key],was=mp.classList.contains('cppaused');mp.classList.toggle('cppaused',pz);clearTimeout(S.cpPzT);
+    if(pz){ov.className='on';ov.innerHTML='<b>▌▌ PAUSE</b><i></i>'}else if(was&&stepIn){ov.className='play';ov.innerHTML='<b>▶ PLAY</b>';S.cpPzT=setTimeout(()=>{if(ov.className==='play')ov.className=''},900)}else ov.className=''}}
   const w=cpWorld(b),from=S.mn.world,swap=stepIn&&from&&from!==w;
   const paint=()=>{cpSetWorld(w);cpStage(b,stepIn?b:-1,run,swap?from:'')};
   if(swap&&key!=='m0'){const bl=$('#mnblink');bl.classList.add('on');C.fly=1;setTimeout(()=>{if(!live())return;paint();bl.classList.remove('on');C.fly=0},380)}else paint();
@@ -5422,7 +5442,7 @@ function epApply(b,anim){const C=S.sc,B=scBeats(C.id),L=CP_L();++C.run;clearInte
   {const op=$('#cpop');if(key!=='op')op?.classList.remove('ttl','in')}
   if(key==='op'){const op=$('#cpop');op.classList.remove('ttl','in','dark','lampoff');
     if(stepIn){C.fly=1;sfx('sfx-teleport',.35);setTimeout(()=>{if(!live())return;op.classList.add('in');music('mus-friends',{vol:.32,loop:false});cpOpenRun(run)},900);
-      S.cpAT=setTimeout(()=>{if(!live())return;op.classList.add('ttl');sfx('sfx-guitar',.8);S.cpAT=setTimeout(()=>{if(!live())return;C.fly=0;scGo(1)},3800)},900+CP_OPT.end)}
+      S.cpAT=setTimeout(()=>{if(!live())return;op.classList.add('ttl');sfx('sfx-guitar',.8);S.cpAT=setTimeout(()=>{if(!live())return;C.fly=0;scGo(1)},5000)},900+CP_OPT.end)}
     else{op.classList.add('in','ttl');cpOpenSeat()}}}
 // the stage at beat b; `into` = the beat being stepped into (its animation plays); `from` = the world we came from
 function cpStage(b,into,run,from){const key=cpKey(b),K=CP_K,live=()=>S.sc?.run===run&&cur()?.id==='ep-2',w=S.mn.world;
@@ -5657,7 +5677,7 @@ SC['rk-4']={rk:1,part:2,label:['למה דווקא פוקימון?','Why Pokémon
     ['f0','בקורס הקודם למדנו מה זו פרדיגמה: משקפיים שדרכם מפרשים את המציאות.','In the last course we learned what a paradigm is: glasses you read reality through.','oak'],
     ['f1',`${n}, הערב אנחנו מחפשים את הפוקימון שלך. בכל אחד משלושת הכדורים מחכים משקפיים שמבטיחים לתאר אותך.`,`${n}, tonight we're looking for your Pokémon. In each of the three balls there are glasses that promise to describe you.`,'oak'],
     ['f2','איך יודעים אילו משקפיים יתארו אותך הכי טוב? בודקים שלושה דברים:','How do you know which glasses will describe you best? You check three things:','oak'],
-    ['f3','האם היא מפורטת מספיק? האם היא מחושבת מספיק? האם היא מתעדכנת מספיק?','Is it detailed enough? Is it calculated enough? Does it update enough?','oak'],
+    ['f3','האם היא מפורטת מספיק? האם היא מחושבת מספיק? האם היא משתנה כשהעולם משתנה?','Is it detailed enough? Is it calculated enough? Does it change when the world changes?','oak'],
     ['f4',`${n}, ${g('לך','לכי')} לשולחן ו${g('בחר','בחרי')} את המשקפיים שלדעתך יתארו אותך הכי טוב.`,`${n}, go to the table and pick the glasses you think will describe you best.`,'oak','pick'],
     ['a0','אה! בחרת להסתכל על עצמך דרך המשקפיים של אבות הסוציולוגיה!','Ah! You chose to look at yourself through the glasses of the fathers of sociology!','oak'],
     ['a1','אמיל דורקהיים, צרפת, 1893: החברה היא כמו גוף אחד. כל אחד מאיתנו הוא איבר, וערכים משותפים מחזיקים את כולם יחד.','Émile Durkheim, France, 1893: society is like one body. Each of us is an organ, and shared values hold everyone together.','oak'],
@@ -5672,17 +5692,16 @@ SC['rk-4']={rk:1,part:2,label:['למה דווקא פוקימון?','Why Pokémon
     ['g0','משפחת איווי מסתובבת בספארי. תביאו לי את החזק מביניהם.','The Eevee family is roaming the Safari Zone. Bring me the strongest of them.','gio'],
     ['g1','דרך המשקפיים... אני לא רואה שום הבדל ביניהם. כולם אותו דבר!','Through the glasses... I can\'t see any difference between them. They\'re all the same!','jam'],
     ['g2','תן לי לראות! טיפש, לא לחצת על הכפתור!','Let me see! Idiot, you didn\'t press the button!','jes'],
-    ['g3','שתי קבוצות... ואיך נדע מי מהם הכי חזק?','Two groups... and how do we know which one is the strongest?','jes'],
+    ['g3','אני רואה פה שתי קבוצות... איך נדע ככה מי מהם הכי חזק?','I see two groups here... how are we supposed to know which one is the strongest?','jes'],
     ['g4','אחד מהם הלך הצידה! זאת ההזדמנות שלנו, ג׳סי, שחררי את הרשת!','One of them wandered off! That\'s our chance, Jessie, drop the net!','jam'],
     ['g5','רגע... זה לא סתם איווי, זה ג׳ולטאון! חשמלי! והרשת שלנו מחוברת לבלון...','Wait... that\'s not just any Eevee, that\'s Jolteon! Electric! And our net is tied to the balloon...','meo','full'],
     ['g6','אם היינו רואים את ההבדלים ביניהם, לא היינו עושים טעות כזאת טיפשית!','If we could see the differences between them, we wouldn\'t have made such a stupid mistake!','meo','full'],
     ['g7','צוות רוקט שוב מתעופף!','Team Rocket\'s blasting off again!','rkt','full'],
-    ['v0','כדי להבין את המציאות, קופסה אחת או שתיים לא מספיקות. העולם נמצא בגוונים שבין השחור ללבן.','To understand reality, one box or two aren\'t enough. The world lives in the shades between black and white.','oak'],
+    ['v0','כדי להבין את המציאות, קופסה אחת או שתיים לא מספיקות. העולם נמצא בגוונים שבין השחור ללבן. ובפוקימון יש מעל אלף פוקימונים שונים לבחור מהם.','To understand reality, one box or two aren\'t enough. The world lives in the shades between black and white. And Pokémon has over a thousand different Pokémon to choose from.','oak'],
     ['v1','ואם המשקפיים לא מבחינים אפילו בין איווי לג׳ולטאון, איך הם יבחינו בך? משקפי אבות הסוציולוגיה נכשלו במבחן הפירוט.','And if the glasses can\'t even tell an Eevee from a Jolteon, how will they tell who you are? The fathers of sociology\'s glasses failed the detail test.','oak'],
     ['v2',`${n}, נשארו שני כדורים. ${g('בחר','בחרי')} את המשקפיים שלדעתך יתארו אותך הכי טוב.`,`${n}, two balls left. Pick the glasses you think will describe you best.`,'oak','pick'],
     ['b0','אה! בחרת להסתכל על עצמך דרך מצנפת המיון של הוגוורטס!','Ah! You chose to look at yourself through Hogwarts\' Sorting Hat!','oak'],
     ['b1','ארבעה בתים: אומץ, שאפתנות, חוכמה ונאמנות. המצנפת קוראת את הלב, ומחליטה.','Four houses: courage, ambition, wisdom and loyalty. The Hat reads your heart, and decides.','oak'],
-    ['b2','וכבר ראינו שזה עובד: כמעט כולכם ידעתם מיד לאיזה בית אתם שייכים.','And we\'ve seen it works: almost all of you knew right away which house you belong to.','oak'],
     ['b3',`${g('קח','קחי')} אותם, ונבדוק א—`,'Take them, and let\'s se—','oak','auto'],
     ['b4','...שוב?!','...again?!','oak','dark'],
     ['b5','היכונו לצרות, כפולות ומכופלות!','Prepare for trouble, and make it double!','rkt'],
@@ -5692,8 +5711,8 @@ SC['rk-4']={rk:1,part:2,label:['למה דווקא פוקימון?','Why Pokémon
     ['c1','תוכנית גאונית, ג׳סי! אנחנו נהיה עשירים!','A genius plan, Jessie! We\'ll be rich!','jam'],
     ['c2','פיירור נגד אובסטגון. בוא נראה מה המצנפת אומרת!','Pyroar against Obstagoon. Let\'s see what the Hat says!','jes'],
     ['c3','פיירור... גאה, אמיץ, מוביל את הלהקה שלו. גריפינדור!','Pyroar... proud, brave, leads its pride. Gryffindor!','hat'],
-    ['c4','ואובסטגון... עקשן, סבלני, לא זז מהמקום שלו בשביל אף אחד. הפלפאף.','And Obstagoon... stubborn, patient, won\'t budge for anyone. Hufflepuff.','hat'],
-    ['c5','גריפינדור נגד הפלפאף? ברור מי ינצח! שמים על פיירור את כל החסכונות!','Gryffindor against Hufflepuff? Obviously we know who wins! All our savings on Pyroar!','jes'],
+    ['c4','ואובסטגון... עקשן, סבלני, טוב לב. הפלפאף.','And Obstagoon... stubborn, patient, kind-hearted. Hufflepuff.','hat'],
+    ['c5','גריפינדור נגד הפלפאף? בין אריה אמיץ לגירית רכרוכית ברור מי ינצח! שמים על פיירור את כל החסכונות!','Gryffindor against Hufflepuff? A brave lion against a soft little badger, obviously we know who wins! All our savings on Pyroar!','jes'],
     ['c6','פיירור השתמש באוברהיט!','Pyroar used Overheat!','sys'],
     ['c7','אובסטגון השתמש בקלוז קומבט! זה סופר־אפקטיבי!','Obstagoon used Close Combat! It\'s super effective!','sys','full'],
     ['c8','הפסדתם את כל הכסף?!','You lost ALL the money?!','gio','full'],
@@ -5715,21 +5734,23 @@ SC['rk-4']={rk:1,part:2,label:['למה דווקא פוקימון?','Why Pokémon
     ['m6','זה לא משפיע על קלפיירי...','It doesn\'t affect Clefairy...','sys'],
     ['m7','בלתי אפשרי! ככה כתוב בכוכבים!','Impossible! It\'s written in the stars!','jes'],
     ['m8','...מי אתן?!','...who are you?!','jes'],
-    ['m9','בסרט שלי, האהבה שמצילה היא בין אחיות. לא צריך נסיך.','In my film, the love that saves is between sisters. No prince needed.','elsa'],
-    ['m10','ואני נערה שמובילה מהפכה. הסרט שלי הוא הרווחי ביותר של 2013 בארה״ב.','And I\'m a girl who leads a revolution. My film is the top-grossing film of 2013 in the US.','kat'],
-    ['m11','ואני הכנסתי לשיר שלי נאום: כולנו צריכים להיות פמיניסטים.','And I put a speech into my song: We should all be feminists.','bey'],
-    ['m12','המגזין שלכם לא מעודכן. זמן קצר אחריו העולם השתנה, ופוקימון השתנתה איתו: נולד סוג חדש, פיה.','Your magazine is out of date. Soon after it the world changed, and Pokémon changed with it: a new type was born, Fairy.','kat','full'],
-    ['m13','נשי, ורוד ועדין. והדרקון ה״גברי״? לא יכול לגעת בו.','Feminine, pink and gentle. And the "manly" Dragon? It can\'t touch it.','elsa','full'],
+    ['m9','אני אלזה, וב־2013 הדהמתי את העולם בסיפור שבו האהבה שמצילה היא בין אחיות, ולא צריך נסיך.','I\'m Elsa. In 2013 I amazed the world with a story where the love that saves is between sisters, and no prince is needed.','elsa'],
+    ['m10','ואני קטניס, וב־2013 הובלתי מהפכה ומרדתי בכל מה שמקובל. הסרט שלי היה הרווחי ביותר בארה״ב ב־2013.','And I\'m Katniss. In 2013 I led a revolution and rebelled against everything accepted. My film was the top-grossing film in the US in 2013.','kat'],
+    ['m11','ואני ביונסה, וב־2013 הכנסתי לשיר שלי נאום: כולנו צריכים להיות פמיניסטים. זה היה אייקוני.','And I\'m Beyoncé. In 2013 I put a speech into my song: We should all be feminists. It was iconic.','bey'],
+    ['m11b','לא כתוב על זה כלום במגזין שלי!','There\'s nothing about this in my magazine!','jam'],
+    ['m11c','המגזין שלכם לא מעודכן. זמן קצר אחריו העולם השתנה.','Your magazine is out of date. Soon after it, the world changed.','kat'],
+    ['m12','וגם פוקימון ידעה להשתנות עם רוח התקופה. ב־2013 נולד סוג חדש, פיירי.','And Pokémon knew to change with the spirit of the times too. In 2013 a new type was born: Fairy.','elsa'],
+    ['m13','נשי, ורוד ועדין. הסוג היחיד שהדרקון ה״גברי״, ששלט עד אז במשחק, לא יכול לגעת בו.','Feminine, pink and gentle. The only type the "manly" Dragon, which ruled the game until then, can\'t touch.','bey','full'],
     ['m14','בפעם הבאה תגנבו מגזין מעודכן!','Next time, steal an up-to-date magazine!','meo','full'],
     ['m15','צוות רוקט שוב מתעופף!','Team Rocket\'s blasting off again!','rkt','full'],
     ['x0','האסטרולוגיה לא השתנתה אלפיים שנה, גם כשהשמיים עצמם זזו.','Astrology hasn\'t changed in 2,000 years, even when the sky itself moved.','oak'],
-    ['x1','פוקימון התעדכנה ברגע שהעולם השתנה, וכבר שלושים שנה היא ממשיכה להתעדכן, להתאזן ולדייק את עצמה.','Pokémon updated as soon as the world changed, and for thirty years now it has kept updating, rebalancing and fine-tuning itself.','oak'],
-    ['x2','משקפי האסטרולוגיה נכשלו במבחן העדכון.','Astrology\'s glasses failed the updating test.','oak'],
+    ['x1','פוקימון השתנתה ברגע שהעולם השתנה, וכבר שלושים שנה היא ממשיכה להשתנות, להתאזן ולדייק את עצמה.','Pokémon changed as soon as the world changed, and for thirty years it has kept changing, balancing and sharpening itself.','oak'],
+    ['x2','משקפי האסטרולוגיה נכשלו במבחן השינוי.','Astrology\'s glasses failed the change test.','oak'],
     ['e0','כל זוג ראה משהו אמיתי. אבל אף אחד מהם לא עבר את שלושת המבחנים.','Each pair saw something real. But none of them passed all three tests.','oak'],
     ['e1','אבל יש זוג אחד שיכול לתאר אותך באמת.','But there is one pair that can really describe you.','oak'],
     ['e2','הנה הוא, כאן בכיס: הפוקה־סושיאל פרדיגמה.','Here it is, right here in my pocket: the Poké-Social Paradigm.','oak'],
-    ['e3','מפורטת, מחושבת, מתעדכנת.','Detailed, calculated, updating.','oak'],
-    ['e4','מעכשיו, דרכם נמצא את הפוקימון שלך.','From now on, through them we\'ll find your Pokémon.','oak']]}};
+    ['e3','הכי מפורטת, הכי מחושבת, ומשתנה יחד עם העולם.','The most detailed, the most calculated, and it changes with the world.','oak'],
+    ['e4',`ומעכשיו, בעזרתם נמצא ביחד את הפוקימון של ${n}.`,`And from now on, with them, together we\'ll find ${n}\'s Pokémon.`,'oak']]}};
 const RK_L=()=>SC['rk-4'].lines(subjectName()),RK_K=Object.fromEntries(SC['rk-4'].lines('').map((l,i)=>[l[0],i]));
 const rkKey=b=>RK_L()[b]?.[0]||'f0',rkOpt=b=>RK_L()[b]?.[4]||'';
 // the gym: Oak behind the table, the balls on it, everyone in the hall facing up, the subject at the foot of the stem
@@ -5752,7 +5773,7 @@ const rkGi=(r,cls)=>`<img class="rkgi ${cls||''}" src="img/rk-gl-${RK_GK[r]}.png
 const rkGl=(c,cls)=>`<svg class="rkgl ${cls||''}" viewBox="0 0 120 46" aria-hidden="true"><path d="M8 16 Q2 15 2 10" stroke="${c}" stroke-width="5" fill="none"/><path d="M112 16 Q118 15 118 10" stroke="${c}" stroke-width="5" fill="none"/><circle cx="34" cy="24" r="18" fill="${c}" fill-opacity=".35" stroke="${c}" stroke-width="6"/><circle cx="86" cy="24" r="18" fill="${c}" fill-opacity=".35" stroke="${c}" stroke-width="6"/><path d="M52 20 Q60 13 68 20" stroke="${c}" stroke-width="6" fill="none"/></svg>`;
 const rkGlPSP=cls=>`<svg class="rkgl psp ${cls||''}" viewBox="0 0 120 46" aria-hidden="true"><defs><linearGradient id="rkrb" x1="0" x2="1"><stop offset="0" stop-color="#E5484D"/><stop offset=".25" stop-color="#F2C94C"/><stop offset=".5" stop-color="#3DBE6A"/><stop offset=".75" stop-color="#4A7BE0"/><stop offset="1" stop-color="#9B5DE5"/></linearGradient></defs><path d="M8 16 Q2 15 2 10" stroke="url(#rkrb)" stroke-width="5" fill="none"/><path d="M112 16 Q118 15 118 10" stroke="url(#rkrb)" stroke-width="5" fill="none"/><circle cx="34" cy="24" r="18" fill="#fff" fill-opacity=".45" stroke="url(#rkrb)" stroke-width="6"/><circle cx="86" cy="24" r="18" fill="#fff" fill-opacity=".45" stroke="url(#rkrb)" stroke-width="6"/><path d="M52 20 Q60 13 68 20" stroke="url(#rkrb)" stroke-width="6" fill="none"/></svg>`;
 const RK_PAR=[['אבות הסוציולוגיה','The fathers of sociology'],['מצנפת המיון','The Sorting Hat'],['אסטרולוגיה','Astrology']];
-const RK_TEST=[['מפורטת?','Detailed?'],['מחושבת?','Calculated?'],['מתעדכנת?','Updating?']];
+const RK_TEST=[['מפורטת?','Detailed?'],['מחושבת?','Calculated?'],['משתנה?','Changes?']];
 // which round a beat belongs to (the pick before it counts for the round it opens)
 const rkRound=k=>{const s=rkKey(k)[0];return {f:0,a:0,g:0,v:1,b:1,c:1,w:2,d:2,m:2,x:2,e:3}[s]};
 // a round's ball: what the subject picked, else the first one still on the table
@@ -5770,7 +5791,9 @@ function rkWorldHTML(w){const[img,mw,mh]=MN_MAP[w],Z=MN_Z,pl=mnPpl();S.mnN={};pl
   return `<div class="lsin mn${w} rk${w}" id="mnin" style="width:${mw*Z}px;height:${mh*Z}px"><img class="lsimg" src="${img}" alt="" style="width:${mw*Z}px;height:${mh*Z}px">${extra}${tr}</div>`}
 function rkSetWorld(w){if(S.mn.world===w&&$('#mnin'))return false;S.mn.world=w;clearInterval(S.mnDance);$('#mnw').innerHTML=rkWorldHTML(w);
   $('#mnname').textContent=ll(...({gym:['הג׳ים של סלאדון','CELADON GYM'],safari:['ספארי זון','SAFARI ZONE'],corner:['קזינו סלאדון','CELADON GAME CORNER'],moon:['הר הירח','MT. MOON']})[w]);return true}
-function rkEnter(it,atEnd){const C=S.sc,n=scBeats(it.id).length;C.b=atEnd?n-1:0;S.mn=S.mn||{};S.mn.world='';if(!atEnd||!S.rk)S.rk={pick:[null,null,null],ph:'',pk:null,grabbed:[]};
+// round 115: the theme is loaded ahead so it starts with the R
+function musPre(name){BGM.pre=BGM.pre||{};if(BGM.pre[name])return;const a=new Audio(name+(MUS_OGG.has(name)?'.ogg':'.mp3')+'?v='+BUILDV);a.preload='auto';a.load();BGM.pre[name]=a}
+function rkEnter(it,atEnd){musPre('mus-rocket');const C=S.sc,n=scBeats(it.id).length;C.b=atEnd?n-1:0;S.mn=S.mn||{};S.mn.world='';if(!atEnd||!S.rk)S.rk={pick:[null,null,null],ph:'',pk:null,grabbed:[]};
   rkBuild(it,!atEnd);rkApply(C.b,!atEnd);if(!atEnd)music(null)}
 function rkBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),bar=scSec(cf.bar)?.querySelector('div[style*="top:1022px"]')?.outerHTML||'',ml=EN?1920-60-MN_BW:60;
   const board=`<div class="rkbd" id="rkbd"><div class="rkr rkh"><span></span>${RK_TEST.map(t=>`<b>${ll(...t)}</b>`).join('')}</div>${[0,1,2,3].map(r=>`<div class="rkr" data-r="${r}">${rkGi(r)}<span>${r<3?ll(...RK_PAR[r]):ll('הפוקה־סושיאל פרדיגמה','The Poké-Social Paradigm')}</span>${[0,1,2].map(t=>`<i data-t="${t}"></i>`).join('')}</div>`).join('')}</div>`;
@@ -5781,7 +5804,7 @@ function rkBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),bar=scSec(cf.bar)?.que
   const zd=URG_ZD.map(([k])=>`<img src="img/zd-${k}.png" alt="">`).join('');
   const box=(n,l)=>`<div class="rkbx n${n}">${l.map(t=>`<i>${t}</i>`).join('')}</div>`;
   const evs=RK_EV.map(e=>`<figure><img src="img/s${RK_EVN[e]}.webp" alt=""><img class="rkty" src="img/ic-${RK_EVT[e]}.webp" alt=""></figure>`).join('');
-  const qs=[['האם היא מפורטת מספיק?','Is it detailed enough?'],['האם היא מחושבת מספיק?','Is it calculated enough?'],['האם היא מתעדכנת מספיק?','Does it update enough?']].map((q,i)=>`<p style="--i:${i}"><b>${i+1}</b>${ll(...q)}</p>`).join('');
+  const qs=[['האם היא מפורטת מספיק?','Is it detailed enough?'],['האם היא מחושבת מספיק?','Is it calculated enough?'],['האם היא משתנה כשהעולם משתנה?','Does it change when the world changes?']].map((q,i)=>`<p style="--i:${i}"><b>${i+1}</b>${ll(...q)}</p>`).join('');
   const dial=`<div class="rkin rkdial" data-s="res" id="rkdial"><p>${ll('מצב המשקפיים','GLASSES MODE')}</p><div>${[['durkheim',ll('דורקהיים','Durkheim'),ll('חברה אחת','one society')],['marx',ll('מרקס','Marx'),ll('שני מעמדות','two classes')]].map(([t,n,s],i)=>`<figure data-i="${i}"><img src="img/th-${t}.webp" alt=""><b>${n}</b><small>${s}</small></figure>`).join('')}</div><i class="rkarrow">▼</i></div>`;
   const pan=`<p class="sceb" dir="ltr" id="rkeb"></p><h2 id="rkh2"></h2>${board}<div class="rki" id="rki"><div class="rkin rkqs" data-s="qs">${qs}</div><div class="rkin rkbl" data-s="bl">${[0,1,2].map(()=>'<figure><img src="img/it-poke-ball.webp" alt=""><b>?</b></figure>').join('')}</div>
     <div class="rkin rkth" data-s="th">${th}</div><div class="rkin rkhw" data-s="hp">${hp}</div>
@@ -5818,7 +5841,7 @@ function rkApply(b,anim){const C=S.sc,B=scBeats(C.id),L=RK_L();++C.run;clearInte
   if(swap){const bl=$('#mnblink');bl.classList.add('on');sfx(tint?'sfx-teleport':'sfx-door',.45);C.fly=1;setTimeout(()=>{if(S.sc?.run!==run)return;rkSetWorld(w);paint();bl.classList.remove('on');C.fly=0},420)}
   else{rkSetWorld(w);paint()}
   // music: Team Rocket's theme from their entrance to the end of each scene; each place its own
-  if(stepIn){if(key==='a4'||key==='b4'||key==='d4'){BGM.cur=null;music('mus-rocket',{vol:.6,fade:80,loop:false});if(key==='d4')setTimeout(()=>{if(BGM.cur==='mus-rocket'&&BGM.a){BGM.a.pause();BGM.cur=null;BGM.a=null}},2300)}
+  if(stepIn){if(key==='a4'||key==='b4'||key==='d4'){BGM.cur=null;music('mus-rocket',{vol:.6,fade:40,loop:false});setTimeout(()=>musPre('mus-rocket'),3000);if(key==='d4')setTimeout(()=>{if(BGM.cur==='mus-rocket'&&BGM.a){BGM.a.pause();BGM.cur=null;BGM.a=null}},2300)}
     const mu={g0:['mus-natpark',.2],c0:['mus-fr-gamecorner',.2],m0:['mus-fr-mtmoon',.2],m8:['mus-halo',.32],v0:[null],w0:[null],x0:[null],e3:['mus-badge',.4]}[key];if(mu)music(mu[0],mu[0]?{vol:mu[1],loop:key!=='e3'}:undefined)}
   rkPanel(b,stepIn);
   // the phones: the pick, the bet, the year
@@ -5851,13 +5874,13 @@ function rkPanel(b,stepIn){const key=rkKey(b),sec=key[0],K=RK_K,r=rkRound(b);
   $('#rki').querySelectorAll('.rkthc').forEach((f,i)=>{const on=b>=(i?K.a2:K.a1),was=f.classList.contains('on');f.classList.toggle('on',on);f.classList.toggle('now',b===(i?K.a2:K.a1));if(on&&!was&&stepIn){f.classList.remove('in');void f.offsetWidth;f.classList.add('in')}});
   $('#rkzp').textContent=b>=K.x0?ll('השמיים זזו בערך ב־30°. המזלות לא זזו.','The sky moved about 30°. The signs didn\'t.'):ll('שיטה בת אלפיים שנה · 12 מזלות','A 2,000-year-old system · 12 signs');
   $('#rki').querySelectorAll('.rkqs p').forEach(q=>q.classList.toggle('on',b>=K.f3));
-  $('#rknp').classList.toggle('old',b>=K.m12)}
+  $('#rknp').classList.toggle('old',b>=K.m11c)}
 // where the subject stands: at the foot of the stem, then below the last ball opened, in the middle at the end
 function rkMeAt(b){const K=RK_K,n=(b>K.f4)+(b>K.v2)+(b>K.w2);if(b>=K.e0)return [6,12];return n?[RK_G.balls[rkBall(n-1)],12]:RK_G.me}
 // the actors at beat b; `into` = the beat being stepped into (its animation plays)
 function rkStage(b,into,run){const key=rkKey(b),sec=key[0],K=RK_K,w=S.mn.world,live=()=>S.sc?.run===run&&cur()?.id==='rk-4',M=S.rk,pl=mnPpl(),me=subjId();
   ['jessie','james','meowth'].forEach(k=>{const e=mnEl(k);e?.classList.remove('rkblast');mnSay(k,'')});
-  $('#rkcall').classList.toggle('on',key==='g0'||key==='c8');if(into===b&&(key==='g0'||key==='c8'))sfx('sfx-excl',.5);
+  $('#rkcall').classList.toggle('on',key==='g0'||key==='c8');if(into===b&&(key==='g0'||key==='c8'))sfx('sfx-ring',.7);
   if(w!=='corner')$('#rkslot')?.classList.remove('on','zoom');{const mg=$('#rkmagbig');mg.classList.toggle('on',w==='moon'&&(b===K.m3||b===K.m4));mg.classList.toggle('in',w==='moon'&&into===K.m3);if(into===K.m3)sfx('sfx-dex-page-added',.5);const mo=$("#rkfull");mo?.classList.toggle('on',w==='moon'&&b>=K.m1);mo?.classList.toggle('rise',w==='moon'&&into===K.m1)}if(w!=='safari')$('#rkdial')?.classList.remove('on');
   if(w==='gym'){mnCam(RK_GCAM,false);const G=RK_G;mnAt('oak',G.oak,'d');
     // everyone in the hall; the subject at the foot of the stem until a pick, then at the table
@@ -5910,7 +5933,7 @@ function rkSafari(b,into,run){const K=RK_K,F=RK_SF,live=()=>S.sc?.run===run,inn=
 // a straight walk between two map points (the Eeveelutions have no floor grid here)
 function mnGo2(k,a,b,ms){const el=mnEl(k);if(!el)return;mnPut(k,a,b[0]<a[0]?'l':'r',0);const d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d<1)return;mnWalk(k,[a,b],b[0]<a[0]?'l':'r',d/ms*1000)}
 // the net (after g4's line): the rope runs down from the basket to Jolteon, the net closes on it; then g5
-function rkNet(run,cb){const r=$('#rkrope'),n=$('#rknet');if(!n)return cb();r.classList.add('on');sfx('sfx-ball-toss',.6);setTimeout(()=>{if(S.sc?.run!==run)return;n.classList.add('fly','on');setTimeout(()=>{if(S.sc?.run!==run)return;sfx('sfx-caught-mon',.5);cb()},500)},600)}
+function rkNet(run,cb){const r=$('#rkrope'),n=$('#rknet');if(!n)return cb();r.classList.add('on');sfx('sfx-ball-toss',.6);setTimeout(()=>{if(S.sc?.run!==run)return;n.classList.add('fly','on');setTimeout(()=>{if(S.sc?.run!==run)return;cb()},500)},600)}
 // the blue scene: the whole Game Corner (c0-c1), then a close-up of one slot machine with the battle on its screen (c2-c5): the Hat over
 // Gyarados, then over Pikachu; the Thunderbolt and the damage formula building under it; back to the room for the call and the blast
 function rkCorner(b,into,run){const K=RK_K,live=()=>S.sc?.run===run,sl=$('#rkslot'),bt=$('#rkbt'),close=b>=K.c2&&b<=K.c7;
@@ -6016,7 +6039,7 @@ function lsBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),P=scSec('x-part-'+cf.p
   const R=S.lakeRes,yes=R?ll(`‫${R.y} מכם הימרו עליה`,`${R.y} of you backed it`):'';
   const pan=sci?`${trioHTML(0)}<p class="sceb" dir="ltr">WHAT IS SCIENCE</p><h2>${ll('מדע: טענה שאפשר להפריך','Science: a claim that can be falsified')}</h2>
     <div class="lscards" id="lscards">${[[ll('תצפית','Observation'),ll('גיאראדוס כחול. ועוד אחד. ועוד אחד.','A blue Gyarados. And another. And another.')],[ll('השערה','Hypothesis'),ll('כל הגיאראדוסים כחולים.','All Gyarados are blue.'),yes],[ll('ניסוי','Experiment'),ll('לא מחפשים עוד כחולים, אלא את מה שיפיל אותה.','Not more blue ones: what would bring it down.')],[ll('נפילה','It falls'),ll('אדום אחד מפיל הכול, וחוזרים להתחלה.','One red one brings it all down. Back to the start.')]].map(([h,t,x],i)=>`<div class="lsc${i===3?' dk':''}" data-i="${i}"><b>${i+1}</b><h3>${h}</h3><p>${t}</p>${x?`<em>${x}</em>`:''}</div>`).join('')}</div>
-    <div class="lsarc" id="lsarc"><img src="img/s493.webp" alt=""><div><em>${ll('ועכשיו, טענה שאי אפשר להפריך:','And now, a claim you can\'t refute:')}</em><p>${ll('ארסאוס בקע מביצה בתוך הריק, וברא את העולם.','Arceus hatched from an egg in the void, and created the world.')}</p><small>${ll('זה לא אומר שזה לא נכון. זה אומר שזה לא מדע.','That doesn\'t mean it isn\'t true. It means it isn\'t science.')}</small></div></div>
+    <div class="lsarc" id="lsarc"><img src="img/s493.webp" alt=""><div><em>${ll('ועכשיו, טענה. האם היא מדעית?','And now, a claim. Is it scientific?')}</em><p>${ll('ארסאוס בקע מביצה בתוך הריק, וברא את העולם.','Arceus hatched from an egg in the void, and created the world.')}</p></div></div>
     <div class="lspop" id="lspop"><img src="img/th-popper.webp" alt=""><div><i dir="ltr">SIDE NOTE</i><p>${ll('קרל פופר, 1934: טענה שאי אפשר להפריך היא לא טענה מדעית.','Karl Popper, 1934: a claim that can\'t be refuted is not a scientific claim.')}</p></div></div>`
    :cf.lake==='par'?`${trioHTML(2)}<p class="sceb" dir="ltr" id="lseb">PARADIGM · PIKACHU</p><h2 id="lsh2"></h2>
     <div class="lsgl">${PIKA_OPT.map(([k,he,en])=>`<div class="lsg" style="--c:${LENS_COL[k]}"><img src="img/${LENS_SPR[k]}.webp" alt=""><div><b>${ll('המשקפיים של '+PIKA_WHO[k][0],PIKA_WHO[k][1]+'’s glasses')}</b><p>"${ll(he,en)}"</p></div></div>`).join('')}</div>
@@ -6074,10 +6097,10 @@ function lsApply(b,anim){const C=S.sc,cf=SC[C.id],B=scBeats(C.id);++C.run;clearI
 const LS_BUB=4500;
 function lsWhyPaint(){const W=S.why,st=$('#scst');if(!W||!st||cur()?.id!=='s-lth')return;const k=+st.dataset.k||0,pl=lkPpl().filter(p=>!isPresenter(p)),th=id=>String(S.gIn?.[id]?.th||'').trim();
   W.ord=W.ord||[];W.seen=W.seen||{};pl.forEach(p=>{const t=th(p.id);if(t&&W.seen[p.id]!==t){W.seen[p.id]=t;W.ord=W.ord.filter(x=>x!==p.id);W.ord.push(p.id);W.lastAt=Date.now();clearTimeout(S.lsBubT);S.lsBubT=setTimeout(()=>{S.lsKey=null;lsWhyPaint()},LS_BUB+50)}});
-  const n=W.ph==='ask'?0:W.ph==='run'?(W.n||0):2,last=W.ph==='run'&&Date.now()-(W.lastAt||0)<LS_BUB?W.ord[W.ord.length-1]:null,nw=pl.filter(p=>th(p.id)).length;
+  const n=ROOM.legacy?(W.ph==='ask'?0:W.ph==='run'?(W.n||0):2):0,last=W.ph==='run'&&Date.now()-(W.lastAt||0)<LS_BUB?W.ord[W.ord.length-1]:null,nw=pl.filter(p=>th(p.id)).length;
   st.classList.toggle('cl1',n>=1&&k<3);st.classList.toggle('cl2',n>=2&&k<3);st.classList.toggle('rk',k===2);st.classList.toggle('glow',k>=3);
   const key=[k,W.ph,n,last,nw,...pl.map(p=>th(p.id))].join('|');if(S.lsKey===key)return;S.lsKey=key;
-  st.querySelectorAll('.lsp[data-p]').forEach(e=>{e.querySelector('.lsbub')?.remove();e.style.zIndex=e.dataset.z||(e.dataset.z=e.style.zIndex);const t=th(e.dataset.p);if(!t||W.ph==='ask')return;const big=e.dataset.p===last;e.insertAdjacentHTML('beforeend',big?`<i class="lsbub big"><small>${esc(person(e.dataset.p)?.name||'')}</small><span dir="auto">${esc(t)}</span></i>`:'<i class="lsbub mk">💬</i>');if(big)e.style.zIndex=9999});
+  st.querySelectorAll('.lsp[data-p]').forEach(e=>{e.querySelector('.lsbub')?.remove();e.style.zIndex=e.dataset.z||(e.dataset.z=e.style.zIndex);const t=th(e.dataset.p);if(!t||W.ph==='ask'||k>=2)return;const big=e.dataset.p===last;e.insertAdjacentHTML('beforeend',big?`<i class="lsbub big"><small>${esc(person(e.dataset.p)?.name||'')}</small><span dir="auto">${esc(t)}</span></i>`:'<i class="lsbub mk">💬</i>');if(big)e.style.zIndex=9999});
   const box=$('#lswhy');if(!box)return;
   if(k>=2){box.innerHTML='';return}
   const clk=W.ph==='run'?`<div class="lsclk" id="whyclk"><b>${Math.max(0,Math.ceil(whyT()-(Date.now()-W.t0)/1000))}</b><span>${ll('שניות','sec')}</span></div>`:'';
@@ -6562,7 +6585,8 @@ function lakePhone(me,G){const head=`<p class="eyebrow">LAKE OF RAGE</p>`;if(G.p
 // ---------- why so many Gyarados? the audience offers theories, the clues come in, and only then Team Rocket ----------
 const WHY_CLUES=[['עד לפני שבוע האגם היה מלא מג\'יקארפים. עכשיו אין כאן אף אחד.','A week ago the lake was full of Magikarp. Now there isn\'t a single one.'],['בכל האזור קולטים אות רדיו מוזר, בתדר שלא שייך לאף תחנה.','All over the area, radios pick up a strange signal on a frequency that belongs to no station.']];
 const WHY_BOTS=()=>EN?['Something in the water','They came here to breed','A trainer dumped them here','Global warming','Magikarp ran away from them']:['משהו במים','הם באו להטיל ביצים','מאמן זרק אותם כאן','התחממות גלובלית','המג\'יקארפים ברחו מהם'];
-const whyT=()=>S.fastOn?10:25,WHY_AT=[2,7],whyN=el=>WHY_AT.filter(t=>el>=t*(whyT()/15)).length;
+// round 115: no clues and 15 s in new rooms (ERI1 keeps both)
+const whyT=()=>ROOM.legacy?(S.fastOn?10:25):(S.fastOn?8:15),WHY_AT=[2,7],whyN=el=>ROOM.legacy?WHY_AT.filter(t=>el>=t*(whyT()/15)).length:0;
 const whyCur=()=>cur()?.kind==='why'||cur()?.id==='s-lth';
 function whyEnter(){S.why=S.why||{ph:'ask'};const W=S.why;whyPaint(true);gamePub();if(W.ph==='run')whyTick();
   if(W.ph==='ask'){clearTimeout(S.whyGoT);S.whyGoT=setTimeout(()=>{if(S.why===W&&W.ph==='ask'&&whyCur())whyGo(1)},2000)}if(W.ph==='end')whyAuto()}
@@ -6574,13 +6598,13 @@ function whyGo(d){const W=S.why;if(!W||d<0)return false;if(W.ph==='ask'){W.ph='r
 function whyPaint(full){if(cur()?.id==='s-lth')return lsWhyPaint();const W=S.why,cv=$('#cv');if(!W||!whyCur())return;const n=W.ph==='ask'?0:W.ph==='run'?(W.n||0):2,pl=lkPpl().filter(p=>!isPresenter(p));
   const cards=pl.map(p=>{const t=String(S.gIn?.[p.id]?.th||'').trim();return `<div class="whyb ${t?'':'off'}">${avHead(p,52)}<span><b>${esc(p.name)}</b>${t?`<em dir="auto">${esc(t)}</em>`:`<em>…</em>`}</span></div>`}).join('');
   if(!full&&$('#whyg')){$('#whyg').innerHTML=cards;return}
-  cv.innerHTML=`<div class="st why"><p class="lkeb" dir="ltr">LAKE OF RAGE · WHY?</p><h2 class="whyti">${ll('למה יש פתאום כל כך הרבה גיאראדוסים באגם?','Why are there suddenly so many Gyarados in the lake?')}</h2><p class="whyhow">${W.ph==='rocket'?'':ll('כתבו בטלפון את התיאוריה שלכם. הרמזים יגיעו לבד.','Write your theory on your phone. The clues come by themselves.')}</p>${W.ph==='ask'?`<div class="whyclk"><span>${ll('מתחילים…','Starting…')}</span></div>`:W.ph==='run'?`<div class="whyclk" id="whyclk"><b>${Math.ceil(whyT()-(Date.now()-W.t0)/1000)}</b><span>${ll('שניות','seconds')}</span></div>`:W.ph==='end'?`<div class="whyclk"><span>${ll('והתשובה האמיתית…','And the real answer…')}</span></div>`:''}
+  cv.innerHTML=`<div class="st why"><p class="lkeb" dir="ltr">LAKE OF RAGE · WHY?</p><h2 class="whyti">${ll('למה יש פתאום כל כך הרבה גיאראדוסים באגם?','Why are there suddenly so many Gyarados in the lake?')}</h2><p class="whyhow">${W.ph==='rocket'?'':ROOM.legacy?ll('כתבו בטלפון את התיאוריה שלכם. הרמזים יגיעו לבד.','Write your theory on your phone. The clues come by themselves.'):ll('כתבו בטלפון את התיאוריה שלכם.','Write your theory on your phone.')}</p>${W.ph==='ask'?`<div class="whyclk"><span>${ll('מתחילים…','Starting…')}</span></div>`:W.ph==='run'?`<div class="whyclk" id="whyclk"><b>${Math.ceil(whyT()-(Date.now()-W.t0)/1000)}</b><span>${ll('שניות','seconds')}</span></div>`:W.ph==='end'?`<div class="whyclk"><span>${ll('והתשובה האמיתית…','And the real answer…')}</span></div>`:''}
    <div class="whycl">${WHY_CLUES.slice(0,n).map((c,i)=>`<p><i>${ll('רמז','CLUE')} ${i+1}</i>${esc(LL(c))}</p>`).join('')}</div><div class="whyg" id="whyg">${cards}</div>
    ${trioHTML(1)}${W.ph==='rocket'?`<div class="whyr"><img src="img/tr-giovanni.webp" alt=""><div><h3>${ll('צוות רוקט.','Team Rocket.')}</h3><p>${ll('הם שידרו אות שמכריח מג\'יקארפים להתפתח, כדי לייצר כמה שיותר גיאראדוסים.','They broadcast a signal that forces Magikarp to evolve, to make as many Gyarados as they could.')}</p></div><div class="whyev"><img src="anim/129.gif" alt=""><b>→</b><img src="anim/shiny-130.gif" alt=""></div></div>`:''}</div>`}
 function whySend(){if((S.myG||{}).th)return;const t=($('#whyt')?.value||'').trim().slice(0,70);if(!t)return;S.myG={...(S.myG||{}),th:t};S.whyDraft=null;sfx('sfx-ball-toss');render();S.db.doc('stage/g-'+S.me).set({th:t},{merge:true}).catch(()=>toast(ll('לא נשלח, נסו שוב','Not sent, try again')))}
 function whyPhoneTick(){const box=$('#whypcl'),c=$('#whypclk');if(!box||S.whyRunAt==null){clearInterval(S.whyPT);return}const T=whyT(),el=(Date.now()-S.whyRunAt)/1000,n=whyN(el);if(c)c.textContent=Math.max(0,Math.ceil(T-el));
   if(box.children.length<n){box.innerHTML=WHY_CLUES.slice(0,n).map((x,i)=>`<div class="card whypnew" style="margin:0 0 8px"><b>${ll('רמז','Clue')} ${i+1}:</b> ${esc(LL(x))}</div>`).join('');try{navigator.vibrate?.(30)}catch(e){}}}
-function whyPhone(me,G){const mine=(S.myG||{}).th||'',n=G.ph==='end'||G.ph==='rocket'?2:0,head=`<p class="eyebrow">LAKE OF RAGE · WHY?</p><h1 style="margin:0 0 10px;font-size:25px">${ll('למה יש פתאום כל כך הרבה גיאראדוסים באגם?','Why are there suddenly so many Gyarados in the lake?')}</h1>`,cl=WHY_CLUES.slice(0,n).map((c,i)=>`<div class="card" style="margin:0 0 8px"><b>${ll('רמז','Clue')} ${i+1}:</b> ${esc(LL(c))}</div>`).join('');
+function whyPhone(me,G){const mine=(S.myG||{}).th||'',n=ROOM.legacy&&(G.ph==='end'||G.ph==='rocket')?2:0,head=`<p class="eyebrow">LAKE OF RAGE · WHY?</p><h1 style="margin:0 0 10px;font-size:25px">${ll('למה יש פתאום כל כך הרבה גיאראדוסים באגם?','Why are there suddenly so many Gyarados in the lake?')}</h1>`,cl=WHY_CLUES.slice(0,n).map((c,i)=>`<div class="card" style="margin:0 0 8px"><b>${ll('רמז','Clue')} ${i+1}:</b> ${esc(LL(c))}</div>`).join('');
   if(G.ph==='rocket')return head+cl+`<div class="card center"><p style="margin:0">${ll('מסתכלים על המסך.','Look at the screen.')}</p></div>`;
   if(G.ph==='ask')return head+`<div class="card center"><p style="margin:0">${ll('עוד רגע השעון מתחיל, והרמז הראשון עולה על המסך.','The clock starts in a moment, with the first clue on the screen.')}</p></div>`;
   if(G.ph==='run'){if(S.whyRunAt==null)S.whyRunAt=Date.now();clearInterval(S.whyPT);S.whyPT=setInterval(whyPhoneTick,300);setTimeout(whyPhoneTick,0)}else{S.whyRunAt=null;clearInterval(S.whyPT)}
@@ -6592,7 +6616,7 @@ function whyPhone(me,G){const mine=(S.myG||{}).th||'',n=G.ph==='end'||G.ph==='ro
 
 // ---------- Pikachu refuses: everyone throws Poké Balls at him from their phones, he zaps every one; then "why does he refuse?" and the answers turn out to be the three pairs of glasses ----------
 const PIKA_OPT=[['edu','צריך לאלף אותו','He needs training'],['med','אולי הוא פצוע','Maybe he\'s hurt'],['soc','הוא רוצה חבר, לא בעלים','He wants a friend, not an owner']],PIKA_WHO={edu:ROOM.legacy?['פרופ׳ אוק','Professor Oak']:['השוטרת ג׳ני','Officer Jenny'],med:['האחות ג׳וי','Nurse Joy'],soc:['אש','Ash']};
-const pikaT=()=>S.fastOn?5:12,pikaQ=()=>S.fastOn?6:15;
+const pikaT=()=>S.fastOn?3:6,pikaQ=()=>S.fastOn?6:15;
 function pikaEnter(){let P=S.pika;if(!P){P=S.pika={ph:'throw',seen:{},n:0,end:Date.now()+pikaT()*1000};lkPpl().forEach(p=>P.seen[p.id]=S.gIn?.[p.id]?.pk||0)}pikaPaint();gamePub();pikaTick()}
 function pikaTick(){const P=S.pika;clearInterval(S.pikaT);S.pikaT=setInterval(()=>{if(S.pika!==P||cur()?.kind!=='pika'){clearInterval(S.pikaT);return}const l=Math.max(0,Math.ceil((P.end-Date.now())/1000)),c=$('#pkclk b');if(c)c.textContent=l;
   if(P.ph==='throw'&&Date.now()>P.end){if(pkNoPoll())pikaDone();else pikaWhy()}else if(P.ph==='why'&&Date.now()>P.end)pikaReveal()},250)}
