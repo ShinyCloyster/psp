@@ -710,12 +710,22 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webki
 .rdsl{margin:0;font-size:15px;line-height:1.45;opacity:.6}.rdsl.me{opacity:1;background:#F2C94C;color:#161A2E;border-radius:8px;padding:6px 10px;font-size:17px}.rdsl.fold{font-style:italic;opacity:.45}
 .rdpart{margin:10px 0 2px;font-size:13px;color:var(--gold);font-weight:700}
 #rdcue.now{position:fixed;inset:0;z-index:2000;background:rgba(10,12,24,.96);display:flex;align-items:center;justify-content:center;padding:18px}
-#rdcue .rdnow{background:#F2C94C;color:#161A2E;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;width:100%;max-width:520px;animation:rkpop .45s cubic-bezier(.3,1.5,.5,1)}
+#rdcue .rdnow{background:#F2C94C;color:#161A2E;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;width:100%;max-width:520px}
 #rdcue .rdnow h2{margin:0;font-size:24px;color:#161A2E}
 #rdcue .rdwho{display:flex;align-items:center;gap:12px;font-size:28px}
 #rdcue .rdline{font-size:30px;line-height:1.4;font-weight:700;margin:0}
 #rdcue .rdwith{margin:0;font-size:15px}
-#rdcue.next{position:fixed;left:10px;right:10px;bottom:10px;z-index:1950;animation:rkpop .4s cubic-bezier(.3,1.5,.5,1)}
+#rdcue.next{position:fixed;left:10px;right:10px;bottom:10px;z-index:1950}#rdcue.next.pop{animation:rkpop .4s cubic-bezier(.3,1.5,.5,1)}#rdcue.now.pop{animation:rdfade .25s}@keyframes rdfade{from{opacity:0}}
+#rdcue .rdwith2{display:block;font-size:13px;opacity:.75;margin-top:2px}
+#rdlive{position:fixed;left:0;right:0;bottom:0;z-index:1950;height:52vh;display:flex;flex-direction:column;background:rgba(16,19,36,.98);color:var(--cream);border-top:4px solid #F2C94C;border-radius:18px 18px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.5)}
+#rdlive.min{height:auto}#rdlive.min .rdlb{display:none}
+.rdlh{display:flex;align-items:center;gap:10px;padding:8px 14px;cursor:pointer}.rdlh>div{flex:1;min-width:0}.rdlh small{display:block;color:#F2C94C;font-size:13px;font-weight:700}.rdlh b{font-size:17px}
+.rdlm{background:none;border:2px solid var(--mist,#556);color:var(--cream);border-radius:50%;width:34px;height:34px;font-size:15px;flex:none}
+#rdlive.soon .rdlh b{color:#F2C94C}#rdlive.mine .rdlh{background:#F2C94C;color:#161A2E;border-radius:14px 14px 0 0}#rdlive.mine .rdlh small,#rdlive.mine .rdlm{color:#161A2E;border-color:#161A2E}
+.rdlb{flex:1;overflow:auto;padding:4px 14px 30vh;-webkit-overflow-scrolling:touch}
+.rdll{margin:0 0 8px;font-size:16px;line-height:1.45;opacity:.75;border-radius:10px;padding:4px 8px;transition:background .3s,opacity .3s}.rdll.lect{font-size:14px;opacity:.5}
+.rdll.past{opacity:.3}.rdll.me{color:#F2C94C}.rdll.cur{opacity:1;background:rgba(255,255,255,.12);outline:2px solid rgba(255,255,255,.5)}.rdll.me.cur{background:#F2C94C;color:#161A2E;outline:none;font-size:19px;font-weight:700}
+body.rdlive-on{padding-bottom:52vh}
 #rdcue .rdnext{display:flex;gap:10px;align-items:center;background:rgba(22,26,46,.97);color:var(--cream);border:3px solid #F2C94C;border-radius:14px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
 #rdcue .rdnext small{color:#F2C94C;font-size:14px;font-weight:700}#rdcue .rdnext p{margin:2px 0 0;font-size:18px;line-height:1.4}
 .rdhs{margin:10px 0 4px;font-size:13px;color:var(--gold)}
@@ -2223,7 +2233,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1795908225';
+const BUILDV='1795915979';
 // background music: one track at a time, crossfaded
 const BGM={cur:null,a:null},MUS_OGG=new Set(['mus-route29','mus-cycling','mus-surfing','mus-lab','mus-wild','mus-trainer']);
 function fadeAudio(a,to,ms,done){if(!a)return;clearInterval(a._f);const from=a.volume,t0=performance.now();a._f=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k>=1){clearInterval(a._f);done&&done()}},40)}
@@ -2764,7 +2774,12 @@ function render(){
   rememberRoom();
   const hc=(location.hash||'').match(/^#c=([a-z0-9]{6})$/i);
   if(hc){app.innerHTML=`<div class="col">${archCardView(hc[1].toLowerCase())}</div>`;bindPhone();return}
-  app.innerHTML=`<div class="col">${S.remoteMode?remoteView():phoneView()}</div>`;
+  {const H=`<div class="col">${S.remoteMode?remoteView():phoneView()}</div>`,ae=document.activeElement,typing=ae&&app.contains(ae)&&/^(TEXTAREA|INPUT)$/.test(ae.tagName)&&ae.type!=='button',
+      norm=h=>h.replace(/(<textarea[^>]*>)[\s\S]*?(<\/textarea>)/g,'$1$2').replace(/\svalue="[^"]*"/g,'');
+    // round 114b: while someone types, a snapshot that changes nothing else on the page doesn't rebuild it (that closed the keyboard)
+    if(typing&&S.phH&&norm(H)===S.phH){try{albTick();rdFab();rdCueTick()}catch(e){}return}
+    const fid=typing&&ae.id?{id:ae.id,v:ae.value,a:ae.selectionStart,b:ae.selectionEnd}:null;S.phH=norm(H);app.innerHTML=H;
+    if(fid)setTimeout(()=>{const n=document.getElementById(fid.id);if(n&&n!==document.activeElement){if(n.value!==fid.v&&!n.value)n.value=fid.v;try{n.focus({preventScroll:true});n.setSelectionRange(fid.a,fid.b)}catch(e){}}},0)}
   {const gbx=app.querySelector('.col>.gb');if(gbx){const col=gbx.parentElement,scr=document.createElement('div');scr.className='gbscr';[...col.children].filter(e=>e!==gbx).forEach(e=>scr.appendChild(e));col.insertBefore(scr,gbx);col.classList.add('gbcol');if(scr.querySelector('.mir'))scr.classList.add('mirm')}}
   try{mirPaint()}catch(e){} // round 92: the whole phone is a Game Boy
   try{if(S.myIntro==null){try{const r=RAWSTORE.get('psp-intro')||'';S.myIntro=/^\{/.test(r)?JSON.parse(r):r}catch(e){S.myIntro=''}}introBtn()}catch(e){}
@@ -5505,8 +5520,9 @@ function rdOn(me){return !!me&&!ROOM.legacy&&!isScreen()&&!S.remoteMode&&!me.rem
 // the screen: who reads now and next
 function cpCastPub(){if(!S.db||!isScreen())return;const it=cur(),sc=it?.id;let d={sid:''};
   if(RD_SC[sc]&&S.sc?.id===sc&&!ROOM.legacy){const L=rdRaw(sc),b=S.sc.b,R=rdRoles(),by={};Object.entries(R).forEach(([k,p])=>{if(p&&rdScOf(k)===sc)(by[p]||(by[p]=[])).push(k)});
-    const pk=x=>x&&x.r.length?{r:x.r,w:x.w,he:x.he,en:x.en,k:x.k}:null;
-    d={sid:sc+'|'+(S.state?.eve||''),sc,roles:by,now:pk(L[b]),next:pk(L.slice(b+1).find(x=>x.said))}}
+    const pk=x=>x&&x.r.length?{r:x.r,w:x.w,he:x.he,en:x.en,k:x.k}:null,pu=x=>({r:x.r,w:x.w,he:x.he,en:x.en,k:x.k});
+    // up: the next said lines (anyone's, Oak's too), so a phone can count down "2 more lines, then you"
+    d={sid:sc+'|'+(S.state?.eve||''),sc,b,k:L[b]?.k||'',said:!!L[b]?.said,roles:by,now:pk(L[b]),next:pk(L.slice(b+1).find(x=>x.said)),up:L.slice(b+1).filter(x=>x.said).slice(0,6).map(pu)}}
   const k=JSON.stringify(d);if(k===S.castKey)return;S.castKey=k;S.db.doc('stage/cast').set(d).catch(()=>{})}
 setInterval(()=>{try{if(isScreen()&&RD_SC[cur()?.id])cpCastPub()}catch(e){}},1500);
 // the round-111 pilot's phone cards are replaced by the overlay below
@@ -5514,15 +5530,41 @@ function cpCastCard(){return ''}
 function cpCastNow(){return false}
 function rdHit(x,me){const C=S.cast,mine=C?.roles?.[me?.id]||[];return x&&x.r?x.r.find(k=>mine.includes(k)):null}
 function rdReader(k){const C=S.cast,p=Object.entries(C?.roles||{}).find(([id,L])=>(L||[]).includes(k))?.[0];return p?esc(person(p)?.name||''):''}
-function rdCueTick(){const me=S.me&&person(S.me),C=S.cast;let el=document.getElementById('rdcue');
-  const on=rdOn(me)&&C?.sc,kn=on&&rdHit(C.now,me),kx=on&&!kn&&rdHit(C.next,me);
-  if(!kn&&!kx){el?.remove();return}
-  const x=kn?C.now:C.next,k=kn||kx,title=x.r.length>1?rdName(x.w):rdName(k),oth=x.r.filter(r=>r!==k);
+// round 114b: a small role sees a strip from 4 lines ahead, counting down ("2 more lines, then you") with the line itself so they can get ready,
+// and on their line the whole phone. A big role (3+ lines in the scene: Monica, Jessie, James, Meowth) gets the live script instead: the whole
+// scene in a bottom sheet, the line being said now marked, theirs in yellow. Animations pop only when the line changes (rdPop).
+const RD_AHEAD=4;
+function rdCount(C,me){const up=C?.up||[],j=up.findIndex(x=>rdHit(x,me));return j<0?null:Math.max(1,j+(C.said?1:0))}
+function rdBig(sc,mine){if(!sc||!mine.length)return false;const L=rdRaw(sc);return mine.some(k=>rdScOf(k)===sc&&L.filter(l=>l.r.includes(k)).length>=3)}
+function rdLeft(n){return n===1?ll('המשפט הבא שלך','Your line is next'):ll(`עוד ${n} משפטים ותורך`,`${n} more lines, then you`)}
+function rdPop(el,key){if(el.dataset.pk===key)return;el.dataset.pk=key;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
+function rdCueTick(){const me=S.me&&person(S.me),C=S.cast,on=rdOn(me)&&C?.sc,mine=on?(C.roles?.[me.id]||[]):[];
+  const big=on&&rdBig(C.sc,mine);rdLive(big?C:null,me,mine);
+  let el=document.getElementById('rdcue');const kn=on&&!big&&rdHit(C.now,me),n=on&&!big&&!kn?rdCount(C,me):null,show=kn||(n!=null&&n<=RD_AHEAD);
+  if(!show){el?.remove();return}
+  const x=kn?C.now:C.up[C.up.findIndex(y=>rdHit(y,me))],k=rdHit(x,me),title=x.r.length>1?rdName(x.w):rdName(k),oth=x.r.filter(r=>r!==k);
   const withH=oth.length?`<p class="rdwith">${ll('ביחד עם','Together with')}: ${oth.map(r=>`${esc(rdName(r))}${rdReader(r)?' ('+rdReader(r)+')':''}`).join(' · ')}</p>`:'';
   const h=kn?`<div class="rdnow"><h2>${ll('התור שלך! להקריא בקול','Your turn! Read it out loud')}</h2><div class="rdwho">${rdFace(k,64)}<b>${esc(title)}</b></div><p class="rdline" dir="auto">${esc(ll(x.he,x.en))}</p>${withH}</div>`
-    :`<div class="rdnext">${rdFace(k,40)}<div><small>${ll(gx('תיכף אתה אומר','תיכף את אומרת'),'Coming up, you say')} · ${esc(title)}</small><p dir="auto">${esc(ll(x.he,x.en))}</p></div></div>`;
+    :`<div class="rdnext">${rdFace(k,40)}<div><small>${esc(rdLeft(n))} · ${esc(title)}</small><p dir="auto">${esc(ll(x.he,x.en))}</p>${oth.length?`<span class="rdwith2">${ll('ביחד עם','Together with')} ${oth.map(r=>esc(rdName(r))).join(', ')}</span>`:''}</div></div>`;
   if(!el){el=document.createElement('div');el.id='rdcue';document.body.appendChild(el)}
-  el.className=kn?'now':'next';el.dir=EN?'ltr':'rtl';if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}}
+  const cls=kn?'now':'next';if(!el.classList.contains(cls)){el.classList.remove('now','next');el.classList.add(cls)}
+  el.dir=EN?'ltr':'rtl';if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}rdPop(el,cls+'|'+x.k)}
+// the live script for a big role
+function rdLive(C,me,mine){let el=document.getElementById('rdlive');document.body.classList.toggle('rdlive-on',!!C&&!S.rdMin);
+  if(!C){el?.remove();return}
+  const L=rdRaw(C.sc).filter(l=>l.said),key=C.sc+'|'+(EN?'en':'he')+'|'+mine.join(',');
+  if(!el){el=document.createElement('div');el.id='rdlive';document.body.appendChild(el)}
+  el.dir=EN?'ltr':'rtl';el.classList.toggle('min',!!S.rdMin);
+  if(el.dataset.key!==key){el.dataset.key=key;const roles=mine.filter(k=>rdScOf(k)===C.sc),lect=w=>w==='oak'||w==='eyal';
+    el.innerHTML=`<div class="rdlh" onclick="S.rdMin=!S.rdMin;this.parentElement.dataset.cur='';rdCueTick()">${rdFace(roles[0],36)}<div><small>🎭 ${esc(roles.map(rdName).join(' · '))}</small><b class="rdlc"></b></div><button class="rdlm" aria-label="${ll('הקטנה','Minimize')}"></button></div>
+      <div class="rdlb">${L.map(l=>`<p class="rdll${l.r.some(k=>mine.includes(k))?' me':''}${lect(l.w)?' lect':''}" data-k="${esc(l.k)}"><b>${esc(rdName(l.w))}:</b> <span dir="auto">${esc(ll(l.he,l.en))}</span></p>`).join('')}</div>`;el.dataset.cur=''}
+  // where we are: the line on the screen now, or (on a silent beat) the next one coming
+  const ks=L.map(l=>l.k),at=C.said&&ks.includes(C.k)?ks.indexOf(C.k):C.up?.[0]?ks.indexOf(C.up[0].k):-1,mineNow=!!(C.said&&rdHit(C.now,me));
+  const n=rdCount(C,me),c=el.querySelector('.rdlc'),t=mineNow?ll('🎤 תורך! להקריא בקול','🎤 Your turn! Read it out loud'):n!=null?rdLeft(n):ll('אין לך עוד שורות בסצנה','No more lines for you in this scene');
+  if(c&&c.textContent!==t)c.textContent=t;el.classList.toggle('mine',mineNow);el.classList.toggle('soon',!mineNow&&n===1);
+  const mb=el.querySelector('.rdlm');if(mb)mb.textContent=S.rdMin?'▴':'▾';
+  const pos=String(at)+(C.said?'s':'');if(el.dataset.cur!==pos){el.dataset.cur=pos;el.querySelectorAll('.rdll').forEach((p,i)=>{p.classList.toggle('cur',i===at&&C.said);p.classList.toggle('past',i<at)});
+    const cur=el.querySelectorAll('.rdll')[Math.max(0,at)],box=el.querySelector('.rdlb');if(cur&&box&&!S.rdMin)box.scrollTo({top:Math.max(0,cur.offsetTop-box.offsetTop-box.clientHeight*.3),behavior:el.dataset.seen?'smooth':'auto'});el.dataset.seen='1'}}
 // the 🎭 button beside the album, and the script page
 function rdFab(){const me=S.me&&person(S.me);let b=document.getElementById('rdfab');const n=rdOn(me)&&!S.intro?.live&&S.setupLoaded?rdMine(me.id).length:0;
   if(!n){b?.remove();return}if(!b){b=document.createElement('button');b.id='rdfab';b.onclick=rdOpen;b.setAttribute('aria-label',ll('התסריט שלי','My script'));document.body.appendChild(b)}
@@ -6288,9 +6330,9 @@ function exApply(b,anim){const C=S.sc,B=scBeats(C.id);++C.run;clearInterval(S.sc
 // When two shapes are the same, the engine looks at what else differs: the type (Normal vs Psychic, lit on the cards), and the evolution
 // way and the pull, left for the last course (named, not explained). Bill: off to the Mansion, I'll wait for you in Viridian (he and Ditto
 // teleport away). Round 113b (Eyal): Seviper/Rayquaza and the legendaries line dropped.
-// Reuses the Mt. Moon actors (mnActorHTML/mnPut/mnWalk/mnCam on #mnin, world 'cgym'). Sprites: python app/mew_build.py.
+// Reuses the Mt. Moon actors (mnActorHTML/mnPut/mnWalk/mnCam on #mnin, world 'bgym'). Sprites: python app/mew_build.py.
 const BS_F=.625,BS_IMG='img/tw-gym8.webp',BS_CAM=[8,0,178,150];
-MN_MAP.cgym=[BS_IMG,1000*BS_F,727*BS_F];
+MN_MAP.bgym=[BS_IMG,1000*BS_F,727*BS_F];
 Object.assign(MN_SPR,{mew:['img/bs-mew.png',42,48,4,4,2,[0,1,2,3]],ditto:['img/bs-ditto.png',34,28,4,4,2,[0,1,2,3]]});
 Object.assign(MN_SC,{mew:.62,ditto:.46});
 // gym tiles (26 px in the picture, BS_F smaller here): Bill on the leader's rug, Mew/Ditto to his right
@@ -6343,7 +6385,7 @@ function bsBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),bar=scSec(cf.bar)?.que
     <img class="sclect${fresh?' rise':''}" id="sclect" src="img/tr-bill.webp" alt="">
     <div class="scbox${fresh?' rise':''}"><b class="scname">${ll(...cf.name)}</b><p class="sctx" id="sctx"></p><div class="scmini off" id="twmini"></div></div></div>`;
   S.mn.world=''}
-function bsWorldHTML(){const G=TOWN.gym8,pl=mnPpl().slice(0,G.seats.length);S.mnN={};pl.forEach(({p,n})=>S.mnN['p:'+p.id]=n);const[,w,h]=MN_MAP.cgym,W=w*MN_Z,H=h*MN_Z;
+function bsWorldHTML(){const G=TOWN.gym8,pl=mnPpl().slice(0,G.seats.length);S.mnN={};pl.forEach(({p,n})=>S.mnN['p:'+p.id]=n);const[,w,h]=MN_MAP.bgym,W=w*MN_Z,H=h*MN_Z;
   return `<div class="lsin exin bsin" id="mnin" style="width:${W}px;height:${H}px"><img class="lsimg" src="${BS_IMG}" alt="" style="width:${W}px;height:${H}px">${['bill','mew','ditto'].map(k=>mnActorHTML(k)).join('')}${pl.map(({p})=>mnActorHTML('p:'+p.id,p.name)).join('')}</div>`}
 // Mew into Ditto: both as white silhouettes, swapping faster and faster, then Ditto and a flash (Transform)
 function bsMorph(a,b,at,run,cb){const live=()=>S.sc?.run===run&&cur()?.id==='g-mew',A=mnEl(a),B=mnEl(b);if(!A||!B)return;
@@ -6379,7 +6421,7 @@ function bsStage(k,into,run){const K=BS_K,P=BS_P,G=TOWN.gym8,st=bsState(k),live=
     S.bsTo2=setTimeout(()=>{if(!live())return;mnFlash(at);sfx('sfx-ball-poof',.4);mnPut('ditto',null)},700)},2600)}
 function bsApply(b,anim){const C=S.sc,B=scBeats(C.id);++C.run;clearInterval(S.scT);C.typing=C.fly=0;const st=$('#scst');if(!st)return;
   const run=C.run,into=anim?b:-1;st.dataset.k=b;
-  if(S.mn.world!=='cgym'||!$('#mnin')){S.mn.world='cgym';$('#mnw').innerHTML=bsWorldHTML()}
+  if(S.mn.world!=='bgym'||!$('#mnin')){S.mn.world='bgym';$('#mnw').innerHTML=bsWorldHTML()}
   bsStage(b,into,run);$('#bsh2').textContent=BS_H(b);
   // the chart waits for Ditto's transform before it changes
   clearTimeout(S.bsCh);if(into===BS_K.ditto){S.bsCh=setTimeout(()=>{if(S.sc?.run===run)bsChart(b,true)},2300)}else bsChart(b,anim);
@@ -6523,11 +6565,11 @@ function whyPhone(me,G){const mine=(S.myG||{}).th||'',n=G.ph==='end'||G.ph==='ro
   if(G.ph==='rocket')return head+cl+`<div class="card center"><p style="margin:0">${ll('מסתכלים על המסך.','Look at the screen.')}</p></div>`;
   if(G.ph==='ask')return head+`<div class="card center"><p style="margin:0">${ll('עוד רגע השעון מתחיל, והרמז הראשון עולה על המסך.','The clock starts in a moment, with the first clue on the screen.')}</p></div>`;
   if(G.ph==='run'){if(S.whyRunAt==null)S.whyRunAt=Date.now();clearInterval(S.whyPT);S.whyPT=setInterval(whyPhoneTick,300);setTimeout(whyPhoneTick,0)}else{S.whyRunAt=null;clearInterval(S.whyPT)}
-  const v=S.whyDraft!=null?S.whyDraft:mine,clk=G.ph==='run'?`<div class="whypc"><b id="whypclk">${whyT()}</b><span>${ll('שניות','seconds')}</span></div><div id="whypcl"></div>`:cl;
+  const v=S.whyDraft!=null?S.whyDraft:mine,clk=G.ph==='run'?`<div class="whypc"><b id="whypclk">${whyT()}</b><span>${ll('שניות','seconds')}</span></div>`:cl,pcl=G.ph==='run'?'<div id="whypcl" style="margin-top:12px"></div>':'';
   // round 96: one theory per person; once sent it's locked
-  if(mine)return head+clk+`<div class="card" style="margin:0"><p class="muted" style="margin:0 0 6px;font-size:13px">${ll('התיאוריה שלך','Your theory')}</p><p dir="auto" style="margin:0;font-size:18px">${esc(mine)}</p></div><p class="muted center" style="margin:10px 0 0">${ll('נשלח ✓ מסתכלים על המסך.','Sent ✓ Look at the screen.')}</p>`;
+  if(mine)return head+clk+`<div class="card" style="margin:0"><p class="muted" style="margin:0 0 6px;font-size:13px">${ll('התיאוריה שלך','Your theory')}</p><p dir="auto" style="margin:0;font-size:18px">${esc(mine)}</p></div><p class="muted center" style="margin:10px 0 0">${ll('נשלח ✓ מסתכלים על המסך.','Sent ✓ Look at the screen.')}</p>${pcl}`;
   if(G.ph!=='run')return head+cl+`<div class="card center"><p style="margin:0">${ll('הזמן נגמר. מסתכלים על המסך.','Time is up. Look at the screen.')}</p></div>`;
-  return head+clk+`<textarea id="whyt" maxlength="70" rows="3" style="width:100%" oninput="S.whyDraft=this.value" placeholder="${ll('התיאוריה שלי…','My theory…')}">${esc(v)}</textarea><button class="btn" style="width:100%;margin-top:10px" onclick="whySend()">${ll('לשלוח','Send')}</button><p class="muted center" style="margin:10px 0 0">${ll('שולחים פעם אחת. הרמזים מופיעים כאן ועל המסך.','You send once. The clues appear here and on the screen.')}</p>`}
+  return head+clk+`<textarea id="whyt" maxlength="70" rows="3" style="width:100%" oninput="S.whyDraft=this.value" placeholder="${ll('התיאוריה שלי…','My theory…')}">${esc(v)}</textarea><button class="btn" style="width:100%;margin-top:10px" onclick="whySend()">${ll('לשלוח','Send')}</button><p class="muted center" style="margin:10px 0 0">${ll('שולחים פעם אחת. הרמזים מופיעים כאן ועל המסך.','You send once. The clues appear here and on the screen.')}</p>${pcl}`}
 
 // ---------- Pikachu refuses: everyone throws Poké Balls at him from their phones, he zaps every one; then "why does he refuse?" and the answers turn out to be the three pairs of glasses ----------
 const PIKA_OPT=[['edu','צריך לאלף אותו','He needs training'],['med','אולי הוא פצוע','Maybe he\'s hurt'],['soc','הוא רוצה חבר, לא בעלים','He wants a friend, not an owner']],PIKA_WHO={edu:ROOM.legacy?['פרופ׳ אוק','Professor Oak']:['השוטרת ג׳ני','Officer Jenny'],med:['האחות ג׳וי','Nurse Joy'],soc:['אש','Ash']};
