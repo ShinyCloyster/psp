@@ -2294,7 +2294,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796035205';
+const BUILDV='1796035612';
 // background music: one track at a time, crossfaded
 const BGM={cur:null,a:null},MUS_OGG=new Set(['mus-route29','mus-cycling','mus-surfing','mus-lab','mus-wild','mus-trainer']);
 function fadeAudio(a,to,ms,done){if(!a)return;clearInterval(a._f);const from=a.volume,t0=performance.now();a._f=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k>=1){clearInterval(a._f);done&&done()}},40)}
@@ -2459,8 +2459,8 @@ function invSub(){
 const fakeList=t=>String(t||'').split(/[\r\n]+/).map(l=>l.trim()).filter(Boolean).slice(0,12).map(l=>{const m=l.match(/^(.*?)[,،]\s*(נ|f|F|בת)\s*$/);return m?[m[1].trim().slice(0,40),'f']:[l.replace(/[,،]\s*(ז|m|M|בן)\s*$/,'').trim().slice(0,40),'m']}).filter(x=>x[0]);
 // round 117: each real invitation gets its evening's room code early (state/<code> {status:'pre'}, invites/<id>.rc). The remote friends' questionnaire
 // runs in that room from the day the date is set (remote/<code>~r<key>), and 'Open the evening' fills the same code, so their answers are already in.
-async function invReserve(){if(S.rcBusy||!S.canEdit||!isScreen()||ROOM.code||!S.roomList||!S.invites||!S.db?.raw)return;const v=S.invites.find(x=>!x.test&&!x.rc&&!x.room);if(!v)return;S.rcBusy=true;
-  try{const taken=new Set(S.roomList.map(r=>r.code));let c;do{c=Array.from({length:4},()=>ROOM_ABC[Math.floor(Math.random()*ROOM_ABC.length)]).join('')}while(taken.has(c)||c===LEGACY_ROOM);
+async function invReserve(){if(S.rcBusy||!S.canEdit||!isScreen()||ROOM.code||!S.roomList||!S.invites||!S.db?.raw)return;const v=S.invites.find(x=>!x.rc&&!x.room);if(!v)return;S.rcBusy=true;
+  try{const taken=new Set(S.roomList.map(r=>r.code)),rnd=k=>Array.from({length:k},()=>ROOM_ABC[Math.floor(Math.random()*ROOM_ABC.length)]).join('');let c;do{c=v.test?'T'+rnd(3):rnd(4)}while(taken.has(c)||c===LEGACY_ROOM||(!v.test&&c[0]==='T'));
     await S.db.raw.doc('state/'+c).set({subject:v.subject||'',gender:v.g==='f'?'f':'m',lang:v.lang==='en'?'en':'he',status:'pre',pre:{inv:v.id},eve:0,open:0,closed:[],result:null,revealed:false});
     await S.db.raw.doc('invites/'+v.id).update({rc:c});v.rc=c}catch(e){console.warn('rc',e)}S.rcBusy=false;setTimeout(invReserve,400)}
 function invForm(){const N=S.ni;
@@ -7985,13 +7985,16 @@ async function invCopyPhotos(c){const v=S.nrInv&&(S.invites||[]).find(x=>x.id===
 // the invitation this evening comes from: its id and the characters picked (by name), so the evening carries them
 function invFrom(){const v=S.nrInv&&(S.invites||[]).find(x=>x.id===S.nrInv);if(!v)return null;const av={},team=[],g={},w={},rw={};if(typeof v.av==='number')av[v.subject]=v.av;
   Object.entries(v.team||{}).forEach(([k,x])=>{if(!x||x.ans==='removed'||x.ans==='no')return;if(x.r){if(typeof x.w==='number')rw['r'+k]=x.w;return}if(x.ans==='yes'){team.push({n:x.n,g:x.g});if(x.g==='m'||x.g==='f')g[x.n]=x.g;if(typeof x.w==='number')w[x.n]=x.w;if(typeof x.av==='number')av[x.n]=x.av}});return {id:v.id,av,team,g,w,rw,rc:v.rc||''}}
-async function rehearseCreate(nm,lang,skip,fast,iv){const taken=new Set((S.roomList||[]).map(r=>r.code));let c;do{c='T'+Array.from({length:3},()=>ROOM_ABC[Math.floor(Math.random()*ROOM_ABC.length)]).join('')}while(taken.has(c));
+async function rehearseCreate(nm,lang,skip,fast,iv){const taken=new Set((S.roomList||[]).map(r=>r.code));let c=iv?.rc&&iv.rc[0]==='T'?iv.rc:'';if(!c)do{c='T'+Array.from({length:3},()=>ROOM_ABC[Math.floor(Math.random()*ROOM_ABC.length)]).join('')}while(taken.has(c));
   // the friends: the names typed on the card first, then the invitation's team, then Pokémon names; as many as the card's count (or names)
   const B=lang==='en'?BOTS_EN:BOTS_HE,TM=(iv&&iv.team)||[],typed=(S.nrnames||'').split(/[,،\r\n]+/).map(x=>x.trim()).filter(Boolean).slice(0,14),
     pool=[...typed,...TM.map(x=>x.n).filter(n=>n&&!typed.includes(n))],nf=Math.max(1,Math.min(14,Math.max(S.nrc||5,pool.length))),spare=(lang==='en'?BOT_SPARE_EN:BOT_SPARE_HE).filter(n=>!pool.includes(n)),
     fw=Math.round(60/nf),ros=[{id:'subj',name:nm||B[0][0],role:'self',weight:40,bot:true,relation:''},...Array.from({length:nf},(_,i)=>({id:'bot'+(i+1),name:pool[i]||spare[i-pool.length]||((lang==='en'?'Bot ':'בוט ')+(i+1)),role:'friend',weight:fw,bot:true,relation:ll('חבר/ה','friend')}))];
+  if(iv&&(Object.keys(iv.w||{}).length||Object.keys(iv.rw||{}).length)){
+    for(const rid of Object.keys(iv.rw||{})){const d=await rawOnce('remote/'+c+'~'+rid).catch(()=>null);if(d&&d.done)ros.push({id:rid,name:d.name,role:d.relation||'friend',weight:+iv.rw[rid]||1,remote:true,relation:ll('חבר/ה','friend')})}
+    ros[0].weight=45;ros.slice(1).forEach(p=>{if(!p.remote)p.weight=+(iv.w||{})[p.name]||1});const sum=ros.slice(1).reduce((a,p)=>a+p.weight,0);let left=55;ros.slice(1).forEach((p,i,A)=>{p.weight=i===A.length-1?Math.max(1,left):Math.max(1,Math.round(p.weight/sum*55));left-=p.weight})}
   const gd=S.nrg==='f'?'f':'m',host=(S.nrh||'').trim()?{name:S.nrh.trim(),g:S.nrhg==='f'?'f':'m'}:null;
-  await S.db.raw.doc('state/'+c).set({subject:ros[0].name,gender:gd,open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now(),status:'open',lang,skip,rehearsal:true,fast:!!fast,presenter:'',host,pre:{n:nf,names:ros.slice(1).map(p=>p.name),...(iv?{inv:iv.id,av:iv.av}:{})}});
+  await S.db.raw.doc('state/'+c).set({subject:ros[0].name,gender:gd,open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now(),status:'open',lang,skip,rehearsal:true,fast:!!fast,presenter:'',host,pre:{n:nf,names:ros.slice(1).filter(p=>!p.remote).map(p=>p.name),...(iv?{inv:iv.id,av:iv.av,g:iv.g||{}}:{})}});
   if(iv){await S.db.raw.doc('invites/'+iv.id).update({room:c}).catch(()=>{});await invCopyPhotos(c);for(const [i,t] of (S.nrt||[]).entries()){const v=String(t||'').trim();if(v)await S.db.raw.doc('setup/'+c+'~asset-tr-'+(i+1)).set({label:v}).catch(()=>{})}}
   await S.db.raw.doc('setup/'+c).set({roster:ros,gender:gd,name:ros[0].name,at:Date.now()});
   for(const p of ros)await S.db.raw.doc('joined/'+c+'~'+p.id).set({at:new Date().toISOString(),gender:p.id==='subj'?gd:'m',dev:'bot'});
