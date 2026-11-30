@@ -421,7 +421,8 @@ html[lang=he] .dexinfo span{font:500 14px/1.3 var(--body)}
 .trb label{display:block;font-weight:700;margin-bottom:6px}
 .trb input,.trb textarea{width:100%;font:500 16px/1.4 var(--body);padding:10px 12px;border:3px solid #9FA7C7;border-radius:10px;background:#fff;color:#1E2238}
 .trb textarea{margin-top:8px;resize:vertical}
-.hubg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hubg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.soon .hubg{grid-template-columns:1fr 1fr 1fr}.soon h2{margin-top:0}.ckfold summary{cursor:pointer;list-style:none;padding:4px 0}.ckfold summary::-webkit-details-marker{display:none}
+.wts .wrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:2px dashed #c9cfe0}.wts .wnm{display:flex;align-items:center;gap:6px;min-width:0;flex:0 0 38%}.wts .wnm img{width:28px;height:28px;object-fit:contain}.wts .wnt{display:flex;flex-direction:column;align-items:flex-start;min-width:0}.wts .wnt .rtag{font-size:11px;margin-top:2px}.wts .wnm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}.wts input[type=range]{flex:1;min-width:0}.wts .wv{min-width:44px;text-align:center}.wts .wrow.me .wv{margin-inline-start:auto}.wtot{text-align:end;margin:10px 0 0}.qlb{text-decoration:none;display:inline-block}
 .hubt{display:flex;flex-direction:column;align-items:center;gap:6px;background:#F8F8F8;border:4px solid #2A2E45;border-radius:14px;box-shadow:inset 0 0 0 3px #F8F8F8,inset 0 0 0 6px #6A8CC8;padding:14px 8px;color:#1E2238}
 .hubt .hi{height:44px;display:grid;place-items:center;font-size:30px}
 .hubt .hav img{zoom:2}.hubt .hav .cust{width:34px;height:40px;font-size:16px}
@@ -700,7 +701,7 @@ function toLetter(skipped){clearInterval(dnT);clearInterval(typing);$('#env').cl
 function PAGES(){
   if(!AFTER())return ROLE==='s'?[['letter',pLetter,()=>{}],['route',pMap,bindMap]]:[['letter',pLetter,()=>{}],['decide',pDex,bindDecide]];
   const P=[['hub',pHub,bindHub],['card',pCard,bindCard]];if(hasDates()&&!REMOTE)P.push(['dates',pDates,bindDates]);
-  if(ROLE==='s'){P.push(['trainers',pTrainers,bindTrainers]);P.push(['team',pParty,bindParty]);P.push(['route',pMap,bindMap])}P.push(['letter',pLetter,()=>{}]);return P}
+  if(ROLE==='s'){P.push(['trainers',pTrainers,bindTrainers]);P.push(['team',pParty,bindParty]);if(SOON())P.push(['weights',pWeights,bindWeights]);P.push(['route',pMap,bindMap])}P.push(['letter',pLetter,()=>{}]);return P}
 const AFTER=()=>mem.ans==='yes'||(ROLE==='s'&&!!mem.hub);
 const YES=()=>mem.ans==='yes';
 const pageIdx=k=>PAGES().findIndex(x=>x[0]===k);
@@ -722,6 +723,7 @@ function pageLeft(k){const tr=(mem.trainers||[]).slice(0,NTR()).filter(x=>x&&x.t
   if(k==='card')return mem.av!=null?'':T('leftCard');
   if(k==='dates'){if(ROLE==='s')return FILE&&FILE.date?'':T('leftDatesS');return myDates().length||(FILE&&FILE.date)?'':T('leftDatesF')}
   if(k==='trainers')return tr>=NTR()?'':T('leftTr').replace('{n}',NTR()-tr);
+  if(k==='weights')return wDone()?'':T('leftW');
   if(k==='team'){const ts=teamState();return ts.ok?'':ts.here.length<4&&!ts.wait.length?T('leftTeam4'):T('leftTeamWait').replace('{n}',ts.wait.length)}
   return null}
 // the back button follows what changes on the page (a character picked, a friend answered)
@@ -819,7 +821,7 @@ function stopInfo(i,first){const S=(TXR('stops')||[])[i]||{},badge=i>=1&&i<=8,n=
 // ---- 3. what to prepare: the bag, like the game's: pick an item, its description shows below ----
 let bagI=0;
 const BAG=()=>ROLE==='f'?[['phone','bagPhone','bagPhoneText',null],['ball','f_bagQ','f_bagQText','f_bagQMore'],['friends','f_bagTeam','f_bagTeamText',null]]:[['ball','bagTrainers','bagTrainersText','bagTrainersMore'],['friends','bagFriends','bagFriendsText','bagFriendsMore'],['phone','bagPhone','bagPhoneText',null]];
-function bagBlock(){return `<section class="blk bagg"><h2>${H('prepTitle')}</h2><p class="muted">${H('prepLead')}</p><div class="bagl">${BAG().map(([ic,t],i)=>`<button data-b="${i}" class="${i===bagI?'on':''}"><span class="bi">${bagIcon(ic)}</span><b>${H(t)}</b>${ic==='ball'&&ROLE==='s'?'<em>×4</em>':''}</button>`).join('')}</div><div class="gbp-box bagd" id="bagd"></div></section>`}
+function bagBlock(){return `<section class="blk bagg"><h2>${H('prepTitle')}</h2><p class="muted">${H('prepLead')}</p><div class="bagl">${BAG().map(([ic,t],i)=>`<button data-b="${i}" class="${i===bagI?'on':''}"><span class="bi">${bagIcon(ic)}</span><b>${H(t)}</b>${ic==='ball'&&ROLE==='s'?`<em>×${NTR()}</em>`:''}</button>`).join('')}</div><div class="gbp-box bagd" id="bagd"></div></section>`}
 function bagIcon(ic){return ic==='ball'?`<span class="ball" style="--s:30px;display:block"></span>`:ic==='phone'?'<span class="phone"></span>':`<span class="friends">${[13,44,61].map(n=>`<img src="../img/mini/${n}.png" alt="" class="px">`).join('')}</span>`}
 function bindBag(){const show=i=>{bagI=i;const seen=mem.prepSeen||(mem.prepSeen=[]);if(!seen.includes(i)){seen.push(i);save()}
     if(seen.length>=BAG().length&&!mem.prepDone){mem.prepDone=1;save();renderMenu()}const nx=[0,1,2].find(k=>!seen.includes(k));
@@ -919,7 +921,7 @@ function teamState(){const L=teamList(),here=L.filter(f=>tAns(f)==='yes'&&!tRem(
 function slot(f,i){if(!f)return `<div class="pslot empty"><span>${H('partyEmpty')}</span></div>`;
   const r=TEAM&&f.k&&TEAM[f.k],yes=r&&r.ans==='yes',av=r&&r.av,pic=av==='custom'?'<span class="cust sm">?</span>':`<img class="px" src="${typeof av==='number'?`../img/mini/${av}.png`:`../img/ow-${f.g==='f'?'girl':'boy'}.png`}" alt="">`;
   const stt=yes?esc(pickG(TX.stYes,f.g)):r&&r.ans==='no'?esc(pickG(TX.stNo,f.g)):H('stInList');
-  return `<div class="pslot${yes?' yes':''}"><span class="pic">${pic}</span><div class="pnm"><b>${esc(f.n)} <i class="gs">${f.g==='f'?'♀':'♂'}</i>${f.r||(r&&r.r)?` <em class="rtag">${H('remoteTag')}</em>`:''}${tOpt(f)?` <em class="rtag otag">${H('optTag')}</em>`:''}</b><small class="${yes?'yes':''}">${stt}</small>${ROLE==='s'&&!yes&&!(r&&r.ans==='no')?`<button class="optb" data-opt="${esc(f.k)}">${H(tOpt(f)?'optOff':'optOn')}</button>`:''}</div>${f.mine?`<div class="pbtns"><button data-rm="${esc(f.k)}" class="x" aria-label="${esc(T('remove'))}">✕</button></div>`:''}</div>`}
+  return `<div class="pslot${yes?' yes':''}"><span class="pic">${pic}</span><div class="pnm"><b>${esc(f.n)} <i class="gs">${f.g==='f'?'♀':'♂'}</i>${f.r||(r&&r.r)?` <em class="rtag">${H('remoteTag')}</em>`:''}${tOpt(f)?` <em class="rtag otag">${H('optTag')}</em>`:''}</b><small class="${yes?'yes':''}">${stt}</small>${ROLE==='s'&&!yes&&!(r&&r.ans==='no')?`<button class="optb" data-opt="${esc(f.k)}">${H(tOpt(f)?'optOff':'optOn')}</button>`:''}${ROLE==='s'&&tRem(f)&&qLink(f.k,f.n,f.g)?`<a class="optb qlb" href="${wa(T('qMsg').replace('{f}',f.n)+'\n'+qLink(f.k,f.n,f.g),'')}" target="_blank" rel="noopener">${H('qBtn')}</a>`:''}</div>${f.mine?`<div class="pbtns"><button data-rm="${esc(f.k)}" class="x" aria-label="${esc(T('remove'))}">✕</button></div>`:''}</div>`}
 // the team on screen: everyone on my list, plus anyone who joined from the group link with a name of their own
 function teamList(){const mine=party().map(f=>({...f,mine:1})),keys=new Set(mine.map(f=>f.k));
   const extra=Object.entries(TEAM||{}).filter(([k,v])=>!keys.has(k)&&v&&v.n&&v.ans!=='removed').map(([k,v])=>({n:v.n,g:v.g,k,r:v.r}));return [...mine,...extra]}
@@ -1146,8 +1148,8 @@ function watchEve(){if(eveUn||!FILE||!FILE.room)return;eveUn=1;dbReady.then(db=>
 function simBlock(){if(ROLE!=='s'||!TEST()||!FILE||(EVE&&EVE.revealed))return '';const I=checklist(),full=I.every(x=>x.frac>=1);
   if(!mem.simDay)return `<section class="blk simb"><h2>🧪 ${H('simT')}</h2><p>${H(full?'simReady':'simWait')}</p>${full?`<button class="nextbtn wbtn glow" id="simgo">${H('simBtn')}</button>`:''}</section>`;
   return FILE.room?'':`<section class="blk simb"><h2>🧪 ${H('simDayT')}</h2><p>${H('simNeedRoom')}</p></section>`}
-function eveBlock(){if(!FILE||!FILE.room||(EVE&&EVE.revealed))return '';const base=location.pathname.replace(/invite\/.*$/,''),nm=encodeURIComponent(ROLE==='s'?NAME:NAME);
-  if(REMOTE)return `<section class="blk eveb"><h2>${H('eveRemoteT')}</h2><p>${H('eveRemote')}</p><a class="nextbtn wbtn glow" href="${base}?n=${nm}#remote=${esc(FILE.room)}">${H('eveRemoteBtn')}</a></section>`;
+function eveBlock(){if(REMOTE&&FILE&&!(EVE&&EVE.revealed)){const u=qLink(FKEY,NAME,G);return u?`<section class="blk eveb"><h2>${H('eveRemoteT')}</h2><p>${H('eveRemote')}</p><a class="nextbtn wbtn glow" href="${esc(u)}">${H('eveRemoteBtn')}</a></section>`:''}
+  if(!FILE||!FILE.room||(EVE&&EVE.revealed))return '';const base=location.pathname.replace(/invite\/.*$/,''),nm=encodeURIComponent(ROLE==='s'?NAME:NAME);
   const s=evDate();if(s&&cdText()!==T('cdToday')&&s>new Date())return '';
   if(!FILE.room)return '';
   return `<section class="blk eveb"><h2>${H('eveT')}</h2><a class="nextbtn wbtn glow" href="${base}?n=${nm}#r=${esc(FILE.room)}">${H('eveBtn')}</a></section>`}
@@ -1170,12 +1172,47 @@ function hubTiles(){const P=party(),T0=TEAM||{},yes=P.filter(f=>T0[f.k]&&T0[f.k]
   if(ROLE==='s'){tile('trainers','🎒',`${tr.slice(0,NTR()).filter(x=>x&&x.t&&x.t.trim()).length}/${NTR()}`,tr.slice(0,NTR()).filter(x=>x&&x.t&&x.t.trim()).length>=NTR());
     tile('team',`<span class="ball" style="--s:30px;display:block"></span>`,P.length?`${yes.length}/${P.length} ✓`:T('hubPick'),teamState().ok)}
   return tiles.join('')}
+// ---------- round 117: BEFORE THE EVENING (the subject, once the date is set): trainers, team and the weights in one place ----------
+const SOON=()=>ROLE==='s'&&!!(FILE&&FILE.date);
+// the direct questionnaire link of a remote friend: the evening's room (reserved by the Lab with the invitation, 'rc') with their own id
+function qLink(k,n,g){if(!FILE||!FILE.date||!k)return '';const code=FILE.room||FILE.rc;if(!code)return '';const base=location.origin+location.pathname.replace(/invite\/.*$/,'');
+  const q=new URLSearchParams();q.set('n',n||'');q.set('rid','r'+k);q.set('g',g==='f'?'f':'m');return base+'?'+q.toString().replace(/\+/g,'%20')+'#remote='+code}
+function soonBlock(){const tr=mem.trainers||[],trn=tr.slice(0,NTR()).filter(x=>x&&x.t&&x.t.trim()).length,P=teamList().filter(f=>tAns(f)!=='no'),W=wPeople(),tiles=[];
+  const tile=(k,ic,sub,done)=>tiles.push(`<button class="hubt${done?' done':''}" data-go="${k}"><span class="hi">${ic}</span><b>${H('tab_'+k)}</b><small>${esc(sub)}</small></button>`);
+  tile('trainers','🎒',`${trn}/${NTR()}`,trn>=NTR());
+  tile('team',`<span class="ball" style="--s:30px;display:block"></span>`,`${P.filter(f=>tAns(f)==='yes').length}/${P.length} ✓`,false);
+  tile('weights','🥧',W.length?(wDone()?'✓':T('hubPick')):'—',wDone());
+  return `<section class="blk soon"><h2>${H('soonT')}</h2><p class="muted">${H('soonLead')}</p><div class="hubg">${tiles.join('')}</div></section>`}
+// who gets a share of the 55%: friends who said they're coming in person, and every remote friend (they answer from home)
+function wPeople(){return teamList().filter(f=>{const a=tAns(f);return a!=='no'&&a!=='removed'&&(tRem(f)||a==='yes')})}
+const wOf=f=>{const r=TEAM&&TEAM[f.k];return r&&typeof r.w==='number'?r.w:null};
+function wDraft(){const L=wPeople();if(!L.length)return [];let d=L.map(f=>({f,w:wOf(f)}));
+  if(d.some(x=>x.w==null)){const known=d.filter(x=>x.w!=null).reduce((a,x)=>a+x.w,0),un=d.filter(x=>x.w==null);un.forEach(x=>x.w=Math.max(1,(55-known)/un.length))}
+  wFit(d,-1,55);return d}
+// the same balancing as the evening: moving one slider spreads the rest over the others, so the total stays 55
+function wFit(d,keep,total){const idx=d.map((x,j)=>j).filter(j=>j!==keep);if(!idx.length){if(keep>=0)d[keep].w=55;return}const sum=idx.reduce((a,j)=>a+(+d[j].w||0),0);
+  const al=idx.map(j=>sum>0?(+d[j].w||0)/sum*total:total/idx.length),fl=al.map(a=>Math.max(1,Math.floor(a)));let left=total-fl.reduce((a,b)=>a+b,0);
+  const ord=al.map((a,k)=>[a-Math.floor(a),k]).sort((a,b)=>b[0]-a[0]);let g=0;while(left>0&&g<500){fl[ord[g%ord.length][1]]++;left--;g++}
+  g=0;while(left<0&&g<500){const k=fl.indexOf(Math.max(...fl));if(fl[k]<=1)break;fl[k]--;left++;g++}idx.forEach((j,k)=>d[j].w=fl[k])}
+function wDone(){const L=wPeople();return L.length>0&&L.every(f=>wOf(f)!=null)&&Math.round(L.reduce((a,f)=>a+wOf(f),0))===55}
+let WD=null;
+function pWeights(){WD=wDraft();const me=`<div class="wrow me"><span class="wnm"><img class="px" src="${typeof mem.av==='number'?`../img/mini/${mem.av}.png`:`../img/ow-${G==='f'?'girl':'boy'}.png`}" alt=""><b>${esc(NAME)}</b></span><b class="wv">45%</b></div>`;
+  return `${ptitle('wTitle')}<p class="plead">${H('wLead')}</p><section class="blk wts">${me}${WD.length?WD.map((x,i)=>{const r=TEAM&&TEAM[x.f.k],av=r&&r.av;
+    return `<div class="wrow"><span class="wnm"><img class="px" src="${typeof av==='number'?`../img/mini/${av}.png`:`../img/ow-${x.f.g==='f'?'girl':'boy'}.png`}" alt=""><span class="wnt"><b>${esc(x.f.n)}</b>${tRem(x.f)?`<em class="rtag">${H('remoteTag')}</em>`:''}</span></span><input type="range" min="1" max="55" step="1" value="${x.w}" data-w="${i}"><b class="wv" id="wv${i}">${x.w}%</b></div>`}).join(''):`<p class="muted">${H('wNone')}</p>`}
+    <p class="wtot">${H('wTot')}: <b>100%</b></p></section><p class="muted">${H('wNote')}</p>`}
+function bindWeights(){let tm=null;
+  document.querySelectorAll('[data-w]').forEach(r=>{r.oninput=()=>{const i=+r.dataset.w,v=Math.max(1,Math.min(55-(WD.length-1),+r.value));WD[i].w=v;wFit(WD,i,55-v);
+      WD.forEach((x,j)=>{const e=$('#wv'+j);if(e)e.textContent=x.w+'%';const s=document.querySelector(`[data-w="${j}"]`);if(s)s.value=x.w})};
+    r.onchange=()=>{clearTimeout(tm);tm=setTimeout(wSave,300)}});
+  if(WD&&WD.length&&!wDone())wSave(true)}
+async function wSave(quiet){if(!WD||!WD.length)return;const team={};WD.forEach(x=>{team[x.f.k]={w:x.w};if(TEAM&&TEAM[x.f.k])TEAM[x.f.k].w=x.w});
+  const db=await dbReady;if(!db||!mem.iid)return;try{await db.doc('invites/'+mem.iid).set({team},{merge:true});if(!quiet)toast(T('wSaved'));navBar()}catch(e){console.warn('weights',e)}}
 function pHub(){const link=ROLE==='f'?wa(T('waYes'),''):wa(T('waYes'));
   const pickFirst=ROLE==='s'&&FILE&&!FILE.loc;
   return `${ROLE==='s'&&!YES()?'':`<p class="savedtag">${H('saved')}</p>`}${ptitle(ROLE==='s'?'ckTitle':'f_hubTitle')}${ROLE==='s'&&!YES()?`<p class="plead hublead">${H('hubLeadPre')}</p>`:''}${simBlock()}${eveBlock()}${dexDone()}
-  ${pickFirst?wwBlock():''}<div class="hubg">${hubTiles()}</div>
+  ${pickFirst?wwBlock():''}${ROLE==='s'&&SOON()?soonBlock():`<div class="hubg">${hubTiles()}</div>`}
   ${pickFirst?'':wwBlock()}${ROLE==='f'?crewRow():''}
-  ${ROLE==='s'?`<section class="blk">${checklistHTML()}</section>${finalBlock()}`:`<section class="blk"><ol class="todo">${(TXR('todo')||[]).filter(x=>!x.go).map((x,i)=>`<li><b>${esc(pickT(x.t))}</b><span>${esc(pickT(x.d))}</span>${i===0&&link?`<a class="wa" href="${link}" target="_blank" rel="noopener">${H('waYesBtn')}</a>`:''}</li>`).join('')}</ol></section>`}
+  ${ROLE==='s'?`${SOON()?`<details class="blk ckfold"><summary><b>✓ ${H('ckTitle')}</b></summary>${checklistHTML()}</details>`:`<section class="blk">${checklistHTML()}</section>`}${finalBlock()}`:`<section class="blk"><ol class="todo">${(TXR('todo')||[]).filter(x=>!x.go).map((x,i)=>`<li><b>${esc(pickT(x.t))}</b><span>${esc(pickT(x.d))}</span>${i===0&&link?`<a class="wa" href="${link}" target="_blank" rel="noopener">${H('waYesBtn')}</a>`:''}</li>`).join('')}</ol></section>`}
   <div class="hubl">${ROLE==='s'?`<button class="ghostbtn" data-go="route">🗺 ${H('routeTitle')}</button>`:''}<button class="ghostbtn" data-go="letter">✉ ${H('hubLetter')}</button></div>
   ${ROLE==='s'?'':`<button class="linkbtn" id="chg">${H('changeAnswer')}</button>`}`}
 function finalBlock(){if(YES()){const link=wa(T('waYes'));return `<section class="blk fin done" id="final"><p class="savedtag">${H('saved')}</p><h2>${H('finalDoneT')}</h2>${link?`<a class="wa tellbtn" href="${link}" target="_blank" rel="noopener">${H('waYesBtn')}</a>`:''}<button class="linkbtn" id="chg">${H('changeAnswer')}</button></section>`}

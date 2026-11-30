@@ -736,7 +736,7 @@ body.rdlive-on{padding-bottom:52vh}
 #rdcue .rdnext{display:flex;gap:10px;align-items:center;background:rgba(22,26,46,.97);color:var(--cream);border:3px solid #F2C94C;border-radius:14px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
 #rdcue .rdnext small{color:#F2C94C;font-size:14px;font-weight:700}#rdcue .rdnext p{margin:2px 0 0;font-size:18px;line-height:1.4}
 .rdhs{margin:10px 0 4px;font-size:13px;color:var(--gold)}
-.rdhr,.rdlr{display:flex;align-items:center;gap:10px;padding:3px 0}.rdhr span{flex:1}.rdlr b{min-width:96px}.rdlr small{color:var(--muted,#aab);min-width:52px}.rdlr select{flex:1;min-width:0}
+.rdhr,.rdlr{display:flex;align-items:center;gap:10px;padding:3px 0}.rdhr span{flex:1}.rdhr .rdhsel{max-width:48%;font-size:15px;padding:4px 6px}.rdlr b{min-width:96px}.rdlr small{color:var(--muted,#aab);min-width:52px}.rdlr select{flex:1;min-width:0}
 #albov{position:fixed;inset:0;z-index:1900;overflow:auto;background:#161A2E;color:var(--cream);padding:14px 20px 40px;-webkit-overflow-scrolling:touch}
 .albtop{position:sticky;top:-14px;z-index:5;display:flex;align-items:center;gap:12px;background:#161A2E;padding:10px 0;margin-bottom:6px}
 .albtop>div{flex:1}.albn{font:700 20px var(--body);white-space:nowrap;direction:ltr}.albn i{font-style:normal;color:#9ff}
@@ -2294,7 +2294,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1795994209';
+const BUILDV='1796037104';
 // background music: one track at a time, crossfaded
 const BGM={cur:null,a:null},MUS_OGG=new Set(['mus-route29','mus-cycling','mus-surfing','mus-lab','mus-wild','mus-trainer']);
 function fadeAudio(a,to,ms,done){if(!a)return;clearInterval(a._f);const from=a.volume,t0=performance.now();a._f=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k>=1){clearInterval(a._f);done&&done()}},40)}
@@ -2409,7 +2409,7 @@ async function boot(){
   S.db.doc('stage/quiz').onSnapshot(sn=>{const was=S.quiz;S.quiz=sn.exists?sn.data():null;if(isScreen())return;const Q=S.quiz,m=Q?.type&&(S.myQ||{})[Q.type];
     if(Q?.revealed&&m&&!(was?.type===Q.type&&was.revealed)&&person(S.me)&&!isPresenter(person(S.me)))sfx(m.g===Q.type?'sfx-caught-mon':'sfx-ball-poof');render()},()=>{});
   S.db.collection('stage').onSnapshot(q=>{S.stageSeen=true;S.guesses={};S.album=null;S.trades={};q.docs.forEach(d=>{if(d.id==='album')S.album=clone(d.data());if(d.id==='view'&&!isScreen()){const x=d.data()||{};if(x.t!==S.mir?.t){S.mir={v:x.v||'',t:x.t||0};if(!S.mir.v!==!$('#mir'))setTimeout(render,0);else setTimeout(mirPaint,0)}}if(d.id.startsWith('trade-'))S.trades[d.id.slice(6)]=clone(d.data());if(d.id.startsWith('q-'))S.guesses[d.id.slice(2)]=clone(d.data());if(d.id.startsWith('say-')&&isScreen())sayIn(d.id.slice(4),d.data());if(d.id.startsWith('g-')){const G=S.gIn||(S.gIn={}),k=d.id.slice(2);G[k]=isScreen()&&botIds().includes(k)?{...clone(d.data()),...(G[k]||{})}:clone(d.data())}if(d.id.startsWith('mv-')&&isScreen())(S.mv||(S.mv={}))[d.id.slice(3)]=clone(d.data());if(d.id.startsWith('hand-')&&isScreen()){const at=+d.data().at||0;(S.hands||(S.hands={}))[d.id.slice(5)]=at;if(S.handHeard!=null&&at>S.handHeard&&Date.now()-at<8000)exclSfx();S.handHeard=Math.max(S.handHeard??Date.now(),at)}if(d.id.startsWith('intro-')&&isScreen()){const x=d.data()||{};(S.intros||(S.intros={}))[d.id.slice(6)]={f:String(x.f||'').slice(0,90),s:String(x.s??x.t??'').slice(0,240)}}});if(isScreen()&&cur()?.id==='o-friends'&&S.ofr){const k=JSON.stringify(S.intros||{});if(k!==S.introK){S.introK=k;const y=document.querySelector('.ofsay');if(y&&!S.ofrHold)ofrPaint()}}if(isScreen())twHands();S.sayInit=true;gameIn();if(!isScreen()){const mg=S.gIn?.[S.me];if(mg&&JSON.stringify(mg)!==JSON.stringify(S.myG||{})){S.myG={...mg};if(S.game?.g)render()}}const was=S.stageLoaded;S.stageLoaded=true;if(!was&&!isScreen())render();if(isScreen())quizBoardUpdate();else{const m=S.guesses[S.me];if(JSON.stringify(m||{})!==JSON.stringify(S.myQ||{})){S.myQ=m||{};render()}if(!isScreen())albTick()}if(isScreen())albBotTrades()},()=>{});
-  S.db.collection('remote').onSnapshot(q=>{S.remote={};q.docs.forEach(d=>{S.remote[d.id]=clone(d.data())});if(S.remoteMode&&S.rid&&S.remote[S.rid]&&!S.rdoc)S.rdoc={...clone(S.remote[S.rid]),started:true};changed()},()=>{});
+  S.db.collection('remote').onSnapshot(q=>{S.remote={};q.docs.forEach(d=>{S.remote[d.id]=clone(d.data())});if(S.remoteMode&&S.rid&&S.remote[S.rid]&&(!S.rdoc||!S.rdoc.started))S.rdoc={...clone(S.remote[S.rid]),started:true};changed()},()=>{});
   S.db.collection('setup').onSnapshot(q=>{S.assets={};S.assetPeople={};q.docs.forEach(d=>{if(!d.id.startsWith('asset-'))return;const x=clone(d.data());S.assets[d.id.slice(6)]=x;if(x.person)(S.assetPeople[x.person]||(S.assetPeople[x.person]={}))[x.kind]=x.data});S.assetsLoaded=true;if(!ROOM.legacy)castLoad().then(()=>{castApplyPQ();if(!isScreen())albTick()});changed()},()=>{});
   S.db.collection('answers').onSnapshot(q=>{
     q.docs.forEach(d=>{if(!(d.id===S.me&&S.saving))S.answers[d.id]=clone(d.data())});
@@ -2421,7 +2421,7 @@ async function boot(){
 function globalSubs(){
   const raw=S.db.raw,FP=firebase.firestore.FieldPath.documentId();
   raw.collection('stage').orderBy(FP).startAt('card-').endAt('card-\uf8ff').onSnapshot(q=>{S.cardDocs={};q.docs.forEach(d=>{S.cardDocs[d.id.slice(5)]=clone(d.data())});const was=S.cardsLoaded;S.cardsLoaded=true;if(!isScreen()&&(!was||hashParts().mode==='card'))render();else if(isScreen())renderPanel()},()=>{});
-  if((isScreen()||hashParts().mode==='admin')&&!ROOM.code)raw.collection('state').onSnapshot(q=>{S.roomList=q.docs.filter(d=>d.id!=='rooms').map(d=>({code:d.id==='main'?LEGACY_ROOM:d.id,...clone(d.data())}));render()},()=>{});
+  if((isScreen()||hashParts().mode==='admin')&&!ROOM.code)raw.collection('state').onSnapshot(q=>{S.roomList=q.docs.filter(d=>d.id!=='rooms').map(d=>({code:d.id==='main'?LEGACY_ROOM:d.id,...clone(d.data())}));invReserve();render()},()=>{});
 }
 // a phone opened from the invitation (?n=<name>): that name is picked by itself, once
 function autoPickName(){const qn=(new URLSearchParams(location.search).get('n')||'').trim();if(!qn||S.me||S.qnDone)return '';const pp=inRoom().find(p=>String(p.name||'').trim()===qn&&(!S.joined?.has(p.id)||S.joinedDev?.[p.id]==='bot'));if(pp){S.qnDone=1;setTimeout(()=>{S.me=pp.id;store.set('psp-me',S.me);store.set('psp-eve',String(S.state?.eve||''));S.view='';S.joinSent=false;render()},0)}return ''}
@@ -2455,8 +2455,14 @@ function invLink(v,id){const q=new URLSearchParams();q.set('to',v.subject||'');q
   return location.origin+location.pathname.replace(/index\.html$/,'')+'invite/'+(v.lang==='en'?'en/':'')+'?'+q.toString().replace(/\+/g,'%20')}
 function invMsg(v,id){return (v.lang==='en'?`Hi ${v.subject}! Dragonite is on its way to you with something special. Open it when you have a minute and sound on:`:`היי ${v.subject}! דרגונייט בדרך ${v.g==='f'?'אלייך':'אליך'} עם משהו מיוחד. כדאי לפתוח כשיש דקה וסאונד:`)+'\n'+invLink(v,id)}
 function invSub(){
-  if(!S.invSub&&S.db?.raw){S.invSub=true;S.db.raw.collection('invites').onSnapshot(q=>{S.invites=q.docs.map(d=>({id:d.id,...clone(d.data())})).sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));if(isScreen()&&!ROOM.code)roomsView()},()=>{})}}
+  if(!S.invSub&&S.db?.raw){S.invSub=true;S.db.raw.collection('invites').onSnapshot(q=>{S.invites=q.docs.map(d=>({id:d.id,...clone(d.data())})).sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));invReserve();if(isScreen()&&!ROOM.code)roomsView()},()=>{})}}
 const fakeList=t=>String(t||'').split(/[\r\n]+/).map(l=>l.trim()).filter(Boolean).slice(0,12).map(l=>{const m=l.match(/^(.*?)[,،]\s*(נ|f|F|בת)\s*$/);return m?[m[1].trim().slice(0,40),'f']:[l.replace(/[,،]\s*(ז|m|M|בן)\s*$/,'').trim().slice(0,40),'m']}).filter(x=>x[0]);
+// round 117: each real invitation gets its evening's room code early (state/<code> {status:'pre'}, invites/<id>.rc). The remote friends' questionnaire
+// runs in that room from the day the date is set (remote/<code>~r<key>), and 'Open the evening' fills the same code, so their answers are already in.
+async function invReserve(){if(S.rcBusy||!S.canEdit||!isScreen()||ROOM.code||!S.roomList||!S.invites||!S.db?.raw)return;const v=S.invites.find(x=>!x.rc&&!x.room);if(!v)return;S.rcBusy=true;
+  try{const taken=new Set(S.roomList.map(r=>r.code)),rnd=k=>Array.from({length:k},()=>ROOM_ABC[Math.floor(Math.random()*ROOM_ABC.length)]).join('');let c;do{c=v.test?'T'+rnd(3):rnd(4)}while(taken.has(c)||c===LEGACY_ROOM||(!v.test&&c[0]==='T'));
+    await S.db.raw.doc('state/'+c).set({subject:v.subject||'',gender:v.g==='f'?'f':'m',lang:v.lang==='en'?'en':'he',status:'pre',pre:{inv:v.id},eve:0,open:0,closed:[],result:null,revealed:false});
+    await S.db.raw.doc('invites/'+v.id).update({rc:c});v.rc=c}catch(e){console.warn('rc',e)}S.rcBusy=false;setTimeout(invReserve,400)}
 function invForm(){const N=S.ni;
   return `<div class="card"><div class="row"><h2 class="grow" style="margin:0">${N.test?'🧪 הזמנת ניסוי':'הזמנה חדשה'}</h2><button class="x" data-niclose="1" aria-label="סגירה">✕</button></div>
     <label class="lab-l" for="ni-n">מי הנבדק?</label><input type="text" id="ni-n" placeholder="שם" value="${esc(N.n)}" oninput="S.ni.n=this.value">
@@ -2554,7 +2560,7 @@ function roomsView(){
   if(!S.canEdit){app.innerHTML=`<div class="col"><p class="eyebrow">PSP · SCREEN</p><h1>המסך הגדול</h1><p class="muted">את הערב מריץ המארח. התחברו עם חשבון ה־Google של המארח כדי להמשיך. משתתפים: אותו קישור בלי ‎#screen.</p><button class="btn" onclick="hostLogin()">התחברות כמארח עם Google</button></div>`;return}
   const L=(S.roomList||[]).slice().sort((a,b)=>(b.eve||0)-(a.eve||0));
   const st=r=>(r.status==='closed'||(r.code===LEGACY_ROOM&&r.status!=='open'))?'נסגר · תוצאות זמינות':r.revealed?'אחרי החשיפה':r.open?'ערב פעיל':'פתוח, טרם התחיל';
-  const tab=S.labTab||'inv',I=S.invites||[],invs=I.filter(v=>!v.test),tinv=I.filter(v=>v.test),evs=L.filter(r=>!r.rehearsal),tevs=L.filter(r=>r.rehearsal);
+  const tab=S.labTab||'inv',I=S.invites||[],invs=I.filter(v=>!v.test),tinv=I.filter(v=>v.test),evs=L.filter(r=>!r.rehearsal&&r.status!=='pre'),tevs=L.filter(r=>r.rehearsal&&r.status!=='pre');
   const roomForm=()=>`  <div class="card np"><div class="row"><h2 class="grow" style="margin:0">${S.nrr?'🧪 ערב ניסוי':'ערב חדש'}</h2><button class="x" data-nrclose="1" aria-label="סגירה">✕</button></div>
    ${S.nrInv?`<p class="labnote">✉️ מההזמנה של ${esc(S.nrn||'')}: השמות, הדמויות והמאמנים עוברים לערב.</p>`:''}
    <label class="lab-l" for="nr-name">על מי הערב?</label>
@@ -2608,10 +2614,10 @@ function roomsView(){
       const id=invId(),v={subject:n,g:N.g,lang:N.lang,at:new Date().toISOString(),ans:'open',team:{},dates:[...N.dates],...(N.test?{test:true}:{}),...(N.test&&fakeList(N.fake).length?{fake:fakeList(N.fake).map(([n,g])=>({n,g}))}:{}),...(N.place.trim()&&N.place.trim()!==INV_PLACE?{place:N.place.trim()}:{}),...(N.ps.trim()?{ps:N.ps.trim()}:{})};
       b.disabled=true;try{await S.db.raw.doc('invites/'+id).set(v);S.niDone={...v,id};S.niOpen=false;S.ni={n:'',g:'m',lang:'he',dates:[],place:INV_PLACE,ps:'',time:'20:00'};toast('ההזמנה נפתחה')}catch(e){console.error(e);toast('לא נשמר. האם הודבקו החוקים החדשים בקונסול?')}roomsView();return}
     if(b.dataset.invset){const [id,d]=b.dataset.invset.split('|');await S.db.raw.doc('invites/'+id).update({date:d}).catch(()=>toast('לא נשמר'));return}
-    if(b.dataset.inv){const v=(S.invites||[]).find(x=>x.id===b.dataset.inv);if(!v)return;const names=Object.values(v.team||{}).filter(x=>x&&x.ans==='yes').map(x=>x.n);
+    if(b.dataset.inv){const v=(S.invites||[]).find(x=>x.id===b.dataset.inv);if(!v)return;const names=Object.values(v.team||{}).filter(x=>x&&x.ans==='yes'&&!x.r).map(x=>x.n);
       S.nrn=v.subject||'';S.nrg=v.g==='f'?'f':'m';S.nrl=v.lang==='en'?'en':'he';S.nrnames=names.join(', ');S.nrc=Math.max(1,Math.min(14,names.length||S.nrc||5));
       S.nrInv=v.id;S.nrr=!!v.test;S.nrOpen=true;S.niOpen=false;S.labTab=v.test?'test':'eve';if(Array.isArray(v.tr))S.nrt=v.tr.map(x=>String(x||'').slice(0,40));roomsView();window.scrollTo(0,0);return}
-    if(b.dataset.invdel){if(!confirm('למחוק את ההזמנה של '+((S.invites||[]).find(x=>x.id===b.dataset.invdel)?.subject||'')+'?'))return;await S.db.raw.doc('invites/'+b.dataset.invdel).delete().catch(()=>toast('לא נמחק'));return}
+    if(b.dataset.invdel){const v=(S.invites||[]).find(x=>x.id===b.dataset.invdel);if(!confirm('למחוק את ההזמנה של '+(v?.subject||'')+'?'))return;await S.db.raw.doc('invites/'+b.dataset.invdel).delete().catch(()=>toast('לא נמחק'));if(v?.rc&&!v.room&&(S.roomList||[]).find(r=>r.code===v.rc)?.status==='pre')await S.db.raw.doc('state/'+v.rc).delete().catch(()=>{});return}
     if(b.dataset.nrhg){S.nrhg=b.dataset.nrhg;roomsView();return}
     if(b.dataset.nrc){S.nrc=Math.max(1,Math.min(14,(S.nrc||5)+(+b.dataset.nrc)));roomsView();return}
     if(b.dataset.del){if(!confirm('למחוק את חדר הבדיקה '+b.dataset.del+'?'))return;await S.db.raw.doc('state/'+b.dataset.del).delete().catch(()=>{});await S.db.raw.doc('setup/'+b.dataset.del).delete().catch(()=>{});toast('נמחק');return}
@@ -2622,8 +2628,8 @@ function roomsView(){
     if(b.dataset.copy){const u=b.dataset.copy;(navigator.clipboard?.writeText(u)||Promise.reject()).then(()=>toast('הקישור הועתק')).catch(()=>prompt('הקישור:',u));return}
     if(b.dataset.act==='newroom'&&S.nrr){b.disabled=true;await rehearseCreate(($('#nr-name')?.value||'').trim(),S.nrl==='en'?'en':'he',S.nrs||[],S.nrf,invFrom());return}
     if(b.dataset.act==='newroom'){const nm=($('#nr-name')?.value||'').trim();if(!nm){toast('מה השם?');return}
-      const taken=new Set((S.roomList||[]).map(r=>r.code));let c;do{c=Array.from({length:4},()=>ROOM_ABC[Math.floor(Math.random()*ROOM_ABC.length)]).join('')}while(taken.has(c)||c===LEGACY_ROOM);
-      b.disabled=true;await S.db.raw.doc('state/'+c).set({subject:nm,gender:S.nrg==='f'?'f':'m',open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now(),status:'open',lang:S.nrl==='en'?'en':'he',skip:S.nrs||[],host:(S.nrh||'').trim()?{name:S.nrh.trim(),g:S.nrhg==='f'?'f':'m'}:null,pre:(()=>{const names=(S.nrnames||'').split(/[,،\n]+/).map(x=>x.trim()).filter(Boolean).slice(0,14),iv=invFrom();return {n:Math.max(S.nrc||5,names.length),names,...(iv?{inv:iv.id,av:iv.av}:{})}})()});
+      const taken=new Set((S.roomList||[]).map(r=>r.code));let c=invFrom()?.rc||'';if(!c)do{c=Array.from({length:4},()=>ROOM_ABC[Math.floor(Math.random()*ROOM_ABC.length)]).join('')}while(taken.has(c)||c===LEGACY_ROOM);
+      b.disabled=true;await S.db.raw.doc('state/'+c).set({subject:nm,gender:S.nrg==='f'?'f':'m',open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now(),status:'open',lang:S.nrl==='en'?'en':'he',skip:S.nrs||[],host:(S.nrh||'').trim()?{name:S.nrh.trim(),g:S.nrhg==='f'?'f':'m'}:null,pre:(()=>{const names=(S.nrnames||'').split(/[,،\n]+/).map(x=>x.trim()).filter(Boolean).slice(0,14),iv=invFrom();return {n:Math.max(S.nrc||5,names.length),names,...(iv?{inv:iv.id,av:iv.av,g:iv.g,...(Object.keys(iv.w).length?{w:iv.w}:{}),...(Object.keys(iv.rw).length?{rw:iv.rw}:{})}:{})}})()});
       if(S.nrInv){await S.db.raw.doc('invites/'+S.nrInv).update({room:c}).catch(()=>{});await invCopyPhotos(c)}
       for(const [i,t] of (S.nrt||[]).entries()){const v=String(t||'').trim();if(v)await S.db.raw.doc('setup/'+c+'~asset-tr-'+(i+1)).set({label:v}).catch(()=>{})}
       RAWSTORE.set('psp-lang:'+c,S.nrl==='en'?'en':'he');location.hash='screen='+c;location.reload()}}}
@@ -3261,7 +3267,8 @@ function phoneView(){
 function remoteView(){
   const subj=subjectName();
   if(!S.db)return `<p class="eyebrow">PSP · CONNECTING</p>${ll(`<h1>מתחבר…</h1>`,`<h1>Connecting…</h1>`)}`;
-  if(!S.rid){S.rid=store.get('psp-remote-id')||('r'+Math.random().toString(36).slice(2,9));store.set('psp-remote-id',S.rid)}
+  if(!S.rid){const q=new URLSearchParams(location.search),qr=(q.get('rid')||'').replace(/[^a-z0-9]/g,'').slice(0,14);S.rid=qr||store.get('psp-remote-id')||('r'+Math.random().toString(36).slice(2,9));store.set('psp-remote-id',S.rid);
+    if(qr&&!S.remote?.[S.rid]&&!S.rdoc){const n=(q.get('n')||'').trim().slice(0,30),g=q.get('g');if(n||g)S.rdoc={name:n,gender:g==='f'?'f':g==='m'?'m':'',relation:'friend',answers:{}}}}
   if(!S.rdoc&&S.remote?.[S.rid])S.rdoc={...clone(S.remote[S.rid]),started:true};
   const d=S.rdoc;
   if(!d||!d.name||!d.started){const g=d?.gender||'';
@@ -3393,7 +3400,8 @@ function draft(){
   if(S.draft)return S.draft;
   const r=S.setup?.roster;
   if(r&&r.length)S.draft=r.filter(p=>p.role!=='self').map(p=>({...p}));
-  else if(EN||!ROOM.legacy){const pre=S.state?.pre||{},names=pre.names||[],n=Math.max(1,pre.n||5,names.length);S.draft=Array.from({length:n},(_,i)=>({id:newId(),name:names[i]||'',role:'friend',weight:0}));wsNorm(S.draft)}
+  else if(EN||!ROOM.legacy){const pre=S.state?.pre||{},names=pre.names||[],n=Math.max(1,pre.n||5,names.length),W=pre.w||null;S.draft=Array.from({length:n},(_,i)=>({id:newId(),name:names[i]||'',role:'friend',weight:W?(+W[names[i]]||55/n):0}));
+    Object.entries(pre.rw||{}).forEach(([rid,w])=>{const r=S.remote?.[rid];if(r&&r.done)S.draft.push({id:rid,name:r.name,role:r.relation||'friend',weight:+w||1,remote:true})});wsNorm(S.draft)}
   else S.draft=[{id:newId(),name:'רון',role:'partner',weight:15},{id:newId(),name:'אייל',role:'friend',weight:10},{id:newId(),name:'דורון',role:'friend',weight:10},{id:newId(),name:'דולב',role:'friend',weight:10},{id:newId(),name:'ניר',role:'friend',weight:10}];
   return S.draft;
 }
@@ -3445,7 +3453,13 @@ function slideHTML(h){
 }
 // who runs the evening; Oak calls them his grandchild. Set per room; the first evening (ERI1) was Shusho's
 function roomHost(){const h=S.state?.host;if(h?.name)return h;return ROOM.code===LEGACY_ROOM?{name:'שושו',g:'m',aka:['אייל','eyal','shusho']}:null}
-function introScript(){
+// the gender already given in the invitation (the subject's on the invitation, each friend's on their team entry): Oak doesn't ask again
+function introKnownG(me){const st=S.state||{},pre=st.pre||{};if(!pre.inv)return null;
+  if(me.role==='self')return st.gender==='f'?'f':st.gender==='m'?'m':null;const g=(pre.g||{})[me.name];return g==='f'||g==='m'?g:null}
+function introScript(){const L=introScript0(),I=S.intro;if(!I||!I.gk)return L;
+  // the opening's last line asks boy or girl, and the next step opens with "Ah, a boy!": drop both and run the two steps as one
+  return [{say:[...L[0].say.slice(0,-1),...L[1].say.slice(1)],ask:L[1].ask},...L.slice(2)]}
+function introScript0(){
   const I=S.intro,self=I.role==='self',nm=I.name||'',subj=subjectName(),H=roomHost(),hn=H?.name||'',gh=(m,f)=>H?.g==='f'?f:m,eyal=!!H&&[hn,...(H.aka||[])].map(x=>String(x).trim().toLowerCase()).includes(nm.trim().toLowerCase());
   if(EN){const open=['Hello there! Welcome to the world of PSP!','My name is Oak. People call me the Pokémon Professor.','This world is inhabited by creatures called Pokémon. Some people live with them as pets, others fight alongside them.','Myself? I study Pokémon. And tonight I\'m studying one person in particular.','But first, tell me: are you a boy or a girl?'];
     const grandson=eyal?[`Wait… ${nm}? Then you\'re my grandchild!`,'You were always one step ahead of me. So take the stage: the presentation is yours.',`I\'ll be back at the end, in the Hall of Fame. Good luck, ${hn}!`]
@@ -3478,13 +3492,13 @@ function introScript(){
 const sayText=x=>typeof x==='string'?x:x.t;
 function introView(){
   const me=person(S.me)||{id:S.me,name:subjectName(),role:'self'};
-  const I=S.intro||(S.intro={role:me.role==='self'?'self':'friend',step:0,page:0,g:null,name:me.role==='self'?null:me.name,ci:0,typed:'',live:true});
+  const I=S.intro||(S.intro=(()=>{const gk=introKnownG(me);return {role:me.role==='self'?'self':'friend',step:0,page:0,g:gk,gk:!!gk,name:me.role==='self'?null:me.name,ci:0,typed:'',live:true}})());
   const sc=introScript()[I.step],last=I.page>=sc.say.length-1,key=I.step+':'+I.page,typed=I.typed===key,asking=last&&typed&&sc.ask!=='done',cur=sc.say[I.page];
   const who={...me,name:I.name||me.name};
   const sprite=g=>roomAv(who,'f')||(avKey(who)?`img/av-f-${avKey(who)}${g==='f'?'-g':''}.webp`:`img/ow-${g==='f'?'girl':'boy'}.webp`);
   let figs=`<img class="gbp-fig" src="img/tr-oak.webp" alt="${ll(`פרופסור אוק`,`Professor Oak`)}">`;
   if(sc.ask==='gender'&&last)figs=`<img class="gbp-fig${I.g==='m'?' pick':''}" src="img/ow-boy.png" ${ll(`alt="בן">`,`alt="Boy">`)}<img class="gbp-fig${I.g==='f'?' pick':''}" src="img/ow-girl.png" ${ll(`alt="בת">`,`alt="Girl">`)}`;
-  else if(I.g&&(I.role==='self'?I.step>=2:true)){
+  else if(I.g&&(I.role==='self'?I.step+(I.gk?1:0)>=2:true)){
     figs+=`<img class="gbp-fig" src="${sprite(I.g)}" alt="${esc(who.name)}">`;
     if(cur&&cur.subj){const sp=subjP();figs=`<img class="gbp-fig" src="img/tr-oak.webp" alt="פרופסור אוק"><img class="gbp-fig gbp-subj" src="${roomAv(sp,'f')||(avKey(sp)?`img/av-f-${avKey(sp)}${avG(sp)}.webp`:'img/gb-'+(S.setup?.gender==='f'?'girl':'boy')+'.png')}" alt="${esc(sp.name)}">`}
   }
@@ -3613,7 +3627,7 @@ function bindPhone(){
     if(b.dataset.act==='ctlnext'){sendCtl(1);return}if(b.dataset.act==='ctljump'){const s=$('#rcjump');if(s&&s.value!=='')sendCmd({cmd:'jump',i:+s.value});return}if(b.dataset.act==='ctlnextslide'){sendCmd({cmd:'nextslide'});return}if(b.dataset.act==='ctlpopx'){sendCmd({cmd:'popx'});return}if(b.dataset.act==='ctlqr'){sendCmd({cmd:'qr'});return}if(b.dataset.act==='ctlskipbt'){if(confirm(ll('לדלג על הקרבות שנשארו? קרבות ששוחקו נשארים בליגה.','Skip the remaining battles? Battles already played stay in the league.')))sendCmd({cmd:'skipbt'});return}if(b.dataset.act==='ctlbt'){sendCmd({cmd:'btset',on:+b.dataset.on});return}if(b.dataset.act==='ctlmem'){sendCmd({cmd:'memset',on:+b.dataset.on});return}if(b.dataset.act==='ctlopen'){sendCmd({cmd:'open',k:+b.dataset.k});return}if(b.dataset.act==='ctlclock'){sendCmd({cmd:'clock'});return}if(b.dataset.act==='ctlmew'){sendCmd({cmd:'mew'});return}if(b.dataset.act==='ctlprev'){sendCtl(-1);return}
     if(b.dataset.w){const p=draft()[+b.dataset.w];p.weight=Math.max(0,Math.min(55,(+p.weight||0)+(+b.dataset.d)));S.setupErr=null;render();return}
     if(b.dataset.del){draft().splice(+b.dataset.del,1);S.setupErr=null;render();return}
-    if(b.dataset.addr){const r=S.remote?.[b.dataset.addr];if(r){draft().push({id:b.dataset.addr,name:r.name,role:r.relation||'family',weight:0,remote:true});S.setupErr=null;render()}return}
+    if(b.dataset.addr){const r=S.remote?.[b.dataset.addr];if(r){draft().push({id:b.dataset.addr,name:r.name,role:r.relation||'family',weight:+(S.state?.pre?.rw||{})[b.dataset.addr]||0,remote:true});S.setupErr=null;render()}return}
     if(b.dataset.mew){S.mewPick=b.dataset.mew;render();return}
     if(b.dataset.photo!==undefined){const id=b.dataset.photo,next=(id&&S.stage?.photo!==id)?id:null;S.stage={photo:next,at:new Date().toISOString()};render();S.db.doc('stage/main').set(S.stage).catch(()=>toast(ll('לא הצלחתי לשלוח למסך','Couldn\'t send to the screen')));return}
     if(b.dataset.rg){S.rdoc=S.rdoc||{answers:{}};S.rdoc.name=$('#r-name')?.value||S.rdoc.name||'';S.rdoc.relation=$('#r-rel')?.value||S.rdoc.relation;S.rdoc.gender=b.dataset.rg;render();return}
@@ -5700,9 +5714,16 @@ function rdOpen(){const me=person(S.me);if(!me)return;document.getElementById('r
 function rdHostHTML(){if(ROOM.legacy||!ROOM.code)return '';const R=rdRoles(),C=S.cast,nm=p=>p?esc(person(p)?.name||'?')+(S.joinedLoaded&&!S.joined?.has(p)?' ⚠️':''):`<i>${ll('אתה','You')}</i>`;
   const who=x=>x?x.r.map(k=>`${esc(rdName(k))} · <b>${nm(R[k])}</b>`).join(', '):'';
   const live=C?.sc?`<p style="margin:0 0 4px;font-size:18px">🎙️ ${ll('עכשיו','Now')}: ${who(C.now)||'—'}</p><p class="muted" style="margin:0 0 8px;font-size:15px">${ll('הבא','Next')}: ${who(C.next)||'—'}</p>`:'';
-  const list=RD_SCS.map(sc=>`<p class="rdhs">${ll('קורס','Course')} ${RD_SC[sc][0]} · ${esc(ll(...RD_SC[sc][1]))}</p>${RD_ROLES.filter(r=>r[1]===sc).map(([k])=>`<div class="rdhr">${rdFace(k,30)}<span>${esc(rdName(k))}</span><b>${nm(R[k])}</b></div>`).join('')}`).join('');
-  return `<p class="eyebrow" style="margin:0 0 6px">${ll('🎭 מי מקריא מה','🎭 WHO READS WHAT')}</p>${live}<details ${S.rdHO?'open':''} ontoggle="S.rdHO=this.open"><summary class="muted">${ll('כל התפקידים','All the roles')}</summary>${list}${crdHostHTML()}<p class="muted" style="font-size:12px;margin:8px 0 0">${ll('⚠️ = עוד לא נכנס לערב. משנים בלשונית 🎭 ליהוק במעבדה.','⚠️ = not in the evening yet. Change it in the Lab’s 🎭 casting tab.')}</p></details>`}
-function rdHostFill(){const el=$('#rcrd');if(!el)return;const h=rdHostHTML();el.hidden=!h;if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}}
+  const list=RD_SCS.map(sc=>`<p class="rdhs">${ll('קורס','Course')} ${RD_SC[sc][0]} · ${esc(ll(...RD_SC[sc][1]))}</p>${RD_ROLES.filter(r=>r[1]===sc).map(([k])=>`<div class="rdhr">${rdFace(k,30)}<span>${esc(rdName(k))}</span>${rdHostSel(R[k],`rdHostSet('${k}',this.value)`)}</div>`).join('')}`).join('');
+  return `<p class="eyebrow" style="margin:0 0 6px">${ll('🎭 מי מקריא מה','🎭 WHO READS WHAT')}</p>${live}<details ${S.rdHO?'open':''} ontoggle="S.rdHO=this.open"><summary class="muted">${ll('כל התפקידים · להעביר תפקיד','All the roles · move a role')}</summary>${list}${crdHostHTML()}<p class="muted" style="font-size:12px;margin:8px 0 0">${ll('⚠️ = עוד לא נכנס לערב. שינוי כאן עובר מיד לטלפונים. ״אני״ = אתה מקריא.','⚠️ = not in the evening yet. A change here reaches the phones at once. “Me” = you read it.')}</p></details>`}
+// round 117: Eyal moves a role or a world's cards during the evening, to another player or to himself ('' = Eyal)
+function rdHostSel(cur,on){const P=rdPeople(),bad=p=>S.joinedLoaded&&!S.joined?.has(p.id)?' ⚠️':'';
+  return `<select class="rdhsel" onchange="${on}"><option value="">${ll('אני','Me')}</option>${P.map(p=>`<option value="${esc(p.id)}" ${cur===p.id?'selected':''}>${esc(p.name)}${bad(p)}</option>`).join('')}</select>`}
+function rdHostSet(k,v){if(!S.db)return;const R={...rdRoles()};R[k]=v||'';S.assets=S.assets||{};S.assets.roles={roles:R,at:Date.now()};
+  S.db.doc('setup/asset-roles').set({roles:R,at:Date.now()}).then(()=>toast(ll('הועבר','Moved'))).catch(()=>toast(ll('לא נשמר','Not saved')));rdHostFill()}
+function crdHostSet(w,v){if(!S.db||!S.wown)return;const own={...(S.wown.own||{})};if(v)own[w]=v;else delete own[w];S.wown={...S.wown,own};
+  S.db.doc('stage/worlds').set({own},{merge:true}).then(()=>toast(ll('הועבר','Moved'))).catch(()=>toast(ll('לא נשמר','Not saved')));rdHostFill()}
+function rdHostFill(){const el=$('#rcrd');if(!el)return;const ae=document.activeElement;if(ae&&ae.tagName==='SELECT'&&el.contains(ae))return;const h=rdHostHTML();el.hidden=!h;if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}}
 // the Lab: the roles card in the 🎭 casting tab, for the evening picked there
 function rdLabHTML(C){if(!C.room)return '';if(!C.rd)return `<div class="card"><p class="muted" style="margin:0">טוען את תפקידי ההקראה…</p></div>`;const n=rdLoad(),R=C.rd.roles,P=C.rd.ppl;
   const opt=k=>`<option value="">אני (אייל)</option>${P.map(p=>`<option value="${esc(p.id)}" ${R[k]===p.id?'selected':''}>${esc(p.name)}${p.id===C.rd.sj?' (הנבדק)':''}</option>`).join('')}`;
@@ -6779,8 +6800,8 @@ function crdScriptHTML(pid){const M=crdMine(pid);if(!M.length)return '';const ws
   return `<section class="rdsec"><p class="eyebrow" style="margin:0">${ll('הקלפים שלך','YOUR CARDS')} · ${ws.map(w=>`<img src="img/wl-${w}.webp" alt="" style="width:22px;height:22px;vertical-align:middle"> ${esc(kqWName(w))}`).join(' · ')}</p>
     <p class="muted" style="margin:4px 0 8px;font-size:14px">${ll('כשהקלף עולה על המסך, מקריאים את המשפט שלו בקול. התשובה לא כתובה כאן, אז אפשר לנחש בכיף.','When the card comes up on the screen, read its line out loud. The answer isn’t written here, so you can still guess.')}</p>
     ${M.map(e=>`<div class="rdit"><p class="rdwhen">${ll('קורס','Course')} ${e.course} · ${esc(LL(CRD_GAME[e.game]))} · ${ll(`סבב ${e.r} מתוך ${e.rn}`,`round ${e.r} of ${e.rn}`)}</p><div class="rdmy"><img class="rdfc" src="img/ch/${esc(e.id)}.webp" alt="" style="height:40px;border-radius:50%"><p><b>${esc(LL(e.n||['','']))}:</b> ${esc(ll(e.he,e.en))}</p></div></div>`).join('')}</section>`}
-function crdHostHTML(){const P=rdPeople().map(p=>[p,(CAST?.worlds||[]).map(w=>w[0]).filter(w=>wOwn(w)===p.id)]).filter(x=>x[1].length);if(!P.length)return '';
-  return `<p class="rdhs">${ll('הקלפים · מי מקריא איזה עולם','The cards · who reads which world')}</p>${P.map(([p,W])=>`<div class="rdhr"><span>${W.map(w=>esc(kqWName(w))).join(', ')}</span><b>${esc(p.name)}</b></div>`).join('')}`}
+function crdHostHTML(){if(!S.wown||(S.wown.eve&&S.state?.eve&&S.wown.eve!==S.state.eve))return '';const W=[...new Set([...Object.keys(S.wown.own||{}),...crdAll().map(e=>e.w)])];if(!W.length)return '';
+  return `<p class="rdhs">${ll('הקלפים · מי מקריא איזה עולם','The cards · who reads which world')}</p>${W.map(w=>`<div class="rdhr"><img src="img/wl-${esc(w)}.webp" alt="" style="width:30px;height:30px;object-fit:contain"><span>${esc(kqWName(w))}</span>${rdHostSel(wOwn(w),`crdHostSet('${w}',this.value)`)}</div>`).join('')}`}
 // a classic Game Boy pad drawn in CSS (no logos): D-pad to walk, A throws a Poké Ball the way you face
 function gbPad(){const D=d=>`<button class="gbd gb-${d}${S.padD===d?' on':''}" data-d="${d}" onpointerdown="padDir('${d}',event)" onpointerup="padStop(event)" onpointercancel="padStop(event)" onpointerleave="padStop(event)" oncontextmenu="return false"></button>`;
   return `<div class="gb"><div class="gbpad">${D('u')}${D('l')}<i class="gbc"></i>${D('r')}${D('d')}</div><div class="gbab"><button class="gbbtn gb-b" onpointerdown="padB(event)" oncontextmenu="return false">B</button><button class="gbbtn gb-a" onpointerdown="padA(event)" oncontextmenu="return false">A</button></div><div class="gbss"><span class="gbsel" role="button" onclick="selMenu()"><i></i>SELECT</span><span><i></i>START</span></div></div>`}
@@ -7962,15 +7983,18 @@ const brnd=a=>a[Math.floor(Math.random()*a.length)];
 async function invCopyPhotos(c){const v=S.nrInv&&(S.invites||[]).find(x=>x.id===S.nrInv);if(!v||!v.ph)return;let n=0;
   for(const t of [0,1,2,3])for(const id of (v.ph[t]||[])){try{const d=await S.db.raw.doc('invph/'+id).get();if(d.exists){n++;await S.db.raw.doc('setup/'+c+'~asset-ph-'+(t+1)+String(n).padStart(8,'0')).set({data:d.data().data,label:String((v.tr||[])[t]||'')})}}catch(e){}}}
 // the invitation this evening comes from: its id and the characters picked (by name), so the evening carries them
-function invFrom(){const v=S.nrInv&&(S.invites||[]).find(x=>x.id===S.nrInv);if(!v)return null;const av={},team=[];if(typeof v.av==='number')av[v.subject]=v.av;
-  Object.values(v.team||{}).forEach(x=>{if(x&&x.ans==='yes'){team.push({n:x.n,g:x.g});if(typeof x.av==='number')av[x.n]=x.av}});return {id:v.id,av,team}}
-async function rehearseCreate(nm,lang,skip,fast,iv){const taken=new Set((S.roomList||[]).map(r=>r.code));let c;do{c='T'+Array.from({length:3},()=>ROOM_ABC[Math.floor(Math.random()*ROOM_ABC.length)]).join('')}while(taken.has(c));
+function invFrom(){const v=S.nrInv&&(S.invites||[]).find(x=>x.id===S.nrInv);if(!v)return null;const av={},team=[],g={},w={},rw={};if(typeof v.av==='number')av[v.subject]=v.av;
+  Object.entries(v.team||{}).forEach(([k,x])=>{if(!x||x.ans==='removed'||x.ans==='no')return;if(x.r){if(typeof x.w==='number')rw['r'+k]=x.w;return}if(x.ans==='yes'){team.push({n:x.n,g:x.g});if(x.g==='m'||x.g==='f')g[x.n]=x.g;if(typeof x.w==='number')w[x.n]=x.w;if(typeof x.av==='number')av[x.n]=x.av}});return {id:v.id,av,team,g,w,rw,rc:v.rc||''}}
+async function rehearseCreate(nm,lang,skip,fast,iv){const taken=new Set((S.roomList||[]).map(r=>r.code));let c=iv?.rc&&iv.rc[0]==='T'?iv.rc:'';if(!c)do{c='T'+Array.from({length:3},()=>ROOM_ABC[Math.floor(Math.random()*ROOM_ABC.length)]).join('')}while(taken.has(c));
   // the friends: the names typed on the card first, then the invitation's team, then Pokémon names; as many as the card's count (or names)
   const B=lang==='en'?BOTS_EN:BOTS_HE,TM=(iv&&iv.team)||[],typed=(S.nrnames||'').split(/[,،\r\n]+/).map(x=>x.trim()).filter(Boolean).slice(0,14),
     pool=[...typed,...TM.map(x=>x.n).filter(n=>n&&!typed.includes(n))],nf=Math.max(1,Math.min(14,Math.max(S.nrc||5,pool.length))),spare=(lang==='en'?BOT_SPARE_EN:BOT_SPARE_HE).filter(n=>!pool.includes(n)),
     fw=Math.round(60/nf),ros=[{id:'subj',name:nm||B[0][0],role:'self',weight:40,bot:true,relation:''},...Array.from({length:nf},(_,i)=>({id:'bot'+(i+1),name:pool[i]||spare[i-pool.length]||((lang==='en'?'Bot ':'בוט ')+(i+1)),role:'friend',weight:fw,bot:true,relation:ll('חבר/ה','friend')}))];
+  if(iv&&(Object.keys(iv.w||{}).length||Object.keys(iv.rw||{}).length)){
+    for(const rid of Object.keys(iv.rw||{})){const d=await rawOnce('remote/'+c+'~'+rid).catch(()=>null);if(d&&d.done)ros.push({id:rid,name:d.name,role:d.relation||'friend',weight:+iv.rw[rid]||1,remote:true,relation:ll('חבר/ה','friend')})}
+    ros[0].weight=45;ros.slice(1).forEach(p=>{if(!p.remote)p.weight=+(iv.w||{})[p.name]||1});const sum=ros.slice(1).reduce((a,p)=>a+p.weight,0);let left=55;ros.slice(1).forEach((p,i,A)=>{p.weight=i===A.length-1?Math.max(1,left):Math.max(1,Math.round(p.weight/sum*55));left-=p.weight})}
   const gd=S.nrg==='f'?'f':'m',host=(S.nrh||'').trim()?{name:S.nrh.trim(),g:S.nrhg==='f'?'f':'m'}:null;
-  await S.db.raw.doc('state/'+c).set({subject:ros[0].name,gender:gd,open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now(),status:'open',lang,skip,rehearsal:true,fast:!!fast,presenter:'',host,pre:{n:nf,names:ros.slice(1).map(p=>p.name),...(iv?{inv:iv.id,av:iv.av}:{})}});
+  await S.db.raw.doc('state/'+c).set({subject:ros[0].name,gender:gd,open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now(),status:'open',lang,skip,rehearsal:true,fast:!!fast,presenter:'',host,pre:{n:nf,names:ros.slice(1).filter(p=>!p.remote).map(p=>p.name),...(iv?{inv:iv.id,av:iv.av,g:iv.g||{}}:{})}});
   if(iv){await S.db.raw.doc('invites/'+iv.id).update({room:c}).catch(()=>{});await invCopyPhotos(c);for(const [i,t] of (S.nrt||[]).entries()){const v=String(t||'').trim();if(v)await S.db.raw.doc('setup/'+c+'~asset-tr-'+(i+1)).set({label:v}).catch(()=>{})}}
   await S.db.raw.doc('setup/'+c).set({roster:ros,gender:gd,name:ros[0].name,at:Date.now()});
   for(const p of ros)await S.db.raw.doc('joined/'+c+'~'+p.id).set({at:new Date().toISOString(),gender:p.id==='subj'?gd:'m',dev:'bot'});
