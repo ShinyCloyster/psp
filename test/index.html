@@ -60,6 +60,7 @@ html,body{height:100%}
 body{background:var(--night);color:var(--cream);font-family:var(--body);font-size:16px;line-height:1.5;background-image:radial-gradient(circle at 50% -10%,#2A3060 0%,transparent 60%)}
 *{box-sizing:border-box}
 button{font:inherit;color:inherit;cursor:pointer}
+#audhint{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;background:#F2C94C;color:#161A2E;border:0;border-radius:999px;padding:14px 28px;font:700 22px 'Rubik',Arial,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.45);animation:audp 1.4s ease-in-out infinite}@keyframes audp{50%{transform:translateX(-50%) scale(1.06)}}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .en .wrap,.en .st,.en .overlay,.en .panel,.en .scale,.en .btrow,.en .bd-chips{direction:ltr!important}.en .eyebrow{text-align:left}
 .wrap{direction:rtl;min-height:100%;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -2408,15 +2409,29 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796067890';
+const BUILDV='1796078762';
+// round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
+// was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
+// every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
+const AUD_OGG=(()=>{try{return !!new Audio().canPlayType('audio/ogg; codecs="vorbis"')}catch(e){return false}})();
+const AUD={pool:[],on:false};
+function audioNew(src,once){if(!AUD_OGG)src=src.replace(/\.ogg(?=\?|$)/,'.mp3');const a=AUD.pool.pop()||new Audio();a.src=src;if(once)a.onended=()=>audioFree(a);return a}
+function audioFree(a){if(!a||AUD.pool.includes(a))return;a.onended=null;if(AUD.pool.length<48)AUD.pool.push(a)}
+function audUnlock(){const first=!AUD.on;AUD.on=true;try{navigator.audioSession&&(navigator.audioSession.type='playback')}catch(e){}
+  while(AUD.pool.length<24){const a=new Audio();try{a.load()}catch(e){}AUD.pool.push(a)}
+  if(first){Object.values(SFX).forEach(a=>{try{a.load()}catch(e){}});Object.values(BGM.pre||{}).forEach(a=>{try{a.load()}catch(e){}});document.getElementById('audhint')?.remove()}}
+['pointerdown','touchend','keydown','click'].forEach(ev=>document.addEventListener(ev,audUnlock,true));
+function audHint(){if(AUD.on||!isScreen()||navigator.webdriver||document.getElementById('audhint'))return;const b=document.createElement('button');b.id='audhint';b.dir='rtl';
+  b.textContent=EN?'🔊 Tap here to turn the sound on':'🔊 לחצו כאן כדי להפעיל צלילים';b.onclick=e=>{e.stopPropagation();audUnlock();const a=BGM.blocked;if(a&&BGM.a===a&&a.paused){BGM.blocked=null;a.play().catch(()=>{BGM.blocked=a})}};document.body.appendChild(b)}
+setTimeout(audHint,1200);addEventListener('hashchange',()=>setTimeout(audHint,600));
 // background music: one track at a time, crossfaded
 const BGM={cur:null,a:null},MUS_OGG=new Set(['mus-route29','mus-cycling','mus-surfing','mus-lab','mus-wild','mus-trainer']);
 function fadeAudio(a,to,ms,done){if(!a)return;clearInterval(a._f);const from=a.volume,t0=performance.now();a._f=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k>=1){clearInterval(a._f);done&&done()}},40)}
 function music(name,o={}){
   clearTimeout(BGM.ht);if(BGM.cur==='mus-wild'&&name!=='mus-wild'&&Date.now()<(BGM.holdTo||0)){BGM.ht=setTimeout(()=>music(name,o),BGM.holdTo-Date.now());return} // round 96: the wild-questions sound plays 3 s longer before the round's music
   if(name&&BGM.cur===name){if(BGM.a&&BGM.a.paused&&!BGM.a.ended)BGM.a.play().catch(()=>{});if(BGM.a&&o.vol!=null)fadeAudio(BGM.a,o.vol,700);return}
-  const old=BGM.a;if(old)fadeAudio(old,0,old.loop?900:3500,()=>old.pause());BGM.cur=name||null;BGM.list=o.list||null;BGM.a=null;clearTimeout(BGM.t);if(!name)return;
-  BGM.t=setTimeout(()=>{if(BGM.cur!==name)return;const a=(BGM.pre&&BGM.pre[name])||new Audio(name+(MUS_OGG.has(name)?'.ogg':'.mp3')+'?v='+BUILDV);if(BGM.pre)delete BGM.pre[name];a.currentTime=0;a.loop=o.loop!==false;a.volume=0;BGM.a=a;a.play().catch(()=>{BGM.blocked=a});fadeAudio(a,o.vol??.35,o.fade??1200);
+  const old=BGM.a;if(old)fadeAudio(old,0,old.loop?900:3500,()=>{old.pause();if(BGM.a!==old)audioFree(old)});BGM.cur=name||null;BGM.list=o.list||null;BGM.a=null;clearTimeout(BGM.t);if(!name)return;
+  BGM.t=setTimeout(()=>{if(BGM.cur!==name)return;const a=(BGM.pre&&BGM.pre[name])||audioNew(name+(MUS_OGG.has(name)?'.ogg':'.mp3')+'?v='+BUILDV);if(BGM.pre)delete BGM.pre[name];a.currentTime=0;a.loop=o.loop!==false;a.volume=0;BGM.a=a;a.play().catch(()=>{BGM.blocked=a});fadeAudio(a,o.vol??.35,o.fade??1200);
     if(o.then||o.onend)a.onended=()=>{if(BGM.a===a){BGM.cur=null;o.onend?o.onend():music(o.then,{vol:o.vol})}}},o.delay||0)}
 // questionnaire rounds: each opens on its own track; when a track ends the next one starts
 const ROUND_MUS=['mus-route29','mus-natpark','mus-cycling','mus-surfing','mus-azalea','mus-lab','mus-newbark'];
@@ -2424,7 +2439,7 @@ function roundMusic(k){const key='r'+k;if(BGM.list===key&&BGM.cur)return;const n
 // browsers refuse sound before the first click on the page (e.g. opening straight into a slide): start the waiting track on the first gesture
 ['pointerdown','keydown','touchend'].forEach(ev=>document.addEventListener(ev,()=>{const a=BGM.blocked;if(a&&BGM.a===a&&a.paused){BGM.blocked=null;a.play().catch(()=>{BGM.blocked=a})}},true));
 const exclSfx=()=>{if(Date.now()-(S.exclAt||0)>1500){S.exclAt=Date.now();sfx('sfx-excl',.65)}};
-const SFX={};function sfx(n,vol){try{let a=SFX[n];if(!a){a=SFX[n]=new Audio(n+'.mp3?v='+BUILDV);a.preload='auto'}a.currentTime=0;a.volume=vol??.7;a.play().catch(()=>{})}catch(e){}}
+const SFX={};function sfx(n,vol){try{let a=SFX[n];if(!a){a=SFX[n]=audioNew(n+'.mp3?v='+BUILDV);a.preload='auto'}a.currentTime=0;a.volume=vol??.7;a.play().catch(()=>{})}catch(e){}}
 const DEV=(()=>{let d=null;try{d=localStorage.getItem('psp-dev');if(!d){d='d'+Math.random().toString(36).slice(2,10);localStorage.setItem('psp-dev',d)}}catch(e){d='d'+Math.random().toString(36).slice(2,10)}return d})();
 const S={db:null,sample:null,canEdit:false,userReady:false,state:null,setup:null,answers:{},me:store.get('psp-me'),view:'',dex:null,engine:null,sprites:null,slides:null};
 const isScreen=()=>['screen','host'].includes(hashParts().mode);
@@ -4471,7 +4486,7 @@ function lkSpawn(red,n){const L=S.lake,W=lkCells('w'),on=document.querySelector(
   for(let j=0;j<n;j++){let best=W[0],bd=-1;for(let i=0;i<W.length;i++){const q=W[i],m=Math.min(1e9,...lkPpl().filter(p=>L.pos[p.id]).map(p=>Math.hypot(q[0]-L.pos[p.id].x,q[1]-L.pos[p.id].y)),...L.gys.map(g=>Math.hypot(q[0]-g.x,q[1]-g.y)*.6));if(m>bd){bd=m;best=q}}
     const el=document.createElement('div');el.className='lkgy';el.style.cssText=`width:${LK.gd}px;height:${LK.gd}px;background-size:${LK.gd*4}px ${LK.gd*4}px;background-image:url(img/gy-${red?'red-':''}sheet.png)`;on?.appendChild(el);
     L.gys.push({x:best[0],y:best[1],dx:0,dy:1,red,t:performance.now(),el})}
-  L.gy=L.gys[0];L.safeTo=Date.now()+1700+3000;L.seen+=n;lkCount();try{const c=new Audio('cries/130.ogg?v='+BUILDV);c.volume=.7;c.play().catch(()=>{})}catch(e){}}
+  L.gy=L.gys[0];L.safeTo=Date.now()+1700+3000;L.seen+=n;lkCount();try{const c=audioNew('cries/130.ogg?v='+BUILDV,1);c.volume=.7;c.play().catch(()=>{})}catch(e){}}
 const lkEase=()=>Math.min(2,S.lake?.ease||0);
 function lakeAppear(){const L=S.lake;L.round=(L.round||0)+1;L.out={};L.rk=0;const n=ROOM.legacy?1:L.round;lkSpawn(false,n);lkPhase('appear',n>1?`${n} wild GYARADOS appeared!`:'Wild GYARADOS appeared!',0,1700,()=>{L.until=Date.now()+(lkSec()+lkEase()*(S.fastOn?2:5))*1000;lkPhase('chase','',0)})}
 function lkEnd(){lkRoundEnd()}
@@ -5054,7 +5069,7 @@ const SC={
     lines:(n,town,nT,ti)=>[['gym',`ברוכים הבאים ל${town}! כאן מחכה התג השישי.`,`Welcome to ${town}! The sixth badge is waiting here.`],
       ['sign',`הקורס הבא: ${ti}.`,`Next course: ${ti}.`],
       ['tile','תשעת הסוגים ה״פיזיים״: במשחקים הישנים, כל המתקפות שלהם היו Physical.','The nine "physical" types: in the old games, all their attacks were Physical.'],
-      [0,'ובסוף: כמה קרבות, לראות אם אפשר לחשב מראש מי ינצח.','And at the end: a few battles, to see if you can work out who will win.']]},
+      ...(btOn()?[[0,'ובסוף: כמה קרבות, לראות אם אפשר לחשב מראש מי ינצח.','And at the end: a few battles, to see if you can work out who will win.']]:[])]},  // round 121: only when the host chose to play them
   'cd-8':{mid:1,part:4,course:8,town:'viridian',drop:['h-divider'],div:'h-divider',prev:'g-divider',gymBack:1,
     lines:(n,town,nT,ti)=>[['gym',`ברוכים הבאים ל${town}! כאן מחכה התג האחרון.`,`Welcome to ${town}! The last badge is waiting here.`],
       ['sign',`הקורס הבא: ${ti}.`,`Next course: ${ti}.`],
@@ -6008,7 +6023,7 @@ function rkWorldHTML(w){const[img,mw,mh]=MN_MAP[w],Z=MN_Z,pl=mnPpl();S.mnN={};pl
 function rkSetWorld(w){if(S.mn.world===w&&$('#mnin'))return false;S.mn.world=w;clearInterval(S.mnDance);$('#mnw').innerHTML=rkWorldHTML(w);
   $('#mnname').textContent=ll(...({gym:['הג׳ים של סלאדון','CELADON GYM'],safari:['ספארי זון','SAFARI ZONE'],corner:['קזינו סלאדון','CELADON GAME CORNER'],moon:['הר הירח','MT. MOON']})[w]);return true}
 // round 115: the theme is loaded ahead so it starts with the R
-function musPre(name){BGM.pre=BGM.pre||{};if(BGM.pre[name])return;const a=new Audio(name+(MUS_OGG.has(name)?'.ogg':'.mp3')+'?v='+BUILDV);a.preload='auto';a.load();BGM.pre[name]=a}
+function musPre(name){BGM.pre=BGM.pre||{};if(BGM.pre[name])return;const a=audioNew(name+(MUS_OGG.has(name)?'.ogg':'.mp3')+'?v='+BUILDV);a.preload='auto';a.load();BGM.pre[name]=a}
 function rkEnter(it,atEnd){musPre('mus-rocket');const C=S.sc,n=scBeats(it.id).length;C.b=atEnd?n-1:0;S.mn=S.mn||{};S.mn.world='';if(!atEnd||!S.rk)S.rk={pick:[null,null,null],ph:'',pk:null,grabbed:[]};
   rkBuild(it,!atEnd);rkApply(C.b,!atEnd);if(!atEnd)music(null)}
 function rkBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),bar=scSec(cf.bar)?.querySelector('div[style*="top:1022px"]')?.outerHTML||'',ml=EN?1920-60-MN_BW:60;
@@ -6290,7 +6305,7 @@ function lsApply(b,anim){const C=S.sc,cf=SC[C.id],B=scBeats(C.id);++C.run;clearI
     if(k===2&&L)st.querySelectorAll('.lsp[data-p]').forEach(e=>{if(S.gIn?.[e.dataset.p]?.['lkv'+L.sid]===1)e.insertAdjacentHTML('beforeend','<i class="lsbub sm">✓</i>')});
     const tag=$('#lsredtag'),by=L?.redBy&&person(L.redBy);tag.classList.toggle('on',k>=4);
     if(k>=4){tag.innerHTML=by?ll(`${esc(by.name)} ${genderOf(by)==='f'?'תפסה':'תפס'} אותו!`,`${esc(by.name)} caught it!`):ll('גיאראדוס אדום!','A red Gyarados!');if(by)st.querySelector(`.lsp[data-p="${L.redBy}"]`)?.insertAdjacentHTML('beforeend','<i class="lsbub bang">!</i>')}
-    if(stepIn&&k>=1&&k<=3)sfx('sfx-tink',.4);if(stepIn&&k===4){sfx('sfx-shooting-star',.6);try{const c=new Audio('cries/130.ogg?v='+BUILDV);c.volume=.6;c.play().catch(()=>{})}catch(e){}}
+    if(stepIn&&k>=1&&k<=3)sfx('sfx-tink',.4);if(stepIn&&k===4){sfx('sfx-shooting-star',.6);try{const c=audioNew('cries/130.ogg?v='+BUILDV,1);c.volume=.6;c.play().catch(()=>{})}catch(e){}}
     $('#lscards').classList.toggle('gone',k>=5);$('#lsarc').classList.toggle('on',k>=5);$('#lspop').classList.toggle('on',k>=6);if(stepIn&&k>=5)sfx('sfx-dex-page-added',.5)}
   else{const W=S.why||(S.why={ph:'ask'});
     if(k<=1&&stepIn&&W.ph==='ask')whyGo(1); // round 96: the clock and the phones' theory box open on the mystery line itself
@@ -7015,7 +7030,7 @@ function apPlace(b,an){const K=AP_K,A=AP_A,who=apWho(b);
   $('#apcls')?.classList.add('open')}
 function apStage(b,into,run){const K=AP_K,an=into===b,live=()=>S.sc?.run===run&&cur()?.id==='ap-8',later=(ms,f)=>S.ap.to.push(setTimeout(()=>{if(live())f()},ms)),C=S.sc,
     typed=(scBeats('ap-8')[b]?.t||'').length*15+250;
-  document.querySelectorAll('#mnin .lsbub').forEach(e=>e.remove());$('#mnin')?.classList.remove('apcheer');
+  document.querySelectorAll('#mnin .lsbub').forEach(e=>e.remove());$('#mnin')?.classList.remove('apcheer');$('#mnblink')?.classList.remove('on'); // a click during the door's blink used to leave the map black
   if(b<K.b2||(b===K.b2&&an)){apSetWorld('gym');const G=AP_G;mnPut('bill',apT(...G.bill),b===K.b2?'r':'d',0);(S.apPl||[]).forEach((id,i)=>{const s=EX_G().seats[i]||EX_G().seats[0];mnPut('p:'+id,apT(...s),'u',0);apOut('p:'+id,0)});apOut('bill',0)}
   else{apSetWorld('apt');apPlace(b,an)}
   if(!an){if(b===K.r3)mnSay('cpracw','💳','mk');return}
@@ -7579,7 +7594,7 @@ function glPod(C,pl){const top=glTop(C,pl),F=S.fastOn?.55:1,ok=()=>S.cmt===C&&C.
   at(4200,()=>{C.podDone=1})}
 // the scenes: small steps on a clock; leaving the slide or skipping ahead cancels the rest
 function cmtSay(t){const b=$('#cmbox p');if(!b)return;b.textContent=t;b.classList.remove('ty');void b.offsetWidth;b.classList.add('ty')}
-function cmtCry(n,v){try{const c=new Audio('cries/'+n+'.ogg?v='+BUILDV);c.volume=v||.6;c.play().catch(()=>{})}catch(e){}}
+function cmtCry(n,v){try{const c=audioNew('cries/'+n+'.ogg?v='+BUILDV,1);c.volume=v||.6;c.play().catch(()=>{})}catch(e){}}
 function cmtWalk(el,n,d,x,ms){if(!el)return;let f=0;const iv=setInterval(()=>{f=(f+1)%4;el.style.backgroundPosition=owPos(n,d,[1,0,2,0][f])},130);el.style.transition=`left ${ms}ms linear`;el.style.left=(x-34)+'px';setTimeout(()=>{clearInterval(iv);el.style.backgroundPosition=owPos(n,d,0)},ms)}
 function cmtHop(sel){document.querySelectorAll(sel).forEach(e=>{e.classList.remove('hop');void e.offsetWidth;e.classList.add('hop')})}
 function cmtEmote(x,y,t){const fx=$('#cmfx');if(!fx)return;const e=document.createElement('div');e.className='cmemo';e.style.left=x+'px';e.style.top=y+'px';if(t==='❤')e.innerHTML='<svg viewBox="0 0 7 6" width="35" height="30" shape-rendering="crispEdges" style="margin-top:10px"><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z" fill="#E5484D"/></svg>';else e.textContent=t;fx.appendChild(e);setTimeout(()=>e.remove(),2600)}
@@ -8573,7 +8588,7 @@ function timingReport(){const D=S.deck||{},log={...(D.log||{})};if(D.seg&&D.segA
 
 // ---------- reveal extras: the Pokémon's cry, an earned shiny ----------
 const linePid=l=>{const sp=l.species.at(-1);return S.engine.spr[l.id+':'+sp]||String(sp)};
-function revealPreload(){const p=linePid(S.R.main[0].line);S.cry=new Audio('cries/'+p+'.ogg?v='+BUILDV);S.cry.preload='auto';S.cry.load();if(shinyOn())new Image().src='shiny/'+p+'.webp'}
+function revealPreload(){const p=linePid(S.R.main[0].line);S.cry=audioNew('cries/'+p+'.ogg?v='+BUILDV);S.cry.preload='auto';S.cry.load();if(shinyOn())new Image().src='shiny/'+p+'.webp'}
 function revealCry(){if(cur()?.kind!=='hof'||HOF_STEPS[HOF]!=='reveal'||!S.cry)return;S.cry.volume=.6;S.cry.play().catch(()=>{})}
 // Pearson between two raters over the dims both answered
 function scoreCorr(a,b){const x=[],y=[];['types','stats','evo'].forEach(L=>Object.keys(a[L]||{}).forEach(d=>{if(b[L]&&d in b[L]){x.push(+a[L][d]);y.push(+b[L][d])}}));if(x.length<8)return null;
@@ -9156,6 +9171,7 @@ function renderPanel(){
   <div class="row"><button class="btn small" data-pa="nextslide">⏩ לשקף הבא (בלי שאר הקליקים)</button><button class="btn ghost small" data-pa="popx">✕ סגירת חלון קופץ</button></div>
   <div class="row"><button class="btn small" data-pa="jqr">📷 קוד הכניסה על המסך ל-20 שניות</button><span class="muted" style="font-size:13px">למי שהתנתק באמצע</span></div>
   <div class="card" style="margin:8px 0;display:flex;gap:12px;align-items:center">${ctlQR()?`<img src="${ctlQR()}" alt="" style="width:120px;height:120px;border-radius:8px;background:#fff">`:''}<div><b>📱 שלט למנחה שלא משתתף</b><p class="muted" style="margin:4px 0;font-size:13px">סורקים מהטלפון, ומקבלים הבא / חזרה, שעון, והגדרות: קפיצה לשקף, קוד הכניסה, פתיחת סבב. בלי דמות ובלי שאלון.</p><p class="mono" style="font-size:12px;direction:ltr;word-break:break-all">${roomLink(ROOM.code,'ctl')}</p></div></div>
+  ${nmHostHTML()}
   <div class="row"><label class="muted" for="presenter">מנחה מתוך המשתתפים</label><select id="presenter" style="flex:1"><option value="" ${presenterName()===''?'selected':''}>אין</option>${[...new Set([presenterName(),...inRoom().map(x=>String(x.name).trim())].filter(Boolean))].map(n=>`<option value="${esc(n)}" ${n===presenterName()?'selected':''}>${esc(n)}</option>`).join('')}</select></div>
   <div class="row"><span class="muted grow" style="font-size:13px">שעון הערב: ${S.deck?.t0?'רץ':'יתחיל במעבר מהשקף הראשון'} (מתאפס בשקף הראשון)</span><button class="btn ghost small" data-pa="clock">איפוס השעון</button></div>
   <details><summary class="muted" style="cursor:pointer">דוח זמנים: תכנון מול בפועל${isRehearsal()?' · 🧪 ניסוי':''}</summary>${timingReport()}</details>
