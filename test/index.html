@@ -344,7 +344,7 @@ body:has(.rcmini) .col{padding-bottom:90px}
 /* round 120: Monica's apartment (ap-8) */
 .apst .lsmap.apmap{background:#000}
 .apin .mna[data-p] .lsbub{top:-92px}.apin .mna[data-k^="cp"] .lsbub{top:-62px}
-.apin .apdoor{position:absolute;width:44px;height:44px;image-rendering:pixelated;z-index:40;opacity:0;transform:scaleY(0);transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .25s}
+.apin .apdoor{position:absolute;width:32px;height:36px;image-rendering:pixelated;z-index:40;opacity:0;transform:scaleY(0);transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .25s}
 .apin .apdoor.on{opacity:1;transform:none}
 .apin .apcls{position:absolute;width:32px;height:54px;image-rendering:pixelated;display:none;z-index:1}.apin .apcls.open{display:block}
 .mna.apwh .lks{filter:brightness(0) invert(1)}
@@ -2408,7 +2408,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796067320';
+const BUILDV='1796067413';
 // background music: one track at a time, crossfaded
 const BGM={cur:null,a:null},MUS_OGG=new Set(['mus-route29','mus-cycling','mus-surfing','mus-lab','mus-wild','mus-trainer']);
 function fadeAudio(a,to,ms,done){if(!a)return;clearInterval(a._f);const from=a.volume,t0=performance.now();a._f=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k>=1){clearInterval(a._f);done&&done()}},40)}
@@ -6959,7 +6959,7 @@ const AP_L=()=>SC['ap-8'].lines(),AP_K=Object.fromEntries(AP_L().map((l,i)=>[l[0
 const AP_WHO={bill:[['ביל','BILL'],'img/tr-bill.webp'],all:[['כולם','EVERYONE'],'']};
 const apT=(x,y)=>[x*16+8,y*16+14];
 // the gym: Bill on his pad (2,2), the door beside him (3,2); the apartment: the closet at (16,0-1), Rachel's spot by the table (6,5)
-const AP_G={bill:[2,2],door:[3,2],cam:[0,0,240,180]};
+const AP_G={bill:[2,2],door:[3,2],dw:[48,14],din:[56,33],cam:[0,0,240,180]};
 // the apartment (Gemini's picture read back to 318 x 238 art px, app/ap_build.py): feet in px. Monica's closet = the door at the top of
 // the hallway (100-116 x 10-37); the front door is in the left wall under the kitchen (15-20 x 192-211), Rachel comes in there; the table's chairs: top (88,152) left (71,169) right (106,169) bottom (89,186)
 const AP_A={closet:[108,42],cls:[100,10],bill:[186,198],rac:[62,205],racIn:[21,207],mon:[48,172],ros:[88,155,'s'],joe:[89,191,'u'],cha:[71,172,'sr'],pho:[106,172,'sl'],cam:[0,0,318,238]};
@@ -6970,7 +6970,7 @@ function apActor(k,name){const s=mnSpr(k),kind=/^p:/.test(k)?'p':/^cp/.test(k)?'
 const apWho=b=>AP_L()[b]?.[3]||'sys';
 function apWorldHTML(w){const Z=MN_Z,pl=S.apPl||[];
   if(w==='gym'){const[img,mw,mh]=MN_MAP.vgym,[dx,dy]=apT(...AP_G.door);
-    return `<div class="lsin apin" id="mnin" style="width:${mw*Z}px;height:${mh*Z}px"><img class="lsimg" src="${img}" alt="" style="width:${mw*Z}px;height:${mh*Z}px"><img class="apdoor" id="apdoor" src="img/ap-door.png" alt="" style="left:${(dx-11)*Z}px;top:${(dy-21)*Z}px">${apActor('bill')}${pl.map(id=>apActor('p:'+id)).join('')}</div>`}
+    return `<div class="lsin apin" id="mnin" style="width:${mw*Z}px;height:${mh*Z}px"><img class="lsimg" src="${img}" alt="" style="width:${mw*Z}px;height:${mh*Z}px"><img class="apdoor" id="apdoor" src="img/ap-door.png" alt="" style="left:${AP_G.dw[0]*Z}px;top:${AP_G.dw[1]*Z}px">${apActor('bill')}${pl.map(id=>apActor('p:'+id)).join('')}</div>`}
   const[img,mw,mh]=MN_MAP.apt;
   return `<div class="lsin apin" id="mnin" style="width:${mw*Z}px;height:${mh*Z}px"><img class="lsimg" src="${img}" alt="" style="width:${mw*Z}px;height:${mh*Z}px"><img class="apcls" id="apcls" src="img/ap-closet.png" alt="" style="left:${AP_A.cls[0]*Z}px;top:${AP_A.cls[1]*Z}px">${['cpmon','cpros','cpjoe','cpcha','cppho','cpracw','cprac','bill'].map(k=>apActor(k)).join('')}${pl.map(id=>apActor('p:'+id)).join('')}</div>`}
 function apSetWorld(w){if(S.mn.world===w&&$('#mnin'))return;S.mn.world=w;$('#mnw').innerHTML=apWorldHTML(w);$('#mnname').textContent=w==='gym'?ll('הג׳ים של ויררידיאן','VIRIDIAN GYM'):ll('הדירה של מוניקה','MONICA\'S APARTMENT');mnCam(w==='gym'?AP_G.cam:AP_A.cam,false)}
@@ -7029,10 +7029,10 @@ function apStage(b,into,run){const K=AP_K,an=into===b,live=()=>S.sc?.run===run&&
   else if(b===K.evo)apEvolve(run,live,later);
   else if(b===K.mon){later(400,()=>sfx('sfx-cheer',.3));$('#mnin')?.classList.add('apcheer')}}
 // Bill opens the door on his pad and walks in; the players follow from their seats (front rows first); a blink; out of Monica's closet
-function apLead(run,live,later){const G=AP_G,door=apT(...G.door),C=S.sc;C.fly=1;sfx('sfx-door',.5);
-  later(450,()=>mnWalk('bill',[apT(...G.bill),door],'r',60,()=>{if(live())apOut('bill',1)}));
+function apLead(run,live,later){const G=AP_G,door=apT(...G.door),din=G.din,C=S.sc;C.fly=1;sfx('sfx-door',.5);
+  later(450,()=>mnWalk('bill',[apT(...G.bill),door,din],'u',60,()=>{if(live())apOut('bill',1)}));
   const seats=EX_G().seats,ord=(S.apPl||[]).map((id,i)=>[id,seats[i]||seats[0]]).sort((a,b)=>a[1][1]-b[1][1]);
-  ord.forEach(([id,s],i)=>later(900+i*260,()=>mnWalk('p:'+id,[apT(...s),apT(s[0],3),apT(3,3),door],'u',150,()=>{if(live())apOut('p:'+id,1)})));
+  ord.forEach(([id,s],i)=>later(900+i*260,()=>mnWalk('p:'+id,[apT(...s),apT(s[0],3),apT(3,3),door,din],'u',150,()=>{if(live())apOut('p:'+id,1)})));
   const t=900+ord.length*260+1500;later(t,()=>{const bl=$('#mnblink');bl?.classList.add('on');sfx('sfx-door',.55)});
   later(t+420,()=>{apSetWorld('apt');apArrive(live,later);$('#mnblink')?.classList.remove('on')})}
 function apArrive(live,later){const A=AP_A,K=AP_K,cl=A.closet;apPlace(K.b2);
