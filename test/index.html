@@ -346,11 +346,11 @@ body:has(.rcmini) .col{padding-bottom:90px}
 .pvin .pvset{position:absolute;z-index:2;transform-origin:50% 100%;opacity:0;transform:scaleY(0);transition:transform .7s cubic-bezier(.3,1.5,.5,1),opacity .3s}
 .pvin.open .pvset{opacity:1;transform:none}
 .pvin .pvset>img{width:100%;height:100%;image-rendering:pixelated;display:block}
-.pvin .pvcouch{position:absolute;image-rendering:pixelated;width:64px;height:21px;transform:translate(-50%,-50%) rotate(-40deg);z-index:150;display:none}
+.pvin .pvcouch{position:absolute;image-rendering:pixelated;width:84px;height:40px;transform:translate(-50%,-50%) rotate(-40deg);z-index:150;display:none}
 .pvin.open .pvcouch{display:block}
 .pvin .pvcouch.shk{animation:pvshk .16s 8 linear}
 @keyframes pvshk{0%,100%{translate:0 0}50%{translate:2px -1px}}
-.pvair{position:absolute;left:30%;top:36px;transform:translateX(-50%);z-index:3;font:400 9px var(--pixel);padding:3px 5px;border:2px solid #2a1a1a;border-radius:3px;background:#3b1d1d;color:#7a5555;letter-spacing:.1em;white-space:nowrap;transition:background .3s,color .3s}
+.pvair{position:absolute;left:22%;top:36px;transform:translateX(-50%);z-index:3;font:400 9px var(--pixel);padding:3px 5px;border:2px solid #2a1a1a;border-radius:3px;background:#3b1d1d;color:#7a5555;letter-spacing:.1em;white-space:nowrap;transition:background .3s,color .3s}
 .pvin.air .pvair{background:#E5484D;color:#fff;box-shadow:0 0 10px 2px rgba(229,72,77,.65);animation:pvair 1.6s ease-in-out infinite}
 @keyframes pvair{50%{box-shadow:0 0 4px 1px rgba(229,72,77,.4)}}
 .pvmap.pvlens::after{content:'';position:absolute;inset:0;z-index:6;pointer-events:none;border-radius:14px;box-shadow:inset 0 0 0 10px rgba(242,201,76,.8),inset 0 0 60px 22px rgba(242,201,76,.35)}
@@ -378,6 +378,7 @@ body:has(.rcmini) .col{padding-bottom:90px}
 .pvaura.psy{background:radial-gradient(circle,rgba(249,85,135,.55),rgba(249,85,135,0) 70%)}
 .pvaura.drk{background:radial-gradient(circle,rgba(70,40,100,.7),rgba(70,40,100,0) 70%)}
 @keyframes pvaura{50%{scale:1.18;opacity:.65}}
+.pvpoof{position:absolute;z-index:470;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:radial-gradient(circle,#fff 30%,rgba(255,255,255,0) 70%);animation:pvpoof .5s ease-out forwards}@keyframes pvpoof{0%{scale:.2;opacity:1}100%{scale:1.6;opacity:0}}
 .pvbeam{position:absolute;z-index:460;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;transition:left .7s linear,top .7s linear}
 .pvbeam.psy{border:3px solid #F95587;box-shadow:0 0 12px #F95587,inset 0 0 8px #F95587}
 .pvbeam.drk{width:28px;height:28px;margin:-14px 0 0 -14px;background:radial-gradient(circle,#1a0f24 35%,#5a3a7a 62%,rgba(90,58,122,0) 72%);box-shadow:0 0 18px 8px rgba(40,20,60,.75)}
@@ -2382,7 +2383,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796047393';
+const BUILDV='1796049029';
 // background music: one track at a time, crossfaded
 const BGM={cur:null,a:null},MUS_OGG=new Set(['mus-route29','mus-cycling','mus-surfing','mus-lab','mus-wild','mus-trainer']);
 function fadeAudio(a,to,ms,done){if(!a)return;clearInterval(a._f);const from=a.volume,t0=performance.now();a._f=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k>=1){clearInterval(a._f);done&&done()}},40)}
@@ -6789,27 +6790,25 @@ SC['pv-3']={pv:1,part:3,drop:['f-chart','f-influence'],bar:'f-chart',name:['פר
     ['p5','אני מבין מה קורה פה. אתה מוותר לפני שאתה מנסה, כי מי שלא מנסה לא נכשל.','I see what\'s going on here. You give up before you try, because if you don\'t try, you can\'t fail.','ros'],
     ['p6','וואו.','Wow.','cha'],
     ['p7','זה מנגנון הגנה, צ׳נדלר. אתה מתחבא מאחורי בדיחות. תוריד את החומות, תאמין בעצמך, והספה תעלה.','It\'s a defence mechanism, Chandler. You hide behind jokes. Lower your walls, believe in yourself, and the couch will go up.','ros'],
-    ['p8','אתה צודק. זה לא הספה, זה אני. הכל התחיל כשההורים שלי התגרשו… לפחות יש לנו ספת מטופל.','You\'re right. It\'s not the couch, it\'s me. It all started when my parents got divorced… At least we have a therapy couch.','cha','lol'],
-    ['p9','ותגיד, דוקטור, שלושה גירושים ואתה מטפל בי?','And tell me, doctor: three divorces, and you\'re treating me?','cha'],
-    ['p10','הגירושים השלישיים לא נחשבים!','The third divorce doesn\'t count!','ros','lol'],
+    ['p8','אתה צודק. זה לא הספה, זה אני. הכל התחיל כשההורים שלי התגרשו… לפחות יש לנו ספת מטופל. ומטפל שהוא מומחה עולמי לגירושים.','You\'re right. It\'s not the couch, it\'s me. It all started when my parents got divorced… At least we have a therapy couch. And a therapist who\'s a world expert in divorce.','cha','lol'],
+    ['p9','הגירושים השלישיים לא נחשבים!','The third divorce doesn\'t count!','ros','lol'],
     ['cut','קאט! יפה מאוד. ניקח את זה שוב מההתחלה, הפעם עם המשקפיים.','Cut! Very nice. Let\'s take it again from the top, this time with the glasses.','turo'],
     ['take2','סצנה 1, טייק 2. אקשן!','Scene 1, take 2. Action!','turo'],
     ['m1','אספאון משתמש ב״חישוב זוויות״! זה לא משפיע על אמבריון…','Espeon used Angle Calculation! It doesn\'t affect Umbreon…','sys'],
     ['m2','אספאון משתמש ב״ניתוח אישיות״! זה לא משפיע על אמבריון…','Espeon used Personality Analysis! It doesn\'t affect Umbreon…','sys'],
     ['m3','אמבריון משתמש ב״עקיצה״! זה סופר אפקטיבי!','Umbreon used Jab! It\'s super effective!','sys'],
-    ['two','רגע. ומה אם היו שני רוסים?','Wait. And what if there were two Rosses?','turo'],
-    ['m4','״אתה בהכחשה.״ ״לא, אתה בהכחשה.״ זה לא כל כך אפקטיבי…','"You\'re in denial." "No, YOU\'RE in denial." It\'s not very effective…','sys','lol'],
+    ['two','ומה אם צ׳נדלר היה בדיוק כמו רוס?','And what if Chandler were just like Ross?','turo'],
+    ['half','הם היו מנסים לשכנע אחד את השני בטיעונים והוכחות, והספה הייתה עדיין תקועה.','They\'d try to convince each other with arguments and proof, and the couch would still be stuck.','turo'],
     ['sum1','שימו לב: הניתוח של רוס לא נכשל כי הוא גרוע. הוא פגש מישהו שחסין לו.','Notice: Ross\'s analysis didn\'t fail because it was bad. It met someone immune to it.','turo'],
-    ['sum2','צ׳נדלר הסגיר את הסוג שלו כשהפסיכולוגיה החליקה ממנו. ורוס? כשעקיצה אחת הפילה אותו.','Chandler gave his type away when the psychology slid off him. And Ross? When one jab knocked him down.','turo'],
-    ['sum3','ככה מזהים סוג. בואו נתחיל!','That\'s how you spot a type. Let\'s begin!','turo']]};
+    ['sum2','לכל אחד יש כוח שמשפיע אחרת על הסביבה, ובמשחק הבא ננסה לנחש מה הוא. בואו נתחיל!','Everyone has a power that affects those around them differently, and in the next game we\'ll try to guess what it is. Let\'s begin!','turo']]};
 SC_DROP['pv-3']=SC['pv-3'].drop;
 const PV_L=()=>SC['pv-3'].lines(),PV_K=Object.fromEntries(PV_L().map((l,i)=>[l[0],i]));
 // the scene is played in Fuchsia Gym (TOWN.gym7, 16 px tiles, world 'pvg'): a stage flat from FireRed's own tiles (pv-set.png, the
 // Pokémon Mansion's wall + staircase, app/pv_build.py) stands at tiles (4,6)-(11,11), above Turo's spot; everyone stays in their seats.
 // PV_P = feet in world px (tile*16 + offset); the stairs fill tiles (7-9, 8-10), the top at the upper right
 MN_MAP.pvg=['img/tw-gym7.webp',240,368];MN_GRID.pvg={ox:0,oy:0,ts:16,g:[]};
-const PV_SET=[4,6],PV_CAM=[24,88,216,262];
-const PV_P={ross:[153,139],cha:[113,175],lie:[124,160],couch:[134,152],esp2:[186,157],ulie:[132,150],turo:[120,222]};
+const PV_SET=[3,6],PV_CAM=[24,72,216,252];
+const PV_P={ross:[158,141],cha:[97,175],lie:[108,160],couch:[118,152],ulie:[116,150],turo:[120,222]};
 const PV_AUD=TOWN.gym7.seats.map(([x,y])=>[x*16+8,y*16+12]);
 const PV_EV={esp:'espeon',esp2:'espeon',umb:'umbreon'},PV_SC={p:1.375,turo:1.15,cpros:.86,cpcha:.86,ev:1.15};
 const PV_WHO={turo:[['פרופ׳ טורו','PROF. TURO'],'img/tr-turo.webp']};
@@ -6849,8 +6848,8 @@ function pvBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),bar=scSec(cf.bar)?.que
       ${row(2,196,196,'h',ll('סייקיק על סייקיק: לא כל כך אפקטיבי','Psychic on Psychic: not very effective'),ll('שכנוע הדדי, והספה עדיין תקועה','Mutual persuasion; the couch stays stuck'))}</div>`;
   const [gi,gw,gh]=MN_MAP.pvg,sx=PV_SET[0]*16*Z,sy=PV_SET[1]*16*Z;
   const world=`<div class="lsin pvin" id="mnin" style="width:${gw*Z}px;height:${gh*Z}px"><img class="lsimg" src="${gi}" alt="" style="width:${gw*Z}px;height:${gh*Z}px">
-    <div class="pvset" style="left:${sx}px;top:${sy}px;width:${112*Z}px;height:${80*Z}px"><img src="img/pv-set.png" alt=""><b class="pvair" dir="ltr">ON AIR</b></div>
-    <img class="pvcouch" id="pvcouch" src="img/fr8-couch.png" alt="" style="left:${PV_P.couch[0]*Z}px;top:${PV_P.couch[1]*Z}px">
+    <div class="pvset" style="left:${sx}px;top:${sy}px;width:${160*Z}px;height:${80*Z}px"><img src="img/pv-set.png" alt=""><b class="pvair" dir="ltr">ON AIR</b></div>
+    <img class="pvcouch" id="pvcouch" src="img/pv-couch.png" alt="" style="left:${PV_P.couch[0]*Z}px;top:${PV_P.couch[1]*Z}px">
     ${['cpros','cpcha','esp','umb','esp2','turo'].map(pvActorHTML).join('')}${pl.map(({p})=>pvActorHTML('p:'+p.id)).join('')}</div>`;
   cv.innerHTML=`<div class="st scst lsst mnst pvst" id="scst" dir="${EN?'ltr':'rtl'}">
     <div class="lsmap mnmap pvmap" id="lsmap" style="left:${ml}px;top:44px;width:${MN_BW}px;height:${MN_BH}px"><div id="mnw">${world}</div><div class="lsname" id="mnname">${ll('הג׳ים של פושה','FUCHSIA GYM')}</div></div>
@@ -6868,13 +6867,13 @@ function pvApply(b,anim){const C=S.sc,B=scBeats(C.id),L=PV_L();++C.run;clearInte
   pvPanel(b,!!anim);pvStage(b,anim?b:-1,C.run);scType(B[b].t,anim)}
 function pvPanel(b,stepIn){const K=PV_K,sec=b===K.ty?'chart':b<K.take2?'t1':'t2';
   document.querySelectorAll('.pvpan .pvsec').forEach(e=>{const on=e.dataset.s===sec,was=e.classList.contains('on');e.classList.toggle('on',on);e.classList.toggle('in',on&&!was&&stepIn)});
-  const lim=[K.m1,K.m3,K.m4];document.querySelectorAll('.pvpan .pvrow').forEach(e=>{const i=+e.dataset.r,on=b>=lim[i],was=e.classList.contains('on');e.classList.toggle('on',on);e.classList.toggle('in',on&&!was&&stepIn)});
-  document.querySelector('.pvpan [data-s="t2"]')?.classList.toggle('sum',b>=K.sum2)}
+  const lim=[K.m1,K.m3,K.half];document.querySelectorAll('.pvpan .pvrow').forEach(e=>{const i=+e.dataset.r,on=b>=lim[i],was=e.classList.contains('on');e.classList.toggle('on',on);e.classList.toggle('in',on&&!was&&stepIn)});
+  document.querySelector('.pvpan [data-s="t2"]')?.classList.toggle('sum',b>=K.sum1)}
 // the stage at beat b: everything placed as the beat ends; `into` = the beat being stepped into (its effects play)
 function pvStage(b,into,run){const K=PV_K,L=PV_L(),mi=$('#mnin');if(!mi)return;const an=into===b,who=L[b][3],len=(scBeats('pv-3')[b]?.t||'').length,typed=len*15+250,
     live=()=>S.sc?.run===run&&cur()?.id==='pv-3',later=(ms,f)=>S.pvTo.push(setTimeout(()=>{if(live())f()},ms));
   mi.querySelectorAll('.pvfx').forEach(e=>e.remove());mi.querySelectorAll('.lsbub').forEach(e=>e.remove());mi.classList.remove('laugh');
-  const open=b>=K.set&&b<K.sum3,t1=b>=K.set&&b<K.take2,t2=b>=K.take2;
+  const open=b>=K.set&&(b<K.sum2||an),t1=b>=K.set&&b<K.take2,t2=b>=K.take2;
   mi.classList.toggle('open',open);mi.classList.toggle('air',(b>=K.set&&b<K.cut)||(b>=K.take2&&b<K.sum1));$('#lsmap')?.classList.toggle('pvlens',t2);
   // the audience (backs to us) and the director
   const face=(k,at,d)=>{mnPut(k,at,d,0);mnEl(k)?.classList.toggle('fd',d==='d')};
@@ -6882,32 +6881,32 @@ function pvStage(b,into,run){const K=PV_K,L=PV_L(),mi=$('#mnin');if(!mi)return;c
   face('turo',PV_P.turo,who==='turo'?'d':'u');mnEl('turo')?.classList.toggle('ber',b>=K.set&&b<K.sum1);
   const gl=b>K.cut||(b===K.cut&&!an),acts=[...S.pvPl.map(id=>mnEl('p:'+id)),mnEl('turo')].filter(Boolean);mi.classList.toggle('gl',gl);acts.forEach(e=>e.classList.remove('glon'));
   // take 1: Ross above the couch, Chandler below it; whoever speaks faces us
-  const lie=b>=K.p8&&b<K.take2&&!(an&&b===K.p8),sit=b>=K.p10&&b<K.take2&&!(an&&b===K.p10);
+  const lie=b>=K.p8&&b<K.take2&&!(an&&b===K.p8),sit=b>=K.p9&&b<K.take2&&!(an&&b===K.p9);
   if(t1){mnPut('cpros',PV_P.ross,sit?'s':b===K.p1?'l':who==='ros'?'d':'l',0);mnPut('cpcha',lie?PV_P.lie:PV_P.cha,lie?'s':b===K.p1?'r':who==='cha'?'d':'r',0)}else{mnPut('cpros',null);mnPut('cpcha',null)}
   mnEl('cpcha')?.classList.toggle('pvlie',t1&&lie);
   const aura=(k,c)=>mnEl(k)?.insertAdjacentHTML('afterbegin',`<i class="pvfx pvaura ${c}"></i>`);
-  if([K.p3,K.p5,K.p7].includes(b))aura('cpros','psy');if([K.p4,K.p8,K.p9].includes(b))aura('cpcha','drk');
+  if([K.p3,K.p5,K.p7].includes(b))aura('cpros','psy');if([K.p4,K.p8].includes(b))aura('cpcha','drk');
   // take 2: the same places, through the glasses
   if(t2){const faint=b>=K.m3&&b<K.two&&!(an&&b===K.m3),ulie=b>=K.m2&&!(an&&b===K.m2);
-    pvPutE('esp',PV_P.ross,b>=K.two?'r':'l',faint?'pvfaint':'');pvPutE('umb',ulie?PV_P.ulie:PV_P.cha,ulie?'d':'r','');pvPutE('esp2',b>=K.two&&!(an&&b===K.two)?PV_P.esp2:null,'l','')}
+    const two=b>=K.two&&!(an&&b===K.two);pvPutE('esp',PV_P.ross,'l',faint?'pvfaint':'');pvPutE('umb',two?null:ulie?PV_P.ulie:PV_P.cha,ulie?'d':'r','');pvPutE('esp2',two?PV_P.ulie:null,'r','')}
   else ['esp','umb','esp2'].forEach(k=>pvPutE(k,null));
   // what stays on stage from this beat (a jump back or forth shows it at once)
-  if(!an){if(b===K.m1||b===K.m2)pvStamp(PV_P.cha,'0');if(b===K.m3)pvStamp(PV_P.ross,'2');if(b===K.m4){pvStamp(PV_P.ross,'h');pvStamp([PV_P.esp2[0]+22,PV_P.esp2[1]],'h')}if(b===K.m2)mnSay('umb','💤','mk');return}
+  if(!an){if(b===K.m1||b===K.m2)pvStamp(PV_P.cha,'0');if(b===K.m3)pvStamp(PV_P.ross,'2');if(b===K.half){pvStamp(PV_P.ross,'h');pvStamp([PV_P.ulie[0]-12,PV_P.ulie[1]+4],'h')}if(b===K.m2)mnSay('umb','💤','mk');return}
   // the beat's own animation
   if(b===K.set){sfx('sfx-door',.5);later(1200,()=>sfx('sfx-cheer',.3));mnSay('turo','📣','mk');later(500,()=>pvClap(1));later(2600,()=>mnSay('turo',''))}
   else if(b===K.p1){pvShake('couch','shk',1300);later(150,()=>sfx('sfx-bump',.5));later(700,()=>sfx('sfx-bump',.5))}
-  else if(b===K.p8)later(Math.round(typed*.7),()=>{mnPut('cpcha',PV_P.lie,'s',0);mnEl('cpcha')?.classList.add('pvlie');sfx('sfx-bump',.4)});
-  else if(b===K.p9)later(typed,()=>{pvShake('cpros','pvhit',800);sfx('sfx-excl',.4)});
-  else if(b===K.p10)later(500,()=>{mnPut('cpros',PV_P.ross,'s',0);sfx('sfx-faint-fall',.3)});
+  else if(b===K.p8){later(Math.round(typed*.62),()=>{mnPut('cpcha',PV_P.lie,'s',0);mnEl('cpcha')?.classList.add('pvlie');sfx('sfx-bump',.4)});later(typed,()=>{pvShake('cpros','pvhit',800);sfx('sfx-excl',.4)})}
+  else if(b===K.p9)later(500,()=>{mnPut('cpros',PV_P.ross,'s',0);sfx('sfx-faint-fall',.3)});
   else if(b===K.cut){mnSay('turo','📣','mk');sfx('sfx-excl',.5);acts.forEach((e,i)=>later(typed+300+i*110,()=>{const k=e.dataset.k;if(k!=='turo')face(k,PV_AUD[S.pvPl.indexOf(k.slice(2))],'d');e.classList.add('glon');if(i%2===0)sfx('sfx-tink',.25)}));later(typed+600+acts.length*110,()=>{mi.classList.add('gl');mnSay('turo','')})}
   else if(b===K.take2){mnSay('turo','📣','mk');later(300,()=>pvClap(2));sfx('sfx-ball-poof',.45);later(900,()=>cmtCry(196,.4));later(1500,()=>cmtCry(197,.4));later(2600,()=>mnSay('turo',''))}
   else if(b===K.m1||b===K.m2)later(typed,()=>pvBeam('psy',PV_P.ross,PV_P.cha,()=>{if(!live())return;pvStamp(PV_P.cha,'0');sfx('sfx-denied',.5);
       if(b===K.m2)later(900,()=>{pvPutE('umb',PV_P.ulie,'d','');mnSay('umb','💤','mk')})}));
   else if(b===K.m3)later(typed,()=>pvBeam('drk',PV_P.ulie,PV_P.ross,()=>{if(!live())return;pvShake('esp','pvhit',800);sfx('sfx-excl',.5);pvStamp(PV_P.ross,'2');
-      later(900,()=>{pvPutE('esp',PV_P.ross,'l','pvfaint');sfx('sfx-faint-fall',.45)});later(1300,()=>sfx('sfx-aww',.6))}));
-  else if(b===K.two)later(500,()=>{pvPutE('esp2',PV_P.esp2,'l','');sfx('sfx-ball-poof',.45);cmtCry(196,.35)});
-  else if(b===K.m4)later(typed,()=>{pvBeam('psy',PV_P.ross,PV_P.esp2);pvBeam('psy',PV_P.esp2,PV_P.ross,()=>{if(!live())return;pvStamp(PV_P.ross,'h');pvStamp([PV_P.esp2[0]+22,PV_P.esp2[1]],'h');pvShake('esp','pvnod',1400);pvShake('esp2','pvnod',1400)})});
-  else if(b===K.sum3){sfx('sfx-cheer',.3);later(900,()=>sfx('sfx-door',.5))}}
+      later(900,()=>{pvPutE('esp',PV_P.ross,'l','pvfaint');sfx('sfx-faint-fall',.45)})}));
+  else if(b===K.two)later(typed,()=>{pvFx(`<i class="pvfx pvpoof" style="left:${PV_P.ulie[0]*MN_Z}px;top:${(PV_P.ulie[1]-10)*MN_Z}px"></i>`);sfx('sfx-ball-poof',.45);
+      later(350,()=>{pvPutE('umb',null);pvPutE('esp2',PV_P.ulie,'r','');cmtCry(196,.35)})});
+  else if(b===K.half)later(400,()=>{let n=0;const vol=()=>{if(!live()||n++>2)return;pvBeam('psy',PV_P.ross,PV_P.ulie);pvBeam('psy',PV_P.ulie,PV_P.ross,()=>{if(!live())return;if(n===1){pvStamp(PV_P.ross,'h');pvStamp([PV_P.ulie[0]-12,PV_P.ulie[1]+4],'h');sfx('sfx-denied',.35)}pvShake('esp','pvnod',700);pvShake('esp2','pvnod',700);later(500,vol)})};vol()});
+  else if(b===K.sum2)later(typed+500,()=>{mi.classList.remove('open');sfx('sfx-door',.5)})}
 // ---------- course 1: the friends' trainer cards. One click per person: their big sprite, name and how they know the subject, half a minute each; done cards line up below ----------
 function ofrList(){return gamePlayers().filter(p=>p.role!=='self'&&!isPresenter(p))}
 function ofrEnter(){S.ofr=S.ofr&&S.ofr.eve===S.state?.eve?S.ofr:{i:-1,eve:S.state?.eve};S.ofr.on=null;ofrPaint()}
