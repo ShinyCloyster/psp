@@ -344,12 +344,12 @@ body:has(.rcmini) .col{padding-bottom:90px}
 /* round 120: Monica's apartment (ap-8) */
 .apst .lsmap.apmap{background:#000}
 .apin .mna[data-p] .lsbub{top:-92px}.apin .mna[data-k^="cp"] .lsbub{top:-62px}
-.apin .apdoor{position:absolute;width:40px;height:72px;image-rendering:pixelated;z-index:40;opacity:0;transform:scaleY(0);transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .25s}
+.apin .apdoor{position:absolute;width:44px;height:56px;image-rendering:pixelated;z-index:40;opacity:0;transform:scaleY(0);transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .25s}
 .apin .apdoor.on{opacity:1;transform:none}
-.apin .apcls{position:absolute;width:32px;height:46px;image-rendering:pixelated;display:none;z-index:1}.apin .apcls.open{display:block}
+.apin .apcls{position:absolute;width:32px;height:54px;image-rendering:pixelated;display:none;z-index:1}.apin .apcls.open{display:block}
 .mna.apwh .lks{filter:brightness(0) invert(1)}
 .apin .mna.aphop .lks{animation:pvhop .3s 2 ease-in-out}
-.apin.apcheer .mna[data-k^="cp"] .lks,.apin.apcheer .mna[data-p] .lks{animation:pvhop .3s 3 ease-in-out}
+.apin.apcheer .mna[data-p] .lks{animation:pvhop .3s 3 ease-in-out}
 .apin .mna.apsnip .lks{animation:pvnod .2s 1}
 .apburst{position:absolute;left:-32px;top:-72px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,#fff 30%,rgba(255,255,255,0) 70%);animation:pvpoof .8s ease-out forwards;pointer-events:none;z-index:5}
 .apst.apall .sclect{visibility:hidden}
@@ -2408,7 +2408,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796064893';
+const BUILDV='1796067022';
 // background music: one track at a time, crossfaded
 const BGM={cur:null,a:null},MUS_OGG=new Set(['mus-route29','mus-cycling','mus-surfing','mus-lab','mus-wild','mus-trainer']);
 function fadeAudio(a,to,ms,done){if(!a)return;clearInterval(a._f);const from=a.volume,t0=performance.now();a._f=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k>=1){clearInterval(a._f);done&&done()}},40)}
@@ -5055,12 +5055,10 @@ const SC={
       ['sign',`הקורס הבא: ${ti}.`,`Next course: ${ti}.`],
       ['tile','תשעת הסוגים ה״פיזיים״: במשחקים הישנים, כל המתקפות שלהם היו Physical.','The nine "physical" types: in the old games, all their attacks were Physical.'],
       [0,'ובסוף: כמה קרבות, לראות אם אפשר לחשב מראש מי ינצח.','And at the end: a few battles, to see if you can work out who will win.']]},
-  'cd-8':{mid:1,part:4,course:8,town:'viridian',drop:['h-divider'],div:'h-divider',prev:'g-divider',music:'mus-evolution',vis:s=>{const im=s?.querySelector('img[src*="s129"]')?.parentElement;return im?[im,im.nextElementSibling]:null},
+  'cd-8':{mid:1,part:4,course:8,town:'viridian',drop:['h-divider'],div:'h-divider',prev:'g-divider',gymBack:1,
     lines:(n,town,nT,ti)=>[['gym',`ברוכים הבאים ל${town}! כאן מחכה התג האחרון.`,`Welcome to ${town}! The last badge is waiting here.`],
       ['sign',`הקורס הבא: ${ti}.`,`Next course: ${ti}.`],
-      ['tile','מה צריך לקרות כדי שתגיע לגרסה הבאה של עצמך?','What has to happen for you to reach the next version of yourself?'],
-      [0,'זמן, רגע של שבר, סביבה חדשה, או אדם שמאמין בך.','Time, a breaking point, a new place, or someone who believes in you.'],
-      [0,'ובסוף: מה שמושך אותך מעבר לסוג שלך.','And at the end: what pulls you beyond your type.']]}};
+      ['tile','בואו נתחיל.',"Let's begin."]]}};
 // the rules (new rooms): the part's lecturer explains in the box and every rule comes up on a board above it.
 // rl-3 replaces the "Who's that type?" rules slide; rd-k comes before the round's live screen (x-round-k) and ends in a wild-battle transition into it
 const scBalls=()=>`<i class="scballs">${[['ultra',1,3],['great',2,2],['poke',3,1]].map(([b,c,pt])=>`<span><img src="img/it-${b}-ball.webp" alt="">${ll(`דמות ${c} · ${pt} נק׳`,`character ${c} · ${pt} pt${pt>1?'s':''}`)}</span>`).join('')}</i>`;
@@ -6962,9 +6960,9 @@ const AP_WHO={bill:[['ביל','BILL'],'img/tr-bill.webp'],all:[['כולם','EVER
 const apT=(x,y)=>[x*16+8,y*16+14];
 // the gym: Bill on his pad (2,2), the door beside him (3,2); the apartment: the closet at (16,0-1), Rachel's spot by the table (6,5)
 const AP_G={bill:[2,2],door:[3,2],cam:[0,0,240,180]};
-// the apartment (Gemini's picture read back to 318 x 238 art px, app/ap_build.py): feet in px. The closet door is at 209-221 x 160-182 (the
-// lower right door), the front door at the top of the hallway (108, 40); the table's chairs: top (88,152) left (71,169) right (106,169) bottom (89,186)
-const AP_A={closet:[215,190],cls:[209,160],bill:[186,198],rac:[106,145],racIn:[108,42],mon:[48,172],ros:[88,155,'s'],joe:[89,191,'u'],cha:[71,172,'sr'],pho:[106,172,'sl'],cam:[0,0,318,238]};
+// the apartment (Gemini's picture read back to 318 x 238 art px, app/ap_build.py): feet in px. Monica's closet = the door at the top of
+// the hallway (100-116 x 10-37); the front door is in the left wall under the kitchen (15-20 x 192-211), Rachel comes in there; the table's chairs: top (88,152) left (71,169) right (106,169) bottom (89,186)
+const AP_A={closet:[108,42],cls:[100,10],bill:[186,198],rac:[62,205],racIn:[21,207],mon:[48,172],ros:[88,155,'s'],joe:[89,191,'u'],cha:[71,172,'sr'],pho:[106,172,'sl'],cam:[0,0,318,238]};
 const AP_SPOT=[...[200,214,228,242,256,270,284].map(x=>[x,204]),...[207,221,235,249,263,277,291].map(x=>[x,220])];
 const AP_SC={p:.95,bill:.8,cp:.75};
 function apActor(k,name){const s=mnSpr(k),kind=/^p:/.test(k)?'p':/^cp/.test(k)?'cp':k,sc=AP_SC[kind]??s.s;
@@ -6972,7 +6970,7 @@ function apActor(k,name){const s=mnSpr(k),kind=/^p:/.test(k)?'p':/^cp/.test(k)?'
 const apWho=b=>AP_L()[b]?.[3]||'sys';
 function apWorldHTML(w){const Z=MN_Z,pl=S.apPl||[];
   if(w==='gym'){const[img,mw,mh]=MN_MAP.vgym,[dx,dy]=apT(...AP_G.door);
-    return `<div class="lsin apin" id="mnin" style="width:${mw*Z}px;height:${mh*Z}px"><img class="lsimg" src="${img}" alt="" style="width:${mw*Z}px;height:${mh*Z}px"><img class="apdoor" id="apdoor" src="img/ap-door.png" alt="" style="left:${(dx-10)*Z}px;top:${(dy-35)*Z}px">${apActor('bill')}${pl.map(id=>apActor('p:'+id)).join('')}</div>`}
+    return `<div class="lsin apin" id="mnin" style="width:${mw*Z}px;height:${mh*Z}px"><img class="lsimg" src="${img}" alt="" style="width:${mw*Z}px;height:${mh*Z}px"><img class="apdoor" id="apdoor" src="img/ap-door.png" alt="" style="left:${(dx-11)*Z}px;top:${(dy-27)*Z}px">${apActor('bill')}${pl.map(id=>apActor('p:'+id)).join('')}</div>`}
   const[img,mw,mh]=MN_MAP.apt;
   return `<div class="lsin apin" id="mnin" style="width:${mw*Z}px;height:${mh*Z}px"><img class="lsimg" src="${img}" alt="" style="width:${mw*Z}px;height:${mh*Z}px"><img class="apcls" id="apcls" src="img/ap-closet.png" alt="" style="left:${AP_A.cls[0]*Z}px;top:${AP_A.cls[1]*Z}px">${['cpmon','cpros','cpjoe','cpcha','cppho','cpracw','cprac','bill'].map(k=>apActor(k)).join('')}${pl.map(id=>apActor('p:'+id)).join('')}</div>`}
 function apSetWorld(w){if(S.mn.world===w&&$('#mnin'))return;S.mn.world=w;$('#mnw').innerHTML=apWorldHTML(w);$('#mnname').textContent=w==='gym'?ll('הג׳ים של ויררידיאן','VIRIDIAN GYM'):ll('הדירה של מוניקה','MONICA\'S APARTMENT');mnCam(w==='gym'?AP_G.cam:AP_A.cam,false)}
@@ -7010,20 +7008,20 @@ function apPanel(b,stepIn){const K=AP_K,sec=b<K.r1?'gym':'apt';
 const apOut=(k,on)=>{const e=mnEl(k);if(e)e.classList.toggle('mggone',!!on)};
 // everyone in place for beat b (the friends, Rachel, Bill and the players in the living room)
 function apPlace(b,an){const K=AP_K,A=AP_A,who=apWho(b);
-  mnPut('cpmon',A.mon,b===K.mon||who==='mon'?'r':'l',0);
+  mnPut('cpmon',A.mon,b===K.mon||who==='mon'?'d':'l',0);
   ['ros','joe','cha','pho'].forEach(k=>mnPut('cp'+k,[A[k][0],A[k][1]],A[k][2],0));
-  const inR=b>=K.r1,evo=b>K.evo||(b===K.evo&&!an);mnPut('cpracw',inR&&!evo?A.rac:null,'l',0);mnPut('cprac',inR&&evo?A.rac:null,'l',0);
+  const inR=b>=K.r1,evo=b>K.evo||(b===K.evo&&!an),rd=b>=K.evo?'d':'r';mnPut('cpracw',inR&&!evo?A.rac:null,rd,0);mnPut('cprac',inR&&evo?A.rac:null,rd,0);
   mnPut('bill',A.bill,'l',0);(S.apPl||[]).forEach((id,i)=>{mnPut('p:'+id,AP_SPOT[i],'l',0);apOut('p:'+id,0)});apOut('bill',0);
   $('#apcls')?.classList.add('open')}
 function apStage(b,into,run){const K=AP_K,an=into===b,live=()=>S.sc?.run===run&&cur()?.id==='ap-8',later=(ms,f)=>S.ap.to.push(setTimeout(()=>{if(live())f()},ms)),C=S.sc,
     typed=(scBeats('ap-8')[b]?.t||'').length*15+250;
   document.querySelectorAll('#mnin .lsbub').forEach(e=>e.remove());$('#mnin')?.classList.remove('apcheer');
-  if(b<K.b2||(b===K.b2&&an)){apSetWorld('gym');const G=AP_G;mnPut('bill',apT(...G.bill),b===K.b2?'r':'d',0);(S.apPl||[]).forEach((id,i)=>{const s=EX_G().seats[i]||EX_G().seats[0];mnPut('p:'+id,apT(...s),'u',0);apOut('p:'+id,0)});apOut('bill',0);$('#apdoor')?.classList.toggle('on',b===K.b2&&false)}
+  if(b<K.b2||(b===K.b2&&an)){apSetWorld('gym');const G=AP_G;mnPut('bill',apT(...G.bill),b===K.b2?'r':'d',0);(S.apPl||[]).forEach((id,i)=>{const s=EX_G().seats[i]||EX_G().seats[0];mnPut('p:'+id,apT(...s),'u',0);apOut('p:'+id,0)});apOut('bill',0);$('#apdoor')?.classList.add('on')}
   else{apSetWorld('apt');apPlace(b,an)}
   if(!an){if(b===K.r3)mnSay('cpracw','💳','mk');return}
   if(b===K.b2){C.fly=0;later(typed,()=>apLead(run,live,later))}
-  else if(b===K.r1){const A=AP_A,w='cpracw';mnPut(w,A.racIn,'d',0);sfx('sfx-door',.55);
-    later(500,()=>mnWalk(w,[A.racIn,[A.racIn[0],130],A.rac],'l',55));
+  else if(b===K.r1){const A=AP_A,w='cpracw';mnPut(w,A.racIn,'r',0);sfx('sfx-door',.55);
+    later(400,()=>mnWalk(w,[A.racIn,A.rac],'r',45));
     ['cpros','cpjoe','cpcha','cppho','cpmon'].forEach((k,i)=>later(1500+i*120,()=>mnSay(k,'!','bang')));later(3200,()=>['cpros','cpjoe','cpcha','cppho','cpmon'].forEach(k=>mnSay(k,'')))}
   else if(b===K.ph1)mnSay('cppho','💭','mk');
   else if(b===K.r3)later(typed*.6,()=>{mnSay('cpracw','💳','mk');sfx('sfx-tink',.4)});
@@ -7031,7 +7029,7 @@ function apStage(b,into,run){const K=AP_K,an=into===b,live=()=>S.sc?.run===run&&
   else if(b===K.evo)apEvolve(run,live,later);
   else if(b===K.mon){later(400,()=>sfx('sfx-cheer',.3));$('#mnin')?.classList.add('apcheer')}}
 // Bill opens the door on his pad and walks in; the players follow from their seats (front rows first); a blink; out of Monica's closet
-function apLead(run,live,later){const G=AP_G,door=apT(...G.door),C=S.sc;C.fly=1;$('#apdoor')?.classList.add('on');sfx('sfx-door',.5);
+function apLead(run,live,later){const G=AP_G,door=apT(...G.door),C=S.sc;C.fly=1;sfx('sfx-door',.5);
   later(450,()=>mnWalk('bill',[apT(...G.bill),door],'r',60,()=>{if(live())apOut('bill',1)}));
   const seats=EX_G().seats,ord=(S.apPl||[]).map((id,i)=>[id,seats[i]||seats[0]]).sort((a,b)=>a[1][1]-b[1][1]);
   ord.forEach(([id,s],i)=>later(900+i*260,()=>mnWalk('p:'+id,[apT(...s),apT(s[0],3),apT(3,3),door],'u',150,()=>{if(live())apOut('p:'+id,1)})));
@@ -7040,10 +7038,10 @@ function apLead(run,live,later){const G=AP_G,door=apT(...G.door),C=S.sc;C.fly=1;
 function apArrive(live,later){const A=AP_A,K=AP_K,cl=A.closet;apPlace(K.b2);
   const ks=['bill',...(S.apPl||[]).map(id=>'p:'+id)];ks.forEach(k=>mnPut(k,null));const cls=$('#apcls');cls?.classList.remove('open');
   later(250,()=>{cls?.classList.add('open');sfx('sfx-door',.4)});
-  ks.forEach((k,i)=>later(600+i*300,()=>{const to=k==='bill'?A.bill:AP_SPOT[i-1];mnWalk(k,[[cl[0],cl[1]-6],cl,[cl[0],to[1]],to],'l',95)}));
-  later(600+ks.length*300+900,()=>{S.sc.fly=0;['cpros','cpjoe','cpcha','cppho','cpmon'].forEach((k,i)=>later(i*90,()=>mnSay(k,'?','mk')));later(1500,()=>['cpros','cpjoe','cpcha','cppho','cpmon'].forEach(k=>mnSay(k,'')))})}
+  ks.forEach((k,i)=>later(600+i*380,()=>{const to=k==='bill'?A.bill:AP_SPOT[i-1];mnWalk(k,[[cl[0],cl[1]-4],cl,[cl[0],108],[143,108],[143,to[1]],to],'l',110)}));
+  later(600+ks.length*380+2600,()=>{S.sc.fly=0;['cpros','cpjoe','cpcha','cppho','cpmon'].forEach((k,i)=>later(i*90,()=>mnSay(k,'?','mk')));later(1500,()=>['cpros','cpjoe','cpcha','cppho','cpmon'].forEach(k=>mnSay(k,'')))})}
 // the evolution: the wedding dress and her clothes swap as white silhouettes, faster and faster, then a flash
-function apEvolve(run,live,later){const w=mnEl('cpracw'),r=mnEl('cprac'),A=AP_A,C=S.sc;if(!w||!r)return;C.fly=1;mnPut('cprac',A.rac,'l',0);mnPut('cpracw',A.rac,'l',0);
+function apEvolve(run,live,later){const w=mnEl('cpracw'),r=mnEl('cprac'),A=AP_A,C=S.sc;if(!w||!r)return;C.fly=1;mnPut('cprac',A.rac,'d',0);mnPut('cpracw',A.rac,'d',0);
   w.classList.add('apwh');r.classList.add('apwh');sfx('sfx-shooting-star',.5);music('mus-evolution',{vol:.35,loop:false});
   let t=0,i=0;const step=()=>{if(!live())return;i++;w.style.visibility=i%2?'hidden':'';r.style.visibility=i%2?'':'hidden';const gap=Math.max(70,420-i*26);t+=gap;
     if(t<3300)S.ap.to.push(setTimeout(step,gap));else apEvoEnd(live)};S.ap.to.push(setTimeout(step,500))}
