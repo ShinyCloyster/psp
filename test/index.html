@@ -344,7 +344,7 @@ body:has(.rcmini) .col{padding-bottom:90px}
 /* round 120: Monica's apartment (ap-8) */
 .apst .lsmap.apmap{background:#000}
 .apin .mna[data-p] .lsbub{top:-92px}.apin .mna[data-k^="cp"] .lsbub{top:-62px}
-.apin .apdoor{position:absolute;width:44px;height:56px;image-rendering:pixelated;z-index:40;opacity:0;transform:scaleY(0);transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .25s}
+.apin .apdoor{position:absolute;width:44px;height:44px;image-rendering:pixelated;z-index:40;opacity:0;transform:scaleY(0);transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .25s}
 .apin .apdoor.on{opacity:1;transform:none}
 .apin .apcls{position:absolute;width:32px;height:54px;image-rendering:pixelated;display:none;z-index:1}.apin .apcls.open{display:block}
 .mna.apwh .lks{filter:brightness(0) invert(1)}
@@ -2408,7 +2408,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796067022';
+const BUILDV='1796067320';
 // background music: one track at a time, crossfaded
 const BGM={cur:null,a:null},MUS_OGG=new Set(['mus-route29','mus-cycling','mus-surfing','mus-lab','mus-wild','mus-trainer']);
 function fadeAudio(a,to,ms,done){if(!a)return;clearInterval(a._f);const from=a.volume,t0=performance.now();a._f=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k>=1){clearInterval(a._f);done&&done()}},40)}
@@ -6970,7 +6970,7 @@ function apActor(k,name){const s=mnSpr(k),kind=/^p:/.test(k)?'p':/^cp/.test(k)?'
 const apWho=b=>AP_L()[b]?.[3]||'sys';
 function apWorldHTML(w){const Z=MN_Z,pl=S.apPl||[];
   if(w==='gym'){const[img,mw,mh]=MN_MAP.vgym,[dx,dy]=apT(...AP_G.door);
-    return `<div class="lsin apin" id="mnin" style="width:${mw*Z}px;height:${mh*Z}px"><img class="lsimg" src="${img}" alt="" style="width:${mw*Z}px;height:${mh*Z}px"><img class="apdoor" id="apdoor" src="img/ap-door.png" alt="" style="left:${(dx-11)*Z}px;top:${(dy-27)*Z}px">${apActor('bill')}${pl.map(id=>apActor('p:'+id)).join('')}</div>`}
+    return `<div class="lsin apin" id="mnin" style="width:${mw*Z}px;height:${mh*Z}px"><img class="lsimg" src="${img}" alt="" style="width:${mw*Z}px;height:${mh*Z}px"><img class="apdoor" id="apdoor" src="img/ap-door.png" alt="" style="left:${(dx-11)*Z}px;top:${(dy-21)*Z}px">${apActor('bill')}${pl.map(id=>apActor('p:'+id)).join('')}</div>`}
   const[img,mw,mh]=MN_MAP.apt;
   return `<div class="lsin apin" id="mnin" style="width:${mw*Z}px;height:${mh*Z}px"><img class="lsimg" src="${img}" alt="" style="width:${mw*Z}px;height:${mh*Z}px"><img class="apcls" id="apcls" src="img/ap-closet.png" alt="" style="left:${AP_A.cls[0]*Z}px;top:${AP_A.cls[1]*Z}px">${['cpmon','cpros','cpjoe','cpcha','cppho','cpracw','cprac','bill'].map(k=>apActor(k)).join('')}${pl.map(id=>apActor('p:'+id)).join('')}</div>`}
 function apSetWorld(w){if(S.mn.world===w&&$('#mnin'))return;S.mn.world=w;$('#mnw').innerHTML=apWorldHTML(w);$('#mnname').textContent=w==='gym'?ll('הג׳ים של ויררידיאן','VIRIDIAN GYM'):ll('הדירה של מוניקה','MONICA\'S APARTMENT');mnCam(w==='gym'?AP_G.cam:AP_A.cam,false)}
