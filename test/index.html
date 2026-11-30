@@ -2408,7 +2408,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796067413';
+const BUILDV='1796067890';
 // background music: one track at a time, crossfaded
 const BGM={cur:null,a:null},MUS_OGG=new Set(['mus-route29','mus-cycling','mus-surfing','mus-lab','mus-wild','mus-trainer']);
 function fadeAudio(a,to,ms,done){if(!a)return;clearInterval(a._f);const from=a.volume,t0=performance.now();a._f=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k>=1){clearInterval(a._f);done&&done()}},40)}
@@ -6970,7 +6970,7 @@ function apActor(k,name){const s=mnSpr(k),kind=/^p:/.test(k)?'p':/^cp/.test(k)?'
 const apWho=b=>AP_L()[b]?.[3]||'sys';
 function apWorldHTML(w){const Z=MN_Z,pl=S.apPl||[];
   if(w==='gym'){const[img,mw,mh]=MN_MAP.vgym,[dx,dy]=apT(...AP_G.door);
-    return `<div class="lsin apin" id="mnin" style="width:${mw*Z}px;height:${mh*Z}px"><img class="lsimg" src="${img}" alt="" style="width:${mw*Z}px;height:${mh*Z}px"><img class="apdoor" id="apdoor" src="img/ap-door.png" alt="" style="left:${AP_G.dw[0]*Z}px;top:${AP_G.dw[1]*Z}px">${apActor('bill')}${pl.map(id=>apActor('p:'+id)).join('')}</div>`}
+    return `<div class="lsin apin" id="mnin" style="width:${mw*Z}px;height:${mh*Z}px"><img class="lsimg" src="${img}" alt="" style="width:${mw*Z}px;height:${mh*Z}px">${apActor('bill')}${pl.map(id=>apActor('p:'+id)).join('')}</div>`}
   const[img,mw,mh]=MN_MAP.apt;
   return `<div class="lsin apin" id="mnin" style="width:${mw*Z}px;height:${mh*Z}px"><img class="lsimg" src="${img}" alt="" style="width:${mw*Z}px;height:${mh*Z}px"><img class="apcls" id="apcls" src="img/ap-closet.png" alt="" style="left:${AP_A.cls[0]*Z}px;top:${AP_A.cls[1]*Z}px">${['cpmon','cpros','cpjoe','cpcha','cppho','cpracw','cprac','bill'].map(k=>apActor(k)).join('')}${pl.map(id=>apActor('p:'+id)).join('')}</div>`}
 function apSetWorld(w){if(S.mn.world===w&&$('#mnin'))return;S.mn.world=w;$('#mnw').innerHTML=apWorldHTML(w);$('#mnname').textContent=w==='gym'?ll('הג׳ים של ויררידיאן','VIRIDIAN GYM'):ll('הדירה של מוניקה','MONICA\'S APARTMENT');mnCam(w==='gym'?AP_G.cam:AP_A.cam,false)}
@@ -7016,7 +7016,7 @@ function apPlace(b,an){const K=AP_K,A=AP_A,who=apWho(b);
 function apStage(b,into,run){const K=AP_K,an=into===b,live=()=>S.sc?.run===run&&cur()?.id==='ap-8',later=(ms,f)=>S.ap.to.push(setTimeout(()=>{if(live())f()},ms)),C=S.sc,
     typed=(scBeats('ap-8')[b]?.t||'').length*15+250;
   document.querySelectorAll('#mnin .lsbub').forEach(e=>e.remove());$('#mnin')?.classList.remove('apcheer');
-  if(b<K.b2||(b===K.b2&&an)){apSetWorld('gym');const G=AP_G;mnPut('bill',apT(...G.bill),b===K.b2?'r':'d',0);(S.apPl||[]).forEach((id,i)=>{const s=EX_G().seats[i]||EX_G().seats[0];mnPut('p:'+id,apT(...s),'u',0);apOut('p:'+id,0)});apOut('bill',0);$('#apdoor')?.classList.add('on')}
+  if(b<K.b2||(b===K.b2&&an)){apSetWorld('gym');const G=AP_G;mnPut('bill',apT(...G.bill),b===K.b2?'r':'d',0);(S.apPl||[]).forEach((id,i)=>{const s=EX_G().seats[i]||EX_G().seats[0];mnPut('p:'+id,apT(...s),'u',0);apOut('p:'+id,0)});apOut('bill',0)}
   else{apSetWorld('apt');apPlace(b,an)}
   if(!an){if(b===K.r3)mnSay('cpracw','💳','mk');return}
   if(b===K.b2){C.fly=0;later(typed,()=>apLead(run,live,later))}
