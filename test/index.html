@@ -341,6 +341,71 @@ body:has(.rcmini) .col{padding-bottom:90px}
 .mgfog{position:absolute;inset:0;pointer-events:none;z-index:994;background:radial-gradient(circle at 50% 12%,rgba(255,190,235,.5),rgba(255,190,235,0) 20%);opacity:0;transition:opacity 2s}.mgst.glow .mgfog{opacity:1}
 .mna.mggone{opacity:0;transition:opacity .45s}.tw10{position:absolute;left:50%;top:-10px;transform:translateX(-50%);font:400 44px var(--pixel);color:#F2C94C;text-shadow:0 3px 0 #161A2E;animation:tw10 1.4s ease-out forwards;pointer-events:none}@keyframes tw10{0%{opacity:0;translate:0 20px}20%{opacity:1;translate:0 0}80%{opacity:1}100%{opacity:0;translate:0 -30px}}.mgarch{position:absolute;z-index:998;pointer-events:none;image-rendering:pixelated}
 .mgbox{inset-inline-start:60px}.mgbox.lect{inset-inline-start:390px}.mgbox.off{display:none}.mgbox.sys .sctx{font-weight:700;font-size:50px}.mgbox.sys.pix .sctx{font-family:var(--pixel);letter-spacing:.03em}.mgin .lsbub{top:-96px}
+/* round 119: the pivot stage (pv-3) */
+.pvst .lsmap.pvmap{background:#14111c}
+.pvin .lsimg,.pvin .pvrail,.pvin .pvcurt,.pvin .pvval,.pvin .pvcouch{position:absolute;image-rendering:pixelated}
+.pvin .pvrail{left:0;top:0;width:946px;height:704px;z-index:250;pointer-events:none}
+.pvin .pvcouch{width:132px;height:42px;transform:translate(-50%,-50%) rotate(-30.6deg);z-index:170;display:none}
+.pvin.open .pvcouch{display:block}
+.pvin .pvcouch.shk{animation:pvshk .16s 8 linear}
+@keyframes pvshk{0%,100%{translate:0 0}50%{translate:4px -2px}}
+.pvin .pvcurt{top:0;width:480px;height:500px;z-index:400;transition:transform 1.6s cubic-bezier(.55,0,.3,1)}
+.pvin .pvcurt.l{left:0}.pvin .pvcurt.r{left:466px;transform:scaleX(-1)}
+.pvin.open .pvcurt.l{transform:translateX(-382px)}.pvin.open .pvcurt.r{transform:translateX(382px) scaleX(-1)}
+.pvin .pvval{left:0;top:0;width:946px;height:52px;z-index:410}
+.pvair{position:absolute;left:50%;top:60px;transform:translateX(-50%);z-index:420;font:400 18px var(--pixel);padding:7px 12px;border:3px solid #2a1a1a;border-radius:6px;background:#3b1d1d;color:#7a5555;letter-spacing:.12em;transition:background .3s,color .3s}
+.pvin.air .pvair{background:#E5484D;color:#fff;box-shadow:0 0 18px 4px rgba(229,72,77,.65);animation:pvair 1.6s ease-in-out infinite}
+@keyframes pvair{50%{box-shadow:0 0 8px 1px rgba(229,72,77,.4)}}
+.pvin.lens>.lsimg,.pvin.lens .pvcouch{filter:saturate(1.25) brightness(1.05)}
+.pvin.lens::after{content:'';position:absolute;inset:0;z-index:445;pointer-events:none;box-shadow:inset 0 0 0 10px rgba(242,201,76,.75),inset 0 0 60px 20px rgba(242,201,76,.35)}
+.pvin .lsbub{top:-100px}.pvin .mna.pvev .lsbub{top:-86px}.pvin .mna[data-k="turo"] .lsbub{top:-92px}
+.pvgl{position:absolute;left:-17px;top:-60px;width:35px;height:29px;image-rendering:pixelated;display:none;z-index:2}
+.mna[data-k="turo"] .pvgl{top:-62px}
+.pvin.gl .mna.fd .pvgl,.pvin .mna.glon.fd .pvgl{display:block}.pvin .mna.glon:not(.x) .pvgl{animation:pvglin .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pvglin{0%{opacity:0;translate:0 -40px}100%{opacity:1;translate:0 0}}
+.pvber{position:absolute;left:-16px;top:-77px;width:32px;height:13px;border-radius:55% 55% 35% 35%;background:#8a2433;box-shadow:inset 0 -3px 0 #551520;display:none;z-index:3}
+.pvber::after{content:'';position:absolute;left:14px;top:-5px;width:4px;height:6px;background:#551520;border-radius:2px}
+.mna.ber .pvber{display:block}
+.pvin .mna.pvflip .lks{scale:-1 1}
+.pvin .mna.pvlie .lks{rotate:59deg}
+.pvin .mna.pvfaint .lks{rotate:90deg;filter:grayscale(.6) brightness(.9)}
+.pvin .mna.pvhit .lks{animation:pvhit .1s 8 steps(2)}
+@keyframes pvhit{0%{opacity:1;translate:-3px 0}100%{opacity:.3;translate:3px 0}}
+.pvin .mna.pvnod .lks{animation:pvnod .35s 4 ease-in-out}
+@keyframes pvnod{50%{translate:0 5px}}
+.pvin .mna.pvev:not(.pvfaint):not(.pvhit):not(.pvnod) .lks{animation:pvbob 1.1s steps(2) infinite}
+@keyframes pvbob{50%{translate:0 -2px}}
+.pvin.laugh .mna[data-p] .lks{animation:pvhop .3s 4 ease-in-out}
+@keyframes pvhop{50%{translate:0 -8px}}
+.pvaura{position:absolute;left:-42px;top:-92px;width:84px;height:84px;border-radius:50%;pointer-events:none;z-index:-1;animation:pvaura 1.6s ease-in-out infinite}
+.pvaura.psy{background:radial-gradient(circle,rgba(249,85,135,.55),rgba(249,85,135,0) 70%)}
+.pvaura.drk{background:radial-gradient(circle,rgba(70,40,100,.7),rgba(70,40,100,0) 70%)}
+@keyframes pvaura{50%{scale:1.18;opacity:.65}}
+.pvbeam{position:absolute;z-index:460;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;transition:left .7s linear,top .7s linear}
+.pvbeam.psy{border:5px solid #F95587;box-shadow:0 0 12px #F95587,inset 0 0 8px #F95587}
+.pvbeam.drk{width:48px;height:48px;margin:-24px 0 0 -24px;background:radial-gradient(circle,#1a0f24 35%,#5a3a7a 62%,rgba(90,58,122,0) 72%);box-shadow:0 0 18px 8px rgba(40,20,60,.75)}
+.pvstamp{position:absolute;z-index:470;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:3px;animation:pvstamp .45s cubic-bezier(.3,1.6,.5,1)}
+.pvstamp b{font:400 34px var(--pixel);padding:6px 12px;border-radius:10px;border:4px solid #fff;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.pvstamp small{font:700 17px 'Rubik',Arial,sans-serif;background:rgba(22,26,46,.9);color:#fff;padding:2px 9px;border-radius:8px;white-space:nowrap}
+.pvstamp.s0 b{background:#161A2E}.pvstamp.s2 b{background:#4FA83D}.pvstamp.sh b{background:#E5484D}
+@keyframes pvstamp{0%{opacity:0;scale:2.2}100%{opacity:1;scale:1}}
+.pvclap{position:absolute;left:473px;top:330px;z-index:480;width:210px;transform:translate(-50%,-50%);animation:pvclapin 2s ease forwards}
+.pvclt{display:block;height:30px;background:repeating-linear-gradient(-45deg,#161A2E 0 18px,#fff 18px 36px);border:3px solid #161A2E;transform-origin:0 100%;animation:pvclt 2s ease forwards}
+.pvclb{background:#161A2E;border:3px solid #fff;color:#fff;font:400 16px var(--pixel);padding:16px 12px;display:flex;justify-content:space-between;gap:10px}
+@keyframes pvclt{0%,25%{rotate:-28deg}36%,100%{rotate:0deg}}
+@keyframes pvclapin{0%{opacity:0;scale:.6}12%{opacity:1;scale:1}82%{opacity:1}100%{opacity:0}}
+.pvpan .pvsec{display:none;flex-direction:column;gap:12px}.pvpan .pvsec.on{display:flex}.pvpan .pvsec.in{animation:rkpop .45s cubic-bezier(.3,1.5,.5,1)}
+.pvchart{align-self:center;width:300px;height:300px}.pvchart svg{display:block}
+.pvleg{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.pvleg span{font:700 20px 'Rubik',Arial,sans-serif;padding:5px 14px;border-radius:999px}
+.pvcast{display:flex;gap:40px;justify-content:center;margin-top:8px}.pvcast figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;font:700 26px 'Rubik',Arial,sans-serif}
+.pvcast img{height:230px;image-rendering:pixelated}
+.pvwho{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.pvwho span{display:flex;align-items:center;gap:4px;font:700 20px 'Rubik',Arial,sans-serif;background:#EEF0F8;border-radius:999px;padding:3px 14px 3px 4px}
+.pvwho img{width:42px;height:42px;object-fit:contain;image-rendering:pixelated}.pvwho img:first-child{border-radius:50%;background:#DCE0EE}
+.pvrow{display:none;align-items:center;gap:10px;background:#F6F1E7;border:2px solid #E4DCCB;border-radius:16px;padding:4px 14px}.pvrow.on{display:flex}.pvrow.in{animation:rkpop .45s cubic-bezier(.3,1.5,.5,1)}
+.pvrow img{width:60px;height:60px;object-fit:contain}.pvrow .ar{font:700 26px 'Rubik',Arial,sans-serif;color:#6B7088;font-style:normal}
+.pvrow b{font:400 28px var(--pixel);width:64px;text-align:center}.pvrow.s0 b{color:#161A2E}.pvrow.s2 b{color:#4E8A2C}.pvrow.sh b{color:#C22E28}
+.pvrow p{margin:0;flex:1;font:600 21px/1.3 'Rubik',Arial,sans-serif;text-align:start}.pvrow p em{display:none;font-style:normal;font-weight:800;color:#C0601A;font-size:19px}
+.pvsec.sum .pvrow p em{display:block}
 .mglect{max-width:320px}
 .mgbt{position:absolute;inset:0;z-index:70;display:none;overflow:hidden}.mgbt.on{display:block;animation:mgbtin .5s ease-out}@keyframes mgbtin{from{opacity:0}}
 .mgbg{position:absolute;inset:0;background:linear-gradient(#FBF3DC 0,#F3E6BE 52%,#CFE3A6 52%,#B4D38A 100%)}
@@ -2320,7 +2385,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796039626';
+const BUILDV='1796045092';
 // background music: one track at a time, crossfaded
 const BGM={cur:null,a:null},MUS_OGG=new Set(['mus-route29','mus-cycling','mus-surfing','mus-lab','mus-wild','mus-trainer']);
 function fadeAudio(a,to,ms,done){if(!a)return;clearInterval(a._f);const from=a.volume,t0=performance.now();a._f=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k>=1){clearInterval(a._f);done&&done()}},40)}
@@ -5027,7 +5092,7 @@ function scBeats(id){const cf=SC[id],nT=scRoute().filter(s=>s.t).length;
   const ti=cf.mid?(scSec(cf.div)?.querySelector('h1')?.textContent||'').replace(/\u202b/g,'').trim():'';
   return cf.lines(subjectName(),ll(...(TW_NAME[cf.town]||['',''])),nT,ti).map(([st,he,en])=>({st,t:ll(he,en)}))}
 function scStage(B,b){for(let i=b;i>=0;i--)if(B[i].st)return {st:B[i].st,at:i};return {st:'gym',at:0}}
-function scEnter(it,atEnd){const n=scBeats(it.id).length;S.sc={id:it.id,b:atEnd?n-1:0,run:(S.sc?.run||0)+1};if(SC[it.id].ep){epEnter(it,atEnd);return}if(SC[it.id].rk){rkEnter(it,atEnd);return}if(SC[it.id].moon){mnEnter(it,atEnd);return}if(SC[it.id].ex){exEnter(it,atEnd);return}if(SC[it.id].bs){bsEnter(it,atEnd);return}if(SC[it.id].mg){mgEnter(it,atEnd);return}if(SC[it.id].lake){lsBuild(it,!atEnd);lsApply(S.sc.b,!atEnd);if(!atEnd&&SC[it.id].lake!=='par')music(SC[it.id].lake==='sci'?'mus-surfing':null,{vol:.16});gamePub();return}scBuild(it,!atEnd);scApply(S.sc.b,!atEnd,true);if(!atEnd&&!SC[it.id].mid&&!SC[it.id].rules)music('mus-badge',{loop:false,vol:.4});else if(!atEnd&&SC[it.id].mid)music(null)}
+function scEnter(it,atEnd){const n=scBeats(it.id).length;S.sc={id:it.id,b:atEnd?n-1:0,run:(S.sc?.run||0)+1};if(SC[it.id].ep){epEnter(it,atEnd);return}if(SC[it.id].rk){rkEnter(it,atEnd);return}if(SC[it.id].moon){mnEnter(it,atEnd);return}if(SC[it.id].ex){exEnter(it,atEnd);return}if(SC[it.id].bs){bsEnter(it,atEnd);return}if(SC[it.id].mg){mgEnter(it,atEnd);return}if(SC[it.id].pv){pvEnter(it,atEnd);return}if(SC[it.id].lake){lsBuild(it,!atEnd);lsApply(S.sc.b,!atEnd);if(!atEnd&&SC[it.id].lake!=='par')music(SC[it.id].lake==='sci'?'mus-surfing':null,{vol:.16});gamePub();return}scBuild(it,!atEnd);scApply(S.sc.b,!atEnd,true);if(!atEnd&&!SC[it.id].mid&&!SC[it.id].rules)music('mus-badge',{loop:false,vol:.4});else if(!atEnd&&SC[it.id].mid)music(null)}
 // the town of the last walk before here (a rules scene comes after a save point, where the mini map's own lookup stops)
 function scTownBack(){for(let i=POS;i>=0;i--)if(SEQ[i].kind==='town'){const L=TW_LEGS[SEQ[i].id]||[];return L[L.length-1]?.town||null}return null}
 function scBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),tb=cf.rules?scTownBack():null,G=tb?(TOWN[TOWN.gymOf?.[tb]]||TOWN.gym):twGymOf(),A=scParts(cf),R=scRoute(),M=SC_M;
@@ -5074,7 +5139,7 @@ function scApplyRules(b,anim){const C=S.sc,B=scBeats(C.id),run=++C.run;clearInte
 // the wild-battle transition from a round's scene into the round: two flashes, then black bars close in
 function scWild(cb){document.getElementById('scsw')?.remove();const o=document.createElement('div');o.id='scsw';o.innerHTML='<i></i><i></i><i></i><i></i><i></i><i></i>';document.body.appendChild(o);
   music('mus-wild',{vol:.25});BGM.holdTo=Date.now()+4250;setTimeout(cb,1250);setTimeout(()=>o.remove(),1900)}
-function scApply(b,anim,first){if(SC[S.sc.id].ep)return epApply(b,anim);if(SC[S.sc.id].rk)return rkApply(b,anim);if(SC[S.sc.id].moon)return mnApply(b,anim);if(SC[S.sc.id].ex)return exApply(b,anim);if(SC[S.sc.id].bs)return bsApply(b,anim);if(SC[S.sc.id].mg)return mgApply(b,anim);if(SC[S.sc.id].lake)return lsApply(b,anim);if(SC[S.sc.id].rules)return scApplyRules(b,anim);if(SC[S.sc.id].mid)return scApplyMid(b,anim);const C=S.sc,cf=SC[C.id],B=scBeats(C.id),run=++C.run,M=SC_M,R=scRoute();clearTimeout(C.flyT);clearInterval(S.scT);C.typing=C.fly=0;
+function scApply(b,anim,first){if(SC[S.sc.id].ep)return epApply(b,anim);if(SC[S.sc.id].rk)return rkApply(b,anim);if(SC[S.sc.id].moon)return mnApply(b,anim);if(SC[S.sc.id].ex)return exApply(b,anim);if(SC[S.sc.id].bs)return bsApply(b,anim);if(SC[S.sc.id].mg)return mgApply(b,anim);if(SC[S.sc.id].pv)return pvApply(b,anim);if(SC[S.sc.id].lake)return lsApply(b,anim);if(SC[S.sc.id].rules)return scApplyRules(b,anim);if(SC[S.sc.id].mid)return scApplyMid(b,anim);const C=S.sc,cf=SC[C.id],B=scBeats(C.id),run=++C.run,M=SC_M,R=scRoute();clearTimeout(C.flyT);clearInterval(S.scT);C.typing=C.fly=0;
   const g=$('#scgym'),map=$('#scmap'),inner=$('#scmapin'),mini=$('#twmini'),tl=$('#sctiles'),dn=$('#scdn');if(!g)return;
   const {st,at}=scStage(B,b),stepIn=anim&&at===b,pk=st==='tr'?1:0,lv=pk?0:['gym','map','fly','zoom','tile'].indexOf(st);
   const atMap=lv>=1,side=lv>=3,P=cf.part,op1=P===1;
@@ -5125,6 +5190,7 @@ function scGo(d){const it=cur(),C=S.sc;if(!C||C.id!==it?.id)return false;
   if(d>0&&C.id==='s-lth'&&S.why?.ph==='run'&&lsK(C.b).k===1){whyGo(1);return true}
   if(SC[C.id].ep&&epGo(d))return true;
   if(SC[C.id].rk&&rkGo(d))return true;
+  if(SC[C.id].pv&&pvGo(d))return true;
   {const nb=C.b+d;if(d>0&&nb>=scBeats(C.id).length&&SC[C.id].tele&&!C.tele){C.tele=1;lkTeleport();setTimeout(()=>{if(cur()?.id===C.id)go(1)},1150);return true}}
   const nb=C.b+d;if(d>0&&nb>=scBeats(C.id).length&&SC[C.id].wild&&!C.wild){C.wild=1;scWild(()=>{if(cur()?.id===C.id)go(1)});return true}
   if(nb<0||nb>=scBeats(C.id).length)return false;C.b=nb;scApply(nb,d>0);return true}
@@ -5648,6 +5714,7 @@ const RD_SC={'ep-2':[2,['פרק ״חברים״','The Friends episode']],'s-lpar'
 const RD_ROLES=[['mon','ep-2'],['cha','ep-2'],['pho','ep-2'],['ros','ep-2'],['joe','ep-2'],['rac','ep-2'],['gun','ep-2'],['jenny','s-lpar'],['misty','s-lpar'],['brock','s-lpar'],['gary','s-lpar'],['joy','s-lpar'],['ash','s-lpar'],
   ['jes','rk-4'],['jam','rk-4'],['meo','rk-4'],['gio','rk-4'],['hat','rk-4'],['elsa','rk-4'],['kat','rk-4'],['bey','rk-4']];
 const RD_KEYS=RD_ROLES.map(r=>r[0]),RD_CHORUS={rkt:['jes','jam','meo']},rdScOf=k=>(RD_ROLES.find(r=>r[0]===k)||[])[1];
+const RD_X={'pv-3':['ros','cha']},rdScIs=(k,sc)=>rdScOf(k)===sc||(RD_X[sc]||[]).includes(k);
 const rdWhoOf=w=>CP_WHO[w]||LS_WHO[w]||RK_WHO[w];
 function rdName(w){if(w==='eyal')return ll('אייל','Eyal');if(w==='sj')return subjectName();if(w==='sys')return ll('על המסך','On screen');const x=rdWhoOf(w);return x?ll(...x[0]):''}
 function rdFace(w,sz){sz=sz||44;if(CP_FILE[w]){const fw=Math.round(sz*64/84);return `<i class="cpfc rdfc" style="width:${fw}px;height:${sz}px;background-size:${fw*3}px ${sz*5}px;background-image:url(img/cp-${CP_FILE[w]}.png)"></i>`}
@@ -5672,7 +5739,7 @@ const rdMine=pid=>{const R=rdRoles();return RD_KEYS.filter(k=>pid&&R[k]===pid)};
 function rdOn(me){return !!me&&!ROOM.legacy&&!isScreen()&&!S.remoteMode&&!me.remote&&!isPresenter(me)}
 // the screen: who reads now and next
 function cpCastPub(){if(!S.db||!isScreen())return;const it=cur(),sc=it?.id;let d={sid:''};
-  if(RD_SC[sc]&&S.sc?.id===sc&&!ROOM.legacy){const L=rdRaw(sc),b=S.sc.b,R=rdRoles(),by={};Object.entries(R).forEach(([k,p])=>{if(p&&rdScOf(k)===sc)(by[p]||(by[p]=[])).push(k)});
+  if((RD_SC[sc]||RD_X[sc])&&S.sc?.id===sc&&!ROOM.legacy){const L=rdRaw(sc),b=S.sc.b,R=rdRoles(),by={};Object.entries(R).forEach(([k,p])=>{if(p&&rdScIs(k,sc))(by[p]||(by[p]=[])).push(k)});
     const pk=x=>x&&x.r.length?{r:x.r,w:x.w,he:x.he,en:x.en,k:x.k}:null,pu=x=>({r:x.r,w:x.w,he:x.he,en:x.en,k:x.k});
     // up: the next said lines (anyone's, Oak's too), so a phone can count down "2 more lines, then you"
     d={sid:sc+'|'+(S.state?.eve||''),sc,b,k:L[b]?.k||'',said:!!L[b]?.said,roles:by,now:pk(L[b]),next:pk(L.slice(b+1).find(x=>x.said)),up:L.slice(b+1).filter(x=>x.said).slice(0,6).map(pu)}}
@@ -5680,7 +5747,7 @@ function cpCastPub(){if(!S.db||!isScreen())return;const it=cur(),sc=it?.id;let d
     d={sid:sc+'|'+(S.state?.eve||''),sc,b,k:L[b]?.k||'',said:!!L[b]?.said,roles:{[subjId()]:['sj']},now:pk(L[b]),next:pk(L.slice(b+1).find(x=>x.said)),up:L.slice(b+1).filter(x=>x.said).slice(0,6).map(x=>({r:x.r,w:x.w,he:x.he,en:x.en,k:x.k}))}}
   if(!d.sc&&crdOn())d=crdPub();
   const k=JSON.stringify(d);if(k===S.castKey)return;S.castKey=k;S.db.doc('stage/cast').set(d).catch(()=>{})}
-setInterval(()=>{try{if(isScreen()&&(RD_SC[cur()?.id]||cur()?.id==='mw-gate'||crdOn()||S.castKey?.includes('"card"')))cpCastPub()}catch(e){}},1500);
+setInterval(()=>{try{if(isScreen()&&(RD_SC[cur()?.id]||RD_X[cur()?.id]||cur()?.id==='mw-gate'||crdOn()||S.castKey?.includes('"card"')))cpCastPub()}catch(e){}},1500);
 // the round-111 pilot's phone cards are replaced by the overlay below
 function cpCastCard(){return ''}
 function cpCastNow(){return false}
@@ -6711,6 +6778,134 @@ function mgEnterAll(live,later){const sl=mgSlots(),sj=subjId(),pl=twPpl(),CS=mgC
   const end=300+who.length*150+1700;later(end,()=>{sfx('sfx-door',.6);const cv=$('#cv');cv?.insertAdjacentHTML('beforeend','<i class="twblink twleague"></i>');setTimeout(()=>$('.twblink')?.remove(),1100)});
   later(end+1500,()=>{cmtCry(151,.4);$('#scst')?.insertAdjacentHTML('beforeend','<img class="mgtiny" src="img/s151.webp" alt="">')});
   later(end+3400,()=>{S.mg.done=1;go(1)})}
+// ---------- round 119: THE PIVOT STAGE (pv-3, replaces f-chart + f-influence in walking-world rooms; ERI1 keeps the slides) ----------
+// A live-studio-audience set: Turo (the director, in a beret) shoots Ross and Chandler stuck with a couch on the stairs (take 1),
+// cuts, everyone puts the glasses on, and take 2 is the same scene as Espeon (Psychic) and Umbreon (Dark): ×0, ×2, and two Psychics ×½.
+// Lines [key, he, en, who, opt]; who = turo / ros / cha (read by the Friends episode's Ross and Chandler readers) / sys; opt 'lol' = the click plays a laugh.
+SC['pv-3']={pv:1,part:3,drop:['f-chart','f-influence'],bar:'f-chart',name:['פרופ׳ טורו','PROF. TURO'],label:['חדר המדרגות: מי משפיע על מי','The stairwell: who affects whom'],
+  lines:()=>[['ty','הדרך הכי מהירה לזהות סוג: לראות מה נוחת על אדם חזק, מה מחליק ממנו, ועל מי הוא עצמו משפיע.','The fastest way to spot a type: see what lands hard on a person, what slides off them, and whom they themselves affect.','turo'],
+    ['set','סצנה 1, טייק 1. אקשן!','Scene 1, take 1. Action!','turo'],
+    ['p1','פיבוט! פיבוט!','Pivot! Pivot!','ros'],
+    ['p2','רוס, היא לא עוברת.','Ross, it\'s not going through.','cha'],
+    ['p3','היא עוברת. מדדתי את הספה, את הזווית ואת המרווח. פיזיקלית, זה עובר.','It is. I measured the couch, the angle and the gap. Physically, it goes through.','ros'],
+    ['p4','אז שהפיזיקה תדחוף.','Then let physics push.','cha','lol'],
+    ['p5','אני מבין מה קורה פה. אתה מוותר לפני שאתה מנסה, כי מי שלא מנסה לא נכשל.','I see what\'s going on here. You give up before you try, because if you don\'t try, you can\'t fail.','ros'],
+    ['p6','וואו.','Wow.','cha'],
+    ['p7','זה מנגנון הגנה, צ׳נדלר. אתה מתחבא מאחורי בדיחות. תוריד את החומות, תאמין בעצמך, והספה תעלה.','It\'s a defence mechanism, Chandler. You hide behind jokes. Lower your walls, believe in yourself, and the couch will go up.','ros'],
+    ['p8','אתה צודק. זה לא הספה, זה אני. הכל התחיל כשההורים שלי התגרשו… לפחות יש לנו ספת מטופל.','You\'re right. It\'s not the couch, it\'s me. It all started when my parents got divorced… At least we have a therapy couch.','cha','lol'],
+    ['p9','ותגיד, דוקטור, שלושה גירושים ואתה מטפל בי?','And tell me, doctor: three divorces, and you\'re treating me?','cha'],
+    ['p10','הגירושים השלישיים לא נחשבים!','The third divorce doesn\'t count!','ros','lol'],
+    ['cut','קאט! יפה מאוד. ניקח את זה שוב מההתחלה, הפעם עם המשקפיים.','Cut! Very nice. Let\'s take it again from the top, this time with the glasses.','turo'],
+    ['take2','סצנה 1, טייק 2. אקשן!','Scene 1, take 2. Action!','turo'],
+    ['m1','אספאון משתמש ב״חישוב זוויות״! זה לא משפיע על אמבריון…','Espeon used Angle Calculation! It doesn\'t affect Umbreon…','sys'],
+    ['m2','אספאון משתמש ב״ניתוח אישיות״! זה לא משפיע על אמבריון…','Espeon used Personality Analysis! It doesn\'t affect Umbreon…','sys'],
+    ['m3','אמבריון משתמש ב״עקיצה״! זה סופר אפקטיבי!','Umbreon used Jab! It\'s super effective!','sys'],
+    ['two','רגע. ומה אם היו שני רוסים?','Wait. And what if there were two Rosses?','turo'],
+    ['m4','״אתה בהכחשה.״ ״לא, אתה בהכחשה.״ זה לא כל כך אפקטיבי…','"You\'re in denial." "No, YOU\'RE in denial." It\'s not very effective…','sys','lol'],
+    ['sum1','שימו לב: הניתוח של רוס לא נכשל כי הוא גרוע. הוא פגש מישהו שחסין לו.','Notice: Ross\'s analysis didn\'t fail because it was bad. It met someone immune to it.','turo'],
+    ['sum2','צ׳נדלר הסגיר את הסוג שלו כשהפסיכולוגיה החליקה ממנו. ורוס? כשעקיצה אחת הפילה אותו.','Chandler gave his type away when the psychology slid off him. And Ross? When one jab knocked him down.','turo'],
+    ['sum3','ככה מזהים סוג. בואו נתחיל!','That\'s how you spot a type. Let\'s begin!','turo']]};
+SC_DROP['pv-3']=SC['pv-3'].drop;
+const PV_L=()=>SC['pv-3'].lines(),PV_K=Object.fromEntries(PV_L().map((l,i)=>[l[0],i]));
+// world px of pv-set (473x352, shown at MN_Z=2): feet points. Stairs: 9 steps of 22x13 from x 110 up to the landing at y 123
+const PV_P={ross:[277,137],cha:[141,216],lie:[190,180],couch:[206,175],esp2:[334,124],ulie:[204,173],turo:[424,326]};
+const PV_AUD=[[92,318],[128,318],[164,318],[200,318],[236,318],[272,318],[308,318],[344,318],[380,318],[110,348],[146,348],[182,348],[218,348],[254,348],[290,348],[326,348],[362,348]];
+const PV_EV={esp:'espeon',esp2:'espeon',umb:'umbreon'},PV_SC={p:1.375,turo:1.1,cpros:1.3,cpcha:1.3,ev:2.2};
+const PV_WHO={turo:[['פרופ׳ טורו','PROF. TURO'],'img/tr-turo.webp']};
+function pvActorHTML(k){const ev=PV_EV[k];
+  if(ev)return `<div class="lsp mna pvev" data-k="${k}" style="display:none"><i class="lks" style="width:48px;height:48px;background-image:url(img/cm-${ev}.png);background-size:288px 48px;left:-24px;top:-45px;transform:scale(${PV_SC.ev});transform-origin:50% 45px"></i></div>`;
+  const s=mnSpr(k),kind=/^p:/.test(k)?'p':k,sc=PV_SC[kind]??s.s??1,gl=kind==='p'||k==='turo'?'<img class="pvgl" src="img/rk-gl-psp.png" alt="">':'';
+  return `<div class="lsp mna" data-k="${k}"${kind==='p'?` data-p="${k.slice(2)}"`:''} style="display:none"><i class="lks" style="${s.st};left:${-s.w/2}px;top:${-s.h+3}px;transform:scale(${sc});transform-origin:50% ${s.h-3}px"></i>${gl}${k==='turo'?'<i class="pvber"></i>':''}</div>`}
+// an Eeveelution: side frames face left (mirrored for right), 2-3 back, 4-5 front
+function pvPutE(k,at,d,cls){const el=mnEl(k);if(!el)return;if(!at){el.style.display='none';return}el.style.display='';el.style.left=at[0]*MN_Z+'px';el.style.top=at[1]*MN_Z+'px';el.style.zIndex=Math.round(at[1]);
+  el.classList.toggle('pvflip',d==='r');el.className=el.className.replace(/\bpv(faint|lie)\b/g,'').trim();if(cls)el.classList.add(cls);
+  el.querySelector('.lks').style.backgroundPosition=`${-({l:0,r:0,u:2,d:4}[d]??4)*48}px 0px`}
+const pvBody=at=>[at[0]*MN_Z,(at[1]-20)*MN_Z];
+function pvFx(html){$('#mnin')?.insertAdjacentHTML('beforeend',html);return $('#mnin')?.lastElementChild}
+function pvStamp(at,k){const T={0:ll('אין השפעה','No effect'),2:ll('סופר אפקטיבי!','Super effective!'),h:ll('לא כל כך אפקטיבי','Not very effective')};
+  pvFx(`<div class="pvfx pvstamp s${k}" style="left:${at[0]*MN_Z}px;top:${(at[1]-40)*MN_Z}px"><b dir="ltr">×${k==='h'?'½':k}</b><small>${T[k]}</small></div>`)}
+// psychic = three pink rings, dark = one dark ball; cb when they land
+function pvBeam(kind,a,b,cb){const A=pvBody(a),B=pvBody(b),n=kind==='psy'?3:1;
+  for(let i=0;i<n;i++)setTimeout(()=>{const e=pvFx(`<i class="pvfx pvbeam ${kind}" style="left:${A[0]}px;top:${A[1]}px"></i>`);if(!e)return;void e.offsetWidth;e.style.left=B[0]+'px';e.style.top=B[1]+'px';
+    setTimeout(()=>{e.remove();if(i===n-1&&cb)cb()},720)},i*150);sfx(kind==='psy'?'sfx-teleport':'sfx-ball-toss',.35)}
+function pvClap(n){pvFx(`<div class="pvfx pvclap" dir="ltr"><i class="pvclt"></i><div class="pvclb"><b>SCENE 1</b><b>TAKE ${n}</b></div></div>`);setTimeout(()=>sfx('sfx-tink',.6),700)}
+function pvShake(k,cls,ms){const el=k==='couch'?$('#pvcouch'):mnEl(k);if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),ms||1200)}
+function pvEnter(it,atEnd){const C=S.sc,n=scBeats(it.id).length;C.b=atEnd?n-1:0;S.mn=S.mn||{};S.mn.world='pv';S.pv={lol:atEnd?Object.fromEntries(PV_L().map((l,i)=>[i,1])):{}};
+  pvBuild(it,!atEnd);pvApply(C.b,!atEnd);if(!atEnd)music(null)}
+function pvBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),bar=scSec(cf.bar)?.querySelector('div[style*="top:1022px"]')?.outerHTML||'',ml=EN?1920-60-MN_BW:60,Z=MN_Z;
+  const pl=mnPpl().slice(0,PV_AUD.length);S.mnN={};pl.forEach(({p,n})=>S.mnN['p:'+p.id]=n);S.pvPl=pl.map(({p})=>p.id);
+  const svg=scSec('f-chart')?.querySelector('svg');if(svg){svg.removeAttribute('style');svg.setAttribute('width','100%');svg.setAttribute('height','100%')}
+  const chip=(c,t,fg)=>`<span style="background:${c};color:${fg||'#161A2E'}">${t}</span>`,arr=ll('←','→');
+  const row=(i,a,b,k,t,e)=>`<div class="pvrow s${k}" data-r="${i}"><img src="img/s${a}.webp" alt=""><i class="ar">${arr}</i><img src="img/s${b}.webp" alt=""><b dir="ltr">×${k==='h'?'½':k}</b><p>${t}<em>${e}</em></p></div>`;
+  const pan=`<div class="pvsec" data-s="chart"><p class="sceb" dir="ltr">TYPE CHART</p><h2>${ll('324 יחסי כוח במבט אחד','324 power relations at a glance')}</h2><div class="pvchart">${svg?svg.outerHTML:''}</div>
+      <div class="pvleg">${chip('#4FA83D',ll('ירוק: פי 2','Green: ×2'))}${chip('#E5484D',ll('אדום: רק חצי','Red: only half'))}${chip('#161A2E',ll('שחור: לא משפיע','Black: no effect'),'#F6F1E7')}</div></div>
+    <div class="pvsec" data-s="t1"><p class="sceb" dir="ltr">SCENE 1 · TAKE 1</p><h2>${ll('רוס וצ׳נדלר מעבירים ספה','Ross and Chandler move a couch')}</h2>
+      <div class="pvcast"><figure><img src="img/frf-ross.webp" alt=""><figcaption>${ll('רוס','Ross')}</figcaption></figure><figure><img src="img/frf-chandler.webp" alt=""><figcaption>${ll('צ׳נדלר','Chandler')}</figcaption></figure></div></div>
+    <div class="pvsec" data-s="t2"><p class="sceb" dir="ltr">SCENE 1 · TAKE 2 · PSP</p><h2>${ll('אותה סצנה, דרך המשקפיים','The same scene, through the glasses')}</h2>
+      <div class="pvwho"><span><img src="img/frh-ross.webp" alt=""><img src="img/s196.webp" alt="">${ll('רוס = סייקיק','Ross = Psychic')}</span><span><img src="img/frh-chandler.webp" alt=""><img src="img/s197.webp" alt="">${ll('צ׳נדלר = דארק','Chandler = Dark')}</span></div>
+      ${row(0,196,197,'0',ll('סייקיק על דארק: אין השפעה','Psychic on Dark: no effect'),ll('מה שמחליק מצ׳נדלר: הוא דארק','What slides off Chandler: he\'s Dark'))}
+      ${row(1,197,196,'2',ll('דארק על סייקיק: סופר אפקטיבי','Dark on Psychic: super effective'),ll('מה שמפיל את רוס: הוא סייקיק','What knocks Ross down: he\'s Psychic'))}
+      ${row(2,196,196,'h',ll('סייקיק על סייקיק: לא כל כך אפקטיבי','Psychic on Psychic: not very effective'),ll('שכנוע הדדי, והספה עדיין תקועה','Mutual persuasion, and the couch is still stuck'))}</div>`;
+  const world=`<div class="lsin pvin" id="mnin" style="width:${473*Z}px;height:${352*Z}px"><img class="lsimg" src="img/pv-set.webp" alt="" style="width:${473*Z}px;height:${352*Z}px">
+    <img class="pvcouch" id="pvcouch" src="img/fr8-couch.png" alt="" style="left:${PV_P.couch[0]*Z}px;top:${PV_P.couch[1]*Z}px">
+    ${['cpros','cpcha','esp','umb','esp2','turo'].map(pvActorHTML).join('')}${pl.map(({p})=>pvActorHTML('p:'+p.id)).join('')}
+    <img class="pvrail" src="img/pv-rail.png" alt=""><img class="pvcurt l" src="img/pv-curt.png" alt=""><img class="pvcurt r" src="img/pv-curt.png" alt=""><img class="pvval" src="img/pv-val.png" alt=""><b class="pvair" dir="ltr">ON AIR</b></div>`;
+  cv.innerHTML=`<div class="st scst lsst mnst pvst" id="scst" dir="${EN?'ltr':'rtl'}">
+    <div class="lsmap mnmap pvmap" id="lsmap" style="left:${ml}px;top:44px;width:${MN_BW}px;height:${MN_BH}px"><div id="mnw">${world}</div></div>
+    <div class="lspan pvpan" id="lspan">${pan}</div><div class="scbar0" id="scbar0">${bar}</div>
+    <img class="sclect${fresh?' rise':''}" id="sclect" src="img/tr-turo.webp" alt="">
+    <div class="scbox${fresh?' rise':''}"><b class="scname"></b><p class="sctx" id="sctx"></p><div class="scmini off" id="twmini"></div></div></div>`}
+// a click on a punchline: the laugh (the audience hops), the next beat 1.25 s later
+function pvGo(d){const C=S.sc,L=PV_L(),b=C.b;if(d<=0||L[b]?.[4]!=='lol'||S.pv.lol[b])return false;S.pv.lol[b]=1;cpLaugh();
+  const mi=$('#mnin');mi?.classList.remove('laugh');void mi?.offsetWidth;mi?.classList.add('laugh');
+  const run=C.run;C.fly=1;S.pvGoT=setTimeout(()=>{if(S.sc?.run!==run||cur()?.id!=='pv-3')return;C.fly=0;scGo(1)},1250);return true}
+function pvApply(b,anim){const C=S.sc,B=scBeats(C.id),L=PV_L();++C.run;clearInterval(S.scT);(S.pvTo||[]).forEach(clearTimeout);S.pvTo=[];clearTimeout(S.pvGoT);C.typing=C.fly=0;const st=$('#scst');if(!st)return;
+  const key=L[b][0],who=L[b][3];st.dataset.k=key;
+  {const nm=st.querySelector('.scname'),lc=$('#sclect'),w=PV_WHO[who]||CP_WHO[who];st.classList.toggle('mnsys',who==='sys');if(nm)nm.textContent=w?ll(...w[0]):'';
+    const src=w?.[1];if(lc&&src&&!lc.src.endsWith(src)){lc.src=src;lc.classList.remove('rise');void lc.offsetWidth;lc.classList.add('rise')}}
+  pvPanel(b,!!anim);pvStage(b,anim?b:-1,C.run);scType(B[b].t,anim)}
+function pvPanel(b,stepIn){const K=PV_K,sec=b===K.ty?'chart':b<K.take2?'t1':'t2';
+  document.querySelectorAll('.pvpan .pvsec').forEach(e=>{const on=e.dataset.s===sec,was=e.classList.contains('on');e.classList.toggle('on',on);e.classList.toggle('in',on&&!was&&stepIn)});
+  const lim=[K.m1,K.m3,K.m4];document.querySelectorAll('.pvpan .pvrow').forEach(e=>{const i=+e.dataset.r,on=b>=lim[i],was=e.classList.contains('on');e.classList.toggle('on',on);e.classList.toggle('in',on&&!was&&stepIn)});
+  document.querySelector('.pvpan [data-s="t2"]')?.classList.toggle('sum',b>=K.sum2)}
+// the stage at beat b: everything placed as the beat ends; `into` = the beat being stepped into (its effects play)
+function pvStage(b,into,run){const K=PV_K,L=PV_L(),mi=$('#mnin');if(!mi)return;const an=into===b,who=L[b][3],len=(scBeats('pv-3')[b]?.t||'').length,typed=len*15+250,
+    live=()=>S.sc?.run===run&&cur()?.id==='pv-3',later=(ms,f)=>S.pvTo.push(setTimeout(()=>{if(live())f()},ms));
+  mi.querySelectorAll('.pvfx').forEach(e=>e.remove());mi.querySelectorAll('.lsbub').forEach(e=>e.remove());mi.classList.remove('laugh');
+  const open=b>=K.set&&b<K.sum3,t1=b>=K.set&&b<K.take2,t2=b>=K.take2;
+  mi.classList.toggle('open',open);mi.classList.toggle('air',(b>=K.set&&b<K.cut)||(b>=K.take2&&b<K.sum1));mi.classList.toggle('lens',t2);
+  // the audience (backs to us) and the director
+  const face=(k,at,d)=>{mnPut(k,at,d,0);mnEl(k)?.classList.toggle('fd',d==='d')};
+  S.pvPl.forEach((id,i)=>face('p:'+id,PV_AUD[i],b===K.cut&&!an?'d':'u'));
+  face('turo',PV_P.turo,who==='turo'?'d':'u');mnEl('turo')?.classList.toggle('ber',b>=K.set&&b<K.sum1);
+  const gl=b>K.cut||(b===K.cut&&!an),acts=[...S.pvPl.map(id=>mnEl('p:'+id)),mnEl('turo')].filter(Boolean);mi.classList.toggle('gl',gl);acts.forEach(e=>e.classList.remove('glon'));
+  // take 1: Ross above the couch, Chandler below it; whoever speaks faces us
+  const lie=b>=K.p8&&b<K.take2&&!(an&&b===K.p8),sit=b>=K.p10&&b<K.take2&&!(an&&b===K.p10);
+  if(t1){mnPut('cpros',PV_P.ross,sit?'s':b===K.p1?'l':who==='ros'?'d':'l',0);mnPut('cpcha',lie?PV_P.lie:PV_P.cha,lie?'s':b===K.p1?'r':who==='cha'?'d':'r',0)}else{mnPut('cpros',null);mnPut('cpcha',null)}
+  mnEl('cpcha')?.classList.toggle('pvlie',t1&&lie);
+  const aura=(k,c)=>mnEl(k)?.insertAdjacentHTML('afterbegin',`<i class="pvfx pvaura ${c}"></i>`);
+  if([K.p3,K.p5,K.p7].includes(b))aura('cpros','psy');if([K.p4,K.p8,K.p9].includes(b))aura('cpcha','drk');
+  // take 2: the same places, through the glasses
+  if(t2){const faint=b>=K.m3&&b<K.two&&!(an&&b===K.m3),ulie=b>=K.m2&&!(an&&b===K.m2);
+    pvPutE('esp',PV_P.ross,b>=K.two?'r':'l',faint?'pvfaint':'');pvPutE('umb',ulie?PV_P.ulie:PV_P.cha,ulie?'d':'r','');pvPutE('esp2',b>=K.two&&!(an&&b===K.two)?PV_P.esp2:null,'l','')}
+  else ['esp','umb','esp2'].forEach(k=>pvPutE(k,null));
+  // what stays on stage from this beat (a jump back or forth shows it at once)
+  if(!an){if(b===K.m1||b===K.m2)pvStamp(PV_P.cha,'0');if(b===K.m3)pvStamp(PV_P.ross,'2');if(b===K.m4){pvStamp(PV_P.ross,'h');pvStamp([PV_P.esp2[0]+22,PV_P.esp2[1]],'h')}if(b===K.m2)mnSay('umb','💤','mk');return}
+  // the beat's own animation
+  if(b===K.set){sfx('sfx-cheer',.3);mnSay('turo','📣','mk');later(500,()=>pvClap(1));later(2600,()=>mnSay('turo',''))}
+  else if(b===K.p1){pvShake('couch','shk',1300);later(150,()=>sfx('sfx-bump',.5));later(700,()=>sfx('sfx-bump',.5))}
+  else if(b===K.p8)later(Math.round(typed*.7),()=>{mnPut('cpcha',PV_P.lie,'s',0);mnEl('cpcha')?.classList.add('pvlie');sfx('sfx-bump',.4)});
+  else if(b===K.p9)later(typed,()=>{pvShake('cpros','pvhit',800);sfx('sfx-excl',.4)});
+  else if(b===K.p10)later(500,()=>{mnPut('cpros',PV_P.ross,'s',0);sfx('sfx-faint-fall',.3)});
+  else if(b===K.cut){mnSay('turo','📣','mk');sfx('sfx-excl',.5);acts.forEach((e,i)=>later(typed+300+i*110,()=>{const k=e.dataset.k;if(k!=='turo')face(k,PV_AUD[S.pvPl.indexOf(k.slice(2))],'d');e.classList.add('glon');if(i%2===0)sfx('sfx-tink',.25)}));later(typed+600+acts.length*110,()=>{mi.classList.add('gl');mnSay('turo','')})}
+  else if(b===K.take2){mnSay('turo','📣','mk');later(300,()=>pvClap(2));sfx('sfx-ball-poof',.45);later(900,()=>cmtCry(196,.4));later(1500,()=>cmtCry(197,.4));later(2600,()=>mnSay('turo',''))}
+  else if(b===K.m1||b===K.m2)later(typed,()=>pvBeam('psy',PV_P.ross,PV_P.cha,()=>{if(!live())return;pvStamp(PV_P.cha,'0');sfx('sfx-denied',.5);
+      if(b===K.m2)later(900,()=>{pvPutE('umb',PV_P.ulie,'d','');mnSay('umb','💤','mk')})}));
+  else if(b===K.m3)later(typed,()=>pvBeam('drk',PV_P.ulie,PV_P.ross,()=>{if(!live())return;pvShake('esp','pvhit',800);sfx('sfx-excl',.5);pvStamp(PV_P.ross,'2');
+      later(900,()=>{pvPutE('esp',PV_P.ross,'l','pvfaint');sfx('sfx-faint-fall',.45)});later(1300,()=>sfx('sfx-aww',.6))}));
+  else if(b===K.two)later(500,()=>{pvPutE('esp2',PV_P.esp2,'l','');sfx('sfx-ball-poof',.45);cmtCry(196,.35)});
+  else if(b===K.m4)later(typed,()=>{pvBeam('psy',PV_P.ross,PV_P.esp2);pvBeam('psy',PV_P.esp2,PV_P.ross,()=>{if(!live())return;pvStamp(PV_P.ross,'h');pvStamp([PV_P.esp2[0]+22,PV_P.esp2[1]],'h');pvShake('esp','pvnod',1400);pvShake('esp2','pvnod',1400)})});
+  else if(b===K.sum3)sfx('sfx-cheer',.3)}
 // ---------- course 1: the friends' trainer cards. One click per person: their big sprite, name and how they know the subject, half a minute each; done cards line up below ----------
 function ofrList(){return gamePlayers().filter(p=>p.role!=='self'&&!isPresenter(p))}
 function ofrEnter(){S.ofr=S.ofr&&S.ofr.eve===S.state?.eve?S.ofr:{i:-1,eve:S.state?.eve};S.ofr.on=null;ofrPaint()}
