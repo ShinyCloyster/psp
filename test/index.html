@@ -297,7 +297,7 @@ body:has(.rcmini) .col{padding-bottom:90px}
 .crow.back{top:148px;height:180px;z-index:1}.crow.back2{top:280px;height:210px;z-index:2}.crow.back>*,.crow.back2>*{margin-left:-6px}.crow.mid{top:420px;height:250px;z-index:3}.crow.front{bottom:50px;height:420px;z-index:4}
 .crow.front>*{margin-left:-40px}
 .cg{image-rendering:pixelated;object-fit:contain;filter:drop-shadow(0 8px 0 rgba(0,0,0,.18))}.cg.mon{margin-bottom:-20px}
-.crow .avf{filter:drop-shadow(0 8px 0 rgba(0,0,0,.18));margin:0 0 0 -30px;max-width:none}.cgap{width:0}.crow.back .cgap,.crow.back2 .cgap{width:60px}
+.crow .avf{filter:drop-shadow(0 8px 0 rgba(0,0,0,.18));margin:0 0 0 -30px;max-width:none}.cgap{width:0}.crow.back .cgap,.crow.back2 .cgap,.crow.mid .cgap{width:60px}
 .chero{display:flex;align-items:flex-end;gap:0;margin:0 10px;position:relative;z-index:2}.cg.win{filter:drop-shadow(0 0 24px rgba(242,201,76,.95)) drop-shadow(0 8px 0 rgba(0,0,0,.2));margin-right:-70px}
 .qic{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;flex:none}.qic svg{width:62%;height:62%;fill:#fff}
 .qsc{font:400 18px var(--pixel);color:var(--gold)}
@@ -2383,7 +2383,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796053252';
+const BUILDV='1796053566';
 // background music: one track at a time, crossfaded
 const BGM={cur:null,a:null},MUS_OGG=new Set(['mus-route29','mus-cycling','mus-surfing','mus-lab','mus-wild','mus-trainer']);
 function fadeAudio(a,to,ms,done){if(!a)return;clearInterval(a._f);const from=a.volume,t0=performance.now();a._f=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k>=1){clearInterval(a._f);done&&done()}},40)}
@@ -3962,13 +3962,14 @@ function closingHTML(){
   const th=['durkheim','marx'].map(k=>im('th-'+k,172)).join('');
   const pk=[['ash',190],['misty',190],['brock',170],['nurse',182],['jenny',190],['gary',186],['jessie',186],['james',190],['meowth',108]].map(([k,h])=>im('tr-'+k,h)).join('');
   const fem=[['elsa',198],['katniss',200],['beyonce',202]].map(([k,h])=>im('tr-'+k,h)).join('');
+  const tr=ROOM.legacy||!ROOM.code?TR_KEYS.map(k=>im('tr-eri-'+k,k==='family'?200:k==='sport'?180:215)).join(''):[1,2,3,4].map(i=>S.assets?.['tr-'+i]?.data).filter(Boolean).map(d=>`<img class="cg" src="${d}" alt="" style="height:200px">`).join('');
   const ppl=inRoom().filter(p=>p.role!=='self').map(p=>avFull(p,225)).join('');
   const spr=(l,w)=>`<img class="cg mon" src="${spriteURL(sprite(l,l.species.at(-1)))}" alt="" style="width:${w}px;height:${w}px">`,runners=top.slice(1).map(t=>spr(t.line,230));
   return `<div class="st closing">
    <div class="clt"><p class="cle">GOTTA UNDERSTAND 'EM ALL</p><p class="clh">${ll(`${win?`הפוקימון של ${n}: ${esc(finalName(win))}`:`תודה שבאתם`}`,`${win?`${n}'s Pokémon: ${esc(finalName(win))}`:`Thanks for coming`}`)}</p></div>
    <div class="crow back">${lect}<span class="cgap"></span>${fr}<span class="cgap"></span>${th}</div>
    <div class="crow back2">${pk}<span class="cgap"></span>${fem}</div>
-   <div class="crow mid">${ppl}</div>
+   <div class="crow mid">${tr}<span class="cgap"></span>${ppl}</div>
    <div class="crow front">${runners.slice(0,2).join('')}<div class="chero">${win?spr(win,360).replace('cg mon','cg mon win'):''}${avFull(subjP(),380)}</div>${runners.slice(2).join('')}</div>
   </div>`}
 function slideMusic(id){
