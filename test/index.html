@@ -339,7 +339,7 @@ body:has(.rcmini) .col{padding-bottom:90px}
 .mgin{z-index:995;transition:none!important}.mgmew{z-index:5000!important}
 .mgmew .lks{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 12px #F9A8D4) drop-shadow(0 0 24px #EC4899);animation:mgbob 2.4s ease-in-out infinite}@keyframes mgbob{50%{translate:0 -9px}}
 .mgfog{position:absolute;inset:0;pointer-events:none;z-index:994;background:radial-gradient(circle at 50% 12%,rgba(255,190,235,.5),rgba(255,190,235,0) 20%);opacity:0;transition:opacity 2s}.mgst.glow .mgfog{opacity:1}
-.mna.mggone{opacity:0;transition:opacity .45s}
+.mna.mggone{opacity:0;transition:opacity .45s}.tw10{position:absolute;left:50%;top:-10px;transform:translateX(-50%);font:400 44px var(--pixel);color:#F2C94C;text-shadow:0 3px 0 #161A2E;animation:tw10 1.4s ease-out forwards;pointer-events:none}@keyframes tw10{0%{opacity:0;translate:0 20px}20%{opacity:1;translate:0 0}80%{opacity:1}100%{opacity:0;translate:0 -30px}}.mgarch{position:absolute;z-index:998;pointer-events:none;image-rendering:pixelated}
 .mgbox{inset-inline-start:60px}.mgbox.lect{inset-inline-start:390px}.mgbox.off{display:none}.mgbox.sys .sctx{font-weight:700;font-size:50px}.mgbox.sys.pix .sctx{font-family:var(--pixel);letter-spacing:.03em}.mgin .lsbub{top:-96px}
 .mglect{max-width:320px}
 .mgbt{position:absolute;inset:0;z-index:70;display:none;overflow:hidden}.mgbt.on{display:block;animation:mgbtin .5s ease-out}@keyframes mgbtin{from{opacity:0}}
@@ -639,7 +639,7 @@ body:has(.rcmini) .col{padding-bottom:90px}
   background:radial-gradient(circle at 20% 0%,rgba(255,255,255,.35),transparent 55%),repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 .35em,transparent .35em .7em),linear-gradient(170deg,var(--f1),var(--f2) 55%,var(--f3))}
 .pktop{display:flex;align-items:center;gap:.5em;height:2.6em}
 .pkcat{width:2.3em;height:2.3em;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--i1),var(--i2) 75%);box-shadow:0 0 0 .14em #fff,0 .1em .25em rgba(0,0,0,.35);display:grid;place-items:center}
-.pkcat svg{width:64%;height:64%}
+.pkcat svg{width:64%;height:64%}.pkcat.pkart img{width:76%;height:76%;object-fit:contain;filter:drop-shadow(0 .04em .06em rgba(0,0,0,.35))}
 .pktop>.pkcat{width:5.4em;height:5.4em;position:relative;z-index:3;top:1.35em;margin-right:-.65em;margin-left:-.35em;box-shadow:0 0 0 .2em #fff,0 .15em .4em rgba(0,0,0,.45)}
 .pkname{font:800 2em/1 'Roboto Condensed','Arial Narrow',Arial,sans-serif;letter-spacing:-.01em;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pkhp{font-family:'Roboto Condensed','Arial Narrow',Arial,sans-serif;font-weight:800;display:flex;align-items:baseline;gap:.15em;flex:none}
@@ -2320,7 +2320,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796038111';
+const BUILDV='1796039626';
 // background music: one track at a time, crossfaded
 const BGM={cur:null,a:null},MUS_OGG=new Set(['mus-route29','mus-cycling','mus-surfing','mus-lab','mus-wild','mus-trainer']);
 function fadeAudio(a,to,ms,done){if(!a)return;clearInterval(a._f);const from=a.volume,t0=performance.now();a._f=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k>=1){clearInterval(a._f);done&&done()}},40)}
@@ -2927,6 +2927,7 @@ function remoteCtlView(me){return `<p class="eyebrow">REMOTE · ${esc(me.name)}<
   <div id="rcrd" class="card" style="padding:14px 16px"${rdHostHTML()?'':' hidden'}>${rdHostHTML()}</div>
   <div id="rcmem" class="card" style="padding:14px 16px;border:2px solid var(--gold)"${memCardHTML()?'':' hidden'}>${memCardHTML()}</div>
   <div id="rcey" class="card" style="padding:14px 16px;border:2px solid var(--gold)"${eyCardHTML()?'':' hidden'}>${eyCardHTML()}</div>
+  <div id="rcwk" class="card" style="padding:12px 16px;border:2px solid var(--gold)"${wkCardHTML()?'':' hidden'}>${wkCardHTML()}</div>
   <div id="rcbt" class="card" style="padding:14px 16px;border:2px solid var(--gold)"${btCardHTML()?'':' hidden'}>${btCardHTML()}</div>
   <button class="rcbig" data-act="ctlnext">${ll(`◀ הבא</button>`,`Next ▶</button>`)}<button class="rcback" data-act="ctlprev">${ll(`חזרה ▶</button>`,`◀ Back</button>`)}
   <div class="row" style="gap:8px"><button class="btn ghost grow" data-act="ctlnextslide">${ll('⏩ לשקף הבא','⏩ Next slide')}</button><button class="btn ghost grow" data-act="ctlpopx">${ll('✕ סגירת חלון קופץ','✕ Close the popup')}</button></div>
@@ -3651,7 +3652,7 @@ function bindPhone(){
     if(b.dataset.act==='tchart'){S.tchart=!S.tchart;render();return}
     if(b.dataset.act==='say'){sayOpen();return}
     if(b.dataset.act==='randfill'){randFill();return}
-    if(b.dataset.act==='ctlnext'){sendCtl(1);return}if(b.dataset.act==='ctljump'){const s=$('#rcjump');if(s&&s.value!=='')sendCmd({cmd:'jump',i:+s.value});return}if(b.dataset.act==='ctlnextslide'){sendCmd({cmd:'nextslide'});return}if(b.dataset.act==='ctlpopx'){sendCmd({cmd:'popx'});return}if(b.dataset.act==='ctlqr'){sendCmd({cmd:'qr'});return}if(b.dataset.act==='ctlskipbt'){if(confirm(ll('לדלג על הקרבות שנשארו? קרבות ששוחקו נשארים בליגה.','Skip the remaining battles? Battles already played stay in the league.')))sendCmd({cmd:'skipbt'});return}if(b.dataset.act==='ctlbt'){sendCmd({cmd:'btset',on:+b.dataset.on});return}if(b.dataset.act==='ctlmem'){sendCmd({cmd:'memset',on:+b.dataset.on});return}if(b.dataset.act==='ctlopen'){sendCmd({cmd:'open',k:+b.dataset.k});return}if(b.dataset.act==='ctlclock'){sendCmd({cmd:'clock'});return}if(b.dataset.act==='ctlmew'){sendCmd({cmd:'mew'});return}if(b.dataset.act==='ctlprev'){sendCtl(-1);return}
+    if(b.dataset.act==='ctlnext'){sendCtl(1);return}if(b.dataset.act==='ctltw10'){sendCmd({cmd:'tw10'});toast(ll('+10 שניות להליכה','+10 seconds for the walk'));return}if(b.dataset.act==='ctljump'){const s=$('#rcjump');if(s&&s.value!=='')sendCmd({cmd:'jump',i:+s.value});return}if(b.dataset.act==='ctlnextslide'){sendCmd({cmd:'nextslide'});return}if(b.dataset.act==='ctlpopx'){sendCmd({cmd:'popx'});return}if(b.dataset.act==='ctlqr'){sendCmd({cmd:'qr'});return}if(b.dataset.act==='ctlskipbt'){if(confirm(ll('לדלג על הקרבות שנשארו? קרבות ששוחקו נשארים בליגה.','Skip the remaining battles? Battles already played stay in the league.')))sendCmd({cmd:'skipbt'});return}if(b.dataset.act==='ctlbt'){sendCmd({cmd:'btset',on:+b.dataset.on});return}if(b.dataset.act==='ctlmem'){sendCmd({cmd:'memset',on:+b.dataset.on});return}if(b.dataset.act==='ctlopen'){sendCmd({cmd:'open',k:+b.dataset.k});return}if(b.dataset.act==='ctlclock'){sendCmd({cmd:'clock'});return}if(b.dataset.act==='ctlmew'){sendCmd({cmd:'mew'});return}if(b.dataset.act==='ctlprev'){sendCtl(-1);return}
     if(b.dataset.w){const p=draft()[+b.dataset.w];p.weight=Math.max(0,Math.min(55,(+p.weight||0)+(+b.dataset.d)));S.setupErr=null;render();return}
     if(b.dataset.del){draft().splice(+b.dataset.del,1);S.setupErr=null;render();return}
     if(b.dataset.addr){const r=S.remote?.[b.dataset.addr];if(r){draft().push({id:b.dataset.addr,name:r.name,role:r.relation||'family',weight:+(S.state?.pre?.rw||{})[b.dataset.addr]||0,remote:true});S.setupErr=null;render()}return}
@@ -3741,11 +3742,16 @@ const memOn=()=>ROOM.legacy||S.state?.memOn!==false;
 function memCardHTML(){const d=S.deck,b=d?.mem||0,p=d?.pos||0;if(!b||p>b||p<(d.mem0||b))return '';const on=memOn();
   return `<p class="eyebrow" style="margin:0 0 6px">${ll('משחק הזיכרון · המשקפיים של ג׳ני, ג׳וי ואש','THE MEMORY GAME · Jenny’s, Joy’s and Ash’s glasses')}</p><p style="margin:0 0 4px;font-size:17px">${on?ll('🧠 נבחר: <b>משחקים</b> (כ-4 דקות)','🧠 Chosen: <b>play</b> (about 4 minutes)'):ll('⏭ נבחר: <b>מדלגים</b> עליו','⏭ Chosen: <b>skip</b> it')}</p><p class="muted" style="margin:0 0 10px;font-size:13px">${ll('אופציונלי. בלי בחירה משחקים. מדלגים רק אם מאחרים. אפשר לשנות עד שמגיעים אליו.','Optional. No choice = played. Skip it only when running late. You can change it until you get there.')}</p><div class="row" style="gap:8px"><button class="btn grow${on?' ghost':''}" data-act="ctlmem" data-on="0">⏭ ${ll('מדלגים','Skip')}</button><button class="btn grow${on?'':' ghost'}" data-act="ctlmem" data-on="1">🧠 ${ll('משחקים','Play')}</button></div>`}
 function memCardFill(){const el=$('#rcmem');if(!el)return;const h=memCardHTML();el.hidden=!h;if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}}
-function btCardFill(){memCardFill();eyCardFill();const el=$('#rcbt');if(!el)return;const h=btCardHTML();el.hidden=!h;if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}}
+// round 118b: during a walk's race the host's phone can add 10 seconds, as often as needed (cmd 'tw10' → tw.end, tw.extra)
+function wkCardHTML(){const G=S.game;if(G?.g!=='town'||!(G.ph==='go'||G.ph==='intro'))return '';return `<button class="btn grow" style="width:100%" data-act="ctltw10">⏱ ${ll('עוד 10 שניות להליכה','10 more seconds for the walk')}</button>`}
+function wkCardFill(){const el=$('#rcwk');if(!el)return;const h=wkCardHTML();el.hidden=!h;if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}}
+setInterval(()=>{try{if($('#rcwk'))wkCardFill()}catch(e){}},700);
+function btCardFill(){memCardFill();eyCardFill();wkCardFill();const el=$('#rcbt');if(!el)return;const h=btCardHTML();el.hidden=!h;if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}}
 function ctlCmd(d){if(d.cmd==='jump'&&d.i>=0&&d.i<SEQ.length){POS=d.i;HOF=0;SUB=0;BUILD=0;show(true)}
   else if(d.cmd==='qr')joinQR();else if(d.cmd==='open')setState({open:+d.k||0});
   else if(d.cmd==='clock'){const now=Date.now();S.deck={...(S.deck||{}),t0:now,segAt:now,log:{}};deckPub()}
   else if(d.cmd==='skipbt')btSkip();
+  else if(d.cmd==='tw10'){const tw=S.tw;if(tw&&(tw.ph==='go'||tw.ph==='intro')&&cur()?.kind==='town'){tw.extra=(tw.extra||0)+10000;if(tw.ph==='go')tw.end+=10000;sfx('sfx-tink',.5);const h=$('#twhud');if(h){h.dataset.k='';h.insertAdjacentHTML('beforeend','<b class="tw10">+10</b>');setTimeout(()=>h.querySelector('.tw10')?.remove(),1400)}}}
   else if(d.cmd==='btset')setState({btOn:!!d.on});
   else if(d.cmd==='memset')setState({memOn:!!d.on});
   else if(d.cmd==='popx')popClose();
@@ -4497,7 +4503,7 @@ function twSpot(tw){const T=TOWN[tw.town];let src=T.spawn;if(tw.from==='door')sr
 const twPpl=()=>gamePlayers().filter(p=>lkAv(p));
 // the map, fitted into a box of the screen; characters are scaled to the town's tiles (a character is ~1.5 tiles tall, like the games)
 function twMount(host,bw,bh,ox,oy){$('#tw')?.remove();$('#twhud')?.remove();const tw=S.tw,T=TOWN[tw.town],k=Math.min(bw/T.w,bh/T.h),W=Math.round(T.w*k),H=Math.round(T.h*k);tw.c=T.t*k;
-  host.insertAdjacentHTML('beforeend',`<div class="tw" id="tw" style="left:${Math.round(ox+(bw-W)/2)}px;top:${Math.round(oy+(bh-H)/2)}px;width:${W}px;height:${H}px"><img class="twimg" src="${T.img}" alt="" style="width:${W}px;height:${H}px"><div id="twmk" class="twmk"></div><div id="twon" class="twon" style="--s:${(tw.c/32).toFixed(3)}">${twCardsHTML(tw)}</div>${(T.over||[]).map(([x0,y0,x1,y1,top])=>{const kk=tw.c/T.t,tp=(top??y0*T.t)*kk;return `<div class="twover" style="left:${x0*tw.c}px;top:${tp}px;width:${(x1-x0+1)*tw.c}px;height:${(y1+1)*tw.c-tp}px;background-image:url(${T.img});background-size:${W}px ${H}px;background-position:${-x0*tw.c}px ${-tp}px;z-index:${y1*10+4}"></div>`}).join('')}${T.top?`<img class="twtop" src="${T.top}" alt="" style="width:${W}px;height:${H}px">`:''}<div class="twname">${ll(...TW_NAME[tw.town])}</div></div><div id="twhud" class="twhud"></div>`);
+  host.insertAdjacentHTML('beforeend',`<div class="tw" id="tw" style="left:${Math.round(ox+(bw-W)/2)}px;top:${Math.round(oy+(bh-H)/2)}px;width:${W}px;height:${H}px"><img class="twimg" src="${T.img}" alt="" style="width:${W}px;height:${H}px"><div id="twmk" class="twmk"></div><div id="twon" class="twon" style="--s:${(tw.c/32).toFixed(3)}">${twCardsHTML(tw)}</div>${(T.over||[]).map(([x0,y0,x1,y1,top])=>{const kk=tw.c/T.t,tp=(top??y0*T.t)*kk;return `<div class="twover" style="left:${x0*tw.c}px;top:${tp}px;width:${(x1-x0+1)*tw.c}px;height:${(y1+1)*tw.c-tp}px;background-image:url(${T.img});background-size:${W}px ${H}px;background-position:${-x0*tw.c}px ${-tp}px;z-index:${y1*10+4}"></div>`}).join('')}${T.top?`<img class="twtop" src="${T.top}" alt="" style="width:${W}px;height:${H}px">`:''}${tw.town==='indigo'?mgArchHTML(W,H,k):''}<div class="twname">${ll(...TW_NAME[tw.town])}</div></div><div id="twhud" class="twhud"></div>`);
   twMarks();twRun()}
 function twMarks(){const tw=S.tw,mk=$('#twmk');if(!mk)return;const T=TOWN[tw.town],c=tw.c;if(tw.ph!=='go'&&tw.ph!=='help'&&tw.ph!=='intro'){mk.innerHTML='';return}
   const cells=twCells(T,tw.to),xs=cells.map(p=>p[0]),ys=cells.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs)+1,y0=Math.min(...ys),y1=Math.max(...ys)+1;
@@ -4608,12 +4614,12 @@ function twLegEnd(){const tw=S.tw;if(tw.ph==='done'||tw.ending)return;tw.ending=
 function twLeg(it,i){const L=twLegsOf(it.id)[i];let tw=S.tw;
   if(!tw||tw.town!==L.town||L.from){tw=S.tw=twNew(L.town);tw.from=L.from||'spawn'}else{tw.sid=(Date.now()%1e9)|0;Object.values(tw.pos).forEach(P=>{P.done=false;P.held=false;P.to=null})}
   const dur=(twT()+(it.id==='w-celadon'?(S.fastOn?5:10):it.id==='w-viridian'?(S.fastOn?3:5):0))*1000,who=lwWho(),call=!L.anim&&!L.place&&!L.end&&L.to==='door'&&!!TOWN.gymOf?.[L.town]&&!!who;
-  if(L.end)S.mgSlots={};tw.leg=L;tw.legI=i;tw.ph=call?'intro':'go';tw.to=L.to;tw.end=Date.now()+dur;tw.order=[];tw.got={};tw.ending=false;const T=TOWN[L.town];tw.tgt=new Set(twCells(T,L.to).map(p=>p.join(',')));tw.dist=twBfs(T,twCells(T,L.to));tw.cards=!L.anim&&L.to==='door'?twCardsFor(L.town,dur/(S.fastOn?.5:1)):null;Object.values(tw.pos).forEach(P=>{P.cg=undefined});
+  if(L.end)S.mgSlots={};tw.extra=0;tw.leg=L;tw.legI=i;tw.ph=call?'intro':'go';tw.to=L.to;tw.end=Date.now()+dur;tw.order=[];tw.got={};tw.ending=false;const T=TOWN[L.town];tw.tgt=new Set(twCells(T,L.to).map(p=>p.join(',')));tw.dist=twBfs(T,twCells(T,L.to));tw.cards=!L.anim&&L.to==='door'?twCardsFor(L.town,dur/(S.fastOn?.5:1)):null;Object.values(tw.pos).forEach(P=>{P.cg=undefined});
   const cv=$('#cv'),inOut=TOWN[L.town]?.inside||TOWN[S.twPrev]?.inside;cv.innerHTML=`<div class="st twst"></div>`;twMount(cv.firstElementChild,1920,1080,0,0);
   if(S.twPrev&&S.twPrev!==L.town&&inOut){sfx('sfx-door',.6);cv.insertAdjacentHTML('beforeend','<i class="twblink"></i>');setTimeout(()=>$('.twblink')?.remove(),700)}S.twPrev=L.town;
   music(TW_MUS[L.town]||'mus-route101',{vol:.2});if(L.place)trNpc(trNum());else if(TR_PLACE[L.town])trNpc(trLast());
   tw.lead=!!(L.anim&&i===0&&L.from==='door'&&TW_LEAD[it.id]&&who);if(tw.lead)lwLead(who,TW_LEAD[it.id]);
-  if(call)lwCall(who,()=>{if(S.tw!==tw||cur()!==it||tw.ph!=='intro')return;tw.ph='go';tw.end=Date.now()+dur;twMarks();gamePub()});
+  if(call)lwCall(who,()=>{if(S.tw!==tw||cur()!==it||tw.ph!=='intro')return;tw.ph='go';tw.end=Date.now()+dur+(tw.extra||0);twMarks();gamePub()});
   if(L.anim){$('#twhud')?.classList.add('hide');twAuto(it,L)}gamePub()}
 // FireRed: every map plays its own town's theme (Cerulean and Fuchsia share one, Saffron uses Pewter's, as in the game; the climb to the League is Victory Road)
 const TW_MUS={pallet:'mus-fr-pallet',pewter:'mus-fr-pewter',cerulean:'mus-fr-cerulean',vermilion:'mus-fr-vermilion',ssanne:'mus-fr-ssanne',celadon:'mus-fr-celadon',fuchsia:'mus-fr-cerulean',lavender:'mus-fr-lavender',tower:'mus-fr-tower',saffron:'mus-fr-pewter',cinnabar:'mus-fr-cinnabar',mansion:'mus-fr-mansion',viridian:'mus-fr-viridian',indigo:'mus-fr-victoryroad'};
@@ -6595,12 +6601,16 @@ const mewLate=()=>!ROOM.legacy&&twOn();
 const mgOn=()=>SEQ.some(x=>x.id==='mw-gate');
 const MG_U=22,mgFeet=(x,y)=>[(x+.5)*MG_U,(y+TW_FEET)*MG_U],MG_MEW=[11,7.3];
 const MG_SLOT=[[11,10],[10,10],[12,10],[9,10],[13,10],[7,10],[15,10],[11,11],[10,11],[12,11],[9,11],[13,11],[8,11],[14,11],[7,11],[15,11],[10,12],[12,12],[11,12],[9,12],[13,12]];
-const MG_CAST_AT=[[11,12],[10,12],[12,12],[9,12],[13,12],[7,12],[15,12],[6,12],[16,12],[11,13],[10,13],[12,13],[11,14],[10,14],[12,14],[11,15],[10,15],[12,15],[11,16],[10,16],[12,16],[11,17],[10,17],[12,17]];
+// round 118b: nobody stands under the two arches over the stairs (their tops cover rows 13-14 and 17-18, `MG_ARCH`)
+const MG_CAST_AT=[[11,12],[10,12],[12,12],[9,12],[13,12],[7,12],[15,12],[6,12],[16,12],[10,15.25],[10.7,15.25],[11.4,15.25],[12.1,15.25],[10,16.25],[10.7,16.25],[11.4,16.25],[12.1,16.25],[10,19.35],[11,19.35],[12,19.35],[10,20.35],[11,20.35],[12,20.35],[11,21.35]];
+// the arches' tops (map px of tw-indigo): drawn over every walker, like the game's top layer
+const MG_ARCH=[[159,210,209,227],[159,276,209,293]];
+function mgArchHTML(W,H,k){return MG_ARCH.map(([x0,y0,x1,y1])=>`<div class="mgarch" style="left:${x0*k}px;top:${y0*k}px;width:${(x1-x0)*k}px;height:${(y1-y0)*k}px;background-image:url(${TOWN.indigo.img});background-size:${W}px ${H}px;background-position:${-x0*k}px ${-y0*k}px"></div>`).join('')}
 const MG_CAST=[['eyal','turo','bill'],['cpmon','cprac','cpros','cppho','cpcha','cpjoe'],['ash','p:misty','brock','gary','joy','jenny'],['durk','marx'],['jessie','james','meowth'],['elsa','kat','bey']];
 Object.assign(MN_SPR,{turo:['img/lw-turo.png',21,32,3,4,2,[1,0,2,0]],ash:['img/ow-ash.png',34,34,3,4,2,[1,0,2,0]],brock:['img/ow-brock.png',34,34,3,4,2,[1,0,2,0]],gary:['img/ow-gary.png',34,34,3,4,2,[1,0,2,0]],
   joy:['img/ow-joy.png',34,34,3,4,2,[1,0,2,0]],jenny:['img/ow-jenny.png',34,34,3,4,2,[1,0,2,0]],durk:['img/mn-durk.png',24,32,3,4,2,[1,0,2,0]],marx:['img/mn-marx.png',24,32,3,4,2,[1,0,2,0]]});
 // one height on this map (a player's ow sprite ×1.375 is the yardstick)
-const MG_SC={p:1.375,oak:1.05,eyal:1.15,turo:1.15,bill:1.1,ash:1.375,brock:1.375,gary:1.375,joy:1.375,jenny:1.375,durk:1.22,marx:1.22,jessie:1.15,james:1.15,meowth:1,elsa:1.42,kat:1.48,bey:1.5,mew:1.1};
+const MG_SC={p:1.375,oak:1.05,eyal:1.15,turo:1.15,bill:1.1,ash:1.375,brock:1.375,gary:1.375,joy:1.375,jenny:1.375,durk:1.3,marx:1.3,jessie:1.15,james:1.15,meowth:.72,elsa:1.42,kat:1.48,bey:1.5,mew:1.1};
 Object.keys(CP_FILE).forEach(k=>MG_SC['cp'+k]=.86);
 SC['mw-gate']={mg:1,part:4,before:'x-finale',name:['',''],label:['מיו בשער הליגה','Mew at the League\'s gate'],
   lines:s=>{s=s||subjectName();return [['gate','','','sys'],['sky','','','sys'],['wild','מיו פראי הופיע!','WILD MEW APPEARED!','sys'],['q','יש לו שאלה בשבילכם…','HE HAS A QUESTION FOR YOU…','sys'],['battle','','','sys'],['step','','','sys'],
@@ -6631,7 +6641,7 @@ function mgEnter(it,atEnd){const C=S.sc,n=scBeats(it.id).length;C.b=atEnd?n-1:0;
   mgApply(C.b,!atEnd);gamePub()}
 function mgBuild(){const cv=$('#cv'),T=TOWN.indigo,k=Math.min(1920/T.w,1080/T.h),W=Math.round(T.w*k),H=Math.round(T.h*k),c=T.t*k,ox=Math.round((1920-W)/2),oy=Math.round((1080-H)/2);
   (S.mg?.to||[]).forEach(clearTimeout);S.mg={c,ox,oy,run:0,to:[]};
-  cv.innerHTML=`<div class="st twst mgst" id="scst" dir="${EN?'ltr':'rtl'}"><div class="mgcam" id="mgcam"><div class="tw mgtw" id="tw" style="left:${ox}px;top:${oy}px;width:${W}px;height:${H}px"><img class="twimg" src="${T.img}" alt="" style="width:${W}px;height:${H}px">${T.top?`<img class="twtop" src="${T.top}" alt="" style="width:${W}px;height:${H}px">`:''}<div class="lsin mgin" id="mnin" style="transform:scale(${(c/(MG_U*MN_Z)).toFixed(4)})"></div><i class="mgfog"></i></div></div>
+  cv.innerHTML=`<div class="st twst mgst" id="scst" dir="${EN?'ltr':'rtl'}"><div class="mgcam" id="mgcam"><div class="tw mgtw" id="tw" style="left:${ox}px;top:${oy}px;width:${W}px;height:${H}px"><img class="twimg" src="${T.img}" alt="" style="width:${W}px;height:${H}px">${T.top?`<img class="twtop" src="${T.top}" alt="" style="width:${W}px;height:${H}px">`:''}<div class="lsin mgin" id="mnin" style="transform:scale(${(c/(MG_U*MN_Z)).toFixed(4)})"></div>${mgArchHTML(W,H,k)}<i class="mgfog"></i></div></div>
     <img class="sclect mglect" id="sclect" alt=""><div class="scbox mgbox off" id="mgbox"><b class="scname" id="mgname"></b><p class="sctx" id="sctx"></p></div>
     <div class="mgbt" id="mgbt"><div class="mgbg"></div><i class="mgplat foe"></i><img class="mgmon" src="img/s151.webp" alt=""><div class="mghp"><b>${ll('מיו','MEW')}</b><span>Lv.151</span><i><em></em></i></div>
       <i class="mgplat me"></i><div class="mgrow" id="mgrow"></div><div class="mgbbox"><p id="mgbq"></p><b id="mgbn" dir="ltr"></b></div></div></div>`;
@@ -7571,11 +7581,13 @@ const PK_LIGHT=.5,pkHex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),pkMix=(h,
 function pkVars(w){const p=CARDS.worlds[w],f=p.f.map(c=>pkMix(c,[255,255,255],PK_LIGHT)),dark=pkLum(p.ink)>.6;
   return `--f1:${f[0]};--f2:${f[1]};--f3:${f[2]};--ink:${dark?p.f[2]:p.ink};--hpc:${dark?pkMix(p.f[1],[0,0,0],.1):p.hp};--i1:${p.f[1]};--i2:${p.f[2]}`}
 function pkIcon(w,cls){return `<i class="pkcat ${cls||''}"><svg viewBox="0 0 24 24" aria-hidden="true">${CARDS.worlds[w].svg}</svg></i>`}
+// round 118b (Eyal: style B): the card's big circle shows the world's own drawing (img/wi-<world>.webp, app/wicon_build.py); the small energy dots keep the plain symbol
+function pkIconArt(w){return `<i class="pkcat pkart"><img src="img/wi-${w}.webp" alt=""></i>`}
 function pkCard(id){const c=CARDS.chars[id],w=c.w,p=CARDS.worlds[w],an=c.atk,fs=an.length>16?1.3:an.length>13?1.5:1.75;
   const nm=c.evo||c.basic||c.holo?`<div class="pknm"><div class="pkname">${esc(c.en)}</div><div class="pkstg">${c.evo?`<b>STAGE 1</b><i>Evolves from ${esc(c.evo)}</i>`:c.holo?`<b>✦ HOLO</b><i>${esc(p.en)}</i>`:'<b>BASIC</b>'}</div></div>`:`<div class="pkname"${c.en.length>15?` style="font-size:${c.en.length>17?1.65:1.8}em"`:''}>${esc(c.en)}</div>`;
   return `<div class="pkc${c.evo||c.basic||c.holo?' evo':''}${c.holo?' holo':''}" style="${pkVars(w)}" dir="ltr">${c.pre?`<div class="pkpre"><img src="img/card/${c.pre}.webp" alt=""></div>`:''}<div class="pkface">
-   <div class="pktop">${nm}<div class="pkhp"><small>HP</small><b>${c.hp}</b></div>${pkIcon(w)}</div>
-   ${c.ph?`<div class="pkpic ph">${pkIcon(w)}<b>?</b></div>`:`<div class="pkpic"><img src="img/card/${id}.webp" alt="${esc(c.en)}"></div>`}<div class="pkstrip">${esc(p.en)} Character</div>
+   <div class="pktop">${nm}<div class="pkhp"><small>HP</small><b>${c.hp}</b></div>${pkIconArt(w)}</div>
+   ${c.ph?`<div class="pkpic ph">${pkIconArt(w)}<b>?</b></div>`:`<div class="pkpic"><img src="img/card/${id}.webp" alt="${esc(c.en)}"></div>`}<div class="pkstrip">${esc(p.en)} Character</div>
    <div class="pkatk"><div class="pkcost">${pkIcon(w,'pknrg').repeat(c.cost[0])}${'<i class="pknrg pkcl"></i>'.repeat(c.cost[1])}</div><div class="pkan" style="font-size:${fs}em">${esc(an)}</div><div class="pkdmg">${c.dmg}</div></div>
    <div class="pkrule"></div><div class="pkret"><span>RETREAT</span>${c.ret?'<i class="pknrg pkcl"></i>'.repeat(c.ret):'<span class="pknone">—</span>'}</div></div></div>`}
 function pkFlip(id,o){o=o||{};const w=o.w||300,h=Math.round(w*1.1963),cls=o.fl?' fl':o.d!=null?' ft':'';
