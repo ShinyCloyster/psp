@@ -2369,7 +2369,9 @@ const LANG=(()=>{let q=null;try{q=new URLSearchParams(location.search).get('lang
   const v=(ROOM.code&&RAWSTORE.get('psp-lang:'+ROOM.code))||RAWSTORE.get('psp-lang');return v==='en'?'en':'he'})();
 const EN=LANG==='en',ll=(he,en)=>prTx(EN?en:he);
 // round 118: a recast professor's name replaces the default one in every text (PRC = the evening's cast, see chrApply)
-var PRC=null;function prTx(s){if(!PRC||!PRC.rx||!PRC.rx.length||typeof s!=='string')return s;for(const[re,r] of PRC.rx)s=s.replace(re,r);return s}
+var PRC=null;function prTx(s){if(!PRC||!PRC.rx||!PRC.rx.length||typeof s!=='string')return s;const K=[],tok=v=>{K.push(v);return '\u0001'+(K.length-1)+'\u0002'};s=s.replace(/⁣[^⁣]*⁣/g,tok);for(const[re,r] of PRC.rx)s=s.replace(re,(...a)=>tok(prMark(typeof r==='function'?r(...a):r,a)));return K.length?s.replace(/\u0001(\d+)\u0002/g,(m,i)=>K[i]):s}
+/* round 126: one pass, and a name put in is wrapped in an invisible marker (U+2063), so a text that goes through prTx twice (built, then typed) is never replaced again; a Hebrew prefix (a1+a2) stays outside the marker */
+function prMark(v,a){const pre=a.length>4&&typeof a[1]==='string'&&typeof a[2]==='string'?a[1]+a[2]:'';return pre+'⁣'+v.slice(pre.length)+'⁣'}
 const BANK=EN?BANK_EN:BANK_HE,OAK_F=EN?'oak_en.json':'oak.json',MEW_F=EN?'mew_en.json':'mew.json';
 // round 45: three evolution questions were retired for Move Mastery (150 + Mew stays). ERI1 keeps the bank it was asked.
 [BANK_HE,BANK_EN].forEach(B=>{B.items=B.items.filter(i=>ROOM.legacy?i.dim!=='move':!i.retired)});
@@ -2428,7 +2430,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796127485';
+const BUILDV='1796128669';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -5940,10 +5942,10 @@ const trCastId=t=>(PRC&&PRC.tr&&PRC.tr[t-1])||'';
 const trCast=t=>chr(trCastId(t));
 
 // ---- applying the cast on every device ----
-const PR_TX={eyal:{he:[/פרופ(?:׳|'|סור) שושו/g,/(^|[^א-ת])([והבלמש]?)(?:אייל|שושו)(?![א-ת])/g],en:[/\b(?:Prof\.|Professor) Shusho\b/gi,/\b(?:Eyal|Shusho)\b/gi]}, // round 125: professor 1 recast = his name in every text too
-  oak:{he:[/פרופ(?:׳|'|סור) אוק/g,/(^|[^א-ת])([והבלמש]?)אוק(?![א-ת])/g],en:[/\b(?:Prof\.|Professor) Oak\b/gi,/\bOak\b/gi]},
-  turo:{he:[/פרופ(?:׳|'|סור) טורו/g,/(^|[^א-ת])([והבלמש]?)טורו(?![א-ת])/g],en:[/\b(?:Prof\.|Professor) Turo\b/gi,/\bTuro\b/gi]},
-  bill:{he:[null,/(^|[^א-ת])([ולמ]?)ביל(?![א-ת])/g],en:[null,/\bBill\b/gi]}};
+const PR_TX={eyal:{he:[/פרופ(?:׳|'|סור) שושו/g,/(^|[^א-ת])([והבלמש]{0,2})(?:אייל|שושו)(?![א-ת])/g],en:[/\b(?:Prof\.|Professor) Shusho\b/gi,/\b(?:Eyal|Shusho)\b/gi]}, // round 125: professor 1 recast = his name in every text too
+  oak:{he:[/פרופ(?:׳|'|סור) אוק/g,/(^|[^א-ת])([והבלמש]{0,2})אוק(?![א-ת])/g],en:[/\b(?:Prof\.|Professor) Oak\b/gi,/\bOak\b/gi]},
+  turo:{he:[/פרופ(?:׳|'|סור) טורו/g,/(^|[^א-ת])([והבלמש]{0,2})טורו(?![א-ת])/g],en:[/\b(?:Prof\.|Professor) Turo\b/gi,/\bTuro\b/gi]},
+  bill:{he:[null,/(^|[^א-ת])([ולמ]{0,2})ביל(?![א-ת])/g],en:[null,/\bBill\b/gi]}};
 const caseAs=(m,r)=>m===m.toUpperCase()&&m!==m.toLowerCase()?r.toUpperCase():r;
 let CHR_KEY='',CHR_RW={};
 const PR_ORIG={lw:{...LW_NAME},sc:null};
@@ -5957,7 +5959,7 @@ function chrApply(){const a=ROOM.legacy?null:S.assets?.chars,key=JSON.stringify(
   // name tags: the walking lecturer's tag, and Eyal's in the scenes he speaks in
   Object.assign(LW_NAME,PR_ORIG.lw);if(!PR_ORIG.sc)PR_ORIG.sc=Object.fromEntries(Object.entries(SC).filter(([,v])=>v.name).map(([k,v])=>[k,[...v.name]]));
   Object.entries(PR_ORIG.sc).forEach(([k,n])=>{SC[k].name=[...n]});
-  if(prSet('eyal')){const[he,en]=chr(prId('eyal')).n;LW_NAME.eyal=[he,en.toUpperCase()];Object.entries(PR_ORIG.sc).forEach(([k,n])=>{if(n[0]==='אייל'||n[0]==='פרופ׳ שושו')SC[k].name=[he,n[1]===n[1].toUpperCase()?en.toUpperCase():en]})}
+  /* round 126: Eyal's tags ('אייל', 'פרופ׳ שושו', EYAL) are replaced by prTx inside ll, in one pass with the others (setting them to the new name here made prTx replace them a second time: prof 1 = Oak + prof 2 = Rachel gave Rachel) */
   // pictures: the big sprites and the gym/stage minis
   CHR_RW={};const big=(r,src)=>{if(prSet(r))CHR_RW[src]=chr(prId(r))?.b||'img/tr-silhouette.webp'};
   big('eyal','img/av-f-eyal.webp');big('oak','img/tr-oak.webp');big('turo','img/tr-turo.webp');big('bill','img/tr-bill.webp');
@@ -5965,8 +5967,9 @@ function chrApply(){const a=ROOM.legacy?null:S.assets?.chars,key=JSON.stringify(
   ['turo','bill'].forEach(r=>{if(prOn(r))fr.push([`img/lect-${r}.png`,'d',0])});
   Promise.all(fr.map(([src,d,f])=>{const r=src.includes('turo')?'turo':src.includes('bill')?'bill':'eyal';return chrFrameURL(prId(r),d,f).then(u=>{if(u)CHR_RW[src]=u})})).then(()=>chrRwAll());
   chrRwAll()}
-function chrRw(img){const s=img.getAttribute('src'),t=s&&CHR_RW[s];if(t&&t!==s){img.dataset.osrc=s;img.setAttribute('src',t)}}
-function chrRwAll(){if(Object.keys(CHR_RW).length)document.querySelectorAll('img').forEach(chrRw)}
+/* round 126: always look up the ORIGINAL picture (data-osrc), so a second recast replaces the first one's picture and going back to the default restores it; code that sets a new plain src starts a new original */
+function chrRw(img){const cur=img.getAttribute('src');let o=img.dataset.osrc||cur;if(!o)return;if(cur&&cur!==o&&cur!==img.dataset.rsrc){o=cur;img.dataset.osrc=cur}const t=CHR_RW[o]||o;img.dataset.osrc=o;img.dataset.rsrc=t;if(t!==cur)img.setAttribute('src',t)}
+function chrRwAll(){document.querySelectorAll('img').forEach(im=>{if(im.dataset.osrc||CHR_RW[im.getAttribute('src')])chrRw(im)})}
 if(typeof MutationObserver!=='undefined')new MutationObserver(ms=>{if(!PRC)return;for(const m of ms){if(m.type==='attributes'){if(m.target.tagName==='IMG')chrRw(m.target)}
   else m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.tagName==='IMG')chrRw(n);else n.querySelectorAll?.('img').forEach(chrRw)})}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
 // one frame of a character's sheet as its own little picture, cropped to what is drawn (the gym minis and Eyal's side steps are plain images)
