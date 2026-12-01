@@ -2409,14 +2409,14 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796079242';
+const BUILDV='1796108337';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
 const AUD_OGG=(()=>{try{return !!new Audio().canPlayType('audio/ogg; codecs="vorbis"')}catch(e){return false}})();
 const AUD={pool:[],on:false};
-function audioNew(src,once){if(!AUD_OGG)src=src.replace(/\.ogg(?=\?|$)/,'.mp3');const a=AUD.pool.pop()||new Audio();a.src=src;if(once)a.onended=()=>audioFree(a);return a}
-function audioFree(a){if(!a||AUD.pool.includes(a))return;a.onended=null;if(AUD.pool.length<48)AUD.pool.push(a)}
+function audioNew(src,once){if(!AUD_OGG)src=src.replace(/\.ogg(?=\?|$)/,'.mp3');const a=AUD.pool.pop()||new Audio();clearInterval(a._f);a.onended=null;a.loop=false;a.src=src;if(once)a.onended=()=>audioFree(a);return a}
+function audioFree(a){if(!a||AUD.pool.includes(a))return;a.onended=null;a.loop=false;clearInterval(a._f);try{a.pause()}catch(e){}if(AUD.pool.length<48)AUD.pool.push(a)}
 function audUnlock(){const first=!AUD.on;AUD.on=true;try{navigator.audioSession&&(navigator.audioSession.type='playback')}catch(e){}
   while(AUD.pool.length<24){const a=new Audio();try{a.load()}catch(e){}AUD.pool.push(a)}
   if(first){Object.values(SFX).forEach(a=>{try{a.load()}catch(e){}});Object.values(BGM.pre||{}).forEach(a=>{try{a.load()}catch(e){}});document.getElementById('audhint')?.remove()}}
