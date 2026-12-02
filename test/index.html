@@ -2441,7 +2441,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796245462';
+const BUILDV='1796245984';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -2462,8 +2462,8 @@ function fadeAudio(a,to,ms,done){if(!a)return;clearInterval(a._f);const from=a.v
 function music(name,o={}){
   clearTimeout(BGM.ht);if(BGM.cur==='mus-wild'&&name!=='mus-wild'&&Date.now()<(BGM.holdTo||0)){BGM.ht=setTimeout(()=>music(name,o),BGM.holdTo-Date.now());return} // round 96: the wild-questions sound plays 3 s longer before the round's music
   if(name&&BGM.cur===name){if(BGM.a&&BGM.a.paused&&!BGM.a.ended)BGM.a.play().catch(()=>{});if(BGM.a&&o.vol!=null)fadeAudio(BGM.a,o.vol,700);return}
-  const old=BGM.a;if(old)fadeAudio(old,0,old.loop?900:3500,()=>{old.pause();if(BGM.a!==old)audioFree(old)});BGM.cur=name||null;BGM.list=o.list||null;BGM.a=null;clearTimeout(BGM.t);if(!name)return;
-  BGM.t=setTimeout(()=>{if(BGM.cur!==name)return;const a=(BGM.pre&&BGM.pre[name])||audioNew(name+(MUS_OGG.has(name)?'.ogg':'.mp3')+'?v='+BUILDV);if(BGM.pre)delete BGM.pre[name];a.currentTime=0;a.loop=o.loop!==false;a.volume=0;BGM.a=a;a.play().catch(()=>{BGM.blocked=a});fadeAudio(a,o.vol??.35,o.fade??1200);
+  const old=BGM.a;if(old&&BGM.cur)(BGM.pos=BGM.pos||{})[BGM.cur]=old.currentTime;if(old)fadeAudio(old,0,old.loop?900:3500,()=>{old.pause();if(BGM.a!==old)audioFree(old)});BGM.cur=name||null;BGM.list=o.list||null;BGM.a=null;clearTimeout(BGM.t);if(!name)return;
+  BGM.t=setTimeout(()=>{if(BGM.cur!==name)return;const a=(BGM.pre&&BGM.pre[name])||audioNew(name+(MUS_OGG.has(name)?'.ogg':'.mp3')+'?v='+BUILDV);if(BGM.pre)delete BGM.pre[name];{const at=o.resume&&BGM.pos?.[name]||0;a.currentTime=at;if(at&&a.readyState<1)a.addEventListener('loadedmetadata',()=>{try{a.currentTime=at}catch(e){}},{once:true})}a.loop=o.loop!==false;a.volume=0;BGM.a=a;a.play().catch(()=>{BGM.blocked=a});fadeAudio(a,o.vol??.35,o.fade??1200);
     if(o.then||o.onend)a.onended=()=>{if(BGM.a===a){BGM.cur=null;o.onend?o.onend():music(o.then,{vol:o.vol})}}},o.delay||0)}
 // questionnaire rounds: each opens on its own track; when a track ends the next one starts
 const ROUND_MUS=['mus-route29','mus-natpark','mus-cycling','mus-surfing','mus-azalea','mus-lab','mus-newbark'];
@@ -4052,6 +4052,8 @@ function slideMusic(id){
   if(/^k-/.test(id))return music('mus-friends',{vol:.28});
   if(id==='h-divider')return music('mus-evolution',{loop:false,vol:.3});
   if(MEM[id])return id==='c-memory'?music('mus-fr-gamecorner',{vol:.2}):music('mus-ecruteak',{vol:.18});
+  // round 129d: the stats game has its own track (FireRed's Pokémon Jump) that goes on where it stopped, round after round
+  if(/^pq-st/.test(id))return music('mus-fr-jump',{vol:.18,resume:true});
   if(PQ[id]||PQ_ROUND(id))return music('mus-route101',{vol:.18});
   if(id==='x-finale')return music('mus-enter-hall',{vol:.35});
   if(id==='closing')return music('mus-ending',{vol:.35});
