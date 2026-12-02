@@ -1928,7 +1928,7 @@ body:has(.intronudge) #introfab{display:none}
 .scbar1 .scnew{animation:scbadge .7s ease-out}
 @keyframes scbadge{0%{transform:scale(2.4)}60%{transform:scale(.9)}}
 .twtrn{position:absolute;width:0;height:0}.twlw{position:absolute;left:0;top:0;width:0;height:0;transition:opacity .3s}.twlw.in,.twlw.gone{opacity:0}.twlw .lkq b{color:#F2C94C}.twlw .lki{height:auto;margin:-4px 0 -2px}.twlw .lws{display:block;image-rendering:pixelated;background-repeat:no-repeat;margin:0 auto}.twlw .lwbang{top:-64px;scale:1.8;transform-origin:0 100%}
-/* round 133: everyone's own water Pokémon (twSurfP) */.twsm{position:absolute;left:0;top:0;pointer-events:none;transition:opacity .6s}.twsm.tw-out{opacity:0}.twsm .lkq{transform:translate(-50%,-75%)}.twsmi{display:block;width:64px;height:64px;background:url(img/surf-mons.png) 0 0/128px 1152px no-repeat;image-rendering:pixelated;animation:lwpop .3s cubic-bezier(.3,1.8,.5,1)}.twp.surf .lks{height:50px!important}
+/* round 133: everyone's own water Pokémon (twSurfP) */.twsm{position:absolute;left:0;top:0;pointer-events:none;transition:opacity .6s}.twsm.tw-out{opacity:0}.twsm .lkq{transform:translate(-50%,-75%)}.twsmi{display:block;width:64px;height:64px;background:url(img/surf-mons.png) 0 0/128px 4608px no-repeat;image-rendering:pixelated;animation:lwpop .3s cubic-bezier(.3,1.8,.5,1)}.twp.surf .lks{height:50px!important}
 /* round 87: Bill's ball, Vaporeon in the water and the ride north (lwSurf) */.twlw.lwball{transition:transform .42s cubic-bezier(.2,.9,.4,1)}.lwball .lkq i{display:block;width:28px;height:28px;background:url(img/it-poke-ball.webp) center/contain no-repeat;image-rendering:pixelated;animation:lwspin .42s linear}@keyframes lwspin{to{rotate:360deg}}.twlw .lwv{display:block;width:72px;height:72px;background-size:432px 72px;background-repeat:no-repeat;image-rendering:pixelated;margin:0 auto}.lwmon .lwv{animation:lwpop .3s cubic-bezier(.3,1.8,.5,1)}@keyframes lwpop{from{scale:.2;filter:brightness(4)}}.twlw.surf .lws{height:52px!important}.twlw.surf .lwv{margin-top:-50px;position:relative}.twtrn .lkq b{color:#F2C94C}.twtrn img{position:absolute;left:0;bottom:0;transform:translateX(-50%);image-rendering:pixelated;max-width:none;filter:drop-shadow(0 0 6px rgba(242,201,76,.9))}.twtrn b{position:absolute;left:0;bottom:calc(100% + 0px);transform:translate(-50%,-100%);margin-top:-8px;white-space:nowrap;font-size:20px;color:#F2C94C;text-shadow:0 2px 0 #161A2E,0 0 6px #161A2E}
 .trmeet{position:absolute;top:70px;bottom:90px;width:780px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;z-index:60;pointer-events:none;animation:trmin .6s ease-out}.trmeet.r{right:40px}.trmeet.l{left:40px}@keyframes trmin{from{opacity:0;transform:translateY(30px)}}
 .trmeet .trbub{order:1;position:relative;background:#F6F1E7;color:#22263A;border-radius:24px;padding:22px 26px;box-shadow:0 8px 0 rgba(0,0,0,.35);width:100%;box-sizing:border-box;text-align:center}.trmeet .trbub::after{content:'';position:absolute;left:50%;bottom:-22px;border:14px solid transparent;border-top:22px solid #F6F1E7;transform:translateX(-50%)}
@@ -2442,7 +2442,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796249127';
+const BUILDV='1796249500';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -4853,18 +4853,31 @@ function lwLead(who,goal){const tw=S.tw,T=TOWN[tw.town],D=lwDoor(T);if(!D)return
   lwWalk(L,path,3.6*TW_AK,125/TW_AK,()=>{if(surf&&lwAlive(L))return lwSurf(L,surf);L.el.classList.add('gone');setTimeout(()=>L.el.remove(),500)})}
 // round 133 (Eyal): no third trainer = no Mansion: everyone follows Bill to the pier's tip, throws a ball, a water Pokémon comes out
 // (one each, from img/surf-mons.png: 18 back views cut by app/surf_build.py) and they ride north off the map behind him.
-const SURF_N=18;
+const SURF_N=18,SURF_DEX=[7,8,9,55,62,73,80,86,87,117,119,121,131,158,160,171,184,195];
 function twSurfP(p,P,i){const tw=S.tw,on=$('#twon'),el=$('#twp-'+p.id);P.done=true;P.to=null;tw.order.push(p.id);if(!on||!el)return;
-  // each fans out to a lane of their own as they swim (0, +1.6, -1.6, +3.2…), so the names don't pile up
-  const lane=(i%2?-1:1)*Math.ceil(i/2)*1.6,c=tw.c,seed=[...String(ROOM.code||'')].reduce((a,ch)=>a+ch.charCodeAt(0),0),m=(i*7+seed)%SURF_N,x=P.x,y0=P.y,ym=y0-1.4,end=performance.now()+4200;tw.holdP=Math.max(tw.holdP||0,end);
-  const px=(xx,yy)=>`translate(${Math.round((xx+.5)*c)}px,${Math.round((yy+TW_FEET)*c)}px)`,sp=el.querySelector('.lks'),n=twAv(p);if(sp){sp.style.backgroundPosition=owPos(n,'u',0);sp.dataset.s='surf'}
-  on.insertAdjacentHTML('beforeend',`<div class="twsm" id="twsm-${p.id}" style="transform:${px(x,ym)};z-index:${Math.round(ym*10)+5}"><div class="lkq"><span class="lki"><i class="twsmi" style="background-position:0 ${-m*64}px"></i></span></div></div>`);
-  const M=$('#twsm-'+p.id),fr=f=>{const e=M?.querySelector('.twsmi');if(e)e.style.backgroundPosition=`${-f*64}px ${-m*64}px`};if(i<4)sfx('sfx-ball-poof',.35);
-  let t0=performance.now()+420;const hop=t=>{if(S.tw!==tw||!el.isConnected)return;const k=Math.max(0,Math.min(1,(t-t0)/340));if(k>0)el.classList.add('surf');const yy=y0+(ym-.25-y0)*k;
-      el.style.transform=px(x,yy)+` translateY(${(-Math.sin(Math.PI*k)*.5*c).toFixed(1)}px)`;el.style.zIndex=Math.round(ym*10)+6;if(k<1)return requestAnimationFrame(hop);if(i<4)sfx('sfx-jump',.35);t0=performance.now();requestAnimationFrame(ride)},
-    ride=t=>{if(S.tw!==tw||!el.isConnected){M?.remove();return}const yy=ym-(t-t0)/1000*5.5,xx=x+lane*Math.min(1,(t-t0)/800);el.style.transform=px(xx,yy-.25);if(M){M.style.transform=px(xx,yy);M.style.zIndex=Math.max(5,Math.round(yy*10)+5)}el.style.zIndex=Math.max(6,Math.round(yy*10)+6);fr(Math.floor(t/220)%2);
-      if(yy>-3)return requestAnimationFrame(ride);el.classList.add('tw-out');M?.classList.add('tw-out');setTimeout(()=>{el.remove();M?.remove()},650)};
-  requestAnimationFrame(hop)}
+  // round 133b (Eyal): each player turns side-on and throws; their Pokémon comes out in the water beside the pier facing them (its side view),
+  // turns to us for a moment (the first four play its cry), turns its back, the player hops on and they swim north to a lane of their own
+  const T=TOWN[tw.town]||{},x=P.x,y0=P.y,lane=(i%2?-1:1)*Math.ceil(i/2)*1.6,c=tw.c,seed=[...String(ROOM.code||'')].reduce((a,ch)=>a+ch.charCodeAt(0),0),m=(i*7+seed)%SURF_N;
+  const wr=!twWalk(T,Math.round(x)+1,Math.round(y0)),wl=!twWalk(T,Math.round(x)-1,Math.round(y0)),side=wr&&wl?(lane<0?-1:1):wr?1:-1;
+  // one after another (0.65 s apart, so the cries don't overlap), each further out into the water than the last on that side
+  const sk=Math.floor(i/2)%3,xm=x+side*(1.3+sk*.9),ym=y0-.45-sk*.7,T0=performance.now()+i*650;tw.holdP=Math.max(tw.holdP||0,T0+6600);
+  const px=(xx,yy)=>`translate(${Math.round((xx+.5)*c)}px,${Math.round((yy+TW_FEET)*c)}px)`,sp=el.querySelector('.lks'),n=twAv(p);
+  const face=d=>{if(sp){sp.style.backgroundPosition=owPos(n,d,0);sp.dataset.s='surf'}};face(side>0?'r':'l');
+  let M=null,E=null,R=-1,cried=0,hopped=0;
+  const row=(r,f)=>{if(!E)return;E.style.backgroundPosition=`${-f*64}px ${-(m*4+r)*64}px`;if(r!==R){R=r;E.style.transform=r===2&&side<0?'scaleX(-1)':''}};
+  const tick=now=>{if(S.tw!==tw||!el.isConnected){M?.remove();return}const t=now-T0,f=Math.floor(now/260)%2;if(t<0)return requestAnimationFrame(tick);
+    if(t>=300&&!M){on.insertAdjacentHTML('beforeend',`<div class="twsm" id="twsm-${p.id}" style="transform:${px(xm,ym)};z-index:${Math.round(ym*10)+5}"><div class="lkq"><span class="lki"><i class="twsmi"></i></span></div></div>`);
+      M=$('#twsm-'+p.id);E=M?.querySelector('.twsmi');if(i<4)sfx('sfx-ball-poof',.35)}
+    if(t<300)return requestAnimationFrame(tick);
+    if(t<1400){row(2,f);return requestAnimationFrame(tick)}
+    if(t<2400){row(1,f);if(!cried){cried=1;if(i<4)cmtCry(SURF_DEX[m],.5)}const k=Math.min(1,(t-1400)/380);if(M)M.style.transform=px(xm,ym)+` translateY(${(-Math.sin(Math.PI*k)*.35*c).toFixed(1)}px)`;return requestAnimationFrame(tick)}
+    if(M)M.style.transform=px(xm,ym);
+    if(t<2600){row(0,0);return requestAnimationFrame(tick)}
+    if(t<2940){const k=(t-2600)/340;if(k>.15)el.classList.add('surf');el.style.transform=px(x+(xm-x)*k,y0+(ym-.25-y0)*k)+` translateY(${(-Math.sin(Math.PI*k)*.5*c).toFixed(1)}px)`;el.style.zIndex=Math.round(ym*10)+6;row(0,0);return requestAnimationFrame(tick)}
+    if(!hopped){hopped=1;face('u');if(i<4)sfx('sfx-jump',.35)}
+    const r=t-2940,yy=ym-r/1000*5.5,xx=xm+(x+lane-xm)*Math.min(1,r/800);el.style.transform=px(xx,yy-.25);if(M){M.style.transform=px(xx,yy);M.style.zIndex=Math.max(5,Math.round(yy*10)+5)}el.style.zIndex=Math.max(6,Math.round(yy*10)+6);row(0,f);
+    if(yy>-3)return requestAnimationFrame(tick);el.classList.add('tw-out');M?.classList.add('tw-out');setTimeout(()=>{el.remove();M?.remove()},650)};
+  requestAnimationFrame(tick)}
 // round 87 (Eyal): Bill doesn't vanish at the end of Cinnabar's pier: he faces the sea, throws a Poké Ball, Vaporeon comes out in the water
 // with its cry, he hops on its back and they surf north off the map. The leg waits for it (tw.hold) before the next town.
 const TW_SURF={'w-mansion':{who:'bill',mon:'vaporeon',cry:134}};
