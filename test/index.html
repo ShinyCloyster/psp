@@ -2430,7 +2430,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796128669';
+const BUILDV='1796230403';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -5478,7 +5478,7 @@ function mnShot(cls,from,to,ms,cb){const inn=$('#mnin');if(!inn)return;const s=d
 function mnFrames(k,row,fr,ms,cb){const el=mnEl(k);if(!el)return;clearInterval(el._w);let i=0;const sp=el.querySelector('.lks'),g=()=>{if(!el.isConnected)return;if(i>=fr.length){cb&&cb();return}sp.style.backgroundPosition=mnPos(k,row,fr[i++]);setTimeout(g,ms)};g()}
 function mnFlash(at){const inn=$('#mnin');if(!inn)return;const f=document.createElement('i');f.className='mnpoof';f.style.left=at[0]*MN_Z+'px';f.style.top=(at[1]-14)*MN_Z+'px';inn.appendChild(f);setTimeout(()=>f.remove(),600)}
 function mnSpark(at){const inn=$('#mnin');if(!inn)return;for(let i=0;i<8;i++){const s=document.createElement('i');s.className='mnspk';s.textContent='✦';s.style.left=at[0]*MN_Z+'px';s.style.top=(at[1]-22)*MN_Z+'px';const a=i/8*Math.PI*2;s.style.setProperty('--dx',Math.cos(a)*70+'px');s.style.setProperty('--dy',Math.sin(a)*50+'px');inn.appendChild(s);setTimeout(()=>s.remove(),900)}}
-function mnApply(b,anim){const C=S.sc,cf=SC[C.id],B=scBeats(C.id),L=cf.lines();++C.run;clearInterval(S.scT);C.typing=C.fly=0;const st=$('#scst');if(!st)return;
+function mnApply(b,anim){const C=S.sc,cf=SC[C.id],B=scBeats(C.id),L=cf.lines();++C.run;clearInterval(S.scT);C.typing=C.fly=0;const st=$('#scst');if(!st)return;$('#mnblink')?.classList.remove('on');/* round 127: see rkApply */
   const k=b,stepIn=!!anim,M=S.mn,run=C.run,live=()=>S.sc?.run===run&&cur()?.id==='s-moon',K=MN_K;st.dataset.k=k;
   // who speaks ('sys' = the game's own line: no name, no sprite)
   {const who=L[b][3],w=MN_WHO[who],nm=st.querySelector('.scname'),lc=$('#sclect');st.classList.toggle('mnsys',who==='sys');if(w){if(nm)nm.textContent=ll(...w[0]);if(lc&&!lc.src.endsWith(w[1])){lc.src=w[1];lc.classList.remove('rise');void lc.offsetWidth;lc.classList.add('rise')}}}
@@ -5664,7 +5664,7 @@ function epGo(d){const C=S.sc,L=CP_L(),b=C.b,o=L[b]?.[4];if(d<=0)return false;
   if((o==='lol'||o==='aww')&&!S.cp.rev[L[b][0]]){S.cp.rev[L[b][0]]=1;if(o==='lol')cpLaugh();else sfx('sfx-aww',.8);cpReveal(b,true);const run=C.run;C.fly=1;
     S.cpGoT=setTimeout(()=>{if(S.sc?.run!==run||cur()?.id!=='ep-2')return;C.fly=0;scGo(1)},1250);return true}
   return false}
-function epApply(b,anim){const C=S.sc,B=scBeats(C.id),L=CP_L();++C.run;clearInterval(S.scT);clearTimeout(S.cpAT);clearTimeout(S.cpGoT);C.typing=C.fly=0;const st=$('#scst');if(!st)return;
+function epApply(b,anim){const C=S.sc,B=scBeats(C.id),L=CP_L();++C.run;clearInterval(S.scT);clearTimeout(S.cpAT);clearTimeout(S.cpGoT);C.typing=C.fly=0;const st=$('#scst');if(!st)return;clearTimeout(S.cpSwT);$('#mnblink')?.classList.remove('on');/* round 127: see rkApply */
   const key=L[b][0],sec=cpSec(b),who=L[b][3],stepIn=!!anim,run=C.run,live=()=>S.sc?.run===run&&cur()?.id==='ep-2';st.dataset.k=key;
   // who speaks: Eyal, a friend (their sprite, their name; a friend's line is a thought), or nobody
   {const nm=st.querySelector('.scname'),lc=$('#sclect'),w=CP_WHO[who],src=who==='eyal'?'img/av-f-eyal.webp':w?.[1];st.classList.toggle('mnsys',who==='sys');st.classList.toggle('cpthink',!!w&&sec==='q');
@@ -5677,7 +5677,7 @@ function epApply(b,anim){const C=S.sc,B=scBeats(C.id),L=CP_L();++C.run;clearInte
     if(pz){ov.className='on';ov.innerHTML='<b>▌▌ PAUSE</b><i></i>'}else if(was&&stepIn){ov.className='play';ov.innerHTML='<b>▶ PLAY</b>';S.cpPzT=setTimeout(()=>{if(ov.className==='play')ov.className=''},900)}else ov.className=''}}
   const w=cpWorld(b),from=S.mn.world,swap=stepIn&&from&&from!==w;
   const paint=()=>{cpSetWorld(w);cpStage(b,stepIn?b:-1,run,swap?from:'')};
-  if(swap&&key!=='m0'){const bl=$('#mnblink');bl.classList.add('on');C.fly=1;setTimeout(()=>{if(!live())return;paint();bl.classList.remove('on');C.fly=0},380)}else paint();
+  if(swap&&key!=='m0'){const bl=$('#mnblink');bl.classList.add('on');C.fly=1;S.cpSwT=setTimeout(()=>{if(!live())return;paint();bl.classList.remove('on');C.fly=0},380)}else paint();
   cpPanel(b,stepIn);cpCastPub();
   if(stepIn&&key==='m0')sfx('sfx-tink',.4);
   scType(B[b].t,anim);
@@ -6235,6 +6235,7 @@ function rkBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),bar=scSec(cf.bar)?.que
   S.mn.world=''}
 // the stage at beat b; anim = stepping into it
 function rkApply(b,anim){const C=S.sc,B=scBeats(C.id),L=RK_L();++C.run;clearInterval(S.scT);clearTimeout(S.rkAT);C.typing=C.fly=0;const st=$('#scst');if(!st)return;
+  /* round 127: a click during the place change re-applies the beat without animation; the old timer then bailed out and left the black blink on (black stage, Jessie talking) */clearTimeout(S.rkSwT);$('#mnblink')?.classList.remove('on');
   const key=L[b][0],sec=key[0],opt=L[b][4]||'',who=L[b][3],stepIn=!!anim,run=C.run,M=S.rk;st.dataset.k=key;
   {const w=RK_WHO[who],nm=st.querySelector('.scname'),lc=$('#sclect'),gf=$('#scgif');st.classList.toggle('mnsys',who==='sys');if(gf){const g=w?.[2]||'';st.classList.toggle('rkgifon',!!g);if(g&&!gf.src.endsWith(g))gf.src=g}if(w){if(nm)nm.textContent=ll(...w[0]);if(lc&&!lc.src.endsWith(w[1])){lc.src=w[1];lc.classList.remove('rise');void lc.offsetWidth;lc.classList.add('rise')}}}
   // the world and its colour
@@ -6243,7 +6244,7 @@ function rkApply(b,anim){const C=S.sc,B=scBeats(C.id),L=RK_L();++C.run;clearInte
   const paint=()=>{map.classList.remove('tg','tb','tp');if(tint)map.classList.add(tint);const wasFull=map.classList.contains('full');map.classList.toggle('full',!!tint&&full);
     if(stepIn&&tint&&full&&!wasFull){const f=$('#mnflash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');sfx('sfx-shooting-star',.45)}
     map.classList.toggle('rkend',key==='e4');rkDark(b,stepIn,run);rkStage(b,stepIn?b:-1,run)};
-  if(swap){const bl=$('#mnblink');bl.classList.add('on');sfx(tint?'sfx-teleport':'sfx-door',.45);C.fly=1;setTimeout(()=>{if(S.sc?.run!==run)return;rkSetWorld(w);paint();bl.classList.remove('on');C.fly=0},420)}
+  if(swap){const bl=$('#mnblink');bl.classList.add('on');sfx(tint?'sfx-teleport':'sfx-door',.45);C.fly=1;S.rkSwT=setTimeout(()=>{if(S.sc?.run!==run)return;rkSetWorld(w);paint();bl.classList.remove('on');C.fly=0},420)}
   else{rkSetWorld(w);paint()}
   // music: Team Rocket's theme from their entrance to the end of each scene; each place its own
   if(stepIn){if(key==='a4'||key==='b4'||key==='d4'){BGM.cur=null;music('mus-rocket',{vol:.6,fade:40,loop:false});setTimeout(()=>musPre('mus-rocket'),3000);if(key==='d4')setTimeout(()=>{if(BGM.cur==='mus-rocket'&&BGM.a){BGM.a.pause();BGM.cur=null;BGM.a=null}},2300)}
@@ -6895,6 +6896,10 @@ Object.assign(MN_SPR,{turo:['img/lw-turo.png',21,32,3,4,2,[1,0,2,0]],ash:['img/o
 // one height on this map (a player's ow sprite ×1.375 is the yardstick)
 const MG_SC={p:1.375,oak:1.05,eyal:1.15,turo:1.15,bill:1.1,ash:1.375,brock:1.375,gary:1.375,joy:1.375,jenny:1.375,durk:1.3,marx:1.3,jessie:1.15,james:1.15,meowth:.72,elsa:1.42,kat:1.48,bey:1.5,mew:1.1};
 Object.keys(CP_FILE).forEach(k=>MG_SC['cp'+k]=.86);
+/* round 127: 'oakx' = the real Prof. Oak (his own sheet, his own big sprite and name, never recast); the role 'oak' (professor 2) walks in the parade only when recast */
+MN_SPR.oakx=['img/ow-oak.png',24,24,3,4,3];MG_SC.oakx=1.05;
+const mgCast=()=>prSet('oak')?[['eyal','oak','turo','bill'],...MG_CAST.slice(1)]:MG_CAST;
+const MG_OAK=['⁣פרופ׳ אוק⁣','⁣PROF. OAK⁣'];
 SC['mw-gate']={mg:1,part:4,before:'x-finale',name:['',''],label:['מיו בשער הליגה','Mew at the League\'s gate'],
   lines:s=>{s=s||subjectName();return [['gate','','','sys'],['sky','','','sys'],['wild','מיו פראי הופיע!','WILD MEW APPEARED!','sys'],['q','יש לו שאלה בשבילכם…','HE HAS A QUESTION FOR YOU…','sys'],['battle','','','sys'],['step','','','sys'],
     ['thanks','תודה לכם, חברים שלי, שעברתם איתי את המסע הזה. מיו אמר לי שהפוקימון שלי נמצא ממש כאן בפנים. בואו ניכנס ונגלה ביחד מי הוא.','Thank you, my friends, for going on this journey with me. Mew told me my Pokémon is right in here. Let\'s go in and find out together who it is.','sj'],
@@ -6911,7 +6916,7 @@ function mgSlotOf(id){const M=S.mgSlots||(S.mgSlots={});if(M[id]!=null)return M[
   if(id===sj&&!used.has(0)){M[id]=0;return 0}let i=has?1:0;while(used.has(i))i++;M[id]=i;return i}
 function mgSlots(){const out={},used=new Set();twPpl().forEach(p=>{const i=mgSlotOf(p.id);out[p.id]=i;used.add(i)});return out}
 function mgCastSlots(){const ps=new Set(Object.values(mgSlots()).map(i=>(MG_SLOT[i]||[]).join(','))),free=MG_CAST_AT.filter(t=>!ps.has(t.join(','))),out={};let j=0;
-  MG_CAST.flat().forEach(k=>{out[k]=free[j]||[11,18+j*.4];j++});return out}
+  mgCast().flat().forEach(k=>{out[k]=free[j]||[11,18+j*.4];j++});return out}
 function mgLayer(tw){let L=$('#mnin');if(L&&L.closest('#tw'))return L;const host=$('#tw');if(!host)return null;
   host.insertAdjacentHTML('beforeend',`<div class="lsin mgin" id="mnin" style="transform:scale(${(tw.c/(MG_U*MN_Z)).toFixed(4)})"></div>`);return $('#mnin')}
 function mgLine(id,P){const tw=S.tw,T=TOWN[tw.town],L=mgLayer(tw);if(!L)return;const p=person(id),k='p:'+id;S.mnN=S.mnN||{};S.mnN[k]=twAv(p||{id});
@@ -6929,7 +6934,7 @@ function mgBuild(){const cv=$('#cv'),T=TOWN.indigo,k=Math.min(1920/T.w,1080/T.h)
     <div class="mgbt" id="mgbt"><div class="mgbg"></div><i class="mgplat foe"></i><img class="mgmon" src="img/s151.webp" alt=""><div class="mghp"><b>${ll('מיו','MEW')}</b><span>Lv.151</span><i><em></em></i></div>
       <i class="mgplat me"></i><div class="mgrow" id="mgrow"></div><div class="mgbbox"><p id="mgbq"></p><b id="mgbn" dir="ltr"></b></div></div></div>`;
   const L=$('#mnin'),pl=twPpl();S.mnN=S.mnN||{};pl.forEach(p=>S.mnN['p:'+p.id]=twAv(p));S.mnN['p:misty']=42;
-  L.innerHTML=['oak','mew',...MG_CAST.flat()].map(k=>mgActorHTML(k)).join('')+pl.map(p=>mgActorHTML('p:'+p.id,p.name)).join('')}
+  L.innerHTML=['oakx','mew',...mgCast().flat()].map(k=>mgActorHTML(k)).join('')+pl.map(p=>mgActorHTML('p:'+p.id,p.name)).join('')}
 function mgCam(on,anim,low){const cam=$('#mgcam'),M=S.mg;if(!cam||!M)return;const Z=2.3,px=M.oy*0+M.ox+11.5*M.c,py=M.oy+(low?11.6:9.4)*M.c;
   cam.style.transition=anim?`transform ${anim===2?1.6:3.4}s cubic-bezier(.45,.05,.3,1)`:'none';cam.style.transform=on?`translate(${(960-Z*px).toFixed(1)}px,${(470-Z*py).toFixed(1)}px) scale(${Z})`:'none'}
 function mgMewGo(v){const m=S.state?.mew;if(v===1){if(m?.status==='ready'){if(m.go!==1)setState({mew:{...m,go:1}})}else if(m?.status!=='working'&&!S.mewBusy)buildMew()}
@@ -6946,9 +6951,9 @@ function mgWho(b){return SC['mw-gate'].lines()[b]?.[3]||'sys'}
 function mgApply(b,anim){const C=S.sc,B=scBeats(C.id);++C.run;clearInterval(S.scT);C.typing=C.fly=0;const st=$('#scst');if(!st)return;const M=S.mg;M.run=C.run;M.allIn=0;
   st.dataset.k=b;const t=B[b].t,w=mgWho(b),box=$('#mgbox'),lect=$('#sclect');
   box.classList.toggle('off',!t);box.classList.toggle('sys',w==='sys');box.classList.toggle('pix',EN);
-  const sjP=roster().find(p=>p.role==='self'),big=w==='oak'?'img/tr-oak.webp':w==='sj'?(roomAv(sjP,'f')||defSprite(sjP)):'';
+  const sjP=roster().find(p=>p.role==='self'),big=w==='oak'?'img/tr-oak.webp#real':w==='sj'?(roomAv(sjP,'f')||defSprite(sjP)):'';
   lect.style.display=t&&big?'':'none';if(big)lect.src=big;box.classList.toggle('lect',!!(t&&big));
-  $('#mgname').textContent=w==='oak'?ll('פרופ׳ אוק','PROF. OAK'):w==='sj'?subjectName():'';$('#mgname').style.display=w==='sys'?'none':'';
+  $('#mgname').textContent=w==='oak'?ll(...MG_OAK):w==='sj'?subjectName():'';$('#mgname').style.display=w==='sys'?'none':'';
   if(t)scType(t,anim);else{$('#sctx').textContent='';st.classList.remove('talk')}
   mgStage(b,anim?b:-1)}
 function mgStage(b,into){const K=MG_K,M=S.mg,run=M.run,live=()=>S.mg?.run===run&&cur()?.id==='mw-gate'&&S.sc?.b===b,st=$('#scst');
@@ -6960,8 +6965,8 @@ function mgStage(b,into){const K=MG_K,M=S.mg,run=M.run,live=()=>S.mg?.run===run&
   const face=(id)=>id===sj?(b<K.thanks?'u':'d'):(b>=K.wait&&b<K.in?'d':'u');
   const at=id=>{const t=MG_SLOT[sl[id]]||[11,12];return id===sj&&b>=K.step?[t[0],t[1]-1]:t};
   pl.forEach(p=>mnPut('p:'+p.id,gone?null:mgFeet(...at(p.id)),face(p.id)));
-  const oakAt=[12,9];mnPut('oak',b>=K.wait&&!gone&&!(into===K.wait)?mgFeet(...oakAt):null,'d');
-  MG_CAST.flat().forEach(k=>mnPut(k,b>=K.parade&&!gone&&into!==K.parade?mgFeet(...CS[k]):null,'u'));
+  const oakAt=[12,9];mnPut('oakx',b>=K.wait&&!gone&&!(into===K.wait)?mgFeet(...oakAt):null,'d');
+  mgCast().flat().forEach(k=>mnPut(k,b>=K.parade&&!gone&&into!==K.parade?mgFeet(...CS[k]):null,'u'));
   mnPut('mew',b>=K.sky&&(b<K.step||into===K.step)&&into!==K.sky?mgFeet(...MG_MEW):null,'d');
   // the battle screen
   const bt=$('#mgbt');bt.classList.toggle('on',b===K.battle&&into!==K.battle);if(b!==K.battle){const r=$('#mgrow');if(r)r.dataset.k=''}
@@ -6978,8 +6983,8 @@ function mgStage(b,into){const K=MG_K,M=S.mg,run=M.run,live=()=>S.mg?.run===run&
     later(1100,()=>cmtCry(151,.55));later(2300,()=>{st.classList.remove('glow');sfx('sfx-teleport',.4);mnWalk('mew',[mgFeet(...MG_MEW),mgFeet(MG_MEW[0]+1,-6)],'d',170,()=>mnPut('mew',null))});next(4600)}
   else if(b===K.wait){if(hasSj)mnSay('p:'+sj,'!','bang');sfx('sfx-excl',.6);
     pl.forEach((p,i)=>{if(p.id!==sj){mnPut('p:'+p.id,mgFeet(...at(p.id)),'u');later(500+i*90,()=>mnPut('p:'+p.id,mgFeet(...at(p.id)),'d'))}});
-    later(2300,()=>{if(hasSj)mnSay('p:'+sj,'');mnWalk('oak',[mgFeet(12.5,21),mgFeet(12.5,9.6),mgFeet(...oakAt)],'d',105,()=>{if(live())next(700)})})}
-  else if(b===K.parade){let t=200;MG_CAST.forEach((g,gi)=>{later(t,()=>sfx(gi%2?'sfx-tink':'sfx-ball-poof',.4));
+    later(2300,()=>{if(hasSj)mnSay('p:'+sj,'');mnWalk('oakx',[mgFeet(12.5,21),mgFeet(12.5,9.6),mgFeet(...oakAt)],'d',105,()=>{if(live())next(700)})})}
+  else if(b===K.parade){let t=200;mgCast().forEach((g,gi)=>{later(t,()=>sfx(gi%2?'sfx-tink':'sfx-ball-poof',.4));
       g.forEach((k,i)=>{const to=CS[k],x0=Math.max(10,Math.min(12,to[0]));later(t+i*260,()=>mnWalk(k,[mgFeet(x0,21+i*.3),mgFeet(x0,to[1]),mgFeet(...to)],'u',150))});t+=g.length*260+700});
     later(t+1600,()=>sfx('sfx-cheer',.35));next(t+2600)}
   else if(b===K.in){mgEnterAll(live,later)}}
@@ -6988,7 +6993,7 @@ const B_len=b=>(scBeats('mw-gate')[b]?.t||'').length;
 function mgFlash(cb){document.getElementById('scsw')?.remove();const o=document.createElement('div');o.id='scsw';o.innerHTML='<i></i><i></i><i></i><i></i><i></i><i></i>';document.body.appendChild(o);sfx('sfx-excl',.4);setTimeout(cb,1250);setTimeout(()=>o.remove(),1900)}
 // everyone walks in through the door (front rows first), the door, the empty plaza, a tiny Mew, then the Hall of Fame
 function mgEnterAll(live,later){const sl=mgSlots(),sj=subjId(),pl=twPpl(),CS=mgCastSlots(),door=[11,7];
-  const who=[...pl.map(p=>['p:'+p.id,(()=>{const t=MG_SLOT[sl[p.id]]||[11,12];return p.id===sj?[t[0],t[1]-1]:t})()]),['oak',[12,9]],...MG_CAST.flat().map(k=>[k,CS[k]])].sort((a,b)=>a[1][1]-b[1][1]||Math.abs(a[1][0]-11)-Math.abs(b[1][0]-11));
+  const who=[...pl.map(p=>['p:'+p.id,(()=>{const t=MG_SLOT[sl[p.id]]||[11,12];return p.id===sj?[t[0],t[1]-1]:t})()]),['oakx',[12,9]],...mgCast().flat().map(k=>[k,CS[k]])].sort((a,b)=>a[1][1]-b[1][1]||Math.abs(a[1][0]-11)-Math.abs(b[1][0]-11));
   who.forEach(([k,t])=>mnPut(k,mgFeet(...t),'u'));
   who.forEach(([k,t],i)=>later(300+i*150,()=>mnWalk(k,[mgFeet(...t),mgFeet(t[0],Math.min(t[1],8.6)),mgFeet(t[0],8.6),mgFeet(...door)],'u',150,()=>{const e=mnEl(k);if(e)e.classList.add('mggone')})));
   const end=300+who.length*150+1700;later(end,()=>{sfx('sfx-door',.6);const cv=$('#cv');cv?.insertAdjacentHTML('beforeend','<i class="twblink twleague"></i>');setTimeout(()=>$('.twblink')?.remove(),1100)});
