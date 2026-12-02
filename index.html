@@ -2441,7 +2441,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796246086';
+const BUILDV='1796246512';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -8224,7 +8224,18 @@ function castLoad(){if(CAST)return Promise.resolve(CAST);return CAST_P||(CAST_P=
 const CAST_FR={bug:'bug-hiccup',dark:'dark-catwoman',dragon:'dragon-simba',electric:'electric-genie',fairy:'fairy-leia',fighting:'fighting-mulan',fire:'fire-freddie',flying:'flying-moana',ghost:'ghost-snape',
  grass:'grass-hagrid',ground:'ground-gimli',ice:'ice-elsa',normal:'normal-samwise',poison:'poison-house',psychic:'psychic-luna',rock:'rock-carl',steel:'steel-monica',water:'water-obiwan'};
 const castRow=(id,dim)=>CAST?.rows.find(r=>r[0]===id&&r[1]===dim);
-function castSeats(){if(!CAST||ROOM.legacy)return null;return S.assets?.cast?.seats||CAST.def}
+function castSeats(){if(!CAST||ROOM.legacy)return null;const c=S.assets?.cast;return jyCast(c?.seats||CAST.def,c?.worlds)}
+// round 129e: Joey is the warm-up of the stats game in EVERY room (op-4's cabinet scene leads into it): the low pole of Sp. Atk (spa-, the
+// first stats round). A room cast earlier keeps its saved seats; this only moves Joey there. His old seat gets the one he replaced if they
+// can sit in it, else the best free character of the room's worlds for that seat (a world under 6 cards first). Not if Friends is out.
+function jyCast(seats,worlds){if(!seats||!CAST.chars.joey||seats['spa-']?.[0]==='joey')return seats;const W=worlds||CAST.worlds.map(w=>w[0]);if(!W.includes('friends'))return seats;
+  const key=JSON.stringify([seats,W]);if(S.jyCastK===key)return S.jyCastV;const out={},cnt={};Object.entries(seats).forEach(([k,v])=>out[k]=(v||[]).slice());
+  const old=out['spa-']?.[0],d=Object.keys(out).find(k=>out[k].includes('joey'));out['spa-']=['joey'];
+  if(d&&d!=='spa-'){const used=new Set(Object.values(out).flat());Object.entries(out).forEach(([k,v])=>k!=='none'&&v.forEach(x=>{const w=CAST.chars[x]?.w;if(w)cnt[w]=(cnt[w]||0)+1}));
+    let rep=old&&castRow(old,d)?old:null;
+    if(!rep){const c=CAST.rows.filter(r=>r[1]===d&&!used.has(r[0])&&W.includes(CAST.chars[r[0]]?.w)).sort((x,y)=>((cnt[CAST.chars[x[0]].w]||0)>=6)-((cnt[CAST.chars[y[0]].w]||0)>=6)||y[3]-x[3]||(x[2]==='P'?-1:1));rep=c[0]?.[0]||null}
+    const i=out[d].indexOf('joey');if(rep)out[d][i]=rep;else out[d].splice(i,1)}
+  S.jyCastK=key;S.jyCastV=out;return out}
 // a card = the old frame picture with the round photo on top (frame: n-* neutral, c-<type>-* in the type's colour)
 function castCard(id,frame,st,attrs){return `<div class="chc" ${attrs||''} style="position:relative;${st||''}"><img src="img/${frame}.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"><img src="img/ch/${id}.webp" alt="${esc(LL(CAST.chars[id]?.n||['','']))}" style="position:absolute;left:11.4%;top:11.4%;width:77.2%;height:77.2%;border-radius:50%"></div>`}
 // round 76: Pokémon-style cards (app/cards_build.py -> cards.json: the world = the card's "type": colours + icon; HP, attack, damage per character).
