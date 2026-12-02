@@ -404,6 +404,12 @@ body:has(.rcmini) .col{padding-bottom:90px}
 .pvin .mna.pvev:not(.pvfaint):not(.pvhit):not(.pvnod) .lks{animation:pvbob 1.1s steps(2) infinite}
 @keyframes pvbob{50%{translate:0 -2px}}
 .pvin.laugh .mna[data-p] .lks{animation:pvhop .3s 4 ease-in-out}
+/* round 129: Joey's entertainment unit in op-4 */
+.jymap{transition:opacity .5s}.jymap.off{opacity:0;pointer-events:none}
+.jycab{position:absolute;image-rendering:auto}.jycab.shk{animation:jyshk .08s 6 linear}
+@keyframes jyshk{0%,100%{translate:0 0}25%{translate:-3px 0}75%{translate:3px 0}}
+.jyin.laugh .mna[data-p] .lks{animation:pvhop .3s 4 ease-in-out}
+.jyin .mna[data-k="bill"] .lsbub{top:-84px;font-size:34px;padding:2px 18px}
 @keyframes pvhop{50%{translate:0 -5px}}
 .pvaura{position:absolute;left:-30px;top:-62px;width:60px;height:60px;border-radius:50%;pointer-events:none;z-index:-1;animation:pvaura 1.6s ease-in-out infinite}
 .pvaura.psy{background:radial-gradient(circle,rgba(249,85,135,.55),rgba(249,85,135,0) 70%)}
@@ -2435,7 +2441,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796233437';
+const BUILDV='1796235185';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -4928,9 +4934,9 @@ const TK={
   "t-ghost":{who:"turo",lines:[["", "גוסט: מסתורין ועומק.", "Ghost: mystery and depth."], ["", "עולם פנימי כהה, הומור משונה ומשיכה לנסתר. קשה לקרוא אותו, וקשה עוד יותר לשכוח.", "A dark inner world, odd humor and a pull to the hidden. Hard to read, and even harder to forget."], ["imm+se", "בשפה אנושית: שגרה וכוח פיזי עוברים דרכו, ואת אנשי הראש הוא מבלבל, כי אותו אי אפשר לקרוא.", "In people terms: routine and brute force pass through them, and they baffle thinkers, being unreadable."], ["weak", "אבל מי שמכיר את החושך כמוהו, יודע איך לגעת בו.", "But someone who knows the dark as well as they do can reach them."]]},
   "t-steel":{who:"turo",lines:[["", "סטיל: מערכת וסדר.", "Steel: system and order."], ["", "מדויק ויעיל: בונה מערכות, ושומר על הכללים גם כשכולם מסביב מתפרקים.", "Precise and efficient: builds systems, and keeps the rules even when everyone around falls apart."], ["res+se", "בשפה אנושית: עשר עמידויות, שיא של כל הסוגים, והסדר שלו גובר על הקרים, העקשנים והתמימים.", "In people terms: ten resistances, a record, and their order beats the cold, the stubborn and the kind."], ["weak", "אבל המתלהבים, הישירים והמעשיים מערערים אותו.", "But hotheads, blunt people and practical doers can shake them."]]},
   "st-hp":{who:"bill",lines:[["", "HP: סיבולת רגשית.", "HP: emotional endurance."], ["", "כמה לחץ ועומס אפשר לספוג לאורך זמן, לפני שמתפרקים.", "How much pressure and strain you can absorb over time before you fall apart."], ["hi", "עם הרבה HP, תקופה ארוכה של לחץ לא שוחקת אותך. אתה העוגן שאחרים נשענים עליו.", "With lots of HP, a long stretch of pressure doesn’t wear you down. You’re the anchor others lean on."], ["lo", "ועם מעט, צריך הרבה זמן להתאושש אחרי יום קשה.", "With little, you need a long time to recover after a hard day."], ["", "HP הוא לא כמה חזק אתה, אלא כמה זמן אתה מחזיק מעמד.", "HP isn’t how strong you are, but how long you can hold out."]]},
-  "st-atk":{who:"bill",lines:[["", "Attack: אסרטיביות מעשית.", "Attack: practical assertiveness."], ["", "כוח שמופעל ישירות על המציאות: לתקן, לבנות, להזיז דברים בפועל.", "Force applied directly to reality: fixing, building, actually moving things."], ["hi", "עם Attack גבוה ניגשים ישר לעשייה. פתרון מעשי עדיף על דיון ארוך.", "High Attack goes straight to action. A practical fix beats a long discussion."], ["lo", "ועם נמוך, משאירים לאחרים את הביצוע בפועל.", "Low Attack leaves the actual doing to others."], ["", "Attack הוא לא אגרסיביות. זה הצורך לראות שמשהו באמת זז.", "Attack isn’t aggression. It’s the need to see something actually move."]]},
+  "st-atk":{who:"bill",lines:[["", "Attack: אסרטיביות מעשית.", "Attack: practical assertiveness."], ["", "כוח שמופעל ישירות על המציאות: לתקן, לבנות, להזיז דברים בפועל.", "Force applied directly to reality: fixing, building, actually moving things."], ["hi", "עם Attack גבוה ניגשים ישר לעשייה. פתרון מעשי עדיף על דיון ארוך.", "High Attack goes straight to action. A practical fix beats a long discussion."], ["lo", "ועם נמוך, משאירים לאחרים את הביצוע בפועל.", "Low Attack leaves the actual doing to others."], ["", "Attack ו־Sp. Atk הם שני סוגים של אסרטיביות: בידיים, או במילים.", "Attack and Sp. Atk are two kinds of assertiveness: with your hands, or with words."]]},
   "st-def":{who:"bill",lines:[["", "Defense: גבולות.", "Defense: boundaries."], ["", "עמידות מול לחץ ודרישות מבחוץ: לדעת מה מקובל עליך, ומה לא.", "Resistance to outside pressure and demands: knowing what’s acceptable to you, and what isn’t."], ["hi", "עם Defense גבוה לא מתקפלים מול דרישות, וסופגים ביקורת על העבודה בלי לקחת ללב.", "High Defense doesn’t fold under demands, and takes criticism of the work without taking it to heart."], ["lo", "ועם נמוך, קשה להגיד \"לא\".", "Low Defense finds it hard to say “no”."], ["", "גבולות הם לא חומה: מי שיודע להגיד \"לא\", יכול גם להגיד \"כן\" באמת.", "Boundaries aren’t a wall: whoever can say “no” can also truly say “yes”."]]},
-  "st-spa":{who:"bill",lines:[["", "Sp. Atk: כוח אינטלקטואלי.", "Sp. Atk: intellectual power."], ["", "ניסוח, היגיון ואסטרטגיה. לפצח בעיה מופשטת, ולראות את התמונה הגדולה.", "Articulation, logic and strategy. Cracking an abstract problem, and seeing the big picture."], ["hi", "עם Sp. Atk גבוה משכנעים ברעיונות ובמילים, ומנצחים בוויכוח בכוח הטיעונים.", "High Sp. Atk persuades with ideas and words, and wins arguments on the strength of reasoning."], ["lo", "ועם נמוך, מעדיפים שהידיים ידברו.", "Low Sp. Atk prefers to let their hands do the talking."], ["", "Attack ו־Sp. Atk הם שני סוגים של אסרטיביות: בידיים, או במילים.", "Attack and Sp. Atk are two kinds of assertiveness: with your hands, or with words."]]},
+  "st-spa":{who:"bill",lines:[["", "Sp. Atk: כוח אינטלקטואלי.", "Sp. Atk: intellectual power."], ["", "ניסוח, היגיון ואסטרטגיה. לפצח בעיה מופשטת, ולראות את התמונה הגדולה.", "Articulation, logic and strategy. Cracking an abstract problem, and seeing the big picture."], ["hi", "עם Sp. Atk גבוה משכנעים ברעיונות ובמילים, ומנצחים בוויכוח בכוח הטיעונים.", "High Sp. Atk persuades with ideas and words, and wins arguments on the strength of reasoning."], ["lo", "ועם נמוך, מעדיפים שהידיים ידברו.", "Low Sp. Atk prefers to let their hands do the talking."], ["", "Sp. Atk הוא לא כמה אתה יודע, אלא כמה רחוק אתה רואה.", "Sp. Atk isn’t how much you know, but how far ahead you see."]]},
   "st-spd":{who:"bill",lines:[["", "Sp. Def: חסינות פנימית.", "Sp. Def: inner immunity."], ["", "עמידות מול מניפולציה רגשית, דרמות, ולחץ חברתי או אידאולוגי.", "Resistance to emotional manipulation, drama, and social or ideological pressure."], ["hi", "עם Sp. Def גבוה, אווירה רעה פשוט לא נדבקת.", "With high Sp. Def, bad vibes just don’t stick."], ["lo", "ועם נמוך, סופגים את מצב הרוח של החדר.", "With low Sp. Def, you absorb the mood of the room."], ["", "Defense שומר מפני מה שדורשים ממך. Sp. Def שומר מפני מה שמרגישים סביבך.", "Defense guards against what’s demanded of you. Sp. Def guards against what’s felt around you."]]},
   "st-spe":{who:"bill",lines:[["", "Speed: קצב.", "Speed: pace."], ["", "מהירות קליטה, החלטה והסתגלות.", "How fast you take things in, decide and adapt."], ["hi", "עם Speed גבוה מבינים עוד לפני שההסבר נגמר, ומחליטים גם בלי כל המידע.", "High Speed gets it before the explanation ends, and decides without all the information."], ["lo", "ועם נמוך, חושבים הרבה לפני כל צעד.", "Low Speed thinks long and hard before every step."], ["", "בקרב, Speed קובע מי פועל ראשון. בחיים, לפעמים גם מי טועה ראשון.", "In battle, Speed decides who moves first. In life, sometimes also who makes the first mistake."]]},
   "ev-level":{who:"bill",lines:[["", "רמה: צבירה של ניסיון וזמן.", "Level: accumulating experience and time."], ["", "ההתפתחות מגיעה בהדרגה, צעד אחר צעד, בלי קיצורי דרך.", "Growth comes gradually, step by step, with no shortcuts."], ["", "בכל מסגרת חדשה מתחילים מלמטה ומטפסים לאט, עד שיום אחד מגלים כמה רחוק הגעת.", "In every new framework you start at the bottom and climb slowly, until one day you see how far you’ve come."], ["", "וזו הדרך הנפוצה ביותר: 278 ליינים במנוע מתפתחים כך.", "And it’s the most common way: 278 lines in the engine evolve like this."]]},
@@ -5081,11 +5087,19 @@ const SC={
       ['zoom','בחלק הזה: הכוח שכל אדם מביא לעולם, ומי משפיע על מי.','In this part: the power each person brings into the world, and who affects whom.'],
       ['tile','סוג הוא הכוח שאדם מביא לעולם, וגם המפה של מי משפיע עליו ועל מי הוא משפיע.','A type is the power a person brings into the world, and also the map of who affects them and whom they affect.'],
       [0,'מתחילים בתשעת הסוגים ה״מיוחדים״: במשחקים הישנים, כל המתקפות שלהם היו Special.','We start with the nine "special" types: in the old games, all their attacks were Special.']]},
-  'op-4':{part:4,town:'cinnabar',drop:['x-part-4','g-divider'],div:'g-divider',name:['ביל','BILL'],zoom:[44,68,1.15],vis:s=>s?.querySelector(':scope>svg'),
-    lines:(n,town)=>[['gym',`ברוכים הבאים ל${town}! אני ביל, המרצה שלכם בחלק הרביעי והאחרון.`,`Welcome to ${town}! I'm Bill, your lecturer for the fourth and last part.`],
-      ['fly','שישה תגים כבר בכיס. עוד שניים, ואז: היכל התהילה.','Six badges in the bag. Two more, and then: the Hall of Fame.'],
-      ['zoom','בחלק הזה: איפה כל אחד חזק, ואיך אנשים משתנים.','In this part: where each person is strong, and how people change.'],
-      ['tile','נתחיל בשישה הסטטים: כמה אתה סופג, איך אתה דוחף, ממה אתה מוגן ובאיזה קצב אתה זז.','We start with the six stats: how much you absorb, how you push, what protects you, and how fast you move.']]},
+  // round 129 (Eyal): from "six stats" the camera is back in the gym (Bill's room + the lower room, `jy`), where Joey is locked in the
+  // entertainment unit: knock knock, Chandler comes in, Joey's "What?", the chairs; Bill: the stat Joey has little of is our first (Sp. Atk).
+  // Lines [stage, he, en, who, opt]: who = bill / sys / cha / joe (read by the Friends episode's readers), opt 'lol' = the click plays a laugh.
+  'op-4':{part:4,town:'cinnabar',jy:1,drop:['x-part-4','g-divider'],div:'g-divider',name:['ביל','BILL'],zoom:[44,68,1.15],
+    lines:(n,town)=>[['gym',`ברוכים הבאים ל${town}! אני ביל, המרצה שלכם בחלק הרביעי והאחרון.`,`Welcome to ${town}! I'm Bill, your lecturer for the fourth and last part.`,'bill'],
+      ['fly','שישה תגים כבר בכיס. עוד שניים, ואז: היכל התהילה.','Six badges in the bag. Two more, and then: the Hall of Fame.','bill'],
+      ['zoom','בחלק הזה: איפה כל אחד חזק, ואיך אנשים משתנים.','In this part: where each person is strong, and how people change.','bill'],
+      ['tile','נתחיל בששת הסטטים. הראשון שבהם הוא…','We start with the six stats. The first one is…','bill'],
+      ['knock','טוק. טוק. טוק.','Knock. Knock. Knock.','sys'],
+      ['cha','או מיי גאד!','Oh my God!','cha','lol'],
+      ['jwhat','מה?','What?','joe','lol'],
+      ['jout','הוא הבטיח שהוא לא ייקח את הכורסאות!','He promised he wouldn\'t take the chairs!','joe','lol'],
+      ['jbill','איך עבדו ככה על ג׳ואי? יש סטט אחד שיש לו ממנו ממש מעט, והוא הסטט הראשון שלנו…','How did anyone fool Joey like that? There\'s one stat he has very little of, and it\'s our first…','bill']]},
   // the second course of parts 2-4 (after the trainer): the gym's sign instead of the dark divider slide
   'cd-4':{mid:1,part:2,course:4,town:'celadon',drop:['c-divider'],div:'c-divider',prev:'s-divider',gymBack:1,
     lines:(n,town,nT,ti)=>[['gym',`ברוכים הבאים ל${town}! כאן מחכה התג הרביעי.`,`Welcome to ${town}! The fourth badge is waiting here.`],
@@ -5157,7 +5171,7 @@ function scParts(cf){const P=scSec('x-part-'+cf.part),D=scSec(cf.div),bar=s=>s?.
 // the beats: [stage, he, en]; stage 0 = the same stage as the line before
 function scBeats(id){const cf=SC[id],nT=scRoute().filter(s=>s.t).length;
   const ti=cf.mid?(scSec(cf.div)?.querySelector('h1')?.textContent||'').replace(/\u202b/g,'').trim():'';
-  return cf.lines(subjectName(),ll(...(TW_NAME[cf.town]||['',''])),nT,ti).filter(l=>!(id==='op-1'&&l[0]==='tr'&&!eyTrOn())).map(([st,he,en])=>({st,t:ll(he,en)}))}
+  return cf.lines(subjectName(),ll(...(TW_NAME[cf.town]||['',''])),nT,ti).filter(l=>!(id==='op-1'&&l[0]==='tr'&&!eyTrOn())).map(([st,he,en,w,o])=>({st,t:ll(he,en),w,o}))}
 // round 125: does professor 1 present his own trainer (the Lab's casting card, setup/<code>~asset-chars.eyTr; default yes)
 const eyTrOn=()=>ROOM.legacy||S.assets?.chars?.eyTr!==false;
 function scStage(B,b){for(let i=b;i>=0;i--)if(B[i].st)return {st:B[i].st,at:i};return {st:'gym',at:0}}
@@ -5176,12 +5190,13 @@ function scBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),tb=cf.rules?scTownBack
   cv.innerHTML=`<div class="st scst" id="scst" dir="${EN?'ltr':'rtl'}">
     <div class="scgym" id="scgym" data-k="${k}" data-c="${G.t*k}" style="left:${gx}px;top:${gy}px;width:${W}px;height:${H}px">${twGymInner(G,k,null)}</div>
     <div class="twname scnm" id="scnm">${ll(...(TW_NAME[cf.town||tb||twMiniTown()]||TW_NAME.pewter))} · GYM</div>
+    ${cf.jy?`<div class="lsmap mnmap jymap off" id="lsmap" style="left:${(1920-MN_BW)/2}px;top:40px;width:${MN_BW}px;height:${MN_BH}px;background:#000"><div id="mnw"></div><div class="lsname">${ll('הג׳ים של סינבאר','CINNABAR GYM')}</div></div>`:''}
     ${A.rules?A.board:A.mid?midH:`<div class="scmap off" id="scmap"><div class="scmapin" id="scmapin"><img class="tm" src="invite/img/townmap.png" alt="">${mk}<i class="scdn" id="scdn"></i></div></div>
     <div class="sctiles off" id="sctiles"><p class="sceb">${esc(A.eb)}</p>${A.tiles.map((t,i)=>`<div class="sctile" dir="ltr" data-k="${i}">${t}</div>`).join('')}${A.vis?`<div class="scvis" dir="ltr" id="scvis">${A.vis}</div>`:''}</div>${A.sign?signH(A.sign.c,A.sign.eb,A.sign.ti):''}${cf.pics?scPicH():''}`}
     <div class="scbar0" id="scbar0">${A.bar0}</div><div class="scbar1" id="scbar1" style="display:none">${A.bar1}</div>
     <img class="sclect${fresh?' rise':''}" id="sclect" src="${A.lect}" alt="">
     <div class="scbox${fresh?' rise':''}"><b class="scname">${ll(...cf.name)}</b><p class="sctx" id="sctx"></p><div class="scmini off" id="twmini" style="width:${vw*km}px;height:${vh*km}px">${twGymInner(G,km,G.view)}</div></div></div>`;
-  $('#scbar1 [style*="top:1022px"]>div')?.classList.add('scnew');
+  $('#scbar1 [style*="top:1022px"]>div')?.classList.add('scnew');if(cf.jy){S.jyLol={};if(S.mn)S.mn.world=''}
   // coming straight from the walk: the gym starts where the big gym was and settles above the box
   const F=S.scFrom;S.scFrom=null;if(fresh&&F&&Date.now()-F.at<4000){const g=$('#scgym');g.style.transition='none';g.style.transform=`translate(${F.bx-gx}px,${F.by-gy}px) scale(${F.kb/k})`;void g.offsetWidth;g.style.transition='';g.style.transform=''}}
 // put the stage in the state of beat b; anim = play the step into it (typing, flight, zoom, the badge flying into the bar)
@@ -5210,7 +5225,7 @@ function scWild(cb){document.getElementById('scsw')?.remove();const o=document.c
   music('mus-wild',{vol:.25});BGM.holdTo=Date.now()+4250;setTimeout(cb,1250);setTimeout(()=>o.remove(),1900)}
 function scApply(b,anim,first){if(SC[S.sc.id].ep)return epApply(b,anim);if(SC[S.sc.id].rk)return rkApply(b,anim);if(SC[S.sc.id].moon)return mnApply(b,anim);if(SC[S.sc.id].ex)return exApply(b,anim);if(SC[S.sc.id].bs)return bsApply(b,anim);if(SC[S.sc.id].mg)return mgApply(b,anim);if(SC[S.sc.id].pv)return pvApply(b,anim);if(SC[S.sc.id].ap)return apApply(b,anim);if(SC[S.sc.id].lake)return lsApply(b,anim);if(SC[S.sc.id].rules)return scApplyRules(b,anim);if(SC[S.sc.id].mid)return scApplyMid(b,anim);const C=S.sc,cf=SC[C.id],B=scBeats(C.id),run=++C.run,M=SC_M,R=scRoute();clearTimeout(C.flyT);clearInterval(S.scT);C.typing=C.fly=0;
   const g=$('#scgym'),map=$('#scmap'),inner=$('#scmapin'),mini=$('#twmini'),tl=$('#sctiles'),dn=$('#scdn');if(!g)return;
-  const {st,at}=scStage(B,b),stepIn=anim&&at===b,pk=st==='tr'?1:0,lv=pk?0:['gym','map','fly','zoom','tile'].indexOf(st);
+  const {st,at}=scStage(B,b),stepIn=anim&&at===b,pk=st==='tr'?1:0,lv=pk?0:cf.jy&&JY_ST.includes(st)?4:['gym','map','fly','zoom','tile'].indexOf(st);
   const atMap=lv>=1,side=lv>=3,P=cf.part,op1=P===1;
   const pc=$('#sctr');if(pc){pc.classList.toggle('off',!pk);$('#scst').classList.toggle('trmode',!!pk);if(pk&&stepIn)sfx('sfx-dex-page-added',.5);notePub();stagePhoto()}
   // where Dragonite flies: in part 1 the whole route; later from the last gym of the part before to this part's gym
@@ -5239,11 +5254,14 @@ function scApply(b,anim,first){if(SC[S.sc.id].ep)return epApply(b,anim);if(SC[S.
   T.forEach((t,i)=>{t.classList.remove('in','gone','scflying');t.style.transform='';t.style.visibility='';t.style.display='';if(lv===3&&stepIn){t.style.animationDelay=(.25+i*.3)+'s';t.classList.add('in')}});eb.classList.toggle('gone',lv>=4);
   if(vis){vis.classList.remove('in');vis.style.display=lv>=4?'':'none'}
   const sg=$('#scsign');if(sg){sg.classList.remove('in','scflying');sg.style.transform='';sg.style.display='';sg.classList.add('off')}map.style.visibility='';
-  if(lv>=4){if(stepIn&&sg){T.forEach(t=>t.style.display='none');map.style.visibility='hidden';if(vis)vis.style.display='none';$('#scbar0').style.display='';$('#scbar1').style.display='none';
+  if(lv>=4){const tIn=stepIn&&st==='tile';if(tIn&&sg){T.forEach(t=>t.style.display='none');map.style.visibility='hidden';if(vis)vis.style.display='none';$('#scbar0').style.display='';$('#scbar1').style.display='none';
       sg.classList.remove('off');void sg.offsetWidth;sg.classList.add('in');sfx('sfx-tink',.5);C.fly=1;
       C.flyT=setTimeout(()=>{if(C.run!==run)return;scFlyTile(sg,run);C.flyT=setTimeout(()=>{if(C.run!==run)return;C.fly=0;map.style.visibility=''},900)},1700)}
-    else if(stepIn){T.slice(1).forEach(t=>t.classList.add('gone'));scFlyTile(T[0],run)}else{$('#scbar1 .scnew')?.classList.remove('scnew');T.forEach(t=>t.style.display='none')}}
-  scType(B[b].t,anim)}
+    else if(tIn){T.slice(1).forEach(t=>t.classList.add('gone'));scFlyTile(T[0],run)}else{$('#scbar1 .scnew')?.classList.remove('scnew');T.forEach(t=>t.style.display='none')}}
+  // round 129: Joey's beats may hold the line until the walk-in is done (a click meanwhile shows it at once)
+  const jd=cf.jy?jyApply(b,lv>=4,stepIn,run):0;
+  if(jd&&anim){C.typing=1;const el=$('#sctx');el.textContent='';el.classList.remove('done');S.jyT3=setTimeout(()=>{if(S.sc?.run===run&&C.typing===1)scType(B[b].t,true)},jd)}
+  else scType(B[b].t,anim)}
 function scFlyTile(t,run){const C=S.sc,vis=$('#scvis');$('#scbar0').style.display='';$('#scbar1').style.display='none';if(vis)vis.style.display='none';
   const c=t.querySelector('[data-course]')?.dataset.course,bar=$('#scbar0 [style*="top:1022px"]'),dst=bar.querySelector(`img[src*="badge-${c}."]`)||bar.querySelector('img');
   const r=t.getBoundingClientRect(),ir=t.querySelector('img').getBoundingClientRect(),dr=dst.getBoundingClientRect(),u=r.width/t.offsetWidth;
@@ -5261,6 +5279,7 @@ function scGo(d){const it=cur(),C=S.sc;if(!C||C.id!==it?.id)return false;
   if(SC[C.id].rk&&rkGo(d))return true;
   if(SC[C.id].pv&&pvGo(d))return true;
   if(SC[C.id].ap&&apGo(d))return true;
+  if(SC[C.id].jy&&jyGo(d))return true;
   {const nb=C.b+d;if(d>0&&nb>=scBeats(C.id).length&&SC[C.id].tele&&!C.tele){C.tele=1;lkTeleport();setTimeout(()=>{if(cur()?.id===C.id)go(1)},1150);return true}}
   const nb=C.b+d;if(d>0&&nb>=scBeats(C.id).length&&SC[C.id].wild&&!C.wild){C.wild=1;scWild(()=>{if(cur()?.id===C.id)go(1)});return true}
   if(nb<0||nb>=scBeats(C.id).length)return false;C.b=nb;scApply(nb,d>0);return true}
@@ -5790,7 +5809,7 @@ function rdName(w){if(w==='eyal')return ll('אייל','Eyal');if(w==='sj')return
 function rdFace(w,sz){sz=sz||44;if(CP_FILE[w]){const fw=Math.round(sz*64/84);return `<i class="cpfc rdfc" style="width:${fw}px;height:${sz}px;background-size:${fw*3}px ${sz*5}px;background-image:url(img/cp-${CP_FILE[w]}.png)"></i>`}
   const src=w==='rkt'?'img/tr-rocket.webp':w==='eyal'?'img/av-f-eyal.webp':rdWhoOf(w)?.[1];return src?`<img class="rdfc" src="${src}" alt="" style="height:${sz}px">`:''}
 // every beat of a reading scene: who says it, and which roles read it (none for Eyal, the lecturers, the screen, Friends' silent "…" beats)
-function rdRaw(sc){const L=sc==='ep-2'?CP_L():sc==='rk-4'?RK_L():SC[sc].lines();
+function rdRaw(sc){const L=sc==='ep-2'?CP_L():sc==='rk-4'?RK_L():SC[sc].town?SC[sc].lines(subjectName(),ll(...(TW_NAME[SC[sc].town]||['','']))):SC[sc].lines();
   return L.map((l,b)=>{const w=l[3]||'oak',t=String(l[1]||'').trim(),said=!!t&&t!=='…'&&!(sc==='ep-2'&&l[0][0]==='x'),r=w==='sj'?['sj']:RD_CHORUS[w]||(RD_KEYS.includes(w)?[w]:[]);
     return {sc,b,k:l[0],w,he:l[1],en:l[2],said,r:said?r:[]}})}
 function rdLoad(){const n={};RD_SCS.forEach(sc=>rdRaw(sc).forEach(l=>l.r.forEach(k=>n[k]=(n[k]||0)+1)));return n}
@@ -6903,6 +6922,47 @@ function bsApply(b,anim){const C=S.sc,B=scBeats(C.id);++C.run;clearInterval(S.sc
   // the chart waits for Ditto's transform before it changes
   clearTimeout(S.bsCh);if(into===BS_K.ditto){S.bsCh=setTimeout(()=>{if(S.sc?.run===run)bsChart(b,true)},2300)}else bsChart(b,anim);
   scType(B[b].t,anim);clearTimeout(S.bsAuto);if(anim)bsAuto(run,b)}
+// ---------- round 129: JOEY IN THE ENTERTAINMENT UNIT (op-4's last beats, Eyal) ----------
+// From "We start with the six stats…" (tile) the stage is Cinnabar Gym again, a camera on Bill's room and the lower room, where a wooden
+// wall unit (baked into tw-gym8 by app/joey_build.py, so it was there all along) stands against the top wall. knock: three knocks, '?'
+// over Bill → cha: Chandler walks in from the bottom, looks around the empty room, "Oh my God!" → jwhat: Joey from inside, "What?" →
+// jout: Chandler opens it, Joey steps out, the chairs → jbill: Bill, the stat Joey has little of is our first (→ the Sp. Atk round).
+// A 'lol' line's click plays a laugh (cpLaugh, the players hop), the next beat 1.25 s later. Chandler/Joey are read by the Friends readers.
+const JY_ST=['knock','cha','jwhat','jout','jbill'],JY_CAM=[0,0,180,300],JY_CAB=[192,262,78,52];
+// gym tiles (26 px of tw-gym8): Chandler from the lower room's bottom door to its middle, then beside the unit; Joey out of its doors
+const JY_P={chaIn:[5.3,18.6],cha:[5.3,13.3],chaM:[6.75,13.3],chaC:[6.75,11.75],joeIn:[8.38,11.2],joe:[8.38,12.25]};
+RD_X['op-4']=['cha','joe'];
+function jyWorldHTML(){const G=TOWN.gym8,pl=mnPpl().slice(0,G.seats.length);S.mnN={};pl.forEach(({p,n})=>S.mnN['p:'+p.id]=n);const[,w,h]=MN_MAP.bgym,W=w*MN_Z,H=h*MN_Z,u=BS_F*MN_Z,[cx,cy,cw,ch]=JY_CAB;
+  return `<div class="lsin exin jyin" id="mnin" style="width:${W}px;height:${H}px"><img class="lsimg" src="${BS_IMG}" alt="" style="width:${W}px;height:${H}px">`+
+    `<img class="jycab" id="jycab" src="img/jy-cab.png" alt="" style="left:${cx*u}px;top:${cy*u}px;width:${cw*u}px;height:${ch*u}px;z-index:${Math.round((cy+ch)*BS_F)}">`+
+    `${['bill','cpcha','cpjoe'].map(k=>mnActorHTML(k)).join('')}${pl.map(({p})=>mnActorHTML('p:'+p.id,p.name)).join('')}</div>`}
+// the speaker of beat b in the box: Chandler / Joey with their big sprite, the screen's knocks with no name, otherwise Bill
+function jyWho(w){const nm=$('#scst .scname'),lc=$('#sclect');if(!nm||!lc)return;if(nm.dataset.n0==null)nm.dataset.n0=nm.innerHTML;if(!lc.dataset.l0)lc.dataset.l0=lc.getAttribute('data-osrc')||lc.getAttribute('src');
+  const x=(w==='cha'||w==='joe')&&CP_WHO[w];nm.style.visibility=w==='sys'?'hidden':'';nm.innerHTML=x?esc(ll(...x[0])):nm.dataset.n0;const src=x?x[1]:lc.dataset.l0;if(lc.getAttribute('src')!==src&&lc.dataset.rsrc!==src)lc.setAttribute('src',src)}
+// the stage of beat b; on = the gym is on stage (tile and after); into = stepping into it. Returns how long the line should wait (ms).
+function jyApply(b,on,into,run){const jm=$('#lsmap');if(!jm)return 0;const B=scBeats('op-4');jyWho(B[b]?.w);
+  clearTimeout(S.jyT);clearTimeout(S.jyT2);clearTimeout(S.jyT3);jm.classList.toggle('off',!on);if(!on)return 0;$('#scmap')?.classList.add('off');
+  S.mn=S.mn||{ph:'ask',sid:'',world:''};if(S.mn.world!=='bgym'||!$('#mnin')){S.mn.world='bgym';$('#mnw').innerHTML=jyWorldHTML()}
+  const n=JY_ST.indexOf(B[b].st),P=JY_P,F=bsFeet,G=TOWN.gym8,live=()=>S.sc?.run===run&&cur()?.id==='op-4',cab=$('#jycab');mnCam(JY_CAM,false);
+  mnPut('bill',F(BS_P.bill),'d');mnSay('bill',n===0?'?':'');
+  const pl=mnPpl().slice(0,G.seats.length),face=n>=1&&n<=3?'d':'u';pl.forEach(({p},i)=>mnPut('p:'+p.id,F(G.seats[i]),face));
+  cab.classList.remove('shk');cab.src=n>=3?'img/jy-cab-open.png':'img/jy-cab.png';
+  mnPut('cpcha',n<1?null:n<3?F(P.cha):F(P.chaC),n===1?'u':n===4?'u':'r');mnPut('cpjoe',n<3?null:F(P.joe),n===4?'u':'d');
+  const shake=()=>{cab.classList.remove('shk');void cab.offsetWidth;cab.classList.add('shk')};
+  if(!into)return 0;
+  if(n===0){mnSay('bill','');sfx('sfx-knock',.9);shake();S.jyT=setTimeout(()=>{if(live())mnSay('bill','?')},650);return 0}
+  // Chandler comes in from the bottom, looks left, right, at the empty room
+  if(n===1){mnWalk('cpcha',[F(P.chaIn),F(P.cha)],'u',58,()=>{if(!live())return;mnPut('cpcha',F(P.cha),'l');
+      S.jyT=setTimeout(()=>{if(!live())return;mnPut('cpcha',F(P.cha),'r');S.jyT2=setTimeout(()=>{if(live())mnPut('cpcha',F(P.cha),'u')},480)},480)});return 1300}
+  if(n===2){mnPut('cpcha',F(P.cha),'r');shake();return 0}
+  // Chandler goes to the unit and opens it; Joey steps out, then says his line
+  if(n===3){mnPut('cpjoe',null);cab.src='img/jy-cab.png';mnWalk('cpcha',[F(P.cha),F(P.chaM),F(P.chaC)],'r',70,()=>{if(!live())return;
+      cab.src='img/jy-cab-open.png';sfx('sfx-door',.45);mnPut('cpjoe',F(P.joeIn),'d');S.jyT=setTimeout(()=>{if(live())mnWalk('cpjoe',[F(P.joeIn),F(P.joe)],'d',40)},250)});return 1900}
+  return 0}
+// a click on a punchline: the laugh (the players hop), then the next beat 1.25 s later; a second click goes on at once
+function jyGo(d){const C=S.sc,b=C.b,B=scBeats('op-4');if(d<=0||B[b]?.o!=='lol'||S.jyLol?.[b]||C.typing)return false;(S.jyLol=S.jyLol||{})[b]=1;cpLaugh();
+  const mi=$('#mnin');mi?.classList.remove('laugh');void mi?.offsetWidth;mi?.classList.add('laugh');
+  const run=C.run;clearTimeout(S.jyGoT);S.jyGoT=setTimeout(()=>{if(S.sc?.run===run&&S.sc.b===b&&cur()?.id==='op-4')scGo(1)},1250);return true}
 // ---------- round 118: MEW AT THE LEAGUE'S GATE (`mw-gate`, walking-world rooms; ERI1 keeps Mew after round 3) ----------
 // The Indigo race ends with everyone lined up in front of the League facing it (twArrive → twGone 'line' → mgLine: subject front centre).
 // Beats: gate (the camera rises to the League, Faraway Island, '?' bubbles) → sky (Mew comes down, glowing) → wild → q → battle (Mew's
@@ -7936,10 +7996,14 @@ function slideOn(id,sk){const c=courseOf(id);if(c&&sk.has('c'+c))return false;le
 const PQ_PAIRS={'pq-stats':['st',['hp','atk','def','spa','spd','spe']],'pq-evo':['ev',['level','item','trade','friend','special','move','none']]};
 // round 86: the evolution rounds keep one order (Eyal): the most convincing first, move and special late, Everstone last
 const EVO_ORD=['trade','item','level','friend','move','special','none'];
+// round 129: the stats keep one order too (Eyal): Sp. Atk first (Bill's line about Joey leads into it), Attack right after it (its closing
+// line compares the two), Defense before Sp. Def (the same), Speed last ("who moves first… who errs first")
+const ST_ORD=['spa','atk','hp','def','spd','spe'];
 function pqShuffle(){S.pqPos={};const seed=String(ROOM.code||'')+String(S.state?.eve||'');
   Object.entries(PQ_PAIRS).forEach(([key,[pre,ks]])=>{const pairs=ks.map(k=>{const a=SEQ.findIndex(x=>x.id===`pq-${pre}-${k}`),b=SEQ.findIndex(x=>x.id===(k==='none'?'h-noevo':`${pre}-${k}`));return a>=0&&b===a+1?{k,a}:null}).filter(Boolean);if(pairs.length<2)return;
     const start=Math.min(...pairs.map(p=>p.a)),r=rng(seed+key),ord=pairs.slice();for(let i=ord.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]]}{const ni=ord.findIndex(p=>p.k==='none');if(ni>=0&&!ROOM.legacy)ord.push(...ord.splice(ni,1))}
     if(key==='pq-evo'&&!ROOM.legacy)ord.sort((x,y)=>EVO_ORD.indexOf(x.k)-EVO_ORD.indexOf(y.k));
+    if(key==='pq-stats'&&!ROOM.legacy)ord.sort((x,y)=>ST_ORD.indexOf(x.k)-ST_ORD.indexOf(y.k));
     const items=ord.flatMap(p=>[SEQ[p.a],SEQ[p.a+1]]);if(pairs.every(p=>p.a>=start&&p.a<start+pairs.length*2))SEQ.splice(start,items.length,...items);S.pqPos[key]=ord.map(p=>p.k)})}
 const pqPosOf=(key,k)=>{const o=S.pqPos?.[key];const i=o?o.indexOf(k):-1;return i>=0?i:PQ[key].items.findIndex(x=>x.k===k)};
 function leagueSpot(){const G=['s-memory','c-memory','d-battle','quizwin','pq-stats','pq-evo'];let last=null;for(let i=SEQ.length-1;i>=0;i--){if(!G.includes(SEQ[i].id))continue;if(last&&G.includes(SEQ[i+1]?.id))continue;if(!last&&/^pq-/.test(SEQ[i].id)){SEQ[i].final=true;last=SEQ[i];continue}if(last)continue;const it={kind:'league',id:'league',fin:true};last=it;SEQ.splice(i+1,0,it)}}
