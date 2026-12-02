@@ -409,7 +409,7 @@ body:has(.rcmini) .col{padding-bottom:90px}
 .jycab{position:absolute;image-rendering:auto}.jycab.shk{animation:jyshk .08s 6 linear}
 @keyframes jyshk{0%,100%{translate:0 0}25%{translate:-3px 0}75%{translate:3px 0}}
 .jyin.laugh .mna[data-p] .lks{animation:pvhop .3s 4 ease-in-out}
-.jyin .mna[data-k="bill"] .lsbub{top:-84px;font-size:34px;padding:2px 18px}
+.jyin .mna[data-k="bill"] .lsbub{top:-84px;font-size:34px;padding:2px 18px}.jyin .mna[data-k="cpcha"] .lsbub{font-size:30px;padding:2px 14px}
 @keyframes pvhop{50%{translate:0 -5px}}
 .pvaura{position:absolute;left:-30px;top:-62px;width:60px;height:60px;border-radius:50%;pointer-events:none;z-index:-1;animation:pvaura 1.6s ease-in-out infinite}
 .pvaura.psy{background:radial-gradient(circle,rgba(249,85,135,.55),rgba(249,85,135,0) 70%)}
@@ -2441,7 +2441,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796235185';
+const BUILDV='1796245116';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -5094,9 +5094,10 @@ const SC={
     lines:(n,town)=>[['gym',`ברוכים הבאים ל${town}! אני ביל, המרצה שלכם בחלק הרביעי והאחרון.`,`Welcome to ${town}! I'm Bill, your lecturer for the fourth and last part.`,'bill'],
       ['fly','שישה תגים כבר בכיס. עוד שניים, ואז: היכל התהילה.','Six badges in the bag. Two more, and then: the Hall of Fame.','bill'],
       ['zoom','בחלק הזה: איפה כל אחד חזק, ואיך אנשים משתנים.','In this part: where each person is strong, and how people change.','bill'],
-      ['tile','נתחיל בששת הסטטים. הראשון שבהם הוא…','We start with the six stats. The first one is…','bill'],
+      ['tile','יש שישה סטטים, וכל אחד מהם הוא תכונת אופי. הרבה ממנה זה סוג אחד של אדם, ומעט ממנה זה סוג אחר, ושניהם בסדר.','There are six stats, and each one is a personality trait. A lot of it makes one kind of person, a little makes another, and both are fine.','bill'],
+      [0,'נתחיל מהראשון. הוא…',"Let's start with the first. It's…",'bill'],
       ['knock','טוק. טוק. טוק.','Knock. Knock. Knock.','sys'],
-      ['cha','או מיי גאד!','Oh my God!','cha','lol'],
+      ['cha','או מיי גאד!','Oh my God!','cha'],
       ['jwhat','מה?','What?','joe','lol'],
       ['jout','הוא הבטיח שהוא לא ייקח את הכורסאות!','He promised he wouldn\'t take the chairs!','joe','lol'],
       ['jbill','איך עבדו ככה על ג׳ואי? יש סטט אחד שיש לו ממנו ממש מעט, והוא הסטט הראשון שלנו…','How did anyone fool Joey like that? There\'s one stat he has very little of, and it\'s our first…','bill']]},
@@ -6923,14 +6924,17 @@ function bsApply(b,anim){const C=S.sc,B=scBeats(C.id);++C.run;clearInterval(S.sc
   clearTimeout(S.bsCh);if(into===BS_K.ditto){S.bsCh=setTimeout(()=>{if(S.sc?.run===run)bsChart(b,true)},2300)}else bsChart(b,anim);
   scType(B[b].t,anim);clearTimeout(S.bsAuto);if(anim)bsAuto(run,b)}
 // ---------- round 129: JOEY IN THE ENTERTAINMENT UNIT (op-4's last beats, Eyal) ----------
-// From "We start with the six stats…" (tile) the stage is Cinnabar Gym again, a camera on Bill's room and the lower room, where a wooden
-// wall unit (baked into tw-gym8 by app/joey_build.py, so it was there all along) stands against the top wall. knock: three knocks, '?'
-// over Bill → cha: Chandler walks in from the bottom, looks around the empty room, "Oh my God!" → jwhat: Joey from inside, "What?" →
-// jout: Chandler opens it, Joey steps out, the chairs → jbill: Bill, the stat Joey has little of is our first (→ the Sp. Atk round).
+// From "There are six stats…" (tile; round 129b: Bill first says what a stat is, then "let's start with the first. It's…") the stage is
+// Cinnabar Gym again, a camera on Bill's room and the lower room, where FireRed's yellow glass cabinet (baked into tw-gym8 by
+// app/joey_build.py, so it was there all along) stands on the floor in front of the top wall. knock: three knocks, '?' over Bill →
+// cha: Chandler walks in from the bottom and stops in the room's doorway, '!' over him, "Oh my God!" (no laugh) → jwhat: a short
+// silence, Joey from inside, "What?" (lol: the laugh, '…' over Chandler) → jout: Chandler walks to the cabinet, a door sound, Joey
+// steps out in front of it, the chairs (lol) → jbill: Bill, the stat Joey has little of is our first (→ the Sp. Atk round).
 // A 'lol' line's click plays a laugh (cpLaugh, the players hop), the next beat 1.25 s later. Chandler/Joey are read by the Friends readers.
-const JY_ST=['knock','cha','jwhat','jout','jbill'],JY_CAM=[0,0,180,300],JY_CAB=[192,262,78,52];
-// gym tiles (26 px of tw-gym8): Chandler from the lower room's bottom door to its middle, then beside the unit; Joey out of its doors
-const JY_P={chaIn:[5.3,18.6],cha:[5.3,13.3],chaM:[6.75,13.3],chaC:[6.75,11.75],joeIn:[8.38,11.2],joe:[8.38,12.25]};
+const JY_ST=['knock','cha','jwhat','jout','jbill'],JY_CAM=[0,0,180,300],JY_CAB=[223,292,37,39];
+// gym tiles (26 px of tw-gym8): Chandler from below into the lower room's bottom doorway, later up and right beside the cabinet;
+// Joey appears at the cabinet's front and steps down one tile (the game's furniture has no open frame)
+const JY_P={chaIn:[5.9,19],cha:[5.9,16.9],chaM:[5.9,13.4],chaC:[7.2,13.4],joeIn:[9.1,12.1],joe:[9.1,14.1]};
 RD_X['op-4']=['cha','joe'];
 function jyWorldHTML(){const G=TOWN.gym8,pl=mnPpl().slice(0,G.seats.length);S.mnN={};pl.forEach(({p,n})=>S.mnN['p:'+p.id]=n);const[,w,h]=MN_MAP.bgym,W=w*MN_Z,H=h*MN_Z,u=BS_F*MN_Z,[cx,cy,cw,ch]=JY_CAB;
   return `<div class="lsin exin jyin" id="mnin" style="width:${W}px;height:${H}px"><img class="lsimg" src="${BS_IMG}" alt="" style="width:${W}px;height:${H}px">`+
@@ -6944,24 +6948,24 @@ function jyApply(b,on,into,run){const jm=$('#lsmap');if(!jm)return 0;const B=scB
   clearTimeout(S.jyT);clearTimeout(S.jyT2);clearTimeout(S.jyT3);jm.classList.toggle('off',!on);if(!on)return 0;$('#scmap')?.classList.add('off');
   S.mn=S.mn||{ph:'ask',sid:'',world:''};if(S.mn.world!=='bgym'||!$('#mnin')){S.mn.world='bgym';$('#mnw').innerHTML=jyWorldHTML()}
   const n=JY_ST.indexOf(B[b].st),P=JY_P,F=bsFeet,G=TOWN.gym8,live=()=>S.sc?.run===run&&cur()?.id==='op-4',cab=$('#jycab');mnCam(JY_CAM,false);
-  mnPut('bill',F(BS_P.bill),'d');mnSay('bill',n===0?'?':'');
+  mnPut('bill',F(BS_P.bill),'d');mnSay('bill',n===0?'?':'');mnSay('cpcha',n===1?'!':'');
   const pl=mnPpl().slice(0,G.seats.length),face=n>=1&&n<=3?'d':'u';pl.forEach(({p},i)=>mnPut('p:'+p.id,F(G.seats[i]),face));
-  cab.classList.remove('shk');cab.src=n>=3?'img/jy-cab-open.png':'img/jy-cab.png';
-  mnPut('cpcha',n<1?null:n<3?F(P.cha):F(P.chaC),n===1?'u':n===4?'u':'r');mnPut('cpjoe',n<3?null:F(P.joe),n===4?'u':'d');
+  cab.classList.remove('shk');
+  mnPut('cpcha',n<1?null:n<3?F(P.cha):F(P.chaC),n===4?'u':n===3?'r':'u');mnPut('cpjoe',n<3?null:F(P.joe),n===4?'u':'d');
   const shake=()=>{cab.classList.remove('shk');void cab.offsetWidth;cab.classList.add('shk')};
   if(!into)return 0;
   if(n===0){mnSay('bill','');sfx('sfx-knock',.9);shake();S.jyT=setTimeout(()=>{if(live())mnSay('bill','?')},650);return 0}
   // Chandler comes in from the bottom, looks left, right, at the empty room
-  if(n===1){mnWalk('cpcha',[F(P.chaIn),F(P.cha)],'u',58,()=>{if(!live())return;mnPut('cpcha',F(P.cha),'l');
-      S.jyT=setTimeout(()=>{if(!live())return;mnPut('cpcha',F(P.cha),'r');S.jyT2=setTimeout(()=>{if(live())mnPut('cpcha',F(P.cha),'u')},480)},480)});return 1300}
-  if(n===2){mnPut('cpcha',F(P.cha),'r');shake();return 0}
+  if(n===1){mnSay('cpcha','');mnWalk('cpcha',[F(P.chaIn),F(P.cha)],'u',58,()=>{if(!live())return;mnPut('cpcha',F(P.cha),'u');mnSay('cpcha','!');exclSfx()});return 1000}
+  // a short silence before "What?"; the cabinet shakes as he answers
+  if(n===2){S.jyT=setTimeout(()=>{if(live())shake()},550);return 650}
   // Chandler goes to the unit and opens it; Joey steps out, then says his line
-  if(n===3){mnPut('cpjoe',null);cab.src='img/jy-cab.png';mnWalk('cpcha',[F(P.cha),F(P.chaM),F(P.chaC)],'r',70,()=>{if(!live())return;
-      cab.src='img/jy-cab-open.png';sfx('sfx-door',.45);mnPut('cpjoe',F(P.joeIn),'d');S.jyT=setTimeout(()=>{if(live())mnWalk('cpjoe',[F(P.joeIn),F(P.joe)],'d',40)},250)});return 1900}
+  if(n===3){mnPut('cpjoe',null);mnPut('cpcha',F(P.cha),'u');mnWalk('cpcha',[F(P.cha),F(P.chaM),F(P.chaC)],'r',70,()=>{if(!live())return;
+      mnPut('cpcha',F(P.chaC),'u');shake();sfx('sfx-door',.45);mnPut('cpjoe',F(P.joeIn),'d');S.jyT=setTimeout(()=>{if(live())mnWalk('cpjoe',[F(P.joeIn),F(P.joe)],'d',40,()=>{if(live())mnPut('cpcha',F(P.chaC),'r')})},250)});return 1900}
   return 0}
 // a click on a punchline: the laugh (the players hop), then the next beat 1.25 s later; a second click goes on at once
 function jyGo(d){const C=S.sc,b=C.b,B=scBeats('op-4');if(d<=0||B[b]?.o!=='lol'||S.jyLol?.[b]||C.typing)return false;(S.jyLol=S.jyLol||{})[b]=1;cpLaugh();
-  const mi=$('#mnin');mi?.classList.remove('laugh');void mi?.offsetWidth;mi?.classList.add('laugh');
+  const mi=$('#mnin');mi?.classList.remove('laugh');void mi?.offsetWidth;mi?.classList.add('laugh');if(B[b].st==='jwhat')mnSay('cpcha','…');
   const run=C.run;clearTimeout(S.jyGoT);S.jyGoT=setTimeout(()=>{if(S.sc?.run===run&&S.sc.b===b&&cur()?.id==='op-4')scGo(1)},1250);return true}
 // ---------- round 118: MEW AT THE LEAGUE'S GATE (`mw-gate`, walking-world rooms; ERI1 keeps Mew after round 3) ----------
 // The Indigo race ends with everyone lined up in front of the League facing it (twArrive → twGone 'line' → mgLine: subject front centre).
