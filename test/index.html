@@ -1597,6 +1597,24 @@ body:has(.intronudge) #introfab{display:none}
 .rknpd{display:flex;align-items:center;gap:12px;background:#fff;border-radius:6px;padding:8px 12px}.rknpd img{height:34px}.rknpd b{font:800 28px 'Rubik',Arial,sans-serif;color:#7038F8}
 .rknps{position:absolute;inset-inline-end:16px;bottom:22px;font:900 34px 'Rubik',Arial,sans-serif;font-style:normal;color:#E5484D;border:5px solid #E5484D;border-radius:10px;padding:2px 14px;transform:rotate(-14deg) scale(2.2);opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
 .rknp.old .rknps{opacity:.9;transform:rotate(-14deg) scale(1)}.rknp.old .rknpd{text-decoration:line-through;text-decoration-color:#E5484D;text-decoration-thickness:3px}
+.rkclef .sclect{visibility:hidden}
+/* round 140: the flashback on Mt. Moon (m10-m15): the map in sepia, a soft vignette, the pictures pile up in the panel */
+.rkmap.rksep #mnin{filter:sepia(.85) brightness(.96) contrast(.94)!important}.rkmap.rksep .rktint{opacity:0!important}
+.rkmap.rksep .rklens{box-shadow:inset 0 0 0 14px #9C7A4C,inset 0 0 120px 40px rgba(70,45,20,.5)!important}
+.rkfb.on{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.rkfbh{margin:0;text-align:center;font:400 30px var(--pixel);color:#9C7A4C;letter-spacing:4px}
+.rkfbg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+.rkfbg figure{margin:0;display:flex;flex-direction:column;gap:6px;visibility:hidden}.rkfbg figure.on{visibility:visible}
+.rkfbg figure.now{grid-column:1/-1;grid-row:1}
+.rkfbg img{width:100%;height:110px;object-fit:cover;border-radius:8px;border:4px solid #2A2E45;filter:sepia(.45)}
+.rkfbg figure.now img{height:200px;filter:none}
+.rkfb:has(figure.now) .rkfbg figure.on:not(.now) img{height:64px}.rkfb:has(figure.now) .rkfbg figure.on:not(.now) figcaption{display:none}
+.rkfb:has(figure.now) .rkfbh{font-size:22px}
+.rkfbg figcaption{font:600 17px/1.3 'Rubik',Arial,sans-serif;color:#4A4F63;text-align:center}.rkfbg figure.now figcaption{font-size:24px;color:#2A2E45}
+.rkfbg figure.in{animation:rkpop .45s cubic-bezier(.3,1.5,.5,1)}
+.rkfbr{margin:0;display:none;align-items:center;justify-content:center;gap:12px;font:700 26px 'Rubik',Arial,sans-serif;color:#2A2E45;background:#FCE4EC;border:3px solid #EE99AC;border-radius:10px;padding:10px 16px}
+.rkfbr.on{display:flex}.rkfbr.in{animation:rkpop .5s cubic-bezier(.3,1.5,.5,1)}.rkfbr img{height:34px}
+.rki:has(.rkfy.on) .rknp .rkmag{height:290px!important}
 .rkfy.on{display:flex;justify-content:center;align-items:center;gap:14px;font:400 26px var(--pixel);color:#4A4F63}
 .rkfy i{font-style:normal;color:#fff;padding:8px 14px 6px;border-radius:8px;background:#A8A878}.rkfy i.mnt1{background:#EE99AC}
 /* round 109: Pyroar against Obstagoon; the magazine */
@@ -2461,7 +2479,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796316068';
+const BUILDV='1796317489';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -5881,7 +5899,7 @@ const cpH=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return
 const RD_SC={'ep-2':[2,['פרק ״חברים״','The Friends episode']],'s-lpar':[3,['אגם הזעם · פיקאצ׳ו מסרב','Lake of Rage · Pikachu refuses']],'rk-4':[4,['למה דווקא פוקימון?','Why Pokémon?']]},RD_SCS=Object.keys(RD_SC);
 // round 134: Gunther, Giovanni and the Sorting Hat are the NARRATOR's (NR_ROLES below), never cast
 const RD_ROLES=[['mon','ep-2'],['cha','ep-2'],['pho','ep-2'],['ros','ep-2'],['joe','ep-2'],['rac','ep-2'],['jenny','s-lpar'],['misty','s-lpar'],['brock','s-lpar'],['gary','s-lpar'],['joy','s-lpar'],['ash','s-lpar'],
-  ['jes','rk-4'],['jam','rk-4'],['meo','rk-4'],['elsa','rk-4'],['kat','rk-4'],['bey','rk-4']];
+  ['jes','rk-4'],['jam','rk-4'],['meo','rk-4']];
 // ---------- round 134: THE NARRATOR. Recorded lines the screen plays by itself, in place of a reader. NARR[scene][beat key] = [file in nr/, seconds, then]
 // (NR_EN the same for English rooms, empty for now). then 'next' = the next beat comes by itself half a second after the line ends; otherwise it
 // waits for the click as usual. Every beat of every scene passes through nrBeat (from scApply). A click during a line stops it and goes on as usual;
@@ -6265,7 +6283,13 @@ const RK_W={f:'gym',a:'gym',g:'safari',v:'gym',b:'gym',c:'corner',w:'gym',d:'gym
 const RK_COL=['#7AC74C','#6390F0','#F95587'],RK_PSP='#F2C94C',RK_GK=['g','b','p','psp'];
 const RK_WHO={oak:[['פרופ׳ אוק','Prof. Oak'],'img/tr-oak.webp'],jes:[['ג׳סי','Jessie'],'img/tr-jessie.webp'],jam:[['ג׳יימס','James'],'img/tr-james.webp'],meo:[['מיאות׳','Meowth'],'img/tr-meowth.webp'],
   gio:[['ג׳ובאני','Giovanni'],'img/tr-giovanni.webp'],jac:[['ז׳סינת','Jacinthe'],'img/tr-jacinthe.webp'],rkt:[['צוות רוקט','Team Rocket'],'img/tr-rocket.webp'],hat:[['מצנפת המיון','The Sorting Hat'],'img/rk-hat.png'],
-  elsa:[['אלזה','Elsa'],'img/tr-elsa.webp','img/fem-elsa.gif'],kat:[['קטניס','Katniss'],'img/tr-katniss.webp','img/fem-katniss.gif'],bey:[['ביונסה','Beyoncé'],'img/tr-beyonce.webp','img/fem-bey.gif']};
+  elsa:[['אלזה','Elsa'],'img/tr-elsa.webp','img/fem-elsa.gif'],kat:[['קטניס','Katniss'],'img/tr-katniss.webp','img/fem-katniss.gif'],bey:[['ביונסה','Beyoncé'],'img/tr-beyonce.webp','img/fem-bey.gif'],
+  mon:[['מוניקה','Monica'],'img/frf-monica.webp'],rac:[['רייצ׳ל','Rachel'],'img/frf-rachel.webp'],pho:[['פיבי','Phoebe'],'img/frf-phoebe.webp'],clef:[['קלפיירי','Clefairy'],'']};
+// round 140: Monica, Rachel and Phoebe dress up (Holiday Armadillo) as Elsa, Katniss and Beyoncé from m9 on; the costume's name and picture
+// (for now the Elsa/Katniss/Beyoncé sprites stand in for the dressed-up Friends)
+const RK_COS={mon:[['מוניקה־אלזה','Monica-Elsa'],'img/tr-elsa.webp','elsa'],rac:[['רייצ׳ל־קטניס','Rachel-Katniss'],'img/tr-katniss.webp','kat'],pho:[['פיבי־ביונסה','Phoebe-Beyoncé'],'img/tr-beyonce.webp','bey']};
+// the flashback's three pictures (the panel), one per story line
+const RK_FB=[['img/fem-elsa.gif','אחיות שמצילות זו את זו, בלי נסיך','Sisters who save each other, no prince'],['img/fem-katniss.gif','נערה מובילה מהפכה, בסרט הרווחי של השנה','A girl leads a revolution, the year\'s top-grossing film'],['img/fem-bey.gif','״כולנו צריכים להיות פמיניסטים״','"We should all be feminists"']];
 // [key, he, en, who, options]: the key's first letter is the section (RK_W); 'full' = the colour is back (Meowth's eyes), 'auto' = goes on by itself
 SC['rk-4']={rk:1,part:2,label:['למה דווקא פוקימון?','Why Pokémon?'],drop:['c-thinkers','c-cmt','c-pixels','s-fairy'],bar:'c-urge',name:['פרופ׳ אוק','Prof. Oak'],
   lines:n=>{const g=sgF,T=(he,en)=>[he,en];return [
@@ -6320,25 +6344,29 @@ SC['rk-4']={rk:1,part:2,label:['למה דווקא פוקימון?','Why Pokémon
     ['d3',`${g('קח','קחי')} אותם, ונב—`,'Take them, and let\'s—','oak','auto'],
     ['d4','כן, כן. היכונו לצרות, כפולות ומכופלות, וכל זה.','Yes, yes. Prepare for trouble, make it double, all that.','oak','dark'],
     ['d5','היי! זו השורה שלנו!','Hey! That\'s our line!','jam','grab'],
-    ['m0','ששש! הפעם התוכנית לא יכולה להיכשל. משקפי האסטרולוגיה גילו לנו בדיוק מתי יעלה הירח המלא, ומתי הקלפיירי יצאו לרקוד מולו.','Shh! This time the plan can\'t fail. The astrology glasses told us exactly when the full moon rises, and when the Clefairy come out to dance under it.','jes'],
+    ['m0','ששש! הפעם התוכנית לא יכולה להיכשל. הלילה חג הירח, ומשקפי האסטרולוגיה גילו לנו בדיוק מתי יעלה הירח המלא, ומתי הקלפיירי יצאו לרקוד מולו.','Shh! This time the plan can\'t fail. Tonight is the Moon Festival, and the astrology glasses told us exactly when the full moon rises, and when the Clefairy come out to dance under it.','jes'],
     ['m1','הנה הם, בדיוק בזמן! ג׳סי, את פשוט גאון!','There they are, right on time! Jessie, you\'re a genius!','jam'],
     ['m2','אני יודעת. אבל קודם צריך להביס אותם. ג׳יימס, מה אומר ההורוסקופ?','I know. But first we have to beat them. James, what does the horoscope say?','jes'],
     ['m3','מזל שגנבתי אותו מהשתלמות רוקט 2013! המגזין ״הרשעים והנכונים״!','Lucky I stole it from the 2013 Rocket training seminar! "The Wicked and the Right" magazine!','jam'],
     ['m4','מרקורי בהתנגשות עם נפטון, והסוג החזק ביותר הוא... דרקון! שום דבר לא עומד בפניו!','Mercury clashes with Neptune, and the strongest type is... Dragon! Nothing can stand against it!','jam'],
-    ['m5','הבוס השאיל לנו דרגונייט. דרגונייט, דרגון רייג׳!','The boss lent us a Dragonite. Dragonite, Dragon Rage!','jes','rage'],
-    ['m6','זה לא משפיע על קלפיירי...','It doesn\'t affect Clefairy...','sys'],
-    ['m7','בלתי אפשרי! ככה כתוב בכוכבים!','Impossible! It\'s written in the stars!','jes'],
-    ['m8','...מי אתן?!','...who are you?!','jes'],
-    ['m9','אני אלזה, וב־2013 הדהמתי את העולם בסיפור שבו האהבה שמצילה היא בין אחיות, ולא צריך נסיך.','I\'m Elsa. In 2013 I amazed the world with a story where the love that saves is between sisters, and no prince is needed.','elsa'],
-    ['m10','ואני קטניס, וב־2013 הובלתי מהפכה ומרדתי בכל מה שמקובל. הסרט שלי היה הרווחי ביותר בארה״ב ב־2013.','And I\'m Katniss. In 2013 I led a revolution and rebelled against everything accepted. My film was the top-grossing film in the US in 2013.','kat'],
-    ['m11','ואני ביונסה, וב־2013 הכנסתי לשיר שלי נאום: כולנו צריכים להיות פמיניסטים. זה היה אייקוני.','And I\'m Beyoncé. In 2013 I put a speech into my song: We should all be feminists. It was iconic.','bey'],
-    ['m11b','לא כתוב על זה כלום במגזין שלי!','There\'s nothing about this in my magazine!','jam'],
-    ['m11c','המגזין שלכם לא מעודכן. זמן קצר אחריו העולם השתנה.','Your magazine is out of date. Soon after it, the world changed.','kat'],
-    ['m12','וגם פוקימון ידעה להשתנות עם רוח התקופה. ב־2013 נולד סוג חדש, פיירי.','And Pokémon knew to change with the spirit of the times too. In 2013 a new type was born: Fairy.','elsa'],
-    ['m13','נשי, ורוד ועדין. הסוג היחיד שהדרקון ה״גברי״, ששלט עד אז במשחק, לא יכול לגעת בו.','Feminine, pink and gentle. The only type the "manly" Dragon, which ruled the game until then, can\'t touch.','bey','full'],
-    ['m14','בפעם הבאה תגנבו מגזין מעודכן!','Next time, steal an up-to-date magazine!','meo','full'],
-    ['m15','צוות רוקט שוב מתעופף!','Team Rocket\'s blasting off again!','rkt','full'],
-    ['x0','האסטרולוגיה לא השתנתה אלפיים שנה, גם כשהשמיים עצמם זזו.','Astrology hasn\'t changed in 2,000 years, even when the sky itself moved.','oak'],
+    ['m5','קלְף... קלפיי...','Clef... clefairy...','clef'],
+    ['m6','היא אומרת שחג הירח זה חג של בנות, ושהיא רוצה להיות דרקון גדול ומפחיד.','She says the Moon Festival is a girls\' holiday, and she wants to be a big scary dragon.','meo'],
+    ['m7','אפילו הקלפיירי קוראת את המגזין שלנו!','Even the Clefairy reads our magazine!','jes','lol'],
+    ['m8','בנות! יש לי רעיון!','Girls! I have an idea!','mon'],
+    ['m9','אני אלזה! ובאתי לספר לך את סיפור חג הירח.','I\'m Elsa! And I\'ve come to tell you the story of the Moon Festival.','mon'],
+    ['m10','לפני הרבה הרבה שנים, ב־2013, חיו אנשים בשם... המכבים! אה, סליחה, סיפור אחר.','A long, long time ago, in 2013, there lived people called... the Maccabees! Oh, sorry, wrong story.','mon','lol'],
+    ['m11','בימים ההם הדרקון שלט בכל, וגם את, קלפיירי, היית סתם נורמאל. ובנות? חיכו שנסיך יציל אותן.','In those days Dragon ruled everything, and you, Clefairy, were just Normal. And girls? They waited for a prince to save them.','mon'],
+    ['m12','עד שאני סיפרתי על אחיות שמצילות זו את זו. בלי נסיך.','Until I told a story about sisters who save each other. No prince.','mon'],
+    ['m13','ואז הגעתי אני! נערה שמובילה מהפכה, בסרט הרווחי ביותר של השנה.','And then I came along! A girl who leads a revolution, in the year\'s top-grossing film.','rac'],
+    ['m14','ואני הכנסתי לשיר שלי נאום: כולנו צריכים להיות פמיניסטים.','And I put a speech into my song: we should all be feminists.','pho'],
+    ['m15','העולם הבין ש״כמו בת״ זה כוח. ופוקימון התעדכנה איתו: נולד סוג חדש, פיה.','The world understood that "like a girl" is a strength. And Pokémon updated with it: a new type was born, Fairy.','rac'],
+    ['m16','ואת, קלפיירי, הפכת לפיה. הסוג היחיד שהדרקון לא יכול לגעת בו.','And you, Clefairy, became a Fairy. The only type Dragon can\'t touch.','pho','full'],
+    ['m17','מספיק עם הסיפורים! דרגונייט, דרגון רייג׳!','Enough stories! Dragonite, Dragon Rage!','jes','rage'],
+    ['m18','זה לא משפיע על קלפיירי...','It doesn\'t affect Clefairy...','sys','full'],
+    ['m19','בפעם הבאה תגנבו מגזין מעודכן!','Next time, steal an up-to-date magazine!','meo','full'],
+    ['m20','צוות רוקט שוב מתעופף!','Team Rocket\'s blasting off again!','rkt','full'],
+    ['m21','היא אומרת... חג ירח שמח!','She says... Happy Moon Festival!','meo','aww'],
+    ['x0','קלפיירי השתנתה תוך דקה. האסטרולוגיה לא השתנתה אלפיים שנה, גם כשהשמיים עצמם זזו.','Clefairy changed in a minute. Astrology hasn\'t changed in 2,000 years, even when the sky itself moved.','oak'],
     ['x1','פוקימון השתנתה ברגע שהעולם השתנה, וכבר שלושים שנה היא ממשיכה להשתנות, להתאזן ולדייק את עצמה.','Pokémon changed as soon as the world changed, and for thirty years it has kept changing, balancing and sharpening itself.','oak'],
     ['x2','משקפי האסטרולוגיה נכשלו במבחן השינוי.','Astrology\'s glasses failed the change test.','oak'],
     ['e0','כל זוג ראה משהו אמיתי. אבל אף אחד מהם לא עבר את שלושת המבחנים.','Each pair saw something real. But none of them passed all three tests.','oak'],
@@ -6361,7 +6389,7 @@ const RK_SF={jes:[226,432],jam:[246,458],meo:[212,462],cam:[300,305,560,499],bal
 const RK_GC={jes:[34,178],jam:[62,178],meo:[48,202],cam:[0,0,288,240]};
 // Mt. Moon: Team Rocket hide behind the tree; Dragonite and Clefairy as in s-moon; Elsa, Katniss and Beyoncé come out of the cave (fem0)
 // and stand in a row (fem), the one speaking a step forward
-const RK_MN={jes:[22,12],jam:[22,13],meo:[23,12],fem0:[30,10],fem:{elsa:[25,12],kat:[26,12],bey:[27,12]},fwd:{elsa:[25,13],kat:[26,13],bey:[26,13]}};
+const RK_MN={jes:[22,12],jam:[22,13],meo:[23,12],fem0:[24,11],fr0:{mon:[27,11],rac:[28,11],pho:[29,11]},fem:{elsa:[25,12],kat:[26,12],bey:[27,12]},fwd:{elsa:[25,13],kat:[26,13],bey:[26,13]}};
 const rkFeet=(w,t)=>w==='gym'||w==='moon'?mnFeet(w,t):t;
 function rkActorHTML(k,name){const s=mnSpr(k),f=(MN_GRID[S.mn.world]?.ts||22)/22;return `<div class="lsp mna" data-k="${k}"${/^p:/.test(k)?` data-p="${k.slice(2)}"`:''} style="display:none">${name?`<b>${esc(name)}</b>`:''}<i class="lks" style="${s.st};left:${-s.w/2}px;top:${-s.h+3}px;transform:scale(${(s.s*f).toFixed(3)});transform-origin:50% ${s.h-3}px"></i></div>`}
 const rkGi=(r,cls)=>`<img class="rkgi ${cls||''}" src="img/rk-gl-${RK_GK[r]}.png" alt="">`;
@@ -6382,7 +6410,7 @@ function rkWorldHTML(w){const[img,mw,mh]=MN_MAP[w],Z=MN_Z,pl=mnPpl();S.mnN={};pl
       `<svg class="rkrope" id="rkrope" viewBox="0 0 ${mw} ${mh}" style="width:${mw*Z}px;height:${mh*Z}px"><line x1="${B[0]}" y1="${B[1]}" x2="${A[0]}" y2="${A[1]-22}" pathLength="100"/></svg>`+
       `<svg class="rknet" id="rknet" viewBox="0 0 100 60" preserveAspectRatio="none" style="left:${(A[0]-18)*Z}px;top:${(A[1]-30)*Z}px;width:${36*Z}px;height:${30*Z}px">${[...Array(11)].map((_,i)=>`<line x1="${i*10}" y1="0" x2="${i*10}" y2="60"/>`).join('')}${[...Array(7)].map((_,i)=>`<line x1="0" y1="${i*10}" x2="100" y2="${i*10}"/>`).join('')}</svg>`+
       `<div class="rkbal" id="rkbal" style="left:${B[0]*Z}px;top:${B[1]*Z}px"><img src="img/rk-balloon.png" alt=""></div>`}
-  else if(w==='moon')extra=`<i class="mnmoonl" style="left:${MN_RING.c[0]*Z}px;top:${(MN_RING.c[1]-30)*Z}px"></i>${[0,1,2,3].map(i=>rkActorHTML('clef'+i)).join('')}${rkActorHTML('drago')}${['elsa','kat','bey'].map(k=>rkActorHTML(k)).join('')}`;
+  else if(w==='moon')extra=`<i class="mnmoonl" style="left:${MN_RING.c[0]*Z}px;top:${(MN_RING.c[1]-30)*Z}px"></i>${[0,1,2,3].map(i=>rkActorHTML('clef'+i)).join('')}${rkActorHTML('drago')}${['elsa','kat','bey','cpmon','cprac','cppho'].map(k=>rkActorHTML(k)).join('')}`;
   return `<div class="lsin mn${w} rk${w}" id="mnin" style="width:${mw*Z}px;height:${mh*Z}px"><img class="lsimg" src="${img}" alt="" style="width:${mw*Z}px;height:${mh*Z}px">${extra}${tr}</div>`}
 function rkSetWorld(w){if(S.mn.world===w&&$('#mnin'))return false;S.mn.world=w;clearInterval(S.mnDance);$('#mnw').innerHTML=rkWorldHTML(w);
   $('#mnname').textContent=ll(...({gym:['הג׳ים של סלאדון','CELADON GYM'],safari:['ספארי זון','SAFARI ZONE'],corner:['קזינו סלאדון','CELADON GAME CORNER'],moon:['הר הירח','MT. MOON']})[w]);return true}
@@ -6409,6 +6437,7 @@ function rkBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),bar=scSec(cf.bar)?.que
     <div class="rkin rkhs" data-s="hs"><div><img src="img/rk-pyroar.png" alt=""><span>${ll('גריפינדור','Gryffindor')}</span><img src="img/hp-gryffindor.png" alt=""></div><div><img src="img/rk-obstagoon.png" alt=""><span>${ll('הפלפאף','Hufflepuff')}</span><img src="img/hp-hufflepuff.png" alt=""></div></div>
     <div class="rkin rkbet" data-s="bet" id="rkbet"></div>
     <div class="rkin rknp" data-s="np" id="rknp"><div class="rkmag"><img src="img/rk-mag.webp" alt=""><b class="rkmy">2013</b><b class="rkmd">${ll('הסוג החזק ביותר: דרקון!','STRONGEST TYPE: DRAGON!')}</b><span class="rkmj">Grunts Wanted! No Experience, No Salary</span><i class="rknps">${ll('לא מעודכן','OUT OF DATE')}</i></div></div>
+    <div class="rkin rkfb" data-s="fb" id="rkfb"><p class="rkfbh">✦ 2013 ✦</p><div class="rkfbg">${RK_FB.map(([g,he,en],i)=>`<figure data-i="${i}"><img src="${g}" alt=""><figcaption>${ll(he,en)}</figcaption></figure>`).join('')}</div><p class="rkfbr"><img src="img/ic-fairy.webp" alt="">${ll('ופוקימון התעדכנה: נולד סוג חדש, פיה','And Pokémon updated: a new type is born, Fairy')}</p></div>
     <div class="rkin rkfy" data-s="fy" dir="ltr"><i class="mnt0">NORMAL</i> → <i class="mnt1">FAIRY</i></div></div>`;
   const bt=`<div class="rkbt" id="rkbt" dir="ltr"><div class="rkbf" data-s="gy"><div class="rkhp"><b>PYROAR</b><span>Lv50</span><div class="rkbar"><i id="rkhpg"></i></div><em class="rkhpn" id="rkhpn">161/161</em></div><img class="rkmon gy" src="img/rk-pyroar.png" alt=""><img class="rkhat" src="img/rk-hat.png" alt=""><span class="rkhs" id="rkhsg"></span></div>
     <div class="rkbf me" data-s="pk"><img class="rkmon pk" src="img/rk-obstagoon-b.png" alt=""><img class="rkhat" src="img/rk-hat.png" alt=""><span class="rkhs" id="rkhsp"></span><div class="rkhp"><b>OBSTAGOON</b><span>Lv50</span><div class="rkbar"><i id="rkhpo"></i></div><em class="rkhpn" id="rkhpm">168/168</em></div></div><i class="rkbolt" id="rkbolt"></i><i class="rkpow" id="rkpow">×2</i></div>`;
@@ -6427,18 +6456,18 @@ function rkBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),bar=scSec(cf.bar)?.que
 function rkApply(b,anim){const C=S.sc,B=scBeats(C.id),L=RK_L();++C.run;clearInterval(S.scT);clearTimeout(S.rkAT);C.typing=C.fly=0;const st=$('#scst');if(!st)return;
   /* round 127: a click during the place change re-applies the beat without animation; the old timer then bailed out and left the black blink on (black stage, Jessie talking) */clearTimeout(S.rkSwT);$('#mnblink')?.classList.remove('on');
   const key=L[b][0],sec=key[0],opt=L[b][4]||'',who=L[b][3],stepIn=!!anim,run=C.run,M=S.rk;st.dataset.k=key;
-  {const w=RK_WHO[who],nm=st.querySelector('.scname'),lc=$('#sclect'),gf=$('#scgif');st.classList.toggle('mnsys',who==='sys');if(gf){const g=w?.[2]||'';st.classList.toggle('rkgifon',!!g);if(g&&!gf.src.endsWith(g))gf.src=g}if(w){if(nm)nm.textContent=ll(...w[0]);if(lc&&!lc.src.endsWith(w[1])){lc.src=w[1];lc.classList.remove('rise');void lc.offsetWidth;lc.classList.add('rise')}}}
+  {const w=(sec==='m'&&b>=RK_K.m9&&RK_COS[who])||RK_WHO[who],nm=st.querySelector('.scname'),lc=$('#sclect'),gf=$('#scgif');st.classList.toggle('mnsys',who==='sys');st.classList.toggle('rkclef',who==='clef');if(gf){const g=w?.[2]||'';st.classList.toggle('rkgifon',!!g);if(g&&!gf.src.endsWith(g))gf.src=g}if(w){if(nm)nm.textContent=ll(...w[0]);if(lc&&w[1]&&!lc.src.endsWith(w[1])){lc.src=w[1];lc.classList.remove('rise');void lc.offsetWidth;lc.classList.add('rise')}}}
   // the world and its colour
-  const w=RK_W[sec],map=$('#lsmap'),tint=RK_TINT[sec]||'',full=opt==='full'||opt==='ko';
+  const w=RK_W[sec],map=$('#lsmap'),tint=RK_TINT[sec]||'',full=opt==='full'||opt==='ko'||(sec==='m'&&b>=RK_K.m16);
   const swap=stepIn&&S.mn.world&&S.mn.world!==w;
   const paint=()=>{map.classList.remove('tg','tb','tp');if(tint)map.classList.add(tint);const wasFull=map.classList.contains('full');map.classList.toggle('full',!!tint&&full);
     if(stepIn&&tint&&full&&!wasFull){const f=$('#mnflash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');sfx('sfx-shooting-star',.45)}
-    map.classList.toggle('rkend',key==='e4');rkDark(b,stepIn,run);rkStage(b,stepIn?b:-1,run)};
+    map.classList.toggle('rkend',key==='e4');{const fb=sec==='m'&&b>=RK_K.m10&&b<=RK_K.m15,was=map.classList.contains('rksep');map.classList.toggle('rksep',fb);if(stepIn&&fb!==was){const f=$('#mnflash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');sfx('sfx-teleport',.35)}}rkDark(b,stepIn,run);rkStage(b,stepIn?b:-1,run)};
   if(swap){const bl=$('#mnblink');bl.classList.add('on');sfx(tint?'sfx-teleport':'sfx-door',.45);C.fly=1;S.rkSwT=setTimeout(()=>{if(S.sc?.run!==run)return;rkSetWorld(w);paint();bl.classList.remove('on');C.fly=0},420)}
   else{rkSetWorld(w);paint()}
   // music: Team Rocket's theme from their entrance to the end of each scene; each place its own
   if(stepIn){if(key==='a4'||key==='b4'||key==='d4'){BGM.cur=null;music('mus-rocket',{vol:.6,fade:40,loop:false});setTimeout(()=>musPre('mus-rocket'),3000);if(key==='d4')setTimeout(()=>{if(BGM.cur==='mus-rocket'&&BGM.a){BGM.a.pause();BGM.cur=null;BGM.a=null}},2300)}
-    const mu={g0:['mus-natpark',.2],c0:['mus-fr-gamecorner',.2],m0:['mus-fr-mtmoon',.2],m8:['mus-halo',.32],v0:[null],w0:[null],x0:[null],e3:['mus-badge',.4]}[key];if(mu)music(mu[0],mu[0]?{vol:mu[1],loop:key!=='e3'}:undefined)}
+    const mu={g0:['mus-natpark',.2],c0:['mus-fr-gamecorner',.2],m0:['mus-fr-mtmoon',.2],m9:['mus-halo',.32],v0:[null],w0:[null],x0:[null],e3:['mus-badge',.4]}[key];if(mu)music(mu[0],mu[0]?{vol:mu[1],loop:key!=='e3'}:undefined)}
   rkPanel(b,stepIn);
   // the phones: the pick, the bet, the year
   if(opt==='pick'){const r=rkRound(b+1);if(!M.pk||M.pk.r!==r){M.pk={r,sid:String(Date.now()%1e7),ph:'go',t:0};M.st=rkMeAt(b);M.walking=0}}else M.pk=null;
@@ -6446,9 +6475,9 @@ function rkApply(b,anim){const C=S.sc,B=scBeats(C.id),L=RK_L();++C.run;clearInte
   gamePub();rkPoll();
   scType(B[b].t,anim);
   // what plays by itself once the line is typed: the interruptions, the grab, Dragon Rage
-  if(stepIn&&['auto','grab','rage'].includes(opt)){let td=0;S.rkAT=setInterval(()=>{if(S.sc?.run!==run||cur()?.id!=='rk-4'){clearInterval(S.rkAT);return}if(S.sc.typing){td=0;return}td=td||Date.now();
-    if(Date.now()-td<(opt==='auto'?1200:450))return;clearInterval(S.rkAT);
-    if(opt==='auto')go(1);else if(opt==='grab')rkGrab(run);else if(opt==='rage')rkRage(run,()=>{if(S.sc?.run===run)go(1)})},90)}}
+  if(stepIn&&['auto','grab','rage','lol','aww'].includes(opt)){let td=0;S.rkAT=setInterval(()=>{if(S.sc?.run!==run||cur()?.id!=='rk-4'){clearInterval(S.rkAT);return}if(S.sc.typing){td=0;return}td=td||Date.now();
+    if(Date.now()-td<(opt==='auto'?1200:opt==='lol'||opt==='aww'?250:450))return;clearInterval(S.rkAT);
+    if(opt==='lol')cpLaugh();else if(opt==='aww')sfx('sfx-aww',.7);else if(opt==='auto')go(1);else if(opt==='grab')rkGrab(run);else if(opt==='rage')rkRage(run,()=>{if(S.sc?.run===run)go(1)})},90)}}
 function rkDark(b,stepIn,run){const K=RK_K,d=$('#rkdark'),R=$('#rkR'),on=b===K.a4||b===K.b4;if(!d)return;
   d.classList.toggle('on',on||(b===K.d4&&stepIn));R.classList.remove('pop');
   if(stepIn&&(on||b===K.d4)){void R.offsetWidth;R.classList.add('pop');R.classList.toggle('short',b===K.d4)}
@@ -6464,13 +6493,16 @@ function rkPanel(b,stepIn){const key=rkKey(b),sec=key[0],K=RK_K,r=rkRound(b);
   bd.querySelectorAll('.rkr[data-r]').forEach(row=>{const i=+row.dataset.r,on=b>=open[i];row.classList.toggle('on',on);if(stepIn&&b===open[i]){row.classList.remove('in');void row.offsetWidth;row.classList.add('in')}
     row.querySelectorAll('i[data-t]').forEach(c=>{const t=+c.dataset.t,x=i<3&&t===i&&b>=fail[i],ok=i===3&&b>=K.e3;c.textContent=x?'✗':ok?'✓':'';c.className=x?'x':ok?'ok':'';if(stepIn&&((x&&b===fail[i])||(ok&&b===K.e3))){c.classList.add('in');sfx(x?'sfx-denied':'sfx-tink',.5)}})});
   // the info block
-  const S1=b<K.f2?'bl':b<=K.f4?'qs':b>=K.a1&&b<=K.a9?'th':b>=K.b1&&b<=K.b7?'hp':b>=K.d1&&b<=K.d5||b>=K.x0&&b<=K.x2?'zd':b>=K.g1&&b<=K.g4?'res':b>=K.g5&&b<=K.g7?'ev':b>=K.c5&&b<=K.c9?'hs':b>=K.m5&&b<=K.m11?'np':b>=K.m12&&b<=K.m14?'np fy':'';
+  const S1=b<K.f2?'bl':b<=K.f4?'qs':b>=K.a1&&b<=K.a9?'th':b>=K.b1&&b<=K.b7?'hp':b>=K.d1&&b<=K.d5||b>=K.x0&&b<=K.x2?'zd':b>=K.g1&&b<=K.g4?'res':b>=K.g5&&b<=K.g7?'ev':b>=K.c5&&b<=K.c9?'hs':b>=K.m5&&b<=K.m11?'np':b>=K.m12&&b<=K.m15?'fb':b>=K.m16&&b<=K.m21?'np fy':'';
   const on=new Set(S1.split(' ').filter(Boolean));$('#rki').classList.toggle('on',on.size>0);
   $('#rki').querySelectorAll('.rkin').forEach(e=>{const v=on.has(e.dataset.s);const was=e.classList.contains('on');e.classList.toggle('on',v);if(v&&!was&&stepIn){e.classList.remove('in');void e.offsetWidth;e.classList.add('in')}});
   $('#rki').querySelectorAll('.rkthc').forEach((f,i)=>{const on=b>=(i?K.a2:K.a1),was=f.classList.contains('on');f.classList.toggle('on',on);f.classList.toggle('now',b===(i?K.a2:K.a1));if(on&&!was&&stepIn){f.classList.remove('in');void f.offsetWidth;f.classList.add('in')}});
   $('#rkzp').textContent=b>=K.x0?ll('השמיים זזו בערך ב־30°. המזלות לא זזו.','The sky moved about 30°. The signs didn\'t.'):ll('שיטה בת אלפיים שנה · 12 מזלות','A 2,000-year-old system · 12 signs');
   $('#rki').querySelectorAll('.rkqs p').forEach(q=>q.classList.toggle('on',b>=K.f3));
-  $('#rknp').classList.toggle('old',b>=K.m11c)}
+  $('#rknp').classList.toggle('old',b>=K.m18);
+  // round 140: the flashback's pictures pile up one per story line (the one being told big), then the result row
+  {const fb=$('#rkfb');if(fb){const at=b-K.m12;fb.querySelectorAll('figure').forEach((f,i)=>{const on=b>=K.m15||i<=at,now=b<K.m15&&i===at;f.classList.toggle('on',on);f.classList.toggle('now',now);if(stepIn&&now){f.classList.remove('in');void f.offsetWidth;f.classList.add('in')}});
+    const r=fb.querySelector('.rkfbr'),was=r.classList.contains('on');r.classList.toggle('on',b>=K.m15);if(stepIn&&b===K.m15&&!was){r.classList.remove('in');void r.offsetWidth;r.classList.add('in');sfx('sfx-shooting-star',.45)}}}}
 // where the subject stands: at the foot of the stem, then below the last ball opened, in the middle at the end
 function rkMeAt(b){const K=RK_K,n=(b>K.f4)+(b>K.v2)+(b>K.w2);if(b>=K.e0)return [6,12];return n?[RK_G.balls[rkBall(n-1)],12]:RK_G.me}
 // the actors at beat b; `into` = the beat being stepped into (its animation plays)
@@ -6501,10 +6533,11 @@ function rkStage(b,into,run){const key=rkKey(b),sec=key[0],K=RK_K,w=S.mn.world,l
     if(rkOpt(b)==='pick')rkPickPaint();return}
   if(w==='safari'){mnCam(RK_SF.cam,false);['jessie','james','meowth'].forEach(k=>mnPut(k,null));rkSafari(b,into,run)}
   // the other tinted scenes: Team Rocket on stage, facing the action
-  if(w==='moon'){mnCam(MN_CAM.moon,false);[['jessie',RK_MN.jes],['james',RK_MN.jam],['meowth',RK_MN.meo]].forEach(([k,t])=>mnAt(k,t,b>=K.m8?'r':'l'));rkMoon(b,into,run);}
+  if(w==='moon'){mnCam(MN_CAM.moon,false);[['jessie',RK_MN.jes],['james',RK_MN.jam],['meowth',RK_MN.meo]].forEach(([k,t])=>mnAt(k,t,b>=K.m8&&b<K.m17?'r':'l'));rkMoon(b,into,run);}
   else if(w==='corner'){mnCam(RK_GC.cam,false);[['jessie',RK_GC.jes],['james',RK_GC.jam],['meowth',RK_GC.meo]].forEach(([k,p])=>mnPut(k,p,'r',0));rkCorner(b,into,run)}
   // blasting off: up and away, a twinkle
-  if([K.g7,K.c9,K.m15].includes(b)){if(into===b)rkBlast(run,key==='m15'?1500:key==='g7'?1500:300);else{['jessie','james','meowth'].forEach(k=>mnPut(k,null));$('#rkbal')?.classList.add('gone')}}}
+  if(b===K.m21){['jessie','james','meowth'].forEach(k=>mnPut(k,null))}
+  if([K.g7,K.c9,K.m20].includes(b)){if(into===b)rkBlast(run,key==='m20'?1500:key==='g7'?1500:300);else{['jessie','james','meowth'].forEach(k=>mnPut(k,null));$('#rkbal')?.classList.add('gone')}}}
 function rkBlast(run,delay){setTimeout(()=>{if(S.sc?.run!==run)return;const bl=$('#rkbal');if(bl){bl.classList.remove('shake');bl.classList.add('rkblast')}['jessie','james','meowth'].forEach((k,i)=>{const e=mnEl(k);if(!e||e.style.display==='none')return;e.style.transition='none';e.classList.remove('rkblast');void e.offsetWidth;e.classList.add('rkblast');e.style.animationDelay=i*.06+'s'});sfx('sfx-faint-fall',.4);
   setTimeout(()=>{if(S.sc?.run!==run)return;const m=$('#lsmap');m.insertAdjacentHTML('beforeend','<i class="rkstar">✦</i>');sfx('sfx-tink',.7);setTimeout(()=>m.querySelector('.rkstar')?.remove(),1400)},1150)},delay)}
 // the green scene from the balloon: through Durkheim's mode the eight are one grey huddle; Jessie flips it to Marx's: black against white,
@@ -6551,27 +6584,41 @@ function rkCorner(b,into,run){const K=RK_K,live=()=>S.sc?.run===run,sl=$('#rkslo
     setTimeout(()=>{if(!live())return;drain(hpP,nP,161,0,161,1000);setTimeout(()=>{if(!live())return;bt.classList.add('ko');sfx('sfx-faint-fall',.5);cmtCry(668,.4)},1100)},4300)}}
 // the purple scene: Mt. Moon (the Clefairy dance, Dragonite, the FAIRY tag, Jacinthe, the Moonblast)
 function rkMoon(b,into,run){const K=RK_K,P=MN_P.moon,live=()=>S.sc?.run===run,G=mnFeet('moon',P.dra),Cf=mnFeet('moon',P.clf),O=mnFeet('moon',RK_MN.jes);
-  // the Clefairy: none before the moon rises (m0); they come out on m1 and dance; one goes to fight Dragonite (m5); the rest stop to watch,
-  // and dance again once Fairy is born (m12)
-  const fw=b>=K.m5,watch=b>=K.m5&&b<K.m12;
+  // round 140. The Clefairy: none before the moon rises (m0); they come out on m1 and dance. On m5 a sad one (clef0) steps out of the ring and
+  // stays in front for the story; the rest stop to watch Dragon Rage (m17-m19) and dance again after; on m21 she joins the dance, happy
+  const sad=b>=K.m5&&b<K.m21,watch=b>=K.m17&&b<K.m20;
   if(b<K.m1){mnDance(false);[0,1,2,3].forEach(i=>mnPut('clef'+i,null))}
   else if(into===K.m1){mnDance(false);[0,1,2,3].forEach(i=>mnPut('clef'+i,null));[0,1,2,3].forEach(i=>setTimeout(()=>{if(!live())return;mnPut('clef'+i,mnRing(i),0,0);mnFlash(mnRing(i));sfx('sfx-tink',.35);if(i===3)mnDance(true)},1300+i*260))}
   else if(watch){mnDance(false);[1,2,3].forEach(i=>mnPut('clef'+i,mnRing(i),0,0))}
-  else mnDance(true,fw?'clef0':null);
-  if(fw){if(into===K.m5){mnPut('clef0',mnRing(0),0,0);mnWalk('clef0',[mnRing(0),...mnPath('moon',[18,10],P.clf)],0,150,()=>mnPut('clef0',Cf,0,4))}else if(into!==K.m15)mnPut('clef0',Cf,0,4)}
+  else mnDance(true,sad?'clef0':null);
+  if(sad){if(into===K.m5){mnPut('clef0',mnRing(0),0,0);setTimeout(()=>{if(!live())return;mnWalk('clef0',[mnRing(0),...mnPath('moon',[18,10],P.clf)],0,55,()=>{if(!live())return;mnPut('clef0',Cf,0,4);mnSay('clef0','💧','mk');cmtCry(35,.6)})},250)}
+    else if(into!==K.m20)mnPut('clef0',Cf,0,4)}
+  if(into!==K.m5)mnSay('clef0',b>=K.m5&&b<=K.m7?'💧':b>=K.m21?'♪':'','mk');
+  if(into===K.m21)cmtCry(35,.7);
+  // her type: NORMAL from "you were just Normal" (m11), FAIRY from m16
   {const el=mnEl('clef0');if(el&&!el.querySelector('.mntag'))el.insertAdjacentHTML('beforeend','<i class="mntag" style="display:none"></i>');const t=el?.querySelector('.mntag');
-   if(t){t.style.display=b>=K.m6&&b<=K.m14?'':'none';const fy=b>=K.m12&&into!==K.m12;t.textContent=fy?'FAIRY':'NORMAL';t.classList.toggle('fy',fy)}}
-  if(into===K.m12){const t=mnEl('clef0')?.querySelector('.mntag');if(t)setTimeout(()=>{if(!live())return;t.classList.add('flip');setTimeout(()=>{if(!live())return;t.textContent='FAIRY';t.classList.add('fy');t.classList.remove('flip');sfx('sfx-shooting-star',.55);mnSpark(Cf)},260)},400)}
-  if(into===K.m6){sfx('sfx-denied',.55);const c=mnEl('clef0');c?.classList.remove('mnhop');void c?.offsetWidth;c?.classList.add('mnhop')}
-  if(b<K.m5||b>K.m15||(b===K.m15&&into!==b))mnPut('drago',null);
-  else if(into===K.m5){mnPut('drago',null);setTimeout(()=>{if(!live())return;sfx('sfx-ball-toss',.6);mnShot('ball',[O[0]-6,O[1]-18],[G[0],G[1]-12],450,()=>{if(!live())return;sfx('sfx-ball-poof',.6);mnFlash(G);mnPut('drago',G,0,0);cmtCry(149,.6)})},500)}
+   if(t){t.style.display=b>=K.m11&&b<=K.m20?'':'none';const fy=b>=K.m16&&into!==K.m16;t.textContent=fy?'FAIRY':'NORMAL';t.classList.toggle('fy',fy)}}
+  if(into===K.m16){const t=mnEl('clef0')?.querySelector('.mntag');if(t)setTimeout(()=>{if(!live())return;t.classList.add('flip');setTimeout(()=>{if(!live())return;t.textContent='FAIRY';t.classList.add('fy');t.classList.remove('flip');sfx('sfx-shooting-star',.55);mnSpark(Cf)},260)},700)}
+  if(into===K.m18){sfx('sfx-denied',.55);const c=mnEl('clef0');c?.classList.remove('mnhop');void c?.offsetWidth;c?.classList.add('mnhop')}
+  // Dragonite: thrown in on Dragon Rage (m17), gone after the blast
+  if(b<K.m17||b>K.m20||(b===K.m20&&into!==b))mnPut('drago',null);
+  else if(into===K.m17){mnPut('drago',null);setTimeout(()=>{if(!live())return;sfx('sfx-ball-toss',.6);mnShot('ball',[O[0]-6,O[1]-18],[G[0],G[1]-12],450,()=>{if(!live())return;sfx('sfx-ball-poof',.6);mnFlash(G);mnPut('drago',G,0,0);cmtCry(149,.6)})},500)}
   else mnPut('drago',G,0,0);
-  // Elsa, Katniss and Beyoncé: out of the cave on m8 (one after another), the one speaking a step forward
-  const F=RK_MN.fem,spk=x=>x===K.m13?'elsa':x===K.m12?'kat':x>=K.m11?'bey':x===K.m10?'kat':x===K.m9?'elsa':'',at=(k,x)=>spk(x)===k?RK_MN.fwd[k]:F[k];
-  ['elsa','kat','bey'].forEach((k,i)=>{if(b<K.m8){mnPut(k,null);return}
-    if(into===K.m8){mnPut(k,null);setTimeout(()=>{if(live())mnGo(k,RK_MN.fem0,F[k],'l',80)},600+i*900);return}
-    const to=at(k,b),fr=at(k,b-1);if(into===b&&fr!==to)mnGo(k,fr,to,'l',70);else mnAt(k,to,'l')});
-  if(into===K.m15){setTimeout(()=>{if(!live())return;mnFrames('clef0',2,[0,1,2,2,2],130,()=>mnPut('clef0',Cf,0,4));sfx('sfx-tink',.6);mnShot('mb',[Cf[0]+8,Cf[1]-18],[O[0],O[1]-22],520,()=>{if(!live())return;mnFlash(O);const d=mnEl('drago');d?.classList.add('mnhurt')})},200)}}
+  // Monica, Rachel and Phoebe have watched from beside the house all along. m8: '!' over them, into the house one by one, then out of its
+  // door dressed up as Elsa, Katniss and Beyoncé (Halo starts) and to their row; the one speaking a step forward
+  const CS={mon:'elsa',rac:'kat',pho:'bey'},F=RK_MN.fem,D=RK_MN.fem0,
+    spk=x=>x>=K.m9&&x<=K.m12?'elsa':x===K.m13||x===K.m15?'kat':x===K.m14||x===K.m16?'bey':'',at=(k,x)=>spk(x)===k?RK_MN.fwd[k]:F[k];
+  ['mon','rac','pho'].forEach((f,i)=>{const pk='cp'+f,ck=CS[f],H=RK_MN.fr0[f];mnSay(pk,'');
+    if(b<K.m8){mnAt(pk,H,'l');mnPut(ck,null);return}
+    if(into===K.m8){mnAt(pk,H,'l');mnPut(ck,null);
+      setTimeout(()=>{if(!live())return;mnSay(pk,'!','bang');if(!i)sfx('sfx-excl',.5)},300+i*120);
+      setTimeout(()=>{if(!live())return;mnSay(pk,'');mnGo(pk,H,D,'u',90,()=>{if(!live())return;mnPut(pk,null);sfx('sfx-door',.35)})},1500+i*450);
+      setTimeout(()=>{if(!live())return;if(!i){sfx('sfx-door',.5);music('mus-halo',{vol:.32})}mnGo(ck,D,F[ck],'l',80)},4600+i*650);return}
+    mnPut(pk,null);
+    if(b===K.m8){mnAt(ck,F[ck],'l');return}
+    const to=at(ck,b),fr=at(ck,b-1);if(into===b&&fr!==to)mnGo(ck,fr,to,'l',70);else mnAt(ck,to,'l')});
+  // the blast (m20): Clefairy hits back at Team Rocket
+  if(into===K.m20){setTimeout(()=>{if(!live())return;mnFrames('clef0',2,[0,1,2,2,2],130,()=>mnPut('clef0',Cf,0,4));sfx('sfx-tink',.6);mnShot('mb',[Cf[0]+8,Cf[1]-18],[O[0],O[1]-22],520,()=>{if(!live())return;mnFlash(O);const d=mnEl('drago');d?.classList.add('mnhurt')})},200)}}
 function rkRage(run,cb){const P=MN_P.moon,G=mnFeet('moon',P.dra),Cf=mnFeet('moon',P.clf);mnFrames('drago',1,[0,1,2,2,1,0],110,null);setTimeout(()=>{if(S.sc?.run!==run)return;mnShot('dr',[G[0]-10,G[1]-24],[Cf[0],Cf[1]-16],560,cb)},260)}
 // the grab: the floating glasses fly to James, and Team Rocket vanish in a puff
 function rkGrab(run){const M=S.rk,b=S.sc.b,r=rkRound(b),fl=$('#rkfloat'),J=mnFeet('gym',RK_G.jam);if(!fl)return;M.grabbed=M.grabbed||[];
