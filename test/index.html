@@ -1971,6 +1971,16 @@ body:has(.intronudge) #introfab{display:none}
 @keyframes scbadge{0%{transform:scale(2.4)}60%{transform:scale(.9)}}
 .twtrn{position:absolute;width:0;height:0}.twlw{position:absolute;left:0;top:0;width:0;height:0;transition:opacity .3s}.twlw.in,.twlw.gone{opacity:0}.twlw .lkq b{color:#F2C94C}.twlw .lki{height:auto;margin:-4px 0 -2px}.twlw .lws{display:block;image-rendering:pixelated;background-repeat:no-repeat;margin:0 auto}.twlw .lwbang{top:-64px;scale:1.8;transform-origin:0 100%}
 /* round 133: everyone's own water Pokémon (twSurfP) */.twsm{position:absolute;left:0;top:0;pointer-events:none;transition:opacity .6s}.twsm.tw-out{opacity:0}.twsm .lkq{transform:translate(-50%,-75%)}.twsmi{display:block;width:64px;height:64px;background:url(img/surf-mons.png) 0 0/128px 4608px no-repeat;image-rendering:pixelated;animation:lwpop .3s cubic-bezier(.3,1.8,.5,1)}.twp.surf .lks{height:50px!important}
+.twsm.twrd .twsmi{animation:none}
+.twbalin{position:relative;width:86px;height:150px;animation:rkbb 2.4s ease-in-out infinite}
+.twbalin img{position:absolute;left:0;top:0;width:86px;height:112px;image-rendering:pixelated}
+.twbch{position:absolute;top:116px;left:8px;width:32px;height:32px;background:url(img/rk-chair-0.png) 0 0/32px 32px no-repeat;image-rendering:pixelated;opacity:0;transition:opacity .25s}
+.twbch[data-i="1"]{left:46px;background-image:url(img/rk-chair-1.png)}
+.twbch::before{content:'';position:absolute;left:15px;top:-12px;width:2px;height:12px;background:#6b5233}
+.twbal.ld .twbch{opacity:1}
+.twchh{display:block;width:32px;height:32px;margin-bottom:-8px;background:url(img/rk-chair-0.png) 0 0/32px 32px no-repeat;image-rendering:pixelated;transition:opacity .2s}
+.twchh[data-i="1"]{background-image:url(img/rk-chair-1.png)}
+.twrk.ld .twchh{opacity:0}
 /* round 87: Bill's ball, Vaporeon in the water and the ride north (lwSurf) */.twlw.lwball{transition:transform .42s cubic-bezier(.2,.9,.4,1)}.lwball .lkq i{display:block;width:28px;height:28px;background:url(img/it-poke-ball.webp) center/contain no-repeat;image-rendering:pixelated;animation:lwspin .42s linear}@keyframes lwspin{to{rotate:360deg}}.twlw .lwv{display:block;width:72px;height:72px;background-size:432px 72px;background-repeat:no-repeat;image-rendering:pixelated;margin:0 auto}.lwmon .lwv{animation:lwpop .3s cubic-bezier(.3,1.8,.5,1)}@keyframes lwpop{from{scale:.2;filter:brightness(4)}}.twlw.surf .lws{height:52px!important}.twlw.surf .lwv{margin-top:-50px;position:relative}.twtrn .lkq b{color:#F2C94C}.twtrn img{position:absolute;left:0;bottom:0;transform:translateX(-50%);image-rendering:pixelated;max-width:none;filter:drop-shadow(0 0 6px rgba(242,201,76,.9))}.twtrn b{position:absolute;left:0;bottom:calc(100% + 0px);transform:translate(-50%,-100%);margin-top:-8px;white-space:nowrap;font-size:20px;color:#F2C94C;text-shadow:0 2px 0 #161A2E,0 0 6px #161A2E}
 .trmeet{position:absolute;top:70px;bottom:90px;width:780px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;z-index:60;pointer-events:none;animation:trmin .6s ease-out}.trmeet.r{right:40px}.trmeet.l{left:40px}@keyframes trmin{from{opacity:0;transform:translateY(30px)}}
 .trmeet .trbub{order:1;position:relative;background:#F6F1E7;color:#22263A;border-radius:24px;padding:22px 26px;box-shadow:0 8px 0 rgba(0,0,0,.35);width:100%;box-sizing:border-box;text-align:center}.trmeet .trbub::after{content:'';position:absolute;left:50%;bottom:-22px;border:14px solid transparent;border-top:22px solid #F6F1E7;transform:translateX(-50%)}
@@ -2484,7 +2494,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796321230';
+const BUILDV='1796324344';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -4647,7 +4657,7 @@ const TW_LEGS={'w-pewter':[{town:'pallet',to:'exit'},{town:'pewter',to:'door'}],
  'w-fuchsia':[{town:'celadon',to:'exit',from:'door',anim:true},{town:'fuchsia',to:'door',balls:true}],
  'w-tower':[{town:'fuchsia',to:'exit',from:'door',anim:true},{town:'lavender',to:'door',anim:true},{town:'tower',to:'door',place:true,anim:true}],
  'w-saffron':[{town:'tower',to:'exit',anim:true},{town:'saffron',to:'door',balls:true}],
- 'w-cinnabar':[{town:'saffron',to:'exit',from:'door',anim:true},{town:'cinnabar',to:'door',balls:true}],
+ 'w-cinnabar':[{town:'saffron',to:'exit',from:'door',anim:true},{town:'cinnabar',to:'door',balls:true,rocket:true}],
  'w-mansion':[{town:'cinnabar',to:'bld',from:'door',anim:true},{town:'mansion',to:'door',place:true,anim:true}],
  'w-viridian':[{town:'mansion',to:'exit',anim:true},{town:'viridian',to:'door',balls:true}],
  // round 57: the last walk, out of Viridian on the west road (Route 22) and up the Indigo Plateau to the League's door; `end`: the door leads to the Hall of Fame (no gym)
@@ -4711,7 +4721,7 @@ function twRun(){const tw=S.tw,run=S.twRun=(S.twRun||0)+1;let last=performance.n
       if(P.to){P.k+=(P.jump?(Math.abs(P.to[0]-P.from[0])>1.5?3.4:4.2):6)*dt;if(P.jump){const h=Math.sin(Math.PI*Math.min(1,P.k));el.style.setProperty('--hy',(-h*14).toFixed(1)+'px');el.style.setProperty('--hs',(1+h*.1).toFixed(3));el.style.setProperty('--ho',h>.02?'1':'0');if(P.k>=1){P.jump=false;el.style.setProperty('--hy','0px');el.style.setProperty('--hs','1');el.style.setProperty('--ho','0')}}if(P.k>=1){P.x=P.to[0];P.y=P.to[1];P.to=null;twCardTouch(p,P);twArrive(p,P)}else{P.x=P.from[0]+(P.to[0]-P.from[0])*P.k;P.y=P.from[1]+(P.to[1]-P.from[1])*P.k}}
       if(m&&m.s===tw.sid&&m.t!=null&&m.t!==P.lt){const fresh=P.lt!=null;P.lt=m.t;if(fresh&&tw.ph==='free')twThrow(tw,P)}
       if(m&&m.s===tw.sid&&m.b&&m.b!==P.lb){const fresh=P.lb!=null;P.lb=m.b;if(fresh||Date.now()-m.b<4000){el.classList.remove('hl');void el.offsetWidth;el.classList.add('hl');clearTimeout(P.hlT);P.hlT=setTimeout(()=>el.classList.remove('hl'),1600)}}
-      el.style.transform=`translate(${Math.round((P.x+.5)*c)}px,${Math.round((P.y+TW_FEET-(P.lift||0))*c)}px)`;el.style.zIndex=P.lift?998:Math.round(P.y*10)+5;
+      el.style.transform=`translate(${Math.round((P.x+.5)*c)}px,${Math.round((P.y+TW_FEET-(P.lift||0))*c)}px)`;el.style.zIndex=P.lift&&!P.ride?998:Math.round(P.y*10)+5;
       if(!P.to&&!P.lift&&!twWalk(T,Math.round(P.x),Math.round(P.y))){const q=twNear(T,Math.round(P.x),Math.round(P.y));if(q){P.x=q[0];P.y=q[1]}}
       if(tw.leg?.hide){const[h0,h1,h2,h3]=tw.leg.hide;el.style.opacity=(P.x>h0-.5&&P.x<h2+.5&&P.y>h1-.5&&P.y<h3+.5)?'0':''}
       const sp=el.querySelector('.lks'),n=twAv(p),fr=(P.to||P.walk)?[1,0,2,0][Math.floor(t/(P.walk?125/TW_AK:125))%4]:0,key=n+'|'+(P.d||'d')+'|'+fr;if(sp.dataset.s!==key){if(!sp.dataset.s)sp.style.cssText=owStyle(n);sp.style.backgroundPosition=owPos(n,P.d||'d',fr);sp.dataset.s=key}});
@@ -4808,9 +4818,10 @@ function twLeg(it,i){const L=twLegsOf(it.id)[i];let tw=S.tw;
   if(L.end)S.mgSlots={};tw.extra=0;tw.leg=L;tw.legI=i;tw.ph=call?'intro':'go';tw.to=L.to;tw.end=Date.now()+dur;tw.order=[];tw.got={};tw.ending=false;const T=TOWN[L.town];tw.tgt=new Set(twCells(T,L.to).map(p=>p.join(',')));tw.dist=twBfs(T,twCells(T,L.to));tw.cards=!L.anim&&L.to==='door'?twCardsFor(L.town,dur/(S.fastOn?.5:1)):null;Object.values(tw.pos).forEach(P=>{P.cg=undefined});
   const cv=$('#cv'),inOut=TOWN[L.town]?.inside||TOWN[S.twPrev]?.inside;cv.innerHTML=`<div class="st twst"></div>`;twMount(cv.firstElementChild,1920,1080,0,0);
   if(S.twPrev&&S.twPrev!==L.town&&inOut){sfx('sfx-door',.6);cv.insertAdjacentHTML('beforeend','<i class="twblink"></i>');setTimeout(()=>$('.twblink')?.remove(),700)}S.twPrev=L.town;
-  music(TW_MUS[L.town]||'mus-route101',{vol:.2});if(L.place)trNpc(trNum());else if(TR_PLACE[L.town])trNpc(trLast());
+  const rk=call&&L.rocket;if(rk)twRkRide(tw);
+  music(rk?'mus-rocket':TW_MUS[L.town]||'mus-route101',{vol:.2});if(L.place)trNpc(trNum());else if(TR_PLACE[L.town])trNpc(trLast());
   const ldTo=TW_LEAD[it.id]||(L.via&&TW_LEAD[L.via]);tw.lead=!!(L.anim&&i===0&&L.from==='door'&&ldTo&&who);if(tw.lead)lwLead(who,ldTo);
-  if(call)lwCall(who,()=>{if(S.tw!==tw||cur()!==it||tw.ph!=='intro')return;tw.ph='go';tw.end=Date.now()+dur+(tw.extra||0);twMarks();gamePub()});
+  if(call){const fin=()=>{if(S.tw!==tw||cur()!==it||tw.ph!=='intro')return;tw.ph='go';tw.end=Date.now()+dur+(tw.extra||0);twMarks();gamePub()};if(rk)twRocket(it,tw,who,fin);else lwCall(who,fin)}
   if(L.anim){$('#twhud')?.classList.add('hide');twAuto(it,L)}gamePub()}
 // FireRed: every map plays its own town's theme (Cerulean and Fuchsia share one, Saffron uses Pewter's, as in the game; the climb to the League is Victory Road)
 const TW_MUS={pallet:'mus-fr-pallet',pewter:'mus-fr-pewter',cerulean:'mus-fr-cerulean',vermilion:'mus-fr-vermilion',ssanne:'mus-fr-ssanne',celadon:'mus-fr-celadon',fuchsia:'mus-fr-cerulean',lavender:'mus-fr-lavender',tower:'mus-fr-tower',saffron:'mus-fr-pewter',cinnabar:'mus-fr-cinnabar',mansion:'mus-fr-mansion',viridian:'mus-fr-viridian',indigo:'mus-fr-victoryroad'};
@@ -4870,9 +4881,9 @@ const TW_VIA={'w-celadon':'w-ssanne','w-saffron':'w-tower','w-viridian':'w-mansi
 const LW={eyal:[21,32],bill:[25,33],turo:[21,32]},LW_NAME={eyal:['אייל','EYAL'],oak:['פרופ׳ אוק','PROF. OAK'],turo:['פרופ׳ טורו','PROF. TURO'],bill:['ביל','BILL']};
 const TW_LEAD={'w-cerulean':'exit','w-ssanne':[[47,18],[47,19],[47,17]],'w-tower':'exit','w-mansion':'exit'};
 const lwWho=()=>{const p=partNow();return p===2?'oak':LECT_MINI[p]||null};
-function lwSprite(who,d,f){if(prOn(who))return chrFit(prId(who),who==='oak'?chrRef('oak',3):chrRef(who,2),d,f);if(who==='oak')return `${oakStyle()};background-position:${oakPos(d,f)}`;const[w,h]=LW[who];
+function lwSprite(who,d,f){if(TW_RKF[who])return chrFit(who,chrRef('jessie',2),d,TW_RKF[who][f]);if(prOn(who))return chrFit(prId(who),who==='oak'?chrRef('oak',3):chrRef(who,2),d,f);if(who==='oak')return `${oakStyle()};background-position:${oakPos(d,f)}`;const[w,h]=LW[who];
   return `width:${w*2}px;height:${h*2}px;background-image:url(img/lw-${who}.png);background-size:${w*6}px ${h*8}px;background-position:${-f*w*2}px ${-'dlru'.indexOf(d)*h*2}px`}
-function lwMake(who,x,y,d){const on=$('#twon');if(!on)return null;on.querySelector('.twlw')?.remove();
+function lwMake(who,x,y,d){const on=$('#twon');if(!on)return null;on.querySelector('.twlw:not(.twrk)')?.remove();
   on.insertAdjacentHTML('beforeend',`<div class="twlw"><div class="lkq"><b>${ll(...LW_NAME[who])}</b><span class="lki"><i class="lws"></i></span></div></div>`);
   const L={el:on.querySelector('.twlw'),who,x,y,d,tw:S.tw};lwPut(L);return L}
 function lwPut(L,f=0){const c=L.tw.c;L.el.style.transform=`translate(${Math.round((L.x+.5)*c)}px,${Math.round((L.y+TW_FEET)*c)}px)`;L.el.style.zIndex=Math.round(L.y*10)+6;
@@ -4885,10 +4896,10 @@ function lwWalk(L,path,v,fr,cb){let seg=0,t0=performance.now();const T=TOWN[L.tw
     L.x=a[0]+(b[0]-a[0])*k;L.y=a[1]+(b[1]-a[1])*k;lwPut(L,[1,0,2,0][Math.floor(t/fr)%4]);if(k>=1){seg++;t0=t}requestAnimationFrame(st)};requestAnimationFrame(st)}
 // the door tile in the middle of the gym's door (the doorway is the tile just above it)
 function lwDoor(T){const D=twCells(T,'door');if(!D.length)return null;const cx=D.reduce((a,p)=>a+p[0],0)/D.length;return D.reduce((b,p)=>Math.abs(p[0]-cx)<Math.abs(b[0]-cx)?p:b)}
-function lwCall(who,done){const tw=S.tw,T=TOWN[tw.town],D=lwDoor(T),fin=()=>{if(S.tw===tw)done()};if(!D){fin();return}const[x,y]=D,L=lwMake(who,x,y-1,'d');if(!L){fin();return}
+function lwCall(who,done,face){const tw=S.tw,T=TOWN[tw.town],D=lwDoor(T),fin=()=>{if(S.tw===tw)done()};if(!D){fin();return}const[x,y]=D,L=lwMake(who,x,y-1,'d');if(!L){fin();return}
   const out=[[x,y-1],[x,y]];if(twOk(T,x,y+1)){out.push([x,y+1]);const sd=[1,-1].find(e=>twOk(T,x+e,y+1)&&twOk(T,x+2*e,y+1)&&twOk(T,x+2*e,y+2));if(sd!=null)out.push([x+sd,y+1],[x+2*sd,y+1],[x+2*sd,y+2]);else{const e=[1,-1].find(e=>twOk(T,x+e,y+1)&&twOk(T,x+e,y+2));if(e!=null)out.push([x+e,y+1],[x+e,y+2])}} // round 96: he steps aside and down, so his "!" and name don't cover the gym door
   L.el.classList.add('in');sfx('sfx-door',.4);requestAnimationFrame(()=>requestAnimationFrame(()=>L.el.classList.remove('in')));
-  setTimeout(()=>lwWalk(L,out,3.4,125,()=>{if(!lwAlive(L))return fin();L.d='d';lwPut(L,0);
+  setTimeout(()=>lwWalk(L,out,3.4,125,()=>{if(!lwAlive(L))return fin();L.d=face||'d';lwPut(L,0);
     L.el.querySelector('.lkq').insertAdjacentHTML('beforeend','<i class="qbang lwbang">!</i>');L.el.style.zIndex=995;sfx('sfx-excl',.65);  // round 87: above the roofs layer (.twtop 990) while it shows
     setTimeout(()=>{if(!lwAlive(L))return fin();L.el.querySelector('.lwbang')?.remove();
       lwWalk(L,[...out].reverse(),3.4,125,()=>{L.el.classList.add('gone');sfx('sfx-door',.4);setTimeout(()=>{L.el.remove();fin()},380)})},1500)}),300)}
@@ -4945,6 +4956,47 @@ function lwSurf(L,o){const tw=L.tw,on=$('#twon'),c=tw.c,end=()=>{tw.hold=0;L.el.
         const v=L.el.querySelector('.lki .lwv'),y1=y0-1.7,y2=-3;t0=performance.now();
         const ride=t=>{if(!lwAlive(L))return end();const yy=y1-(t-t0)/1000*5.5;L.y=Math.max(y2,yy);lwPut(L,0);L.el.style.zIndex=Math.max(6,Math.round(L.y*10)+6);v.style.cssText=mon(2+Math.floor(t/220)%2);
           if(yy>y2)return requestAnimationFrame(ride);L.el.classList.add('gone');setTimeout(end,350)};requestAnimationFrame(ride)};requestAnimationFrame(hop)},650)},430)}
+// ---------- round 141 (Eyal): TEAM ROCKET TAKE THE ARMCHAIRS on the way into Cinnabar (w-cinnabar, before op-4's Joey scene) ----------
+// Everyone arrives riding their own water Pokémon on the right of the map (img/surf-mons.png, side view facing left). Bill steps out
+// of the gym and faces the riders with his "!", and right behind him Jessie, James and Meowth come out of the same door, Jessie and
+// James each carrying an armchair over their head (img/rk-chair-0/1.png: FireRed's hotel armchairs turned brown, app/chairs_build.py).
+// The Meowth balloon comes down left of the door, the chairs are hung under its basket, the three hop in and it flies off; Bill never
+// notices and goes back in. Team Rocket's theme meanwhile, the town's after. The riders surf in to the east shore, hop off (their
+// Pokémon goes back), and the race to the gym starts as usual; the leg stays in 'intro' (phones can't move) until then. ~7 s.
+const TW_RKF={jessie:[0,1,2],james:[0,1,2],meowth:[0,1,3]};
+const TW_RK={spots:[[35,22],[38,23],[35,24],[38,25],[35,26],[38,27],[35,28],[41,22],[44,23],[41,24],[44,25],[41,26],[44,27],[41,28],[46,25]],shore:30,bal:[22.8,21],
+  out:{jessie:[[28,18],[28,19],[28,20],[27,20],[26,20],[25,20],[24.6,20]],james:[[28,18],[28,19],[28,20],[28,21],[27,21],[26,21],[25,21],[24.6,21]],meowth:[[28,18],[28,19],[28,20],[28,21],[27,21],[26,21],[25.6,21]]}};
+// everyone on the water from the first frame: P.ride keeps the walk engine from snapping them to land, P.lift sits them on the Pokémon
+function twRkRide(tw){const seed=[...String(ROOM.code||'')].reduce((a,ch)=>a+ch.charCodeAt(0),0),N=TW_RK.spots.length;
+  twPpl().forEach((p,i)=>{const s=TW_RK.spots[i%N];tw.pos[p.id]={x:s[0]+(i>=N?.5:0),y:s[1],d:'l',ride:1,lift:.45,m:(i*7+seed)%SURF_N,lane:i%N}});
+  const tick=now=>{const on=$('#twon');if(S.tw!==tw||!on)return;const c=tw.c,f=Math.floor(now/260)%2;let any=0;
+    Object.entries(tw.pos).forEach(([id,P])=>{if(!P.ride)return;any=1;let M=$('#twsm-'+id);
+      if(!M){on.insertAdjacentHTML('beforeend',`<div class="twsm twrd" id="twsm-${id}"><div class="lkq"><span class="lki"><i class="twsmi"></i></span></div></div>`);M=$('#twsm-'+id)}
+      const bob=Math.sin(now/320+P.m)*.05;P.lift=.45-bob;M.style.transform=`translate(${Math.round((P.x+.5)*c)}px,${Math.round((P.y-.2+bob+TW_FEET)*c)}px)`;M.style.zIndex=Math.round(P.y*10)+4;
+      M.querySelector('.twsmi').style.backgroundPosition=`${-f*64}px ${-(P.m*4+2)*64}px`;$('#twp-'+id)?.classList.add('surf')});
+    if(any)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+function twRocket(it,tw,who,fin){const on=$('#twon'),c=tw.c,live=()=>S.tw===tw&&cur()===it&&!!$('#twon');let ok=0;const done=()=>{if(++ok===3)fin()};
+  lwCall(who,done,'r');if(!on){done();done();return}
+  const px=(x,y)=>`translate(${Math.round((x+.5)*c)}px,${Math.round((y+TW_FEET)*c)}px)`,[bx,by]=TW_RK.bal,R=TW_RK.out,A={};
+  on.insertAdjacentHTML('beforeend',`<div class="twlw twrk twbal" id="twbal" style="transform:${px(bx,by-10)};z-index:999"><div class="lkq"><div class="twbalin"><img src="img/rk-balloon.png" alt=""><i class="twbch" data-i="0"></i><i class="twbch" data-i="1"></i></div></div></div>`);
+  const bal=$('#twbal'),anim=(ms,f,end)=>{const t0=performance.now(),st=t=>{if(!live())return;const k=Math.min(1,(t-t0)/ms);f(k);if(k<1)requestAnimationFrame(st);else end&&end()};requestAnimationFrame(st)};
+  anim(1100,k=>bal.style.transform=px(bx,by-10+10*(1-(1-k)**3)));
+  // the three come out of the gym door one after another and stand beside the balloon, facing it
+  const mk=(k,x,y)=>{on.insertAdjacentHTML('beforeend',`<div class="twlw twrk in" data-k="${k}"><div class="lkq">${k==='meowth'?'':`<i class="twchh" data-i="${k==='jessie'?0:1}"></i>`}<span class="lki"><i class="lws"></i></span></div></div>`);
+    const L={el:on.querySelector(`.twrk[data-k="${k}"]`),who:k,x,y,d:'d',tw};lwPut(L);requestAnimationFrame(()=>requestAnimationFrame(()=>L.el.classList.remove('in')));return L};
+  setTimeout(()=>{if(!live())return;sfx('sfx-door',.4);['jessie','james','meowth'].forEach((k,i)=>setTimeout(()=>{if(!live())return;const p=R[k],L=A[k]=mk(k,...p[0]);
+    lwWalk(L,p,3.3,125,()=>{if(lwAlive(L)){L.d='l';lwPut(L,0)}})},i*260))},900);
+  // the chairs go under the basket, the three hop in (the balloon's picture has them in it), and it flies off to the north-west
+  setTimeout(()=>{if(!live())return;sfx('sfx-flip',.6);bal.classList.add('ld');Object.values(A).forEach(L=>L.el.classList.add('ld'))},3500);
+  setTimeout(()=>{if(!live())return;sfx('sfx-jump',.45);Object.values(A).forEach(L=>{L.el.classList.add('gone');setTimeout(()=>L.el.remove(),400)})},3950);
+  setTimeout(()=>{if(!live())return;twRkSurf(tw,done);anim(2400,k=>bal.style.transform=px(bx-7*k*k,by-17*k*k),()=>{bal.remove();music(TW_MUS[tw.town],{vol:.2});done()})},4350)}
+// the riders surf in to the east shore in their rows, hop off onto the beach, their Pokémon goes back
+function twRkSurf(tw,done){let last=performance.now(),n=0;const x1=TW_RK.shore;
+  const st=t=>{if(S.tw!==tw)return;const dt=Math.min(.05,(t-last)/1000);last=t;let left=0;
+    Object.entries(tw.pos).forEach(([id,P])=>{if(!P.ride)return;left++;if(P.x>x1+1.001){P.x=Math.max(x1+1,P.x-7*dt);return}
+      P.ride=0;P.lift=0;$('#twp-'+id)?.classList.remove('surf');const M=$('#twsm-'+id);if(M){M.classList.add('tw-out');setTimeout(()=>M.remove(),650)}
+      P.to=[P.lane>=7?x1-1:x1,Math.round(P.y)];P.from=[P.x,P.y];P.k=0;P.jump=true;P.d='l';if(n++<4)sfx('sfx-jump',.35)});
+    if(left)requestAnimationFrame(st);else setTimeout(()=>{if(S.tw===tw)done()},300)};requestAnimationFrame(st)}
 // the save points: the gym's mini map grows big, the part's lecturer speaks in a bubble, one course takeaway per click,
 // then "SAVING... DON'T TURN OFF THE POWER." types itself letter by letter and the save sound plays; the next click goes on
 // the model and the questionnaire on one slide: the pie (model weights) builds slice by slice with the layers on the right,
@@ -5196,7 +5248,14 @@ const SC={
       ['cha','או מיי גאד!','Oh my God!','cha'],
       ['jwhat','מה?','What?','joe','lol'],
       ['jout','הוא הבטיח שהוא לא ייקח את הכורסאות!','He promised he wouldn\'t take the chairs!','joe','lol'],
-      ['jbill','איך עבדו ככה על ג׳ואי? יש סטט אחד שיש לו ממנו ממש מעט, והוא הסטט הראשון שלנו…','How did anyone fool Joey like that? There\'s one stat he has very little of, and it\'s our first…','bill']]},
+      // round 141 (Eyal): the rest of the original scene (S4E2), with Team Rocket as the buyers (they flew off with the chairs on the way in)
+      [0,'מה קרה פה?! איך ננעלת שם?!','What happened?! How were you locked in there?!','cha'],
+      [0,'באו בחורה ממש שווה, בחור עם ורד, וחתול שמדבר, לראות את הארונית!','A really hot girl, a guy with a rose and a talking cat came to look at the unit!','joe'],
+      [0,'והחתול אמר שאין מצב שבן אדם מבוגר נכנס בה!','And the cat said there\'s no way a grown man fits in it!','joe'],
+      [0,'אז… נכנסת מרצונך?!','So… you got in voluntarily?!','cha','lol'],
+      [0,'ניסיתי לסגור עסקה! אוי, אם אני פוגש את השלישייה הזאת עוד פעם, אתה יודע מה אני עושה להם?','I was trying to make a sale! Oh man, if I ever run into those three again, you know what I\'m gonna do?','joe'],
+      [0,'עוזר להם לסחוב?!','Help them carry the chairs?!','cha','lol'],
+      ['jbill','שאלה אחת, משפט אחד, והוויכוח נגמר. ומהצד השני, מישהו שנכנס לארונית מרצונו. שניהם הראו לנו עכשיו את אותו סטט, משני הקצוות. מי מזהה איזה?','One question, one line, and the argument is over. On the other side: a man who got into the unit voluntarily. Same stat, from both ends. Which one?','bill']]},
   // the second course of parts 2-4 (after the trainer): the gym's sign instead of the dark divider slide
   'cd-4':{mid:1,part:2,course:4,town:'celadon',drop:['c-divider'],div:'c-divider',prev:'s-divider',gymBack:1,
     lines:(n,town,nT,ti)=>[['gym',`ברוכים הבאים ל${town}! כאן מחכה התג הרביעי.`,`Welcome to ${town}! The fourth badge is waiting here.`],
@@ -7170,11 +7229,11 @@ function jyWho(w){const nm=$('#scst .scname'),lc=$('#sclect');if(!nm||!lc)return
 function jyApply(b,on,into,run){const jm=$('#lsmap');if(!jm)return 0;const B=scBeats('op-4');jyWho(B[b]?.w);
   clearTimeout(S.jyT);clearTimeout(S.jyT2);clearTimeout(S.jyT3);jm.classList.toggle('off',!on);if(!on)return 0;$('#scmap')?.classList.add('off');
   S.mn=S.mn||{ph:'ask',sid:'',world:''};if(S.mn.world!=='bgym'||!$('#mnin')){S.mn.world='bgym';$('#mnw').innerHTML=jyWorldHTML()}
-  const n=JY_ST.indexOf(B[b].st),P=JY_P,F=bsFeet,G=TOWN.gym8,live=()=>S.sc?.run===run&&cur()?.id==='op-4',cab=$('#jycab');mnCam(JY_CAM,false);
+  const n=JY_ST.indexOf(scStage(B,b).st),cv=n===3&&!B[b].st,P=JY_P,F=bsFeet,G=TOWN.gym8,live=()=>S.sc?.run===run&&cur()?.id==='op-4',cab=$('#jycab');mnCam(JY_CAM,false);
   mnPut('bill',F(BS_P.bill),'d');mnSay('bill',n===0?'?':'');mnSay('cpcha',n===1?'!':'');
   const pl=mnPpl().slice(0,G.seats.length),face=n>=1&&n<=3?'d':'u';pl.forEach(({p},i)=>mnPut('p:'+p.id,F(G.seats[i]),face));
   cab.classList.remove('shk');
-  mnPut('cpcha',n<1?null:n<3?F(P.cha):F(P.chaC),n===4?'u':n===3?'r':'u');mnPut('cpjoe',n<3?null:F(P.joe),n===4?'u':'d');
+  mnPut('cpcha',n<1?null:n<3?F(P.cha):F(P.chaC),n===4?'u':n===3?'r':'u');mnPut('cpjoe',n<3?null:F(P.joe),n===4?'u':cv?'l':'d');
   const shake=()=>{cab.classList.remove('shk');void cab.offsetWidth;cab.classList.add('shk')};
   if(!into)return 0;
   if(n===0){mnSay('bill','');sfx('sfx-knock',.9);shake();S.jyT=setTimeout(()=>{if(live())mnSay('bill','?')},650);return 0}
@@ -8449,13 +8508,18 @@ function castSeats(){if(!CAST||ROOM.legacy)return null;const c=S.assets?.cast;re
 // round 129e: Joey is the warm-up of the stats game in EVERY room (op-4's cabinet scene leads into it): the low pole of Sp. Atk (spa-, the
 // first stats round). A room cast earlier keeps its saved seats; this only moves Joey there. His old seat gets the one he replaced if they
 // can sit in it, else the best free character of the room's worlds for that seat (a world under 6 cards first). Not if Friends is out.
-function jyCast(seats,worlds){if(!seats||!CAST.chars.joey||seats['spa-']?.[0]==='joey')return seats;const W=worlds||CAST.worlds.map(w=>w[0]);if(!W.includes('friends'))return seats;
-  const key=JSON.stringify([seats,W]);if(S.jyCastK===key)return S.jyCastV;const out={},cnt={};Object.entries(seats).forEach(([k,v])=>out[k]=(v||[]).slice());
-  const old=out['spa-']?.[0],d=Object.keys(out).find(k=>out[k].includes('joey'));out['spa-']=['joey'];
-  if(d&&d!=='spa-'){const used=new Set(Object.values(out).flat());Object.entries(out).forEach(([k,v])=>k!=='none'&&v.forEach(x=>{const w=CAST.chars[x]?.w;if(w)cnt[w]=(cnt[w]||0)+1}));
-    let rep=old&&castRow(old,d)?old:null;
-    if(!rep){const c=CAST.rows.filter(r=>r[1]===d&&!used.has(r[0])&&W.includes(CAST.chars[r[0]]?.w)).sort((x,y)=>((cnt[CAST.chars[x[0]].w]||0)>=6)-((cnt[CAST.chars[y[0]].w]||0)>=6)||y[3]-x[3]||(x[2]==='P'?-1:1));rep=c[0]?.[0]||null}
-    const i=out[d].indexOf('joey');if(rep)out[d][i]=rep;else out[d].splice(i,1)}
+// round 141: Chandler is the high pole of the same round (spa+, the Joey scene's other end); Daniel LaRusso inherits his Move Mastery seat
+const JY_PIN=[['spa-','joey'],['spa+','chandler']];
+function jyCast(seats,worlds){if(!seats||!CAST.chars.joey)return seats;const W=worlds||CAST.worlds.map(w=>w[0]);if(!W.includes('friends'))return seats;
+  if(JY_PIN.every(([k,id])=>seats[k]?.[0]===id||!CAST.chars[id]))return seats;
+  const key=JSON.stringify([seats,W]);if(S.jyCastK===key)return S.jyCastV;const out={};Object.entries(seats).forEach(([k,v])=>out[k]=(v||[]).slice());
+  JY_PIN.forEach(([dim,id])=>{if(!CAST.chars[id]||out[dim]?.[0]===id)return;const old=out[dim]?.[0],d=Object.keys(out).find(k=>out[k].includes(id));out[dim]=[id];
+    if(!d||d===dim)return;const used=new Set(Object.values(out).flat()),cnt={};Object.entries(out).forEach(([k,v])=>k!=='none'&&v.forEach(x=>{const w=CAST.chars[x]?.w;if(w)cnt[w]=(cnt[w]||0)+1}));
+    let rep=old&&castRow(old,d)&&!used.has(old)?old:null;
+    // the best free character for the seat: the room's worlds first (a world under 6 first), else any world (Move Mastery has only two)
+    const pick=all=>CAST.rows.filter(r=>r[1]===d&&!used.has(r[0])&&(all||W.includes(CAST.chars[r[0]]?.w))).sort((x,y)=>((cnt[CAST.chars[x[0]].w]||0)>=6)-((cnt[CAST.chars[y[0]].w]||0)>=6)||y[3]-x[3]||(x[2]==='P'?-1:1))[0]?.[0];
+    if(!rep)rep=pick(false)||pick(true)||null;
+    const i=out[d].indexOf(id);if(rep)out[d][i]=rep;else out[d].splice(i,1)});
   S.jyCastK=key;S.jyCastV=out;return out}
 // a card = the old frame picture with the round photo on top (frame: n-* neutral, c-<type>-* in the type's colour)
 function castCard(id,frame,st,attrs){return `<div class="chc" ${attrs||''} style="position:relative;${st||''}"><img src="img/${frame}.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"><img src="img/ch/${id}.webp" alt="${esc(LL(CAST.chars[id]?.n||['','']))}" style="position:absolute;left:11.4%;top:11.4%;width:77.2%;height:77.2%;border-radius:50%"></div>`}
