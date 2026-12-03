@@ -1702,6 +1702,7 @@ body:has(.intronudge) #introfab{display:none}
 @keyframes mnspk{to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.4);opacity:0}}
 .lsbub.ok{background:#3DBE6A;color:#fff}.lsbub.ok::after{border-top-color:#3DBE6A}
 .mnsys .sclect,.mnsys .scname{visibility:hidden}
+.rkmeo .sclect{height:215px}
 .en .mnsys .sctx{font-family:var(--pixel);font-size:30px;line-height:1.5}
 .mnhouse .lsbub.sm{top:-96px;font-size:19px;padding:1px 7px;border-radius:9px}
 .mnhouse .lsbub.sm::after{bottom:-8px;border-width:6px;border-top-width:8px}
@@ -2155,7 +2156,7 @@ body:has(.intronudge) #introfab{display:none}
 .cpop.dark .cpdark{opacity:1}
 .cprun{position:absolute;inset:0;pointer-events:none}
 .cpr{position:absolute;width:0;height:0}
-.cpr i{position:absolute;left:-64px;top:-156px;width:128px;height:168px;background-size:384px 840px;background-repeat:no-repeat;image-rendering:pixelated}
+.cpr i{position:absolute;left:-80px;top:-150px;width:160px;height:160px;background-size:480px 800px;background-repeat:no-repeat;image-rendering:pixelated}
 .cpttl{position:absolute;inset:0;background:#000;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:48px;opacity:0;transition:opacity .8s}
 .cpop.ttl .cpttl{opacity:1}
 .cpttl{z-index:10}
@@ -4093,7 +4094,7 @@ function closingHTML(){
   const lect=im('av-f-eyal',165)+['tr-oak','tr-turo','tr-bill'].map(x=>im(x,170)).join('');
   const fr=['monica','ross','chandler','rachel','phoebe','joey'].map(k=>im('frf-'+k,175)).join('');
   const th=['durkheim','marx'].map(k=>im('th-'+k,172)).join('');
-  const pk=[['ash',190],['misty',190],['brock',170],['nurse',182],['jenny',190],['gary',186],['jessie',186],['james',190],['meowth',108]].map(([k,h])=>im('tr-'+k,h)).join('');
+  const pk=[['ash',190],['misty',190],['brock',170],['nurse',182],['jenny',190],['gary',186],['jessie',186],['james',190],['meowth',93]].map(([k,h])=>im('tr-'+k,h)).join('');
   const fem=[['elsa',198],['katniss',200],['beyonce',202]].map(([k,h])=>im('tr-'+k,h)).join('');
   const tr=ROOM.legacy||!ROOM.code?TR_KEYS.map(k=>im('tr-eri-'+k,k==='family'?200:k==='sport'?180:215)).join(''):[1,2,3,4].map(i=>S.assets?.['tr-'+i]?.data).filter(Boolean).map(d=>`<img class="cg" src="${d}" alt="" style="height:200px">`).join('');
   const ppl=inRoom().filter(p=>p.role!=='self').map(p=>avFull(p,225)).join('');
@@ -5902,8 +5903,8 @@ function cpStage(b,into,run,from){const key=cpKey(b),K=CP_K,live=()=>S.sc?.run==
   $('#cpball')?.classList.toggle('on',key==='e0');if(key==='e0'&&into===b)sfx('sfx-ball-toss',.4)}
 // the opener (screen px of #cpop): 0-5 s they walk back and forth on the grass, now and then a jump; then each walks to their seat and hops on;
 // at 7 s the lamp goes out, then black; the title comes over the guitar lick
-const CP_OPT={walk:5000,sit:6900,lamp:7000,dark:7350,end:8000,feet:1048,seat:922,seats:{mon:690,cha:798,pho:906,ros:1014,joe:1122,rac:1230},k:4};
-function cpOpenPos(el,x,y,row,f){const k=CP_OPT.k;el.style.left=x+'px';el.style.top=y+'px';const sp=el.querySelector('i');sp.style.backgroundPosition=`${-f*32*k}px ${-row*42*k}px`}
+const CP_OPT={walk:5000,sit:6900,lamp:7000,dark:7350,end:8000,feet:1048,seat:922,seats:{mon:690,cha:798,pho:906,ros:1014,joe:1122,rac:1230},k:5};
+function cpOpenPos(el,x,y,row,f){const k=CP_OPT.k;el.style.left=x+'px';el.style.top=y+'px';const sp=el.querySelector('i');sp.style.backgroundPosition=`${-f*32*k}px ${-row*32*k}px`}
 function cpOpenSeat(){document.querySelectorAll('#cprun .cpr').forEach(el=>cpOpenPos(el,CP_OPT.seats[el.dataset.k],CP_OPT.seat,4,0))}
 function cpOpenRun(run){const O=CP_OPT,L=[...document.querySelectorAll('#cprun .cpr')],t0=performance.now(),st=L.map((el,i)=>({el,x:180+i*290,d:i%2?-1:1,v:260+i*28,j:0,h:0}));
   clearInterval(S.cpJ);const op=$('#cpop');let last=t0;
@@ -6338,7 +6339,7 @@ MN_GRID.gym={ox:0,oy:0,ts:16,g:['#############','#############','#############',
   '##.........##','##..#####..##','####.....####','#####...#####','#####...#####','#...#...#...#','#...#...#...#','#...........#','#...........#','#############']};
 MN_GRID.safari={ox:0,oy:0,ts:16,g:[]};MN_GRID.corner={ox:0,oy:0,ts:16,g:[]};
 MN_SPR.jessie=['img/ow-jessie.png',24,32,3,4,2,[1,0,2,0]];MN_SPR.james=['img/ow-james.png',24,32,3,4,2,[1,0,2,0]];MN_SPR.meowth=['img/ow-meowth.png',32,32,4,4,2,[1,2,3,0]];
-Object.assign(MN_SC,{jessie:1.3,james:1.3,meowth:.95,ev:2});
+Object.assign(MN_SC,{jessie:1.3,james:1.3,meowth:.57,ev:2});
 const RK_EV=['vaporeon','flareon','jolteon','glaceon','espeon','leafeon','umbreon','sylveon'],RK_EVN={vaporeon:134,flareon:136,jolteon:135,glaceon:471,espeon:196,leafeon:470,umbreon:197,sylveon:700};
 const RK_EVT={vaporeon:'water',flareon:'fire',jolteon:'electric',glaceon:'ice',espeon:'psychic',leafeon:'grass',umbreon:'dark',sylveon:'fairy'};
 const RK_W={f:'gym',a:'gym',g:'safari',v:'gym',b:'gym',c:'corner',w:'gym',d:'gym',m:'moon',x:'gym',e:'gym'},RK_TINT={g:'tg',c:'tb',m:'tp'};
@@ -6521,7 +6522,7 @@ function rkBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),bar=scSec(cf.bar)?.que
 function rkApply(b,anim){const C=S.sc,B=scBeats(C.id),L=RK_L();++C.run;clearInterval(S.scT);clearTimeout(S.rkAT);C.typing=C.fly=0;const st=$('#scst');if(!st)return;
   /* round 127: a click during the place change re-applies the beat without animation; the old timer then bailed out and left the black blink on (black stage, Jessie talking) */clearTimeout(S.rkSwT);$('#mnblink')?.classList.remove('on');
   const key=L[b][0],sec=key[0],opt=L[b][4]||'',who=L[b][3],stepIn=!!anim,run=C.run,M=S.rk;st.dataset.k=key;
-  {const w=(sec==='m'&&b>=RK_K.m9&&RK_COS[who])||RK_WHO[who],nm=st.querySelector('.scname'),lc=$('#sclect'),gf=$('#scgif');st.classList.toggle('mnsys',who==='sys');st.classList.toggle('rkclef',who==='clef');if(gf){const g=w?.[2]||'';st.classList.toggle('rkgifon',!!g);if(g&&!gf.src.endsWith(g))gf.src=g}if(w){if(nm)nm.textContent=ll(...w[0]);if(lc&&w[1]&&!lc.src.endsWith(w[1])){lc.src=w[1];lc.classList.remove('rise');void lc.offsetWidth;lc.classList.add('rise')}}}
+  {const w=(sec==='m'&&b>=RK_K.m9&&RK_COS[who])||RK_WHO[who],nm=st.querySelector('.scname'),lc=$('#sclect'),gf=$('#scgif');st.classList.toggle('mnsys',who==='sys');st.classList.toggle('rkclef',who==='clef');st.classList.toggle('rkmeo',who==='meo');if(gf){const g=w?.[2]||'';st.classList.toggle('rkgifon',!!g);if(g&&!gf.src.endsWith(g))gf.src=g}if(w){if(nm)nm.textContent=ll(...w[0]);if(lc&&w[1]&&!lc.src.endsWith(w[1])){lc.src=w[1];lc.classList.remove('rise');void lc.offsetWidth;lc.classList.add('rise')}}}
   // the world and its colour
   const w=RK_W[sec],map=$('#lsmap'),tint=RK_TINT[sec]||'',full=opt==='full'||opt==='ko'||(sec==='m'&&b>=RK_K.m15);
   const swap=stepIn&&S.mn.world&&S.mn.world!==w;
@@ -7267,8 +7268,8 @@ const MG_CAST=[['eyal','turo','bill'],['cpmon','cprac','cpros','cppho','cpcha','
 Object.assign(MN_SPR,{turo:['img/lw-turo.png',21,32,3,4,2,[1,0,2,0]],ash:['img/ow-ash.png',34,34,3,4,2,[1,0,2,0]],brock:['img/ow-brock.png',34,34,3,4,2,[1,0,2,0]],gary:['img/ow-gary.png',34,34,3,4,2,[1,0,2,0]],
   joy:['img/ow-joy.png',34,34,3,4,2,[1,0,2,0]],jenny:['img/ow-jenny.png',34,34,3,4,2,[1,0,2,0]],durk:['img/mn-durk.png',24,32,3,4,2,[1,0,2,0]],marx:['img/mn-marx.png',24,32,3,4,2,[1,0,2,0]]});
 // one height on this map (a player's ow sprite ×1.375 is the yardstick)
-const MG_SC={p:1.375,oak:1.05,eyal:1.15,turo:1.15,bill:1.1,ash:1.375,brock:1.375,gary:1.375,joy:1.375,jenny:1.375,durk:1.3,marx:1.3,jessie:1.15,james:1.15,meowth:.72,elsa:1.42,kat:1.48,bey:1.5,mew:1.1};
-Object.keys(CP_FILE).forEach(k=>MG_SC['cp'+k]=.86);
+const MG_SC={p:1.375,oak:1.05,eyal:1.15,turo:1.15,bill:1.1,ash:1.375,brock:1.375,gary:1.375,joy:1.375,jenny:1.375,durk:1.3,marx:1.3,jessie:1.15,james:1.15,meowth:.5,elsa:1.42,kat:1.48,bey:1.5,mew:1.1};
+Object.keys(CP_FILE).forEach(k=>MG_SC['cp'+k]=1.375);
 /* round 127b: 'oakx' = the END HOST (endHost: professor 1 when recast, else Prof. Oak; Oak's own sheet is the fallback); the other professors walk in the parade, the host's character never twice */
 MN_SPR.oakx=['img/ow-oak.png',24,24,3,4,3];MG_SC.oakx=1.05;
 const mgCast=()=>{const h=endHost(),seen=new Set([h]),pr=PROF_DEF.filter(r=>{const id=prId(r);if(seen.has(id))return false;seen.add(id);return true});return [pr,...MG_CAST.slice(1)]};
