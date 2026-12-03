@@ -472,13 +472,13 @@ html[lang=he] .dexinfo span{font:500 14px/1.3 var(--body)}
 .tph button{position:absolute;top:2px;inset-inline-end:2px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:12px;line-height:22px;padding:0}
 .trplus{width:64px;height:64px;border-radius:10px;border:3px dashed #9FA7C7;display:grid;place-items:center;font:700 30px/1 var(--body);color:#6A6F8A;cursor:pointer}
 .trphl{font-size:15px;line-height:1.5;color:var(--cream);margin:0 4px}.remindb{display:block;text-align:center;text-decoration:none;margin-top:8px}
-.trexr{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.trexr{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.trcnr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.trcn{background:#fff;border:3px solid #9FA7C7;border-radius:12px;padding:12px 4px;font:700 17px/1 var(--body);color:#1E2238}.trcn.on{border-color:#E0A800;background:#FFF3C8}.trzero{margin:10px 2px 0;font-size:15px;line-height:1.5}
 .trex{position:relative;height:128px;width:auto;min-width:0;background:#E6EAF6;border:3px solid #9FA7C7;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:4px 2px 6px;overflow:hidden;color:#1E2238;box-shadow:none}
 .trex.on{border-color:#E0A800;background:#FFF3C8}
 .trsil{position:absolute;top:4px;inset-inline-end:2px;display:flex;filter:brightness(0);opacity:.3;pointer-events:none}
 .trsil img{height:70px;margin-inline-start:-22px;image-rendering:pixelated}.trsil img.bt{height:40px;margin-top:24px}
 .trfg{position:relative;height:84px;max-width:100%;object-fit:contain;image-rendering:pixelated}
-.trex b{position:relative;font:700 13px/1.2 var(--body);margin-top:4px;white-space:nowrap}
+.trex b{position:relative;font:700 12px/1.2 var(--body);margin-top:4px;white-space:nowrap}
 .trexc{margin-top:12px;background:#fff;border:3px solid #E0A800;border-radius:12px;padding:12px 14px}
 .trexh{margin:0 0 4px;font-size:17px}.trexhow{margin:0 0 8px;font-size:14px;color:#4A5070;font-weight:600}
 .trtxt{margin:0 0 10px;line-height:1.55;font-size:15px}.trexpl{margin:0 0 6px!important}
@@ -722,7 +722,7 @@ function reach(){if(mem.ans||AFTER())return 99;const P=PAGES(),r=P.findIndex(x=>
 function pageLeft(k){const tr=(mem.trainers||[]).slice(0,NTR()).filter(x=>x&&x.t&&x.t.trim()).length;
   if(k==='card')return mem.av!=null?'':T('leftCard');
   if(k==='dates'){if(ROLE==='s')return FILE&&FILE.date?'':T('leftDatesS');return myDates().length||(FILE&&FILE.date)?'':T('leftDatesF')}
-  if(k==='trainers')return tr>=NTR()?'':T('leftTr').replace('{n}',NTR()-tr);
+  if(k==='trainers')return TRN()==null?T('leftTrPick'):trDone()?'':T('leftTr').replace('{n}',TRN()-trFilled());
   if(k==='weights')return wDone()?'':T('leftW');
   if(k==='team'){const ts=teamState();return ts.ok?'':ts.here.length<4&&!ts.wait.length?T('leftTeam4'):T('leftTeamWait').replace('{n}',ts.wait.length)}
   return null}
@@ -800,11 +800,11 @@ function city(i){const c=$('#bmc');if(!c)return;c.classList.remove('in');c.onloa
 function cityOut(){const c=$('#bmc');if(c)c.classList.remove('in')}
 // on the way from stop 3 to 4, 5 to 6 and 7 to 8 (round 51: the trainers sit between a part's two courses): the map darkens and a trainer's silhouette crosses it (a different one each time)
 const TR_LEG={3:0,5:1,7:2},TR_SIL=['tr-red','tr-cynthia','tr-bruno'],TRD=2800;
-const trText=i=>T('trMeet').replace('{n}',(TXR('trOrd')||[])[i]||i+1);
+const trText=i=>{const o=trInfo(i+1);return !o?'':o.may?T('trMeetMay'):trOrdTxt('trMeet',o)};
 function trShow(i){const m=$('#tmap');if(!m)return;m.querySelector('.trint')?.remove();const o=document.createElement('div');o.className='trint';o.innerHTML=`<img class="${i===1?'fl':''}" src="../img/${TR_SIL[i]}.webp" alt=""><b>${esc(trText(i))}</b>`;m.appendChild(o);void o.offsetWidth;o.classList.add('on');sfx('page',.35);
   setTimeout(()=>{o.classList.remove('on');setTimeout(()=>o.remove(),450)},TRD-350)}
 function fly(a,b,then){const A=STOPS[a],B=STOPS[b],dist=Math.hypot(B[0]-A[0],B[1]-A[1]),T0=RM?1:Math.min(2600,700+dist*1.6),d=$('#dnic');if(!d)return;sfx('toss',.35);d.classList.add('fly');cityOut();let t0=null;
-  const tri=b===a+1?TR_LEG[a]:undefined;let ps=null,held=0,done=false;
+  let tri=b===a+1?TR_LEG[a]:undefined;if(tri!=null&&!trInfo(tri+1))tri=undefined;let ps=null,held=0,done=false;
   flying=requestAnimationFrame(function step(t){if(!$('#dnic')){flying=null;return}if(t0==null)t0=t+(RM?0:250);let k=(t-t0-held)/T0;if(tri!=null&&!done&&k>=.5){if(ps==null){ps=t;trShow(tri)}if(t-ps<TRD)k=.5;else{done=true;held=t-ps;k=(t-t0-held)/T0}}k=Math.max(0,Math.min(1,k));const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
     placeIc([A[0]+(B[0]-A[0])*e,A[1]+(B[1]-A[1])*e],B[0]<A[0],Math.sin(Math.PI*e)*18);
     if(k<1)flying=requestAnimationFrame(step);else{flying=null;d.classList.remove('fly');stop=b;city(b);stopInfo(b);then&&then()}})}
@@ -832,7 +832,7 @@ function bindBag(){const show=i=>{bagI=i;const seen=mem.prepSeen||(mem.prepSeen=
 
 // ---- 4. the decision: an empty Pokédex entry, Oak's notes, and the answer ----
 function datesEarly(){if(!hasDates()||REMOTE)return '';const mine=myDates();return `<section class="blk dearly"><h2>${H('datesEarlyT')}</h2><p class="muted">${H('datesEarly')}</p><div class="dchips">${FILE.dates.map(d=>`<button data-d="${d}" class="${mine.includes(d)?'on':''}${FILE.date===d?' set':''}">${mine.includes(d)?'✓ ':''}${esc(fmtD(d))}</button>`).join('')}</div></section>`}
-const trRow=(i,lt)=>`<li class="trrow"><div class="sb"><span class="si trs"><img src="../img/${TR_SIL[i]}.webp" alt=""></span><span class="st"><b>${esc(T('trRow').replace('{n}',(TXR('trOrd')||[])[i]||i+1))}</b><small>${H('trRowD')}</small></span></div></li>`;
+const trRow=(i,lt)=>{const o=trInfo(i+1);if(!o)return '';return `<li class="trrow"><div class="sb"><span class="si trs"><img src="../img/${TR_SIL[i]}.webp" alt=""></span><span class="st"><b>${esc(o.may?T('trRowMay'):trOrdTxt('trRow',o))}</b><small>${H(o.may?'trRowMayD':'trRowD')}</small></span></div></li>`};
 function progBlock(){const SS=TXR('stops')||[];return `<details class="blk notes ndet"><summary><h2>${H('routeTitle')}</h2></summary><p class="psum dk">${H('routeSum')}</p><ol class="slist plain lt">${SS.map((x,i)=>`<li><div class="sb"><span class="si">${i>=1&&i<=8?`<img src="../img/badge-${i}.webp" alt="">`:i?'🏆':'🏠'}</span><span class="st"><b>${esc(pickT(x.t))}</b><small>${esc(pickT(x.d))}</small></span></div></li>${TR_LEG[i]!=null?trRow(TR_LEG[i]):''}`).join('')}</ol></details>`}
 function pDex(){return `${ptitle('decideTitle')}${ROLE==='f'?progBlock():''}${bagBlock()}${datesEarly()}<section class="dex"><div class="dexscr"><div class="dexsil">?</div><div class="dexinfo"><b class="dno">#???</b><b class="dnm">${esc(ROLE==='f'?BY:NAME)}</b><span>${H('dexType')}: ???</span><span>${H('dexHeight')}: ???</span></div></div><p class="dexdesc">${H('dexDesc')}</p></section>
   <details class="blk notes ndet"><summary><h2>${H('notesTitle')}</h2></summary><ul>${TL('notes').map(n=>`<li>${esc(n)}</li>`).join('')}</ul></details>
@@ -1003,6 +1003,7 @@ let restored=false;
 function restoreFromFile(){if(restored||!FILE)return;restored=true;let ch=false;
   if(ROLE==='s'){if(!mem.ans&&FILE.ans==='yes'){mem.ans='yes';ch=true}if(!mem.hub&&(FILE.ans==='yes'||Object.keys(FILE.team||{}).length||(Array.isArray(FILE.tr)&&FILE.tr.some(Boolean))||FILE.loc)){mem.hub=1;mem.seen=1;mem.routeDone=1;ch=true}if(mem.av==null&&FILE.av!=null){mem.av=FILE.av;ch=true}if(!mem.sd&&Array.isArray(FILE.sd))mem.sd=FILE.sd;
     if(Array.isArray(FILE.tr)&&!(mem.trainers||[]).some(x=>x&&x.t)){mem.trainers=FILE.tr.map(t=>({t:t||''}));if(FILE.tr.length===3)mem.ntr=3;ch=true}
+    if(typeof mem.trn!=='number'&&Array.isArray(FILE.tr)&&!(FILE.tr.length===3&&!FILE.tr.some(x=>String(x||'').trim()))){mem.trn=Math.min(3,FILE.tr.length);ch=true}
     if(!(mem.party||[]).length){const L=Object.entries(FILE.team||{}).filter(([k,v])=>v&&v.n&&v.ans!=='removed').map(([k,v])=>({n:v.n,g:v.g==='f'?'f':'m',k,...(v.r?{r:1}:{})}));if(L.length){mem.party=L;ch=true}}}
   else{const me=(FILE.team||{})[FKEY];if(me){if(!mem.ans&&me.ans==='yes'){mem.ans='yes';ch=true}if(mem.av==null&&me.av!=null){mem.av=me.av;ch=true}if(!mem.dates&&Array.isArray(me.d))mem.dates=me.d}}
   if(ch&&mem.ans==='yes'){mem.seen=1;mem.prepDone=1;mem.routeDone=1;mem.told=mem.told||1;if(mem.party&&mem.party.length)mem.sentAll=mem.sentAll||1}
@@ -1047,7 +1048,7 @@ function checklist(){const P=party(),T0=TEAM||{},yes=P.filter(f=>T0[f.k]&&T0[f.k
   if(FILE)add('ck_place',FILE.loc?1:0,15);
   add('ck_invite',P.filter(f=>!(T0[f.k]&&T0[f.k].ans==='no')).length/4,15,'team');add('ck_confirm',here.length/4,15,'team');
   if(hasDates())add('ck_date',FILE.date?1:.5*((myDates().length?.25:0)+(here.length?.5*here.filter(f=>(T0[f.k].d||[]).length).length/here.length:0)),15,'dates');
-  add('ck_trainers',tr.slice(0,NTR()).filter(x=>x&&x.t&&x.t.trim()).length/NTR(),15,'trainers');
+  add('ck_trainers',TRN()==null?0:TRN()===0?1:trFilled()/TRN(),15,'trainers');
   add('ck_chars',mem.av!=null?1:0,10,'card');
   add('ck_final',YES()?1:0,15,null,'final');
   return I}
@@ -1061,12 +1062,24 @@ function ckCount(k){const P=party(),T0=TEAM||{},yes=P.filter(f=>T0[f.k]&&T0[f.k]
   return T('ckCharsN').replace('{me}',T(mem.av!=null?'ckMeYes':'ckMeNo')).replace('{a}',yes.filter(f=>T0[f.k].av!=null).length).replace('{b}',yes.length)}
 // the trainers page: four names and a few points on each (kept on this phone only)
 const NTR=()=>3;
-const EXIMG={surge:'../img/tr-ltsurge.webp',misty:'../img/tr-misty.webp',james:'img/ex/james.png',jessie:'img/ex/jessie.png'},
-  EXSIL={surge:'<img src="img/ex/army.png" alt="">',misty:['erika','whitney','jasmine'].map(n=>`<img src="../img/tr-${n}.webp" alt="">`).join(''),james:'<img src="img/ex/growlithe.png" alt="" class="px">',jessie:'<img src="img/ex/boots.png" alt="" class="bt">'};
-function exCard(x){return `<div class="trexc"><p class="trexh"><b>${esc(x.n)}</b> · 🎓 ${esc(x.tr)}</p><p class="trexhow">${esc(x.how)}</p><p class="trtxt">${esc(x.txt).replace(/\n/g,'<br>')}</p><p class="muted trexpl">${H('trExPh')}</p><div class="trexph">${x.ph.map(f=>`<img src="img/ex/${f}.jpg" alt="">`).join('')}</div></div>`}
+// round 133: the trainers are optional. The subject chooses 0-3 (mem.trn); the file keeps exactly that many names in `tr` (no `tr` = not chosen yet).
+// Rule B places them on the evening's three meeting points (1 the ship, 2 the tower, 3 the mansion): one = the middle, two = the first and the last.
+const TR_RULE={0:[],1:[2],2:[1,3],3:[1,2,3]};
+function TRN(){if(typeof mem.trn!=='number'){const f=(mem.trainers||[]).slice(0,3).filter(x=>x&&x.t&&String(x.t).trim()).length;if(f)mem.trn=f}return typeof mem.trn==='number'?mem.trn:null}
+const trFilled=()=>(mem.trainers||[]).slice(0,TRN()||0).filter(x=>x&&x.t&&String(x.t).trim()).length;
+const trDone=()=>TRN()!=null&&trFilled()>=TRN();
+const trTile=()=>TRN()==null?T('hubPick'):TRN()===0?T('trZero'):`${trFilled()}/${TRN()}`;
+// how many the subject chose, as this phone knows it (a friend reads the file); null = not chosen yet
+function trCountKnown(){if(ROLE==='s')return TRN();return typeof FILE!=='undefined'&&FILE&&Array.isArray(FILE.tr)?Math.min(3,FILE.tr.length):null}
+// a meeting point (1-3) on the route: null = no trainer there; {may} = not chosen yet; {r, solo} = the r-th trainer (solo = the only one)
+function trInfo(slot){const n=trCountKnown();if(n==null)return {may:1};const S=TR_RULE[n]||[];if(!S.includes(slot))return null;return {r:S.indexOf(slot),solo:S.length===1}}
+const trOrdTxt=(key,o)=>{const t=T(key);return o.solo?t.replace('{n} ','').replace(' {n}',''):t.replace('{n}',(TXR('trOrd')||[])[o.r]||o.r+1)};
+const EXIMG={gary:'../img/tr-gary.webp',surge:'../img/tr-ltsurge.webp',misty:'../img/tr-misty.webp',james:'img/ex/james.png',jessie:'img/ex/jessie.png'},
+  EXSIL={surge:'<img src="img/ex/army.png" alt="">',misty:['erika','whitney','jasmine'].map(n=>`<img src="../img/tr-${n}.webp" alt="">`).join(''),james:'<img src="img/ex/growlithe.png" alt="" class="px">',jessie:'<img src="img/ex/boots.png" alt="" class="bt">',gary:''};
+function exCard(x){return `<div class="trexc"><p class="trexh"><b>${esc(x.n)}</b> · 🎓 ${esc(x.tr)}</p><p class="trexhow">${esc(x.how)}</p><p class="trtxt">${esc(x.txt).replace(/\n/g,'<br>')}</p>${x.ph.length?`<p class="muted trexpl">${H('trExPh')}</p><div class="trexph">${x.ph.map(f=>`<img src="img/ex/${f}.jpg" alt="">`).join('')}</div>`:''}</div>`}
 function pTrainers(){const tr=mem.trainers||[],ex=TL('trEx'),X=TXR('trExs')||[],xi=pTrainers.ex;
-  return `${ptitle('trainersTitle')}<p class="plead">${H('trainersLead')}</p><p class="muted trchg">🔄 ${H('trChange')}</p><section class="blk trexs"><h2>${H('trExT')}</h2><p class="muted">${H('trExLead')}</p><div class="trexr">${X.map((x,i)=>`<button class="trex${xi===i?' on':''}" data-ex="${i}"><span class="trsil">${EXSIL[x.k]||''}</span><img class="trfg" src="${EXIMG[x.k]}" alt=""><b>${esc(x.n)}</b></button>`).join('')}</div>${xi!=null&&X[xi]?exCard(X[xi]):''}</section><section class="blk trhow"><h2>${H('trHowT')}</h2><ul>${TL('trHow').map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>${ROLE==='s'&&mem.iidMade?`<p class="trphl">${H('trPh')}</p>`:''}${[0,1,2].map(i=>`<section class="blk trb"><label for="trt${i}">${esc(T('trN').replace('{i}',i+1))}</label>
-    <input id="trt${i}" data-i="${i}" data-f="t" maxlength="40" value="${esc((tr[i]||{}).t||'')}" placeholder="${esc(ex[i]||'')}">${ROLE==='s'&&mem.iidMade?trPhotos(i):''}</section>`).join('')}<p class="hint2">${H('trSaved')}</p>`}
+  return `${ptitle('trainersTitle')}<p class="plead">${H('trainersLead')}</p><p class="muted trchg">🔄 ${H('trChange')}</p><section class="blk trexs"><h2>${H('trExT')}</h2><p class="muted">${H('trExLead')}</p><div class="trexr">${X.map((x,i)=>`<button class="trex${xi===i?' on':''}" data-ex="${i}"><span class="trsil">${EXSIL[x.k]||''}</span><img class="trfg" src="${EXIMG[x.k]}" alt=""><b>${esc(x.n)}</b></button>`).join('')}</div>${xi!=null&&X[xi]?exCard(X[xi]):''}</section><section class="blk trhow"><h2>${H('trHowT')}</h2><ul>${TL('trHow').map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section><section class="blk trcnt"><h2>${H('trCountT')}</h2><div class="trcnr">${TL('trCount').map((x,i)=>`<button class="trcn${TRN()===i?' on':''}" data-trn="${i}">${esc(x)}</button>`).join('')}</div>${TRN()===0?`<p class="trzero">${H('trZeroMsg')}</p>`:''}</section>${ROLE==='s'&&mem.iidMade&&TRN()>0?`<p class="trphl">${H('trPh')}</p>`:''}${[0,1,2].slice(0,TRN()||0).map(i=>`<section class="blk trb"><label for="trt${i}">${esc(T('trN').replace('{i}',i+1))}</label>
+    <input id="trt${i}" data-i="${i}" data-f="t" maxlength="40" value="${esc((tr[i]||{}).t||'')}" placeholder="${esc(ex[i]||'')}">${ROLE==='s'&&mem.iidMade?trPhotos(i):''}</section>`).join('')}${TRN()>0?`<p class="hint2">${H('trSaved')}</p>`:''}`}
 
 // the trainers' photos: shrunk on the phone, each in its own document, which only Eyal can list
 const PHC={};
@@ -1080,8 +1093,9 @@ function bindPhotos(){const rer=()=>{const y=$('#letter').scrollTop;$('#pg').inn
     try{for(const f of files){const data=await shrinkPic(f),id=rid(16);await db.doc('invph/'+id).set({iid:mem.iid,t,data,at:now()});PHC[id]=data;ph[t].push(id)}FILE.ph=ph;await dbSubject({ph});sfx('tink',.6);toast(T('trPhDone'))}catch(e){console.warn('photo',e);toast(T('trPhFail'))}rer()});
   document.querySelectorAll('[data-phdel]').forEach(b=>b.onclick=async()=>{const id=b.dataset.phdel,t=b.dataset.t,ph={...((FILE&&FILE.ph)||{})};ph[t]=(ph[t]||[]).filter(x=>x!==id);FILE.ph=ph;dbSubject({ph});try{(await dbReady).doc('invph/'+id).delete()}catch(e){}rer()})}
 function bindTrainers(){bindPhotos();document.querySelectorAll('.trb [data-i]').forEach(el=>el.oninput=()=>{const tr=mem.trainers||(mem.trainers=[{},{},{},{}]);const i=+el.dataset.i;tr[i]=tr[i]||{};tr[i][el.dataset.f]=el.value;clearTimeout(bindTrainers.t);bindTrainers.t=setTimeout(()=>{save();trSync()},600)});
+  document.querySelectorAll('[data-trn]').forEach(b=>b.onclick=()=>{const n=+b.dataset.trn;mem.trn=n;if(!mem.trainers)mem.trainers=[{},{},{}];save();trSync();sfx('a',.5);const y=$('#letter').scrollTop;$('#pg').innerHTML=pTrainers();bindTrainers();$('#letter').scrollTop=y;if(typeof pbarPaint==='function')pbarPaint();if(n>0)setTimeout(()=>$('#trt0')?.scrollIntoView({block:'center',behavior:'smooth'}),60)});
   document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ex;pTrainers.ex=pTrainers.ex===i?null:i;sfx('a',.4);const y=$('#letter').scrollTop;$('#pg').innerHTML=pTrainers();bindTrainers();$('#letter').scrollTop=y;if(pTrainers.ex!=null)$('.trexc')?.scrollIntoView({block:'nearest',behavior:'smooth'})})}
-function trSync(){if(ROLE==='s'&&FILE)dbSubject({tr:[0,1,2,3].slice(0,NTR()).map(i=>String(((mem.trainers||[])[i]||{}).t||'').trim().slice(0,40))})}
+function trSync(){if(ROLE==='s'&&FILE&&TRN()!=null)dbSubject({tr:[0,1,2].slice(0,TRN()).map(i=>String(((mem.trainers||[])[i]||{}).t||'').trim().slice(0,40))})}
 
 // ---------- 12. the menu after yes: one screen to come back to; big tiles open each task ----------
 function placeNow(){return (typeof FILE!=='undefined'&&FILE&&FILE.loc&&FILE.loc.a)||PLACE||(typeof FILE!=='undefined'&&FILE&&FILE.place)||(CFG.place&&CFG.place[LANG])||''}
@@ -1169,7 +1183,7 @@ function hubTiles(){const P=party(),T0=TEAM||{},yes=P.filter(f=>T0[f.k]&&T0[f.k]
   const tile=(k,ic,sub,done)=>tiles.push(`<button class="hubt${done?' done':''}" data-go="${k}"><span class="hi">${ic}</span><b>${H('tab_'+k)}</b><small>${esc(sub)}</small></button>`);
   tile('card',`<span class="hav">${cardFig()}</span>`,mem.av!=null?'✓':T('hubPick'),mem.av!=null);
   if(hasDates()&&!REMOTE)tile('dates','📅',FILE.date?fmtD(FILE.date):myDates().length?T('hubMarked').replace('{n}',myDates().length):T('hubPick'),!!FILE.date);
-  if(ROLE==='s'){tile('trainers','🎒',`${tr.slice(0,NTR()).filter(x=>x&&x.t&&x.t.trim()).length}/${NTR()}`,tr.slice(0,NTR()).filter(x=>x&&x.t&&x.t.trim()).length>=NTR());
+  if(ROLE==='s'){tile('trainers','🎒',trTile(),trDone());
     tile('team',`<span class="ball" style="--s:30px;display:block"></span>`,P.length?`${yes.length}/${P.length} ✓`:T('hubPick'),teamState().ok)}
   return tiles.join('')}
 // ---------- round 117: BEFORE THE EVENING (the subject, once the date is set): trainers, team and the weights in one place ----------
@@ -1179,7 +1193,7 @@ function qLink(k,n,g){if(!FILE||!FILE.date||!k)return '';const code=FILE.room||F
   const q=new URLSearchParams();q.set('n',n||'');q.set('rid','r'+k);q.set('g',g==='f'?'f':'m');return base+'?'+q.toString().replace(/\+/g,'%20')+'#remote='+code}
 function soonBlock(){const tr=mem.trainers||[],trn=tr.slice(0,NTR()).filter(x=>x&&x.t&&x.t.trim()).length,P=teamList().filter(f=>tAns(f)!=='no'),W=wPeople(),tiles=[];
   const tile=(k,ic,sub,done)=>tiles.push(`<button class="hubt${done?' done':''}" data-go="${k}"><span class="hi">${ic}</span><b>${H('tab_'+k)}</b><small>${esc(sub)}</small></button>`);
-  tile('trainers','🎒',`${trn}/${NTR()}`,trn>=NTR());
+  tile('trainers','🎒',trTile(),trDone());
   tile('team',`<span class="ball" style="--s:30px;display:block"></span>`,`${P.filter(f=>tAns(f)==='yes').length}/${P.length} ✓`,false);
   tile('weights','🥧',W.length?(wDone()?'✓':T('hubPick')):'—',wDone());
   return `<section class="blk soon"><h2>${H('soonT')}</h2><p class="muted">${H('soonLead')}</p><div class="hubg">${tiles.join('')}</div></section>`}
