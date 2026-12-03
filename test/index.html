@@ -1597,9 +1597,11 @@ body:has(.intronudge) #introfab{display:none}
 .rknpd{display:flex;align-items:center;gap:12px;background:#fff;border-radius:6px;padding:8px 12px}.rknpd img{height:34px}.rknpd b{font:800 28px 'Rubik',Arial,sans-serif;color:#7038F8}
 .rknps{position:absolute;inset-inline-end:16px;bottom:22px;font:900 34px 'Rubik',Arial,sans-serif;font-style:normal;color:#E5484D;border:5px solid #E5484D;border-radius:10px;padding:2px 14px;transform:rotate(-14deg) scale(2.2);opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
 .rknp.old .rknps{opacity:.9;transform:rotate(-14deg) scale(1)}.rknp.old .rknpd{text-decoration:line-through;text-decoration-color:#E5484D;text-decoration-thickness:3px}
-.rkclef .sclect{visibility:hidden}
 .mna[data-k="clefw"] .lsbub{top:-56px}.mna[data-k="clefw"] .mntag{top:-50px}
-.rkbush{position:absolute;image-rendering:pixelated;pointer-events:none;transform-origin:50% 100%}
+.rkbush{position:absolute;image-rendering:pixelated;pointer-events:none;transform-origin:50% 100%;background:url(img/rk-bush.png) 0 0/100% 100% no-repeat}
+/* round 144: the trees stand above the lens tint (.rktint, z 36) because the girls hide behind them, so they carry their own tint, cut to their shape */
+.rkbtint{position:absolute;inset:0;opacity:0;mix-blend-mode:color;-webkit-mask:url(img/rk-bush.png) 0 0/100% 100% no-repeat;mask:url(img/rk-bush.png) 0 0/100% 100% no-repeat;transition:opacity .7s}
+.rkmap.tg .rkbtint{opacity:.3;background:#4FBF3A}.rkmap.tb .rkbtint{opacity:.3;background:#3D7BF0}.rkmap.tp .rkbtint{opacity:.3;background:#FF4F93}.rkmap.full .rkbtint,.rkmap.rksep .rkbtint{opacity:0!important}
 .rkbush.shake{animation:rkbsh .16s linear infinite}@keyframes rkbsh{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg) translateX(-2px)}75%{transform:rotate(3deg) translateX(2px)}}
 .rkcloth{position:absolute;z-index:900;font-style:normal;font-size:30px;pointer-events:none;animation:rkclo 1.05s cubic-bezier(.2,.7,.4,1) forwards}
 @keyframes rkclo{from{transform:translate(-50%,0) rotate(0);opacity:1}to{transform:translate(calc(-50% + var(--dx)),-120px) rotate(200deg);opacity:0}}
@@ -1662,7 +1664,7 @@ body:has(.intronudge) #introfab{display:none}
 .mnhouse>.lsimg{filter:brightness(.38) saturate(.7)}
 .mnhouse .lks{filter:brightness(.62) saturate(.8)}
 .mnhouse.tvon .lks{filter:brightness(.72) saturate(.85)}
-.mnmoon>.lsimg{filter:brightness(.6) saturate(.75) hue-rotate(10deg)}
+.mnmoon>.lsimg,.mnmoon .rkbush{filter:brightness(.6) saturate(.75) hue-rotate(10deg)}
 .mnmoon .lks{filter:brightness(.86) saturate(.9)}
 .mna .lks{position:absolute;background-repeat:no-repeat;image-rendering:pixelated}
 .mnglow{position:absolute;width:520px;height:420px;margin:-170px 0 0 -260px;border-radius:50%;background:radial-gradient(closest-side,rgba(150,185,255,.5),rgba(150,185,255,0));mix-blend-mode:screen;pointer-events:none;opacity:0;transition:opacity .6s;z-index:1}
@@ -2494,7 +2496,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796335042';
+const BUILDV='1796336189';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -6344,7 +6346,7 @@ const RK_COL=['#7AC74C','#6390F0','#F95587'],RK_PSP='#F2C94C',RK_GK=['g','b','p'
 const RK_WHO={oak:[['פרופ׳ אוק','Prof. Oak'],'img/tr-oak.webp'],jes:[['ג׳סי','Jessie'],'img/tr-jessie.webp'],jam:[['ג׳יימס','James'],'img/tr-james.webp'],meo:[['מיאות׳','Meowth'],'img/tr-meowth.webp'],
   gio:[['ג׳ובאני','Giovanni'],'img/tr-giovanni.webp'],jac:[['ז׳סינת','Jacinthe'],'img/tr-jacinthe.webp'],rkt:[['צוות רוקט','Team Rocket'],'img/tr-rocket.webp'],hat:[['מצנפת המיון','The Sorting Hat'],'img/rk-hat.png'],
   elsa:[['אלזה','Elsa'],'img/tr-elsa.webp','img/fem-elsa.gif'],kat:[['קטניס','Katniss'],'img/tr-katniss.webp','img/fem-katniss.gif'],bey:[['ביונסה','Beyoncé'],'img/tr-beyonce.webp','img/fem-bey.gif'],
-  mon:[['מוניקה','Monica'],'img/frf-monica.webp'],rac:[['רייצ׳ל','Rachel'],'img/frf-rachel.webp'],pho:[['פיבי','Phoebe'],'img/frf-phoebe.webp'],clef:[['קלפיירי','Clefairy'],'']};
+  mon:[['מוניקה','Monica'],'img/frf-monica.webp'],rac:[['רייצ׳ל','Rachel'],'img/frf-rachel.webp'],pho:[['פיבי','Phoebe'],'img/frf-phoebe.webp'],clef:[['קלפיירי','Clefairy'],'img/tr-clefairy.webp']};
 // round 140: Monica, Rachel and Phoebe dress up (Holiday Armadillo) as Elsa, Katniss and Beyoncé from m9 on; the costume's name and picture
 // (for now the Elsa/Katniss/Beyoncé sprites stand in for the dressed-up Friends)
 const RK_COS={mon:[['מוניקה־אלזה','Monica-Elsa'],'img/tr-elsa.webp','elsa'],rac:[['רייצ׳ל־קטניס','Rachel-Katniss'],'img/tr-katniss.webp','kat'],pho:[['פיבי־ביונסה','Phoebe-Beyoncé'],'img/tr-beyonce.webp','bey']};
@@ -6404,7 +6406,8 @@ SC['rk-4']={rk:1,part:2,label:['למה דווקא פוקימון?','Why Pokémon
     ['d3',`${g('קח','קחי')} אותם, ונב—`,'Take them, and let\'s—','oak','auto'],
     ['d4','כן, כן. היכונו לצרות, כפולות ומכופלות, וכל זה.','Yes, yes. Prepare for trouble, make it double, all that.','oak','dark'],
     ['d5','היי! זו השורה שלנו!','Hey! That\'s our line!','jam','grab'],
-    ['m0','ששש! הפעם התוכנית לא יכולה להיכשל. הלילה חג הירח, ומשקפי האסטרולוגיה גילו לנו בדיוק מתי יעלה הירח המלא, ומתי הקלפיירי יצאו לרקוד מולו.','Shh! This time the plan can\'t fail. Tonight is the Moon Festival, and the astrology glasses told us exactly when the full moon rises, and when the Clefairy come out to dance under it.','jes'],
+    ['m0','ששש! הלילה חג הירח. כל הקלפיירי של קאנטו באים לכאן לרקוד מול הירח המלא.','Shh! Tonight is the Moon Festival. Every Clefairy in Kanto comes here to dance under the full moon.','jes'],
+    ['m0b','ומשקפי האסטרולוגיה גילו לנו בדיוק מתי הוא יעלה. כל הקלפיירי במקום אחד: הפעם התוכנית לא יכולה להיכשל!','And the astrology glasses told us exactly when it rises. Every Clefairy in one place: this time the plan can\'t fail!','jam'],
     ['m1','הנה הם, בדיוק בזמן! ג׳סי, את פשוט גאון!','There they are, right on time! Jessie, you\'re a genius!','jam'],
     ['m2','אני יודעת. אבל קודם צריך להביס אותם. ג׳יימס, מה אומר ההורוסקופ?','I know. But first we have to beat them. James, what does the horoscope say?','jes'],
     ['m3','מזל שגנבתי אותו מהשתלמות רוקט 2013! המגזין ״הרשעים והנכונים״!','Lucky I stole it from the 2013 Rocket training seminar! "The Wicked and the Right" magazine!','jam'],
@@ -6451,7 +6454,7 @@ const RK_SF={jes:[226,432],jam:[246,458],meo:[212,462],cam:[300,305,560,499],bal
 const RK_GC={jes:[34,178],jam:[62,178],meo:[48,202],cam:[0,0,288,240]};
 // Mt. Moon: Team Rocket hide behind the tree; Dragonite and Clefairy as in s-moon; Elsa, Katniss and Beyoncé come out of the cave (fem0)
 // and stand in a row (fem), the one speaking a step forward
-const RK_MN={jes:[22,12],jam:[22,13],meo:[23,12],fr0:{mon:[15,15],rac:[16,15],pho:[17,15]},fem:{elsa:[18,15],kat:[20,14],bey:[20,16]},bush:[322,326,76],cam:[290,128,746,403]};
+const RK_MN={jes:[22,12],jam:[22,13],meo:[23,12],fr0:{mon:[15,15],rac:[16,15],pho:[17,15]},fem:{elsa:[18,15],kat:[20,14],bey:[20,16]},bush:[322,311,80,76],cam:[290,128,746,403]};
 const rkFeet=(w,t)=>w==='gym'||w==='moon'?mnFeet(w,t):t;
 function rkActorHTML(k,name){const s=mnSpr(k),f=(MN_GRID[S.mn.world]?.ts||22)/22;return `<div class="lsp mna" data-k="${k}"${/^p:/.test(k)?` data-p="${k.slice(2)}"`:''} style="display:none">${name?`<b>${esc(name)}</b>`:''}<i class="lks" style="${s.st};left:${-s.w/2}px;top:${-s.h+3}px;transform:scale(${(s.s*f).toFixed(3)});transform-origin:50% ${s.h-3}px"></i></div>`}
 const rkGi=(r,cls)=>`<img class="rkgi ${cls||''}" src="img/rk-gl-${RK_GK[r]}.png" alt="">`;
@@ -6472,7 +6475,7 @@ function rkWorldHTML(w){const[img,mw,mh]=MN_MAP[w],Z=MN_Z,pl=mnPpl();S.mnN={};pl
       `<svg class="rkrope" id="rkrope" viewBox="0 0 ${mw} ${mh}" style="width:${mw*Z}px;height:${mh*Z}px"><line x1="${B[0]}" y1="${B[1]}" x2="${A[0]}" y2="${A[1]-22}" pathLength="100"/></svg>`+
       `<svg class="rknet" id="rknet" viewBox="0 0 100 60" preserveAspectRatio="none" style="left:${(A[0]-18)*Z}px;top:${(A[1]-30)*Z}px;width:${36*Z}px;height:${30*Z}px">${[...Array(11)].map((_,i)=>`<line x1="${i*10}" y1="0" x2="${i*10}" y2="60"/>`).join('')}${[...Array(7)].map((_,i)=>`<line x1="0" y1="${i*10}" x2="100" y2="${i*10}"/>`).join('')}</svg>`+
       `<div class="rkbal" id="rkbal" style="left:${B[0]*Z}px;top:${B[1]*Z}px"><img src="img/rk-balloon.png" alt=""></div>`}
-  else if(w==='moon')extra=`<i class="mnmoonl" style="left:${MN_RING.c[0]*Z}px;top:${(MN_RING.c[1]-30)*Z}px"></i>${[0,1,2,3].map(i=>rkActorHTML('clef'+i)).join('')}${rkActorHTML('drago')}${['elsa','kat','bey','cpmon','cprac','cppho','clefw'].map(k=>rkActorHTML(k)).join('')}<img class="rkbush" id="rkbush" src="img/rk-bush.png" alt="" style="display:none;left:${RK_MN.bush[0]*Z}px;top:${RK_MN.bush[1]*Z}px;width:${RK_MN.bush[2]*Z}px;z-index:${RK_MN.bush[1]+34}">`;
+  else if(w==='moon')extra=`<i class="mnmoonl" style="left:${MN_RING.c[0]*Z}px;top:${(MN_RING.c[1]-30)*Z}px"></i>${[0,1,2,3].map(i=>rkActorHTML('clef'+i)).join('')}${rkActorHTML('drago')}${['elsa','kat','bey','cpmon','cprac','cppho','clefw'].map(k=>rkActorHTML(k)).join('')}<div class="rkbush" id="rkbush" style="display:none;left:${RK_MN.bush[0]*Z}px;top:${RK_MN.bush[1]*Z}px;width:${RK_MN.bush[2]*Z}px;height:${RK_MN.bush[3]*Z}px;z-index:${RK_MN.bush[1]+50}"><i class="rkbtint"></i></div>`;
   return `<div class="lsin mn${w} rk${w}" id="mnin" style="width:${mw*Z}px;height:${mh*Z}px"><img class="lsimg" src="${img}" alt="" style="width:${mw*Z}px;height:${mh*Z}px">${extra}${tr}</div>`}
 function rkSetWorld(w){if(S.mn.world===w&&$('#mnin'))return false;S.mn.world=w;clearInterval(S.mnDance);$('#mnw').innerHTML=rkWorldHTML(w);
   $('#mnname').textContent=ll(...({gym:['הג׳ים של סלאדון','CELADON GYM'],safari:['ספארי זון','SAFARI ZONE'],corner:['קזינו סלאדון','CELADON GAME CORNER'],moon:['הר הירח','MT. MOON']})[w]);return true}
@@ -6669,7 +6672,7 @@ function rkMoon(b,into,run){const K=RK_K,P=MN_P.moon,live=()=>S.sc?.run===run,G=
   else mnPut('drago',G,0,0);
   // the bush: Monica, Rachel and Phoebe hide behind it (left, away from Team Rocket) from m0; m8: '!' over them, they duck, the bush shakes,
   // clothes fly, and out step Elsa, Katniss and Beyoncé (Halo), who walk up and stand round Clefairy; the one speaking hops
-  const bu=$('#rkbush');if(bu){bu.style.display=b<K.m1?'none':'';bu.classList.remove('shake')}
+  const bu=$('#rkbush');if(bu){bu.style.display='';bu.classList.remove('shake')}
   const CS={mon:'elsa',rac:'kat',pho:'bey'},F=RK_MN.fem,H=RK_MN.fr0,spk=x=>x>=K.m9&&x<=K.m12||x===K.m19?'elsa':x===K.m13||x===K.m15?'kat':x===K.m14||x===K.m16?'bey':'';
   ['mon','rac','pho'].forEach((f,i)=>{const pk='cp'+f,ck=CS[f];mnSay(pk,'');
     if(b<K.m8){mnAt(pk,H[f],'r');mnPut(ck,null);return}
