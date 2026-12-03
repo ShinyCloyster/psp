@@ -2494,7 +2494,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796324344';
+const BUILDV='1796333859';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -2714,16 +2714,16 @@ function invCard(v){const T=Object.values(v.team||{}).filter(x=>x&&x.ans!=='remo
 function castDimHe(d){const v=CAST.dims[d];return v?(EN?v[1]:v[2]):d}
 function castLabHTML(L){
   if(!CAST){castLoad().then(()=>{if(S.labTab==='cast')roomsView()});return `<p class="labempty">טוען את הדמויות…</p>`}
-  const C=S.cs||(S.cs={room:'',worlds:CAST.worlds.map(w=>w[0]),seats:null,sel:null});
+  const C=S.cs||(S.cs={room:'',worlds:CAST.worlds.map(w=>w[0]),seats:null,sel:null});C.worlds=castW(C.worlds);
   const rooms=L.filter(r=>r.code!==LEGACY_ROOM&&r.status!=='closed');
   const wName=k=>(CAST.worlds.find(w=>w[0]===k)||[k,k])[1],ch=id=>CAST.chars[id];
   const head=`<div class="card"><h2 style="margin:0 0 4px">🎭 ליהוק הדמויות</h2>
-   <p class="muted" style="margin:0 0 10px;font-size:14px">73 מושבים: 18 סוגים × 3, ו-6 סטטים × 2 קטבים, ו-7 דרכי התפתחות. בוחרים עולמות, והמערכת משבצת לפי הציון: כל דמות פעם אחת, ראשי לפני נוסף, ציון 5 ומטה רק אם אין ברירה, ועולם נותן עד 6 דמויות.</p>
+   <p class="muted" style="margin:0 0 10px;font-size:14px">73 מושבים: 18 סוגים × 3, ו-6 סטטים × 2 קטבים, ו-7 דרכי התפתחות. בוחרים עולמות, והמערכת משבצת לפי הציון: כל דמות פעם אחת, ראשי לפני נוסף, ציון 5 ומטה רק אם אין ברירה, ועולם נותן עד 6 דמויות. 📌 ששת החברים יושבים במקומות קבועים בכל ערב.</p>
    <label class="lab-l" for="cs-room">לאיזה ערב?</label>
    <select id="cs-room" onchange="castPickRoom(this.value)"><option value="">רק לנסות (לא נשמר)</option>${rooms.map(r=>`<option value="${esc(r.code)}" ${C.room===r.code?'selected':''}>${esc(r.subject||'')} · ${esc(r.code)}${r.rehearsal?' · 🧪':''}</option>`).join('')}</select>
    <p class="np-h" style="margin-top:12px">עולמות התוכן <small class="muted">(${C.worlds.length} מתוך ${CAST.worlds.length})</small></p>
-   <div class="cstw">${CAST.worlds.map(([k,he])=>`<button class="${C.worlds.includes(k)?'on':''}" data-cw="${k}">${C.worlds.includes(k)?'✓ ':''}${esc(he)}</button>`).join('')}</div>
-   <div class="row" style="gap:8px;margin-top:12px"><button class="btn grow" data-crun="1">🎲 שבץ אוטומטית</button><button class="btn ghost small" data-call="1">${C.worlds.length===CAST.worlds.length?'נקה הכול':'בחר הכול'}</button></div>
+   <div class="cstw">${CAST.worlds.map(([k,he])=>`<button class="${C.worlds.includes(k)?'on':''}" data-cw="${k}" ${k==='friends'?'title="חברים בכל ערב: דרכו מדגימים סוגים, סטטים והתפתחות"':''}>${k==='friends'?'🔒 ':C.worlds.includes(k)?'✓ ':''}${esc(he)}</button>`).join('')}</div>
+   <div class="row" style="gap:8px;margin-top:12px"><button class="btn grow" data-crun="1">🎲 שבץ אוטומטית</button><button class="btn ghost small" data-call="1">${C.worlds.length===CAST.worlds.length?'נקה הכול (חוץ מחברים)':'בחר הכול'}</button></div>
    ${C.room&&C.seats?`<p class="muted" style="font-size:12px;margin:8px 0 0">${C.saved?'✓ נשמר לערב '+esc(C.room)+'. השקפים של הסוגים, הסטטים וההתפתחות יציגו את הליהוק הזה.':'שומר…'}</p>`:''}</div>`;
   // round 94: THE BANK. Every world with all of its characters (not only who got a seat): how many there are, which dimensions they can take
   // and how strongly, so Eyal sees where a world is thin (fewer than 6 = it needs walk cards to fill the album) and which seats lack candidates.
@@ -2741,7 +2741,7 @@ function castLabHTML(L){
   const rep=`<div class="cstrep ${empties.length?'bad':'ok'}"><b>${empties.length?`⚠️ ${got} מתוך ${need} מושבים מלאים`:`✅ כל ${need} המושבים מלאים, בלי כפילויות`}</b>
    ${empties.length?`<br>חסר: ${empties.map(esc).join(' · ')}<br><small>כדאי להוסיף עולם, או לשבץ ידנית דמות עם מימד נוסף.</small>`:''}${low.length?`<br><span class="cstlow">גיבוי אחרון (ציון 5 ומטה): ${low.map(esc).join(' · ')}</span>`:''}</div>`;
   const seat=(d,i)=>{const id=(S2[d]||[])[i],on=C.sel===d+'|'+i;if(!id)return `<button class="cseat empty ${on?'on':''}" data-cs="${d}|${i}">ריק<small>לחיצה לבחירה</small></button>`;
-    const r=castRow(id,d)||[];return `<button class="cseat ${on?'on':''}" data-cs="${d}|${i}"><img src="img/ch/${id}.webp" alt=""><b>${esc(ch(id).n[0])}</b><small>${esc(wName(ch(id).w))}</small><em class="${r[3]<=5?'low':''}">${r[3]}${r[2]==='S'?' · נוסף':''}</em></button>`};
+    const r=castRow(id,d)||[];return `<button class="cseat ${on?'on':''}" data-cs="${d}|${i}"><img src="img/ch/${id}.webp" alt=""><b>${castPinned(d,id)?'📌 ':''}${esc(ch(id).n[0])}</b><small>${esc(wName(ch(id).w))}</small><em class="${r[3]<=5?'low':''}">${r[3]}${r[2]==='S'?' · נוסף':''}</em></button>`};
   const cands=d=>{if(!C.sel||C.sel.split('|')[0]!==d)return '';const [dd,ii]=C.sel.split('|'),cur=(S2[dd]||[])[+ii],W=new Set(C.worlds);
     const where=id=>Object.entries(S2).find(([x,L2])=>(L2||[]).includes(id));
     const rs=CAST.rows.filter(r=>r[1]===d&&W.has(ch(r[0]).w)).sort((a,b)=>b[3]-a[3]||(a[2]==='P'?-1:1));
@@ -2756,16 +2756,16 @@ function castLabHTML(L){
   return `<div class="cst">${head}${chrLabHTML(C)}${rdLabHTML(C)}${bank}${rep}<div class="card"><h3 style="margin:0">סוגים · 54</h3>${types}</div><div class="card"><h3 style="margin:0">סטטים · 12</h3>${stats}</div><div class="card"><h3 style="margin:0">התפתחות · 7</h3>${evo}</div>${wl}</div>`}
 async function castSave(){const C=S.cs;if(!C.room||!C.seats)return;C.saved=false;try{await S.db.raw.doc('setup/'+C.room+'~asset-cast').set({worlds:C.worlds,seats:C.seats,at:Date.now()});C.saved=true}catch(e){console.error(e);toast('לא נשמר')}if(S.labTab==='cast')roomsView()}
 async function castPickRoom(code){const C=S.cs;C.room=code;C.sel=null;C.saved=false;rdLabLoad(code);chrLabLoad(code);
-  if(code){const d=await rawOnce('setup/'+code+'~asset-cast');if(d&&d.seats){C.worlds=d.worlds||CAST.worlds.map(w=>w[0]);C.seats=d.seats;C.saved=true}else{C.seats=castSolveAlbum(C.worlds);castSave()}}
+  if(code){const d=await rawOnce('setup/'+code+'~asset-cast');if(d&&d.seats){C.worlds=castW(d.worlds);C.seats=frCast(d.seats,C.worlds);C.saved=C.seats===d.seats;C.seats=JSON.parse(JSON.stringify(C.seats));if(!C.saved)castSave()}else{C.seats=castSolveAlbum(C.worlds);castSave()}}
   roomsView()}
 async function castLabClick(b){const C=S.cs;if(!C)return false;const ds=b.dataset;if(chrLabClick(b))return true;
   if(ds.rdauto&&C.rd){C.rd.roles={...Object.fromEntries(RD_KEYS.map(k=>[k,''])),...rdAuto(C.rd.ppl,C.rd.sj,C.room+Date.now())};rdLabSave();return true}
-  if(ds.cw){const i=C.worlds.indexOf(ds.cw);if(i>=0)C.worlds.splice(i,1);else C.worlds.push(ds.cw);C.worlds.sort((a,b)=>CAST.worlds.findIndex(w=>w[0]===a)-CAST.worlds.findIndex(w=>w[0]===b));roomsView();return true}
-  if(ds.call){C.worlds=C.worlds.length===CAST.worlds.length?[]:CAST.worlds.map(w=>w[0]);roomsView();return true}
-  if(ds.crun){if(!C.worlds.length){toast('קודם בוחרים עולם');return true}C.seats=castSolveAlbum(C.worlds);C.sel=null;roomsView();castSave();return true}
+  if(ds.cw){if(ds.cw==='friends'){toast('חברים נמצא בכל ערב: דרכו מדגימים את הסוגים, הסטטים וההתפתחות');return true}const i=C.worlds.indexOf(ds.cw);if(i>=0)C.worlds.splice(i,1);else C.worlds.push(ds.cw);C.worlds.sort((a,b)=>CAST.worlds.findIndex(w=>w[0]===a)-CAST.worlds.findIndex(w=>w[0]===b));roomsView();return true}
+  if(ds.call){C.worlds=castW(C.worlds.length===CAST.worlds.length?[]:null);roomsView();return true}
+  if(ds.crun){C.seats=castSolveAlbum(C.worlds);C.sel=null;roomsView();castSave();return true}
   if(ds.cs){C.sel=C.sel===ds.cs?null:ds.cs;roomsView();return true}
   if(ds.cc||ds.cx){const [d,i]=C.sel.split('|'),L2=C.seats[d]||(C.seats[d]=[]);
-    if(ds.cc){Object.values(C.seats).forEach(X=>{const j=(X||[]).indexOf(ds.cc);if(j>=0)X[j]=null});L2[+i]=ds.cc}else L2[+i]=null;
+    if(ds.cc){Object.values(C.seats).forEach(X=>{const j=(X||[]).indexOf(ds.cc);if(j>=0)X[j]=null});L2[+i]=ds.cc}else L2[+i]=null;C.seats=JSON.parse(JSON.stringify(frCast(C.seats,C.worlds)));
     C.sel=null;roomsView();castSave();return true}
   return false}
 function roomsView(){
@@ -7863,7 +7863,7 @@ function crdAll(){if(!isScreen()){const O=S.wown;return O&&(!O.eve||O.eve===S.st
   const L=[],row=(id,d)=>castRow(id,d)||[],add=(sid,game,k,id,d)=>{const c=CAST.chars[id];if(!c)return;const r=row(id,d);if(!r[4])return;L.push({sid,game,k,id,w:c.w,he:r[4],en:r[5]||r[4]})};
   const rounds={types:SEQ.filter(x=>x.kind==='slide'&&/^q-/.test(x.id)),stats:SEQ.filter(x=>/^pq-st-/.test(x.id)),evo:SEQ.filter(x=>/^pq-ev-/.test(x.id))};
   SEQ.forEach(x=>{const id=x.id;
-    if(x.kind==='slide'&&/^q-/.test(id)){const t=id.slice(2),ids=(castSeats()[t]||[]).slice().sort((a,b)=>(row(b,t)[3]||0)-(row(a,t)[3]||0)).slice(0,3);ids.forEach((c,i)=>c&&add(id,'types',i+1,c,t))}
+    if(x.kind==='slide'&&/^q-/.test(id)){const t=id.slice(2),ids=(castSeats()[t]||[]).slice().sort(castCmp(t)).slice(0,3);ids.forEach((c,i)=>c&&add(id,'types',i+1,c,t))}
     else if(/^pq-st-/.test(id)){const it=PQ['pq-stats']?.items.find(i=>i.k===id.slice(6));if(it?.pair)it.pair.forEach(([c,,up],i)=>add(id,'stats',i+1,c,it.k+(up?'+':'-')));else if(it?.cid)add(id,'stats',1,it.cid,it.k+'+')}
     else if(/^pq-ev-/.test(id)){const it=PQ['pq-evo']?.items.find(i=>i.k===id.slice(6));if(it?.cid&&it.k!=='none')add(id,'evo',1,it.cid,it.k)}});
   L.forEach(e=>{const R=rounds[e.game];e.r=R.findIndex(x=>x.id===e.sid)+1;e.rn=R.length;e.course=courseOf(e.sid);e.n=CAST.chars[e.id]?.n||['','']});
@@ -8504,23 +8504,36 @@ function castLoad(){if(CAST)return Promise.resolve(CAST);return CAST_P||(CAST_P=
 const CAST_FR={bug:'bug-hiccup',dark:'dark-catwoman',dragon:'dragon-simba',electric:'electric-genie',fairy:'fairy-leia',fighting:'fighting-mulan',fire:'fire-freddie',flying:'flying-moana',ghost:'ghost-snape',
  grass:'grass-hagrid',ground:'ground-gimli',ice:'ice-elsa',normal:'normal-samwise',poison:'poison-house',psychic:'psychic-luna',rock:'rock-carl',steel:'steel-monica',water:'water-obiwan'};
 const castRow=(id,dim)=>CAST?.rows.find(r=>r[0]===id&&r[1]===dim);
-function castSeats(){if(!CAST||ROOM.legacy)return null;const c=S.assets?.cast;return jyCast(c?.seats||CAST.def,c?.worlds)}
-// round 129e: Joey is the warm-up of the stats game in EVERY room (op-4's cabinet scene leads into it): the low pole of Sp. Atk (spa-, the
-// first stats round). A room cast earlier keeps its saved seats; this only moves Joey there. His old seat gets the one he replaced if they
-// can sit in it, else the best free character of the room's worlds for that seat (a world under 6 cards first). Not if Friends is out.
-// round 141: Chandler is the high pole of the same round (spa+, the Joey scene's other end); Daniel LaRusso inherits his Move Mastery seat
-const JY_PIN=[['spa-','joey'],['spa+','chandler']];
-function jyCast(seats,worlds){if(!seats||!CAST.chars.joey)return seats;const W=worlds||CAST.worlds.map(w=>w[0]);if(!W.includes('friends'))return seats;
-  if(JY_PIN.every(([k,id])=>seats[k]?.[0]===id||!CAST.chars[id]))return seats;
-  const key=JSON.stringify([seats,W]);if(S.jyCastK===key)return S.jyCastV;const out={};Object.entries(seats).forEach(([k,v])=>out[k]=(v||[]).slice());
-  JY_PIN.forEach(([dim,id])=>{if(!CAST.chars[id]||out[dim]?.[0]===id)return;const old=out[dim]?.[0],d=Object.keys(out).find(k=>out[k].includes(id));out[dim]=[id];
-    if(!d||d===dim)return;const used=new Set(Object.values(out).flat()),cnt={};Object.entries(out).forEach(([k,v])=>k!=='none'&&v.forEach(x=>{const w=CAST.chars[x]?.w;if(w)cnt[w]=(cnt[w]||0)+1}));
+function castSeats(){if(!CAST||ROOM.legacy)return null;const c=S.assets?.cast;return frCast(c?.seats||CAST.def,c?.worlds)}
+// round 142: FRIENDS IS IN EVERY EVENING (Eyal: its six show the types, the stats and the evolution ways), so it can't be left out
+// anywhere: the Lab keeps it on, castSolveAlbum adds it, and every room (also one cast earlier) gets the six on fixed seats.
+// round 129e: Joey is the warm-up of the stats game (low Sp. Atk, op-4's cabinet scene); round 141: Chandler the high pole of the
+// same round; Rachel opens the evolution game (trade, after ap-8); round 142: Ross opens the types game (Psychic, after the couch
+// scene pv-3, where he plays Espeon) and takes Doctor Strange's seat (Eyal: Strange and Ross both "think inside their head");
+// Monica (Steel) and Phoebe (Flying) were already in Eyal's cast. [seat, who, who leaves for them first, shown first among the type's three]
+const FR_PIN=[['psychic','ross','strange',1],['spa-','joey'],['spa+','chandler'],['trade','rachel'],['steel','monica'],['flying','phoebe']];
+const castW=W=>{const L=(W||CAST.worlds.map(w=>w[0])).slice();if(!L.includes('friends'))L.push('friends');return L.sort((a,b)=>CAST.worlds.findIndex(w=>w[0]===a)-CAST.worlds.findIndex(w=>w[0]===b))};
+const castPinned=(d,id)=>FR_PIN.some(p=>p[0]===d&&p[1]===id);
+// a type's three cards in the order they are shown: a pinned "first" (Ross) leads, then the best fit
+const castCmp=t=>(x,y)=>(FR_PIN.some(p=>p[3]&&p[0]===t&&p[1]===y)-FR_PIN.some(p=>p[3]&&p[0]===t&&p[1]===x))||(castRow(y,t)?.[3]||0)-(castRow(x,t)?.[3]||0);
+function frCast(seats,worlds){if(!seats)return seats;const W=castW(worlds);
+  const pins=FR_PIN.filter(([d,id])=>CAST.chars[id]&&CAST.dims[d]);
+  if(pins.every(([d,id,drop])=>(seats[d]||[]).includes(id)&&!(drop&&(seats[d]||[]).includes(drop))))return seats;
+  const key=JSON.stringify([seats,W]);if(S.frCastK===key)return S.frCastV;const out={};Object.entries(seats).forEach(([k,v])=>out[k]=(v||[]).slice());
+  // the one who makes room for a pin (Strange) leaves even when the solver already seated the pin elsewhere in the type: the best free fit takes his place
+  const freeFit=(d,w)=>{const used=new Set(Object.values(out).flat());return CAST.rows.filter(r=>r[1]===d&&!used.has(r[0])&&(!w||W.includes(CAST.chars[r[0]]?.w))).sort((x,y)=>y[3]-x[3]||(x[2]==='P'?-1:1))[0]?.[0]};
+  pins.forEach(([dim,id,drop])=>{const L=out[dim]||(out[dim]=[]);if(L.includes(id)){const j=drop?L.indexOf(drop):-1;if(j>=0){const r=freeFit(dim,1)||freeFit(dim);if(r)L[j]=r}return}const n=CAST.dims[dim][3],d=Object.keys(out).find(k=>k!==dim&&out[k].includes(id));
+    // who leaves the seat: an empty place first, then the named one (Strange), then the weakest who isn't pinned
+    let old=null,slot=L.findIndex(x=>!x);if(slot<0&&L.length<n)slot=L.length;
+    if(slot<0){old=drop&&L.includes(drop)?drop:L.filter(x=>!castPinned(dim,x)).sort((x,y)=>(castRow(x,dim)?.[3]||0)-(castRow(y,dim)?.[3]||0))[0];slot=L.indexOf(old)}
+    if(slot<0)return;L[slot]=id;
+    if(!d)return;const used=new Set(Object.values(out).flat()),cnt={};Object.entries(out).forEach(([k,v])=>k!=='none'&&v.forEach(x=>{const w=CAST.chars[x]?.w;if(w)cnt[w]=(cnt[w]||0)+1}));
     let rep=old&&castRow(old,d)&&!used.has(old)?old:null;
     // the best free character for the seat: the room's worlds first (a world under 6 first), else any world (Move Mastery has only two)
     const pick=all=>CAST.rows.filter(r=>r[1]===d&&!used.has(r[0])&&(all||W.includes(CAST.chars[r[0]]?.w))).sort((x,y)=>((cnt[CAST.chars[x[0]].w]||0)>=6)-((cnt[CAST.chars[y[0]].w]||0)>=6)||y[3]-x[3]||(x[2]==='P'?-1:1))[0]?.[0];
     if(!rep)rep=pick(false)||pick(true)||null;
     const i=out[d].indexOf(id);if(rep)out[d][i]=rep;else out[d].splice(i,1)});
-  S.jyCastK=key;S.jyCastV=out;return out}
+  S.frCastK=key;S.frCastV=out;return out}
 // a card = the old frame picture with the round photo on top (frame: n-* neutral, c-<type>-* in the type's colour)
 function castCard(id,frame,st,attrs){return `<div class="chc" ${attrs||''} style="position:relative;${st||''}"><img src="img/${frame}.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"><img src="img/ch/${id}.webp" alt="${esc(LL(CAST.chars[id]?.n||['','']))}" style="position:absolute;left:11.4%;top:11.4%;width:77.2%;height:77.2%;border-radius:50%"></div>`}
 // round 76: Pokémon-style cards (app/cards_build.py -> cards.json: the world = the card's "type": colours + icon; HP, attack, damage per character).
@@ -8546,7 +8559,7 @@ function pkCard(id){const c=CARDS.chars[id],w=c.w,p=CARDS.worlds[w],an=c.atk,fs=
 function pkFlip(id,o){o=o||{};const w=o.w||300,h=Math.round(w*1.1963),cls=o.fl?' fl':o.d!=null?' ft':'';
   return `<div class="pkf${cls}" ${o.attrs||''} style="width:${w}px;height:${h}px;font-size:${(w/34).toFixed(3)}px;${o.d!=null?`--d:${Math.round(o.d)}ms;`:''}${o.st||''}"><div class="pkin"><div class="pkfr">${id==='_subj'?pkSubjCard():pkCard(id)}</div><div class="pkbk"><img src="img/card-back.webp" alt=""></div></div>${o.tc?`<i class="pkglow" ${o.glow||''} style="--tc:${o.tc}"></i>`:''}${o.extra||''}</div>`}
 // q-<type>: swap the three characters (photo, name, the line of the row they were cast through) for the room's
-function castQ(h,t){const ids=castSeats()?.[t]?.slice().sort((x,y)=>(castRow(y,t)?.[3]||0)-(castRow(x,t)?.[3]||0));if(!ids||ids.filter(Boolean).length<3||!CAST_FR[t])return h;let i=0;
+function castQ(h,t){const ids=castSeats()?.[t]?.slice().sort(castCmp(t));if(!ids||ids.filter(Boolean).length<3||!CAST_FR[t])return h;let i=0;
   return h.replace(/<div data-build-in="rise (\d)"([^>]*)>\s*<img src="img\/n-[a-z]+-[a-z]+\.webp"[^>]*>\s*<p([^>]*)>[^<]*<\/p>\s*<p([^>]*)>[^<]*<\/p>\s*<\/div>\s*<img data-build-in="fade 5" src="img\/c-[a-z]+-[a-z]+\.webp"[^>]*style="([^"]*)">/g,(m,k,a,p1,p2,st)=>{
     const id=ids[i++];if(!id||!CAST.chars[id])return m;const r=castRow(id,t)||[],why=LL([r[4]||'',r[5]||'']),rl=EN?'':'‫',small=why.length>80?'font-size:23px;':why.length>52?'font-size:26px;':'';
     if(pkOK(id))return `<div${a}>${pkFlip(id,{w:320,st:'margin-top:24px',fl:true,attrs:`data-build-in="flip ${k}"`,tc:TYPE_COL[t],glow:'data-build-in="fade 5"'})}<div data-build-in="rise ${k}" style="display:flex;flex-direction:column;align-items:center;gap:10px"><p${p1}>${rl}${esc(LL(CAST.chars[id].n))}</p><p${p2.replace('style="','style="'+small)}>${rl}${esc(why)}</p></div></div>`;
@@ -8608,8 +8621,8 @@ function castSolve(worlds,o){o=o||{};const W=new Set(worlds),C=CAST.chars,sk=new
 // worlds with fewer get the rest as cards picked up on the walks (albWalkIds). Everstone (none) is outside the worlds and the album:
 // its character is picked first (best score) and doesn't count for the world cap or the show rule.
 const ALB_PER=6,ALB_EVB=300;
-function castSolveAlbum(worlds){const C=CAST.chars,W=worlds.slice(),ev=CAST.rows.filter(r=>r[1]==='none'&&W.includes(C[r[0]]?.w)).sort((a,b)=>b[3]-a[3]||(a[2]==='P'?-1:1));
-  const none=ev[0]?.[0]||null,seats=castSolve(W,{cap:ALB_PER,skip:none?[none]:[],no:['none']});seats.none=none?[none]:[];return seats}
+function castSolveAlbum(worlds){const C=CAST.chars,W=castW(worlds),ev=CAST.rows.filter(r=>r[1]==='none'&&W.includes(C[r[0]]?.w)).sort((a,b)=>b[3]-a[3]||(a[2]==='P'?-1:1));
+  const none=ev[0]?.[0]||null,seats=castSolve(W,{cap:ALB_PER,skip:none?[none]:[],no:['none']});seats.none=none?[none]:[];return JSON.parse(JSON.stringify(frCast(seats,W)))}
 // ===== round 91: THE CARD ALBUM (new rooms with a cast; ERI1 has none). Spec: handoff/PSP-album-spec.md =====
 // Every friend and the subject (not the host) collects, for a RIGHT guess only: types = all three of the type's cards (however many
 // were face up when you guessed; Eyal, round 92); stats = both cards of the pair; evolution = the
@@ -8618,7 +8631,7 @@ function castSolveAlbum(worlds){const C=CAST.chars,W=worlds.slice(),ev=CAST.rows
 // All 6 of a world = a completion show in that world's theme + its HOLO card (cards.json worlds[w].holo), on the phone only.
 const ALB_ST=['hp','atk','def','spa','spd','spe'],ALB_EV=['level','item','trade','friend','special','move'];
 const albOn=()=>!ROOM.legacy&&!!(CAST&&CARDS&&castSeats());
-function albTypeIds(t){return (castSeats()?.[t]||[]).filter(id=>id&&CAST.chars[id]).sort((x,y)=>(castRow(y,t)?.[3]||0)-(castRow(x,t)?.[3]||0)).slice(0,3).filter(pkOK)}
+function albTypeIds(t){return (castSeats()?.[t]||[]).filter(id=>id&&CAST.chars[id]).sort(castCmp(t)).slice(0,3).filter(pkOK)}
 function albStatIds(k){const s=castSeats()||{};return [s[k+'+']?.[0],s[k+'-']?.[0]].filter(id=>id&&CAST.chars[id]&&pkOK(id))}
 function albEvoId(k){const id=castSeats()?.[k]?.[0];if(!id||!CAST.chars[id])return null;const ev=CAST.chars[id].ev,c=ev&&pkOK(ev[1])?ev[1]:id;return pkOK(c)?c:null}
 function albModel(){if(!albOn())return null;const key=JSON.stringify(castSeats());if(S.albM?.key===key)return S.albM;
