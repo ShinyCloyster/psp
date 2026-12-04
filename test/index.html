@@ -1991,6 +1991,7 @@ body:has(.intronudge) #introfab{display:none}
 .twchh{display:block;width:32px;height:32px;margin-bottom:-8px;background:url(img/rk-chair-0.png) 0 0/32px 32px no-repeat;image-rendering:pixelated;transition:opacity .2s}
 .twchh[data-i="1"]{background-image:url(img/rk-chair-1.png)}
 .twrk.ld .twchh{opacity:0}
+.twdrag{position:absolute;left:0;top:0;pointer-events:none;transition:opacity .25s}.twdrag .twchh{margin:0}.twdrag.ld{opacity:0}
 /* round 87: Bill's ball, Vaporeon in the water and the ride north (lwSurf) */.twlw.lwball{transition:transform .42s cubic-bezier(.2,.9,.4,1)}.lwball .lkq i{display:block;width:28px;height:28px;background:url(img/it-poke-ball.webp) center/contain no-repeat;image-rendering:pixelated;animation:lwspin .42s linear}@keyframes lwspin{to{rotate:360deg}}.twlw .lwv{display:block;width:72px;height:72px;background-size:432px 72px;background-repeat:no-repeat;image-rendering:pixelated;margin:0 auto}.lwmon .lwv{animation:lwpop .3s cubic-bezier(.3,1.8,.5,1)}@keyframes lwpop{from{scale:.2;filter:brightness(4)}}.twlw.surf .lws{height:52px!important}.twlw.surf .lwv{margin-top:-50px;position:relative}.twtrn .lkq b{color:#F2C94C}.twtrn img{position:absolute;left:0;bottom:0;transform:translateX(-50%);image-rendering:pixelated;max-width:none;filter:drop-shadow(0 0 6px rgba(242,201,76,.9))}.twtrn b{position:absolute;left:0;bottom:calc(100% + 0px);transform:translate(-50%,-100%);margin-top:-8px;white-space:nowrap;font-size:20px;color:#F2C94C;text-shadow:0 2px 0 #161A2E,0 0 6px #161A2E}
 .trmeet{position:absolute;top:70px;bottom:90px;width:780px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;z-index:60;pointer-events:none;animation:trmin .6s ease-out}.trmeet.r{right:40px}.trmeet.l{left:40px}@keyframes trmin{from{opacity:0;transform:translateY(30px)}}
 .trmeet .trbub{order:1;position:relative;background:#F6F1E7;color:#22263A;border-radius:24px;padding:22px 26px;box-shadow:0 8px 0 rgba(0,0,0,.35);width:100%;box-sizing:border-box;text-align:center}.trmeet .trbub::after{content:'';position:absolute;left:50%;bottom:-22px;border:14px solid transparent;border-top:22px solid #F6F1E7;transform:translateX(-50%)}
@@ -2504,7 +2505,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796354275';
+const BUILDV='1796355019';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -4640,8 +4641,8 @@ function lakeRun(){const L=S.lake;let last=performance.now();const step=t=>{if(S
     if(!P.to){const[tx,ty]=lkT(P.x,P.y);[P.x,P.y]=lkC(tx,ty);if(!still&&d){const dx=d==='l'?-1:d==='r'?1:0,dy=d==='u'?-1:d==='d'?1:0;if(dx||dy)P.d=d;if((dx||dy)&&lkAt(tx+dx,ty+dy)!=='#'&&lkIn(tx+dx,ty+dy)){P.to=[tx+dx,ty+dy];P.from=[P.x,P.y];P.k=0}}}
     walk(P,LK.sp);
     {const mm=S.mv?.[p.id];if(mm&&mm.s===L.sid&&mm.t!=null&&mm.t!==P.lt){const fresh=P.lt!=null;P.lt=mm.t;if(fresh&&!still)lkThrow(L,p.id,P)}}
-    const e=$('#lkp-'+p.id);if(e){e.style.transform=`translate(${Math.round(P.x)}px,${Math.round(P.y+LK.th*.38)}px)`;{const wet=lkWet(P.x,P.y),rd=P.ride!=null&&(wet||P.rel===2&&!!P.to);e.classList.toggle('sw',wet&&!rd);e.classList.toggle('rd',rd);let me=e.querySelector('.lkrm');if(rd){if(!me){e.insertAdjacentHTML('afterbegin','<div class="lkrm"><i></i></div>');me=e.querySelector('.lkrm')}const dd=P.d||'u',r=dd==='u'?0:dd==='d'?1:2,f=Math.floor(t/260)%2;me.firstChild.style.backgroundPosition=`${-f*64}px ${-(P.ride*4+r)*64}px`;me.firstChild.style.transform=dd==='l'?'scaleX(-1)':''}else me?.remove()}
-      {let pm=$('#lkpm-'+p.id);if(P.mon){if(!pm){document.querySelector('#lkcam .lkon')?.insertAdjacentHTML('beforeend',`<div class="lkp lkpm" id="lkpm-${p.id}"><div class="lkrm"><i></i></div></div>`);pm=$('#lkpm-'+p.id)}if(pm){const g=P.goal,r=g.d==='u'?1:g.d==='d'?0:2;pm.style.transform=`translate(${Math.round(P.mon.x)}px,${Math.round(P.mon.y+LK.th*.38)}px)`;pm.firstChild.firstChild.style.backgroundPosition=`${-(Math.floor(t/260)%2)*64}px ${-(P.mon.m*4+r)*64}px`;pm.firstChild.firstChild.style.transform=g.d==='r'?'scaleX(-1)':''}}else pm?.remove()}
+    const e=$('#lkp-'+p.id);if(e){e.style.transform=`translate(${Math.round(P.x)}px,${Math.round(P.y+LK.th*.38)}px)`;{const wet=lkWet(P.x,P.y),rd=P.ride!=null&&(wet||P.rel===2&&!!P.to);e.classList.toggle('sw',wet&&!rd);e.classList.toggle('rd',rd);let me=e.querySelector('.lkrm');if(rd){if(!me){e.insertAdjacentHTML('afterbegin','<div class="lkrm"><i></i></div>');me=e.querySelector('.lkrm')}const dd=P.d||'u',r=dd==='u'?0:dd==='d'?1:2,f=Math.floor(t/260)%2;me.firstChild.style.backgroundPosition=`${-f*64}px ${-(P.ride*4+r)*64}px`;me.firstChild.style.transform=dd==='r'?'scaleX(-1)':''/* the sheet's side row faces left */}else me?.remove()}
+      {let pm=$('#lkpm-'+p.id);if(P.mon){if(!pm){document.querySelector('#lkcam .lkon')?.insertAdjacentHTML('beforeend',`<div class="lkp lkpm" id="lkpm-${p.id}"><div class="lkrm"><i></i></div></div>`);pm=$('#lkpm-'+p.id)}if(pm){const g=P.goal,r=g.d==='u'?1:g.d==='d'?0:2;pm.style.transform=`translate(${Math.round(P.mon.x)}px,${Math.round(P.mon.y+LK.th*.38)}px)`;pm.firstChild.firstChild.style.backgroundPosition=`${-(Math.floor(t/260)%2)*64}px ${-(P.mon.m*4+r)*64}px`;pm.firstChild.firstChild.style.transform=g.d==='l'?'scaleX(-1)':''}}else pm?.remove()}
       e.classList.toggle('mv',!!P.to);const sp=e.querySelector('.lks'),n=S.gIn[p.id].av,fr=P.to?[1,0,2,0][Math.floor(t/125)%4]:0,k=n+'|'+(P.d||'d')+'|'+fr;if(sp.dataset.s!==k){if(!sp.dataset.s)sp.style.cssText=owStyle(n);sp.style.backgroundPosition=owPos(n,P.d||'d',fr);sp.dataset.s=k}}});
   (L.gys||[]).filter(x=>!x.done).forEach(G=>{
     if(!G.to){const[tx,ty]=lkT(G.x,G.y);[G.x,G.y]=lkC(tx,ty);let near=null,nd=1e9;lkPpl().forEach(p=>{if(!lkAv(p))return;const P=L.pos[p.id],di=Math.hypot(P.x-G.x,P.y-G.y);if(di<nd){nd=di;near=P}});
@@ -4998,7 +4999,7 @@ function lwSurf(L,o){const tw=L.tw,on=$('#twon'),c=tw.c,end=()=>{tw.hold=0;L.el.
 const TW_RKF={jessie:[0,1,2],james:[0,1,2],meowth:[0,1,3]};
 const TW_RK={spots:[[35,22],[38,23],[35,24],[38,25],[35,26],[38,27],[35,28],[41,22],[44,23],[41,24],[44,25],[41,26],[44,27],[41,28],[46,25]],shore:30,bal:[14.6,19.3],
   // round 148 (Eyal): the balloon waits on the island's far west (the grass before the mansion); the three carry the chairs all the way there
-  out:{jessie:[[28,18],[28,19],[17,19],[16.4,18.7]],james:[[28,18],[28,19],[17.3,19],[16.6,19.7]],meowth:[[28,18],[28,19],[18.2,19],[17.7,19.4]]}};
+  out:{jessie:[[28,18],[27,18.5],[17,18.5],[16.4,18.7]],james:[[28,18],[28,19],[27,19.7],[17.6,19.7],[16.6,19.7]],meowth:[[28,18],[28,19],[27,20.7],[18.6,20.7],[17.7,19.4]]}};
 // everyone on the water from the first frame: P.ride keeps the walk engine from snapping them to land, P.lift sits them on the Pokémon
 function twRkRide(tw){const seed=[...String(ROOM.code||'')].reduce((a,ch)=>a+ch.charCodeAt(0),0),N=TW_RK.spots.length;
   twPpl().forEach((p,i)=>{const s=TW_RK.spots[i%N];tw.pos[p.id]={x:s[0]+(i>=N?.5:0),y:s[1],d:'l',ride:1,lift:.45,m:(i*7+seed)%SURF_N,lane:i%N}});
@@ -5018,11 +5019,15 @@ function twRocket(it,tw,who,fin){const on=$('#twon'),c=tw.c,live=()=>S.tw===tw&&
   const mk=(k,x,y)=>{on.insertAdjacentHTML('beforeend',`<div class="twlw twrk in" data-k="${k}"><div class="lkq">${k==='meowth'?'':`<i class="twchh" data-i="${k==='jessie'?0:1}"></i>`}<span class="lki"><i class="lws"></i></span></div></div>`);
     const L={el:on.querySelector(`.twrk[data-k="${k}"]`),who:k,x,y,d:'d',tw};lwPut(L);requestAnimationFrame(()=>requestAnimationFrame(()=>L.el.classList.remove('in')));return L};
   setTimeout(()=>{if(!live())return;sfx('sfx-door',.4);['jessie','james','meowth'].forEach((k,i)=>setTimeout(()=>{if(!live())return;const p=R[k],L=A[k]=mk(k,...p[0]);
-    lwWalk(L,p,3.3,125,()=>{if(lwAlive(L)){L.d='l';lwPut(L,0)}})},i*260))},900);
+    // round 149 (Eyal): a walk, not a flash: the path tile by tile (lwWalk takes one segment per 1/v s, and the long segment was 11 tiles), and Jessie and James drag a chair each behind them on the ground
+    const P2=[p[0]];for(let j=1;j<p.length;j++){const a=p[j-1],b=p[j],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])));for(let q=1;q<=n;q++)P2.push([a[0]+(b[0]-a[0])*q/n,a[1]+(b[1]-a[1])*q/n])}
+    if(k!=='meowth'){L.el.querySelector('.twchh')?.remove();on.insertAdjacentHTML('beforeend',`<div class="twlw twdrag" data-k="${k}"><div class="lkq"><i class="twchh" data-i="${k==='jessie'?0:1}"></i></div></div>`);const ch=on.querySelector(`.twdrag[data-k="${k}"]`);L.ch=ch;
+      const drag=()=>{if(!live()||!ch.isConnected||ch.classList.contains('ld'))return;const o={l:[.85,0],r:[-.85,0],u:[0,.6],d:[0,-.6]}[L.d]||[0,0],x=L.x+o[0],y=L.y+o[1];ch.style.transform=`translate(${Math.round((x+.5)*c)}px,${Math.round((y+TW_FEET)*c)}px)`;ch.style.zIndex=Math.round(y*10)+5;requestAnimationFrame(drag)};requestAnimationFrame(drag)}
+    lwWalk(L,P2,2.6,170,()=>{if(lwAlive(L)){L.d='l';lwPut(L,0)}})},i*260))},900);
   // the chairs go under the basket, the three hop in (the balloon's picture has them in it), and it flies off to the north-west
-  setTimeout(()=>{if(!live())return;sfx('sfx-flip',.6);bal.classList.add('ld');Object.values(A).forEach(L=>L.el.classList.add('ld'))},5900);
-  setTimeout(()=>{if(!live())return;sfx('sfx-jump',.45);Object.values(A).forEach(L=>{L.el.classList.add('gone');setTimeout(()=>L.el.remove(),400)})},6350);
-  setTimeout(()=>{if(!live())return;twRkSurf(tw,done);anim(2400,k=>bal.style.transform=px(bx-7*k*k,by-17*k*k),()=>{bal.remove();music(TW_MUS[tw.town],{vol:.2});done()})},6750)}
+  setTimeout(()=>{if(!live())return;sfx('sfx-flip',.6);bal.classList.add('ld');Object.values(A).forEach(L=>{L.el.classList.add('ld');if(L.ch){L.ch.classList.add('ld');setTimeout(()=>L.ch.remove(),250)}})},7300);
+  setTimeout(()=>{if(!live())return;sfx('sfx-jump',.45);Object.values(A).forEach(L=>{L.el.classList.add('gone');setTimeout(()=>L.el.remove(),400)})},7750);
+  setTimeout(()=>{if(!live())return;twRkSurf(tw,done);anim(2400,k=>bal.style.transform=px(bx-7*k*k,by-17*k*k),()=>{bal.remove();music(TW_MUS[tw.town],{vol:.2});done()})},8150)}
 // the riders surf in to the east shore in their rows, hop off onto the beach, their Pokémon goes back
 function twRkSurf(tw,done){let last=performance.now(),n=0;const x1=TW_RK.shore;
   const st=t=>{if(S.tw!==tw)return;const dt=Math.min(.05,(t-last)/1000);last=t;let left=0;
