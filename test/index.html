@@ -283,6 +283,28 @@ html:not(.en) .mgo{font:400 26px var(--display)}html:not(.en) .bti-go{font-size:
 .rcmini.tonly{gap:12px;padding:10px 16px;border-color:var(--line)}.rcmini.tonly .rmn{font-weight:700;color:var(--cream);font-size:14px}.rcmini.tonly .rml{flex:1;text-align:center;font-size:13px}
 .rcmini button{width:64px;height:52px;border:0;border-radius:14px;background:var(--gold);color:#161A2E;font-size:24px;flex:none}.rcmini span{flex:1;min-width:0;text-align:center;font-size:13px;color:var(--mist);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body:has(.rcmini) .col{padding-bottom:90px}
+.rcbar{position:fixed;left:10px;right:10px;bottom:10px;z-index:31;display:flex;gap:10px}
+.rcbar .rcbig{flex:1;height:92px;margin:0;font-size:40px;border-radius:24px}.rcbar .rcback{width:30%;flex:none;height:92px;margin:0;font-size:22px;border-radius:24px}
+body:has(.rcbar) .col{padding-bottom:124px}
+.rcstat{padding:12px 14px}.rcstat .rcl{font-weight:700;font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rcgold{padding:12px 14px;border:2px solid var(--gold)}
+.rcquick{display:flex;gap:8px;margin:8px 0}.rcquick button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;border:2px solid var(--line);border-radius:14px;background:var(--night2);color:var(--cream);font-size:20px;cursor:pointer}.rcquick button span{font-size:12px;color:var(--mist);white-space:nowrap}
+.rcquick button:active{transform:translateY(2px)}
+.admcard{padding:2px 12px}.admsec{border-bottom:1px solid var(--line)}.admsec:last-child{border-bottom:0}
+.admsec>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:12px 2px;cursor:pointer}.admsec>summary::-webkit-details-marker,.jtg>summary::-webkit-details-marker,.jtp>summary::-webkit-details-marker{display:none}
+.admsec>summary b{font-size:16px;white-space:nowrap}.admsum{flex:1;min-width:0;text-align:end;font-size:13px;color:var(--mist);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.admpl{flex:none;width:22px;height:22px;border:1.5px solid var(--line);border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:15px;color:var(--mist)}.admpl::after{content:'+'}details[open]>summary>.admpl::after{content:'−'}
+.admbody{padding:0 2px 12px}.admbtns{display:flex;flex-wrap:wrap;gap:8px}
+.plrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07)}.plrow.lk{opacity:.5}.pltx{flex:1;min-width:0;display:flex;flex-direction:column}.pltx small{color:var(--mist);font-size:12px}
+.plsw{flex:none;width:52px;height:30px;border-radius:999px;border:0;background:rgba(255,255,255,.18);position:relative;cursor:pointer}.plsw i{position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:var(--cream);transition:inset-inline-start .2s}
+.plsw.on{background:var(--ok)}.plsw.on i{inset-inline-start:25px}.plsw:disabled{cursor:default}
+.jtnum{gap:8px;margin-bottom:8px}.jtnum input{flex:1;min-width:0;font-size:16px}
+.jtg>summary,.jtp>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:9px 4px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.07)}
+.jtg>summary b{flex:1;min-width:0;font-size:15px}.jtg>summary small,.jtp>summary small,.jti small{color:var(--mist);font-size:12px;direction:ltr;flex:none}
+.jtg>summary.now b,.jtp>summary.now span{color:var(--gold)}
+.jtp{margin-inline-start:22px}.jtp>summary span{flex:1;min-width:0}
+.jti{display:flex;align-items:center;gap:8px;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.05);color:var(--cream);padding:8px 4px;padding-inline-start:34px;font:inherit;font-size:14px;cursor:pointer}
+.jtp .jti{padding-inline-start:46px;color:var(--mist)}.jti span{flex:1;min-width:0}.jti.now{background:rgba(242,201,76,.16);color:var(--gold);border-radius:8px}
 .segclock{position:absolute;right:128px;bottom:96px;flex-direction:row!important;gap:20px!important;z-index:5;background:rgba(22,26,46,.92);border:4px solid var(--gold);border-radius:28px;padding:16px 30px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--cream)}
 .segclock b{font:400 52px var(--pixel);color:var(--gold)}.segclock span{font-size:24px}.segclock.over{border-color:#E4483F}.segclock.over b{color:#FF6B6B}
 .rtrow{display:flex;align-items:center;gap:10px;margin-top:8px}.rtrow span{width:44px;font-size:12px;color:var(--mist)}.rtrow .rtbar{flex:1;margin-top:0}
@@ -2684,7 +2706,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796385734';
+const BUILDV='1796387553';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -2800,7 +2822,7 @@ async function boot(){
   S.db.doc('stage/main').onSnapshot(sn=>{S.stage=sn.exists?clone(sn.data()):null;if(isScreen())stagePhoto();else render()},()=>{});
   // presenter remote: the phone sends next/back to stage/ctl, the screen publishes where it is to stage/deck
   S.db.doc('stage/ctl').onSnapshot(sn=>{if(!isScreen())return;const d=sn.exists?sn.data():null;if(S.ctlN==null){S.ctlN=d?.n||0;return}if(d&&d.n!==S.ctlN){S.ctlN=d.n;if(S.screenOn){if(d.cmd)ctlCmd(d);else go(d.d>0?1:-1)}}},()=>{});
-  S.db.doc('stage/seq').onSnapshot(sn=>{if(isScreen())return;S.seqL=sn.exists?sn.data().l:null;ctlJumpFill()},()=>{});
+  S.db.doc('stage/seq').onSnapshot(sn=>{if(isScreen())return;S.seqL=sn.exists?sn.data().l:null;S.seqI=sn.exists?sn.data().id||null:null;ctlJumpFill()},()=>{});
   S.db.doc('stage/cast').onSnapshot(sn=>{if(isScreen())return;const was=S.cast;S.cast=sn.exists?sn.data():null;const me=person(S.me);if(rdOn(me)&&rdHit(S.cast?.now,me)&&was?.now?.k!==S.cast.now.k){try{navigator.vibrate?.([40,60,40])}catch(e){}sfx('sfx-excl',.5)}rdCueTick();rdHostFill()},()=>{});
   S.db.doc('stage/note').onSnapshot(sn=>{if(isScreen())return;S.note=sn.exists?sn.data().t||'':'';noteFill()},()=>{});
   S.db.doc('stage/deck').onSnapshot(sn=>{const d=sn.exists?sn.data():null;if(isScreen()){if(!S.deckLoaded){S.deck=d;S.deckLoaded=true}return}const had=!!S.deck?.t0,os=S.deck?.seg;S.deck=d;if((!had&&d?.t0)||os!==d?.seg)render();else deckLabels()},()=>{});
@@ -3006,7 +3028,7 @@ function roomsView(){
     if(b.dataset.phview){const id=b.dataset.phview;S.phOpen=S.phOpen===id?null:id;roomsView();if(S.phOpen){const v=(S.invites||[]).find(x=>x.id===id);S.phCache=S.phCache||{};for(const pid of Object.values(v?.ph||{}).flat()){if(S.phCache[pid])continue;try{const d=await S.db.raw.doc('invph/'+pid).get();if(d.exists)S.phCache[pid]=d.data().data}catch(e){}}roomsView()}return}
     if(b.dataset.niopen){S.niOpen=true;S.nrOpen=false;S.niDone=null;S.ni.test=b.dataset.niopen==='1';roomsView();return}
     if(b.dataset.niclose){S.niOpen=false;roomsView();return}
-    if(b.dataset.nropen){S.nrOpen=true;S.niOpen=false;S.nrr=b.dataset.nropen==='1';S.nrInv=null;roomsView();return}
+    if(b.dataset.nropen){S.nrOpen=true;S.niOpen=false;S.nrr=b.dataset.nropen==='1';S.nrInv=null;S.nrs=[...(S.nrs||[]).filter(x=>!/^t[123]$/.test(x)),'t1','t2','t3'];roomsView();return}
     if(b.dataset.nrclose){S.nrOpen=false;S.nrInv=null;roomsView();return}
     if(b.dataset.nrg){S.nrg=b.dataset.nrg;roomsView();return}
     if(b.dataset.nrl){S.nrl=b.dataset.nrl;roomsView();return}
@@ -3023,7 +3045,7 @@ function roomsView(){
     if(b.dataset.invset){const [id,d]=b.dataset.invset.split('|');await S.db.raw.doc('invites/'+id).update({date:d}).catch(()=>toast('לא נשמר'));return}
     if(b.dataset.inv){const v=(S.invites||[]).find(x=>x.id===b.dataset.inv);if(!v)return;const names=Object.values(v.team||{}).filter(x=>x&&x.ans==='yes'&&!x.r).map(x=>x.n);
       S.nrn=v.subject||'';S.nrg=v.g==='f'?'f':'m';S.nrl=v.lang==='en'?'en':'he';S.nrnames=names.join(', ');S.nrc=Math.max(1,Math.min(14,names.length||S.nrc||5));
-      S.nrInv=v.id;S.nrr=!!v.test;S.nrOpen=true;S.niOpen=false;S.labTab=v.test?'test':'eve';if(Array.isArray(v.tr)){const sl=trSlotsOf(v.tr);S.nrt=['','',''];sl.forEach((k,j)=>S.nrt[k-1]=String(v.tr[j]||'').slice(0,40));S.nrs=[...(S.nrs||[]).filter(x=>!/^t[123]$/.test(x)),...[1,2,3].filter(k=>!sl.includes(k)).map(k=>'t'+k)]}roomsView();window.scrollTo(0,0);return}
+      S.nrInv=v.id;S.nrr=!!v.test;S.nrOpen=true;S.niOpen=false;S.labTab=v.test?'test':'eve';if(Array.isArray(v.tr)){const sl=trSlotsOf(v.tr);S.nrt=['','',''];sl.forEach((k,j)=>S.nrt[k-1]=String(v.tr[j]||'').slice(0,40));S.nrs=[...(S.nrs||[]).filter(x=>!/^t[123]$/.test(x)),...[1,2,3].filter(k=>!sl.includes(k)).map(k=>'t'+k)]}else S.nrs=[...(S.nrs||[]).filter(x=>!/^t[123]$/.test(x)),'t1','t2','t3'];roomsView();window.scrollTo(0,0);return}
     if(b.dataset.invdel){const v=(S.invites||[]).find(x=>x.id===b.dataset.invdel);if(!confirm('למחוק את ההזמנה של '+(v?.subject||'')+'?'))return;await S.db.raw.doc('invites/'+b.dataset.invdel).delete().catch(()=>toast('לא נמחק'));if(v?.rc&&!v.room&&(S.roomList||[]).find(r=>r.code===v.rc)?.status==='pre')await S.db.raw.doc('state/'+v.rc).delete().catch(()=>{});return}
     if(b.dataset.nrhg){S.nrhg=b.dataset.nrhg;roomsView();return}
     if(b.dataset.nrc){S.nrc=Math.max(1,Math.min(14,(S.nrc||5)+(+b.dataset.nrc)));roomsView();return}
@@ -3245,7 +3267,7 @@ function render(){
   if(hashParts().mode==='admin'){app.innerHTML=adminView();bindAdmin();return}
   if(hashParts().mode==='assets'){S.admTab='images';history.replaceState(null,'','#admin='+ROOM.code);app.innerHTML=adminView();bindAdmin();return}
   if(!ROOM.code&&hashParts().mode!=='card'){app.innerHTML=`<div class="col">${joinView()}</div>`;bindPhone();return}
-  if(hashParts().mode==='ctl'){app.innerHTML=`<div class="col">${remoteCtlView({name:ll('מנחה','Host')})}</div>`;bindPhone();deckLabels();return}
+  if(hashParts().mode==='ctl'){{const ae=document.activeElement;if(ae&&app.contains(ae)&&ae.tagName==='INPUT'){deckLabels();return}}app.innerHTML=`<div class="col">${remoteCtlView({name:ll('מנחה','Host')})}</div>`;bindPhone();deckLabels();return}
   rememberRoom();
   const hc=(location.hash||'').match(/^#c=([a-z0-9]{6})$/i);
   if(hc){app.innerHTML=`<div class="col">${archCardView(hc[1].toLowerCase())}</div>`;bindPhone();return}
@@ -3300,28 +3322,27 @@ function nmHostHTML(){const L=inRoom().filter(p=>!isPresenter(p));if(!L.length)r
   ${L.map(p=>{const d=S.joinedDev?.[p.id],inn=S.joined?.has(p.id)&&d&&d!=='bot';return `<div class="row" style="justify-content:space-between;gap:8px;padding:4px 0"><span>${esc(p.name)} <small class="muted">${inn?ll('· נכנס','· in'):d==='bot'?ll('· בוט','· bot'):ll('· לא נכנס','· not in')}</small></span>${inn?`<button class="btn ghost small" onclick="nmRel('${esc(p.id)}',this)">${ll('שחרור שם','Free name')}</button>`:''}</div>`}).join('')}`}
 function nmRel(id,b){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent=ll('בטוח? ללחוץ שוב','Sure? Tap again');setTimeout(()=>{if(b.isConnected){b.dataset.ok='';b.textContent=ll('שחרור שם','Free name')}},4000);return}
   nmFree(id);toast(ll(`השם ${person(id)?.name||''} שוחרר`,`${person(id)?.name||''} is free`))}
-function remoteCtlView(me){return `<p class="eyebrow">REMOTE · ${esc(me.name)}</p>${ll(`<h1 style="margin:0">שלט המצגת</h1>`,`<h1 style="margin:0">Presentation remote</h1>`)}
-  <div class="card" style="text-align:center;padding:16px"><p class="muted" style="margin:0;font-size:13px">${ll(`על המסך עכשיו <span`,`On screen now <span`)} class="rcn"></span></p><p class="rcl" style="margin:6px 0 0;font-weight:700;font-size:19px;min-height:1.4em"></p></div>
-  <div class="card rcnote" ${S.note?'':'hidden'} style="padding:14px 16px;border-color:var(--gold)"><p class="muted" style="margin:0 0 6px;font-size:13px">${ll('📝 מה להגיד','📝 What to say')}</p><p class="rcnt" style="margin:0;font-size:17px;line-height:1.5">${esc(S.note||'')}</p></div>
-  <div class="card rctime" style="padding:14px 16px"><div class="row" style="justify-content:space-between;align-items:baseline"><b class="rtn"></b><span class="rtl" style="font:400 26px var(--pixel)"></span></div><div class="rtrow">${ll(`<span>זמן</span>`,`<span>Time</span>`)}<div class="rtbar"><i></i></div></div><div class="rtrow">${ll(`<span>שקפים</span>`,`<span>Slides</span>`)}<div class="rtbar sl"><i></i></div></div><p class="rts muted" style="margin:8px 0 0;font-size:14px"></p></div>
-  ${glHost()}
-  <div id="rcrd" class="card" style="padding:14px 16px"${rdHostHTML()?'':' hidden'}>${rdHostHTML()}</div>
-  <div id="rcmem" class="card" style="padding:14px 16px;border:2px solid var(--gold)"${memCardHTML()?'':' hidden'}>${memCardHTML()}</div>
-  <div id="rcey" class="card" style="padding:14px 16px;border:2px solid var(--gold)"${eyCardHTML()?'':' hidden'}>${eyCardHTML()}</div>
-  <div id="rcwk" class="card" style="padding:12px 16px;border:2px solid var(--gold)"${wkCardHTML()?'':' hidden'}>${wkCardHTML()}</div>
-  <div id="rcbt" class="card" style="padding:14px 16px;border:2px solid var(--gold)"${btCardHTML()?'':' hidden'}>${btCardHTML()}</div>
-  <button class="rcbig" data-act="ctlnext">${ll(`◀ הבא</button>`,`Next ▶</button>`)}<button class="rcback" data-act="ctlprev">${ll(`חזרה ▶</button>`,`◀ Back</button>`)}
-  <div class="row" style="gap:8px"><button class="btn ghost grow" data-act="ctlnextslide">${ll('⏩ לשקף הבא','⏩ Next slide')}</button><button class="btn ghost grow" data-act="ctlpopx">${ll('✕ סגירת חלון קופץ','✕ Close the popup')}</button></div>
-  <button class="btn ghost" data-act="ctlnr" style="width:100%">${ll('🎙️ השתקת הקריין / החזרה','🎙️ Mute / unmute the narrator')}</button>
-  <details class="card rcset" ${S.rcSet?'open':''} ontoggle="S.rcSet=this.open"><summary>${ll('⚙ הגדרות הערב','⚙ Evening settings')}</summary>
-   <p class="muted" style="font-size:13px;margin:6px 0">${ll('רק על הטלפון שלך. על המסך רואים רק את התוצאה.','Only on your phone. The screen shows only the result.')}</p>
-   <label class="muted" for="rcjump" style="font-size:13px">${ll('קפיצה לשקף','Jump to slide')}</label><div class="row"><select id="rcjump" style="flex:1;min-width:0"></select><button class="btn small" data-act="ctljump">${ll('קפיצה','Go')}</button></div>
-   ${nmHostHTML()}
-   <button class="btn" data-act="ctlqr" style="width:100%;margin-top:10px">${ll('📷 קוד הכניסה על המסך ל-20 שניות','📷 Join code on screen for 20 s')}</button>
-   <div class="row" style="margin-top:10px;flex-wrap:wrap"><span class="muted">${ll('פתיחת סבב:','Open round:')}</span>${ROUND_SIZE.map((_,i)=>`<button class="btn ghost small" data-act="ctlopen" data-k="${i+1}">${i+1}</button>`).join('')}<button class="btn ghost small" data-act="ctlopen" data-k="0">${ll('סגירה','Close')}</button></div>
-   <div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="btn ghost small" data-act="ctlskipbt">⏭ ${ll('דילוג על הקרבות','Skip the battles')}</button><button class="btn ghost small" data-act="ctlclock">${ll('איפוס שעון הערב','Reset the clock')}</button><button class="btn ghost small" data-act="ctlmew">${ll('בניית שאלת מיו','Build Mew\'s question')}</button></div>
-  </details>
-  <p class="muted" style="font-size:13px;text-align:center">${ll(`כשנפתח סבב שאלות, השאלון יופיע כאן במקום השלט.`,`When a question round opens, the questionnaire replaces the remote here.`)}</p>`}
+function remoteCtlView(me){const pres=isPresenter(me);return `<p class="eyebrow" style="margin:0">REMOTE · ${esc(me.name)}</p>
+  <div class="card rctime rcstat"><div class="row" style="justify-content:space-between;align-items:baseline;gap:8px"><b class="rtn"></b><span class="rtl" style="font:400 24px var(--pixel)"></span></div>
+   <div class="row" style="justify-content:space-between;gap:8px;margin-top:6px"><span class="rcl"></span><small class="rcn muted"></small></div>
+   <div class="rtrow">${ll(`<span>זמן</span>`,`<span>Time</span>`)}<div class="rtbar"><i></i></div></div><div class="rtrow">${ll(`<span>שקפים</span>`,`<span>Slides</span>`)}<div class="rtbar sl"><i></i></div></div><p class="rts muted" style="margin:6px 0 0;font-size:14px"></p></div>
+  <div class="rcnow">${glHost()}
+   <div id="rcey" class="card rcgold"${eyCardHTML()?'':' hidden'}>${eyCardHTML()}</div>
+   <div id="rcwk" class="card rcgold"${wkCardHTML()?'':' hidden'}>${wkCardHTML()}</div>
+   <div id="rcmem" class="card rcgold"${memCardHTML()?'':' hidden'}>${memCardHTML()}</div>
+   <div id="rcbt" class="card rcgold"${btCardHTML()?'':' hidden'}>${btCardHTML()}</div></div>
+  <div class="card rcnote" ${S.note?'':'hidden'} style="padding:12px 14px"><p class="muted" style="margin:0 0 4px;font-size:13px">${ll('📝 מה להגיד','📝 What to say')}</p><p class="rcnt" style="margin:0;font-size:17px;line-height:1.5">${esc(S.note||'')}</p></div>
+  <div class="rcquick"><button data-act="ctlnextslide">⏩<span>${ll('לשקף הבא','Next slide')}</span></button><button data-act="ctlpopx">✕<span>${ll('סגירת חלון','Close popup')}</span></button><button data-act="ctlqr">📷<span>${ll('קוד כניסה','Join code')}</span></button></div>
+  <div class="card admcard">
+   ${admSec('plan',ll('🗺️ תוכנית הערב','🗺️ Tonight’s plan'),planSum(),planHTML()?`<div id="rcpl">${planHTML()}</div>`:'')}
+   ${admSec('round',ll('📝 סבב שאלות','📝 Question rounds'),roundSum(),roundHTML())}
+   ${admSec('rd',ll('🎭 מי מקריא','🎭 Who reads'),rdSum(),rdHostHTML()?`<div id="rcrd">${rdHostHTML()}</div>`:'')}
+   ${admSec('ppl',ll('👥 אנשים בערב','👥 People'),peopleSum(),nmHostHTML())}
+   ${admSec('jump',ll('🧭 קפיצה לשקף','🧭 Jump to a slide'),'',`<div id="rcjt">${jtHTML()}</div>`)}
+   ${admSec('more',ll('⚙ עוד','⚙ More'),ll('קריין, שעון, קרבות','narrator, clock, battles'),`<div class="admbtns"><button class="btn ghost small" data-act="ctlnr">${ll('🎙️ השתקת הקריין / החזרה','🎙️ Mute / unmute the narrator')}</button><button class="btn ghost small" data-act="ctlclock">${ll('⏱ איפוס שעון הערב','⏱ Reset the evening clock')}</button><button class="btn ghost small" data-act="ctlskipbt">${ll('⏭ דילוג על הקרבות שנשארו','⏭ Skip the remaining battles')}</button></div>`)}
+  </div>
+  ${pres?`<p class="muted" style="font-size:13px;text-align:center">${ll(`כשנפתח סבב שאלות, השאלון יופיע כאן במקום השלט.`,`When a question round opens, the questionnaire replaces the remote here.`)}</p>`:''}
+  <div class="rcbar"><button class="rcback" data-act="ctlprev">${ll('חזרה','Back')}</button><button class="rcbig" data-act="ctlnext">${ll('הבא','Next')}</button></div>`}
 // the glasses game on the host's phone: who has picked, then who to ask and through which glasses
 function glHost(){const G=S.game;if(G?.g!=='cmt'||!G.gm)return '';const R=CMT[G.r]||CMT[0];let b='';
   if(G.th&&G.ph==='pick')b=`<p style="margin:0;font-size:18px">${ll('בחרו משקפיים','Picked glasses')}: <b>${G.np||0}/${G.nn||0}</b></p><p class="muted" style="margin:4px 0 0;font-size:13px">${ll('כשכולם בחרו ההסבר מתחיל לבד. ״הבא״ מתחיל מיד ומחלק למי שלא בחר.','When everyone has picked the explanation starts by itself. Next starts now and deals to whoever hasn’t picked.')}</p>`;
@@ -3332,9 +3353,72 @@ function glHost(){const G=S.game;if(G?.g!=='cmt'||!G.gm)return '';const R=CMT[G.
   else if(G.ph==='scene')b=`<p style="margin:0">${ll('הקרב רץ. בסופו יופיע כאן את מי לשאול.','The battle is on. When it ends, who to ask shows here.')}</p>`;
   else if(G.sp){const T=CMT_TH[G.sp.k];b=`<p style="margin:0;font-size:20px">🎙️ ${ll('שאל את','Ask')} <b>${esc(G.sp.n)}</b>: ${ll('״מה ראית כאן?״','“What did you see here?”')}</p><p style="margin:6px 0 0;font-size:16px">👓 <b style="color:${T[3]}">${ll(T[0],T[1])}</b> · ${ll('בערך:','roughly:')} ${ll('״'+R.q[G.sp.k][0]+'״','“'+R.q[G.sp.k][1]+'”')}</p>${G.ph==='ask'?`<p class="muted" style="margin:6px 0 0;font-size:13px">${ll('כשסיים, הוא לוחץ ״סיימתי״ בטלפון והניחוש נפתח לבד. ״הבא״ פותח אותו מיד.','When they’re done they tap “Done” on their phone and the guess opens by itself. Next opens it now.')}</p>`:''}`}
   else if(G.ph==='end')b=`<p style="margin:0">${ll('המשחק נגמר.','The game is over.')}</p>`;
-  return b?`<div class="card" style="padding:14px 16px;border:2px solid var(--gold)"><p class="eyebrow" style="margin:0 0 6px">THE GLASSES${G.th||['intro','pick'].includes(G.ph)?'':` · SCENARIO ${G.r+1}/3`}</p>${b}</div>`:''}
-function ctlJumpFill(){const s=$('#rcjump');if(!s||!S.seqL||document.activeElement===s)return;const cur=(S.deck?.pos||1)-1;
-  if(s.options.length!==S.seqL.length)s.innerHTML=S.seqL.map((l,i)=>`<option value="${i}">${i+1}. ${esc(l)}</option>`).join('');s.value=String(cur)}
+  return b?`<div class="card glh" style="padding:14px 16px;border:2px solid var(--gold)"><p class="eyebrow" style="margin:0 0 6px">THE GLASSES${G.th||['intro','pick'].includes(G.ph)?'':` · SCENARIO ${G.r+1}/3`}</p>${b}</div>`:''}
+// ===== round 154: THE ADMIN SCREEN. The host's phone remote (#ctl= and a presenter) and the screen's gear panel share these pieces:
+// the evening plan (4 optional parts), the sections, the grouped slide list and one click handler (admClick → admDo: the screen runs
+// the command itself, a phone sends it through stage/ctl)
+function admDo(o){if(isScreen()){if(o.cmd==='go')go(o.d>0?1:-1);else ctlCmd(o);return}if(o.cmd==='go'){sendCtl(o.d);return}sendCmd(o)}
+function admClick(b){const a=b.dataset.act,o=admDo;
+  if(a==='ctlnext')return o({cmd:'go',d:1});if(a==='ctlprev')return o({cmd:'go',d:-1});
+  if(a==='ctlnextslide')return o({cmd:'nextslide'});if(a==='ctlpopx')return o({cmd:'popx'});if(a==='ctlnr')return o({cmd:'nrmute'});if(a==='ctlqr')return o({cmd:'qr'});
+  if(a==='ctltwskip')return o({cmd:'twskip'});if(a==='ctltw10'){o({cmd:'tw10'});if(!isScreen())toast(ll('+10 שניות להליכה','+10 seconds for the walk'));return}
+  if(a==='ctlskipbt'){if(confirm(ll('לדלג על הקרבות שנשארו? קרבות ששוחקו נשארים בליגה.','Skip the remaining battles? Battles already played stay in the league.')))o({cmd:'skipbt'});return}
+  if(a==='ctlbt')return o({cmd:'btset',on:+b.dataset.on});if(a==='ctlmem')return o({cmd:'memset',on:+b.dataset.on});
+  if(a==='ctlpl')return o({cmd:'plset',k:b.dataset.k,on:+b.dataset.on});
+  if(a==='ctlopen')return o({cmd:'open',k:+b.dataset.k});
+  if(a==='ctlclock'){if(confirm(ll('לאפס את שעון הערב? הספירה מתחילה מעכשיו.','Reset the evening clock? It starts counting from now.')))o({cmd:'clock'});return}
+  if(a==='ctlmew')return o({cmd:'mew'});
+  if(a==='ctljt')return o({cmd:'jump',i:+b.dataset.i});
+  if(a==='ctljtn'){const n=isScreen()?SEQ.length:(S.seqL?.length||0),v=Math.round(+(b.parentElement.querySelector('input')?.value||0));if(!v||v<1||v>n){toast(ll(`מספר בין 1 ל־${n}`,`A number from 1 to ${n}`));return}o({cmd:'jump',i:v-1});return}}
+// --- the evening plan: Eyal's trainer, the memory game, the battles and the subject's three trainers. Memory is in by default, the rest out.
+// Each can change until the evening reaches it (planLocks, published in the deck doc as `pl` for the phones).
+const TR_SPOT=[['באונייה','on the ship'],['במגדל לבנדר','in Lavender Tower'],['באחוזה','in the mansion']];
+function planItems(){if(ROOM.legacy||!ROOM.code||!S.state)return [];const sk=skipSet();
+  const L=[{k:'ey',n:ll('המאמן של אייל','Eyal’s trainer'),d:ll('בפתיחה, עם התמונות בשלט','at the opening, with the photos on the remote'),min:3,on:eyTrOn()},
+    {k:'mem',n:ll('משחק הזיכרון','The memory game'),d:ll('המשקפיים, קורס 3','the glasses, course 3'),min:4,on:memOn()},
+    {k:'bt',n:ll('הקרבות','The battles'),d:ll('בסוף סמינר הסוגים','after the types seminar'),min:5,on:S.state?.btOn===true}];
+  [1,2,3].forEach(t=>{const lab=String(S.assets?.['tr-'+t]?.label||'').trim();L.push({k:'t'+t,n:ll(`מאמן ${t} · ${TR_SPOT[t-1][0]}`,`Trainer ${t} · ${TR_SPOT[t-1][1]}`),d:lab||ll('בלי כותרת','no title'),min:7,on:!sk.has('t'+t)})});return L}
+function planLocks(){const L={},at=id=>SEQ.findIndex(x=>x.id===id),past=i=>i>=0&&POS>=i?1:0;
+  L.ey=past(at('op-1'));L.mem=past(at('s-memory'));L.bt=past(at('d-battle'));
+  [1,2,3].forEach(t=>{let i=at(['w-ssanne','w-tower','w-mansion'][t-1]);if(i<0)i=at('x-trainer-'+t);if(i<0){const G=jtGroups(SEQ.map(x=>x.id));G.forEach((g,k)=>{if(g===2*t+1)i=k+1})}L['t'+t]=past(i)});return L}
+function planSet(k,on){if(ROOM.legacy||!S.state)return;if(planLocks()[k]){toast(ll('כבר עברנו את החלק הזה','That part is already behind us'));return}
+  if(k==='ey')S.db.doc('setup/asset-chars').set({eyTr:!!on,at:Date.now()},{merge:true}).then(()=>{S.assets=S.assets||{};S.assets.chars={...(S.assets.chars||{}),eyTr:!!on};deckPub();renderPanel()}).catch(()=>toast(ll('לא נשמר','Not saved')));
+  else if(k==='mem')setState({memOn:!!on});else if(k==='bt')setState({btOn:!!on});
+  else if(/^t[123]$/.test(k)){const s=new Set(S.state.skip||[]);if(on)s.delete(k);else s.add(k);setState({skip:[...s]})}}
+function planHTML(){const P=planItems();if(!P.length)return '';const L=isScreen()?planLocks():(S.deck?.pl||{});
+  return P.map(p=>{const lk=!!L[p.k];return `<div class="plrow${lk?' lk':''}"><div class="pltx"><b>${esc(p.n)}</b><small>${esc(p.d)} · ${ll('כ־','~')}${p.min} ${ll('דק׳','min')}${lk?' · '+ll('כבר עברנו','already passed'):''}</small></div><button class="plsw${p.on?' on':''}" data-act="ctlpl" data-k="${p.k}" data-on="${p.on?0:1}" ${lk?'disabled':''} aria-pressed="${p.on}" aria-label="${esc(p.n)}"><i></i></button></div>`}).join('')+`<p class="muted" style="font-size:12px;margin:8px 0 0">${ll('אפשר לשנות עד שמגיעים לחלק. הדקות בערך.','You can change each one until the evening reaches it. Minutes are rough.')}</p>`}
+function planSum(){const P=planItems();return P.length?ll(`${P.filter(p=>p.on).length} מתוך ${P.length} בפנים`,`${P.filter(p=>p.on).length} of ${P.length} in`):''}
+// --- question rounds: open/close, how many finished the open round, Mew
+function roundSum(){const o=S.state?.open||0;if(!o)return ll('אין סבב פתוח','No round open');const all=o>NR;let p='';try{const st=stats(),d=st.filter(x=>{const r=all?[x.all,x.rounds.reduce((a,q)=>a+q[1],0)]:(x.rounds[o-1]||[0,1]);return r[0]>=r[1]}).length;p=ll(` · ${d}/${st.length} סיימו`,` · ${d}/${st.length} done`)}catch(e){}return (all?ll('כל הסבבים פתוחים','All rounds open'):ll(`סבב ${o} פתוח`,`Round ${o} open`))+p}
+function roundHTML(){const o=S.state?.open||0,m=S.state?.mew;
+  return `<div class="row" style="flex-wrap:wrap;gap:6px">${ROUND_SIZE.map((_,i)=>`<button class="btn small${o===i+1?'':' ghost'}" data-act="ctlopen" data-k="${i+1}">${ll('פתיחת סבב','Open round')} ${i+1}</button>`).join('')}<button class="btn ghost small" data-act="ctlopen" data-k="0" ${o?'':'disabled'}>${ll('סגירת הסבב','Close the round')}</button></div>
+  <div class="row" style="margin-top:10px;gap:8px"><span class="muted grow" style="font-size:14px">${ll('שאלת מיו','Mew’s question')}: ${m?.status==='ready'?ll('מוכנה','ready'):m?.status==='working'?ll('בבנייה','being built'):ll('עוד לא','not yet')}</span><button class="btn ghost small" data-act="ctlmew">${m?.status==='ready'?ll('בנייה מחדש','Rebuild'):ll('בנייה עכשיו','Build now')}</button></div>`}
+function peopleSum(){const L=inRoom().filter(p=>!isPresenter(p)),n=L.filter(p=>{const d=S.joinedDev?.[p.id];return S.joined?.has(p.id)&&d&&d!=='bot'}).length;return L.length?ll(`${n}/${L.length} מחוברים`,`${n}/${L.length} connected`):''}
+function rdSum(){const C=S.cast;if(!C?.sc||!C.now)return '';const R=rdRoles(),k=C.now.r?.[0];if(!k)return '';return ll('עכשיו: ','Now: ')+(k==='sj'?subjectName():(R[k]?(person(R[k])?.name||'?'):ll('אתה','you')))}
+// a section: a <details> whose open state survives re-renders (S.admO, per place)
+function admSec(key,title,sum,body,open0){if(!body)return '';const O=S.admO||{},open=O[key]??!!open0;
+  return `<details class="admsec" data-sec="${key}" ${open?'open':''}><summary onclick="admTog(this.parentElement)"><b>${title}</b><span class="admsum">${sum||''}</span><i class="admpl"></i></summary><div class="admbody">${body}</div></details>`}
+function admTog(el){S.admO={...(S.admO||{}),[el.dataset.sec]:!el.open}}
+// --- the grouped slide list: opening, the 8 courses, the Hall of Fame; trainers, rounds, breaks and save points sit in the course before them,
+// a walk sits with what it leads into; a "who's that type / stat / evolution" round and its explanation fold into one row
+function jtGroups(ids){const ex=id=>{if(/^(x-finale|hof|awards|closing|w-indigo|mw-gate)$/.test(id))return 9;let m=id.match(/^(op|x-part)-(\d)$/);if(m)return 2*m[2]-1;m=id.match(/^(cd|ep|ap)-(\d)$/);if(m)return +m[2];const c=courseOf(id);return c||null};
+  const G=[];let g=0;ids.forEach((id,i)=>{if(i===0){G.push(0);return}let e=ex(id);if(e==null&&/^w-/.test(id)){let j=i+1;while(j<ids.length&&/^w-/.test(ids[j]))j++;e=j<ids.length?ex(ids[j]):9}if(e!=null&&e>=g)g=e;G.push(g)});return G}
+function jtPair(a,b){if(!a||!b)return false;let m=a.match(/^q-([a-z]+)$/);if(m)return b==='t-'+m[1];m=a.match(/^pq-(st|ev)-([a-z]+)$/);return !!m&&(b===m[1]+'-'+m[2]||(m[2]==='none'&&b==='h-noevo'))}
+function jtName(g){if(g===0)return ll('פתיחה','Opening');if(g===9)return ll('היכל התהילה','Hall of Fame');return `${ll('קורס','Course')} ${g} · ${ll(...COURSE_NAMES[g-1])}`}
+function jtHTML(){const scr=isScreen(),ids=scr?SEQ.map(x=>x.id):(S.seqI||[]),lab=scr?SEQ.map(x=>{try{return seqLabel(x)}catch(e){return x.id}}):(S.seqL||[]),cur=scr?POS:(S.deck?.pos||1)-1;
+  if(!lab.length)return `<p class="muted" style="margin:0">${ll('הרשימה תופיע כשהמסך יפתח את הערב.','The list shows once the screen opens the evening.')}</p>`;
+  const G=ids.length===lab.length?jtGroups(ids):lab.map(()=>0),O=S.jtO||{},grp=[];G.forEach((g,k)=>{const l=grp[grp.length-1];if(!l||l.g!==g)grp.push({g,ks:[k]});else l.ks.push(k)});
+  const row=k=>`<button class="jti${k===cur?' now':''}" data-act="ctljt" data-i="${k}"><span>${esc(lab[k]||ids[k]||'')}</span><small>${k+1}</small></button>`;
+  const num=`<div class="row jtnum"><input type="number" inputmode="numeric" min="1" max="${lab.length}" placeholder="${ll('מספר שקף','Slide number')}" onkeydown="if(event.key==='Enter')this.nextElementSibling.click()"><button class="btn small" data-act="ctljtn">${ll('מעבר','Go')}</button></div>`;
+  return num+grp.map(gr=>{const key='g'+gr.g,open=O[key]??gr.ks.includes(cur);let body='';
+    for(let x=0;x<gr.ks.length;x++){const k=gr.ks[x],k2=gr.ks[x+1];if(k2!=null&&jtPair(ids[k],ids[k2])){const pk='p'+ids[k2],po=O[pk]??(cur===k||cur===k2);body+=`<details class="jtp" data-jk="${pk}" ${po?'open':''}><summary class="${cur===k||cur===k2?'now':''}" onclick="jtTog(this.parentElement)"><i class="admpl"></i><span>${esc(lab[k2]||ids[k2])}</span><small>${k+1}–${k2+1}</small></summary>${row(k)}${row(k2)}</details>`;x++}else body+=row(k)}
+    return `<details class="jtg" data-jk="${key}" ${open?'open':''}><summary class="${gr.ks.includes(cur)?'now':''}" onclick="jtTog(this.parentElement)"><i class="admpl"></i><b>${esc(jtName(gr.g))}</b><small>${gr.ks[0]+1}–${gr.ks[gr.ks.length-1]+1}</small></summary>${body}</details>`}).join('')}
+function jtTog(el){S.jtO={...(S.jtO||{}),[el.dataset.jk]:!el.open}}
+function ctlJumpFill(){const el=$('#rcjt');if(!el)return;if(el.contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;const h=jtHTML();if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}}
+// the "now" slot: only the most urgent of the contextual cards shows (a walk, the glasses, Eyal's photos, memory, battles)
+function nowOne(){let shown=!!document.querySelector('.rcnow .glh');['rcwk','rcey','rcmem','rcbt'].forEach(id=>{const el=document.getElementById(id);if(!el)return;if(el.hidden){el.style.display='';return}el.style.display=shown?'none':'';shown=true})}
+// a hint inside the memory/battles card when the evening runs late
+function lateHint(min){const I=schedInfo(S.deck,Date.now()),lt=I?Math.round(I.late):0;return lt>0?`<p style="margin:0 0 8px;font-size:14px;color:#FF8A80">${ll(`מאחרים ${lt} דק׳. דילוג יחזיר כ־${min} דק׳.`,`${lt} min behind. Skipping gives back about ${min} min.`)}</p>`:''}
 function sendCmd(o){try{navigator.vibrate?.(25)}catch(x){}S.db.doc('stage/ctl').set({n:Date.now(),d:0,...o,by:S.me||''}).then(()=>toast(ll('נשלח למסך','Sent to the screen'))).catch(()=>toast(ll('לא הצלחתי לשלוח למסך','Couldn\'t send to the screen')))}
 // ----- type-guessing game during the 18 types -----
 const QBALL=[null,['it-ultra-ball',ll('אולטרה בול','Ultra Ball'),3],['it-great-ball',ll('גרייט בול','Great Ball'),2],['it-poke-ball',ll('פוקה בול','Poké Ball'),1]];
@@ -4034,7 +4118,7 @@ function bindPhone(){
     if(b.dataset.act==='tchart'){S.tchart=!S.tchart;render();return}
     if(b.dataset.act==='say'){sayOpen();return}
     if(b.dataset.act==='randfill'){randFill();return}
-    if(b.dataset.act==='ctlnext'){sendCtl(1);return}if(b.dataset.act==='ctltwskip'){sendCmd({cmd:'twskip'});return}if(b.dataset.act==='ctltw10'){sendCmd({cmd:'tw10'});toast(ll('+10 שניות להליכה','+10 seconds for the walk'));return}if(b.dataset.act==='ctljump'){const s=$('#rcjump');if(s&&s.value!=='')sendCmd({cmd:'jump',i:+s.value});return}if(b.dataset.act==='ctlnextslide'){sendCmd({cmd:'nextslide'});return}if(b.dataset.act==='ctlnr'){sendCmd({cmd:'nrmute'});return}if(b.dataset.act==='ctlpopx'){sendCmd({cmd:'popx'});return}if(b.dataset.act==='ctlqr'){sendCmd({cmd:'qr'});return}if(b.dataset.act==='ctlskipbt'){if(confirm(ll('לדלג על הקרבות שנשארו? קרבות ששוחקו נשארים בליגה.','Skip the remaining battles? Battles already played stay in the league.')))sendCmd({cmd:'skipbt'});return}if(b.dataset.act==='ctlbt'){sendCmd({cmd:'btset',on:+b.dataset.on});return}if(b.dataset.act==='ctlmem'){sendCmd({cmd:'memset',on:+b.dataset.on});return}if(b.dataset.act==='ctlopen'){sendCmd({cmd:'open',k:+b.dataset.k});return}if(b.dataset.act==='ctlclock'){sendCmd({cmd:'clock'});return}if(b.dataset.act==='ctlmew'){sendCmd({cmd:'mew'});return}if(b.dataset.act==='ctlprev'){sendCtl(-1);return}
+    if(b.dataset.act&&/^ctl/.test(b.dataset.act)){admClick(b);return}
     if(b.dataset.w){const p=draft()[+b.dataset.w];p.weight=Math.max(0,Math.min(55,(+p.weight||0)+(+b.dataset.d)));S.setupErr=null;render();return}
     if(b.dataset.del){draft().splice(+b.dataset.del,1);S.setupErr=null;render();return}
     if(b.dataset.addr){const r=S.remote?.[b.dataset.addr];if(r){draft().push({id:b.dataset.addr,name:r.name,role:r.relation||'family',weight:+(S.state?.pre?.rw||{})[b.dataset.addr]||0,remote:true});S.setupErr=null;render()}return}
@@ -4118,18 +4202,18 @@ function typesPour(){if(ROOM.legacy||S.typesIn===S.state?.eve)return;S.typesIn=S
 // the battles after the types seminar are OPTIONAL (round 83): the host picks on his phone (state.btOn); nothing picked = they are passed over
 const btOn=()=>ROOM.legacy||S.state?.btOn===true;
 function btCardHTML(){const d=S.deck,b=d?.bt||0,p=d?.pos||0;if(!b||p>b||p<(d.bt0||b))return '';const on=S.state?.btOn===true;
-  return `<p class="eyebrow" style="margin:0 0 6px">${ll('הקרבות · בסוף סמינר הסוגים','THE BATTLES · after the types seminar')}</p><p style="margin:0 0 4px;font-size:17px">${on?ll('⚔️ נבחר: <b>משחקים</b> (כ-5 דקות)','⚔️ Chosen: <b>play</b> (about 5 minutes)'):ll('⏭ נבחר: <b>מדלגים</b> עליהם','⏭ Chosen: <b>skip</b> them')}</p><p class="muted" style="margin:0 0 10px;font-size:13px">${ll('אופציונלי. בלי בחירה מדלגים. אפשר לשנות עד שמגיעים אליהם.','Optional. No choice = skipped. You can change it until you get there.')}</p><div class="row" style="gap:8px"><button class="btn grow${on?' ghost':''}" data-act="ctlbt" data-on="0">⏭ ${ll('מדלגים','Skip')}</button><button class="btn grow${on?'':' ghost'}" data-act="ctlbt" data-on="1">⚔️ ${ll('משחקים','Play')}</button></div>`}
+  return `<p class="eyebrow" style="margin:0 0 6px">${ll('הקרבות · בסוף סמינר הסוגים','THE BATTLES · after the types seminar')}</p><p style="margin:0 0 4px;font-size:17px">${on?ll('⚔️ נבחר: <b>משחקים</b> (כ-5 דקות)','⚔️ Chosen: <b>play</b> (about 5 minutes)'):ll('⏭ נבחר: <b>מדלגים</b> עליהם','⏭ Chosen: <b>skip</b> them')}</p>${on?lateHint(5):''}<p class="muted" style="margin:0 0 10px;font-size:13px">${ll('אופציונלי. בלי בחירה מדלגים. אפשר לשנות עד שמגיעים אליהם.','Optional. No choice = skipped. You can change it until you get there.')}</p><div class="row" style="gap:8px"><button class="btn grow${on?' ghost':''}" data-act="ctlbt" data-on="0">⏭ ${ll('מדלגים','Skip')}</button><button class="btn grow${on?'':' ghost'}" data-act="ctlbt" data-on="1">⚔️ ${ll('משחקים','Play')}</button></div>`}
 // round 85: the glasses memory game (after the paradigm on the lake) is optional too: Alakazam asks, the host picks on his phone (state.memOn); nothing picked = PLAY (it is in the 2:55 plan; skip only when late)
 const memOn=()=>ROOM.legacy||S.state?.memOn!==false;
 function memCardHTML(){const d=S.deck,b=d?.mem||0,p=d?.pos||0;if(!b||p>b||p<(d.mem0||b))return '';const on=memOn();
-  return `<p class="eyebrow" style="margin:0 0 6px">${ll('משחק הזיכרון · המשקפיים של ג׳ני, ג׳וי ואש','THE MEMORY GAME · Jenny’s, Joy’s and Ash’s glasses')}</p><p style="margin:0 0 4px;font-size:17px">${on?ll('🧠 נבחר: <b>משחקים</b> (כ-4 דקות)','🧠 Chosen: <b>play</b> (about 4 minutes)'):ll('⏭ נבחר: <b>מדלגים</b> עליו','⏭ Chosen: <b>skip</b> it')}</p><p class="muted" style="margin:0 0 10px;font-size:13px">${ll('אופציונלי. בלי בחירה משחקים. מדלגים רק אם מאחרים. אפשר לשנות עד שמגיעים אליו.','Optional. No choice = played. Skip it only when running late. You can change it until you get there.')}</p><div class="row" style="gap:8px"><button class="btn grow${on?' ghost':''}" data-act="ctlmem" data-on="0">⏭ ${ll('מדלגים','Skip')}</button><button class="btn grow${on?'':' ghost'}" data-act="ctlmem" data-on="1">🧠 ${ll('משחקים','Play')}</button></div>`}
+  return `<p class="eyebrow" style="margin:0 0 6px">${ll('משחק הזיכרון · המשקפיים של ג׳ני, ג׳וי ואש','THE MEMORY GAME · Jenny’s, Joy’s and Ash’s glasses')}</p><p style="margin:0 0 4px;font-size:17px">${on?ll('🧠 נבחר: <b>משחקים</b> (כ-4 דקות)','🧠 Chosen: <b>play</b> (about 4 minutes)'):ll('⏭ נבחר: <b>מדלגים</b> עליו','⏭ Chosen: <b>skip</b> it')}</p>${on?lateHint(4):''}<p class="muted" style="margin:0 0 10px;font-size:13px">${ll('אופציונלי. בלי בחירה משחקים. מדלגים רק אם מאחרים. אפשר לשנות עד שמגיעים אליו.','Optional. No choice = played. Skip it only when running late. You can change it until you get there.')}</p><div class="row" style="gap:8px"><button class="btn grow${on?' ghost':''}" data-act="ctlmem" data-on="0">⏭ ${ll('מדלגים','Skip')}</button><button class="btn grow${on?'':' ghost'}" data-act="ctlmem" data-on="1">🧠 ${ll('משחקים','Play')}</button></div>`}
 function memCardFill(){const el=$('#rcmem');if(!el)return;const h=memCardHTML();el.hidden=!h;if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}}
 // round 118b: during a walk's race the host's phone can add 10 seconds, as often as needed (cmd 'tw10' → tw.end, tw.extra)
 function wkCardHTML(){const G=S.game;if(G?.g==='town'&&G.ph==='help')return `<button class="btn grow" style="width:100%" data-act="ctltwskip">⏭ ${ll('דלג: כולם נכנסים','Skip: everyone is in')}</button>`; // round 148: skip Pidgeot/Alakazam picking up the late ones
   if(G?.g!=='town'||G.free||!(G.ph==='go'||G.ph==='intro'))return '';return `<button class="btn grow" style="width:100%" data-act="ctltw10">⏱ ${ll('עוד 10 שניות להליכה','10 more seconds for the walk')}</button>`}
 function wkCardFill(){const el=$('#rcwk');if(!el)return;const h=wkCardHTML();el.hidden=!h;if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}}
 setInterval(()=>{try{if($('#rcwk'))wkCardFill()}catch(e){}},700);
-function btCardFill(){memCardFill();eyCardFill();wkCardFill();const el=$('#rcbt');if(!el)return;const h=btCardHTML();el.hidden=!h;if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}}
+function btCardFill(){memCardFill();eyCardFill();wkCardFill();const el=$('#rcbt');if(!el)return;const h=btCardHTML();el.hidden=!h;if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}nowOne();const pl=$('#rcpl');if(pl){const q=planHTML();if(pl.dataset.h!==q){pl.dataset.h=q;pl.innerHTML=q}}}
 function ctlCmd(d){if(d.cmd==='jump'&&d.i>=0&&d.i<SEQ.length){POS=d.i;HOF=0;SUB=0;BUILD=0;show(true)}
   else if(d.cmd==='qr')joinQR();else if(d.cmd==='open')setState({open:+d.k||0});
   else if(d.cmd==='clock'){const now=Date.now();S.deck={...(S.deck||{}),t0:now,segAt:now,log:{}};deckPub()}
@@ -4138,6 +4222,7 @@ function ctlCmd(d){if(d.cmd==='jump'&&d.i>=0&&d.i<SEQ.length){POS=d.i;HOF=0;SUB=
   else if(d.cmd==='tw10'){const tw=S.tw;if(tw&&(tw.ph==='go'||tw.ph==='intro')&&cur()?.kind==='town'){tw.extra=(tw.extra||0)+10000;if(tw.ph==='go')tw.end+=10000;sfx('sfx-tink',.5);const h=$('#twhud');if(h){h.dataset.k='';h.insertAdjacentHTML('beforeend','<b class="tw10">+10</b>');setTimeout(()=>h.querySelector('.tw10')?.remove(),1400)}}}
   else if(d.cmd==='btset')setState({btOn:!!d.on});
   else if(d.cmd==='memset')setState({memOn:!!d.on});
+  else if(d.cmd==='plset')planSet(d.k,!!d.on);
   else if(d.cmd==='popx')popClose();
   else if(d.cmd==='nrmute')nrToggle();
   else if(d.cmd==='nextslide')nextSlide();
@@ -4226,9 +4311,9 @@ function deckPub(){if(roomClosed())return;clearTimeout(S.deckT);S.deckT=setTimeo
   const sa=D.seg===seg&&D.segAt&&POS>0&&t0===D.t0?D.segAt:now; // round 85b: a new start (or the cover) restarts the segment clock, so time spent on the cover while setting up isn't counted
   // how far through this part's slides we are
   const st=SEQ.findIndex(x=>planOf(seg)&&planId(x)===planOf(seg)[3]),nx=PLAN.findIndex(x=>x[0]===seg)+1,en=nx<PLAN.length?SEQ.findIndex(x=>planId(x)===PLAN[nx][3]):SEQ.length,frac=st<0?0:Math.min(1,(POS-st+1)/Math.max(1,en-st));
-  const bti=SEQ.findIndex(x=>x.id==='d-battle'),mmi=SEQ.findIndex(x=>x.id==='s-memory'),doc={ey:ROOM.legacy||!eyTrOn()?0:SEQ.findIndex(x=>x.id==='op-1')+1,bt:ROOM.legacy?0:bti+1,bt0:SEQ.findIndex(x=>courseOf(x.id)===5)+1,mem:ROOM.legacy?0:mmi+1,mem0:SEQ.findIndex(x=>courseOf(x.id)===3)+1,mm:mmNow(),label:label.slice(0,90),pos:POS+1,len:SEQ.length,at:new Date().toISOString(),seg,segAt:sa,t0,log,frac};S.deck={...D,...doc};notePub();
+  const bti=SEQ.findIndex(x=>x.id==='d-battle'),mmi=SEQ.findIndex(x=>x.id==='s-memory'),doc={ey:ROOM.legacy||!eyTrOn()?0:SEQ.findIndex(x=>x.id==='op-1')+1,bt:ROOM.legacy?0:bti+1,bt0:SEQ.findIndex(x=>courseOf(x.id)===5)+1,mem:ROOM.legacy?0:mmi+1,mem0:SEQ.findIndex(x=>courseOf(x.id)===3)+1,mm:mmNow(),pl:ROOM.legacy?{}:planLocks(),label:label.slice(0,90),pos:POS+1,len:SEQ.length,at:new Date().toISOString(),seg,segAt:sa,t0,log,frac};S.deck={...D,...doc};notePub();
   S.db.doc('stage/deck').set(doc).catch(()=>{});segTimer();
-  const sk=SEQ.map(x=>x.id).join(',');if(S.seqPub!==sk){S.seqPub=sk;S.db.doc('stage/seq').set({l:SEQ.map(x=>{try{return seqLabel(x).slice(0,60)}catch(er){return x.id}})}).catch(()=>{})}},250)}
+  const sk=SEQ.map(x=>x.id).join(',');if(S.seqPub!==sk){S.seqPub=sk;S.db.doc('stage/seq').set({l:SEQ.map(x=>{try{return seqLabel(x).slice(0,60)}catch(er){return x.id}}),id:SEQ.map(x=>x.id)}).catch(()=>{})}},250)}
 // big countdown on the screen during question rounds and breaks
 // anonymous fun facts on the screen during breaks 2 and 3
 function factList(){const n=subjectName(),self=roster().find(p=>p.role==='self')?.id,F=[];
@@ -5685,8 +5770,8 @@ function scParts(cf){const P=scSec('x-part-'+cf.part),D=scSec(cf.div),bar=s=>s?.
 function scBeats(id){const cf=SC[id],nT=scRoute().filter(s=>s.t).length;
   const ti=cf.mid?(scSec(cf.div)?.querySelector('h1')?.textContent||'').replace(/\u202b/g,'').trim():'';
   return cf.lines(subjectName(),ll(...(TW_NAME[cf.town]||['',''])),nT,ti).filter(l=>!(id==='op-1'&&l[0]==='tr'&&!eyTrOn())).map(([st,he,en,w,o])=>({st,t:ll(he,en),w,o}))}
-// round 125: does professor 1 present his own trainer (the Lab's casting card, setup/<code>~asset-chars.eyTr; default yes)
-const eyTrOn=()=>ROOM.legacy||S.assets?.chars?.eyTr!==false;
+// round 125: does professor 1 present his own trainer (the Lab's casting card or the admin plan, setup/<code>~asset-chars.eyTr; default no since round 154)
+const eyTrOn=()=>ROOM.legacy||S.assets?.chars?.eyTr===true; // round 154: default OUT; the admin screen's plan turns it on
 function scStage(B,b){for(let i=b;i>=0;i--)if(B[i].st)return {st:B[i].st,at:i};return {st:'gym',at:0}}
 function scEnter(it,atEnd){const n=scBeats(it.id).length;S.sc={id:it.id,b:atEnd?n-1:0,run:(S.sc?.run||0)+1};if(SC[it.id].ep){epEnter(it,atEnd);return}if(SC[it.id].rk){rkEnter(it,atEnd);return}if(SC[it.id].moon){mnEnter(it,atEnd);return}if(SC[it.id].ex){exEnter(it,atEnd);return}if(SC[it.id].bs){bsEnter(it,atEnd);return}if(SC[it.id].mg){mgEnter(it,atEnd);return}if(SC[it.id].pv){pvEnter(it,atEnd);return}if(SC[it.id].ap){apEnter(it,atEnd);return}if(SC[it.id].lake){lsBuild(it,!atEnd);lsApply(S.sc.b,!atEnd);if(!atEnd&&SC[it.id].lake!=='par')music(SC[it.id].lake==='sci'?'mus-surfing':null,{vol:.16});gamePub();return}scBuild(it,!atEnd);scApply(S.sc.b,!atEnd,true);if(!atEnd&&!SC[it.id].mid&&!SC[it.id].rules)music('mus-badge',{loop:false,vol:.4});else if(!atEnd&&SC[it.id].mid)music(null)}
 // the town of the last walk before here (a rules scene comes after a save point, where the mini map's own lookup stops)
@@ -6601,12 +6686,12 @@ async function chrLabLoad(code){const C=S.cs;C.ch=null;if(!code)return;
   const ros=(su?.roster||[]).map(p=>({id:p.id,name:String(p.name||''),self:p.role==='self',remote:!!p.remote})),pre=st?.pre||{},names=ros.length?null:(pre.names||[]).map((n,i)=>({id:'pre'+i,name:String(n||''),self:false}));
   const ppl=ros.length?ros:[{id:'subj',name:String(st?.subject||''),self:true,fixed:1},...names];
   const labels=trs.map(t=>String(t?.label||'')),orig={tr:a?.orig?.tr||labels.slice(),names:a?.orig?.names||Object.fromEntries(ppl.map(p=>[p.id,p.name]))};
-  C.ch={prof:a?.prof?PROF_DEFAULT.map((d,i)=>a.prof[i]||d):PROF_DEFAULT.slice(),tr:a?.tr?[0,1,2].map(i=>a.tr[i]||''):['','',''],labels,orig,eyTr:a?.eyTr!==false,ppl,ros:!!ros.length,su,st,src:pre.inv?'inv':'oak',subject:String(st?.subject||su?.name||''),saved:!!a,pick:null,grp:'all'};
+  C.ch={prof:a?.prof?PROF_DEFAULT.map((d,i)=>a.prof[i]||d):PROF_DEFAULT.slice(),tr:a?.tr?[0,1,2].map(i=>a.tr[i]||''):['','',''],labels,orig,eyTr:a?.eyTr===true,ppl,ros:!!ros.length,su,st,src:pre.inv?'inv':'oak',subject:String(st?.subject||su?.name||''),saved:!!a,pick:null,grp:'all'};
   if(!a)await chrLabSave();else if(S.labTab==='cast')roomsView()}
 function chrLabEyTr(v){const H=S.cs?.ch;if(!H)return;H.eyTr=!!v;chrLabSave()}
 const chrX=id=>chr(id)?.x||'';
 async function chrLabSave(){const C=S.cs,H=C?.ch;if(!C?.room||!H)return;H.saved=false;
-  try{await S.db.raw.doc('setup/'+C.room+'~asset-chars').set({prof:H.prof,tr:H.tr,orig:H.orig,eyTr:H.eyTr!==false,at:Date.now()});H.saved=true}catch(e){console.error(e);toast('לא נשמר')}if(S.labTab==='cast')roomsView()}
+  try{await S.db.raw.doc('setup/'+C.room+'~asset-chars').set({prof:H.prof,tr:H.tr,orig:H.orig,eyTr:H.eyTr===true,at:Date.now()});H.saved=true}catch(e){console.error(e);toast('לא נשמר')}if(S.labTab==='cast')roomsView()}
 function chrIssues(H){const out=[],cnt={};[...H.prof,...H.tr].filter(Boolean).forEach(id=>cnt[id]=(cnt[id]||0)+1);
   const dup=Object.keys(cnt).filter(k=>cnt[k]>1);dup.forEach(id=>out.push(['bad',`אותה דמות מופיעה פעמיים: ${esc(chrName(id))}`]));
   H.tr.forEach((id,i)=>{if((H.st?.skip||[]).includes('t'+(i+1)))return;if(!id)out.push(['warn',`המאמן ${i+1}${H.labels[i]?' ('+esc(H.labels[i])+')':''} עדיין בלי דמות`]);if(!H.labels[i].trim())out.push(['warn',`למאמן ${i+1} אין שם`])});
@@ -6622,7 +6707,7 @@ function chrSlotHTML(key,id,lab,sub,dup,rev){const c=chr(id),h=chrHas(id);
 function chrPrevHTML(id,he){const c=chr(id);if(!c)return '';return `<div class="chprev"><img src="${c.b||'img/tr-silhouette.webp'}" alt=""><div><b>${esc(c.n[0])}</b><p>ברוכים הבאים! אני ${esc(c.n[0])}, ואני אלמד אתכם את ${esc(he)}.</p></div></div>`}
 function chrLabHTML(C){if(!C.room)return '';const H=C.ch;if(!H)return `<div class="card"><p class="muted" style="margin:0">טוען את דמויות הערב…</p></div>`;
   const I=chrIssues(H),rv=(show,attr)=>show?`<button class="chrev" ${attr} title="החזר למה שנקבע במקור">↺</button>`:'';
-  const prof=H.prof.map((id,i)=>chrSlotHTML('p'+i,id,`פרופסור ${i+1}`,PROF_PART[i],I.dup,rv(id!==PROF_DEFAULT[i],`data-chrev="p${i}"`))+`<details class="chpv"><summary>👁 תצוגה מקדימה</summary>${chrPrevHTML(id,PROF_PART[i].split('·')[1].trim())}</details>`+(i===0?`<label class="cheytr"><input type="checkbox" ${H.eyTr!==false?'checked':''} onchange="chrLabEyTr(this.checked)"> ${esc(chrName(id))} ${chrX(id)==='f'?'מציגה':'מציג'} בפתיחה את המאמן ${chrX(id)==='f'?'שלה':'שלו'} (כרטיס המאמן + התמונות בטלפון של המנחה)</label>`:'')).join('');
+  const prof=H.prof.map((id,i)=>chrSlotHTML('p'+i,id,`פרופסור ${i+1}`,PROF_PART[i],I.dup,rv(id!==PROF_DEFAULT[i],`data-chrev="p${i}"`))+`<details class="chpv"><summary>👁 תצוגה מקדימה</summary>${chrPrevHTML(id,PROF_PART[i].split('·')[1].trim())}</details>`+(i===0?`<label class="cheytr"><input type="checkbox" ${H.eyTr===true?'checked':''} onchange="chrLabEyTr(this.checked)"> ${esc(chrName(id))} ${chrX(id)==='f'?'מציגה':'מציג'} בפתיחה את המאמן ${chrX(id)==='f'?'שלה':'שלו'} (כרטיס המאמן + התמונות בטלפון של המנחה)</label>`:'')).join('');
   const sj=esc(H.subject||'הנבדק');
   const tr=H.tr.map((id,i)=>`<div class="chtr"><div class="chtl"><label>המאמן ${i+1}: השם</label><input value="${esc(H.labels[i])}" placeholder="למשל: הצבא" onchange="chrLabLabel(${i},this.value)">${rv(H.labels[i]!==(H.orig.tr[i]||''),`data-chrev="l${i}"`)}${H.orig.tr[i]&&H.labels[i]!==H.orig.tr[i]?`<small class="muted">במקור: ${esc(H.orig.tr[i])}</small>`:''}</div>
     ${chrSlotHTML('t'+i,id,'הדמות','',I.dup,'')}${H.labels[i].trim()?`<button class="btn ghost small" data-chnew="${i}">＋ דמות חדשה בשם ״${esc(H.labels[i].trim())}״</button>`:''}</div>`).join('');
@@ -10480,59 +10565,62 @@ ${JSON.stringify(data)}`;
 // ---------- host panel ----------
 function renderPanel(){
   const p=$('#panel');if(!p||p.hidden)return;
-  const st=stats(),open=S.state?.open||0,m=S.state?.mew;
-  const unf=Object.entries(S.remote||{}).filter(([id,r])=>!r.done);
-  p.innerHTML=`${ROOM.code?`<div class="row" style="margin-bottom:6px"><span class="grow">חדר <b style="font-family:var(--pixel);color:var(--gold)">${esc(ROOM.code)}</b> · ${roomClosed()?'נסגר, התוצאות זמינות לכולם':'פתוח'}</span><a class="btn ghost small" href="#screen" onclick="setTimeout(()=>location.reload(),50)" style="text-decoration:none">כל החדרים</a>${roomClosed()?'<button class="btn ghost small" data-pa="reopen">פתיחה מחדש</button>':'<button class="btn small" data-pa="closeroom">סגירה לתוצאות</button>'}</div>`:''}
-  ${S.confirmClose?`<div class="card" style="margin:6px 0"><b>${unf.length?`${unf.length} משיבים מרחוק לא סיימו. התשובות שלהם יימחקו:`:'כולם סיימו.'}</b>${unf.map(([id,r])=>`<div class="row" style="font-size:14px"><span class="grow">${esc(r.name||'ללא שם')}</span><span class="muted">${Object.keys(r.answers||{}).length} תשובות</span></div>`).join('')}<p class="muted" style="font-size:13px">אחרי הסגירה כל מי שנכנס עם הקוד מקבל את הכרטיס האישי ואת עמוד העומק.</p><div class="row"><button class="btn red small" data-pa="closeroom2">${unf.length?'למחוק ולסגור':'סגירה'}</button><button class="btn ghost small" data-pa="closeroom0">ביטול</button></div></div>`:''}
-  <div class="row"><h3 class="grow">פאנל מארח</h3><button class="btn ghost small" data-pa="close">סגירה</button></div>
-  <p class="muted" style="font-size:13px">מקשים: חצים או רווח למעבר, H לפאנל, F למסך מלא.</p>
-  <div class="row"><label class="muted" for="subjname">שם הנבדק</label><input type="text" id="subjname" value="${esc(subjectName())}" style="flex:1"><button class="btn ghost small" data-pa="subj">שמירה</button></div>
-  <p class="muted" style="font-size:13px">${S.setup?`המשתתפים הוגדרו: ${roster().map(x=>esc(x.name)+' '+x.weight+'%').join(' · ')}`:'הנבדק עוד לא הגדיר משתתפים בטלפון.'}</p>
-  <p class="muted" style="font-size:13px">שאלון מרחוק (${ROOM.code?roomLink(ROOM.code,'remote'):location.origin+location.pathname+'#remote'}): ${Object.values(S.remote||{}).map(r=>{const v=Object.values(r.answers||{}),dk=v.filter(x=>+x===0).length;return esc(r.name)+' '+v.length+'/150'+(r.done?' ✓':'')+(dk?` (${dk} לא יודע/ת)`:'')}).join(' · ')||'עוד אף אחד'}</p>
-  <div class="row">${S.previewRemote?`<span class="grow" style="color:var(--gold)">מוצג עכשיו: רק המשיבים מרחוק</span><button class="btn ghost small" data-pa="prevoff">חזרה לנתוני הערב</button>`:`<button class="btn ghost small" data-pa="prevremote" ${Object.keys(S.remote||{}).length?'':'disabled'}>היכל התהילה רק מהמשיבים מרחוק</button>`}</div>
-  <table class="prog"><thead><tr><th>משתתף</th>${ROUND_SIZE.map((_,i)=>`<th>ס${i+1}</th>`).join('')}<th>מיו</th></tr></thead><tbody>
-  ${st.map(x=>`<tr><td>${esc(x.p.name)}</td>${x.rounds.map(([d,t])=>`<td style="color:${d>=t?'var(--ok)':d?'var(--cream)':'var(--mist)'}">${d}/${t}</td>`).join('')}<td>${x.mew?'✓':'–'}</td></tr>`).join('')}</tbody></table>
-  <p class="muted" style="font-size:13px">רק כמויות. מה כל אחד ענה לא מוצג בשום מקום.</p>
-  <div class="row"><span class="muted">סבב פתוח: ${open||'אין'}</span>${ROUND_SIZE.map((_,i)=>i+1).map(k=>`<button class="btn ghost small" data-pa="open" data-k="${k}">פתיחת ${k}</button>`).join('')}</div>
-  <div class="row"><span class="muted">שאלת מיו: ${m?.status==='ready'?'נשלחה':m?.status==='working'?'בבנייה':'עוד לא'}</span><button class="btn ghost small" data-pa="mew">${m?.status==='ready'?'בנייה מחדש':'בנייה עכשיו'}</button></div>
-  <div class="row"><button class="btn small" data-pa="nextslide">⏩ לשקף הבא (בלי שאר הקליקים)</button><button class="btn ghost small" data-pa="popx">✕ סגירת חלון קופץ</button><button class="btn ghost small" data-pa="nrmute">🎙️ קריין: השתקה / החזרה (M)</button></div>
-  <div class="row"><button class="btn small" data-pa="jqr">📷 קוד הכניסה על המסך ל-20 שניות</button><span class="muted" style="font-size:13px">למי שהתנתק באמצע</span></div>
-  <div class="card" style="margin:8px 0;display:flex;gap:12px;align-items:center">${ctlQR()?`<img src="${ctlQR()}" alt="" style="width:120px;height:120px;border-radius:8px;background:#fff">`:''}<div><b>📱 שלט למנחה שלא משתתף</b><p class="muted" style="margin:4px 0;font-size:13px">סורקים מהטלפון, ומקבלים הבא / חזרה, שעון, והגדרות: קפיצה לשקף, קוד הכניסה, פתיחת סבב. בלי דמות ובלי שאלון.</p><p class="mono" style="font-size:12px;direction:ltr;word-break:break-all">${roomLink(ROOM.code,'ctl')}</p></div></div>
-  ${nmHostHTML()}
-  <div class="row"><label class="muted" for="presenter">מנחה מתוך המשתתפים</label><select id="presenter" style="flex:1"><option value="" ${presenterName()===''?'selected':''}>אין</option>${[...new Set([presenterName(),...inRoom().map(x=>String(x.name).trim())].filter(Boolean))].map(n=>`<option value="${esc(n)}" ${n===presenterName()?'selected':''}>${esc(n)}</option>`).join('')}</select></div>
-  <div class="row"><span class="muted grow" style="font-size:13px">שעון הערב: ${S.deck?.t0?'רץ':'יתחיל במעבר מהשקף הראשון'} (מתאפס בשקף הראשון)</span><button class="btn ghost small" data-pa="clock">איפוס השעון</button></div>
-  <details><summary class="muted" style="cursor:pointer">דוח זמנים: תכנון מול בפועל${isRehearsal()?' · 🧪 ניסוי':''}</summary>${timingReport()}</details>
-  <div class="row"><label class="muted" for="jump">קפיצה לשקף</label><select id="jump" style="flex:1">${SEQ.map((s,i)=>`<option value="${i}" ${i===POS?'selected':''}>${i+1}. ${s.id}</option>`).join('')}</select></div>
-  <div class="row"><button class="btn ghost small" data-pa="demo">מילוי אקראי לבדיקה</button><button class="btn ghost small" data-pa="save">שמירת תוצאות</button><button class="btn ghost small" data-pa="cards">קישורים אישיים</button><button class="btn red small" data-pa="reset">איפוס הערב</button></div>
-  ${S.showCards?`<div class="card" style="margin:8px 0"><div class="row"><b class="grow">קישורים אישיים לכרטיסים (נשמרים גם אחרי איפוס)</b><button class="btn ghost small" data-pa="copyall">העתקת הכול</button></div>${roster().map(r=>{const c=cardCodeFor(r.id);return c?`<div class="row" style="font-size:14px"><span class="grow">${esc(r.name)}</span><code style="direction:ltr">${c.toUpperCase()}</code><a href="${cardLink(c)}" target="_blank" style="color:var(--gold)">פתיחה</a></div>`:''}).join('')}</div>`:''}
-  ${S.confirmReset?`<div class="row"><span class="grow">לאפס את הערב? התשובות, המשחקים ושאלת מיו נמחקים, המשתתפים נשארים.</span><button class="btn red small" data-pa="reset2">כן, למחוק</button><button class="btn ghost small" data-pa="reset0">ביטול</button></div>`:''}`;
-  p.onclick=async e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;const a=b.dataset.pa;
+  {const ae=document.activeElement;if(ae&&p.contains(ae)&&/^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)){S.panelDirty=true;return}}S.panelDirty=false;
+  const st=stats(),unf=Object.entries(S.remote||{}).filter(([id,r])=>!r.done),it=cur(),I=schedInfo(S.deck,Date.now()),lt=I?Math.round(I.late):0;
+  const people=`${nmHostHTML()}
+   <div class="row" style="margin-top:10px"><label class="muted" for="presenter">${ll('מנחה מתוך המשתתפים','Presenter from the players')}</label><select id="presenter" style="flex:1"><option value="" ${presenterName()===''?'selected':''}>${ll('אין','None')}</option>${[...new Set([presenterName(),...inRoom().map(x=>String(x.name).trim())].filter(Boolean))].map(n=>`<option value="${esc(n)}" ${n===presenterName()?'selected':''}>${esc(n)}</option>`).join('')}</select></div>
+   <p class="muted" style="font-size:13px">${S.setup?`${ll('המשתתפים','Players')}: ${roster().map(x=>esc(x.name)+' '+x.weight+'%').join(' · ')}`:ll('הנבדק עוד לא הגדיר משתתפים בטלפון.','The subject hasn’t set up the players yet.')}</p>`;
+  const rounds=`${roundHTML()}
+   <table class="prog"><thead><tr><th>${ll('משתתף','Player')}</th>${ROUND_SIZE.map((_,i)=>`<th>${ll('ס','R')}${i+1}</th>`).join('')}<th>${ll('מיו','Mew')}</th></tr></thead><tbody>
+   ${st.map(x=>`<tr><td>${esc(x.p.name)}</td>${x.rounds.map(([d,t])=>`<td style="color:${d>=t?'var(--ok)':d?'var(--cream)':'var(--mist)'}">${d}/${t}</td>`).join('')}<td>${x.mew?'✓':'–'}</td></tr>`).join('')}</tbody></table>
+   <p class="muted" style="font-size:12px;margin:4px 0 0">${ll('רק כמויות. מה כל אחד ענה לא מוצג בשום מקום.','Counts only. What anyone answered is never shown.')}</p>`;
+  const prep=`<div class="row"><label class="muted" for="subjname">${ll('שם הנבדק','The subject’s name')}</label><input type="text" id="subjname" value="${esc(subjectName())}" style="flex:1"><button class="btn ghost small" data-pa="subj">${ll('שמירה','Save')}</button></div>
+   <p class="muted" style="font-size:13px">${ll('שאלון מרחוק','Remote questionnaire')}: ${Object.values(S.remote||{}).map(r=>{const v=Object.values(r.answers||{}),dk=v.filter(x=>+x===0).length;return esc(r.name)+' '+v.length+'/150'+(r.done?' ✓':'')+(dk?` (${dk} ${ll('לא יודע/ת','don’t know')})`:'')}).join(' · ')||ll('עוד אף אחד','nobody yet')}</p>
+   <div class="row">${S.previewRemote?`<span class="grow" style="color:var(--gold)">${ll('מוצג עכשיו: רק המשיבים מרחוק','Showing now: remote answers only')}</span><button class="btn ghost small" data-pa="prevoff">${ll('חזרה לנתוני הערב','Back to tonight’s data')}</button>`:`<button class="btn ghost small" data-pa="prevremote" ${Object.keys(S.remote||{}).length?'':'disabled'}>${ll('היכל התהילה רק מהמשיבים מרחוק','Hall of Fame from remote answers only')}</button>`}</div>
+   <div class="admbtns"><button class="btn ghost small" data-pa="cards">${ll('קישורים אישיים','Personal links')}</button><button class="btn ghost small" data-pa="save">${ll('שמירת תוצאות','Save results')}</button><button class="btn ghost small" data-act="ctlclock">${ll('⏱ איפוס שעון הערב','⏱ Reset the evening clock')}</button>${isRehearsal()?`<button class="btn ghost small" data-pa="demo">${ll('🧪 מילוי אקראי לבדיקה','🧪 Random fill for testing')}</button>`:''}</div>
+   ${S.showCards?`<div class="card" style="margin:8px 0"><div class="row"><b class="grow">${ll('קישורים אישיים לכרטיסים (נשמרים גם אחרי איפוס)','Personal card links (kept after a reset)')}</b><button class="btn ghost small" data-pa="copyall">${ll('העתקת הכול','Copy all')}</button></div>${roster().map(r=>{const c=cardCodeFor(r.id);return c?`<div class="row" style="font-size:14px"><span class="grow">${esc(r.name)}</span><code style="direction:ltr">${c.toUpperCase()}</code><a href="${cardLink(c)}" target="_blank" style="color:var(--gold)">${ll('פתיחה','Open')}</a></div>`:''}).join('')}</div>`:''}
+   <details><summary class="muted" style="cursor:pointer">${ll('דוח זמנים: תכנון מול בפועל','Timing: planned vs actual')}${isRehearsal()?' · 🧪':''}</summary>${timingReport()}</details>`;
+  const danger=`${roomClosed()?`<button class="btn ghost small" data-pa="reopen">${ll('פתיחת החדר מחדש','Reopen the room')}</button>`:`<button class="btn red small" data-pa="closeroom">${ll('סגירת החדר לתוצאות','Close the room for results')}</button>`}<button class="btn red small" data-pa="reset">${ll('איפוס הערב','Reset the evening')}</button>
+   ${S.confirmClose?`<div class="card" style="margin:6px 0"><b>${unf.length?ll(`${unf.length} משיבים מרחוק לא סיימו. התשובות שלהם יימחקו:`,`${unf.length} remote players haven’t finished. Their answers will be deleted:`):ll('כולם סיימו.','Everyone finished.')}</b>${unf.map(([id,r])=>`<div class="row" style="font-size:14px"><span class="grow">${esc(r.name||'?')}</span><span class="muted">${Object.keys(r.answers||{}).length} ${ll('תשובות','answers')}</span></div>`).join('')}<p class="muted" style="font-size:13px">${ll('אחרי הסגירה כל מי שנכנס עם הקוד מקבל את הכרטיס האישי ואת עמוד העומק.','After closing, anyone who joins with the code gets their personal card and the in-depth page.')}</p><div class="row"><button class="btn red small" data-pa="closeroom2">${unf.length?ll('למחוק ולסגור','Delete and close'):ll('סגירה','Close')}</button><button class="btn ghost small" data-pa="closeroom0">${ll('ביטול','Cancel')}</button></div></div>`:''}
+   ${S.confirmReset?`<div class="card" style="margin:6px 0"><b>${ll('לאפס את הערב? התשובות, המשחקים ושאלת מיו נמחקים, המשתתפים נשארים.','Reset the evening? Answers, games and Mew’s question are deleted; the players stay.')}</b><div class="row"><button class="btn red small" data-pa="reset2">${ll('כן, למחוק','Yes, delete')}</button><button class="btn ghost small" data-pa="reset0">${ll('ביטול','Cancel')}</button></div></div>`:''}`;
+  p.dir=EN?'ltr':'rtl';
+  p.innerHTML=`<div class="row" style="gap:8px;align-items:center"><h3 class="grow" style="margin:0">${ll('ניהול הערב','Evening admin')}${ROOM.code?` · <b style="font-family:var(--pixel);color:var(--gold)">${esc(ROOM.code)}</b>`:''}</h3><a class="btn ghost small" href="#screen" onclick="setTimeout(()=>location.reload(),50)" style="text-decoration:none">${ll('כל החדרים','All rooms')}</a><button class="btn ghost small" data-pa="close" aria-label="${ll('סגירה','Close')}">✕</button></div>
+  <p class="muted" style="margin:4px 0 8px;font-size:14px">${ROOM.code?(roomClosed()?ll('החדר נסגר, התוצאות זמינות לכולם','The room is closed; results are open to all'):ll('החדר פתוח','The room is open'))+' · ':''}${ll('על המסך','On screen')}: <b>${esc(it?seqLabel(it):'')}</b> · ${POS+1}/${SEQ.length}${I?` · <span style="color:${lt>0?'#FF8A80':'#6EE7A0'}">${lt>0?ll(`מאחרים ${lt} דק׳`,`${lt} min behind`):lt<0?ll(`מקדימים ${-lt} דק׳`,`${-lt} min ahead`):ll('בזמן','on time')}</span>`:''}</p>
+  ${ROOM.code?`<div class="card" style="margin:0 0 8px;display:flex;gap:12px;align-items:center;padding:10px">${ctlQR()?`<img src="${ctlQR()}" alt="" style="width:96px;height:96px;border-radius:8px;background:#fff">`:''}<div><b>${ll('📱 השלט בטלפון','📱 The remote on your phone')}</b><p class="muted" style="margin:4px 0;font-size:13px">${ll('סורקים וממשיכים משם: הכול שיש כאן נמצא גם שם.','Scan it and carry on from there: everything here is there too.')}</p><p class="mono" style="font-size:11px;direction:ltr;word-break:break-all;margin:0">${roomLink(ROOM.code,'ctl')}</p></div></div>`:''}
+  <div class="rcquick"><button data-act="ctlprev">${EN?'◀':'▶'}<span>${ll('חזרה','Back')}</span></button><button data-act="ctlnext">${EN?'▶':'◀'}<span>${ll('הבא','Next')}</span></button><button data-act="ctlnextslide">⏩<span>${ll('לשקף הבא','Next slide')}</span></button><button data-act="ctlpopx">✕<span>${ll('סגירת חלון','Close popup')}</span></button><button data-act="ctlqr">📷<span>${ll('קוד כניסה','Join code')}</span></button><button data-act="ctlnr">🎙️<span>${ll('קריין (M)','Narrator (M)')}</span></button></div>
+  <div class="admcard">
+  ${admSec('p-plan',ll('🗺️ תוכנית הערב','🗺️ Tonight’s plan'),planSum(),planHTML(),true)}
+  ${admSec('p-round',ll('📝 סבבים והתקדמות','📝 Rounds and progress'),roundSum(),rounds)}
+  ${admSec('p-rd',ll('🎭 מי מקריא','🎭 Who reads'),rdSum(),rdHostHTML())}
+  ${admSec('p-ppl',ll('👥 אנשים ותפקידים','👥 People and roles'),peopleSum(),people)}
+  ${admSec('p-jump',ll('🧭 קפיצה לשקף','🧭 Jump to a slide'),'',jtHTML())}
+  ${admSec('p-prep',ll('📋 לפני ואחרי הערב','📋 Before and after'),'',prep)}
+  ${ROOM.code?admSec('p-danger',ll('⚠️ פעולות שאי אפשר לבטל','⚠️ Can’t be undone'),'',`<div class="admbtns">${danger}</div>`):''}
+  </div>
+  <p class="muted" style="font-size:12px;margin:8px 0 0">${ll('מקשים: חצים או רווח למעבר, H לפאנל, F למסך מלא, M לקריין.','Keys: arrows or space to move, H for this panel, F for full screen, M for the narrator.')}</p>`;
+  p.onclick=async e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.act&&/^ctl/.test(b.dataset.act)){const a=b.dataset.act;if(a==='ctlqr'||a==='ctlnextslide')p.hidden=true;admClick(b);setTimeout(renderPanel,400);return}
+    const a=b.dataset.pa;
     if(a==='close'){p.hidden=true}
-    if(a==='jqr'){p.hidden=true;joinQR()}
-    if(a==='nextslide'){p.hidden=true;nextSlide()}
-    if(a==='popx'){popClose()}
-    if(a==='nrmute'){nrToggle()}
     if(a==='closeroom'){S.confirmClose=true;renderPanel()}
     if(a==='closeroom0'){S.confirmClose=false;renderPanel()}
     if(a==='closeroom2'){S.confirmClose=false;const unf=Object.entries(S.remote||{}).filter(([id,r])=>!r.done).map(([id])=>id);
       for(const id of unf)await S.db.doc('remote/'+id).delete().catch(()=>{});
       if(unf.length&&S.setup?.roster?.some(r=>unf.includes(r.id)))await S.db.doc('setup/main').set({...S.setup,roster:S.setup.roster.filter(r=>!unf.includes(r.id))}).catch(()=>{});
-      await ensureCards().catch(()=>{});await setState({status:'closed'});toast(unf.length?`נמחקו ${unf.length} תשובות חלקיות, החדר נסגר`:'החדר נסגר');renderPanel()}
+      await ensureCards().catch(()=>{});await setState({status:'closed'});toast(unf.length?ll(`נמחקו ${unf.length} תשובות חלקיות, החדר נסגר`,`${unf.length} partial answers deleted, the room is closed`):ll('החדר נסגר','The room is closed'));renderPanel()}
     if(a==='reopen'){await setState({status:'open'});renderPanel()}
-    if(a==='subj'){await setState({subject:$('#subjname').value.trim()||'ערי'});toast('נשמר')}
-    if(a==='open'){const k=+b.dataset.k;setState({open:k})}
-    if(a==='mew'){await setState({mew:{status:'none'}});S.mewBusy=false;buildMew()}
+    if(a==='subj'){await setState({subject:$('#subjname').value.trim()||'ערי'});toast(ll('נשמר','Saved'))}
     if(a==='demo')demoFill();
-    if(a==='clock'){const now=Date.now();S.deck={...(S.deck||{}),t0:now,segAt:now,log:{}};deckPub();toast('השעון התחיל');setTimeout(renderPanel,400)}
     if(a==='save')saveResults();
     if(a==='cards'){await ensureCards();S.showCards=!S.showCards;renderPanel()}
-    if(a==='copyall'){const t=roster().map(r=>{const c=cardCodeFor(r.id);return c?`${r.name}: ${cardLink(c)}`:null}).filter(Boolean).join('\n');(navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>toast('הועתק')).catch(()=>prompt('הקישורים:',t))}
+    if(a==='copyall'){const t=roster().map(r=>{const c=cardCodeFor(r.id);return c?`${r.name}: ${cardLink(c)}`:null}).filter(Boolean).join('\n');(navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>toast(ll('הועתק','Copied'))).catch(()=>prompt(ll('הקישורים:','The links:'),t))}
     if(a==='prevremote'||a==='prevoff'){S.previewRemote=a==='prevremote';S.oakFor=null;computeResult();const i=SEQ.findIndex(x=>x.id==='hof');if(S.previewRemote&&i>=0){POS=i;HOF=0;SUB=0;show(true)}else if(cur()?.kind==='hof')renderHof();previewBadge();renderPanel()}
     if(a==='reset'){S.confirmReset=true;renderPanel()}
     if(a==='reset0'){S.confirmReset=false;renderPanel()}
     if(a==='reset2'){S.confirmReset=false;await resetAll()}
   };
-  p.onchange=e=>{if(e.target.id==='jump'){POS=+e.target.value;show(true)}if(e.target.id==='presenter'){setState({presenter:e.target.value});toast(e.target.value?'המרצה: '+e.target.value:'בלי שלט')}};
+  p.onchange=e=>{const t=e.target;if(t.id==='presenter'){setState({presenter:t.value});toast(t.value?ll('המנחה: ','Presenter: ')+t.value:ll('בלי מנחה מתוך המשתתפים','No presenter from the players'))}if(t.tagName==='SELECT'){t.blur();setTimeout(renderPanel,300)}};
+  p.onfocusout=()=>{if(S.panelDirty)setTimeout(()=>{const ae=document.activeElement;if(!(ae&&p.contains(ae)))renderPanel()},50)};
 }
 async function demoFill(){
   let ros=inRoom();
