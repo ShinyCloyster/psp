@@ -297,6 +297,7 @@ body:has(.rcmini) .col{padding-bottom:90px}
 .crow>*{margin-left:-26px}.crow>*:first-child{margin-left:0}
 .crow.back{top:148px;height:180px;z-index:1}.crow.back2{top:280px;height:210px;z-index:2}.crow.back>*,.crow.back2>*{margin-left:-6px}.crow.mid{top:420px;height:250px;z-index:3}.crow.front{bottom:50px;height:420px;z-index:4}
 .crow.front>*{margin-left:-40px}
+.clp{position:relative;display:inline-flex;align-items:flex-end}.clp .avf{position:relative;z-index:1}.clm{position:absolute;z-index:0;image-rendering:pixelated;background-repeat:no-repeat;filter:drop-shadow(0 6px 0 rgba(0,0,0,.16))}
 .cg{image-rendering:pixelated;object-fit:contain;filter:drop-shadow(0 8px 0 rgba(0,0,0,.18))}.cg.mon{margin-bottom:-20px}
 .crow .avf{filter:drop-shadow(0 8px 0 rgba(0,0,0,.18));margin:0 0 0 -30px;max-width:none}.cgap{width:0}.crow.back .cgap,.crow.back2 .cgap,.crow.mid .cgap{width:60px}
 .chero{display:flex;align-items:flex-end;gap:0;margin:0 10px;position:relative;z-index:2}.cg.win{filter:drop-shadow(0 0 24px rgba(242,201,76,.95)) drop-shadow(0 8px 0 rgba(0,0,0,.2));margin-right:-70px}
@@ -875,6 +876,16 @@ body:has(#bbsign) #twmini{visibility:hidden!important}
 @keyframes twmin{0%{filter:none}40%{filter:brightness(2.2) drop-shadow(0 0 8px #ff5a5a)}100%{transform:translateY(14px) scale(.05);opacity:0;filter:brightness(2) sepia(1) saturate(8) hue-rotate(-40deg)}}
 .twmon.pop .twmi{animation:twmpop .45s cubic-bezier(.3,1.8,.5,1)}
 @keyframes twmpop{0%{transform:scale(.1);filter:brightness(3)}60%{filter:brightness(1.6)}100%{transform:scale(1);filter:none}}
+.twfm{position:absolute;display:block;image-rendering:pixelated;background-image:url(img/walk-mons.png);background-repeat:no-repeat;pointer-events:none;transform-origin:50% 90%;animation:twfmf 1.3s steps(1) infinite}
+@keyframes twfmf{0%{background-position-x:0}50%{background-position-x:calc(-1 * var(--w))}}
+.twfm.zz{animation:none;filter:brightness(.92)}.twfm.zz::after{content:'z';position:absolute;right:-2px;top:6%;font:700 calc(var(--w) * .28)/1 'Rubik',Arial,sans-serif;color:#fff;text-shadow:0 1px 0 #161A2E,0 0 4px #161A2E;animation:twfmz 2.6s ease-out infinite}
+@keyframes twfmz{0%{transform:translate(0,0) scale(.6);opacity:0}25%{opacity:1}100%{transform:translate(calc(var(--w) * .25),calc(var(--w) * -.45)) scale(1.15);opacity:0}}
+.twfm.pop{animation:twmpop .45s cubic-bezier(.3,1.8,.5,1),twfmf 1.3s steps(1) infinite}
+.lgpw .twfm.zz{animation:twfmf 1.3s steps(1) infinite;filter:none}.lgpw .twfm.zz::after{display:none}
+.twfm.hop{animation:twfmh .26s 3 ease-out,twfmf .5s steps(1) infinite}.twfm.zz.hop::after{display:none}
+@keyframes twfmh{0%,100%{translate:0 0}50%{translate:0 calc(var(--w) * -.32)}}
+.twfol.heal .twmi{animation:twmpop .45s cubic-bezier(.3,1.8,.5,1),twfheal 1.8s ease-out}
+@keyframes twfheal{0%,30%{filter:brightness(1.6) drop-shadow(0 0 10px #F9A8D4) drop-shadow(0 0 18px #EC4899)}100%{filter:none}}
 .twmball{width:28px;height:28px;transition:none}.twmball.click{filter:brightness(.8)}
 .twmgot{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;z-index:999;pointer-events:none;animation:twcgot 2.3s ease-out forwards}
 .twmgot b{font:400 30px var(--pixel);color:#F2C94C;text-shadow:0 3px 0 #161A2E,0 0 10px rgba(0,0,0,.6)}
@@ -977,6 +988,9 @@ input,textarea,select{font-size:max(16px,1em)}.gb,.gb *{touch-action:none}
 .pkpic.sjpic .sjmon{position:absolute;right:0;bottom:4%;width:50%;height:auto;image-rendering:pixelated;filter:drop-shadow(0 .3em .4em rgba(0,0,0,.35))}
 #albfab{direction:ltr;position:fixed;top:8px;inset-inline-end:8px;z-index:880;display:flex;align-items:center;gap:5px;padding:4px 9px 4px 6px;border-radius:12px;font-size:15px!important;border:2px solid var(--gold);background:rgba(22,26,46,.94);color:var(--cream);font:700 18px var(--body);box-shadow:0 4px 14px rgba(0,0,0,.45)}
 #albfab img{height:22px;width:auto;display:block}#albfab i{font-style:normal;color:#9ff;font-size:13px}#albfab u{text-decoration:none;font-size:15px;line-height:1;opacity:.85}#albfab .mfd{width:8px;height:8px;border-radius:50%;background:#F2C94C;margin-inline-start:-2px}
+#meov.teamov .card{gap:8px;max-height:calc(100vh - 80px);overflow:auto}.tmr{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.07);border-radius:12px;padding:4px 12px 4px 6px}.tmr.lead{background:rgba(242,201,76,.16);box-shadow:inset 0 0 0 2px rgba(242,201,76,.55)}
+.tmr>div{flex:1;display:flex;flex-direction:column}.tmr b{font-size:18px}.tmr span{font-size:14px;opacity:.75}.tmr em{font-style:normal;font-size:13px;font-weight:700;color:#F2C94C}
+.tmi{display:block;flex:none;width:64px;height:64px;--w:64px;image-rendering:pixelated;background-repeat:no-repeat;animation:twfmf 1.3s steps(1) infinite}.tmpc{margin:8px 0 0;font-weight:700;opacity:.8}
 #meov{position:fixed;inset:0;z-index:2100;background:rgba(10,12,24,.85);display:flex;align-items:flex-start;justify-content:center;padding:60px 20px 20px}#meov .card{width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px}#meov .btn{text-align:start}#meov h2{margin:0 0 4px}
 #albfab.bump{animation:albbump .5s cubic-bezier(.3,1.6,.5,1)}@keyframes albbump{40%{transform:scale(1.35)}}
 .albnew{position:fixed;inset:0;z-index:2200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(10,12,24,.82);animation:alcin .25s both}
@@ -2670,7 +2684,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796384723';
+const BUILDV='1796385734';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -4250,7 +4264,7 @@ function ctrRun(C){let last=performance.now();const step=t=>{if(S.ctr!==C||cur()
       const hit=gamePlayers().find(q=>{if(q.id===b.who)return false;const Q=C.pos[q.id];if(!Q)return false;const[a,bb]=ctT(Q.x,Q.y);return a===cx&&bb===cy});if(hit){b.k=b.n;b.end=1;const he=$('#ctp-'+hit.id);if(he&&!he.querySelector('.qbang')){he.insertAdjacentHTML('beforeend','<i class="qbang ctbang">!</i>');setTimeout(()=>he.querySelector('.ctbang')?.remove(),1200)}sfx('sfx-tink');break}}
     const k=Math.min(b.k,b.end?b.n:3),x=b.x+b.dx*k*CT.t,y=b.y+b.dy*k*CT.t-Math.sin(Math.PI*(k%1))*18;b.el.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px) translate(-50%,-50%)`;
     if(b.end||b.k>=3){b.el.classList.add('poof');setTimeout(()=>b.el.remove(),400);return false}return true});
-  requestAnimationFrame(step)};requestAnimationFrame(step)}
+  ctrPartyTick(C,t,dt);requestAnimationFrame(step)};requestAnimationFrame(step)}
 function ctrThrow(C,id,P){const d=P.d||'d',dx=d==='l'?-1:d==='r'?1:0,dy=d==='u'?-1:d==='d'?1:0,[tx,ty]=ctT(P.x,P.y),on=$('#ctron2');if(!on)return;const el=document.createElement('img');el.className='lkball';el.src='img/it-poke-ball.webp';on.appendChild(el);C.balls.push({x:P.x,y:P.y,dx,dy,tx,ty,k:0,n:0,who:id,el});sfx('sfx-ball-toss')}
 // a phone that still has questions to answer in an open round keeps the questionnaire; the others get the pad
 function roundNeed(me){const open=S.state?.open||0;if(!open)return false;const P=planFor(me.id),ans=myDoc()?.answers||{};for(let r=0;r<open;r++)if(P.rounds[r]?.some(u=>u.ids.some(id=>!(id in ans))))return true;return false}
@@ -4262,6 +4276,9 @@ function breakFacts(id){clearInterval(S.factT);const m=id.match(/^x-break-(2)$/)
     el.querySelector('b').textContent=f.k;el.querySelector('.ft').textContent=f.t;el.querySelector('.fq').textContent=f.q;el.querySelector('i').textContent=`${k%F.length+1}/${F.length}`;el.classList.add('in');k++};
   show();S.factT=setInterval(show,10000)}
 // closing: one group photo of the whole evening
+// round 153 (Eyal): in the closing photo everyone's party crowds in behind them
+function clParty(p,h,av){const L=p?partyOf(p.id):[];if(!L.length)return av;const w=Math.round(h*.4),X=[-.5,.5,-.95,.95,0,-1.35],Y=[.2,.2,.1,.1,.36,.04];
+  return `<span class="clp">${L.map((q,i)=>`<i class="clm" style="width:${w}px;height:${w}px;left:calc(50% + ${Math.round(X[i]*w-w/2)}px);bottom:${Math.round(Y[i]*h)}px;${wmBg(q.sp,1,0,w)}"></i>`).join('')}${av}</span>`}
 function closingHTML(){
   const n=esc(subjectName()),R=S.R,top=R?.main?.slice(0,5)||[],win=top[0]?.line;
   const im=(src,h,cls='')=>`<img class="cg ${cls}" src="img/${src}.webp" alt="" style="height:${h}px">`;
@@ -4272,14 +4289,14 @@ function closingHTML(){
   const pk=[['ash',190],['misty',190],['brock',170],['nurse',182],['jenny',190],['gary',186],['jessie',186],['james',190],['meowth',93]].map(([k,h])=>im('tr-'+k,h)).join('');
   const fem=[['elsa',198],['katniss',200],['beyonce',202]].map(([k,h])=>im('tr-'+k,h)).join('');
   const tr=ROOM.legacy||!ROOM.code?TR_KEYS.map(k=>im('tr-eri-'+k,k==='family'?200:k==='sport'?180:215)).join(''):[1,2,3,4].map(i=>S.assets?.['tr-'+i]?.data).filter(Boolean).map(d=>`<img class="cg" src="${d}" alt="" style="height:200px">`).join('');
-  const ppl=inRoom().filter(p=>p.role!=='self').map(p=>avFull(p,225)).join('');
+  const ppl=inRoom().filter(p=>p.role!=='self').map(p=>clParty(p,225,avFull(p,225))).join('');
   const spr=(l,w)=>`<img class="cg mon" src="${spriteURL(sprite(l,l.species.at(-1)))}" alt="" style="width:${w}px;height:${w}px">`,runners=top.slice(1).map(t=>spr(t.line,230));
   return `<div class="st closing">
    <div class="clt"><p class="cle">GOTTA UNDERSTAND 'EM ALL</p><p class="clh">${ll(`${win?`הפוקימון של ${n}: ${esc(finalName(win))}`:`תודה שבאתם`}`,`${win?`${n}'s Pokémon: ${esc(finalName(win))}`:`Thanks for coming`}`)}</p></div>
    <div class="crow back">${lect}<span class="cgap"></span>${fr}<span class="cgap"></span>${th}</div>
    <div class="crow back2">${pk}<span class="cgap"></span>${fem}</div>
    <div class="crow mid">${tr}<span class="cgap"></span>${ppl}</div>
-   <div class="crow front">${runners.slice(0,2).join('')}<div class="chero">${win?spr(win,360).replace('cg mon','cg mon win'):''}${avFull(subjP(),380)}</div>${runners.slice(2).join('')}</div>
+   <div class="crow front">${runners.slice(0,2).join('')}<div class="chero">${win?spr(win,360).replace('cg mon','cg mon win'):''}${clParty(subjP(),380,avFull(subjP(),380))}</div>${runners.slice(2).join('')}</div>
   </div>`}
 function slideMusic(id){
   if(id==='cover')return music('mus-gts',{vol:.3});
@@ -4923,7 +4940,7 @@ function twRun(){const tw=S.tw,run=S.twRun=(S.twRun||0)+1;let last=performance.n
       if(!P.to&&!P.lift&&!twWalk(T,Math.round(P.x),Math.round(P.y))){const q=twNear(T,Math.round(P.x),Math.round(P.y));if(q){P.x=q[0];P.y=q[1]}}
       if(tw.leg?.hide){const[h0,h1,h2,h3]=tw.leg.hide;el.style.opacity=(P.x>h0-.5&&P.x<h2+.5&&P.y>h1-.5&&P.y<h3+.5)?'0':''}
       const sp=el.querySelector('.lks'),n=twAv(p),fr=(P.to||P.walk)?[1,0,2,0][Math.floor(t/(P.walk?125/TW_AK:125))%4]:0,key=n+'|'+(P.d||'d')+'|'+fr;if(sp.dataset.s!==key){if(!sp.dataset.s)sp.style.cssText=owStyle(n);sp.style.backgroundPosition=owPos(n,P.d||'d',fr);sp.dataset.s=key}});
-    twMonTick(tw,t,dt);twTick();requestAnimationFrame(step)};requestAnimationFrame(step)}
+    twMonTick(tw,t,dt);twPartyTick(tw,t,dt);twTick();requestAnimationFrame(step)};requestAnimationFrame(step)}
 // in the free walk (the cover), A throws a ball for fun
 function twAv(p){const a=S.gIn?.[p.id]?.av;if(typeof a==='number'&&a>=0&&a<LK_MINI)return a;const k=+a;if(Number.isInteger(k)&&k>=0&&k<LK_MINI)return k;return [...String(p.id)].reduce((s,c)=>(s*31+c.charCodeAt(0))>>>0,7)%LK_MINI}
 function twNear(T,x0,y0){for(let r=1;r<8;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;if(twWalk(T,x0+dx,y0+dy))return [x0+dx,y0+dy]}return null}
@@ -5034,6 +5051,8 @@ function twMonTick(tw,t,dt){const on=$('#twon');if(!on||!tw.mons)return;const T=
   tw.mons.forEach(m=>{if(m.gone)return;let el=$('#twm-'+m.i);
     if(!el){on.insertAdjacentHTML('beforeend',`<div class="twmon${m.by?' got':''}" id="twm-${m.i}"><div class="twmq"><img class="twmc" src="img/tw-card.png" alt=""><i class="twmi" style="${wmBg(m.sp,1,0,TW_MON_PX)}"></i></div></div>`);el=$('#twm-'+m.i)}
     let walk=false;
+    // round 153: once out of its ball it joins the trainer's party (twPartyTick takes over from where it stands)
+    if(m.fol&&!m.ball&&partyAll(m.fol).some(q=>q.t>=tw.t0)){(tw.hand=tw.hand||{})[m.fol]=1;(tw.handAt=tw.handAt||{})[m.fol]=[m.x,m.y];m.gone=true;el.remove();return}
     if(m.fol&&!m.ball){const P=tw.pos[m.fol];if(!P||P.done||P.held){m.gone=true;el.classList.add('out');setTimeout(()=>el.remove(),600);return}
       const[tx,ty]=P.tr||[Math.round(P.x),Math.round(P.y)+1],dx=tx-m.x,dy=ty-m.y,dist=Math.hypot(dx,dy);
       if(dist>.03){const s=Math.min(dist,(dist>1.6?9:6)*dt);m.x+=dx/dist*s;m.y+=dy/dist*s;walk=true;m.d=Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u')}}
@@ -5047,6 +5066,52 @@ function twMonTick(tw,t,dt){const on=$('#twon');if(!on||!tw.mons)return;const T=
     if(sp.dataset.k!==key){sp.dataset.k=key;sp.style.backgroundPosition=`${-f*TW_MON_PX}px ${-(m.sp*4+r)*TW_MON_PX}px`;sp.style.transform=m.d==='r'?'scaleX(-1)':''}});
   // who could throw at one right now: the phone's A blinks (published only when it changes)
   if(tw.ph==='go'){const nr=ppl.filter(p=>{const P=tw.pos[p.id];return P&&twMonAim(tw,p,P)}).map(p=>p.id).sort().join(',');if(nr!==tw.nearK){tw.nearK=nr;tw.near=nr?nr.split(','):[];gamePub()}}}
+// ---- round 153 (Eyal): THE PARTY. Every Pokémon caught on a walk stays with its trainer for the rest of the evening. It is read back from
+// stage/packs (a catch = a pack carrying its Pokémon `m` and the time `t`), newest first, up to six (the rest are in "Bill's PC", listed on
+// the phone). On the walks the party walks behind its trainer on the trainer's own trail like a snake (the lead two tiles back, then one tile
+// each), through anyone and never blocking; in the trainers' inside places (ship, Tower, Mansion) only the lead. Whenever the trainer is moved
+// by magic (Alakazam, Pidgeot, surfing, the gym door) the party goes back into its balls (the red flash) and pops out where they arrive.
+// In the gyms only the lead sits by its trainer's seat (twGymInner); in the Pokémon Center the whole party comes out, healed.
+const WM_DEX=[74,95,111,138,140,185,54,60,79,116,120,183,194,118,25,81,100,125,172,179,239,1,43,69,102,114,152,187,191,23,29,32,41,48,88,109,167,63,96,122,177,196,203,4,37,58,77,126,155,218,240,27,50,104,51,207,231];
+const PARTY_MAX=6;
+function partyAll(pid){return Object.values(S.packs?.[pid]||{}).filter(K=>Number.isInteger(K?.m)&&WM[K.m]).sort((a,b)=>(b.t||0)-(a.t||0)).map(K=>({sp:K.m,town:K.town,t:K.t||0}))}
+const partyOf=pid=>partyAll(pid).slice(0,PARTY_MAX),partyLead=pid=>partyOf(pid)[0]||null;
+// a water Pokémon from Cerulean in the party: its trainer surfs on it at Cinnabar (else -1)
+function folWater(pid){const W=WM_TOWN.cerulean;return partyOf(pid).find(q=>q.sp>=W[1]&&q.sp<W[2])?.sp??-1}
+// the trainer's trail: the tiles they left, newest last
+function folTrail(P,x,y){const h=P.hs||(P.hs=[[x,y]]),l=h[h.length-1];if(l[0]!==x||l[1]!==y){h.push([x,y]);if(h.length>PARTY_MAX+4)h.shift()}return h}
+// a fresh map: a short trail behind them (walkable tiles, the side they turn their back to first), so the party pops out in a line
+function folPrefill(P,x,y,ok){const b={u:[0,1],d:[0,-1],l:[1,0],r:[-1,0]}[P.d||'u']||[0,1],dirs=[b,[b[1],b[0]],[-b[1],-b[0]],[-b[0],-b[1]]],L=[[x,y]];
+  for(let k=0;k<PARTY_MAX+2;k++){const[a,c]=L[L.length-1],n=dirs.map(([dx,dy])=>[a+dx,c+dy]).find(([u,v])=>ok(u,v)&&!L.some(q=>q[0]===u&&q[1]===v));if(!n)break;L.push(n)}
+  P.hs=L.reverse()}
+const folAt=(h,j)=>h[Math.max(0,h.length-3-j)];
+function folMove(F,tx,ty,dt){const dx=tx-F.x,dy=ty-F.y,d=Math.hypot(dx,dy);if(d<.03)return false;const s=Math.min(d,Math.max(5.5,d*5)*dt);F.x+=dx/d*s;F.y+=dy/d*s;F.d=Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u');return true}
+function folEl(on,id,sp,s){on.insertAdjacentHTML('beforeend',`<div class="twmon got twfol pop" id="${id}"${s?` style="--s:${s}"`:''}><div class="twmq"><i class="twmi" style="${wmBg(sp,1,0,TW_MON_PX)}"></i></div></div>`);const el=on.lastElementChild;setTimeout(()=>el.classList.remove('pop'),450);return el}
+function folFrame(F,t,walk){const sp=F.el.querySelector('.twmi'),f=walk?Math.floor(t/150)%2:Math.floor(t/650)%2,r=F.d==='u'?0:F.d==='d'?1:2,key=r+'|'+f+'|'+F.d;
+  if(sp.dataset.k!==key){sp.dataset.k=key;sp.style.backgroundPosition=`${-f*TW_MON_PX}px ${-(F.sp*4+r)*TW_MON_PX}px`;sp.style.transform=F.d==='r'?'scaleX(-1)':''}}
+function folBall(F){if(F.ball)return;F.ball=true;F.el.classList.remove('pop');F.el.classList.add('inball')}
+function folOut(F){if(!F.ball)return;F.ball=false;F.el.classList.remove('inball');F.el.classList.add('pop');setTimeout(()=>F.el?.classList.remove('pop'),450)}
+// every frame of a walk (from twRun)
+function twPartyTick(tw,t,dt){const on=$('#twon');if(!on)return;const T=TOWN[tw.town],c=tw.c,max=T.inside?1:PARTY_MAX,keep=new Set();tw.pf=tw.pf||{};
+  twPpl().forEach(p=>{const P=tw.pos[p.id];if(!P)return;const x=Math.round(P.x),y=Math.round(P.y);if(!P.hs)folPrefill(P,x,y,(u,v)=>twWalk(T,u,v));const h=folTrail(P,x,y);
+    const hand=tw.hand?.[p.id],L=partyOf(p.id).filter(q=>q.t<tw.t0||hand).slice(0,max),hid=P.done||P.lift||P.ride||(P.held&&tw.ph==='help');
+    L.forEach((q,j)=>{const k=p.id+'-'+q.t;keep.add(k);let F=tw.pf[k];if(F&&!F.el.isConnected)F=null;const[tx,ty]=folAt(h,j);
+      if(!F){if(hid)return;const s0=q.t>=tw.t0?tw.handAt?.[p.id]:null;F=tw.pf[k]={sp:q.sp,x:s0?s0[0]:tx,y:s0?s0[1]:ty,d:'d'};F.el=folEl(on,'twf-'+k.replace(/[^\w-]/g,''),q.sp);if(!s0&&!tw.popd){tw.popd=1;sfx('sfx-ball-poof',.3)}}
+      if(hid){folBall(F);return}folOut(F);
+      const walk=folMove(F,tx,ty,dt);F.el.style.transform=`translate(${Math.round((F.x+.5)*c)}px,${Math.round((F.y+TW_FEET)*c)}px)`;F.el.style.zIndex=Math.round(F.y*10)+4;folFrame(F,t,walk)})});
+  Object.entries(tw.pf).forEach(([k,F])=>{if(keep.has(k))return;folBall(F);const el=F.el;setTimeout(()=>el.remove(),400);delete tw.pf[k]})}
+// the Pokémon Center (from ctrRun): the whole party out, with a pink sparkle (Nurse Joy's healing jingle plays as the break opens)
+function ctrPartyTick(C,t,dt){const on=$('#ctron2');if(!on)return;C.pf=C.pf||{};const keep=new Set(),c=CT.t;
+  gamePlayers().forEach(p=>{const P=C.pos[p.id];if(!P)return;const[x,y]=ctT(P.x,P.y);if(!P.hs)folPrefill(P,x,y,(u,v)=>ctAt(u,v)!=='#');const h=folTrail(P,x,y);
+    partyOf(p.id).forEach((q,j)=>{const k=p.id+'-'+q.t;keep.add(k);let F=C.pf[k];if(F&&!F.el.isConnected)F=null;const[tx,ty]=folAt(h,j);
+      if(!F){F=C.pf[k]={sp:q.sp,x:tx,y:ty,d:'d'};F.el=folEl(on,'ctf-'+k.replace(/[^\w-]/g,''),q.sp,'.9');F.el.classList.add('heal');if(!C.popd){C.popd=1;sfx('sfx-ball-poof',.3)}}
+      const walk=folMove(F,tx,ty,dt);F.el.style.transform=`translate(${Math.round((F.x+.5)*c)}px,${Math.round((F.y+.5)*c+c*.38)}px)`;F.el.style.zIndex=Math.round((F.y+.5)*c)-1;folFrame(F,t,walk)})});
+  Object.entries(C.pf).forEach(([k,F])=>{if(keep.has(k))return;F.el.remove();delete C.pf[k]})}
+// in a gym (twGymInner, not the corner mini map): the lead sits by its trainer's seat, facing us; some doze off. Fresh out of the gym
+// door (or back from Monica's apartment) they pop out of their balls (S.folPop, used once).
+function gymMonHTML(pid,k,cs,c){const q=partyLead(pid);if(!q)return '';const w=Math.round(30*k*(cs||1)),zz=[...String(pid)].reduce((s,ch)=>s+ch.charCodeAt(0),0)%3===0,pop=Date.now()<(S.folPopT||0);
+  return `<i class="twfm${zz?' zz':''}${pop?' pop':''}" style="--w:${w}px;width:${w}px;height:${w}px;left:${Math.round(-w/2+c*.5)}px;top:${Math.round(-w*.9+c*.3)}px;background-size:${w*2}px ${WM.length*w*4}px;background-position:0 ${-(q.sp*4+1)*w}px"></i>`}
+function folPopNow(){if(!S.folPop)return;S.folPop=false;if(!gamePlayers().some(p=>partyLead(p.id)))return;S.folPopT=Date.now()+400;setTimeout(()=>sfx('sfx-ball-poof',.35),60)}
 function twArrive(p,P){const tw=S.tw;if(tw.ph!=='go'||!tw.tgt)return;if(tw.leg?.end&&mgOn()){if(Math.round(P.y)<=9)twGone(p.id,P,'line');return}if(!tw.tgt.has(Math.round(P.x)+','+Math.round(P.y)))return;twGone(p.id,P,tw.to==='door'?'in':'out')}
 // someone made it: they leave the map; on a leg with balls the first three get an Ultra / Great / Poké Ball
 function twGone(id,P,how){const tw=S.tw;if(P.done)return;P.done=true;P.to=null;tw.order.push(id);const el=$('#twp-'+id),i=tw.order.length-1,leg=tw.leg;
@@ -5086,11 +5151,11 @@ function twHelp(){const tw=S.tw;if(tw.ph!=='go')return;tw.ph='help';twTick();gam
 function twLegEnd(){const tw=S.tw;if(tw.ph==='done'||tw.ending)return;tw.ending=true;$('#twskip')?.remove();const it=cur(),legs=twLegsOf(it?.id)||[];
   if(tw.leg?.balls&&tw.got){const w={...(S.league?.walk||{})};Object.entries(tw.got).forEach(([id,v])=>w[id]=(w[id]||0)+v);leagueSet('walk',w)}
   const next=(tw.legI||0)+1;
-  setTimeout(()=>{if(cur()!==it)return;if(next<legs.length)twLeg(it,next);else{tw.ph='done';S.twGym=it.id;gamePub();if(tw.leg?.end)twLeague(it);else if(tw.leg?.place)go(1);else twGymBig(it)}},tw.leg?.anim?Math.round(900/TW_AK):900)}
+  setTimeout(()=>{if(cur()!==it)return;if(next<legs.length)twLeg(it,next);else{tw.ph='done';S.twGym=it.id;gamePub();if(tw.leg?.end)twLeague(it);else if(tw.leg?.place)go(1);else{S.folPop=true;twGymBig(it)}}},tw.leg?.anim?Math.round(900/TW_AK):900)}
 function twLeg(it,i){const L=twLegsOf(it.id)[i];let tw=S.tw;
   if(!tw||tw.town!==L.town||L.from){tw=S.tw=twNew(L.town);tw.from=L.from||'spawn'}else{tw.sid=(Date.now()%1e9)|0;Object.values(tw.pos).forEach(P=>{P.done=false;P.held=false;P.to=null})}
   const dur=(twT()+(it.id==='w-celadon'?(S.fastOn?5:10):it.id==='w-viridian'?(S.fastOn?3:5):0))*1000,who=lwWho(),call=!L.anim&&!L.place&&!L.end&&L.to==='door'&&!!TOWN.gymOf?.[L.town]&&!!who;
-  if(L.end)S.mgSlots={};tw.extra=0;tw.leg=L;tw.legI=i;tw.ph=call?'intro':'go';tw.to=L.to;tw.end=Date.now()+(L.free?864e5:dur);tw.order=[];tw.got={};tw.ending=false;const T=TOWN[L.town];tw.tgt=new Set(twCells(T,L.to).map(p=>p.join(',')));tw.dist=twBfs(T,twCells(T,L.to));const rkw=call&&L.rocket;tw.wet=rkw?twRkWet():null;if(rkw)twWetDist(tw);tw.monAvoid=rkw?TW_RK_MON.avoid:null;tw.mons=!L.anim&&L.to==='door'&&!L.end&&!L.place?twMonsFor(L.town,dur/(S.fastOn?.5:1),rkw?TW_RK_MON:null):null;tw.cards=null;tw.caught={};tw.near=[];tw.nearK='';Object.values(tw.pos).forEach(P=>{P.cg=undefined;P.cm=undefined;P.tr=null;P.trl=null});
+  if(L.end)S.mgSlots={};tw.extra=0;tw.leg=L;tw.legI=i;tw.ph=call?'intro':'go';tw.to=L.to;tw.end=Date.now()+(L.free?864e5:dur);tw.order=[];tw.got={};tw.ending=false;const T=TOWN[L.town];tw.tgt=new Set(twCells(T,L.to).map(p=>p.join(',')));tw.dist=twBfs(T,twCells(T,L.to));const rkw=call&&L.rocket;tw.wet=rkw?twRkWet():null;if(rkw)twWetDist(tw);tw.monAvoid=rkw?TW_RK_MON.avoid:null;tw.mons=!L.anim&&L.to==='door'&&!L.end&&!L.place?twMonsFor(L.town,dur/(S.fastOn?.5:1),rkw?TW_RK_MON:null):null;tw.cards=null;tw.caught={};tw.near=[];tw.nearK='';tw.t0=Date.now();tw.pf={};tw.hand={};tw.handAt={};tw.popd=0;Object.values(tw.pos).forEach(P=>{P.cg=undefined;P.cm=undefined;P.tr=null;P.trl=null;P.hs=null});
   const cv=$('#cv'),inOut=TOWN[L.town]?.inside||TOWN[S.twPrev]?.inside;cv.innerHTML=`<div class="st twst"></div>`;twMount(cv.firstElementChild,1920,1080,0,0);
   if(S.twPrev&&S.twPrev!==L.town&&inOut){sfx('sfx-door',.6);cv.insertAdjacentHTML('beforeend','<i class="twblink"></i>');setTimeout(()=>$('.twblink')?.remove(),700)}S.twPrev=L.town;
   const rk=call&&L.rocket;if(rk)twRkRide(tw);
@@ -5188,11 +5253,13 @@ function lwLead(who,goal){const tw=S.tw,T=TOWN[tw.town],D=lwDoor(T);if(!D)return
 // left of it rows 9-11, right of it rows 9-13; below that the Mansion and grass, so the lower ones release to the open water on the right)
 const TW_SURF_AT={cinnabar:[[20,9,18.7,9],[21,9,22.3,9],[20,10,18.7,10],[21,10,22.3,10],[20,11,18.7,11],[21,11,22.3,11],[21,12,22.3,12],[21,13,22.3,13],
   [20,12,23.4,11.6],[20,13,23.4,13],[20,14,23.5,12.5],[21,14,22.5,12.5],[20,15,23.5,13.3],[21,15,22.4,13.3]]};
+// round 153: a player with a Cerulean water Pokémon in the party surfs on it (the same 4 rows in img/walk-mons.png)
+const surfOwnCss=()=>`background-image:url(img/walk-mons.png);background-size:128px ${WM.length*256}px`;
 const SURF_N=18,SURF_DEX=[7,8,9,55,62,73,80,86,87,117,119,121,131,158,160,171,184,195];
 function twSurfP(p,P,i){const tw=S.tw,on=$('#twon'),el=$('#twp-'+p.id);P.done=true;P.to=null;tw.order.push(p.id);if(!on||!el)return;
   // round 133b (Eyal): each player turns side-on and throws; their Pokémon comes out in the water beside the pier facing them (its side view),
   // turns to us for a moment (the first four play its cry), turns its back, the player hops on and they swim north to a lane of their own
-  const T=TOWN[tw.town]||{},x=P.x,y0=P.y,lane=(i%2?-1:1)*Math.ceil(i/2)*1.6,c=tw.c,seed=[...String(ROOM.code||'')].reduce((a,ch)=>a+ch.charCodeAt(0),0),m=(i*7+seed)%SURF_N;
+  const T=TOWN[tw.town]||{},x=P.x,y0=P.y,lane=(i%2?-1:1)*Math.ceil(i/2)*1.6,c=tw.c,seed=[...String(ROOM.code||'')].reduce((a,ch)=>a+ch.charCodeAt(0),0),own=folWater(p.id),m=own>=0?own:(i*7+seed)%SURF_N;
   // one after another (0.65 s apart, so the cries don't overlap); the Pokémon comes out on the water tile of the player's pier spot (TW_SURF_AT)
   const sa=TW_SURF_AT[tw.town],ps=sa?.[i%sa.length],wr=!twWalk(T,Math.round(x)+1,Math.round(y0)),wl=!twWalk(T,Math.round(x)-1,Math.round(y0));
   const side=ps?(ps[2]>x?1:-1):wr&&wl?(lane<0?-1:1):wr?1:-1,xm=ps?ps[2]:x+side*1.3,ym=(ps?ps[3]:y0)-.45,hd=340*Math.max(1,Math.hypot(xm-x,ym-y0)/1.4);
@@ -5203,10 +5270,10 @@ function twSurfP(p,P,i){const tw=S.tw,on=$('#twon'),el=$('#twp-'+p.id);P.done=tr
   const row=(r,f)=>{if(!E)return;E.style.backgroundPosition=`${-f*64}px ${-(m*4+r)*64}px`;if(r!==R){R=r;E.style.transform=r===2&&side<0?'scaleX(-1)':''}};
   const tick=now=>{if(S.tw!==tw||!el.isConnected){M?.remove();return}const t=now-T0,f=Math.floor(now/260)%2;if(t<0)return requestAnimationFrame(tick);
     if(t>=300&&!M){on.insertAdjacentHTML('beforeend',`<div class="twsm" id="twsm-${p.id}" style="transform:${px(xm,ym)};z-index:${Math.round(ym*10)+5}"><div class="lkq"><span class="lki"><i class="twsmi"></i></span></div></div>`);
-      M=$('#twsm-'+p.id);E=M?.querySelector('.twsmi');if(i<4)sfx('sfx-ball-poof',.35)}
+      M=$('#twsm-'+p.id);E=M?.querySelector('.twsmi');if(E&&own>=0)E.style.cssText=surfOwnCss();if(i<4)sfx('sfx-ball-poof',.35)}
     if(t<300)return requestAnimationFrame(tick);
     if(t<1400){row(2,f);return requestAnimationFrame(tick)}
-    if(t<2400){row(1,f);if(!cried){cried=1;if(i<4)cmtCry(SURF_DEX[m],.5)}const k=Math.min(1,(t-1400)/380);if(M)M.style.transform=px(xm,ym)+` translateY(${(-Math.sin(Math.PI*k)*.35*c).toFixed(1)}px)`;return requestAnimationFrame(tick)}
+    if(t<2400){row(1,f);if(!cried){cried=1;if(i<4||own>=0)cmtCry(own>=0?WM_DEX[own]:SURF_DEX[m],.5)}const k=Math.min(1,(t-1400)/380);if(M)M.style.transform=px(xm,ym)+` translateY(${(-Math.sin(Math.PI*k)*.35*c).toFixed(1)}px)`;return requestAnimationFrame(tick)}
     if(M)M.style.transform=px(xm,ym);
     if(t<2600){row(0,0);return requestAnimationFrame(tick)}
     if(t<2600+hd){const k=(t-2600)/hd;if(k>.15)el.classList.add('surf');el.style.transform=px(x+(xm-x)*k,y0+(ym-.25-y0)*k)+` translateY(${(-Math.sin(Math.PI*k)*.5*c).toFixed(1)}px)`;el.style.zIndex=Math.round(ym*10)+6;row(0,0);return requestAnimationFrame(tick)}
@@ -5261,10 +5328,10 @@ function twRkLand(tw,id,P,quiet){P.ride=0;P.lift=0;$('#twp-'+id)?.classList.remo
   if(!quiet&&Date.now()-(tw.landT||0)>250){tw.landT=Date.now();sfx('sfx-jump',.35)}}
 // everyone on the water from the first frame: P.ride keeps the walk engine from snapping them to land, P.lift sits them on the Pokémon
 function twRkRide(tw){const seed=[...String(ROOM.code||'')].reduce((a,ch)=>a+ch.charCodeAt(0),0),pl=twPpl(),sp=twRkSpots(tw,pl.length);
-  pl.forEach((p,i)=>{const s=sp[i];tw.pos[p.id]={x:s[0],y:s[1],d:'l',ride:1,lift:.45,m:(i*7+seed)%SURF_N}});
+  pl.forEach((p,i)=>{const s=sp[i],own=folWater(p.id);tw.pos[p.id]={x:s[0],y:s[1],d:'l',ride:1,lift:.45,m:own>=0?own:(i*7+seed)%SURF_N,wm:own>=0}});
   const tick=now=>{const on=$('#twon');if(S.tw!==tw||!on)return;const c=tw.c,f=Math.floor(now/260)%2;let any=0;
     Object.entries(tw.pos).forEach(([id,P])=>{if(!P.ride)return;any=1;let M=$('#twsm-'+id);
-      if(!M){on.insertAdjacentHTML('beforeend',`<div class="twsm twrd" id="twsm-${id}"><div class="lkq"><span class="lki"><i class="twsmi"></i></span></div></div>`);M=$('#twsm-'+id)}
+      if(!M){on.insertAdjacentHTML('beforeend',`<div class="twsm twrd" id="twsm-${id}"><div class="lkq"><span class="lki"><i class="twsmi"></i></span></div></div>`);M=$('#twsm-'+id);if(P.wm)M.querySelector('.twsmi').style.cssText=surfOwnCss()}
       const bob=Math.sin(now/320+P.m)*.05,off=P.to&&tw.wet&&!twWet(tw,P.to[0],P.to[1]),mx=off?P.from[0]:P.x,my=off?P.from[1]:P.y;P.lift=(.45-bob)*(off?Math.max(0,1-P.k):1);M.style.transform=`translate(${Math.round((mx+.5)*c)}px,${Math.round((my-.2+bob+TW_FEET)*c)}px)`;M.style.zIndex=Math.round(my*10)+4;
       const im=M.querySelector('.twsmi'),r=P.d==='u'?0:P.d==='d'?1:2;im.style.backgroundPosition=`${-f*64}px ${-(P.m*4+r)*64}px`;im.style.transform=P.d==='r'?'scaleX(-1)':'';$('#twp-'+id)?.classList.add('surf')});
     if(any)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
@@ -7192,10 +7259,10 @@ function apWin(){if(!twOn()||!SEQ?.length)return false;const a=SEQ.findIndex(x=>
 const apT16=([x,y])=>[x/16-.5,y/16-.95];
 function apMini(){return S.apMini||(S.apMini={img:'img/ap-flat.png',t:16,w:318,h:238,view:[4,4,13,13],seats:AP_LR.map(apT16),lect:apT16(AP_TV),face:'r',billL:1,cs:.95,nm:['הדירה של מוניקה',"MONICA'S APARTMENT"]})}
 // the gym room: the lecturer at the leader's spot, everyone seated facing them; drawn at k pixels per picture pixel, cut to view [x0,y0,x1,y1] (tiles) or whole
-function twGymInner(G,k,view){const t=G.t,c=t*k,[vx,vy]=view?view:[0,0],P=gamePlayers().filter(p=>lkAv(p)).slice(0,G.seats.length);
+function twGymInner(G,k,view){if(!view)folPopNow();const t=G.t,c=t*k,[vx,vy]=view?view:[0,0],P=gamePlayers().filter(p=>lkAv(p)).slice(0,G.seats.length);
   const at=(x,y)=>`left:${(x+.5-vx)*c}px;top:${(y+.95-vy)*c}px`;
   return `<img class="twgimg" src="${G.img}" alt="" style="width:${G.w*k}px;height:${G.h*k}px;left:${-vx*c}px;top:${-vy*c}px">${G.lect?(G.billL&&!prOn('bill')?apBillHTML(G,k,at):lectHTML(G,k,at,G.lect[0],G.lect[1])):''}`+
-    P.map((p,i)=>{const[x,y]=G.seats[i],n=S.gIn[p.id].av;return `<div class="twseat" data-p="${p.id}" style="${at(x,y)};z-index:${Math.round(y*10)}"><i class="lks" style="${owStyle(n)};background-position:${owPos(n,G.face||'u',0)};transform:scale(${(k/2*(G.cs||1)).toFixed(3)})"></i></div>`}).join('')}
+    P.map((p,i)=>{const[x,y]=G.seats[i],n=S.gIn[p.id].av;return `<div class="twseat" data-p="${p.id}" style="${at(x,y)};z-index:${Math.round(y*10)}"><i class="lks" style="${owStyle(n)};background-position:${owPos(n,G.face||'u',0)};transform:scale(${(k/2*(G.cs||1)).toFixed(3)})"></i>${view?'':gymMonHTML(p.id,k,G.cs,c)}</div>`}).join('')}
 // Bill in Monica's living room, from his walking sheet (lw-bill: 25 x 33 cells, rows d/l/r/u), facing left at the players
 function apBillHTML(G,k,at){const[x,y]=G.lect,s=k*.8;return `<div class="twseat lect" style="${at(x,y)};z-index:${Math.round(y*10)}"><i style="position:absolute;left:${-12.5*s}px;bottom:0;width:${25*s}px;height:${33*s}px;background:url(img/lw-bill.png) 0 ${-33*s}px/${75*s}px ${132*s}px;image-rendering:pixelated"></i></div>`}
 const LECT_MINI={1:'eyal',3:'turo',4:'bill'};
@@ -7406,7 +7473,8 @@ function exStage(k,into,run){const K=EX_K,P=EX_A,live=()=>S.sc?.run===run&&cur()
   else if(k===K.bli)mnWalk('blissey',exIn(P.bli),'d',55);
   else if(k===K.go)exGo(run,live)}
 // back to the gym: Bill leads everyone up past the window and the hallway into Monica's closet (the way we came), and the closet shuts
-function exGo(run,live){const C=S.sc,cl=$('#apcls'),A=AP_A,ks=[['bill',EX_A.bill],...mnPpl().slice(0,AP_LR.length).map(({p},i)=>['p:'+p.id,AP_LR[i]])],V=110;C.fly=1;mnCam(A.cam,true);
+function exGo(run,live){S.folPop=true;   // round 153: back in the gym, the party pops out of its balls
+  const C=S.sc,cl=$('#apcls'),A=AP_A,ks=[['bill',EX_A.bill],...mnPpl().slice(0,AP_LR.length).map(({p},i)=>['p:'+p.id,AP_LR[i]])],V=110;C.fly=1;mnCam(A.cam,true);
   ks.forEach(([k,at])=>mnPut(k,at,k==='bill'?'l':'r'));let last=0;
   ks.forEach(([k,at],i)=>{const pts=[at,[at[0],100],[108,100],[108,46],[108,38]],d=pts.slice(1).reduce((a,p,j)=>a+Math.hypot(p[0]-pts[j][0],p[1]-pts[j][1]),0)/V*1000,t0=300+i*260;last=Math.max(last,t0+d);
     setTimeout(()=>{if(!live())return;if(i===0){cl?.classList.add('open');sfx('sfx-door',.4)}mnWalk(k,pts,'u',V,()=>{if(live())mnPut(k,null)})},t0)});
@@ -9111,9 +9179,16 @@ function meFab(){let b=document.getElementById('albfab');const me=S.me&&person(S
   if(!b){b=document.createElement('button');b.id='albfab';b.onclick=meMenu;b.setAttribute('aria-label',ll('תפריט','Menu'));document.body.appendChild(b)}
   const h=(A?`<img src="img/card-back.webp" alt=""><b>${A.n}</b>${A.holos?`<i>✦${A.holos}</i>`:''}`:'')+`<u>☰</u>${S.rdN?'<span class="mfd"></span>':''}`;if(b.innerHTML!==h)b.innerHTML=h}
 function meMenu(){const me=S.me&&person(S.me);if(!me)return;document.getElementById('meov')?.remove();const A=S.albA,ov=document.createElement('div');ov.id='meov';ov.dir=EN?'ltr':'rtl';
-  ov.innerHTML=`<div class="card"><h2>${esc(me.name)}</h2>${A?`<button class="btn" data-me="alb">🃏 ${ll('אלבום הקלפים','Card album')} · ${A.n}${A.holos?' ✦'+A.holos:''}</button>`:''}${S.rdN?`<button class="btn" data-me="rd">🎭 ${ll('התסריט שלי','My script')} · ${S.rdN} ${ll('משפטים','lines')}</button>`:''}
+  ov.innerHTML=`<div class="card"><h2>${esc(me.name)}</h2>${A?`<button class="btn" data-me="alb">🃏 ${ll('אלבום הקלפים','Card album')} · ${A.n}${A.holos?' ✦'+A.holos:''}</button>`:''}${S.rdN?`<button class="btn" data-me="rd">🎭 ${ll('התסריט שלי','My script')} · ${S.rdN} ${ll('משפטים','lines')}</button>`:''}${partyAll(me.id).length?`<button class="btn" data-me="tm">🎒 ${ll('הקבוצה שלי','My team')} · ${partyAll(me.id).length}</button>`:''}
     <button class="btn ghost" data-me="sw">🔄 ${ll(`לא ${esc(me.name)}? החלפת שם`,`Not ${esc(me.name)}? Switch name`)}</button><button class="btn ghost" data-me="x">${ll('סגירה','Close')}</button></div>`;
-  ov.onclick=e=>{const k=e.target.closest('[data-me]')?.dataset.me;if(!k&&e.target!==ov)return;ov.remove();if(k==='alb')albOpen();else if(k==='rd')rdOpen();else if(k==='sw')selMenu()};document.body.appendChild(ov)}
+  ov.onclick=e=>{const k=e.target.closest('[data-me]')?.dataset.me;if(!k&&e.target!==ov)return;ov.remove();if(k==='alb')albOpen();else if(k==='rd')rdOpen();else if(k==='tm')teamOpen();else if(k==='sw')selMenu()};document.body.appendChild(ov)}
+// round 153: the phone's party screen (like START → POKéMON): who you caught and where, the lead first; past six they wait in Bill's PC
+function teamOpen(){const me=S.me&&person(S.me);if(!me)return;const A=partyAll(me.id);document.getElementById('meov')?.remove();const ov=document.createElement('div');ov.id='meov';ov.className='teamov';ov.dir=EN?'ltr':'rtl';
+  const tn=q=>{const n=TW_NAME[q.town]||['',''];return EN?n[1].toLowerCase().replace(/(^|[\s.])\w/g,c=>c.toUpperCase()):n[0]};
+  const row=(q,lead)=>`<div class="tmr${lead?' lead':''}"><i class="tmi" style="${wmBg(q.sp,1,0,64)}"></i><div><b>${esc(wmName(q.sp))}</b><span>${esc(ll('נתפס ב'+tn(q),'Caught in '+tn(q)))}</span></div>${lead?`<em>${ll('מוביל','Lead')}</em>`:''}</div>`;
+  const team=A.slice(0,PARTY_MAX),pc=A.slice(PARTY_MAX);
+  ov.innerHTML=`<div class="card"><p class="eyebrow">POKéMON</p><h2>${ll('הקבוצה שלי','My team')}</h2>${team.map((q,i)=>row(q,!i)).join('')}${pc.length?`<p class="tmpc">💻 ${ll('במחשב של ביל','In Bill’s PC')}</p>${pc.map(q=>row(q,false)).join('')}`:''}<button class="btn ghost" data-tm="x">${ll('סגירה','Close')}</button></div>`;
+  ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-tm]'))ov.remove()};document.body.appendChild(ov)}
 function albTick(){if(!albWho()){albFab(null);return}if(S.albEve!==S.state?.eve){S.albEve=S.state?.eve;S.albQ=[]}try{albTrades()}catch(e){console.error(e)}const A=albMine();albFab(A);if(!A||!S.stageLoaded)return;
   const k='psp-alb-'+ROOM.code+'-'+(S.state?.eve||'')+'-'+S.me,raw=RAWSTORE.get(k),cards=[...A.have].filter(i=>A.M.worlds.some(x=>albAll(x).includes(i)));
   const cur=[...cards,...A.done.map(w=>'C:'+w),...(A.subj?['_subj']:[])];
@@ -9511,8 +9586,8 @@ function lgpWho(){return TK_WHO.bill}
 function lgpHTML(key){const L=lgpLayout(),{G,kb,W,gx,P,sc,d}=L,st=S.lgp?.key===key?S.lgp:null,done=!!st&&st.ph!=='run';
   S.lgpL=L;if(!st)S.lgp={key,ph:'run',rev:0};
   const piles=P.map((p,i)=>`<div class="lgpp" data-i="${i}" style="left:${p.x}px;top:${p.base}px;z-index:${Math.round(p.base)}">${p.balls.map((b,j)=>`<img class="lgpb" data-j="${j}" src="img/${QBALL[b.n][0]}.webp" alt="" style="width:${d.toFixed(1)}px;left:${(b.x-d/2).toFixed(1)}px;top:${(-b.y-d/2).toFixed(1)}px">`).join('')}<em class="lgpn" style="bottom:${done?p.h+6:6}px">${done?p.r.pts:0}</em></div>`).join('');
-  const walkers=P.map((p,i)=>{const n=twAv(p.r.p),[x,y]=done?[p.wx,p.wy]:[p.sx,p.sy];return `<div class="lgpw${p.seated||done?'':' late'}" data-i="${i}" data-n="${n}" style="left:${x}px;top:${y}px;z-index:${Math.round(y)+1};--sc:${sc}"><i class="lks" style="${owStyle(n)};background-position:${owPos(n,done?'d':'u',0)}"></i><b>${esc(p.r.p.name)}</b></div>`}).join('');
-  const outs=L.O.map(o=>{const n=twAv(o.r.p);return `<div class="lgpw lgpo" data-n="${n}" style="left:${o.pos[0]}px;top:${o.pos[1]}px;z-index:${Math.round(o.pos[1])+1};--sc:${sc}"><i class="lks" style="${owStyle(n)};background-position:${owPos(n,'u',0)}"></i><b>${esc(o.r.p.name)}</b></div>`}).join('');
+  const walkers=P.map((p,i)=>{const n=twAv(p.r.p),[x,y]=done?[p.wx,p.wy]:[p.sx,p.sy];return `<div class="lgpw${p.seated||done?'':' late'}" data-i="${i}" data-n="${n}" style="left:${x}px;top:${y}px;z-index:${Math.round(y)+1};--sc:${sc}"><i class="lks" style="${owStyle(n)};background-position:${owPos(n,done?'d':'u',0)}"></i>${gymMonHTML(p.r.p.id,kb,G.cs,G.t*kb)}<b>${esc(p.r.p.name)}</b></div>`}).join('');
+  const outs=L.O.map(o=>{const n=twAv(o.r.p);return `<div class="lgpw lgpo" data-n="${n}" style="left:${o.pos[0]}px;top:${o.pos[1]}px;z-index:${Math.round(o.pos[1])+1};--sc:${sc}"><i class="lks" style="${owStyle(n)};background-position:${owPos(n,'u',0)}"></i>${gymMonHTML(o.r.p.id,kb,G.cs,G.t*kb)}<b>${esc(o.r.p.name)}</b></div>`}).join('');
   const W0=lgpWho(),side=1920-W,lg=[1,2,3].map(n=>`<span><img src="img/${QBALL[n][0]}.webp" alt="">${QBALL[n][1]} <b>${QBALL[n][2]}</b></span>`).join('');
   return `<div class="st lgp${done?' grown':''}" id="lgp" dir="${EN?'ltr':'rtl'}">
     <div class="lgpgym" id="lgpgym" style="left:${gx}px;width:${W}px"><div class="lgpgin" id="lgpgin" style="width:${W}px;height:1080px">${twGymInner(G,kb,null)}</div><i class="lgpdim"></i></div>
@@ -9550,6 +9625,8 @@ function lgpWalk(L,alive,then){const ws=[...document.querySelectorAll('#lgp .lgp
 // 3. the throwing: a virtual clock; ball k of a pile leaves at (its points before it)/rate, so every counter rises at the same speed
 // 3. the throwing (round 147: game by game, in the evening's order). Everyone throws one game's balls together, every counter at the same speed;
 // when they land the board gets that game's column and re-sorts. The LAST game goes one player at a time, lowest final total first, so the champion throws last.
+// round 153: each lead Pokémon hops when its trainer's pile grew in that game
+function lgpCheer(P,g){P.forEach(p=>{if(!(lgbVal(p.id,g)>0))return;const m=p.w?.querySelector('.twfm');if(!m)return;m.classList.remove('hop');void m.offsetWidth;m.classList.add('hop')})}
 function lgpThrow(L,key,alive){const fly=$('#lgpfly'),FL=480,piles=[...document.querySelectorAll('#lgp .lgpp')],ws=[...document.querySelectorAll('#lgp .lgpw:not(.lgpo)')],C=S.lgb?.C||[];
   const P=L.P.map((p,i)=>({...p,k:0,landed:0,shown:0,el:piles[i],w:ws[i],done:!p.balls.length}));let snd=0;const F=[],EV=[];
   P.forEach(p=>{if(p.done){p.el.classList.add('fin');p.w.classList.add('fin')}});
@@ -9558,14 +9635,14 @@ function lgpThrow(L,key,alive){const fly=$('#lgpfly'),FL=480,piles=[...document.
   C.forEach((c,j)=>{const lastC=j===C.length-1&&C.length>1&&ids.length>1;
     if(!lastC){const mx=Math.max(0,...P.map(p=>val(p.id,c.g))),D=mx?Math.min(2.2,Math.max(.9,.7+.08*mx))*(j>=C.length-3?1.25:1):0;
       EV.push({t,f:()=>lgbNow(j)});timeAt(P,c.g,t,D,mx);t+=D+(mx?FL/1000+.25:.5);
-      EV.push({t,f:()=>lgbStep(j,null,true)});t+=j&&lgbLeadChange(j)?2.6:1.0;return}
+      EV.push({t,f:()=>{lgbStep(j,null,true);lgpCheer(P,c.g)}});t+=j&&lgbLeadChange(j)?2.6:1.0;return}
     // before the last game: what is at stake
     EV.push({t,f:()=>{lgbNow(j);lgpSay(lgbStake(j),true)}});t+=3.6;
     const tot=id=>lgbTotal(id,C.length),G=[...new Set(ids.map(tot))].sort((a,b)=>a-b).map(v=>ids.filter(id=>tot(id)===v));
     G.forEach((g,gi)=>{const left=G.length-gi;
       if(left===2&&G.length>2){const n=g.length+G[gi+1].length;EV.push({t,f:()=>{sfx('sfx-tink');lgpSay(n===2?ll('נשארו רק שניים…','Only two left…'):ll(`נשארו רק ${n}…`,`Only ${n} left…`),true);const a=BGM.a;if(a)fadeAudio(a,.18,600)}});t+=1.6}
       const mx=Math.max(0,...g.map(id=>val(id,c.g))),D=mx?Math.min(1.2,Math.max(.5,.4+.07*mx))*(left<=2?1.6:1):0;
-      timeAt(P.filter(p=>g.includes(p.id)),c.g,t,D,mx);t+=D+(mx?FL/1000+.15:.3);EV.push({t,f:()=>lgbStep(j,g,true)});t+=left<=2?1.2:.35})});
+      timeAt(P.filter(p=>g.includes(p.id)),c.g,t,D,mx);t+=D+(mx?FL/1000+.15:.3);EV.push({t,f:()=>{lgbStep(j,g,true);lgpCheer(P.filter(p=>g.includes(p.id)),c.g)}});t+=left<=2?1.2:.35})});
   P.forEach(p=>p.balls.forEach(b=>{if(b.T==null)b.T=t}));EV.sort((a,b)=>a.t-b.t);const t0=performance.now();let ei=0;
   const step=now=>{if(!alive()){S.lgRun=false;return}const el=(now-t0)/1000;
     while(ei<EV.length&&EV[ei].t<=el){try{EV[ei].f()}catch(e){console.error(e)}ei++}
