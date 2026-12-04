@@ -1019,7 +1019,13 @@ input,textarea,select{font-size:max(16px,1em)}.gb,.gb *{touch-action:none}
 .rdlb{flex:1;overflow:auto;padding:4px 14px 30vh;-webkit-overflow-scrolling:touch}
 .rdll{margin:0 0 8px;font-size:16px;line-height:1.45;opacity:.75;border-radius:10px;padding:4px 8px;transition:background .3s,opacity .3s}.rdll.lect{font-size:14px;opacity:.5}
 .rdll.past{opacity:.3}.rdll.me{color:#F2C94C}.rdll.cur{opacity:1;background:rgba(255,255,255,.12);outline:2px solid rgba(255,255,255,.5)}.rdll.me.cur{background:#F2C94C;color:#161A2E;outline:none;font-size:19px;font-weight:700}
-body.rdlive-on{padding-bottom:52vh}
+body.rdpad #app{padding-bottom:var(--rdpad)!important}
+#rdcue.next.fold{left:auto;right:auto;inset-inline-end:10px}
+#rdcue .rdpill{display:flex;align-items:center;gap:6px;background:#F2C94C;color:#161A2E;border:0;border-radius:999px;padding:9px 14px;font:inherit;font-size:15px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+#rdcue .rdfold{display:block;font-size:12px;opacity:.7;margin-top:4px}
+.rdlx{color:var(--mist);font-size:13px}
+.rdwarn{color:#F2994A;font-size:13px;margin:4px 0}
+.rdbar{display:inline-block;height:8px;border-radius:4px;background:#F2C94C;vertical-align:middle;margin:0 6px}
 #rdcue .rdnext{display:flex;gap:10px;align-items:center;background:rgba(22,26,46,.97);color:var(--cream);border:3px solid #F2C94C;border-radius:14px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
 #rdcue .rdnext small{color:#F2C94C;font-size:14px;font-weight:700}#rdcue .rdnext p{margin:2px 0 0;font-size:18px;line-height:1.4}
 .rdhs{margin:10px 0 4px;font-size:13px;color:var(--gold)}
@@ -2664,7 +2670,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796382841';
+const BUILDV='1796384723';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -6273,23 +6279,44 @@ function nrToggle(){const off=!nrMuted();try{localStorage.setItem('psp-nr-off',o
 // the questionnaire's narrated sentence: the speaker is the questionnaire itself (a pixel microphone), not the friend
 const NR_MIC='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 26" shape-rendering="crispEdges"><rect x="5" y="1" width="6" height="11" fill="#2A2E45"/><rect x="6" y="2" width="4" height="9" fill="#8A93B8"/><rect x="6" y="3" width="1" height="1" fill="#E8ECF8"/><rect x="6" y="5" width="4" height="1" fill="#5A6388"/><rect x="6" y="7" width="4" height="1" fill="#5A6388"/><rect x="6" y="9" width="4" height="1" fill="#5A6388"/><rect x="3" y="8" width="1" height="5" fill="#2A2E45"/><rect x="12" y="8" width="1" height="5" fill="#2A2E45"/><rect x="4" y="13" width="8" height="1" fill="#2A2E45"/><rect x="7" y="14" width="2" height="6" fill="#2A2E45"/><rect x="4" y="20" width="8" height="2" fill="#2A2E45"/><rect x="5" y="20" width="6" height="1" fill="#E5484D"/></svg>');
 const RD_KEYS=RD_ROLES.map(r=>r[0]),RD_CHORUS={rkt:['jes','jam','meo']},rdScOf=k=>(RD_ROLES.find(r=>r[0]===k)||[])[1];
-const RD_X={'pv-3':['ros','cha']},rdScIs=(k,sc)=>rdScOf(k)===sc||(RD_X[sc]||[]).includes(k);
+const RD_X={'pv-3':['ros','cha'],'rk-4':['mon','rac','pho']},rdScIs=(k,sc)=>rdScOf(k)===sc||(RD_X[sc]||[]).includes(k);
+// round 152: EVERY scene a participant reads in, in the evening's order. The Lab, the host's remote, 🎭 My script and the phones all use it,
+// so a new scene can't fall out of one of them again (sim/t152.py fails if a scene with a cast speaker isn't here). A Friend's reader keeps
+// the role in every scene that borrows it (RD_X); the subject's own line at Mew's gate is fixed ('sj').
+const RD_ORDER=['ep-2','s-lpar','rk-4','pv-3','op-4','ap-8','mw-gate'];
+const RD_HEAD={'ep-2':[2,['פרק ״חברים״','The Friends episode']],'s-lpar':[3,['פרדיגמה · ששת המשקפיים','Paradigm · the six glasses']],'rk-4':[4,['למה דווקא פוקימון? · צוות רוקט והר הירח','Why Pokémon? · Team Rocket and Mt. Moon']],
+  'pv-3':[5,['סצנת הפיבוט','The Pivot scene']],'op-4':[7,['ג׳ואי בארון','Joey in the cabinet']],'ap-8':[8,['הדירה של מוניקה','Monica\'s apartment']],'mw-gate':[0,['מיו בשער הליגה','Mew at the League\'s gate']]};
+const rdScs=()=>RD_ORDER.filter(sc=>SC[sc]);
+const rdHead=sc=>{const h=RD_HEAD[sc];return h?(h[0]?ll('קורס','Course')+' '+h[0]:ll('הגמר','Finale'))+' · '+ll(...h[1]):sc};
+const rdLect=w=>['oak','eyal','turo','bill','elm'].includes(w);
+// a line's speaker name; Monica/Rachel/Phoebe in costume on Mt. Moon (from m9) = "Monica (as Elsa)"
+function rdLN(x,k){k=k||x?.w;const c=x?.c&&RK_COS[k];return c?ll(`${rdName(k)} (בתחפושת ${RK_WHO[c[2]][0][0]})`,`${rdName(k)} (as ${RK_WHO[c[2]][0][1]})`):rdName(k)}
 const rdWhoOf=w=>CP_WHO[w]||LS_WHO[w]||RK_WHO[w];
 function rdName(w){if(w==='eyal')return ll('אייל','Eyal');if(w==='sj')return subjectName();if(w==='sys')return ll('על המסך','On screen');const x=rdWhoOf(w);return x?ll(...x[0]):''}
 function rdFace(w,sz){sz=sz||44;if(CP_FILE[w]){const k=sz/28,fw=Math.round(24*k);return `<i class="cpfc rdfc" style="width:${fw}px;height:${sz}px;background-size:${(96*k).toFixed(1)}px ${(160*k).toFixed(1)}px;background-position:${(-4*k).toFixed(1)}px ${(-4*k).toFixed(1)}px;background-image:url(img/cp-${CP_FILE[w]}.png)"></i>`}
   const src=w==='rkt'?'img/tr-rocket.webp':w==='eyal'?'img/av-f-eyal.webp':rdWhoOf(w)?.[1];return src?`<img class="rdfc" src="${src}" alt="" style="height:${sz}px">`:''}
 // every beat of a reading scene: who says it, and which roles read it (none for Eyal, the lecturers, the screen, Friends' silent "…" beats)
 function rdRaw(sc){const L=sc==='ep-2'?CP_L():sc==='rk-4'?RK_L():SC[sc].town?SC[sc].lines(subjectName(),ll(...(TW_NAME[SC[sc].town]||['','']))):SC[sc].lines();
-  return L.map((l,b)=>{const w=l[3]||'oak',t=String(l[1]||'').trim(),said=!!t&&t!=='…'&&!(sc==='ep-2'&&l[0][0]==='x'),r=w==='sj'?['sj']:RD_CHORUS[w]||(RD_KEYS.includes(w)?[w]:[]);
-    return {sc,b,k:l[0],w,he:l[1],en:l[2],said,r:said?r:[]}})}
-function rdLoad(){const n={};RD_SCS.forEach(sc=>rdRaw(sc).forEach(l=>l.r.forEach(k=>n[k]=(n[k]||0)+1)));return n}
+  return L.map((l,b)=>{const w=l[3]||'oak',t=String(l[1]||'').trim(),said=!!t&&t!=='…'&&!(sc==='ep-2'&&l[0][0]==='x'),r=(w==='sj'?['sj']:RD_CHORUS[w]||(RD_KEYS.includes(w)?[w]:[])).filter(k=>k==='sj'||rdScIs(k,sc)),
+      c=sc==='rk-4'&&RK_COS[w]&&b>=RK_K.m9?1:0;
+    return {sc,b,k:l[0],w,he:l[1],en:l[2],said,r:said?r:[],c}})}
+// per scene, in the evening's order: who speaks (first appearance first), lines here, lines in the whole evening, chorus lines, and whether this
+// is the character's first scene (the Lab and the remote put the reader's select there and only show the name later on)
+function rdPlan(){const tot={},seen=new Set();const out=rdScs().map(sc=>{const L=rdRaw(sc),cnt={},ch={};L.forEach(l=>l.r.forEach(k=>{cnt[k]=(cnt[k]||0)+1;if(l.r.length>1)ch[k]=(ch[k]||0)+1}));
+    const ks=Object.keys(cnt).filter(k=>k!=='sj');ks.forEach(k=>tot[k]=(tot[k]||0)+cnt[k]);
+    const un=[...new Set(L.filter(l=>l.said&&!l.r.length&&!rdLect(l.w)&&!['sys','all','sj'].includes(l.w)).map(l=>l.w))].map(w=>({w,nr:L.filter(l=>l.said&&l.w===w).every(l=>nrOf0(sc,l.k))}));
+    return {sc,L,sj:cnt.sj||0,un,rows:ks.map(k=>{const first=!seen.has(k);seen.add(k);return {k,n:cnt[k],ch:ch[k]||0,first}})}});
+  out.forEach(s=>s.rows.forEach(r=>r.tot=tot[r.k]));out.tot=tot;return out}
+const nrOf0=(sc,k)=>!!(EN?NR_EN:NARR)[sc]?.[k];
+function rdLoad(){return {...rdPlan().tot}}
 function rdAuto(ppl,sj,seed){const R={},load={},n=rdLoad(),ids=ppl.map(p=>p.id).sort((a,b)=>cpH(a+seed)-cpH(b+seed));if(!ids.length)return Object.fromEntries(RD_KEYS.map(k=>[k,'']));
-  ids.forEach(i=>load[i]=0);const has=(i,sc)=>Object.entries(R).some(([k,v])=>v===i&&rdScOf(k)===sc)?1:0,give=(k,i)=>{R[k]=i;load[i]+=n[k]||1},low=L=>L.slice().sort((a,b)=>load[a]-load[b])[0];
+  ids.forEach(i=>load[i]=0);const scs=k=>RD_ORDER.filter(sc=>rdScIs(k,sc)),has=(i,sc)=>Object.entries(R).some(([k,v])=>v===i&&rdScIs(k,sc))?1:0,give=(k,i)=>{R[k]=i;load[i]+=n[k]||1},low=L=>L.slice().sort((a,b)=>load[a]-load[b])[0];
   if(sj&&ids.includes(sj))give('mon',sj);
   const others=ids.filter(i=>i!==sj),pool=others.length>=3?others:ids;
   ['jes','jam','meo'].forEach(k=>give(k,low(pool.filter(x=>!has(x,'rk-4')))||low(pool)));
-  const cnt=(i,sc)=>Object.entries(R).filter(([k,v])=>v===i&&rdScOf(k)===sc).length,cost=(i,sc)=>load[i]+cnt(i,sc)*4;
-  RD_KEYS.filter(k=>!(k in R)).sort((a,b)=>(n[b]||0)-(n[a]||0)).forEach(k=>{const sc=rdScOf(k);give(k,ids.slice().sort((a,b)=>cost(a,sc)-cost(b,sc))[0])});
+  // round 152: the same-scene penalty counts every scene a role is read in (a Friend's reader also reads on Mt. Moon, in the pivot scene…)
+  const cnt=(i,k)=>{const S1=scs(k);return Object.entries(R).filter(([j,v])=>v===i&&scs(j).some(sc=>S1.includes(sc))).length},cost=(i,k)=>load[i]+cnt(i,k)*8;
+  RD_KEYS.filter(k=>!(k in R)).sort((a,b)=>(n[b]||0)-(n[a]||0)).forEach(k=>{give(k,ids.slice().sort((a,b)=>cost(a,k)-cost(b,k))[0])});
   return R}
 const rdPeople=()=>inRoom().filter(p=>!isPresenter(p));
 function rdRoles(){const A=S.assets?.roles?.roles,R=A&&typeof A==='object'?{...A}:rdAuto(rdPeople(),subjId(),String(ROOM.code||''));
@@ -6299,7 +6326,7 @@ function rdOn(me){return !!me&&!ROOM.legacy&&!isScreen()&&!S.remoteMode&&!me.rem
 // the screen: who reads now and next
 function cpCastPub(){if(!S.db||!isScreen())return;const it=cur(),sc=it?.id;let d={sid:''};
   if((RD_SC[sc]||RD_X[sc])&&S.sc?.id===sc&&!ROOM.legacy){const L=rdRaw(sc),b=S.sc.b,R=rdRoles(),by={};Object.entries(R).forEach(([k,p])=>{if(p&&rdScIs(k,sc))(by[p]||(by[p]=[])).push(k)});
-    const pk=x=>x&&x.r.length?{r:x.r,w:x.w,he:x.he,en:x.en,k:x.k}:null,pu=x=>({r:x.r,w:x.w,he:x.he,en:x.en,k:x.k});
+    const pk=x=>x&&x.r.length?{r:x.r,w:x.w,he:x.he,en:x.en,k:x.k,c:x.c||0}:null,pu=x=>({r:x.r,w:x.w,he:x.he,en:x.en,k:x.k,c:x.c||0});
     // up: the next said lines (anyone's, Oak's too), so a phone can count down "2 more lines, then you"
     d={sid:sc+'|'+(S.state?.eve||''),sc,b,k:L[b]?.k||'',said:!!L[b]?.said,roles:by,now:pk(L[b]),next:pk(L.slice(b+1).find(x=>x.said)),up:L.slice(b+1).filter(x=>x.said).slice(0,6).map(pu)}}
   if(sc==='mw-gate'&&S.sc?.id===sc&&subjId()&&!ROOM.legacy){const L=rdRaw(sc),b=S.sc.b,pk=x=>x&&x.r.length?{r:x.r,w:x.w,he:x.he,en:x.en,k:x.k}:null;
@@ -6317,19 +6344,26 @@ function rdReader(k){const C=S.cast,p=Object.entries(C?.roles||{}).find(([id,L])
 // scene in a bottom sheet, the line being said now marked, theirs in yellow. Animations pop only when the line changes (rdPop).
 const RD_AHEAD=4;
 function rdCount(C,me){const up=C?.up||[],j=up.findIndex(x=>rdHit(x,me));return j<0?null:Math.max(1,j+(C.said?1:0))}
-function rdBig(sc,mine){if(!sc||!mine.length)return false;const L=rdRaw(sc);return mine.some(k=>rdScOf(k)===sc&&L.filter(l=>l.r.includes(k)).length>=3)}
+function rdBig(sc,mine){if(!sc||!mine.length)return false;const L=rdRaw(sc);return mine.some(k=>rdScIs(k,sc)&&L.filter(l=>l.r.includes(k)).length>=3)}
 function rdLeft(n){return n===1?ll('המשפט הבא שלך','Your line is next'):ll(`עוד ${n} משפטים ותורך`,`${n} more lines, then you`)}
 function rdPop(el,key){if(el.dataset.pk===key)return;el.dataset.pk=key;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
-function rdCueTick(){if(S.cast?.card&&!S.cast?.sc){rdLive(null);crdCue(S.me&&person(S.me),S.cast);return}const me=S.me&&person(S.me),C=S.cast,on=rdOn(me)&&C?.sc,mine=on?(C.roles?.[me.id]||[]):[];
+// round 152: whatever sits at the bottom (the strip, a card's strip, the live script, folded or not) gets the same room under the page,
+// so a button can always be scrolled above it
+function rdPad(){const c=document.getElementById('rdcue'),l=document.getElementById('rdlive');let h=0;if(c&&c.classList.contains('next'))h=c.offsetHeight+10;if(l)h=Math.max(h,l.offsetHeight);
+  const v=h?(h+16)+'px':'';if(document.body.style.getPropertyValue('--rdpad')!==v)document.body.style.setProperty('--rdpad',v);document.body.classList.toggle('rdpad',!!h)}
+function rdCueTick(){try{rdCueTick0()}finally{rdPad()}}
+const rdMewOpen=C=>C?.sc==='mw-gate'&&S.state?.mew?.go===1&&!myDoc()?.mew;
+function rdCueTick0(){if(S.cast?.card&&!S.cast?.sc){rdLive(null);crdCue(S.me&&person(S.me),S.cast);return}const me=S.me&&person(S.me),C=S.cast,on=rdOn(me)&&C?.sc,mine=on?(C.roles?.[me.id]||[]):[];
   const big=on&&rdBig(C.sc,mine);rdLive(big?C:null,me,mine);
-  let el=document.getElementById('rdcue');const kn=on&&!big&&rdHit(C.now,me),n=on&&!big&&!kn?rdCount(C,me):null,show=kn||(n!=null&&n<=RD_AHEAD);
+  let el=document.getElementById('rdcue');const kn=on&&!big&&rdHit(C.now,me),n=on&&!big&&!kn&&!rdMewOpen(C)?rdCount(C,me):null,show=kn||(n!=null&&n<=RD_AHEAD);
   if(!show){el?.remove();return}
-  const x=kn?C.now:C.up[C.up.findIndex(y=>rdHit(y,me))],k=rdHit(x,me),title=x.r.length>1?rdName(x.w):rdName(k),oth=x.r.filter(r=>r!==k);
+  const x=kn?C.now:C.up[C.up.findIndex(y=>rdHit(y,me))],k=rdHit(x,me),title=x.r.length>1?rdName(x.w):rdLN(x,k),oth=x.r.filter(r=>r!==k),fk=C.sc+'|'+x.k,fold=!kn&&S.rdFold===fk;
   const withH=oth.length?`<p class="rdwith">${ll('ביחד עם','Together with')}: ${oth.map(r=>`${esc(rdName(r))}${rdReader(r)?' ('+rdReader(r)+')':''}`).join(' · ')}</p>`:'';
   const h=kn?`<div class="rdnow"><h2>${ll('התור שלך! להקריא בקול','Your turn! Read it out loud')}</h2><div class="rdwho">${rdFace(k,64)}<b>${esc(title)}</b></div><p class="rdline" dir="auto">${esc(ll(x.he,x.en))}</p>${withH}</div>`
-    :`<div class="rdnext">${rdFace(k,40)}<div><small>${esc(rdLeft(n))} · ${esc(title)}</small><p dir="auto">${esc(ll(x.he,x.en))}</p>${oth.length?`<span class="rdwith2">${ll('ביחד עם','Together with')} ${oth.map(r=>esc(rdName(r))).join(', ')}</span>`:''}</div></div>`;
+    :fold?`<button class="rdpill" onclick="S.rdFold='';rdCueTick()">🎭 ${esc(rdLeft(n))} ▴</button>`
+    :`<div class="rdnext" onclick="S.rdFold='${esc(fk)}';rdCueTick()">${rdFace(k,40)}<div><small>${esc(rdLeft(n))} · ${esc(title)}</small><p dir="auto">${esc(ll(x.he,x.en))}</p>${oth.length?`<span class="rdwith2">${ll('ביחד עם','Together with')} ${oth.map(r=>esc(rdName(r))).join(', ')}</span>`:''}<span class="rdfold">${ll('נגיעה מקפלת','Tap to fold')}</span></div></div>`;
   if(!el){el=document.createElement('div');el.id='rdcue';document.body.appendChild(el)}
-  const cls=kn?'now':'next';if(!el.classList.contains(cls)){el.classList.remove('now','next');el.classList.add(cls)}
+  const cls=kn?'now':'next';if(!el.classList.contains(cls)){el.classList.remove('now','next');el.classList.add(cls)}el.classList.toggle('fold',!!fold);
   el.dir=EN?'ltr':'rtl';if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}rdPop(el,cls+'|'+x.k)}
 // the live script for a big role
 function rdLive(C,me,mine){let el=document.getElementById('rdlive');document.body.classList.toggle('rdlive-on',!!C&&!S.rdMin);
@@ -6337,9 +6371,9 @@ function rdLive(C,me,mine){let el=document.getElementById('rdlive');document.bod
   const L=rdRaw(C.sc).filter(l=>l.said),key=C.sc+'|'+(EN?'en':'he')+'|'+mine.join(',');
   if(!el){el=document.createElement('div');el.id='rdlive';document.body.appendChild(el)}
   el.dir=EN?'ltr':'rtl';el.classList.toggle('min',!!S.rdMin);
-  if(el.dataset.key!==key){el.dataset.key=key;const roles=mine.filter(k=>rdScOf(k)===C.sc),lect=w=>w==='oak'||w==='eyal';
+  if(el.dataset.key!==key){el.dataset.key=key;const roles=mine.filter(k=>rdScIs(k,C.sc)),lect=rdLect;
     el.innerHTML=`<div class="rdlh" onclick="S.rdMin=!S.rdMin;this.parentElement.dataset.cur='';rdCueTick()">${rdFace(roles[0],36)}<div><small>🎭 ${esc(roles.map(rdName).join(' · '))}</small><b class="rdlc"></b></div><button class="rdlm" aria-label="${ll('הקטנה','Minimize')}"></button></div>
-      <div class="rdlb">${L.map(l=>`<p class="rdll${l.r.some(k=>mine.includes(k))?' me':''}${lect(l.w)?' lect':''}" data-k="${esc(l.k)}"><b>${esc(rdName(l.w))}:</b> <span dir="auto">${esc(ll(l.he,l.en))}</span></p>`).join('')}</div>`;el.dataset.cur=''}
+      <div class="rdlb">${L.map(l=>`<p class="rdll${l.r.some(k=>mine.includes(k))?' me':''}${lect(l.w)?' lect':''}" data-k="${esc(l.k)}"><b>${esc(rdLN(l))}:</b> <span dir="auto">${esc(ll(l.he,l.en))}</span></p>`).join('')}</div>`;el.dataset.cur=''}
   // where we are: the line on the screen now, or (on a silent beat) the next one coming
   const ks=L.map(l=>l.k),at=C.said&&ks.includes(C.k)?ks.indexOf(C.k):C.up?.[0]?ks.indexOf(C.up[0].k):-1,mineNow=!!(C.said&&rdHit(C.now,me));
   const n=rdCount(C,me),c=el.querySelector('.rdlc'),t=mineNow?ll('🎤 תורך! להקריא בקול','🎤 Your turn! Read it out loud'):n!=null?rdLeft(n):ll('אין לך עוד שורות בסצנה','No more lines for you in this scene');
@@ -6348,23 +6382,23 @@ function rdLive(C,me,mine){let el=document.getElementById('rdlive');document.bod
   const pos=String(at)+(C.said?'s':'');if(el.dataset.cur!==pos){el.dataset.cur=pos;el.querySelectorAll('.rdll').forEach((p,i)=>{p.classList.toggle('cur',i===at&&C.said);p.classList.toggle('past',i<at)});
     const cur=el.querySelectorAll('.rdll')[Math.max(0,at)],box=el.querySelector('.rdlb');if(cur&&box&&!S.rdMin)box.scrollTo({top:Math.max(0,cur.offsetTop-box.offsetTop-box.clientHeight*.3),behavior:el.dataset.seen?'smooth':'auto'});el.dataset.seen='1'}}
 // the 🎭 button beside the album, and the script page
-function rdFab(){const me=S.me&&person(S.me);S.rdN=rdOn(me)&&!S.intro?.live&&S.setupLoaded?rdMine(me.id).length+crdMine(me.id).length:0;meFab()}
+function rdFab(){const me=S.me&&person(S.me);S.rdN=rdOn(me)&&!S.intro?.live&&S.setupLoaded?rdMine(me.id).length+crdMine(me.id).length+(me.id===subjId()&&mewLate()?1:0):0;meFab()}
 const RD_PART={a:['בספארי','At the Safari'],g:['בספארי','At the Safari'],v:['בספארי','At the Safari'],b:['בקזינו של סלדון','At the Celadon casino'],c:['בקזינו של סלדון','At the Celadon casino'],w:['בקזינו של סלדון','At the Celadon casino'],d:['בהר הירח','At Mt. Moon'],m:['בהר הירח','At Mt. Moon'],x:['בהר הירח','At Mt. Moon']};
 function rdPartOf(l){if(l.sc==='rk-4')return RD_PART[l.k[0]]||null;if(l.sc==='ep-2')return l.k[0]==='w'?['בחלוקת המשקל','The weights']:['בשאלון','The questionnaire'];return null}
 function rdWhen(l,L){const p=rdPartOf(l),g=L.filter(x=>x.said&&String(rdPartOf(x))===String(p)),i=g.indexOf(l),f=i/Math.max(1,g.length-1),
   pos=g.length<3?null:f<.34?['בהתחלה','near the start']:f<.67?['באמצע','in the middle']:['לקראת הסוף','near the end'];
   return [p?ll(...p):'',pos?ll(...pos):''].filter(Boolean).join(' · ')}
 function rdItem(L,l,mine){const prev=L.slice(0,l.b).reverse().find(x=>x.said),k=l.r.find(r=>mine.includes(r));
-  return `<div class="rdit"><p class="rdwhen">${esc(rdWhen(l,L))}</p>${prev?`<p class="rdcue"><small>${ll('לפניך','Before you')}</small> <b>${esc(rdName(prev.w))}:</b> ${esc(ll(prev.he,prev.en))}</p>`:''}
-    <div class="rdmy">${rdFace(k,40)}<p><b>${esc(l.r.length>1?rdName(l.w)+' ('+ll('ביחד','together')+')':rdName(k))}:</b> ${esc(ll(l.he,l.en))}</p></div></div>`}
-function rdScript(L,mine){const out=[],lect=x=>x.w==='oak'||x.w==='eyal';let run=[],part='';
-  const line=x=>`<p class="rdsl${x.r.some(k=>mine.includes(k))?' me':''}"><b>${esc(rdName(x.w))}:</b> ${esc(ll(x.he,x.en))}</p>`;
+  return `<div class="rdit"><p class="rdwhen">${esc(rdWhen(l,L))}</p>${prev?`<p class="rdcue"><small>${ll('לפניך','Before you')}</small> <b>${esc(rdLN(prev))}:</b> ${esc(ll(prev.he,prev.en))}</p>`:''}
+    <div class="rdmy">${rdFace(k,40)}<p><b>${esc(l.r.length>1?rdName(l.w)+' ('+ll('ביחד','together')+')':rdLN(l,k))}:</b> ${esc(ll(l.he,l.en))}</p></div></div>`}
+function rdScript(L,mine){const out=[],lect=x=>rdLect(x.w);let run=[],part='';
+  const line=x=>`<p class="rdsl${x.r.some(k=>mine.includes(k))?' me':''}"><b>${esc(rdLN(x))}:</b> ${esc(ll(x.he,x.en))}</p>`;
   const flush=()=>{if(run.length>=3)out.push(`<p class="rdsl fold">[${esc(rdName(run[0].w))} ${ll('מסביר','explains')} · ${run.length} ${ll('שורות','lines')}]</p>`);else run.forEach(x=>out.push(line(x)));run=[]};
   L.filter(x=>x.said).forEach(x=>{const p=rdPartOf(x),pl=p?ll(...p):'';if(pl&&pl!==part){flush();part=pl;out.push(`<p class="rdpart">${esc(pl)}</p>`)}if(lect(x))run.push(x);else{flush();out.push(line(x))}});flush();
   return `<p class="muted rdhint">${ll('התפקיד שלך כאן גדול, אז הנה כל הסצנה. השורות שלך בצהוב.','Your part here is big, so here is the whole scene. Your lines are in yellow.')}</p><div class="rdscript">${out.join('')}</div>`}
-function rdOpen(){const me=person(S.me);if(!me)return;document.getElementById('rdov')?.remove();const mine=rdMine(me.id);
-  const secs=RD_SCS.map(sc=>{const L=rdRaw(sc),my=L.filter(l=>l.r.some(k=>mine.includes(k)));if(!my.length)return '';const roles=mine.filter(k=>rdScOf(k)===sc),cnt=k=>L.filter(l=>l.r.includes(k)).length;
-    return `<section class="rdsec"><p class="eyebrow" style="margin:0">${ll('קורס','COURSE')} ${RD_SC[sc][0]} · ${esc(ll(...RD_SC[sc][1]))}</p>
+function rdOpen(){const me=person(S.me);if(!me)return;document.getElementById('rdov')?.remove();const mine0=rdMine(me.id),sjOn=me.id===subjId()&&!ROOM.legacy;
+  const secs=rdScs().map(sc=>{const L=rdRaw(sc),mine=mine0.filter(k=>rdScIs(k,sc)).concat(sjOn&&sc==='mw-gate'?['sj']:[]),my=L.filter(l=>l.r.some(k=>mine.includes(k)));if(!my.length)return '';const roles=mine,cnt=k=>L.filter(l=>l.r.includes(k)).length;
+    return `<section class="rdsec"><p class="eyebrow" style="margin:0">${esc(rdHead(sc))}</p>
       <div class="rdroles">${roles.map(k=>`<span>${rdFace(k,44)}<b>${esc(rdName(k))}</b><small>${cnt(k)} ${ll(cnt(k)===1?'שורה':'שורות',cnt(k)===1?'line':'lines')}</small></span>`).join('')}</div>
       ${roles.some(k=>cnt(k)>=3)?rdScript(L,mine):my.map(l=>rdItem(L,l,mine)).join('')}</section>`}).join('');
   const ov=document.createElement('div');ov.id='rdov';ov.dir=EN?'ltr':'rtl';
@@ -6373,9 +6407,9 @@ function rdOpen(){const me=person(S.me);if(!me)return;document.getElementById('r
   ov.onclick=e=>{if(e.target.closest('[data-rdx]'))ov.remove()};document.body.appendChild(ov)}
 // the host's remote: who reads now, next, and the whole list in advance (⚠️ = hasn't joined yet)
 function rdHostHTML(){if(ROOM.legacy||!ROOM.code)return '';const R=rdRoles(),C=S.cast,nm=p=>p?esc(person(p)?.name||'?')+(S.joinedLoaded&&!S.joined?.has(p)?' ⚠️':''):`<i>${ll('אתה','You')}</i>`;
-  const who=x=>x?x.r.map(k=>`${esc(rdName(k))} · <b>${nm(R[k])}</b>`).join(', '):'';
+  const who=x=>x?x.r.map(k=>`${esc(k==='sj'?rdName('sj'):rdLN(x,k))} · <b>${k==='sj'?ll('הנבדק','the subject'):nm(R[k])}</b>`).join(', '):'';
   const live=C?.sc?`<p style="margin:0 0 4px;font-size:18px">🎙️ ${ll('עכשיו','Now')}: ${who(C.now)||'—'}</p><p class="muted" style="margin:0 0 8px;font-size:15px">${ll('הבא','Next')}: ${who(C.next)||'—'}</p>`:'';
-  const list=RD_SCS.map(sc=>`<p class="rdhs">${ll('קורס','Course')} ${RD_SC[sc][0]} · ${esc(ll(...RD_SC[sc][1]))}</p>${RD_ROLES.filter(r=>r[1]===sc).map(([k])=>`<div class="rdhr">${rdFace(k,30)}<span>${esc(rdName(k))}</span>${rdHostSel(R[k],`rdHostSet('${k}',this.value)`)}</div>`).join('')}`).join('');
+  const list=rdPlan().map(s=>`<p class="rdhs">${esc(rdHead(s.sc))}</p>${s.rows.map(r=>`<div class="rdhr">${rdFace(r.k,30)}<span>${esc(rdName(r.k))} <small class="muted">${r.n}</small></span>${r.first?rdHostSel(R[r.k],`rdHostSet('${r.k}',this.value)`):`<span class="rdlx">↑ ${nm(R[r.k])}</span>`}</div>`).join('')}${s.sj?`<div class="rdhr"><span>${esc(subjectName())} <small class="muted">${s.sj}</small></span><span class="rdlx">${ll('קבוע','fixed')}</span></div>`:''}`).join('');
   return `<p class="eyebrow" style="margin:0 0 6px">${ll('🎭 מי מקריא מה','🎭 WHO READS WHAT')}</p>${live}<details ${S.rdHO?'open':''} ontoggle="S.rdHO=this.open"><summary class="muted">${ll('כל התפקידים · להעביר תפקיד','All the roles · move a role')}</summary>${list}${crdHostHTML()}<p class="muted" style="font-size:12px;margin:8px 0 0">${ll('⚠️ = עוד לא נכנס לערב. שינוי כאן עובר מיד לטלפונים. ״אני״ = אתה מקריא.','⚠️ = not in the evening yet. A change here reaches the phones at once. “Me” = you read it.')}</p></details>`}
 // round 117: Eyal moves a role or a world's cards during the evening, to another player or to himself ('' = Eyal)
 function rdHostSel(cur,on){const P=rdPeople(),bad=p=>S.joinedLoaded&&!S.joined?.has(p.id)?' ⚠️':'';
@@ -6386,12 +6420,22 @@ function crdHostSet(w,v){if(!S.db||!S.wown)return;const own={...(S.wown.own||{})
   S.db.doc('stage/worlds').set({own},{merge:true}).then(()=>toast(ll('הועבר','Moved'))).catch(()=>toast(ll('לא נשמר','Not saved')));rdHostFill()}
 function rdHostFill(){const el=$('#rcrd');if(!el)return;const ae=document.activeElement;if(ae&&ae.tagName==='SELECT'&&el.contains(ae))return;const h=rdHostHTML();el.hidden=!h;if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}}
 // the Lab: the roles card in the 🎭 casting tab, for the evening picked there
-function rdLabHTML(C){if(!C.room)return '';if(!C.rd)return `<div class="card"><p class="muted" style="margin:0">טוען את תפקידי ההקראה…</p></div>`;const n=rdLoad(),R=C.rd.roles,P=C.rd.ppl;
+function rdLabHTML(C){if(!C.room)return '';if(!C.rd)return `<div class="card"><p class="muted" style="margin:0">טוען את תפקידי ההקראה…</p></div>`;const R=C.rd.roles,P=C.rd.ppl,plan=rdPlan();
+  const pn=id=>'<bdi>'+(id?esc(P.find(p=>p.id===id)?.name||'?'):'אני (אייל)')+'</bdi>',sjName=pn(C.rd.sj),sh=n=>`${n} ${n===1?'שורה':'שורות'}`;
   const opt=k=>`<option value="">אני (אייל)</option>${P.map(p=>`<option value="${esc(p.id)}" ${R[k]===p.id?'selected':''}>${esc(p.name)}${p.id===C.rd.sj?' (הנבדק)':''}</option>`).join('')}`;
-  const rows=RD_SCS.map(sc=>`<p class="np-h" style="margin:14px 0 6px">קורס ${RD_SC[sc][0]} · ${esc(RD_SC[sc][1][0])}</p>${RD_ROLES.filter(r=>r[1]===sc).map(([k])=>`<div class="rdlr">${rdFace(k,36)}<b>${esc(rdName(k))}</b><small>${n[k]||0} ${n[k]===1?'שורה':'שורות'}</small><select onchange="rdLabSet('${k}',this.value)">${opt(k)}</select></div>`).join('')}`).join('');
-  const sum=P.map(p=>{const ks=RD_KEYS.filter(k=>R[k]===p.id);return `<div><b>${esc(p.name)}</b>: ${ks.map(k=>esc(rdName(k))).join(', ')||'—'} <small class="muted">(${ks.reduce((a,k)=>a+(n[k]||0),0)} שורות)</small></div>`}).join('');
-  return `<div class="card"><h3 style="margin:0 0 4px">🎬 תפקידי ההקראה</h3><p class="muted" style="margin:0 0 10px;font-size:13px">מי מקריא כל דמות מסיפור המסגרת. כל אחד רואה בטלפון, תחת ״🎭 התסריט שלי״, את כל השורות שלו מראש, ובערב עצמו ״תיכף אתה אומר״. ״אני״ = אתה מקריא. השמות מופיעים רק אצלך בשלט, לא על המסך.</p>
-    <button class="btn ghost small" data-rdauto="1">🎲 הצעה חדשה</button>${rows}<p class="np-h" style="margin:14px 0 6px">לפי משתתף</p><div class="cstwl">${sum}</div>${C.rd.saved?`<p class="muted" style="font-size:12px;margin:8px 0 0">✓ נשמר לערב ${esc(C.room)}</p>`:''}</div>`}
+  const secs=plan.map(s=>{const said=s.L.filter(l=>l.said).length;
+    const rows=s.rows.map(r=>`<div class="rdlr">${rdFace(r.k,36)}<b>${esc(rdName(r.k))}</b><small>${sh(r.n)}${r.ch?` (${r.ch} ביחד)`:''}${r.first&&r.tot>r.n?` · ${r.tot} בכל הערב`:''}</small>${r.first?`<select onchange="rdLabSet('${r.k}',this.value)">${opt(r.k)}</select>`:`<span class="rdlx">↑ ${pn(R[r.k])}</span>`}</div>`).join('');
+    const dup={};s.rows.forEach(r=>{if(R[r.k])(dup[R[r.k]]=dup[R[r.k]]||[]).push(rdName(r.k))});
+    const warn=Object.entries(dup).filter(([,a])=>a.length>1).map(([id,a])=>`<p class="rdwarn">⚠️ ${pn(id)} מקריא כאן גם את ${a.map(esc).join(' וגם את ')}</p>`).join('');
+    const sj=s.sj?`<div class="rdlr"><b>הנבדק</b><small>${sh(s.sj)}</small><span class="rdlx">קבוע: ${sjName}</span></div>`:'';
+    const un=s.un.length?`<p class="muted" style="font-size:12px;margin:4px 0 0">לא מלוהקים: ${s.un.map(u=>esc(rdName(u.w))+(u.nr?' (קריין)':' (אתה)')).join(' · ')}</p>`:'';
+    return `<p class="np-h" style="margin:14px 0 6px">${esc(rdHead(s.sc))} <small class="muted">· ${sh(said)} בסצנה</small></p>${rows}${sj}${warn}${un}`}).join('');
+  const sjN=plan.reduce((a,s)=>a+s.sj,0),line=id=>{const ks=RD_KEYS.filter(k=>(R[k]||'')===id&&plan.tot[k]);const n=ks.reduce((a,k)=>a+plan.tot[k],0)+(id&&id===C.rd.sj?sjN:0);
+    return {n,txt:ks.map(k=>`${esc(rdName(k))} ${plan.tot[k]}`).concat(id&&id===C.rd.sj&&sjN?[`השער ${sjN}`]:[]).join(' · ')}};
+  const L=P.map(p=>({p,...line(p.id)})),me=line(''),mx=Math.max(1,...L.map(x=>x.n),me.n);
+  const sum=L.concat(me.n?[{p:null,...me}]:[]).map(x=>`<div><b><bdi>${x.p?esc(x.p.name):'אני (אייל)'}</bdi></b> <span class="rdbar" style="width:${Math.round(x.n/mx*90)}px"></span>${x.n?sh(x.n):'<span class="muted">בלי שורות</span>'} <small class="muted">${x.txt}</small></div>`).join('');
+  return `<div class="card"><h3 style="margin:0 0 4px">🎬 תפקידי ההקראה</h3><p class="muted" style="margin:0 0 10px;font-size:13px">כל מקום בערב שבו משתתף מקריא, לפי הסדר. דמות שחוזרת בכמה סצנות נבחרת פעם אחת, במקום הראשון שבו היא מופיעה, ואותו אדם מקריא אותה בכל הערב. כל אחד רואה בטלפון, תחת ״🎭 התסריט שלי״, את כל השורות שלו מראש, ובערב עצמו ״תיכף אתה אומר״. ״אני״ = אתה מקריא. השמות מופיעים רק אצלך בשלט, לא על המסך.</p>
+    <button class="btn ghost small" data-rdauto="1">🎲 הצעה חדשה</button>${secs}<p class="np-h" style="margin:14px 0 6px">לפי משתתף</p><div class="cstwl">${sum}</div>${C.rd.saved?`<p class="muted" style="font-size:12px;margin:8px 0 0">✓ נשמר לערב ${esc(C.room)}</p>`:''}</div>`}
 async function rdLabLoad(code){const C=S.cs;C.rd=null;if(!code)return;const [st,su,ro]=await Promise.all([rawOnce('state/'+code),rawOnce('setup/'+code),rawOnce('setup/'+code+'~asset-roles')]);
   if(S.cs?.room!==code)return;const pres=String(st?.presenter||'').trim(),all=su?.roster||[],ppl=all.filter(p=>p&&p.id&&!p.remote&&!(pres&&String(p.name||'').trim()===pres)),sj=all.find(p=>p.role==='self')?.id;
   C.rd={ppl,sj,roles:{...Object.fromEntries(RD_KEYS.map(k=>[k,''])),...(ro?.roles||rdAuto(ppl,sj,code))},saved:!!ro};if(!ro)await rdLabSave();else if(S.labTab==='cast')roomsView()}
@@ -8177,7 +8221,7 @@ function crdPub(){const L=crdAll(),it=cur(),pk=e=>e&&{pid:crdPid(e),he:e.he,en:e
 function crdCue(me,C){let el=document.getElementById('rdcue');const cd=C?.card,on=rdOn(me)&&cd;const mine=on?cd.now.find(e=>e.pid===me.id):null,nx=on&&!mine&&cd.next?.pid===me.id?cd.next:null;
   const x=mine||nx,key=x?(mine?'n':'x')+x.sid+x.k:'';if(!x||S.crdHide===key){el?.remove();return}
   const ord=mine&&cd.now.length>1?` (${cd.now.indexOf(mine)===0?ll('ראשון','first'):ll('אחרי '+(person(cd.now[0].pid)?.name||ll('אייל','Eyal')),'after '+(person(cd.now[0].pid)?.name||'Eyal'))})`:'';
-  const h=`<div class="rdnext crd${mine?' mine':''}" onclick="S.crdHide='${key}';document.getElementById('rdcue')?.remove()"><img src="img/ch/${esc(x.id)}.webp" alt="" class="crdph"><div><small>${mine?ll('🎤 תורך! להקריא בקול','🎤 Your turn! Read it out loud')+ord:ll('הקלף הבא שלך','Your next card')} · ${esc(LL(x.n))}</small><p dir="auto">${(mine?cd.now.filter(e=>e.pid===me.id):[x]).map(y=>esc(ll(y.he,y.en))).join('<br>• ')}</p></div></div>`;
+  const h=`<div class="rdnext crd${mine?' mine':''}" onclick="S.crdHide='${key}';document.getElementById('rdcue')?.remove();rdPad()"><img src="img/ch/${esc(x.id)}.webp" alt="" class="crdph"><div><small>${mine?ll('🎤 תורך! להקריא בקול','🎤 Your turn! Read it out loud')+ord:ll('הקלף הבא שלך','Your next card')} · ${esc(LL(x.n))}</small><p dir="auto">${(mine?cd.now.filter(e=>e.pid===me.id):[x]).map(y=>esc(ll(y.he,y.en))).join('<br>• ')}</p></div></div>`;
   if(!el){el=document.createElement('div');el.id='rdcue';document.body.appendChild(el)}if(!el.classList.contains('next')){el.classList.remove('now');el.classList.add('next')}
   el.dir=EN?'ltr':'rtl';if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h;if(mine){try{navigator.vibrate?.([40,60,40])}catch(e){}}}rdPop(el,key)}
 // 🎭 My script: the cards, in order, without the answer (the round, not the type/stat/way)
