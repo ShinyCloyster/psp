@@ -2513,7 +2513,7 @@ body:has(.intronudge) #introfab{display:none}
 .rkdubd.n2 .rkdfm{font-size:27px;font-weight:700;width:100%;box-sizing:border-box;border:2px solid rgba(242,201,76,.35)}
 .rkdlg{display:flex;justify-content:center;gap:22px;font-size:17px;opacity:.92;flex-wrap:wrap}.rkdlg span{display:flex;align-items:center;gap:5px}
 .rkdfm.cz{opacity:.45;font-size:22px!important}.rkdrw.cz .eq{font-size:30px}.rkdrw.cz{animation:rkcz .6s ease-out}@keyframes rkcz{from{background:rgba(242,201,76,.35)}}
-.rkdu .rkK{font-weight:800;border-radius:6px;padding:0 7px;background:linear-gradient(90deg,#9AA5C9,#C6A0FF,#7EDC9A);color:#121528}.rkkn{display:block;font-size:15px;font-weight:400;opacity:.8;margin-top:2px}.rkkn i{font-size:13px}
+.rkdu .rkK{font-weight:800;border-radius:6px;padding:0 7px;background:linear-gradient(90deg,#9AA5C9,#C6A0FF,#7EDC9A);color:#121528}.rkse{display:block;color:#7EDC9A;font-size:17px;margin-top:2px}.rkkn{display:block;font-size:15px;font-weight:400;opacity:.8;margin-top:2px}.rkkn i{font-size:13px}
 .rkdrw{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.05);border-radius:12px;padding:6px 16px;font-size:22px;width:100%;box-sizing:border-box}
 .rkdrw .who{width:300px;font-size:19px;flex:none}.rkdrw .eq{flex:1;font-weight:700;text-align:center}.rkdrw .eq em{font-style:normal;color:#F2C94C;font-size:28px}.rkdrw .vs{flex:none;font-size:20px}
 .rkdubd.n2 .rkdoi{padding:8px 18px;font-size:24px}
@@ -2771,7 +2771,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796578659';
+const BUILDV='1796579286';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -7395,7 +7395,8 @@ function rkDuEnd(win){const D=S.rk?.duel;if(!D||D.ph==='done')return;D.ph='done'
 function rkDuAgain(){const D=S.rk?.duel;if(!D||!D.n)return;const R={...rkDuRes(),eve:rkDuEve()};delete R[D.n];S.rk.res=R;setState({rkd:R});rkDuLeague(R);rkDuStart(D.n,D.b);rkDuPaint()}
 // league: 5 to each member of a winning team per duel; everyone who played is written (0 too), so a replayed duel can take points back
 function rkDuLeague(R){const sc={};[1,2,3].forEach(n=>{const x=R[n];if(!x)return;[...(x.rt||[]),...(x.wt||[])].forEach(id=>sc[id]=sc[id]||0);(x.ids||[]).forEach(id=>sc[id]=(sc[id]||0)+5)});leagueSet('rk',sc)}
-function rkDuTick(){const D=S.rk?.duel;if(!D)return;if(D.ph==='run'){rkDuIn();if(S.rk.duel===D&&D.ph==='run'&&Date.now()>=D.end)rkDuEnd('')}rkDuClock()}
+const rkDuSt=D=>{if(D.n!==2||!D.cz)return 0;if(D.ph!=='run')return D.st??(D.ph==='done'?2:0);const l=(D.end-Date.now())/D.dur;return l>35/45?0:l>20/45?1:2};
+function rkDuTick(){const D=S.rk?.duel;if(!D)return;if(D.ph==='run'&&D.n===2){const st=rkDuSt(D);if(st!==(D.st||0)){D.st=st;sfx('sfx-dex-page-added',.6);rkDuPaint()}}if(D.ph==='run'){rkDuIn();if(S.rk.duel===D&&D.ph==='run'&&Date.now()>=D.end)rkDuEnd('')}rkDuClock()}
 function rkDuClock(){const D=S.rk?.duel,c=$('#rkduc'),bar=$('#rkdub');if(!D||!c)return;const left=D.ph==='run'?Math.max(0,D.end-Date.now()):0,s=Math.ceil(left/1000);
   c.textContent=D.ph==='run'?s:D.ph==='guess'?'!':'';bar.style.width=(D.ph==='run'?left/D.dur*100:0)+'%';c.parentElement.classList.toggle('lo',D.ph==='run'&&s<=5);
   if(D.ph==='run'&&s<=5&&s>0&&D.tk!==s){D.tk=s;sfx('sfx-tink',.3)}}
@@ -7404,7 +7405,7 @@ function rkSbPaint(){const m=$('#lsmap');if(!m)return;const on=(S.sc?.b??0)>=RK_
   if(!e){m.insertAdjacentHTML('beforeend','<div class="rksb" id="rksb" dir="ltr"></div>');e=$('#rksb')}const s=rkDuScore(),h=`<b class="r">🚀 ${s.r}</b><i>:</i><b class="w">${s.w} 🌍</b>`;if(e.innerHTML!==h)e.innerHTML=h}
 function rkDuPaint(){const st=$('#scst');if(!st)return;let el=$('#rkdu');const D=S.rk?.duel;rkSbPaint();if(!D){el?.remove();return}
   if(!el){st.insertAdjacentHTML('beforeend','<div class="rkdu in" id="rkdu"></div>');el=$('#rkdu')}
-  const k=[D.n,D.ph,D.cz,D.by,D.win,D.pick,D.sid,(D.r||[]).join(),(D.w||[]).join(),EN].join('|');if(el.dataset.k!==k){el.dataset.k=k;el.innerHTML=rkDuHTML(D)}rkDuClock()}
+  const k=[D.n,D.ph,D.cz,rkDuSt(D),D.by,D.win,D.pick,D.sid,(D.r||[]).join(),(D.w||[]).join(),EN].join('|');if(el.dataset.k!==k){el.dataset.k=k;el.innerHTML=rkDuHTML(D)}rkDuClock()}
 function rkDuHTML(D){const sc=rkDuScore(),done=D.ph==='done';
   const side=t=>{const ids=t==='r'?D.r:D.w;return `<div class="rkdus ${t}${done&&D.win===t?' win':''}${D.ph==='guess'&&D.by===t?' buzz':''}"><div class="rkdut"><b>${t==='r'?'🚀':'🌍'} ${RK_TN(t)}</b><em>${sc[t]}</em></div><div class="rkduf">${ids.map(id=>{const p=person(id);return p?`<figure>${avHead(p,50)}<figcaption>${esc(p.name)}</figcaption></figure>`:''}).join('')||`<small>${ll('אין משתתפים','nobody')}</small>`}</div></div>`};
   const mid=D.n?`<div class="rkdum"><p>${ll(`דו־קרב ${D.n} מתוך 3`,`DUEL ${D.n} OF 3`)}</p><h2>${ll(...RK_DU[D.n].ti)}</h2><div class="rkduk"><i id="rkdub"></i><span id="rkduc"></span></div></div>`
@@ -7422,14 +7423,16 @@ function rkDuHTML(D){const sc=rkDuScore(),done=D.ph==='done';
     const lab=(he,en)=>ll(he,en);
     // after the second click (D.cz) Lv, S and T are already worked in: ((2·Lv/5+2)·P·A/D/50+2)·S·T = k·P·A/D + c, exactly
     const eq=(lv,p,a,d,st,t)=>{if(!D.cz)return `( (2×${N('L',lv)}÷5+2) × ${N('P',p)} × ${N('A',a)}÷${N('D',d)} ) ÷ 50 + 2 &nbsp;× ${N('S',st)} × ${N('T',t)} = <em>?</em>`;
-      const k=+((2*lv/5+2)/50*st*t).toFixed(2),c=+(2*st*t).toFixed(2);
-      return `<span class="rkK">${k}</span> × ${N('P',p)} × ${N('A',a)} ÷ ${N('D',d)} + <span class="rkK">${c}</span> = <em>?</em><small class="rkkn">${X('L')} ${lv} · ${X('S')} ×${st} · ${X('T')} ×${t} ${ll('כבר בפנים','already in')}</small>`};
+      // round 155e: as the clock runs P goes in (35 s left), then D (20 s left): one number times A, plus c
+      const k=(2*lv/5+2)/50*st*t,c=+(2*st*t).toFixed(2),g=rkDuSt(D),K=g===0?+k.toFixed(2):g===1?Math.round(k*p):+(k*p/d).toFixed(2);
+      const f=g===0?`× ${N('P',p)} × ${N('A',a)} ÷ ${N('D',d)}`:g===1?`× ${N('A',a)} ÷ ${N('D',d)}`:`× ${N('A',a)}`;
+      return `<span class="rkK">${K}</span> ${f} + <span class="rkK">${c}</span> = <em>?</em><small class="rkkn">${X('L')} ${lv} · ${X('S')} ×${st} · ${X('T')} ×${t}${g>0?` · ${X('P')} ${p}`:''}${g>1?` · ${X('D')} ${d}`:''} ${ll('כבר בפנים','already in')}</small>`};
     body=`<div class="rkd2">${card(ll('PYROAR · פיירור','PYROAR'),'rk-pyroar.png',1,ll('אוברהיט','Overheat'),V('L',lab('רמה','Level'),50)+V('A',lab('התקפה','Attack'),177)+V('D',lab('הגנה','Defence'),92)+V('H',lab('חיים','HP'),161))}
       <div class="rkdvs">VS</div>${card(ll('OBSTAGOON · אובסטגון','OBSTAGOON'),'rk-obstagoon.png',0,ll('קלוז קומבט','Close Combat'),V('L',lab('רמה','Level'),55)+V('A',lab('התקפה','Attack'),170)+V('D',lab('הגנה','Defence'),111)+V('H',lab('חיים','HP'),184))}</div>
       <div class="rkdfm${D.cz?' cz':''}" dir="ltr"><bdi>${ll('נזק','Damage')}</bdi> = ( (2×${X('L')}÷5+2) × ${X('P')} × ${X('A')}÷${X('D')} ) ÷ 50 + 2 &nbsp;× ${X('S')} × ${X('T')}</div>
-      <div class="rkdlg">${[['A',['התקפה של התוקף','the attacker’s Attack']],['D',['הגנה של המותקף','the defender’s Defence']],['P',['כוח המהלך','the move’s power']],['S',['×1.5 אם המהלך מהסוג של התוקף','×1.5 if the move is the attacker’s own type']],['T',['×2 אם הסוג חזק נגד המותקף','×2 if the type is strong against the defender']]].filter(([c])=>!D.cz||'ADP'.includes(c)).map(([c,t])=>`<span>${X(c)}${ll(...t)}</span>`).join('')}</div>
+      <div class="rkdlg">${[['A',['התקפה של התוקף','the attacker’s Attack']],['D',['הגנה של המותקף','the defender’s Defence']],['P',['כוח המהלך','the move’s power']],['S',['×1.5 אם המהלך מהסוג של התוקף','×1.5 if the move is the attacker’s own type']],['T',['×2 אם הסוג חזק נגד המותקף','×2 if the type is strong against the defender']]].filter(([c])=>!D.cz||['ADP','AD','A'][rkDuSt(D)].includes(c)).map(([c,t])=>`<span>${X(c)}${ll(...t)}</span>`).join('')}</div>
       <div class="rkdrw${D.cz?' cz':''}"><span class="who">🔥 ${ll('פיירור → אוברהיט','Pyroar → Overheat')}</span><span class="eq" dir="ltr">${eq(50,130,177,111,1.5,1)}</span><span class="vs">${ll('מול','vs')} ${X('H')} <b>184</b></span></div>
-      <div class="rkdrw${D.cz?' cz':''}"><span class="who">👊 ${ll('אובסטגון → קלוז קומבט','Obstagoon → Close Combat')}</span><span class="eq" dir="ltr">${eq(55,120,170,92,1,2)}</span><span class="vs">${ll('מול','vs')} ${X('H')} <b>161</b></span></div>
+      <div class="rkdrw${D.cz?' cz':''}"><span class="who">👊 ${ll('אובסטגון → קלוז קומבט','Obstagoon → Close Combat')}${D.cz?`<b class="rkse">⚡ ${ll('סופר־אפקטיבי!','Super effective!')}</b>`:''}</span><span class="eq" dir="ltr">${eq(55,120,170,92,1,2)}</span><span class="vs">${ll('מול','vs')} ${X('H')} <b>161</b></span></div>
       <div class="rkdo n3">${rkDuOpts(D)}</div>`;
     ft=D.ph==='pre'?ll('״הבא״: מציבים את הרמה, S ו־T, והשעון מתחיל','Next: Lv, S and T go in, and the clock starts'):D.ph==='run'?ll('הלחיצה הראשונה, של כל קבוצה שהיא, קובעת!','The first press, from either team, decides!'):''}
   else{body=`<div class="rkdo n4">${rkDuOpts(D)}</div>`;ft=D.ph==='run'?ll('הלחיצה הראשונה, של כל קבוצה שהיא, קובעת!','The first press, from either team, decides!'):''}
