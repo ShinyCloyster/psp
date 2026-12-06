@@ -1806,7 +1806,7 @@ body:has(.intronudge) #introfab{display:none}
 .rknps{position:absolute;inset-inline-end:16px;bottom:22px;font:900 34px 'Rubik',Arial,sans-serif;font-style:normal;color:#E5484D;border:5px solid #E5484D;border-radius:10px;padding:2px 14px;transform:rotate(-14deg) scale(2.2);opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
 .rknp.old .rknps{opacity:.9;transform:rotate(-14deg) scale(1)}.rknp.old .rknpd{text-decoration:line-through;text-decoration-color:#E5484D;text-decoration-thickness:3px}
 .mna[data-k="clefw"] .lsbub{top:-56px}.mna[data-k="clefw"] .mntag{top:-50px}
-.rkbush{position:absolute;image-rendering:pixelated;pointer-events:none;transform-origin:50% 100%;background:url(img/rk-bush.png) 0 0/100% 100% no-repeat}
+.rkbush{position:absolute;image-rendering:pixelated;pointer-events:none;transform-origin:50% 100%;background:url(img/rk-tree1.png) 0 0/100% 100% no-repeat}  /* round 155: one tree, the three peek out on both sides */
 /* round 144: the trees stand above the lens tint (.rktint, z 36) because the girls hide behind them, so they carry their own tint, cut to their shape */
 .rkbtint{position:absolute;inset:0;opacity:0;mix-blend-mode:color;-webkit-mask:url(img/rk-bush.png) 0 0/100% 100% no-repeat;mask:url(img/rk-bush.png) 0 0/100% 100% no-repeat;transition:opacity .7s}
 .rkmap.tg .rkbtint{opacity:.3;background:#4FBF3A}.rkmap.tb .rkbtint{opacity:.3;background:#3D7BF0}.rkmap.tp .rkbtint{opacity:.3;background:#FF4F93}.rkmap.full .rkbtint,.rkmap.rksep .rkbtint{opacity:0!important}
@@ -2506,6 +2506,15 @@ body:has(.intronudge) #introfab{display:none}
 .rdgo{width:100%;font-size:30px;font-weight:800;padding:18px;border-radius:16px;border:0;color:#fff;cursor:pointer}.rdgo.r{background:#C9354A}.rdgo.w{background:#3E7BD6}
 .rdopts{display:flex;flex-direction:column;gap:10px}
 .rdo{display:flex;align-items:center;gap:10px;text-align:start;font-size:19px;padding:14px;border-radius:14px;border:3px solid #3E7BD6;background:#fff;color:#1d2240;cursor:pointer}.rdo.r{border-color:#C9354A}.rdo i{font-style:normal;font-weight:800;color:#F2A100}
+.rkdu .rkvs{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}.rkv{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.25);border-radius:9px;padding:3px 9px;font-size:17px}.rkv b{font-size:21px}
+.rkdu .rkL,.rkdu .rkP,.rkdu .rkA,.rkdu .rkD,.rkdu .rkS,.rkdu .rkT,.rkdu .rkH{font-style:normal;font-weight:800;border-radius:6px;padding:0 7px;color:#121528}
+.rkdu .rkL{background:#9AA5C9}.rkdu .rkP{background:#F2C94C}.rkdu .rkA{background:#FF8A7A}.rkdu .rkD{background:#7FB8FF}.rkdu .rkS{background:#C6A0FF}.rkdu .rkT{background:#7EDC9A}.rkdu .rkH{background:#FF5C7A}
+.rkdubd.n2{gap:9px}.rkdubd.n2 .rkdc>img{width:96px;height:96px}.rkdubd.n2 .rkdc b{font-size:23px}
+.rkdubd.n2 .rkdfm{font-size:27px;font-weight:700;width:100%;box-sizing:border-box;border:2px solid rgba(242,201,76,.35)}
+.rkdlg{display:flex;justify-content:center;gap:22px;font-size:17px;opacity:.92;flex-wrap:wrap}.rkdlg span{display:flex;align-items:center;gap:5px}
+.rkdrw{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.05);border-radius:12px;padding:6px 16px;font-size:22px;width:100%;box-sizing:border-box}
+.rkdrw .who{width:300px;font-size:19px;flex:none}.rkdrw .eq{flex:1;font-weight:700;text-align:center}.rkdrw .eq em{font-style:normal;color:#F2C94C;font-size:28px}.rkdrw .vs{flex:none;font-size:20px}
+.rkdubd.n2 .rkdoi{padding:8px 18px;font-size:24px}
 </style>
 
 <div class="wrap" id="app"><div class="col"><p class="eyebrow">PSP · LOADING</p><h1>טוען…</h1></div></div>
@@ -2760,7 +2769,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796575253';
+const BUILDV='1796577674';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -7023,7 +7032,7 @@ const RK_SF={jes:[226,432],jam:[246,458],meo:[212,462],cam:[300,305,560,499],bal
 const RK_GC={jes:[34,178],jam:[62,178],meo:[48,202],cam:[0,0,288,240]};
 // Mt. Moon: Team Rocket hide behind the tree; Dragonite and Clefairy as in s-moon; Elsa, Katniss and Beyoncé come out of the cave (fem0)
 // and stand in a row (fem), the one speaking a step forward
-const RK_MN={jes:[22,12],jam:[22,13],meo:[23,12],fr0:{mon:[15,15],rac:[16,15],pho:[17,15]},fem:{elsa:[18,15],kat:[20,14],bey:[20,16]},bush:[322,311,80,76],cam:[290,128,746,403]};
+const RK_MN={jes:[22,12],jam:[22,13],meo:[23,12],fr0:{mon:[15.05,15],rac:[16,15],pho:[16.95,15]},fem:{elsa:[18,15],kat:[20,14],bey:[20,16]},bush:[342,311,43,76],cam:[290,128,746,403]};
 const rkFeet=(w,t)=>w==='gym'||w==='moon'?mnFeet(w,t):t;
 function rkActorHTML(k,name){const s=mnSpr(k),f=(MN_GRID[S.mn.world]?.ts||22)/22;return `<div class="lsp mna" data-k="${k}"${/^p:/.test(k)?` data-p="${k.slice(2)}"`:''} style="display:none">${name?`<b>${esc(name)}</b>`:''}<i class="lks" style="${s.st};left:${-s.w/2}px;top:${-s.h+3}px;transform:scale(${(s.s*f).toFixed(3)});transform-origin:50% ${s.h-3}px"></i></div>`}
 const rkGi=(r,cls)=>`<img class="rkgi ${cls||''}" src="img/rk-gl-${RK_GK[r]}.png" alt="">`;
@@ -7078,8 +7087,8 @@ function rkBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),bar=scSec(cf.bar)?.que
   // the damage formula, the game's own, both trained alike (all in the attacking stat, nothing in defence). Round 155: Obstagoon is Lv55 so
   // the calculation has ONE answer (duel 2): Overheat 130, Sp. Atk 177 / Sp. Def 111, STAB -> 119-139 < 184: Obstagoon survives;
   // Close Combat 120, Lv55, Atk 170 / Def 92, ×2 -> 184-216 >= 161: KO on every roll
-  const fx=[[['((2×50÷5+2) × 130 × 177÷111) ÷ 50 + 2',ll('אוברהיט · כוח · התקפה÷הגנה','Overheat · power · atk÷def')],['× 1.5',ll('STAB · סוג זהה','STAB')],['× 0.85–1',ll('מזל','random')],['= 119–139',ll('נזק','damage')],['< 184 HP',ll('שורד!','survives!')]],
-    [['((2×55÷5+2) × 120 × 170÷92) ÷ 50 + 2',ll('קלוז קומבט · כוח · התקפה÷הגנה','Close Combat · power · atk÷def')],['× 2','<img src="img/ic-fighting.webp" alt=""> → <img src="img/ic-normal.webp" alt="">'],['× 0.85–1',ll('מזל','random')],['= 184–216',ll('נזק','damage')],['≥ 161 HP',ll('נוקאאוט · תמיד','KO · every roll')]]];
+  const fx=[[['((2×50÷5+2) × 130 × 177÷111) ÷ 50 + 2',ll('אוברהיט · כוח · התקפה÷הגנה','Overheat · power · atk÷def')],['× 1.5',ll('STAB · סוג זהה','STAB')],['= 139',ll('נזק','damage')],['< 184 HP',ll('שורד!','survives!')]],
+    [['((2×55÷5+2) × 120 × 170÷92) ÷ 50 + 2',ll('קלוז קומבט · כוח · התקפה÷הגנה','Close Combat · power · atk÷def')],['× 2','<img src="img/ic-fighting.webp" alt=""> → <img src="img/ic-normal.webp" alt="">'],['= 216',ll('נזק','damage')],['≥ 161 HP',ll('נוקאאוט!','KO!')]]];
   const slot=`<div class="rkslot" id="rkslot"><img class="rkcab" src="img/rk-slot.webp" alt="">${bt}<div class="rkfx" id="rkfx" dir="ltr">${fx.map(r=>`<div class="rkfr">${r.map(([t,s],i)=>`<span style="--i:${i}"><b>${t}</b><small>${s}</small></span>`).join('')}</div>`).join('')}</div></div>`;
   cv.innerHTML=`<div class="st scst lsst mnst rkst" id="scst" dir="${EN?'ltr':'rtl'}">
     <div class="lsmap mnmap rkmap" id="lsmap" style="left:${ml}px;top:44px;width:${MN_BW}px;height:${MN_BH}px"><div id="mnw"></div><div class="rkcall" id="rkcall"><img src="img/tr-giovanni.webp" alt=""><b>📞 ${ll('הבוס','THE BOSS')}</b></div>${slot}<div class="rkmagbig" id="rkmagbig"><div class="rkmag"><img src="img/rk-mag.webp" alt=""><b class="rkmy">2013</b><b class="rkmd">${ll('הסוג החזק ביותר: דרקון!','STRONGEST TYPE: DRAGON!')}</b><span class="rkmj">Grunts Wanted! No Experience, No Salary</span><i class="rknps">${ll('לא מעודכן','OUT OF DATE')}</i></div></div><i class="rkfull" id="rkfull"></i><i class="rkdark" id="rkdark"></i><img class="rkR" id="rkR" src="img/rk-r.png" alt=""><i class="rktint" id="rktint"></i><i class="rklens" id="rklens"></i><div class="lsname" id="mnname"></div><i class="mnblink" id="mnblink"></i><i class="mnflash" id="mnflash"></i></div>
@@ -7160,8 +7169,8 @@ function rkStage(b,into,run){const key=rkKey(b),sec=key[0],K=RK_K,w=S.mn.world,l
     else fl.className='rkfloat';
     // Team Rocket in the gym: they walk in from the door one by one (a5-a7), together (b5); on d4 they just pop up once Oak cuts the music; the grab sends them off
     const tr={jessie:[[K.a5,K.a8],[K.b5,K.b6],[K.d4,K.d5]],james:[[K.a6,K.a8],[K.b5,K.b6],[K.d4,K.d5]],meowth:[[K.a7,K.a8],[K.b5,K.b6],[K.d4,K.d5]]},pos={jessie:G.jes,james:G.jam,meowth:G.meo,umb:[9,11]};
-    // round 155 (Eyal): Durkheim (a1) and Marx (a2) walk in from the door as Oak presents them, and stay in the hall for the rest of the course
-    [['durk',K.a1,[3,10],'r'],['marx',K.a2,[9,10],'l']].forEach(([k,a,at,f])=>{if(b<a){mnPut(k,null);return}if(into===b&&b===a){mnPut(k,null);setTimeout(()=>{if(live())mnGo(k,G.door,at,f,140)},300);return}mnAt(k,at,b>=K.e4?'d':f)});
+    // round 155 (Eyal): Durkheim (a1) and Marx (a2) walk in from the door as Oak presents them, and stay while 'the fathers of sociology' (section a) lasts
+    [['durk',K.a1,[3,10],'r'],['marx',K.a2,[9,10],'l']].forEach(([k,a,at,f])=>{if(b<a||sec!=='a'){mnPut(k,null);return}if(into===b&&b===a){mnPut(k,null);setTimeout(()=>{if(live())mnGo(k,G.door,at,f,140)},300);return}mnAt(k,at,b>=K.e4?'d':f)});
     if(umbOn(b))tr.umb=[[-1,-1],[K.b5,K.b6],[K.d4,K.d5]];  // round 155: Umbreon walks in after the trio (the first range is a dummy so the round index lines up)
     Object.entries(tr).forEach(([k,R],ki)=>{const inR=R.some(([a,z],ri)=>b>=a&&b<=z&&!(b===z&&into!==b&&M.grabbed?.[ri])),arr=R.some(([a])=>a===b&&into===b);if(!inR){mnPut(k,null);return}const face=k==='jessie'?'r':'l';
       if(!arr){mnAt(k,pos[k],face);return}
@@ -7213,18 +7222,18 @@ function rkCorner(b,into,run){const K=RK_K,live=()=>S.sc?.run===run,sl=$('#rkslo
   $('#rkhsg').textContent=ll('גריפינדור','Gryffindor');$('#rkhsp').textContent=ll('הפלפאף','Hufflepuff');
   bt.classList.toggle('hg',b>=K.c3);bt.classList.toggle('hp2',b>=K.c4);bt.classList.toggle('hat1',b===K.c3);bt.classList.toggle('hat2',b===K.c4);
   if(into===K.c3||into===K.c4)setTimeout(()=>{if(live())sfx('sfx-shooting-star',.4)},200);
-  // HP: Pyroar 161 (top), Obstagoon 184 (bottom, Lv55); Overheat leaves Obstagoon on 54, Close Combat knocks Pyroar out
+  // HP: Pyroar 161 (top), Obstagoon 184 (bottom, Lv55); Overheat (139, no random factor) leaves Obstagoon on 45, Close Combat knocks Pyroar out
   if(into===K.cr2)setTimeout(()=>{if(live())rkCoins(run)},300);
-  const hpP=$('#rkhpg'),nP=$('#rkhpn'),hpO=$('#rkhpo'),nO=$('#rkhpm'),hit1=b>K.c6||(b===K.c6&&into!==b),ko=b>K.c7||(b===K.c7&&into!==b),O1=54;
+  const hpP=$('#rkhpg'),nP=$('#rkhpn'),hpO=$('#rkhpo'),nO=$('#rkhpm'),hit1=b>K.c6||(b===K.c6&&into!==b),ko=b>K.c7||(b===K.c7&&into!==b),O1=45;
   const bar=(el,n,v,max)=>{el.style.transition='none';el.style.width=(v/max*100)+'%';el.classList.toggle('lo',v/max<.25);n.textContent=v+'/'+max};
   bar(hpP,nP,ko?0:161,161);bar(hpO,nO,hit1?O1:184,184);bt.classList.toggle('ko',ko);bt.classList.remove('fire','punch');
   const drain=(el,n,from,to,max,ms)=>{el.style.transition=`width ${ms}ms linear`;el.style.width=(to/max*100)+'%';let v=from;const st=Math.max(1,Math.ceil((from-to)/(ms/80)));const t=setInterval(()=>{v=Math.max(to,v-st);n.textContent=v+'/'+max;el.classList.toggle('lo',v/max<.25);if(v<=to||!live())clearInterval(t)},80)};
   const rows=$('#rkfx').querySelectorAll('.rkfr');$('#rkfx').classList.toggle('on',b===K.c6||b===K.c7);
   rows.forEach((r,i)=>{r.classList.remove('go');r.classList.toggle('on',(i===0&&(b===K.c6||b===K.c7))||(i===1&&b===K.c7));r.classList.toggle('dim',i===0&&b===K.c7)});
   const build=(r,n)=>{void r.offsetWidth;r.classList.add('go');for(let i=0;i<n;i++)setTimeout(()=>{if(live())sfx('sfx-tink',.25)},450+i*600)};
-  if(into===K.c6){build(rows[0],5);setTimeout(()=>{if(!live())return;bt.classList.add('fire');cmtCry(668,.5);sfx('sfx-denied',.35)},200);
+  if(into===K.c6){build(rows[0],4);setTimeout(()=>{if(!live())return;bt.classList.add('fire');cmtCry(668,.5);sfx('sfx-denied',.35)},200);
     setTimeout(()=>{if(live())drain(hpO,nO,184,O1,184,1100)},3500)}
-  if(into===K.c7){build(rows[1],5);setTimeout(()=>{if(!live())return;bt.classList.add('punch');cmtCry(862,.5);sfx('sfx-bump',.5)},200);
+  if(into===K.c7){build(rows[1],4);setTimeout(()=>{if(!live())return;bt.classList.add('punch');cmtCry(862,.5);sfx('sfx-bump',.5)},200);
     setTimeout(()=>{if(!live())return;drain(hpP,nP,161,0,161,1000);setTimeout(()=>{if(!live())return;bt.classList.add('ko');sfx('sfx-faint-fall',.5);cmtCry(668,.4)},1100)},4300)}}
 // the purple scene: Mt. Moon (the Clefairy dance, Dragonite, the FAIRY tag, Jacinthe, the Moonblast)
 function rkMoon(b,into,run){const K=RK_K,P=MN_P.moon,live=()=>S.sc?.run===run,G=mnFeet('moon',P.dra),Cf=mnFeet('moon',P.clf),O=mnFeet('moon',RK_MN.jes);
@@ -7257,7 +7266,7 @@ function rkMoon(b,into,run){const K=RK_K,P=MN_P.moon,live=()=>S.sc?.run===run,G=
   ['mon','rac','pho'].forEach((f,i)=>{const pk='cp'+f,ck=CS[f];mnSay(pk,'');
     // round 155: m8 = the idea ('!'), then duel 3 (mq), then m8b = the costume change
     // round 155 (Eyal): on m0 the three walk in from the west and slip behind the trees, so the room sees who is hiding there
-    if(b<K.m8b){mnPut(ck,null);if(into===K.m0){const pth=mnPath('moon',[H[f][0]-6,H[f][1]-3],H[f]);if(pth.length>1){mnPut(pk,pth[0],'r',0);
+    if(b<K.m8b){mnPut(ck,null);if(into===K.m0){const pth=mnPath('moon',[Math.round(H[f][0])-6,H[f][1]-3],[Math.round(H[f][0]),H[f][1]]);if(pth.length>1){mnPut(pk,pth[0],'r',0);
         setTimeout(()=>{if(live())mnWalk(pk,pth,'r',55,()=>{if(live())mnAt(pk,H[f],'r')})},600+i*450)}else mnAt(pk,H[f],'r')}
       else mnAt(pk,H[f],'r');
       if(into===K.m8)setTimeout(()=>{if(!live())return;mnSay(pk,'!','bang');if(!i)sfx('sfx-excl',.5)},300+i*120);else if(b>=K.m8)mnSay(pk,'!','bang');return}
@@ -7401,10 +7410,19 @@ function rkDuHTML(D){const sc=rkDuScore(),done=D.ph==='done';
     ft=`🏆 ${ll('כל דו־קרב: 5 פוקהבולים לכל חבר בקבוצה המנצחת','Each duel: 5 Poké Balls to every member of the winning team')}<br><span>🚀 ${ll('אם צוות רוקט ינצחו, המזימה שלהם תצליח!','If Team Rocket win, their scheme succeeds!')}</span>`}
   else if(D.n===1){body=`<div class="rkdfi"><img src="img/rk-dfa.webp" alt="">${done?`<i class="rkdfc" style="left:${RK_DF[0]*100}%;top:${RK_DF[1]*100}%;width:${RK_DF[2]*100}%"></i>`:''}</div>`;
     ft=D.ph==='run'?ll('בטלפון: אותה תמונה, חסר בה איבי אחד. מי שמוצא לוחץ ״מצאתי!״','On your phone: the same picture with one Eevee missing. Found it? Press “Found it!”'):D.ph==='guess'?`🚨 ${ll(`${RK_TN(D.by)} לחצו ראשונים! איפה האיבי החסר?`,`${RK_TN(D.by)} pressed first! Where is the missing Eevee?`)}`:''}
-  else if(D.n===2){const card=(nm,img,lv,ty,st,mv,mty,pw,kind)=>`<div class="rkdc"><img src="img/${img}" alt=""><div><b>${nm}</b><small>Lv${lv} · ${ty.map(t=>`<img src="img/ic-${t}.webp" alt="">`).join('')}</small><ul>${st.map(([k,v])=>`<li><span>${k}</span><b>${v}</b></li>`).join('')}</ul><p><img src="img/ic-${mty}.webp" alt="">${mv} · ${pw} · ${kind}</p></div></div>`;
-    body=`<div class="rkd2" dir="ltr">${card('PYROAR','rk-pyroar.png',50,['fire','normal'],[['HP',161],['Sp. Atk',177],['Def',92]],'Overheat','fire',130,ll('מיוחד','special'))}<div class="rkdvs">VS</div>${card('OBSTAGOON','rk-obstagoon.png',55,['dark','normal'],[['HP',184],['Atk',170],['Sp. Def',111]],'Close Combat','fighting',120,ll('פיזי','physical'))}</div>
-      <div class="rkdfm" dir="ltr"><b><bdi>${ll('נזק','Damage')}</bdi> = ((2×Lv÷5+2) × <bdi>${ll('כוח','Power')}</bdi> × A÷D) ÷ 50 + 2</b><span>× STAB 1.5 · × <bdi>${ll('סוג','type')}</bdi> · × <bdi>${ll('מזל','random')}</bdi> <bdi>0.85–1</bdi></span></div>
-      <div class="rkdfr" dir="${EN?'ltr':'rtl'}"><span>⚡ ${ll('פיירור מהיר יותר ותוקף ראשון','Pyroar is faster and attacks first')}</span><span>STAB: ${ll('מהלך מהסוג של התוקף','a move of the attacker’s own type')}</span><span dir="ltr"><img src="img/ic-fighting.webp" alt="">→<img src="img/ic-normal.webp" alt=""> ×2 · <img src="img/ic-fire.webp" alt="">→<img src="img/ic-dark.webp" alt=""><img src="img/ic-normal.webp" alt=""> ×1</span></div>
+  else if(D.n===2){
+    // round 155 (Eyal, the approved mockup): every number carries the letter it plays in the formula (Lv, P, A, D, S, T), no random factor,
+    // and both attacks are written out with the numbers in place and "= ?" next to the HP they have to beat
+    const V=(c,lab,v)=>`<span class="rkv"><i class="rk${c}">${c==='H'?'HP':c==='L'?'Lv':c}</i>${lab}<b>${v}</b></span>`,X=c=>`<i class="rk${c}">${c==='L'?'Lv':c==='H'?'HP':c}</i>`,N=(c,v)=>`<i class="rk${c}">${v}</i>`;
+    const card=(nm,img,first,mv,vals)=>`<div class="rkdc"><img src="img/${img}" alt=""><div><b>${nm}</b><small>${first?ll('תוקף ראשון (מהיר יותר)','attacks first (faster)'):ll('תוקף שני','attacks second')} · ${ll('מהלך','move')}: ${mv}</small><div class="rkvs">${vals}</div></div></div>`;
+    const lab=(he,en)=>ll(he,en);
+    const eq=(lv,p,a,d,st,t)=>`( (2×${N('L',lv)}÷5+2) × ${N('P',p)} × ${N('A',a)}÷${N('D',d)} ) ÷ 50 + 2 &nbsp;× ${N('S',st)} × ${N('T',t)} = <em>?</em>`;
+    body=`<div class="rkd2">${card(ll('PYROAR · פיירור','PYROAR'),'rk-pyroar.png',1,ll('אוברהיט','Overheat'),V('L',lab('רמה','Level'),50)+V('A',lab('התקפה','Attack'),177)+V('D',lab('הגנה','Defence'),92)+V('H',lab('חיים','HP'),161))}
+      <div class="rkdvs">VS</div>${card(ll('OBSTAGOON · אובסטגון','OBSTAGOON'),'rk-obstagoon.png',0,ll('קלוז קומבט','Close Combat'),V('L',lab('רמה','Level'),55)+V('A',lab('התקפה','Attack'),170)+V('D',lab('הגנה','Defence'),111)+V('H',lab('חיים','HP'),184))}</div>
+      <div class="rkdfm" dir="ltr"><bdi>${ll('נזק','Damage')}</bdi> = ( (2×${X('L')}÷5+2) × ${X('P')} × ${X('A')}÷${X('D')} ) ÷ 50 + 2 &nbsp;× ${X('S')} × ${X('T')}</div>
+      <div class="rkdlg">${[['A',['התקפה של התוקף','the attacker’s Attack']],['D',['הגנה של המותקף','the defender’s Defence']],['P',['כוח המהלך','the move’s power']],['S',['×1.5 אם המהלך מהסוג של התוקף','×1.5 if the move is the attacker’s own type']],['T',['×2 אם הסוג חזק נגד המותקף','×2 if the type is strong against the defender']]].map(([c,t])=>`<span>${X(c)}${ll(...t)}</span>`).join('')}</div>
+      <div class="rkdrw"><span class="who">🔥 ${ll('פיירור → אוברהיט','Pyroar → Overheat')}</span><span class="eq" dir="ltr">${eq(50,130,177,111,1.5,1)}</span><span class="vs">${ll('מול','vs')} ${X('H')} <b>184</b></span></div>
+      <div class="rkdrw"><span class="who">👊 ${ll('אובסטגון → קלוז קומבט','Obstagoon → Close Combat')}</span><span class="eq" dir="ltr">${eq(55,120,170,92,1,2)}</span><span class="vs">${ll('מול','vs')} ${X('H')} <b>161</b></span></div>
       <div class="rkdo n3">${rkDuOpts(D)}</div>`;
     ft=D.ph==='run'?ll('הלחיצה הראשונה, של כל קבוצה שהיא, קובעת!','The first press, from either team, decides!'):''}
   else{body=`<div class="rkdo n4">${rkDuOpts(D)}</div>`;ft=D.ph==='run'?ll('הלחיצה הראשונה, של כל קבוצה שהיא, קובעת!','The first press, from either team, decides!'):''}
