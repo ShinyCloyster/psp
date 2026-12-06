@@ -2092,6 +2092,7 @@ body:has(.intronudge) #introfab{display:none}
 .scname{position:absolute;top:-30px;inset-inline-start:30px;background:#E5484D;color:#fff;font:400 28px/1 var(--display);padding:9px 20px 7px;border-radius:12px;box-shadow:0 4px 0 rgba(0,0,0,.3)}
 [dir=ltr] .scname{font:400 18px/1 var(--pixel);padding:11px 18px}
 .sctx{flex:1;margin:0;font:500 44px/1.38 'Rubik',Arial,sans-serif;color:#161A2E;text-align:start;min-height:2.76em;display:flex;align-items:center}
+.sctx.done:empty::after,.sctx.done.noar::after{content:none}
 .sctx.done::after{content:'▼';font-size:26px;color:#E5484D;margin-inline-start:14px;align-self:flex-end;animation:svblink .8s steps(2) infinite}
 .scmini{flex:none;position:relative;overflow:hidden;border:4px solid #2A2E45;border-radius:10px;transition:opacity .5s,transform .5s}
 .scmini.off{opacity:0;transform:scale(.6);width:0!important;border-width:0;margin-inline-start:-26px}
@@ -2778,7 +2779,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796580290';
+const BUILDV='1796595948';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -5955,11 +5956,27 @@ function scFlyTile(t,run){const C=S.sc,vis=$('#scvis');$('#scbar0').style.displa
   t.style.transformOrigin=`${ox}px ${oy}px`;t.classList.add('scflying');void t.offsetWidth;t.style.transform=`translate(${tx}px,${ty}px) scale(${dr.width/ir.width})`;
   setTimeout(()=>{if(C.run!==run)return;[t,...($('#sctiles')?.querySelectorAll('.sctile')||[])].forEach(x=>{x.style.display='none';x.classList.remove('scflying');x.style.transform=''});
     $('#scbar0').style.display='none';$('#scbar1').style.display='';sfx('sfx-dex-page-added');if(vis){vis.style.display='';vis.classList.add('in')}if(SC[C.id].music)music(SC[C.id].music,{loop:false,vol:.3})},850)}
-function scType(t,anim){t=prTx(t);if(isScreen())setTimeout(()=>{try{cpCastPub()}catch(e){}},0);const el=$('#sctx'),C=S.sc;clearInterval(S.scT);el.classList.remove('done');if(!anim){el.textContent=t;el.classList.add('done');$('#scst')?.classList.remove('talk');return}
-  C.typing=1;let i=0;el.textContent='';sfx('sfx-a',.25);$('#scst')?.classList.add('talk');S.scT=setInterval(()=>{if(!el.isConnected){clearInterval(S.scT);return}i+=2;el.textContent=t.slice(0,i);if(i>=t.length){clearInterval(S.scT);el.classList.add('done');C.typing=0;$('#scst')?.classList.remove('talk')}},30)}
+// round 156 (Eyal): the ▼ shows only when the next line really waits for a click. Hidden on a line that moves on by itself (a timer, the narrator,
+// an attack), while the phones are still answering, and while the beat's animation is still playing (a click there only finishes it).
+// An empty box never shows it (CSS :empty). Checked every 200 ms on the screen, so it appears the moment its wait is over.
+function scNoArrow(){const C=S.sc,id=C?.id;if(!C||cur()?.id!==id||!SC[id])return false;if(C.fly)return true;
+  const B=scBeats(id),b=C.b,k=B[b]?.st,cf=SC[id];if(!B[b])return false;
+  {const e=nrOf(id,k);if(e&&e[2]==='next'&&!nrMuted()&&((NRS.a&&NRS.k===k)||NRS.nx===k))return true}   // only while the narrator really plays it
+  if((cf.ex||cf.bs)&&b<B.length-1)return true;                       // Bill's pull, Mew in the gym: play by themselves to the last line
+  if(cf.mg&&['wild','q','wait'].includes(k))return true;             // Mew at the gate
+  if(cf.rules&&cf.wild&&k==='wild')return true;                      // "Wild questions appeared!" goes into the round by itself
+  if(id==='s-moon'){if(k==='rage')return true;if(k==='when'&&S.mn?.ph==='run')return true}
+  if(id==='s-lth'){if(k==='q')return true;if(k==='run'&&S.why?.ph==='run')return true}
+  if(id==='cu-4'&&b<=1)return true;                                  // the star sign / house lines move on once everyone answered
+  if(cf.rk){const o=rkOpt(b),D=S.rk?.duel;if(o==='auto'||o==='rage')return true;
+    if(o==='pick'&&S.rk?.pk&&S.rk.pk.ph!=='open')return true;if(D&&D.b===b&&(D.ph==='run'||D.ph==='guess'))return true}
+  return false}
+setInterval(()=>{try{if(!isScreen())return;const el=document.getElementById('sctx');if(el)el.classList.toggle('noar',scNoArrow())}catch(e){}},200);
+function scType(t,anim){t=prTx(t);if(isScreen())setTimeout(()=>{try{cpCastPub()}catch(e){}},0);const el=$('#sctx'),C=S.sc;clearInterval(S.scT);el.classList.remove('done');if(!anim){el.textContent=t;el.classList.add('done');try{el.classList.toggle('noar',scNoArrow())}catch(e){};$('#scst')?.classList.remove('talk');return}
+  C.typing=1;let i=0;el.textContent='';sfx('sfx-a',.25);$('#scst')?.classList.add('talk');S.scT=setInterval(()=>{if(!el.isConnected){clearInterval(S.scT);return}i+=2;el.textContent=t.slice(0,i);if(i>=t.length){clearInterval(S.scT);el.classList.add('done');try{el.classList.toggle('noar',scNoArrow())}catch(e){};C.typing=0;$('#scst')?.classList.remove('talk')}},30)}
 // a click while the line is typing or Dragonite is flying finishes it at once; otherwise the next beat (or back)
 function scGo(d){const it=cur(),C=S.sc;if(!C||C.id!==it?.id)return false;
-  if(d>0&&(C.typing||C.fly)){const b=C.b;if(C.fly)scApply(b,false);else{clearInterval(S.scT);const el=$('#sctx');el.textContent=scBeats(C.id)[b].t;el.classList.add('done');C.typing=0;$('#scst')?.classList.remove('talk')}return true}
+  if(d>0&&(C.typing||C.fly)){const b=C.b;if(C.fly)scApply(b,false);else{clearInterval(S.scT);const el=$('#sctx');el.textContent=scBeats(C.id)[b].t;el.classList.add('done');C.typing=0;try{el.classList.toggle('noar',scNoArrow())}catch(e){}$('#scst')?.classList.remove('talk')}return true}
   if(d>0&&C.id==='s-lth'&&S.why?.ph==='run'&&lsK(C.b).k===1){whyGo(1);return true}
   if(SC[C.id].ep&&epGo(d))return true;
   if(SC[C.id].rk&&rkGo(d))return true;
@@ -6502,10 +6519,10 @@ const nrMuted=()=>{try{return localStorage.getItem('psp-nr-off')==='1'}catch(e){
 function nrOf(sc,k){if(!sc||!k||ROOM.legacy||!isScreen())return null;return (EN?NR_EN:NARR)[sc]?.[k]||null}
 const nrOn=(sc,k)=>!!nrOf(sc,k)&&!nrMuted();
 function nrStop(){clearTimeout(NRS.t);clearTimeout(NRS.to);const a=NRS.a;NRS.a=null;NRS.k='';if(a){a.onplaying=a.onerror=a.ontimeupdate=null;audioFree(a)}}
-function nrBeat(sc,k,stepIn){nrStop();const e=nrOf(sc,k);if(!e||!stepIn||nrMuted())return false;const run=S.sc?.run,live=()=>S.sc?.id===sc&&S.sc?.run===run&&cur()?.id===sc;
+function nrBeat(sc,k,stepIn){nrStop();NRS.nx='';const e=nrOf(sc,k);if(!e||!stepIn||nrMuted())return false;const run=S.sc?.run,live=()=>S.sc?.id===sc&&S.sc?.run===run&&cur()?.id===sc;
   const a=audioNew('nr/'+e[0]+'.mp3?v='+BUILDV);a.volume=1;NRS.a=a;NRS.k=k;let ok=false;
   a.onplaying=()=>{ok=true};a.ontimeupdate=()=>{if(NRS.a===a&&!live())nrStop()};a.onerror=()=>{if(NRS.a===a)nrStop()};
-  a.onended=()=>{if(NRS.a!==a)return;nrStop();if(e[2]==='next'&&live())NRS.t=setTimeout(()=>{if(live())scGo(1)},500)};
+  a.onended=()=>{if(NRS.a!==a)return;nrStop();if(e[2]==='next'&&live()){NRS.nx=k;NRS.t=setTimeout(()=>{if(live())scGo(1)},500)}};
   a.play().catch(()=>{if(NRS.a===a)nrStop()});
   NRS.to=setTimeout(()=>{if(NRS.a===a&&!ok)nrStop()},1500);
   return true}
