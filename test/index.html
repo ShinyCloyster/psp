@@ -2796,7 +2796,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796631155';
+const BUILDV='1796632897';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -3466,20 +3466,19 @@ function admClick(b){const a=b.dataset.act,o=admDo;
   if(a==='ctlrk')return o({cmd:'rkmark',ok:+b.dataset.ok});
   if(a==='ctljt')return o({cmd:'jump',i:+b.dataset.i});
   if(a==='ctljtn'){const n=isScreen()?SEQ.length:(S.seqL?.length||0),v=Math.round(+(b.parentElement.querySelector('input')?.value||0));if(!v||v<1||v>n){toast(ll(`מספר בין 1 ל־${n}`,`A number from 1 to ${n}`));return}o({cmd:'jump',i:v-1});return}}
-// --- the evening plan: Eyal's trainer, the memory game, the battles and the subject's three trainers. Memory is in by default, the rest out.
+// --- the evening plan: Eyal's trainer, the memory game and the subject's three trainers. Memory is in by default, the rest out (round 157d: the battles are gone).
 // Each can change until the evening reaches it (planLocks, published in the deck doc as `pl` for the phones).
 const TR_SPOT=[['באונייה','on the ship'],['במגדל לבנדר','in Lavender Tower'],['באחוזה','in the mansion']];
 function planItems(){if(ROOM.legacy||!ROOM.code||!S.state)return [];const sk=skipSet();
   const L=[{k:'ey',n:ll('המאמן של אייל','Eyal’s trainer'),d:ll('בפתיחה, עם התמונות בשלט','at the opening, with the photos on the remote'),min:3,on:eyTrOn()},
-    {k:'mem',n:ll('משחק הזיכרון','The memory game'),d:ll('המשקפיים, קורס 3','the glasses, course 3'),min:4,on:memOn()},
-    {k:'bt',n:ll('הקרבות','The battles'),d:ll('בסוף סמינר הסוגים','after the types seminar'),min:5,on:S.state?.btOn===true}];
-  [1,2,3].forEach(t=>{const lab=String(S.assets?.['tr-'+t]?.label||'').trim();L.push({k:'t'+t,n:ll(`מאמן ${t} · ${TR_SPOT[t-1][0]}`,`Trainer ${t} · ${TR_SPOT[t-1][1]}`),d:lab||ll('בלי כותרת','no title'),min:7,on:!sk.has('t'+t)})});return L}
+    {k:'mem',n:ll('משחק הזיכרון','The memory game'),d:ll('המשקפיים, קורס 3','the glasses, course 3'),min:4,on:memOn()}];
+  [1,2,3].forEach(t=>{const lab=String(S.assets?.['tr-'+t]?.label||'').trim();L.push({k:'t'+t,n:ll(`מאמן ${t} · ${TR_SPOT[t-1][0]}`,`Trainer ${t} · ${TR_SPOT[t-1][1]}`),d:lab||ll('בלי כותרת','no title'),min:5,on:!sk.has('t'+t)})});return L}
 function planLocks(){const L={},at=id=>SEQ.findIndex(x=>x.id===id),past=i=>i>=0&&POS>=i?1:0;
-  L.ey=past(at('op-1'));L.mem=past(at('s-memory'));L.bt=past(at('d-battle'));
+  L.ey=past(at('op-1'));L.mem=past(at('s-memory'));
   [1,2,3].forEach(t=>{let i=at(['w-ssanne','w-tower','w-mansion'][t-1]);if(i<0)i=at('x-trainer-'+t);if(i<0){const G=jtGroups(SEQ.map(x=>x.id));G.forEach((g,k)=>{if(g===2*t+1)i=k+1})}L['t'+t]=past(i)});return L}
 function planSet(k,on){if(ROOM.legacy||!S.state)return;if(planLocks()[k]){toast(ll('כבר עברנו את החלק הזה','That part is already behind us'));return}
   if(k==='ey')S.db.doc('setup/asset-chars').set({eyTr:!!on,at:Date.now()},{merge:true}).then(()=>{S.assets=S.assets||{};S.assets.chars={...(S.assets.chars||{}),eyTr:!!on};deckPub();renderPanel()}).catch(()=>toast(ll('לא נשמר','Not saved')));
-  else if(k==='mem')setState({memOn:!!on});else if(k==='bt')setState({btOn:!!on});
+  else if(k==='mem')setState({memOn:!!on});
   else if(/^t[123]$/.test(k)){const s=new Set(S.state.skip||[]);if(on)s.delete(k);else s.add(k);setState({skip:[...s]})}}
 function planHTML(){const P=planItems();if(!P.length)return '';const L=isScreen()?planLocks():(S.deck?.pl||{});
   return P.map(p=>{const lk=!!L[p.k];return `<div class="plrow${lk?' lk':''}"><div class="pltx"><b>${esc(p.n)}</b><small>${esc(p.d)} · ${ll('כ־','~')}${p.min} ${ll('דק׳','min')}${lk?' · '+ll('כבר עברנו','already passed'):''}</small></div><button class="plsw${p.on?' on':''}" data-act="ctlpl" data-k="${p.k}" data-on="${p.on?0:1}" ${lk?'disabled':''} aria-pressed="${p.on}" aria-label="${esc(p.n)}"><i></i></button></div>`}).join('')+`<p class="muted" style="font-size:12px;margin:8px 0 0">${ll('אפשר לשנות עד שמגיעים לחלק. הדקות בערך.','You can change each one until the evening reaches it. Minutes are rough.')}</p>`}
@@ -4357,7 +4356,7 @@ function btSkip(){const i=SEQ.findIndex(x=>x.id==='d-battle');if(i<0)return;if(P
 // the types quiz's points reach the league once per evening, on reaching the battles or skipping them (new rooms; ERI1 has its quizwin slide)
 function typesPour(){if(ROOM.legacy||S.typesIn===S.state?.eve)return;S.typesIn=S.state?.eve;try{leagueSet('types',quizState().scores)}catch(e){}}
 // the battles after the types seminar are OPTIONAL (round 83): the host picks on his phone (state.btOn); nothing picked = they are passed over
-const btOn=()=>ROOM.legacy||S.state?.btOn===true;
+const btOn=()=>!!ROOM.legacy;   // round 157d (Eyal): no battles in new rooms at all (not even as an option)
 function btCardHTML(){const d=S.deck,b=d?.bt||0,p=d?.pos||0;if(!b||p>b||p<(d.bt0||b))return '';const on=S.state?.btOn===true;
   return `<p class="eyebrow" style="margin:0 0 6px">${ll('הקרבות · בסוף סמינר הסוגים','THE BATTLES · after the types seminar')}</p><p style="margin:0 0 4px;font-size:17px">${on?ll('⚔️ נבחר: <b>משחקים</b> (כ-5 דקות)','⚔️ Chosen: <b>play</b> (about 5 minutes)'):ll('⏭ נבחר: <b>מדלגים</b> עליהם','⏭ Chosen: <b>skip</b> them')}</p>${on?lateHint(5):''}<p class="muted" style="margin:0 0 10px;font-size:13px">${ll('אופציונלי. בלי בחירה מדלגים. אפשר לשנות עד שמגיעים אליהם.','Optional. No choice = skipped. You can change it until you get there.')}</p><div class="row" style="gap:8px"><button class="btn grow${on?' ghost':''}" data-act="ctlbt" data-on="0">⏭ ${ll('מדלגים','Skip')}</button><button class="btn grow${on?'':' ghost'}" data-act="ctlbt" data-on="1">⚔️ ${ll('משחקים','Play')}</button></div>`}
 // round 85: the glasses memory game (after the paradigm on the lake) is optional too: Alakazam asks, the host picks on his phone (state.memOn); nothing picked = PLAY (it is in the 2:55 plan; skip only when late)
@@ -4432,9 +4431,10 @@ const PLAN_OLD=[['open',ll('פתיחה','Opening'),7,'cover'],['c1',ll('חלק 1
  ['tr3',ll('המאמן השלישי','Trainer 3'),7,'x-trainer-3'],['c4',ll('חלק 4','Part 4'),21,'x-part-4'],['tr4',ll('המאמן הרביעי','Trainer 4'),7,'x-trainer-4'],['hof',ll('היכל התהילה','Hall of Fame'),28,'x-finale'],['end',ll('סיום','End'),2,'closing']];
 // round 51: in new rooms each trainer sits between the two courses of their part (the part's second course starts its own segment)
 // round 85: the plan totals 2:55 for a host and ~5 players (the memory game in, the battles out; 8-minute rounds), built bottom-up from the real sequence with a little slack
-const PLAN=ROOM.legacy?PLAN_OLD:[['open',ll('פתיחה','Opening'),6,'cover'],['c1',ll('חלק 1','Part 1'),10,'x-part-1'],['r1',ll('סבב 1','Round 1'),8,'x-round-1'],['b1',ll('הפסקה 1','Break 1'),5,'x-break-1'],
- ['c2',ll('חלק 2','Part 2'),17,'x-part-2'],['tr1',ll('המאמן הראשון','Trainer 1'),5,'x-trainer-1'],['c2b',ll('חלק 2 · המשך','Part 2 · continued'),12,'c-divider'],['r2',ll('סבב 2','Round 2'),8,'x-round-2'],['b2',ll('הפסקה 2','Break 2'),11,'x-break-2'],
- ['c3',ll('חלק 3','Part 3'),14,'x-part-3'],['tr2',ll('המאמן השני','Trainer 2'),5,'x-trainer-2'],['c3b',ll('חלק 3 · המשך','Part 3 · continued'),11,'f-divider-2'],['r3',ll('סבב 3 ומיו','Round 3 and Mew'),10,'x-round-3'],['b3',ll('הפסקה 3','Break 3'),5,'x-break-3'],
+// round 157d (Eyal): every round 7 minutes (round 3's Mew question inside it), every break 5
+const PLAN=ROOM.legacy?PLAN_OLD:[['open',ll('פתיחה','Opening'),6,'cover'],['c1',ll('חלק 1','Part 1'),10,'x-part-1'],['r1',ll('סבב 1','Round 1'),7,'x-round-1'],['b1',ll('הפסקה 1','Break 1'),5,'x-break-1'],
+ ['c2',ll('חלק 2','Part 2'),17,'x-part-2'],['tr1',ll('המאמן הראשון','Trainer 1'),5,'x-trainer-1'],['c2b',ll('חלק 2 · המשך','Part 2 · continued'),12,'c-divider'],['r2',ll('סבב 2','Round 2'),7,'x-round-2'],['b2',ll('הפסקה 2','Break 2'),5,'x-break-2'],
+ ['c3',ll('חלק 3','Part 3'),14,'x-part-3'],['tr2',ll('המאמן השני','Trainer 2'),5,'x-trainer-2'],['c3b',ll('חלק 3 · המשך','Part 3 · continued'),11,'f-divider-2'],['r3',ll('סבב 3 ומיו','Round 3 and Mew'),7,'x-round-3'],['b3',ll('הפסקה 3','Break 3'),5,'x-break-3'],
  ['c4',ll('חלק 4','Part 4'),7,'x-part-4'],['tr3',ll('המאמן השלישי','Trainer 3'),5,'x-trainer-3'],['c4b',ll('חלק 4 · המשך','Part 4 · continued'),10,'h-divider'],['hof',ll('היכל התהילה','Hall of Fame'),19,'x-finale'],['end',ll('סיום','End'),1,'closing']];
 const PLAN_START={};{let t=0;PLAN.forEach(p=>{PLAN_START[p[0]]=t;t+=p[2]})}
 // a dialogue scene stands where its part's opening slide was
@@ -4469,7 +4469,7 @@ function deckPub(){if(roomClosed())return;clearTimeout(S.deckT);S.deckT=setTimeo
   const sa=D.seg===seg&&D.segAt&&POS>0&&t0===D.t0?D.segAt:now; // round 85b: a new start (or the cover) restarts the segment clock, so time spent on the cover while setting up isn't counted
   // how far through this part's slides we are
   const st=SEQ.findIndex(x=>planOf(seg)&&planId(x)===planOf(seg)[3]),nx=PLAN.findIndex(x=>x[0]===seg)+1,en=nx<PLAN.length?SEQ.findIndex(x=>planId(x)===PLAN[nx][3]):SEQ.length,frac=st<0?0:Math.min(1,(POS-st+1)/Math.max(1,en-st));
-  const bti=SEQ.findIndex(x=>x.id==='d-battle'),mmi=SEQ.findIndex(x=>x.id==='s-memory'),doc={ey:ROOM.legacy||!eyTrOn()?0:SEQ.findIndex(x=>x.id==='op-1')+1,bt:ROOM.legacy?0:bti+1,bt0:SEQ.findIndex(x=>courseOf(x.id)===5)+1,mem:ROOM.legacy?0:mmi+1,mem0:SEQ.findIndex(x=>courseOf(x.id)===3)+1,mm:mmNow(),pl:ROOM.legacy?{}:planLocks(),label:label.slice(0,90),pos:POS+1,len:SEQ.length,at:new Date().toISOString(),seg,segAt:sa,t0,log,frac};S.deck={...D,...doc};notePub();
+  const bti=SEQ.findIndex(x=>x.id==='d-battle'),mmi=SEQ.findIndex(x=>x.id==='s-memory'),doc={ey:ROOM.legacy||!eyTrOn()?0:SEQ.findIndex(x=>x.id==='op-1')+1,bt:0,bt0:SEQ.findIndex(x=>courseOf(x.id)===5)+1,mem:ROOM.legacy?0:mmi+1,mem0:SEQ.findIndex(x=>courseOf(x.id)===3)+1,mm:mmNow(),pl:ROOM.legacy?{}:planLocks(),label:label.slice(0,90),pos:POS+1,len:SEQ.length,at:new Date().toISOString(),seg,segAt:sa,t0,log,frac};S.deck={...D,...doc};notePub();
   S.db.doc('stage/deck').set(doc).catch(()=>{});segTimer();
   const sk=SEQ.map(x=>x.id).join(',');if(S.seqPub!==sk){S.seqPub=sk;S.db.doc('stage/seq').set({l:SEQ.map(x=>{try{return seqLabel(x).slice(0,60)}catch(er){return x.id}}),id:SEQ.map(x=>x.id)}).catch(()=>{})}},250)}
 // big countdown on the screen during question rounds and breaks
@@ -6631,7 +6631,7 @@ const RD_ROLES=[['mon','ep-2'],['cha','ep-2'],['pho','ep-2'],['ros','ep-2'],['jo
 // (kept on that screen): everything goes back to the silent text. To add lines: put the mp3 in pub2/nr/ (ffmpeg loudnorm I=-16, mono 96k) + one entry.
 // NR_ROLES are characters only the narrator voices: never cast; with no recording (the Hat, English) Eyal reads them, as with an uncast role.
 const NARR={'ep-2':{xmon:['fq-mon',3.53,'next'],xcha:['fq-cha',3.91,'next'],xpho:['fq-pho',3.48,'next'],xros:['fq-ros',3.65,'next'],xjoe:['fq-joe',2.5,'next'],xrac:['fq-rac',2.78,'next']},
-  'rk-4':{g0:['gio-1',5.03],c8:['gio-2',2.43]}},NR_EN={},NR_ROLES=['gio','hat'];
+  },NR_EN={},NR_ROLES=['gio','hat'];
 const NRS={a:null,k:'',t:0,to:0};
 const nrMuted=()=>{try{return localStorage.getItem('psp-nr-off')==='1'}catch(e){return false}};
 function nrOf(sc,k){if(!sc||!k||ROOM.legacy||!isScreen())return null;return (EN?NR_EN:NARR)[sc]?.[k]||null}
@@ -7063,9 +7063,8 @@ const RK_FB=[['img/fem-elsa.gif','אחיות שמצילות זו את זו, בל
 SC['rk-4']={rk:1,part:2,label:['למה דווקא פוקימון?','Why Pokémon?'],drop:['c-thinkers','c-cmt','c-pixels','s-fairy'],bar:'c-urge',name:['פרופ׳ אוק','Prof. Oak'],
   lines:n=>{const g=sgF,T=(he,en)=>[he,en];return [
     ['f0','בקורס הקודם למדנו מה זו פרדיגמה: משקפיים שדרכם מפרשים את המציאות.','In the last course we learned what a paradigm is: glasses you read reality through.','oak'],
-    ['f1',`${n}, הערב אנחנו מחפשים את הפוקימון שלך. בכל אחד משלושת הכדורים מחכים משקפיים שמבטיחים לתאר אותך.`,`${n}, tonight we're looking for your Pokémon. In each of the three balls there are glasses that promise to describe you.`,'oak'],
-    ['f2','איך יודעים אילו משקפיים יתארו אותך הכי טוב? בודקים שלושה דברים:','How do you know which glasses will describe you best? You check three things:','oak'],
-    ['f3','האם היא מפורטת מספיק? האם היא מחושבת מספיק? האם היא משתנה כשהעולם משתנה?','Is it detailed enough? Is it calculated enough? Does it change when the world changes?','oak'],
+    ['f1',`${n}, הערב מחפשים את הפוקימון שלך, ובשלושת הכדורים מחכים משקפיים שמבטיחים לתאר אותך.`,`${n}, tonight we\'re looking for your Pokémon, and in the three balls there are glasses that promise to describe you.`,'oak'],
+    ['f2','איך יודעים אילו יתארו אותך הכי טוב? בודקים שלושה דברים: האם הם מפורטים מספיק? מחושבים מספיק? משתנים כשהעולם משתנה?','How do you know which will describe you best? You check three things: Are they detailed enough? Calculated enough? Do they change when the world changes?','oak'],
     ['f4',`${n}, ${g('לך','לכי')} לשולחן ו${g('בחר','בחרי')} את המשקפיים שלדעתך יתארו אותך הכי טוב.`,`${n}, go to the table and pick the glasses you think will describe you best.`,'oak','pick'],
     ['a0','אה! בחרת להסתכל על עצמך דרך המשקפיים של אבות הסוציולוגיה!','Ah! You chose to look at yourself through the glasses of the fathers of sociology!','oak'],
     ['a1','אמיל דורקהיים, צרפת, 1893: החברה היא כמו גוף אחד. כל אחד מאיתנו הוא איבר, וערכים משותפים מחזיקים את כולם יחד.','Émile Durkheim, France, 1893: society is like one body. Each of us is an organ, and shared values hold everyone together.','oak'],
@@ -7079,7 +7078,7 @@ SC['rk-4']={rk:1,part:2,label:['למה דווקא פוקימון?','Why Pokémon
     ['a9','מעניין לאן הם הלכו...','I wonder where they went...','oak'],
     // round 155: Team Rocket against everyone else, three duels (the host explains the rules out loud); a 'duelN' beat runs duel N (rkDu*)
     ['t0','⚔️ דו־קרב! צוות רוקט נגד כל השאר','⚔️ A showdown! Team Rocket against everyone else','sys','duel0'],
-    ['g0','משפחת איווי מסתובבת בספארי. תביאו לי את החזק מביניהם.','The Eevee family is roaming the Safari Zone. Bring me the strongest of them.','gio'],
+    ['g0','הבוס שלח אותנו לספארי: משפחת איווי מסתובבת פה, והוא רוצה שנתפוס לו את החזק מביניהם.','The boss sent us to the Safari Zone: the Eevee family is roaming here, and he wants us to catch him the strongest of them.','jes'],
     ['g1','דרך המשקפיים... אני לא רואה שום הבדל ביניהם. כולם אותו דבר!','Through the glasses... I can\'t see any difference between them. They\'re all the same!','jam'],
     ['g2','תן לי לראות! טיפש, לא לחצת על הכפתור!','Let me see! Idiot, you didn\'t press the button!','jes'],
     ['g3','אני רואה פה שתי קבוצות... איך נדע ככה מי מהם הכי חזק?','I see two groups here... how are we supposed to know which one is the strongest?','jes'],
@@ -7091,7 +7090,6 @@ SC['rk-4']={rk:1,part:2,label:['למה דווקא פוקימון?','Why Pokémon
     ['gr4','אוּמְבְּרֶה!','Umbre!','umb','full','R'],
     ['g4','אחד מהם הלך הצידה! זאת ההזדמנות שלנו, ג׳סי, שחררי את הרשת!','One of them wandered off! That\'s our chance, Jessie, drop the net!','jam','','W'],
     ['g5','רגע... זה לא סתם איווי, זה ג׳ולטאון! חשמלי! והרשת שלנו מחוברת לבלון...','Wait... that\'s not just any Eevee, that\'s Jolteon! Electric! And our net is tied to the balloon...','meo','full','W'],
-    ['g6','אם היינו רואים את ההבדלים ביניהם, לא היינו עושים טעות כזאת טיפשית!','If we could see the differences between them, we wouldn\'t have made such a stupid mistake!','meo','full','W'],
     ['g7','צוות רוקט שוב מתעופף!','Team Rocket\'s blasting off again!','rkt','full','W'],
     ['v0','כדי להבין את המציאות, קופסה אחת או שתיים לא מספיקות. העולם נמצא בגוונים שבין השחור ללבן. ובפוקימון יש מעל אלף פוקימונים שונים לבחור מהם.','To understand reality, one box or two aren\'t enough. The world lives in the shades between black and white. And Pokémon has over a thousand different Pokémon to choose from.','oak'],
     ['v1','ואם המשקפיים לא מבחינים אפילו בין איווי לג׳ולטאון, איך הם יבחינו בך? משקפי אבות הסוציולוגיה נכשלו במבחן הפירוט.','And if the glasses can\'t even tell an Eevee from a Jolteon, how will they tell who you are? The fathers of sociology\'s glasses failed the detail test.','oak'],
@@ -7105,17 +7103,15 @@ SC['rk-4']={rk:1,part:2,label:['למה דווקא פוקימון?','Why Pokémon
     ['b6','משקפי המצנפת! בדיוק מה שחסר לתוכנית שלנו!','The Sorting Hat\'s glasses! Just what our plan was missing!','jam','grab'],
     ['b7','מעניין לאן הם הלכו הפעם...','I wonder where they went this time...','oak'],
     ['c0','קזינו סלאדון! עם משקפי המצנפת נדע מראש מי ינצח בכל קרב, ונהמר על הבטוח!','The Celadon Game Corner! With the Hat\'s glasses we\'ll know who wins every battle, and bet on a sure thing!','jes'],
-    ['c1','תוכנית גאונית, ג׳סי! אנחנו נהיה עשירים!','A genius plan, Jessie! We\'ll be rich!','jam'],
     ['c2','פיירור נגד אובסטגון. בוא נראה מה המצנפת אומרת!','Pyroar against Obstagoon. Let\'s see what the Hat says!','jes'],
-    ['c3','פיירור... גאה, אמיץ, מוביל את הלהקה שלו. גריפינדור!','Pyroar... proud, brave, leads its pride. Gryffindor!','hat'],
-    ['c4','ואובסטגון... עקשן, סבלני, טוב לב. הפלפאף.','And Obstagoon... stubborn, patient, kind-hearted. Hufflepuff.','hat'],
+    ['c3','פיירור... גאה, אמיץ, מוביל את הלהקה: גריפינדור! ואובסטגון... עקשן, סבלני, טוב לב: הפלפאף.','Pyroar... proud, brave, leads its pride: Gryffindor! And Obstagoon... stubborn, patient, kind-hearted: Hufflepuff.','hat'],
     ['c5','גריפינדור נגד הפלפאף? בין אריה אמיץ לגירית רכרוכית ברור מי ינצח! בואו נהמר!','Gryffindor against Hufflepuff? A brave lion against a soft little badger, obviously we know who wins! Let\'s bet!','jes'],
     ['cq','דו־קרב 2: מי ינצח? הקבוצה הראשונה שלוחצת קובעת!','Duel 2: who wins? The first team to press decides!','sys','duel2'],
     ['c6','פיירור השתמש באוברהיט!','Pyroar used Overheat!','sys'],
     ['c7','אובסטגון השתמש בקלוז קומבט! זה סופר־אפקטיבי!','Obstagoon used Close Combat! It\'s super effective!','sys','full'],
     ['cr1','אפילו בלי המצנפת ידענו מי ינצח!','Even without the Hat we knew who would win!','jes','full','R'],
     ['cr2','תראו כמה כסף! הבוס ייתן לנו קידום!','Look at all this money! The boss will give us a promotion!','jam','coins','R'],
-    ['c8','מה?! הפסדתם את כל הכסף?!','What?! You lost ALL the money?!','gio','full','W'],
+    ['c8','הפסדנו את כל הכסף!','We lost ALL the money!','jes','full','W'],
     ['c9','צוות רוקט שוב מתעופף!','Team Rocket\'s blasting off again!','rkt','full','W'],
     ['w0','המצנפת יודעת לספר סיפור. פוקימון יודע לחשב.','The Hat knows how to tell a story. Pokémon knows how to calculate.','oak'],
     ['w1','ומה שמחושב, אפשר לבדוק מראש. משקפי מצנפת המיון נכשלו במבחן החישוב.','And what\'s calculated can be checked in advance. The Sorting Hat\'s glasses failed the calculation test.','oak'],
@@ -7130,36 +7126,29 @@ SC['rk-4']={rk:1,part:2,label:['למה דווקא פוקימון?','Why Pokémon
     ['m0b','ומשקפי האסטרולוגיה גילו לנו בדיוק מתי הוא יעלה. כל הקלפיירי במקום אחד: הפעם התוכנית לא יכולה להיכשל!','And the astrology glasses told us exactly when it rises. Every Clefairy in one place: this time the plan can\'t fail!','jam'],
     ['m1','הנה הם, בדיוק בזמן! ג׳סי, את פשוט גאון!','There they are, right on time! Jessie, you\'re a genius!','meo'],
     ['m2','אני יודעת. אבל קודם צריך להביס אותם. ג׳יימס, מה אומר ההורוסקופ?','I know. But first we have to beat them. James, what does the horoscope say?','jes'],
-    ['m3','מזל שגנבתי אותו מהשתלמות רוקט 2013! המגזין ״הרשעים והנכונים״!','Lucky I stole it from the 2013 Rocket training seminar! "The Wicked and the Right" magazine!','jam'],
     ['m4','מרקורי בהתנגשות עם נפטון, והסוג החזק ביותר הוא... דרקון! שום דבר לא עומד בפניו!','Mercury clashes with Neptune, and the strongest type is... Dragon! Nothing can stand against it!','jam'],
     ['m5','קלְף... קלפיי...','Clef... clefairy...','clef'],
     ['m6','היא אומרת שחג הירח זה חג של בנות, ושהיא רוצה להיות דרקון גדול ומפחיד.','She says the Moon Festival is a girls\' holiday, and she wants to be a big scary dragon.','meo'],
-    ['m7','אפילו הקלפיירי קוראת את המגזין שלנו!','Even the Clefairy reads our magazine!','jes'],
     ['m8','בנות! יש לי רעיון! אבל קודם אני צריכה להיזכר במשהו...','Girls! I have an idea! But first I need to remember something...','mon'],
     ['mq','דו־קרב 3: מה מכל אלה לא קרה ב־2013?','Duel 3: which of these did NOT happen in 2013?','sys','duel3'],
     ['m8b','נזכרתי! מהר, מתחפשות!','I remember! Quick, costumes!','mon'],
-    ['m9','אני אלזה! ובאתי לספר לך את סיפור חג הירח.','I\'m Elsa! And I\'ve come to tell you the story of the Moon Festival.','mon'],
-    ['m10','לפני הרבה הרבה שנים, ב־2013, חיו אנשים בשם... המכבים! אה, סליחה, סיפור אחר.','A long, long time ago, in 2013, there lived people called... the Maccabees! Oh, sorry, wrong story.','mon','lol'],
+    ['m9','אני אלזה! ובאתי לספר לך את סיפור חג הירח. לפני הרבה הרבה שנים, ב־2013, חיו אנשים בשם... המכבים! אה, סליחה, סיפור אחר.','I\'m Elsa! And I\'ve come to tell you the story of the Moon Festival. A long, long time ago, in 2013, there lived people called... the Maccabees! Oh, sorry, wrong story.','mon','lol'],
     ['m11','בימים ההם הדרקון שלט במשחק, הוא היה הכי חזק מכל הסוגים. וגם את, קלפיירי, היית פוקימון מסוג נורמאל. ובנות? חיכו שנסיך יציל אותן.','In those days Dragon ruled the game, the strongest of all the types. And you, Clefairy, were a Normal-type Pokémon. And girls? They waited for a prince to save them.','mon'],
     ['m12','עד שהגיעה שנת 2013, והראיתי אחיות שמצילות זו את זו. בלי נסיך.','Until 2013 came, and I showed sisters who save each other. No prince.','mon'],
     ['m13','ואז הגעתי אני! קטניס אוורדין! ב־2013 כיכבתי בסרט על נערה שמובילה מהפכה, והוא היה הסרט הרווחי ביותר בארה״ב באותה שנה.','And then I came along! Katniss Everdeen! In 2013 I starred in a film about a girl who leads a revolution, and it was the top-grossing film in the US that year.','rac'],
     ['m14','וגם אני הייתי שם! אני ביונסה, וב־2013 הכנסתי לשיר שלי נאום בשם ״כולנו צריכים להיות פמיניסטים״. זה היה אייקוני.','And I was there too! I\'m Beyoncé, and in 2013 I put a speech called "We Should All Be Feminists" into my song. It was iconic.','pho'],
-    ['m15','העולם השתנה, ופוקימון השתנתה איתו. ואת, קלפיירי, הפכת מנורמאל לפיירי.','The world changed, and Pokémon changed with it. And you, Clefairy, went from Normal to Fairy.','rac'],
-    ['m16','ובגלל זה אנחנו חוגגים עד היום את חג הירח: כדי לזכור את היום שבו נולד סוג הפיירי.','And that\'s why we still celebrate the Moon Festival: to remember the day the Fairy type was born.','pho'],
+    ['m15','העולם השתנה, ופוקימון השתנתה איתו: את, קלפיירי, הפכת מנורמאל לפיירי. ובגלל זה חוגגים עד היום את חג הירח.','The world changed, and Pokémon changed with it: you, Clefairy, went from Normal to Fairy. And that\'s why we still celebrate the Moon Festival.','rac'],
     ['m17','מספיק עם הסיפורים... דרגונייט, דרגון רייג׳!','Enough with the stories... Dragonite, Dragon Rage!','jes','rage'],
     ['m18','זה לא משפיע על קלפיירי...','It doesn\'t affect Clefairy...','sys'],
     ['m19','אתם לא מעודכנים. פיירי הוא הסוג היחיד שדרקון לא משפיע עליו.','You\'re out of date. Fairy is the only type Dragon doesn\'t affect.','mon'],
     ['m20','קלפ! קלפיירי!','Clef! Clefairy!','clef'],
-    ['m21','היא אומרת... חג ירח שמח!','She says... Happy Moon Festival!','meo'],
     ['m22','קלפיירי השתמשה במון־בלאסט!','Clefairy used Moonblast!','sys','auto'],
     ['m23','צוות רוקט שוב מתעופף!','Team Rocket\'s blasting off again!','rkt'],
     ['x0','פוקימון ידעה להשתנות יחד עם רוח התקופה, וכבר שלושים שנה היא ממשיכה להתעדכן ולדייק את עצמה.','Pokémon knew how to change with the spirit of the times, and for thirty years it has kept updating and sharpening itself.','oak'],
     ['x1','והאסטרולוגיה? מאז שהמציאו אותה, השמיים זזו כמעט במזל שלם. והיא עדיין לא התעדכנה.','And astrology? Since it was invented, the sky has shifted almost a whole sign. And it still hasn\'t updated.','oak'],
     ['x2','משקפי האסטרולוגיה נכשלו במבחן השינוי.','Astrology\'s glasses failed the change test.','oak'],
     ['e0','כל זוג ראה משהו אמיתי. אבל אף אחד מהם לא עבר את שלושת המבחנים.','Each pair saw something real. But none of them passed all three tests.','oak'],
-    ['e1','אבל יש זוג אחד שיכול לתאר אותך באמת.','But there is one pair that can really describe you.','oak'],
-    ['e2','הנה הוא, כאן בכיס: הפוקה־סושיאל פרדיגמה.','Here it is, right here in my pocket: the Poké-Social Paradigm.','oak'],
-    ['e3','הכי מפורטת, הכי מחושבת, ומשתנה יחד עם העולם.','The most detailed, the most calculated, and it changes with the world.','oak'],
+    ['e2','אבל יש זוג אחד שיכול לתאר אותך באמת, והוא כאן בכיס: הפוקה־סושיאל פרדיגמה.','But there is one pair that can really describe you, and it\'s right here in my pocket: the Poké-Social Paradigm.','oak'],
     ['e4',`ומעכשיו, בעזרתם נמצא ביחד את הפוקימון של ${n}.`,`And from now on, with them, together we\'ll find ${n}\'s Pokémon.`,'oak']]}};
 const RK_L=()=>SC['rk-4'].lines(subjectName()),RK_K=Object.fromEntries(SC['rk-4'].lines('').map((l,i)=>[l[0],i]));
 const rkKey=b=>RK_L()[b]?.[0]||'f0',rkOpt=b=>RK_L()[b]?.[4]||'';
@@ -7251,12 +7240,12 @@ function rkApply(b,anim){const C=S.sc,B=scBeats(C.id),L=RK_L();++C.run;clearInte
   const swap=stepIn&&S.mn.world&&S.mn.world!==w;
   const paint=()=>{map.classList.remove('tg','tb','tp');if(tint)map.classList.add(tint);const wasFull=map.classList.contains('full');map.classList.toggle('full',!!tint&&full);
     if(stepIn&&tint&&full&&!wasFull){const f=$('#mnflash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');sfx('sfx-shooting-star',.45)}
-    map.classList.toggle('rkend',key==='e4');{const fb=sec==='m'&&b>=RK_K.m10&&b<=RK_K.m14,was=map.classList.contains('rksep');map.classList.toggle('rksep',fb);if(stepIn&&fb!==was){const f=$('#mnflash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');sfx('sfx-teleport',.35)}}rkDark(b,stepIn,run);rkStage(b,stepIn?b:-1,run)};
+    map.classList.toggle('rkend',key==='e4');{const fb=sec==='m'&&b>=RK_K.m11&&b<=RK_K.m14,was=map.classList.contains('rksep');map.classList.toggle('rksep',fb);if(stepIn&&fb!==was){const f=$('#mnflash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');sfx('sfx-teleport',.35)}}rkDark(b,stepIn,run);rkStage(b,stepIn?b:-1,run)};
   if(swap){const bl=$('#mnblink');bl.classList.add('on');sfx(tint?'sfx-teleport':'sfx-door',.45);C.fly=1;S.rkSwT=setTimeout(()=>{if(S.sc?.run!==run)return;rkSetWorld(w);paint();bl.classList.remove('on');C.fly=0},420)}
   else{rkSetWorld(w);paint()}
   // music: Team Rocket's theme from their entrance to the end of each scene; each place its own
   if(stepIn){if(key==='a4'||key==='b4'||key==='d4'){BGM.cur=null;music('mus-rocket',{vol:.6,fade:40,loop:false});setTimeout(()=>musPre('mus-rocket'),3000);if(key==='d4')setTimeout(()=>{if(BGM.cur==='mus-rocket'&&BGM.a){BGM.a.pause();BGM.cur=null;BGM.a=null}},2300)}
-    const mu={g0:['mus-natpark',.2],c0:['mus-fr-gamecorner',.2],m0:['mus-fr-mtmoon',.2],m9:['mus-halo',.32],v0:[null],w0:[null],x0:[null],e3:['mus-badge',.4]}[key];if(mu)music(mu[0],mu[0]?{vol:mu[1],loop:key!=='e3'}:undefined)}
+    const mu={g0:['mus-natpark',.2],c0:['mus-fr-gamecorner',.2],m0:['mus-fr-mtmoon',.2],m9:['mus-halo',.32],v0:[null],w0:[null],x0:[null],e2:['mus-badge',.4]}[key];if(mu)music(mu[0],mu[0]?{vol:mu[1],loop:key!=='e2'}:undefined)}
   rkPanel(b,stepIn);
   // the phones: the pick, the bet, the year
   if(opt==='pick'){const r=rkRound(b+1);if(!M.pk||M.pk.r!==r){M.pk={r,sid:String(Date.now()%1e7),ph:'go',t:0};M.st=rkMeAt(b);M.walking=0}}else M.pk=null;
@@ -7281,14 +7270,14 @@ function rkPanel(b,stepIn){const key=rkKey(b),sec=key[0],K=RK_K,r=rkRound(b);
   // the board: from the three tests on; each paradigm's row once its ball is open; ✗ where it failed, ✓✓✓ for the last row
   const bd=$('#rkbd');bd.classList.toggle('on',b>=K.a0&&!RK_TINT[sec]);const open=[K.a0,K.b0,K.d0,K.e2],fail=[K.v1,K.w1,K.x2];
   bd.querySelectorAll('.rkr[data-r]').forEach(row=>{const i=+row.dataset.r,on=b>=open[i];row.classList.toggle('on',on);if(stepIn&&b===open[i]){row.classList.remove('in');void row.offsetWidth;row.classList.add('in')}
-    row.querySelectorAll('i[data-t]').forEach(c=>{const t=+c.dataset.t,x=i<3&&t===i&&b>=fail[i],ok=i===3&&b>=K.e3;c.textContent=x?'✗':ok?'✓':'';c.className=x?'x':ok?'ok':'';if(stepIn&&((x&&b===fail[i])||(ok&&b===K.e3))){c.classList.add('in');sfx(x?'sfx-denied':'sfx-tink',.5)}})});
+    row.querySelectorAll('i[data-t]').forEach(c=>{const t=+c.dataset.t,x=i<3&&t===i&&b>=fail[i],ok=i===3&&b>=K.e2;c.textContent=x?'✗':ok?'✓':'';c.className=x?'x':ok?'ok':'';if(stepIn&&((x&&b===fail[i])||(ok&&b===K.e2))){c.classList.add('in');sfx(x?'sfx-denied':'sfx-tink',.5)}})});
   // the info block
-  const S1=b<K.f2?'bl':b<=K.f4?'qs':b>=K.a1&&b<=K.a9?'th':b>=K.b1&&b<=K.b7?'hp':b>=K.d1&&b<=K.d5||b>=K.x0&&b<=K.x2?'zd':b>=K.g1&&b<=K.g4?'res':b>=K.g5&&b<=K.g7?'ev':b>=K.c5&&b<=K.c9?'hs':b>=K.m5&&b<=K.m11?'np':b>=K.m12&&b<=K.m15?'fb':b>=K.m16&&b<=K.m23?'np fy':'';
+  const S1=b<K.f2?'bl':b<=K.f4?'qs':b>=K.a1&&b<=K.a9?'th':b>=K.b1&&b<=K.b7?'hp':b>=K.d1&&b<=K.d5||b>=K.x0&&b<=K.x2?'zd':b>=K.g1&&b<=K.g4?'res':b>=K.g5&&b<=K.g7?'ev':b>=K.c5&&b<=K.c9?'hs':b>=K.m5&&b<=K.m11?'np':b>=K.m12&&b<=K.m15?'fb':b>K.m15&&b<=K.m23?'np fy':'';
   const on=new Set(S1.split(' ').filter(Boolean));$('#rki').classList.toggle('on',on.size>0);
   $('#rki').querySelectorAll('.rkin').forEach(e=>{const v=on.has(e.dataset.s);const was=e.classList.contains('on');e.classList.toggle('on',v);if(v&&!was&&stepIn){e.classList.remove('in');void e.offsetWidth;e.classList.add('in')}});
   $('#rki').querySelectorAll('.rkthc').forEach((f,i)=>{const on=b>=(i?K.a2:K.a1),was=f.classList.contains('on');f.classList.toggle('on',on);f.classList.toggle('now',b===(i?K.a2:K.a1));if(on&&!was&&stepIn){f.classList.remove('in');void f.offsetWidth;f.classList.add('in')}});
   $('#rkzp').textContent=b>=K.x0?ll('השמיים זזו בערך ב־30°. המזלות לא זזו.','The sky moved about 30°. The signs didn\'t.'):ll('שיטה בת אלפיים שנה · 12 מזלות','A 2,000-year-old system · 12 signs');
-  $('#rki').querySelectorAll('.rkqs p').forEach(q=>q.classList.toggle('on',b>=K.f3));
+  $('#rki').querySelectorAll('.rkqs p').forEach(q=>q.classList.toggle('on',b>=K.f2));
   $('#rknp').classList.toggle('old',b>=K.m19);
   // round 140: the flashback's pictures pile up one per story line (the one being told big), then the result row
   {const fb=$('#rkfb');if(fb){const at=b-K.m12;fb.querySelectorAll('figure').forEach((f,i)=>{const on=b>=K.m15||i<=at,now=b<K.m15&&i===at;f.classList.toggle('on',on);f.classList.toggle('now',now);if(stepIn&&now){f.classList.remove('in');void f.offsetWidth;f.classList.add('in')}});
@@ -7299,8 +7288,8 @@ function rkMeAt(b){const K=RK_K,n=(b>K.f4)+(b>K.v2)+(b>K.w2);if(b>=K.e0)return [
 function rkStage(b,into,run){const key=rkKey(b),sec=key[0],K=RK_K,w=S.mn.world,live=()=>S.sc?.run===run&&cur()?.id==='rk-4',M=S.rk,pl=mnPpl(),me=subjId();
   ['jessie','james','meowth','umb'].forEach(k=>{const e=mnEl(k);e?.classList.remove('rkblast');mnSay(k,'')});mnPut('umb',null);
   if(w!=='gym'){mnPut('durk',null);mnPut('marx',null)}
-  $('#rkcall').classList.toggle('on',key==='g0'||key==='c8');if(into===b&&(key==='g0'||key==='c8'))sfx('sfx-ring',.7);
-  if(w!=='corner')$('#rkslot')?.classList.remove('on','zoom');{const mg=$('#rkmagbig');mg.classList.toggle('on',w==='moon'&&(b===K.m3||b===K.m4));mg.classList.toggle('in',w==='moon'&&into===K.m3);if(into===K.m3)sfx('sfx-dex-page-added',.5);const mo=$("#rkfull");mo?.classList.toggle('on',w==='moon'&&b>=K.m1);mo?.classList.toggle('rise',w==='moon'&&into===K.m1)}if(w!=='safari')$('#rkdial')?.classList.remove('on');
+  
+  if(w!=='corner')$('#rkslot')?.classList.remove('on','zoom');{const mg=$('#rkmagbig');mg.classList.toggle('on',w==='moon'&&b===K.m4);mg.classList.toggle('in',w==='moon'&&into===K.m4);if(into===K.m4)sfx('sfx-dex-page-added',.5);const mo=$("#rkfull");mo?.classList.toggle('on',w==='moon'&&b>=K.m1);mo?.classList.toggle('rise',w==='moon'&&into===K.m1)}if(w!=='safari')$('#rkdial')?.classList.remove('on');
   if(w==='gym'){mnCam(RK_GCAM,false);const G=RK_G;mnAt('oak',G.oak,'d');
     // everyone in the hall; the subject at the foot of the stem until a pick, then at the table
     const others=pl.filter(({p})=>p.id!==me),spot=id=>id===me?rkMeAt(b):G.spots[others.findIndex(o=>o.p.id===id)%G.spots.length];
@@ -7356,8 +7345,8 @@ function rkSafari(b,into,run){const K=RK_K,F=RK_SF,live=()=>S.sc?.run===run,inn=
     setTimeout(()=>{if(!live())return;net.classList.remove('on');rope.classList.remove('on');mnGo2('ev6',F.aside,[F.bal[0],F.bal[1]-6],650);setTimeout(()=>{if(!live())return;mnPut('ev6',null);mnFlash([F.bal[0],F.bal[1]-30]);sfx('sfx-ball-poof',.6);bal.classList.add('shake');setTimeout(()=>bal.classList.remove('shake'),700)},700)},1300)}
   if(caught){const j=mnEl('ev2');j.classList.add('rkhit')}
   if(into===K.g5){net.classList.add('zap');sfx('sfx-denied',.4);cmtCry(135,.5)}
-  if(into===K.g6){setTimeout(()=>{if(!live())return;const A=F.aside,B=F.bal;mnEl('ev2')?.classList.add('rkzap');sfx('sfx-denied',.5);mnShot('rkz',[A[0],A[1]-22],[B[0],B[1]],700,()=>{if(!live())return;bal.classList.add('shake');sfx('sfx-bump',.6)})},400)}
-  else if(b===K.g6)bal.classList.add('shake');
+  if(into===K.g5){setTimeout(()=>{if(!live())return;const A=F.aside,B=F.bal;mnEl('ev2')?.classList.add('rkzap');sfx('sfx-denied',.5);mnShot('rkz',[A[0],A[1]-22],[B[0],B[1]],700,()=>{if(!live())return;bal.classList.add('shake');sfx('sfx-bump',.6)})},1700)}
+  else if(b===K.g5)bal.classList.add('shake');   // round 157d: g6 (Meowth's moral) is gone, Jolteon zaps the balloon on g5
   if(into===K.g7){bal.classList.add('shake');setTimeout(()=>{if(!live())return;mnFlash([F.bal[0],F.bal[1]-40]);sfx('sfx-ball-poof',.8);rope.classList.remove('on');net.classList.remove('on')},1200)}}
 // a straight walk between two map points (the Eeveelutions have no floor grid here)
 function mnGo2(k,a,b,ms){const el=mnEl(k);if(!el)return;mnPut(k,a,b[0]<a[0]?'l':'r',0);const d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d<1)return;mnWalk(k,[a,b],b[0]<a[0]?'l':'r',d/ms*1000)}
@@ -7368,8 +7357,8 @@ function rkNet(run,cb){const r=$('#rkrope'),n=$('#rknet');if(!n)return cb();r.cl
 function rkCorner(b,into,run){const K=RK_K,live=()=>S.sc?.run===run,sl=$('#rkslot'),bt=$('#rkbt'),close=b>=K.c2&&b<=K.c7;
   sl.classList.toggle('on',close);if(into===K.c2){sl.classList.remove('zoom');void sl.offsetWidth;setTimeout(()=>{if(live()){sl.classList.add('zoom');sfx('sfx-tink',.4)}},700)}else sl.classList.toggle('zoom',close);
   $('#rkhsg').textContent=ll('גריפינדור','Gryffindor');$('#rkhsp').textContent=ll('הפלפאף','Hufflepuff');
-  bt.classList.toggle('hg',b>=K.c3);bt.classList.toggle('hp2',b>=K.c4);bt.classList.toggle('hat1',b===K.c3);bt.classList.toggle('hat2',b===K.c4);
-  if(into===K.c3||into===K.c4)setTimeout(()=>{if(live())sfx('sfx-shooting-star',.4)},200);
+  bt.classList.toggle('hg',b>=K.c3);bt.classList.toggle('hp2',b>=K.c3);bt.classList.toggle('hat1',b===K.c3);bt.classList.toggle('hat2',b===K.c3);
+  if(into===K.c3)setTimeout(()=>{if(live())sfx('sfx-shooting-star',.4)},200);
   // HP: Pyroar 161 (top), Obstagoon 184 (bottom, Lv55); Overheat (139, no random factor) leaves Obstagoon on 45, Close Combat knocks Pyroar out
   if(into===K.cr2)setTimeout(()=>{if(live())rkCoins(run)},300);
   const hpP=$('#rkhpg'),nP=$('#rkhpn'),hpO=$('#rkhpo'),nO=$('#rkhpm'),hit1=b>K.c6||(b===K.c6&&into!==b),ko=b>K.c7||(b===K.c7&&into!==b),O1=45;
@@ -7395,8 +7384,8 @@ function rkMoon(b,into,run){const K=RK_K,P=MN_P.moon,live=()=>S.sc?.run===run,G=
   if(out)mnPut('clef0',null);
   if(!out)mnPut('clefw',null);
   else if(into===K.m5){mnPut('clefw',mnRing(0),'d',0);setTimeout(()=>{if(live())cmtCry(35,.6)},250);setTimeout(()=>{if(!live())return;mnWalk('clefw',[mnRing(0),...mnPath('moon',[18,10],P.clf)],'d',50,()=>{if(!live())return;mnPut('clefw',Cf,'d',0);mnSay('clefw','💧','mk')})},250)}  // round 155: her cry as she speaks (m5), like m20
-  else mnPut('clefw',Cf,b>=K.m9&&b<=K.m16?'l':'d',0);
-  if(into!==K.m5)mnSay('clefw',b>=K.m5&&b<=K.m7?'💧':b>=K.m20?'♪':'','mk');
+  else mnPut('clefw',Cf,b>=K.m9&&b<=K.m15?'l':'d',0);
+  if(into!==K.m5)mnSay('clefw',b>=K.m5&&b<=K.m6?'💧':b>=K.m20?'♪':'','mk');
   if(into===K.m20){cmtCry(35,.7);const c=mnEl('clefw');c?.classList.remove('mnhop');void c?.offsetWidth;c?.classList.add('mnhop')}
   // her type: NORMAL from "you were a Normal-type Pokémon" (m11), FAIRY from m15
   {const el=mnEl('clefw');if(el&&!el.querySelector('.mntag'))el.insertAdjacentHTML('beforeend','<i class="mntag" style="display:none"></i>');const t=el?.querySelector('.mntag');
@@ -7410,7 +7399,7 @@ function rkMoon(b,into,run){const K=RK_K,P=MN_P.moon,live=()=>S.sc?.run===run,G=
   // the bush: Monica, Rachel and Phoebe hide behind it (left, away from Team Rocket) from m0; m8: '!' over them, they duck, the bush shakes,
   // clothes fly, and out step Elsa, Katniss and Beyoncé (Halo), who walk up and stand round Clefairy; the one speaking hops
   const bu=$('#rkbush');if(bu){bu.style.display='';bu.classList.remove('shake')}
-  const CS={mon:'elsa',rac:'kat',pho:'bey'},F=RK_MN.fem,H=RK_MN.fr0,spk=x=>x>=K.m9&&x<=K.m12||x===K.m19?'elsa':x===K.m13||x===K.m15?'kat':x===K.m14||x===K.m16?'bey':'';
+  const CS={mon:'elsa',rac:'kat',pho:'bey'},F=RK_MN.fem,H=RK_MN.fr0,spk=x=>x>=K.m9&&x<=K.m12||x===K.m19?'elsa':x===K.m13||x===K.m15?'kat':x===K.m14?'bey':'';
   ['mon','rac','pho'].forEach((f,i)=>{const pk='cp'+f,ck=CS[f];mnSay(pk,'');
     // round 155: m8 = the idea ('!'), then duel 3 (mq), then m8b = the costume change
     // round 155 (Eyal): on m0 the three walk in from the west and slip behind the trees, so the room sees who is hiding there
@@ -7495,7 +7484,7 @@ function rkGo(d){const C=S.sc,b=C.b,K=RK_K;
 // the end of the course: its cry after each motto, beside Meowth, blasting off with them); duel 2 they win the money and stay; duel 3 they
 // blast off anyway. The beats of the branch not taken (6th field R/W/U) are skipped by rkGo. Results: state.rkd {eve, 1..3:{win,ids,by,pick,
 // sid,rt,wt}}; the open duel: S.rk.duel. Pictures and Umbreon's sprites: app/rk_duel_build.py.
-const RK_DU_T={1:30,2:45,3:30},RK_DF=[440/900,362/629,112/900];
+const RK_DU_T={1:25,2:40,3:25},RK_DF=[440/900,362/629,112/900];   // round 157d: duels 5 s shorter each
 const RK_DU={1:{ti:['מצאו את האיבי החסר','Find the missing Eevee']},
   2:{ti:['מי ינצח בקרב?','Who wins the battle?'],ans:1,o:[['פיירור מנצח','Pyroar wins'],['אובסטגון מנצח','Obstagoon wins'],['תיקו','A draw']]},
   3:{ti:['מה מכל אלה לא קרה ב־2013?','Which of these did NOT happen in 2013?'],ans:1,
@@ -9184,7 +9173,7 @@ const pqPosOf=(key,k)=>{const o=S.pqPos?.[key];const i=o?o.indexOf(k):-1;return 
 function leagueSpot(){const G=['s-memory','c-memory','d-battle','quizwin','pq-stats','pq-evo'];let last=null;for(let i=SEQ.length-1;i>=0;i--){if(!G.includes(SEQ[i].id))continue;if(last&&G.includes(SEQ[i+1]?.id))continue;if(!last&&/^pq-/.test(SEQ[i].id)){SEQ[i].final=true;last=SEQ[i];continue}if(last)continue;const it={kind:'league',id:'league',fin:true};last=it;SEQ.splice(i+1,0,it)}}
 // round 51: in new rooms trainer n comes between course 2n+1 and course 2n+2 (not at the start of the part)
 function trMid(){if(ROOM.legacy)return;[1,2,3].forEach(n=>{const i=SEQ.findIndex(x=>x.id==='x-trainer-'+n);if(i<0)return;let j=-1;SEQ.forEach((x,k)=>{if(courseOf(x.id)===2*n+1)j=k});if(j<0)return;const it=SEQ.splice(i,1)[0];if(j>i)j--;SEQ.splice(j+1,0,it)})}
-function seqDrop(){if(!ROOM.legacy)SEQ=SEQ.filter(x=>x.id!=='pq-stats'&&x.id!=='quizwin'&&x.id!=='k-questionnaire'&&x.id!=='c-pop'&&x.id!=='d-thinker');else SEQ=SEQ.filter(x=>x.id!=='ev-move'&&x.id!=='pq-ev-move')}
+function seqDrop(){if(!ROOM.legacy)SEQ=SEQ.filter(x=>x.id!=='pq-stats'&&x.id!=='quizwin'&&x.id!=='k-questionnaire'&&x.id!=='c-pop'&&x.id!=='d-thinker'&&x.id!=='d-battle');else SEQ=SEQ.filter(x=>x.id!=='ev-move'&&x.id!=='pq-ev-move')}
 function buildSeq(){const sk=skipSet();S.skipKey=JSON.stringify([...sk].sort());SEQ=[];S.slides.forEach((s,i)=>{if(!slideOn(s.id,sk))return;if(s.id==='closing')SEQ.push({kind:'awards',id:'awards'});if(s.id==='s-science')SEQ.push({kind:'lake',id:'s-lake'});if(s.id==='s-paradigm')SEQ.push({kind:'pika',id:'s-pika'});if(s.id==='s-buzz'&&!ROOM.legacy)SEQ.push({kind:'kq',id:'o-quiz'});else SEQ.push({kind:'slide',i,id:s.id});if(s.id==='c-thinkers')SEQ.push({kind:'cmt',id:'c-cmt'});if(s.id==='s-science')SEQ.push({kind:'why',id:'s-why'});if(s.id==='x-finale')SEQ.push({kind:'hof',id:'hof'});if(s.id==='t-steel')SEQ.push({kind:'quizwin',id:'quizwin'})});seqDrop();trMid();if(twOn()){const c=SEQ.findIndex(x=>x.id==='cover');if(c>=0)SEQ.splice(c+1,0,{kind:'town',id:'w-pewter'});TW_AT.forEach(([id,w])=>{const k=w.course?SEQ.findIndex(x=>x.kind==='slide'&&courseOf(x.id)===w.course):SEQ.findIndex(x=>x.id===w.before);if(k>0)SEQ.splice(k,0,{kind:'town',id})});Object.entries(SC_DROP).forEach(([id,L])=>{const a=SEQ.findIndex(x=>x.id===L[0]);if(a<0)return;const pre=SEQ.slice(0,a).filter(x=>L.includes(x.id)).length;SEQ=SEQ.filter(x=>!L.includes(x.id));SEQ.splice(a-pre,0,{kind:'scene',id})});Object.entries(SC).forEach(([id,c])=>{if(!c.before)return;const a=SEQ.findIndex(x=>x.id===c.before);if(a>=0)SEQ.splice(a,0,{kind:'scene',id})})}pqShuffle();leagueSpot()}
 function skipSync(){if(!isScreen()||!S.slides||!SEQ.length)return;const k=JSON.stringify([...skipSet()].sort());if(k===S.skipKey)return;const id=cur()?.id,old=SEQ.slice(0,POS+1).map(x=>x.id);buildSeq();
   let p=SEQ.findIndex(x=>x.id===id);if(p<0){p=0;old.forEach(o=>{const j=SEQ.findIndex(x=>x.id===o);if(j>=0)p=j})}POS=p;HOF=0;SUB=0;show(true)}
