@@ -1356,7 +1356,7 @@ html:not(.en) .ctrhint,html:not(.en) .facts,html:not(.en) .lgbreak{direction:rtl
 .mirw{position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0}
 /* round 114e: width/height don't glide: a sprite's box growing over a sheet shown at its new size showed the neighbouring frames (a row of little Chandlers) */
 .mira{position:absolute;box-sizing:border-box;image-rendering:pixelated;background-repeat:no-repeat;transform-origin:0 0;transition:left .42s linear,top .42s linear,opacity .3s}.mira.mirt{overflow:visible;overflow-wrap:break-word}.mira svg{display:block}video.mira{object-fit:cover}
-.gbscr.gbsm{width:min(100%,calc(34vh*10/9));aspect-ratio:10/9;align-self:center;min-height:0;flex:none}
+.gbscr.gbsm{width:min(100%,calc(34vh*10/9));aspect-ratio:10/9;align-self:center;min-height:0;flex:none}.gbsm .mircap{display:none!important}.gbscr.gbmm{padding:6px;gap:4px;overflow:hidden;justify-content:center}.gbmm .mmti{font-size:13px}.gbmm .mmgym{margin:0 auto}
 .gbwr .gbpan{margin-top:14px;background:var(--night);border:6px solid #4E5263;border-radius:12px;padding:14px;color:#F6F1E7;box-shadow:0 2px 0 #3B3E4C}
 .gbwr .gbpan .card{background:rgba(255,255,255,.05)}
 .mir.mini{height:auto;aspect-ratio:10/9;width:min(100%,300px);margin:4px auto 12px;border-radius:12px;border:3px solid #283040}
@@ -2809,7 +2809,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796656667';
+const BUILDV='1796660716';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -3931,7 +3931,8 @@ function stagePhoto(){
 // The atoms go to the Realtime Database (mir/<code>, one field per atom, only what changed, at most every ~0.4 s); with no RTDB the whole
 // snapshot goes to Firestore stage/view, slower and only while the day's read meter allows. The phone draws it in the Game Boy screen.
 const MIR_ROOTS=['.lgp','#lkcam','.lsmap','.ofgym','#scmap','#scgym','#twgbox','#tw','.ctrp','.svgym','#twmini'],MIR_TXT='.qbang,.lsbub,.twbang,.lwbang';
-const MIR_OV=['#qbt','#mgbt.on','#cpop','#rkdu','#photoov.show'],MIR_SKIP='#segclock,#twskip,.scbox,.rcmini,.twhud,#qclock,.toast,#toast,.gear';
+const MIR_OV=['#qbt','#mgbt.on','#cpop','#photoov.show'],MIR_SKIP='#segclock,#twskip,.scbox,.rcmini,.twhud,#qclock,.toast,#toast,.gear,.rkdu,#rkdu,.twmn,.twname';
+// round 162: pictures made in the page (a recast lecturer's frames are data: URLs) go once into D.U and the atoms point at them ('@id')
 const mirScrOn=id=>false; // round 161: the phone never shows a slide (Eyal); no world = the last gym (mmView)
 function mirVis(e){if(!e)return false;const r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.width>40&&r.height>40&&+cs.opacity>.05&&cs.visibility!=='hidden'&&cs.display!=='none'&&!e.classList.contains('off')&&!e.classList.contains('gone')}
 function mirRoot(){for(const q of MIR_ROOTS){const e=document.querySelector(q);if(e&&mirVis(e))return e}return null}
@@ -3960,9 +3961,10 @@ function mirSnap(){const cv=$('#cv');if(!cv)return null;const CR=cv.getBoundingC
   const AN=new Map(),KF={},RUN=[];
   for(const a of document.getAnimations()){const t=a.effect?.target;if(!t||!(t instanceof Element)||!a.animationName||!tops.some(r=>r.contains(t)))continue;
     const tm=a.effect.getTiming();if(tm.iterations!==Infinity||a.playState!=='running')continue;const nm=a.animationName;
-    if(!KF[nm]){try{KF[nm]=a.effect.getKeyframes().map(f=>{const o={offset:Math.round(f.computedOffset*1000)/1000};for(const p in f){if(['offset','computedOffset','composite'].includes(p)||f[p]==null||f[p]==='')continue;if(p==='easing'&&f[p]==='linear')continue;o[p]=String(f[p])}return o})}catch(e){continue}}
+    if(!KF[nm]){try{KF[nm]=a.effect.getKeyframes().map(f=>{const o={offset:Math.round(f.computedOffset*1000)/1000};for(const p in f){if(['offset','computedOffset','composite'].includes(p)||f[p]==null||f[p]==='')continue;if(p==='easing'&&f[p]==='linear')continue;o[p]=p==='transform'?String(f[p]).replace(/translate[XY]?\([^)]*%[^)]*\)/g,'').trim()||'none':String(f[p])}return o})}catch(e){continue}}
     (AN.get(t)||AN.set(t,[]).get(t)).push([nm,Math.round(+tm.duration||1000),tm.easing==='linear'?'':tm.easing,tm.direction==='normal'?'':tm.direction]);RUN.push([a,a.currentTime]);try{a.cancel()}catch(e){}}
-  const X=CR.left,Y=CR.top,A=[],seen={},opC=new Map(),fC=new Map(),atomEl=new Set();
+  const X=CR.left,Y=CR.top,A=[],seen={},opC=new Map(),fC=new Map(),atomEl=new Set(),U={};
+  const uR=u=>{u=mirRel(u);if(!u.startsWith('data:'))return u;if(u.length>150000)return null;let h=0;for(let i=0;i<u.length;i+=3)h=(h*31+u.charCodeAt(i))|0;const id='d'+(h>>>0).toString(36)+u.length.toString(36);U[id]=u;return '@'+id};
   const K=(el,pid,x)=>{const b=mirKey((pid||'e')+'_'+(el.id||String(typeof el.className==='string'?el.className:el.tagName).split(' ')[0])+'_'+String(x||'').slice(-40)),n=seen[b]=(seen[b]||0)+1;return n>1?b+'_'+n:b};
   const isTop=el=>tops.includes(el),clC=new Map();
   const clOf=el=>{const p=el.parentElement;if(!p||isTop(el))return null;if(clC.has(p))return clC.get(p);let c=clOf(p);const cs=getComputedStyle(p);if(/hidden|clip/.test(cs.overflow)){const r=p.getBoundingClientRect(),b=[(r.left-X)/k,(r.top-Y)/k,(r.right-X)/k,(r.bottom-Y)/k];c=c?[Math.max(c[0],b[0]),Math.max(c[1],b[1]),Math.min(c[2],b[2]),Math.min(c[3],b[3])]:b}clC.set(p,c);return c};
@@ -3995,7 +3997,7 @@ function mirSnap(){const cv=$('#cv');if(!cv)return null;const CR=cv.getBoundingC
         const M=mirMat(p),x0=(r.left-X)/k+(bl+L)*sx+M.e*sx,y0=(r.top-Y)/k+(bt+T)*sx+M.f*sx,a={b:[mirR(x0),mirR(y0),mirR(W*sx),mirR(H*sx)],n:order++};
         if(Math.abs(M.b)>.01||Math.abs(M.c)>.01||M.a<0||M.d<0)a.m=[M.a,M.b,M.c,M.d].map(v=>Math.round(v*1000)/1000);if(Math.abs(sx-1)>.01)a.q=[Math.round(sx*1000)/1000,Math.round(sx*1000)/1000];
         const z=zOf(el),pz=parseInt(p.zIndex);a.z=z+(pz||0)+.5;const o=Math.round(opOf(el)*+p.opacity*100)/100;if(o<.05)continue;if(o<1)a.o=o;const f=fOf(el);if(f)a.f=f;
-        if(box)a.c=box;if(bu){a.u=mirRel(bu);a.s=p.backgroundSize;a.p=p.backgroundPosition}if(txt){a.x=txt.slice(0,40);a.ft=p.font;a.co=p.color;if(p.textShadow!=='none')a.ts=p.textShadow;a.ta=p.textAlign}
+        if(box)a.c=box;if(bu&&uR(bu)){a.u=uR(bu);a.s=p.backgroundSize;a.p=p.backgroundPosition}if(txt){a.x=txt.slice(0,40);a.ft=p.font;a.co=p.color;if(p.textShadow!=='none')a.ts=p.textShadow;a.ta=p.textAlign}
         const an=AN.get(el);if(an)a.an=an;a.k=K(el,pid,ps);A.push(a)}
       if(!inView(r))continue;const op=opOf(el);if(op<.05)continue;
       if(tg==='svg'){let h=el.outerHTML;if(h.length>6000)continue;if(!el.getAttribute('viewBox')){const w=el.width?.baseVal?.value||r.width/k,hh=el.height?.baseVal?.value||r.height/k;h=h.replace(/^<svg/,`<svg viewBox="0 0 ${w} ${hh}"`)}
@@ -4004,15 +4006,15 @@ function mirSnap(){const cv=$('#cv');if(!cv)return null;const CR=cv.getBoundingC
       if(tg==='CANVAS'||tg==='INPUT'||tg==='TEXTAREA'||tg==='BUTTON'&&false)continue;
       const ex={};let key='';
       if(el.matches(MIR_TXT)){const t=(el.textContent||'').trim().slice(0,60);if(t){ex.x=t;ex.ft=cs.font;ex.co=cs.color;ex.ta='center';txtDone.add(el)}}
-      if(tg==='IMG'){const u=el.getAttribute('src')||'';if(!u||(u.startsWith('data:')&&u.length>400)||!el.naturalWidth)continue;ex.u=mirRel(u);ex.i=1;key=ex.u;if(cs.objectFit&&cs.objectFit!=='fill')ex.of=cs.objectFit}
+      if(tg==='IMG'){const u=el.getAttribute('src')||'';if(!u||!el.naturalWidth||!uR(u))continue;ex.u=uR(u);ex.i=1;key=ex.u;if(cs.objectFit&&cs.objectFit!=='fill')ex.of=cs.objectFit}
       else{const bi=cs.backgroundImage;const um=bi&&bi!=='none'?bi.match(/url\(["']?([^"')]+)["']?\)/):null;
-        if(um&&!(um[1].startsWith('data:')&&um[1].length>400)){const u=um[1],ow=el.offsetWidth||r.width/k,oh=el.offsetHeight||r.height/k,nat=mirNat(u);const[bw,bh]=(cs.backgroundSize||'auto').split(',')[0].trim().split(' ');
+        if(um&&uR(um[1])){const u=um[1],ow=el.offsetWidth||r.width/k,oh=el.offsetHeight||r.height/k,nat=mirNat(u);const[bw,bh]=(cs.backgroundSize||'auto').split(',')[0].trim().split(' ');
           const px=v=>/px$/.test(v||'')?parseFloat(v):null;let BW=px(bw),BH=px(bh??'auto'),ok=true;
           if(BW==null||BH==null){if(bw==='cover'||bw==='contain'){if(!nat)ok=false;else{const kk=(bw==='cover'?Math.max:Math.min)(ow/nat[0],oh/nat[1]);BW=nat[0]*kk;BH=nat[1]*kk}}
             else if(/%$/.test(bw)){BW=ow*parseFloat(bw)/100;BH=/%$/.test(bh||'')?oh*parseFloat(bh)/100:(nat?BW*nat[1]/nat[0]:oh)}
             else{if(!nat)ok=false;else if(BW==null&&BH==null){BW=nat[0];BH=nat[1]}else if(BW==null)BW=BH*nat[0]/nat[1];else BH=BW*nat[1]/nat[0]}}
           if(ok){const[pxs,pys]=(cs.backgroundPosition||'0px 0px').split(',')[0].trim().split(' '),pp=(v,free)=>/%$/.test(v||'')?free*parseFloat(v)/100:(parseFloat(v)||0);
-            ex.u=mirRel(u);ex.s=[mirR(BW),mirR(BH)];ex.p=[mirR(pp(pxs,ow-BW)),mirR(pp(pys,oh-BH))];key=ex.u;const rp=cs.backgroundRepeat;if(rp&&rp!=='no-repeat')ex.rp=rp}
+            ex.u=uR(u);ex.s=[mirR(BW),mirR(BH)];ex.p=[mirR(pp(pxs,ow-BW)),mirR(pp(pys,oh-BH))];key=ex.u;const rp=cs.backgroundRepeat;if(rp&&rp!=='no-repeat')ex.rp=rp}
           else S.mirMiss=1}
         const box=mirBox(cs);if(box)ex.c=box}
       // text: the element's own words (inline children are read with it)
@@ -4025,7 +4027,7 @@ function mirSnap(){const cv=$('#cv');if(!cv)return null;const CR=cv.getBoundingC
   for(const[a,t]of RUN){try{a.play();if(t!=null)a.currentTime=t}catch(e){}}
   A.sort((p,q)=>(p.z||0)-(q.z||0)||p.n-q.n);const out={};A.forEach((a,i)=>{a.n=i;out[a.k]=a;delete a.k});
   const usedK={};A.forEach(a=>(a.an||[]).forEach(s=>usedK[s[0]]=KF[s[0]]));
-  const D={v:2,a:out,rd:Math.round(meterGet()/500)*500};if(Object.keys(usedK).length)D.K=usedK;
+  const D={v:2,a:out,rd:Math.round(meterGet()/500)*500};if(Object.keys(usedK).length)D.K=usedK;if(Object.keys(U).length)D.U=U;
   if(scr||full){D.sc=1}else if(root){const rr=root.getBoundingClientRect();D.w=[mirR((rr.left-X)/k),mirR((rr.top-Y)/k),mirR(rr.width/k),mirR(rr.height/k)];if(root.matches('#tw,.ctrp,#lkcam,.lsmap,#scmap'))D.fm=1}
   const nm=(root?.querySelector('.twmn,.twname')?.textContent||'').trim();if(nm)D.nm=nm.slice(0,40);
   const sb=document.querySelector('.scbox');if(sb&&S.scLine&&mirVis(sb)&&!sb.closest('.trmode')){D.cap={n:(sb.querySelector('.scname')?.textContent||'').trim().slice(0,40),x:S.scLine.slice(0,400),i:S.scLineN||0}}
@@ -4034,9 +4036,10 @@ function mirSnap(){const cv=$('#cv');if(!cv)return null;const CR=cv.getBoundingC
 function mirRtOk(){return !!(S.rt&&S.rtOn)}
 function mirPub(){if(!isScreen()||!S.db||ROOM.legacy||!twOn()||!S.screenOn)return;const now=Date.now();if(now-(S.mirAt||0)<380)return;S.mirAt=now;
   let D=null;try{D=mirSnap()}catch(e){console.error(e)}if(!D)D={v:2,a:{}};if(D.rd==null)D.rd=Math.round(meterGet()/500)*500;const rt=mirRtOk();
-  if(rt){const L=S.mirSent;if(!L||L.rt!==S.rtGen){const as={};for(const k in D.a)as[k]=JSON.stringify(D.a[k]);S.mirSent={rt:S.rtGen,as,f:{}};['w','sc','fm','nm','cap','K','rd'].forEach(f=>S.mirSent.f[f]=JSON.stringify(D[f]??null));
+  if(rt){const L=S.mirSent;if(!L||L.rt!==S.rtGen){const as={};for(const k in D.a)as[k]=JSON.stringify(D.a[k]);S.mirSent={rt:S.rtGen,as,f:{},us:{...(D.U||{})}};['w','sc','fm','nm','cap','K','rd'].forEach(f=>S.mirSent.f[f]=JSON.stringify(D[f]??null));
       S.rt.ref('mir/'+ROOM.code).set({...D,t:now}).catch(e=>console.warn('mir set',e));S.mirN=(S.mirN||0)+1;return}
     const up={};let n=0;for(const f of ['w','sc','fm','nm','cap','K','rd']){const s=JSON.stringify(D[f]??null);if(s!==L.f[f]){up[f]=D[f]??null;L.f[f]=s;n++}}
+    for(const h in (D.U||{}))if(!L.us[h]){up['U/'+h]=D.U[h];L.us[h]=1;n++}
     for(const k in D.a){const s=JSON.stringify(D.a[k]);if(s!==L.as[k]){up['a/'+k]=D.a[k];L.as[k]=s;n++}}for(const k in L.as)if(!(k in D.a)){up['a/'+k]=null;delete L.as[k];n++}
     if(!n)return;up.t=now;S.rt.ref('mir/'+ROOM.code).update(up).catch(e=>console.warn('mir up',e));S.mirN=(S.mirN||0)+1;return}
   // Firestore fallback: the whole snapshot, at most every 1 s (3 s once the day's reads pass 30k, none past 45k)
@@ -4061,7 +4064,10 @@ function mvSend(o){o={...o,at:Date.now()};if(mirRtOk()&&!ROOM.legacy)S.rt.ref('m
 function gbWrap(app){const col=app.querySelector('.col');if(!col||ROOM.legacy||S.remoteMode||!S.state||!S.me)return;const me=person(S.me);if(!me||me.remote||isPresenter(me))return;
   if(col.querySelector('#mir:not(.mini)')||!(mirOk()||mmOk()))return;if(S.state.revealed&&S.state.result)return;
   col.querySelectorAll('.mir.mini').forEach(e=>e.remove());
-  const scr=document.createElement('div');const mm=!mirOk();scr.className=mm?'gbscr':'gbscr mirm gbsm';scr.innerHTML=mm?mmView(me,'').split(photosBtn()).join('').split(gbPad()).join(''):mirView(null,'');
+  const scr=document.createElement('div');const mm=!mirOk();scr.className=mm?'gbscr gbsm gbmm':'gbscr mirm gbsm';
+  // round 162: the gym fits INSIDE the small screen (it was drawn at the phone's full width and stuck out of the frame)
+  const W=Math.min(col.clientWidth||innerWidth-32,innerHeight*.34*10/9),fit=[W-24-12-6,W*.9-24-12-6-26];
+  scr.innerHTML=mm?mmView(me,'',fit).split(photosBtn()).join('').split(gbPad()).join(''):mirView(null,'');
   const pan=document.createElement('div');pan.className='gbpan';[...col.children].forEach(e=>pan.appendChild(e));col.appendChild(scr);col.appendChild(pan);col.classList.add('gbcol','gbwr')}
 function mirFollow(){const g=S.game?.g;return ['town','center'].includes(g)||(g==='lake'&&S.game.ph==='play')||(g==='rkpick'&&S.game.who===S.me)}
 function mirOk(){return !ROOM.legacy&&!!S.mir?.D&&!!S.mir.D.a&&Object.keys(S.mir.D.a).length>0}
@@ -4069,27 +4075,31 @@ function mirOk(){return !ROOM.legacy&&!!S.mir?.D&&!!S.mir.D.a&&Object.keys(S.mir
 function mirView(me,note,cls){return `<div class="mir${cls?' '+cls:''}" id="mir"><div class="mirw" id="mirw"></div><b class="mirnm" id="mirnm"></b>${note?`<p class="mirnote">${note}</p>`:''}<div class="mircap" id="mircap" hidden><b></b><p></p></div></div>`}
 function mirMini(){return mirOk()?mirView(null,'','mini'):''}
 const mirPx=(s,k)=>String(s).replace(/(-?\d*\.?\d+)px/g,(m,n)=>Math.round(n*k*100)/100+'px');
-function mirPaint(){const box=$('#mir'),w=$('#mirw');if(!box||!w||!mirOk())return;const D=S.mir.D,A=Object.entries(D.a).map(([k,a])=>({k,...a})).sort((p,q)=>p.n-q.n);
+function mirPaint(){const box=$('#mir'),w=$('#mirw');if(!box||!w||!mirOk())return;const D=S.mir.D,UU=D.U||{},A=Object.entries(D.a).map(([k,a])=>({k,...a,u:a.u&&a.u[0]==='@'?UU[a.u.slice(1)]||'':a.u})).filter(a=>a.u!==''||!('u' in a)).sort((p,q)=>p.n-q.n);
   const cw=box.clientWidth,ch=box.clientHeight;if(!cw||!ch)return;let sc,ox,oy;
-  // round 161: ONE camera for the whole picture (the atoms sit in canvas px inside #mirw, the zoom is #mirw's own transform), so a zoom
-  // is one smooth move, not every object gliding on its own; it changes only when the scene does (or when following me), not per step
-  const fol=mirFollow();let follow=false;
+  // round 162 (Eyal: 'the picture keeps sliding in on every click'): the camera is FIXED for a world. It is aimed once when the world
+  // changes (a cut, no glide) and moves again only if what happens in it leaves the frame; a click, a new line, a new beat never move it.
+  // Following me (walks, the Center, the lake, the ball pick) keeps one zoom and glides after me.
+  const fol=mirFollow();let follow=false;const bk=cw+'x'+ch,C=S.mirCam;
+  const wk=[D.sc?'s':'',(D.w||[]).map(Math.round).join(',')].join('|');
   if(D.sc||!D.w){sc=Math.min(cw/1920,ch/1080);ox=(cw-1920*sc)/2;oy=(ch-1080*sc)/2}
-  else{const[wx,wy,ww,wh]=D.w;let fx=wx+ww/2,fy=wy+wh/2;sc=Math.max(cw/ww,ch/wh);
-    const me=D.fm&&fol&&A.find(a=>a.k.startsWith(mirKey(S.me+'_'))&&(a.u||a.c));
-    if(me){follow=true;fx=me.b[0]+me.b[2]/2;fy=me.b[1]+me.b[3]/2;sc=Math.max(sc,Math.min(cw/Math.min(ww,520),sc*3.2))}
-    const P=A.filter(a=>(a.o??1)>.05&&a.b[2]*a.b[3]<ww*wh*.6&&a.b[0]+a.b[2]>wx&&a.b[0]<wx+ww&&a.b[1]+a.b[3]>wy&&a.b[1]<wy+wh&&a.b[2]>4);
-    if(!me&&P.length){const x0=Math.min(...P.map(a=>a.b[0])),x1=Math.max(...P.map(a=>a.b[0]+a.b[2])),y0=Math.min(...P.map(a=>a.b[1])),y1=Math.max(...P.map(a=>a.b[1]+a.b[3]));
-      fx=(x0+x1)/2;fy=(y0+y1)/2;const zs=Math.min(cw/((x1-x0)*1.3+40),ch/((y1-y0)*1.3+40));sc=Math.max(sc,Math.min(zs,sc*2.2))}
-    ox=Math.min(-wx*sc,Math.max(cw-(wx+ww)*sc,cw/2-fx*sc));oy=Math.min(-wy*sc,Math.max(ch-(wy+wh)*sc,ch/2-fy*sc))}
-  const bk=cw+'x'+ch,sk=[S.deck?.pos,D.cap?.i,(D.w||[]).join(','),D.sc?1:0,follow?1:0].join('|'),C=S.mirCam,fresh=!C||w.dataset.bk!==bk||!w.children.length;
-  let how='';
-  if(fresh)how='none';else if(follow)how='transform .45s linear';
-  else if(C.sk!==sk)how='transform .9s ease-in-out';
-  else{const big=Math.abs(Math.log(sc/C.sc))>.3||Math.abs((cw/2-ox)/sc-(cw/2-C.ox)/C.sc)*sc>cw*.35||Math.abs((ch/2-oy)/sc-(ch/2-C.oy)/C.sc)*sc>ch*.35;
-    if(big)how='transform .9s ease-in-out';else{sc=C.sc;ox=C.ox;oy=C.oy}}
-  if(how){w.style.transition=how;w.style.transform=`translate(${Math.round(ox)}px,${Math.round(oy)}px) scale(${sc})`}
-  S.mirCam={sc,ox,oy,sk};w.dataset.bk=bk;
+  else{const[wx,wy,ww,wh]=D.w,cov=Math.max(cw/ww,ch/wh);
+    const clamp=(s,fx,fy)=>[Math.min(-wx*s,Math.max(cw-(wx+ww)*s,cw/2-fx*s)),Math.min(-wy*s,Math.max(ch-(wy+wh)*s,ch/2-fy*s))];
+    const me=D.fm&&fol&&ww>1200&&A.filter(a=>a.k.startsWith(mirKey(S.me+'_'))&&a.u&&(a.o??1)>.3&&!/mon|fol|twm|zz|cr\//.test(a.k+a.u)&&a.b[2]>8&&a.b[0]>=wx&&a.b[0]+a.b[2]<=wx+ww&&a.b[1]>=wy&&a.b[1]+a.b[3]<=wy+wh).sort((p,q)=>q.b[2]*q.b[3]-p.b[2]*p.b[3])[0];
+    if(me){follow=true;sc=Math.max(cov,Math.min(cw/Math.min(ww,520),cov*3.2));[ox,oy]=clamp(sc,me.b[0]+me.b[2]/2,me.b[1]+me.b[3]/2)}
+    else{const P=A.filter(a=>(a.o??1)>.05&&a.b[2]*a.b[3]<ww*wh*.5&&a.b[0]+a.b[2]>wx&&a.b[0]<wx+ww&&a.b[1]+a.b[3]>wy&&a.b[1]<wy+wh&&a.b[2]>4&&a.b[3]>4);
+      const fg=P.length?[Math.max(wx,Math.min(...P.map(a=>a.b[0]))),Math.max(wy,Math.min(...P.map(a=>a.b[1]))),Math.min(wx+ww,Math.max(...P.map(a=>a.b[0]+a.b[2]))),Math.min(wy+wh,Math.max(...P.map(a=>a.b[1]+a.b[3])))]:null;
+      const same=C&&C.wk===wk&&!C.f&&w.dataset.bk===bk&&w.children.length;
+      // still in frame? (the view in world px vs the foreground box, with a little slack)
+      const inFrame=same&&(!fg||(()=>{const v0=-C.ox/C.sc,v1=(cw-C.ox)/C.sc,u0=-C.oy/C.sc,u1=(ch-C.oy)/C.sc,iw=Math.max(0,Math.min(v1,fg[2])-Math.max(v0,fg[0])),ih=Math.max(0,Math.min(u1,fg[3])-Math.max(u0,fg[1]));return iw*ih>=.8*(fg[2]-fg[0])*(fg[3]-fg[1])})());
+      if(inFrame){sc=C.sc;ox=C.ox;oy=C.oy}
+      else{sc=cov;let fx=wx+ww/2,fy=wy+wh/2;if(fg){fx=(fg[0]+fg[2])/2;fy=(fg[1]+fg[3])/2;const zs=Math.min(cw/((fg[2]-fg[0])*1.25+60),ch/((fg[3]-fg[1])*1.25+60));sc=Math.max(cov,Math.min(zs,cov*1.8))}
+        [ox,oy]=clamp(sc,fx,fy)}}}
+  const sk=wk+(follow?'|f':''),moved=!C||Math.abs(C.sc-sc)>1e-4||Math.abs(C.ox-ox)>.5||Math.abs(C.oy-oy)>.5;
+  let how='';const fresh=!C||w.dataset.bk!==bk||!w.children.length||C.wk!==wk;
+  if(fresh)how='none';else if(moved)how=follow&&C.f?'transform .45s linear':'transform .8s ease-in-out';
+  if(how||!w.style.transform){w.style.transition=how||'none';w.style.transform=`translate(${Math.round(ox)}px,${Math.round(oy)}px) scale(${sc})`;if(how)S.mirMoves=(S.mirMoves||0)+1}
+  S.mirCam={sc,ox,oy,sk,wk,f:follow};w.dataset.bk=bk;
   const nm=$('#mirnm');if(nm)nm.textContent=D.nm||'';
   const old=new Map([...w.children].map(e=>[e.dataset.k,e])),keep=[];
   A.forEach(a=>{const ty=a.sv?'s':a.vd?'v':a.i?'i':'d';let e=old.get(a.k);if(!e||e.dataset.t!==ty){e=document.createElement(ty==='i'?'img':ty==='v'?'video':'div');e.dataset.k=a.k;e.dataset.t=ty;e.className='mira';e.style.transition='none';if(ty==='v'){e.muted=true;e.loop=true;e.playsInline=true;e.autoplay=true}}
@@ -4125,7 +4135,7 @@ function mirCapPaint(){const b=$('#mircap');if(!b)return;const c=S.mir?.D?.cap,m
   if(b.dataset.id===id)return;b.dataset.id=id;clearInterval(S.mirCapT);let i=0;p.textContent='';S.mirCapT=setInterval(()=>{if(!p.isConnected){clearInterval(S.mirCapT);return}i+=2;p.textContent=c.x.slice(0,i);if(i>=c.x.length)clearInterval(S.mirCapT)},30)}
 // round 96: the phone's default screen is the frame story: the gym inside the Game Boy, everyone seated, you marked
 function mmOk(){const m=S.deck?.mm;return !ROOM.legacy&&!!m&&!!TOWN[TOWN.gymOf?.[m.t]]}
-function mmView(me,note){const m=S.deck.mm,G=TOWN[TOWN.gymOf[m.t]],[x0,y0,x1,y1]=G.view,aw=Math.max(220,Math.min(innerWidth,520)-64),k=aw/((x1-x0+1)*G.t),c=G.t*k,h=Math.round((y1-y0+1)*c);
+function mmView(me,note,fit){const m=S.deck.mm,G=TOWN[TOWN.gymOf[m.t]],[x0,y0,x1,y1]=G.view,aw=fit?Math.max(80,Math.min(fit[0],fit[1]*(x1-x0+1)/(y1-y0+1))):Math.max(200,Math.min(innerWidth,520)-100),k=aw/((x1-x0+1)*G.t),c=G.t*k,h=Math.round((y1-y0+1)*c);
   const at=(x,y)=>`left:${(x+.5-x0)*c}px;top:${(y+.95-y0)*c}px`,P=gamePlayers().filter(p=>lkAv(p)).slice(0,G.seats.length);
   let lect='';if(G.lect){const[lx,ly]=G.lect;lect=m.l?`<div class="twseat lect" style="${at(lx,ly)};z-index:${Math.round(ly*10)}"><img class="lectmini" src="img/lect-${m.l}.png" alt="" style="height:${Math.round(30*k*(G.cs||1)*.95)}px"></div>`
     :`<div class="twseat lect" style="${at(lx,ly)};z-index:${Math.round(ly*10)}"><i class="oaksp" style="${oakStyle()};background-position:${oakPos('d',0)};transform:scale(${(k/3*(G.cs||1)).toFixed(3)})"></i></div>`+(m.a?`<div class="twseat" style="${at(lx+1.3,ly)};z-index:${Math.round(ly*10)+1}"><i class="xalam" style="transform:scale(${(G.t*k*(G.cs||1)*1.5/75).toFixed(3)})"></i></div>`:'')}
@@ -11250,6 +11260,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 161';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 162';document.body.appendChild(t)}
 boot();
 </script>
