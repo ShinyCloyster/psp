@@ -2796,7 +2796,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796599125';
+const BUILDV='1796601931';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -2928,7 +2928,7 @@ async function boot(){
     render()},()=>{});
   S.db.doc('stage/quiz').onSnapshot(sn=>{const was=S.quiz;S.quiz=sn.exists?sn.data():null;if(isScreen())return;const Q=S.quiz,m=Q?.type&&(S.myQ||{})[Q.type];
     if(Q?.revealed&&m&&!(was?.type===Q.type&&was.revealed)&&person(S.me)&&!isPresenter(person(S.me)))sfx(m.g===Q.type?'sfx-caught-mon':'sfx-ball-poof');render()},()=>{});
-  S.db.collection('stage').onSnapshot(q=>{S.stageSeen=true;S.guesses={};S.album=null;S.trades={};S.packs=null;S.team=null;S.albx=null;q.docs.forEach(d=>{if(d.id==='album')S.album=clone(d.data());if(d.id==='packs')S.packs=clone(d.data());if(d.id==='team')S.team=clone(d.data());if(d.id==='albx')S.albx=clone(d.data());if(d.id==='view'&&!isScreen()){const x=d.data()||{};if(x.t!==S.mir?.t){S.mir={v:x.v||'',t:x.t||0};if(!S.mir.v!==!$('#mir'))setTimeout(render,0);else setTimeout(mirPaint,0)}}if(d.id.startsWith('trade-'))S.trades[d.id.slice(6)]=clone(d.data());if(d.id.startsWith('q-'))S.guesses[d.id.slice(2)]=clone(d.data());if(d.id.startsWith('say-')&&isScreen())sayIn(d.id.slice(4),d.data());if(d.id.startsWith('g-')){const G=S.gIn||(S.gIn={}),k=d.id.slice(2);G[k]=isScreen()&&botIds().includes(k)?{...clone(d.data()),...(G[k]||{})}:clone(d.data())}if(d.id.startsWith('mv-')&&isScreen())(S.mv||(S.mv={}))[d.id.slice(3)]=clone(d.data());if(d.id.startsWith('hand-')&&isScreen()){const at=+d.data().at||0;(S.hands||(S.hands={}))[d.id.slice(5)]=at;if(S.handHeard!=null&&at>S.handHeard&&Date.now()-at<8000)exclSfx();S.handHeard=Math.max(S.handHeard??Date.now(),at)}if(d.id.startsWith('intro-')){const x=d.data()||{};(S.intros||(S.intros={}))[d.id.slice(6)]={f:String(x.f||'').slice(0,90),s:String(x.s??x.t??'').slice(0,240),y:Number.isFinite(+x.y)&&x.y!==''&&x.y!=null?Math.max(0,Math.min(99,Math.round(+x.y))):null}}});if(isScreen()&&cur()?.id==='o-friends'&&S.ofr){const k=JSON.stringify(S.intros||{});if(k!==S.introK){S.introK=k;const y=document.querySelector('.ofsay');if(y&&!S.ofrHold)ofrPaint()}}if(isScreen())twHands();S.sayInit=true;gameIn();if(!isScreen()){const mg=S.gIn?.[S.me];if(mg&&JSON.stringify(mg)!==JSON.stringify(S.myG||{})){S.myG={...mg};if(S.game?.g)render()}}const was=S.stageLoaded;S.stageLoaded=true;if(!was&&!isScreen())render();if(isScreen()){quizBoardUpdate();qbSync()}else{const m=S.guesses[S.me];if(JSON.stringify(m||{})!==JSON.stringify(S.myQ||{})){S.myQ=m||{};render()}if(!isScreen())albTick()}if(isScreen()){albBotTrades();packBots()}else packFab()},()=>{});
+  S.db.collection('stage').onSnapshot(q=>{S.stageSeen=true;S.guesses={};S.album=null;S.trades={};S.packs=null;S.team=null;S.albx=null;q.docs.forEach(d=>{if(d.id==='album')S.album=clone(d.data());if(d.id==='packs')S.packs=clone(d.data());if(d.id==='team')S.team=clone(d.data());if(d.id==='albx')S.albx=clone(d.data());if(d.id==='view'&&!isScreen()){const x=d.data()||{};if(x.t!==S.mir?.t){S.mir={v:x.v||'',t:x.t||0};if(!S.mir.v!==!$('#mir'))setTimeout(render,0);else setTimeout(mirPaint,0)}}if(d.id.startsWith('trade-'))S.trades[d.id.slice(6)]=clone(d.data());if(d.id.startsWith('q-'))S.guesses[d.id.slice(2)]=clone(d.data());if(d.id.startsWith('say-')&&isScreen())sayIn(d.id.slice(4),d.data());if(d.id.startsWith('g-')){const G=S.gIn||(S.gIn={}),k=d.id.slice(2);G[k]=isScreen()&&botIds().includes(k)?{...clone(d.data()),...(G[k]||{})}:clone(d.data())}if(d.id.startsWith('mv-')&&isScreen())(S.mv||(S.mv={}))[d.id.slice(3)]=clone(d.data());if(d.id.startsWith('hand-')&&isScreen()){const at=+d.data().at||0;(S.hands||(S.hands={}))[d.id.slice(5)]=at;if(S.handHeard!=null&&at>S.handHeard&&Date.now()-at<8000)exclSfx();S.handHeard=Math.max(S.handHeard??Date.now(),at)}if(d.id.startsWith('intro-')){const x=d.data()||{};(S.intros||(S.intros={}))[d.id.slice(6)]={f:String(x.f||'').slice(0,90),s:String(x.s??x.t??'').slice(0,240),y:Number.isFinite(+x.y)&&x.y!==''&&x.y!=null?Math.max(0,Math.min(99,Math.round(+x.y))):null}}});if(isScreen()&&cur()?.id==='o-friends'&&S.ofr){const k=JSON.stringify(S.intros||{});if(k!==S.introK){S.introK=k;const y=document.querySelector('.ofsay');if(y&&!S.ofrHold)ofrPaint()}}if(isScreen())twHands();S.sayInit=true;gameIn();if(!isScreen()){const mg=S.gIn?.[S.me];if(mg&&JSON.stringify(mg)!==JSON.stringify(S.myG||{})){S.myG={...mg};if(S.game?.g)render()}}const was=S.stageLoaded;S.stageLoaded=true;if(!was&&!isScreen())render();if(isScreen()){quizBoardUpdate();qbSync()}else{const m=S.guesses[S.me];if(JSON.stringify(m||{})!==JSON.stringify(S.myQ||{})){S.myQ=m||{};render()}if(!isScreen()){albTick();try{evoTick()}catch(e){}}}if(isScreen()){albBotTrades();packBots()}else packFab()},()=>{});
   S.db.collection('remote').onSnapshot(q=>{S.remote={};q.docs.forEach(d=>{S.remote[d.id]=clone(d.data())});if(S.remoteMode&&S.rid&&S.remote[S.rid]&&(!S.rdoc||!S.rdoc.started))S.rdoc={...clone(S.remote[S.rid]),started:true};changed()},()=>{});
   S.db.collection('setup').onSnapshot(q=>{S.assets={};S.assetPeople={};q.docs.forEach(d=>{if(!d.id.startsWith('asset-'))return;const x=clone(d.data());S.assets[d.id.slice(6)]=x;if(x.person)(S.assetPeople[x.person]||(S.assetPeople[x.person]={}))[x.kind]=x.data});S.assetsLoaded=true;chrApply();if(!ROOM.legacy)castLoad().then(()=>{castApplyPQ();if(!isScreen())albTick()});changed()},()=>{});
   S.db.collection('answers').onSnapshot(q=>{
@@ -5379,7 +5379,8 @@ function evoTick(){if(isScreen()||!S.me||!S.packs||!S.stageLoaded)return;const m
   let seen=null;try{seen=JSON.parse(RAWSTORE.get(k)||'null')}catch(e){}
   if(!seen){RAWSTORE.set(k,JSON.stringify(now));return}
   const nw=mine.filter(q=>q.e>(seen[q.k]||0));if(!nw.length)return;nw.forEach(q=>{seen[q.k]=q.e});RAWSTORE.set(k,JSON.stringify(seen));S.evoQ=(S.evoQ||[]).concat(nw.map(q=>({...q})));evoRun()}
-function evoRun(){if(S.evoBusy||!S.evoQ?.length)return;if(document.getElementById('packov')||document.getElementById('evoov')){clearTimeout(S.evoRT);S.evoRT=setTimeout(evoRun,900);return}
+// round 157b (Eyal): it plays at once in the break (the stage snapshot calls evoTick, not only a redraw); never during a walk: it waits for it to end
+function evoRun(){if(S.evoBusy||!S.evoQ?.length)return;if(document.getElementById('packov')||document.getElementById('evoov')||S.game?.g==='town'){clearTimeout(S.evoRT);S.evoRT=setTimeout(evoRun,900);return}
   const q=S.evoQ.shift(),a=wmEvo(q.base,q.e-1),b=q.sp,nm=q.nk||wmName(a);S.evoBusy=true;
   const ov=document.createElement('div');ov.id='evoov';ov.dir=EN?'ltr':'rtl';
   ov.innerHTML=`<div class="evocard"><div class="evost wh"><img class="evoa" src="img/cr/${WM_DEX[a]}.png" alt=""><img class="evob" src="img/cr/${WM_DEX[b]}.png" alt="" style="visibility:hidden"></div><p class="evotx"></p><button class="btn" hidden>OK</button></div>`;
@@ -6087,7 +6088,7 @@ function scNoArrow(){const C=S.sc,id=C?.id;if(!C||cur()?.id!==id||!SC[id])return
   if(cf.rk){const o=rkOpt(b),D=S.rk?.duel;if(o==='auto'||o==='rage')return true;
     if(o==='pick'&&S.rk?.pk&&S.rk.pk.ph!=='open')return true;if(D&&D.b===b&&(D.ph==='run'||D.ph==='guess'))return true}
   return false}
-setInterval(()=>{try{if(!isScreen())return;const el=document.getElementById('sctx');if(el)el.classList.toggle('noar',scNoArrow())}catch(e){}},200);
+setInterval(()=>{try{if(!isScreen())return;const el=document.getElementById('sctx');if(el)el.classList.toggle('noar',scNoArrow());lgpArrow()}catch(e){}},200);
 function scType(t,anim){t=prTx(t);if(isScreen())setTimeout(()=>{try{cpCastPub()}catch(e){}},0);const el=$('#sctx'),C=S.sc;clearInterval(S.scT);el.classList.remove('done');if(!anim){el.textContent=t;el.classList.add('done');try{el.classList.toggle('noar',scNoArrow())}catch(e){};$('#scst')?.classList.remove('talk');return}
   C.typing=1;let i=0;el.textContent='';sfx('sfx-a',.25);$('#scst')?.classList.add('talk');S.scT=setInterval(()=>{if(!el.isConnected){clearInterval(S.scT);return}i+=2;el.textContent=t.slice(0,i);if(i>=t.length){clearInterval(S.scT);el.classList.add('done');try{el.classList.toggle('noar',scNoArrow())}catch(e){};C.typing=0;$('#scst')?.classList.remove('talk')}},30)}
 // a click while the line is typing or Dragonite is flying finishes it at once; otherwise the next beat (or back)
@@ -7888,8 +7889,9 @@ const EX_H=k=>{const K=EX_K,s=subjectName();return k<K.dec?ll('סוג רשמי, 
   :k===K.subj?ll(`ומה עם ${s}?`,`And ${s}?`):k===K.match?ll('המנוע מחפש התאמה כפולה','The engine looks for a double match'):ll(`המשיכה של ${s}`,`${s}'s pull`)};
 // after the first click the scene plays by itself (Eyal): each beat waits for its line to be read and its animation to end, then the next one
 function exAuto(run,b){const K=EX_K,B=scBeats('h-extra');if(b>=B.length-1)return;const n=B[b].t.length;
-  const min={[K.dec]:4500,[K.past]:7500,[K.evo]:6500,[K.brave]:4000,[K.gol]:4500,[K.moves]:5000,[K.bli]:4500,[K.dex]:4500}[b]||0;
-  clearTimeout(S.exAuto);S.exAuto=setTimeout(()=>{if(S.sc?.run===run&&S.sc.b===b&&cur()?.id==='h-extra')scGo(1)},Math.max(min,n*15+n*55+1800))}
+  // round 157b (Eyal): a bit faster (was n*70+1800 ms and minimums 4-7.5 s)
+  const min={[K.dec]:3400,[K.past]:5800,[K.evo]:5000,[K.brave]:3000,[K.gol]:3400,[K.moves]:3800,[K.bli]:3400,[K.dex]:3400}[b]||0;
+  clearTimeout(S.exAuto);S.exAuto=setTimeout(()=>{if(S.sc?.run===run&&S.sc.b===b&&cur()?.id==='h-extra')scGo(1)},Math.max(min,n*15+n*40+1200))}
 function exEnter(it,atEnd){const C=S.sc,n=scBeats(it.id).length;C.b=atEnd?n-1:0;S.mn=S.mn||{ph:'ask',sid:'',world:''};exBuild(it,!atEnd);exApply(C.b,!atEnd)}
 function exBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),bar=scSec(cf.bar)?.querySelector('div[style*="top:1022px"]')?.outerHTML||'',ml=EN?1920-60-MN_BW:60;
   const pill=(t,cls)=>`<i class="expl ${cls||''}" style="--c:${TYPE_COL[t]}">${EN?t.toUpperCase():TYPE_HE[t]}</i>`;
@@ -10093,8 +10095,10 @@ function lgpHTML(key){const L=lgpLayout(),{G,kb,W,gx,P,sc,d}=L,st=S.lgp?.key===k
       <h2 class="lgpti" id="lgpti">${ll('ליגת הערב: הספירה הגדולה','The evening league: the big count')}</h2>
       <div class="lgpleg">${lg}</div>${lgbHTML(L,side)}<div class="lgppod" id="lgppod"></div>
       <img class="sclect lgplect" id="sclect" src="${W0[1]}" alt=""><div class="scbox lgpbox"><b class="scname">${ll(...W0[0])}</b><p class="sctx" id="lgptx"></p></div></div><div class="lgpconf" id="lgpconf"></div></div>`}
-function lgpSay(t,anim){const el=$('#lgptx');if(!el)return;clearInterval(S.lgpT);if(!anim){el.innerHTML=t;return}let i=0;const plain=t.replace(/<[^>]+>/g,'');el.textContent='';sfx('sfx-a',.25);
-  S.lgpT=setInterval(()=>{if(!el.isConnected){clearInterval(S.lgpT);return}i+=2;el.textContent=plain.slice(0,i);if(i>=plain.length){clearInterval(S.lgpT);el.innerHTML=t}},30)}
+function lgpSay(t,anim){const el=$('#lgptx');if(!el)return;clearInterval(S.lgpT);S.lgpTy=0;if(!anim){el.innerHTML=t;lgpArrow();return}let i=0;const plain=t.replace(/<[^>]+>/g,'');el.textContent='';sfx('sfx-a',.25);S.lgpTy=1;lgpArrow();
+  S.lgpT=setInterval(()=>{if(!el.isConnected){clearInterval(S.lgpT);S.lgpTy=0;return}i+=2;el.textContent=plain.slice(0,i);if(i>=plain.length){clearInterval(S.lgpT);el.innerHTML=t;S.lgpTy=0;lgpArrow()}},30)}
+// round 157b (Eyal): Bill's box in the league shows the ▼ only when a click is what moves on: the piles are done (→ the podium) or the champion was named (→ the deck)
+function lgpArrow(){const el=document.getElementById('lgptx');if(!el)return;const ph=S.lgp?.ph;el.classList.toggle('done',!S.lgpTy&&!!el.textContent.trim()&&(ph==='done'||ph==='podDone'||(ph==='pod'&&(S.lgp.rev||0)>=(S.lgp.steps||[]).length)))}
 const lgpSet=(w,d,f)=>{const i=w?.querySelector('.lks'),n=+w?.dataset.n;if(i&&Number.isFinite(n))i.style.backgroundPosition=owPos(n,d,f||0)};
 function lgpStart(){const L=S.lgpL,box=$('#lgp'),st=S.lgp;if(!L||!box||!st)return;
   const hideSeats=()=>L.P.forEach(p=>box.querySelectorAll(`.twseat[data-p="${p.id}"]`).forEach(e=>e.style.visibility='hidden'));
@@ -10173,7 +10177,7 @@ function lgpCrown(anim){const L=S.lgpL,box=$('#lgp');if(!L||!box)return;const to
   const nm=lgpNames(Wn.map(p=>p.r),!EN),f=Wn.length===1&&genderOf(Wn[0].r.p)==='f';
   const t=Wn.length>1?ll(`תיקו בפסגה! ${nm} צברו הכי הרבה נקודות, ${top} כל אחד. ועכשיו: הפודיום.`,`A tie at the top! ${nm} scored the most points, ${top} each. And now: the podium.`)
     :ll(`${nm} ${f?'צברה':'צבר'} הכי הרבה נקודות: ${top}! ועכשיו: הפודיום.`,`${nm} scored the most points: ${top}! And now: the podium.`);
-  if(anim){sfx('sfx-jump',.6);setTimeout(()=>{sfx('sfx-caught-mon');lgpSay(t,true)},700);music(null)}else lgpSay(t,false)}
+  if(anim){S.lgpTy=1;lgpArrow();sfx('sfx-jump',.6);setTimeout(()=>{sfx('sfx-caught-mon');lgpSay(t,true)},700);music(null)}else lgpSay(t,false)}
 // the podium beside the gym: 3rd, 2nd, 1st come up one after another; everyone in the gym turns to it and cheers
 function lgpPod(still){const L=S.lgpL,box=$('#lgp'),st=S.lgp;if(!L||!box)return;{const bd=$('#lgpbd');if(bd){bd.classList.remove('still');bd.classList.add(still?'gone':'bye')}}st.ph=st.ph==='podDone'&&still?'podDone':'pod';box.classList.add('pod');
   const T=L.inn,rk=L.rank,steps=[1,2,3].map(k=>({k,rows:T.filter(r=>rk(r)===k)})).filter(s=>s.rows.length),M=['','🥇','🥈','🥉'],HT={1:225,2:170,3:135};
