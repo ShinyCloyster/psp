@@ -1353,9 +1353,12 @@ html:not(.en) .ctrhint,html:not(.en) .facts,html:not(.en) .lgbreak{direction:rtl
 .mmti{margin:0;text-align:center;color:#F2C94C;font:700 16px var(--body)}
 .gbscr.mirm{padding:0;flex:none;min-height:0;aspect-ratio:10/9;overflow:hidden;justify-content:flex-start}
 .mir{position:relative;width:100%;height:100%;overflow:hidden;background:#000;border-radius:0 0 30px 0}
-.mirw{position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0;transition:transform .45s linear}
+.mirw{position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0}
 /* round 114e: width/height don't glide: a sprite's box growing over a sheet shown at its new size showed the neighbouring frames (a row of little Chandlers) */
 .mira{position:absolute;box-sizing:border-box;image-rendering:pixelated;background-repeat:no-repeat;transform-origin:0 0;transition:left .42s linear,top .42s linear,opacity .3s}.mira.mirt{overflow:visible;overflow-wrap:break-word}.mira svg{display:block}video.mira{object-fit:cover}
+.gbscr.gbsm{width:min(100%,calc(34vh*10/9));aspect-ratio:10/9;align-self:center;min-height:0;flex:none}
+.gbwr .gbpan{margin-top:14px;background:var(--night);border:6px solid #4E5263;border-radius:12px;padding:14px;color:#F6F1E7;box-shadow:0 2px 0 #3B3E4C}
+.gbwr .gbpan .card{background:rgba(255,255,255,.05)}
 .mir.mini{height:auto;aspect-ratio:10/9;width:min(100%,300px);margin:4px auto 12px;border-radius:12px;border:3px solid #283040}
 .mircap{position:absolute;left:6px;right:6px;bottom:6px;z-index:9;background:#F8F8F0;border:3px solid #283040;border-radius:8px;padding:3px 8px 5px;color:#202020;text-align:start}.mircap b{display:block;font:800 11px var(--body);color:#C03028}.mircap b:empty{display:none}.mircap p{margin:0;font:600 13px/1.35 var(--body);min-height:2.7em}
 .mtr{font:700 12px var(--body)}
@@ -2806,7 +2809,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796645309';
+const BUILDV='1796655959';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -3380,9 +3383,12 @@ function render(){
       norm=h=>h.replace(/(<textarea[^>]*>)[\s\S]*?(<\/textarea>)/g,'$1$2').replace(/\svalue="[^"]*"/g,'');
     // round 114b: while someone types, a snapshot that changes nothing else on the page doesn't rebuild it (that closed the keyboard)
     if(typing&&S.phH&&norm(H)===S.phH){try{albTick();rdFab();rdCueTick()}catch(e){}return}
-    const fid=typing&&ae.id?{id:ae.id,v:ae.value,a:ae.selectionStart,b:ae.selectionEnd}:null;S.phH=norm(H);app.innerHTML=H;
+    const fid=typing&&ae.id?{id:ae.id,v:ae.value,a:ae.selectionStart,b:ae.selectionEnd}:null;S.phH=norm(H);S.mirKeep=app.querySelector('#mirw');app.innerHTML=H;
     if(fid)setTimeout(()=>{const n=document.getElementById(fid.id);if(n&&n!==document.activeElement){if(n.value!==fid.v&&!n.value)n.value=fid.v;try{n.focus({preventScroll:true});n.setSelectionRange(fid.a,fid.b)}catch(e){}}},0)}
-  {const gbx=app.querySelector('.col>.gb');if(gbx){const col=gbx.parentElement,scr=document.createElement('div');scr.className='gbscr';[...col.children].filter(e=>e!==gbx).forEach(e=>scr.appendChild(e));col.insertBefore(scr,gbx);col.classList.add('gbcol');if(scr.querySelector('.mir:not(.mini)'))scr.classList.add('mirm')}}
+  {const gbx=app.querySelector('.col>.gb');if(gbx){const col=gbx.parentElement,scr=document.createElement('div');scr.className='gbscr';const kids=[...col.children],gi=kids.indexOf(gbx);kids.slice(0,gi).forEach(e=>scr.appendChild(e));col.insertBefore(scr,gbx);col.classList.add('gbcol');if(scr.querySelector('.mir:not(.mini)'))scr.classList.add('mirm')}
+    else gbWrap(app)}
+  // round 161: the mirror lives on across redraws (a redraw used to rebuild every object and restart every idle loop)
+  {const ow=S.mirKeep,nw=app.querySelector('#mirw');S.mirKeep=null;if(ow&&nw&&ow!==nw){nw.replaceWith(ow);ow.querySelectorAll('video').forEach(v=>v.play?.().catch(()=>{}))}}
   try{mirPaint()}catch(e){} // round 92: the whole phone is a Game Boy
   try{if(S.myIntro==null){try{const r=RAWSTORE.get('psp-intro')||'';S.myIntro=/^\{/.test(r)?JSON.parse(r):r}catch(e){S.myIntro=''}}introBtn()}catch(e){}
   try{albTick()}catch(e){console.error(e)}try{evoTick()}catch(e){console.error(e)}
@@ -3857,7 +3863,7 @@ function phoneView(){
   if(S.holdUnit)return unitView(S.holdUnit,me,dn,total,false);
   if(pending.length)return unitView(pending[0],me,dn,total,false);
   if(mirOk())return mirView(me,ll(`✓ סבב ${open} הושלם`,`✓ Round ${open} done`))+gbPad();
-  if(mmOk())return mmView(me,ll(`✓ סבב ${open} הושלם. אפשר לנוח עד הסבב הבא.`,`✓ Round ${open} done. Rest until the next one.`));
+  if(mmOk())return mmView(me,open>=(ROOM.legacy?4:3)?ll('✓ ענית על כל השאלות. תודה!','✓ You answered every question. Thank you!'):ll(`✓ סבב ${open} הושלם. אפשר לנוח עד הסבב הבא.`,`✓ Round ${open} done. Rest until the next one.`));
   return `<p class="eyebrow">ROUND ${open}/4 · CLEAR</p><div class="row" style="gap:12px">${avHead(me,52,avColor(me,0))}<h1 style="margin:0">${ll(`סבב ${open} הושלם`,`Round ${open} done`)}</h1></div>
   <div class="card center"><p>${ll(`ענית על כל השאלות של הסבב. אפשר לנוח עד הסבב הבא. ככה כולם מתקדמים:`,`You answered every question in this round. Rest until the next one. Here's how everyone is doing:`)}</p><div class="dialwrap" style="display:flex;justify-content:center;padding:34px 0 30px">${dialHTML(phoneDialSize(),open,{labelCol:'#F6F1E7'})}</div></div>${progressCard(P,ans)}${me.role==='self'?photosBtn():''}${switchLink(me)}`;
 }
@@ -3924,9 +3930,9 @@ function stagePhoto(){
 // Idle loops (breathing, zz, flicker) are read at rest and sent as their keyframes: the phone runs them itself, so they cost no writes.
 // The atoms go to the Realtime Database (mir/<code>, one field per atom, only what changed, at most every ~0.4 s); with no RTDB the whole
 // snapshot goes to Firestore stage/view, slower and only while the day's read meter allows. The phone draws it in the Game Boy screen.
-const MIR_ROOTS=['.lgp','#lkcam','.lsmap','.ofgym','#scmap','#scgym','#twgbox','#tw','.ctrp','#twmini'],MIR_TXT='.qbang,.lsbub,.twbang,.lwbang';
-const MIR_OV=['#mgbt.on','#cpop','#rkdu','#photoov.show'],MIR_SKIP='#segclock,#twskip,.scbox,.rcmini,.twhud,#qclock,.toast,#toast,.gear';
-const mirScrOn=id=>/^(x-sum-|x-finale|hof|awards|closing)/.test(id||'');
+const MIR_ROOTS=['.lgp','#lkcam','.lsmap','.ofgym','#scmap','#scgym','#twgbox','#tw','.ctrp','.svgym','#twmini'],MIR_TXT='.qbang,.lsbub,.twbang,.lwbang';
+const MIR_OV=['#qbt','#mgbt.on','#cpop','#rkdu','#photoov.show'],MIR_SKIP='#segclock,#twskip,.scbox,.rcmini,.twhud,#qclock,.toast,#toast,.gear';
+const mirScrOn=id=>false; // round 161: the phone never shows a slide (Eyal); no world = the last gym (mmView)
 function mirVis(e){if(!e)return false;const r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.width>40&&r.height>40&&+cs.opacity>.05&&cs.visibility!=='hidden'&&cs.display!=='none'&&!e.classList.contains('off')&&!e.classList.contains('gone')}
 function mirRoot(){for(const q of MIR_ROOTS){const e=document.querySelector(q);if(e&&mirVis(e))return e}return null}
 const MIR_IMG={};function mirNat(u){let im=MIR_IMG[u];if(!im){im=MIR_IMG[u]=new Image();im.src=u}return im.naturalWidth?[im.naturalWidth,im.naturalHeight]:null}
@@ -3949,7 +3955,7 @@ function mirSnap(){const cv=$('#cv');if(!cv)return null;const CR=cv.getBoundingC
   const it=cur(),root=mirRoot(),ovs=MIR_OV.map(q=>document.querySelector(q)).filter(mirVis);
   const full=ovs.some(e=>{const r=e.getBoundingClientRect();return r.width*r.height>CR.width*CR.height*.4});
   const scr=!root&&mirScrOn(it?.id);if(!root&&!scr&&!ovs.length)return {v:2,a:{}};
-  const tops=scr?[cv,...ovs.filter(e=>!cv.contains(e))]:[...(root?[root]:[]),...ovs];
+  const tops=scr?[cv,...ovs.filter(e=>!cv.contains(e))]:full?ovs:[...(root?[root]:[]),...ovs];
   // idle loops: read at rest (the animation is cancelled for the read, no paint happens in between) and handed to the phone
   const AN=new Map(),KF={},RUN=[];
   for(const a of document.getAnimations()){const t=a.effect?.target;if(!t||!(t instanceof Element)||!a.animationName||!tops.some(r=>r.contains(t)))continue;
@@ -4020,7 +4026,7 @@ function mirSnap(){const cv=$('#cv');if(!cv)return null;const CR=cv.getBoundingC
   A.sort((p,q)=>(p.z||0)-(q.z||0)||p.n-q.n);const out={};A.forEach((a,i)=>{a.n=i;out[a.k]=a;delete a.k});
   const usedK={};A.forEach(a=>(a.an||[]).forEach(s=>usedK[s[0]]=KF[s[0]]));
   const D={v:2,a:out,rd:Math.round(meterGet()/500)*500};if(Object.keys(usedK).length)D.K=usedK;
-  if(scr||full){D.sc=1}else if(root){const rr=root.getBoundingClientRect();D.w=[mirR((rr.left-X)/k),mirR((rr.top-Y)/k),mirR(rr.width/k),mirR(rr.height/k)];if(root.matches('#tw,.ctrp'))D.fm=1}
+  if(scr||full){D.sc=1}else if(root){const rr=root.getBoundingClientRect();D.w=[mirR((rr.left-X)/k),mirR((rr.top-Y)/k),mirR(rr.width/k),mirR(rr.height/k)];if(root.matches('#tw,.ctrp,#lkcam,.lsmap,#scmap'))D.fm=1}
   const nm=(root?.querySelector('.twmn,.twname')?.textContent||'').trim();if(nm)D.nm=nm.slice(0,40);
   const sb=document.querySelector('.scbox');if(sb&&S.scLine&&mirVis(sb)&&!sb.closest('.trmode')){D.cap={n:(sb.querySelector('.scname')?.textContent||'').trim().slice(0,40),x:S.scLine.slice(0,400),i:S.scLineN||0}}
   return D}
@@ -4050,6 +4056,14 @@ function rtInit(){if(S.rt!==undefined)return;S.rt=null;try{if(window.firebase&&f
 function mirGot(m){if(S.mir&&m.t<S.mir.t&&S.mir.src!==m.src)return;const had=mirOk();S.mir=m;if(had!==mirOk()||!$('#mir'))setTimeout(render,0);else setTimeout(mirPaint,0)}
 // a pad press: RTDB when connected (only the screen reads it), else the old Firestore doc
 function mvSend(o){o={...o,at:Date.now()};if(mirRtOk()&&!ROOM.legacy)S.rt.ref('mv/'+ROOM.code+'/'+S.me).set(o).catch(()=>S.db.doc('stage/mv-'+S.me).set(o).catch(()=>{}));else S.db.doc('stage/mv-'+S.me).set(o).catch(()=>{})}
+// round 161 (Eyal): the phone is always a Game Boy. A page with no pad of its own (a question, a vote, a theory, a card) is put in the
+// Game Boy's lower half under the screen, and the screen shows the world (or the gym when the big screen has none)
+function gbWrap(app){const col=app.querySelector('.col');if(!col||ROOM.legacy||S.remoteMode||!S.state||!S.me)return;const me=person(S.me);if(!me||me.remote||isPresenter(me))return;
+  if(col.querySelector('#mir:not(.mini)')||!(mirOk()||mmOk()))return;if(S.state.revealed&&S.state.result)return;
+  col.querySelectorAll('.mir.mini').forEach(e=>e.remove());
+  const scr=document.createElement('div');const mm=!mirOk();scr.className=mm?'gbscr':'gbscr mirm gbsm';scr.innerHTML=mm?mmView(me,'').split(photosBtn()).join('').split(gbPad()).join(''):mirView(null,'');
+  const pan=document.createElement('div');pan.className='gbpan';[...col.children].forEach(e=>pan.appendChild(e));col.appendChild(scr);col.appendChild(pan);col.classList.add('gbcol','gbwr')}
+function mirFollow(){const g=S.game?.g;return ['town','center'].includes(g)||(g==='lake'&&S.game.ph==='play')||(g==='rkpick'&&S.game.who===S.me)}
 function mirOk(){return !ROOM.legacy&&!!S.mir?.D&&!!S.mir.D.a&&Object.keys(S.mir.D.a).length>0}
 // the phone: the Game Boy's screen (or a small window while waiting inside a game), the spoken line typed at the bottom
 function mirView(me,note,cls){return `<div class="mir${cls?' '+cls:''}" id="mir"><div class="mirw" id="mirw"></div><b class="mirnm" id="mirnm"></b>${note?`<p class="mirnote">${note}</p>`:''}<div class="mircap" id="mircap" hidden><b></b><p></p></div></div>`}
@@ -4057,23 +4071,35 @@ function mirMini(){return mirOk()?mirView(null,'','mini'):''}
 const mirPx=(s,k)=>String(s).replace(/(-?\d*\.?\d+)px/g,(m,n)=>Math.round(n*k*100)/100+'px');
 function mirPaint(){const box=$('#mir'),w=$('#mirw');if(!box||!w||!mirOk())return;const D=S.mir.D,A=Object.entries(D.a).map(([k,a])=>({k,...a})).sort((p,q)=>p.n-q.n);
   const cw=box.clientWidth,ch=box.clientHeight;if(!cw||!ch)return;let sc,ox,oy;
+  // round 161: ONE camera for the whole picture (the atoms sit in canvas px inside #mirw, the zoom is #mirw's own transform), so a zoom
+  // is one smooth move, not every object gliding on its own; it changes only when the scene does (or when following me), not per step
+  const fol=mirFollow();let follow=false;
   if(D.sc||!D.w){sc=Math.min(cw/1920,ch/1080);ox=(cw-1920*sc)/2;oy=(ch-1080*sc)/2}
   else{const[wx,wy,ww,wh]=D.w;let fx=wx+ww/2,fy=wy+wh/2;sc=Math.max(cw/ww,ch/wh);
-    const me=D.fm&&['town','center'].includes(S.game?.g)&&A.find(a=>a.k.startsWith(mirKey(S.me+'_'))&&a.u);
-    if(me){fx=me.b[0]+me.b[2]/2;fy=me.b[1]+me.b[3]/2;sc=Math.max(sc,Math.min(cw/Math.min(ww,520),sc*3.2))}
+    const me=D.fm&&fol&&A.find(a=>a.k.startsWith(mirKey(S.me+'_'))&&(a.u||a.c));
+    if(me){follow=true;fx=me.b[0]+me.b[2]/2;fy=me.b[1]+me.b[3]/2;sc=Math.max(sc,Math.min(cw/Math.min(ww,520),sc*3.2))}
     const P=A.filter(a=>(a.o??1)>.05&&a.b[2]*a.b[3]<ww*wh*.6&&a.b[0]+a.b[2]>wx&&a.b[0]<wx+ww&&a.b[1]+a.b[3]>wy&&a.b[1]<wy+wh&&a.b[2]>4);
     if(!me&&P.length){const x0=Math.min(...P.map(a=>a.b[0])),x1=Math.max(...P.map(a=>a.b[0]+a.b[2])),y0=Math.min(...P.map(a=>a.b[1])),y1=Math.max(...P.map(a=>a.b[1]+a.b[3]));
-      fx=(x0+x1)/2;fy=(y0+y1)/2;const zs=Math.min(cw/((x1-x0)*1.3+40),ch/((y1-y0)*1.3+40));sc=Math.max(sc,Math.min(zs,sc*3))}
+      fx=(x0+x1)/2;fy=(y0+y1)/2;const zs=Math.min(cw/((x1-x0)*1.3+40),ch/((y1-y0)*1.3+40));sc=Math.max(sc,Math.min(zs,sc*2.2))}
     ox=Math.min(-wx*sc,Math.max(cw-(wx+ww)*sc,cw/2-fx*sc));oy=Math.min(-wy*sc,Math.max(ch-(wy+wh)*sc,ch/2-fy*sc))}
-  const fresh=!w.children.length||w.dataset.sc!==String(Math.round(sc*1000));w.dataset.sc=String(Math.round(sc*1000));
-  if(fresh)w.style.transition='none';w.style.transform=`translate(${Math.round(ox)}px,${Math.round(oy)}px)`;
+  const bk=cw+'x'+ch,sk=[S.deck?.pos,D.cap?.i,(D.w||[]).join(','),D.sc?1:0,follow?1:0].join('|'),C=S.mirCam,fresh=!C||w.dataset.bk!==bk||!w.children.length;
+  let how='';
+  if(fresh)how='none';else if(follow)how='transform .45s linear';
+  else if(C.sk!==sk)how='transform .9s ease-in-out';
+  else{const big=Math.abs(Math.log(sc/C.sc))>.3||Math.abs((cw/2-ox)/sc-(cw/2-C.ox)/C.sc)*sc>cw*.35||Math.abs((ch/2-oy)/sc-(ch/2-C.oy)/C.sc)*sc>ch*.35;
+    if(big)how='transform .9s ease-in-out';else{sc=C.sc;ox=C.ox;oy=C.oy}}
+  if(how){w.style.transition=how;w.style.transform=`translate(${Math.round(ox)}px,${Math.round(oy)}px) scale(${sc})`}
+  S.mirCam={sc,ox,oy,sk};w.dataset.bk=bk;
   const nm=$('#mirnm');if(nm)nm.textContent=D.nm||'';
   const old=new Map([...w.children].map(e=>[e.dataset.k,e])),keep=[];
   A.forEach(a=>{const ty=a.sv?'s':a.vd?'v':a.i?'i':'d';let e=old.get(a.k);if(!e||e.dataset.t!==ty){e=document.createElement(ty==='i'?'img':ty==='v'?'video':'div');e.dataset.k=a.k;e.dataset.t=ty;e.className='mira';e.style.transition='none';if(ty==='v'){e.muted=true;e.loop=true;e.playsInline=true;e.autoplay=true}}
-    old.delete(a.k);const q=a.q||[1,1],[x,y,bw,bh]=a.b.map(v=>v*sc);const st=e.style;st.left=x+'px';st.top=y+'px';
+    old.delete(a.k);const q=a.q||[1,1],[x,y,bw,bh]=a.b;const st=e.style;
+    // an object glides only when it really moved a little; a jump (a swap, a new place) is drawn at once
+    if(e.isConnected&&e.style.transition!=='none'){const lx=parseFloat(st.left)||0,ly=parseFloat(st.top)||0;if(Math.hypot(lx-x,ly-y)>260){st.transition='none';e.__jump=1}}
+    st.left=x+'px';st.top=y+'px';
     // the box is drawn at its own (unscaled) size and scaled to its place, so borders, shadows, fonts and sprite frames keep their proportions
-    const iw=bw/(q[0]*sc),ih=bh/(q[1]*sc),T=`${a.m?`matrix(${a.m.join(',')},0,0) `:''}scale(${q[0]*sc},${q[1]*sc})`;
-    st.width=iw+'px';st.height=ih+'px';if(a.m){st.transformOrigin='0 0';st.transform=`translate(${bw/2}px,${bh/2}px) matrix(${a.m.join(',')},0,0) translate(${-bw/2}px,${-bh/2}px) scale(${q[0]*sc},${q[1]*sc})`}else{st.transformOrigin='0 0';st.transform=`scale(${q[0]*sc},${q[1]*sc})`}
+    const iw=bw/q[0],ih=bh/q[1];
+    st.width=iw+'px';st.height=ih+'px';if(a.m){st.transformOrigin='0 0';st.transform=`translate(${bw/2}px,${bh/2}px) matrix(${a.m.join(',')},0,0) translate(${-bw/2}px,${-bh/2}px) scale(${q[0]},${q[1]})`}else{st.transformOrigin='0 0';st.transform=`scale(${q[0]},${q[1]})`}
     st.opacity=a.o??1;st.zIndex=a.n;
     const css=a.c||'';if(e.dataset.c!==css){e.dataset.c=css;['background-color','background-image','border-top','border-right','border-bottom','border-left','border-radius','box-shadow','outline'].forEach(p=>st.removeProperty(p));css.split(';').filter(Boolean).forEach(d=>{const i=d.indexOf(':');st.setProperty(d.slice(0,i),d.slice(i+1))})}
     st.filter=a.f||'';st.mixBlendMode=a.bl||'';if(a.mk){st.webkitMaskImage=st.maskImage=a.mk[0];st.webkitMaskSize=st.maskSize=a.mk[1];st.webkitMaskPosition=st.maskPosition=a.mk[2];st.webkitMaskRepeat=st.maskRepeat='no-repeat'}else{st.maskImage=st.webkitMaskImage=''}
@@ -4090,7 +4116,7 @@ function mirPaint(){const box=$('#mir'),w=$('#mirw');if(!box||!w||!mirOk())retur
       (a.an||[]).forEach(([nm,du,ea,di])=>{const kf=D.K?.[nm];if(!kf)return;try{e.__an.push(e.animate(kf.map(f=>{const o={};for(const p in f)o[p]=f[p];if(o.transform)o.transform=`${st.transform} translate(${iw/2}px,${ih/2}px) ${o.transform} translate(${-iw/2}px,${-ih/2}px)`;return o}),{duration:du,iterations:Infinity,easing:ea||'linear',direction:di||'normal',delay:-Math.random()*du}))}catch(_){}})}
     keep.push(e)});
   old.forEach(e=>e.remove());keep.forEach(e=>{if(e.parentNode!==w)w.appendChild(e)});
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{w.style.transition='';keep.forEach(e=>{if(e.style.transition==='none')e.style.transition=''})}));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{keep.forEach(e=>{if(e.style.transition==='none'){e.style.transition='';e.__jump=0}})}));
   mirCapPaint()}
 function p0(t){return !!t&&t!=='none'}
 // the spoken line, typed like the screen's box; my own reading strip takes its place
@@ -4604,7 +4630,7 @@ function noteNow(){const it=cur();if(!it)return '';if(eyStory())return ll('המ�
 function notePub(){if(!isScreen()||!S.db||roomClosed())return;const t=noteNow().slice(0,900),k=POS+'|'+t;if(S.notePubK===k)return;S.notePubK=k;S.db.doc('stage/note').set({t,pos:POS+1}).catch(()=>{})}
 function noteFill(){const t=S.note||'';document.querySelectorAll('.rcnote').forEach(e=>{e.hidden=!t;const q=e.querySelector('.rcnt');if(q)q.textContent=t})}
 // round 96: the frame story on the phones: the gym the evening is in now (its town), the lecturer's mini and Alakazam, or null
-function mmNow(){try{if(ROOM.legacy||!twOn())return null;const t=twMiniTown();if(!t||!TOWN.gymOf?.[t])return null;return {t,l:LECT_MINI[partNow()]||null,a:['w-vermilion','x-part-2','s-divider','op-2'].includes(cur()?.id)?1:0}}catch(e){return null}}
+function mmNow(){try{if(ROOM.legacy||!twOn())return null;const t=twMiniTown()||(cur()?.id==='cover'?null:svTown());if(!t||!TOWN.gymOf?.[t])return null;return {t,l:LECT_MINI[partNow()]||null,a:['w-vermilion','x-part-2','s-divider','op-2'].includes(cur()?.id)?1:0}}catch(e){return null}}
 function deckPub(){if(roomClosed())return;clearTimeout(S.deckT);S.deckT=setTimeout(()=>{if(!S.deckLoaded&&(S.deckWait=(S.deckWait||0)+1)<12){deckPub();return}const it=cur();if(!it||!S.db)return;const label=seqLabel(it);
   const seg=segAt(POS),D=S.deck||{},now=Date.now();let t0=D.t0||null,log={...(D.log||{})};
   if(POS===0){t0=null;log={}}else if(!t0)t0=now;
@@ -6881,11 +6907,12 @@ function rdCueTick0(){if(S.cast?.card&&!S.cast?.sc){rdLive(null);crdCue(S.me&&pe
   const cls=kn?'now':'next';if(!el.classList.contains(cls)){el.classList.remove('now','next');el.classList.add(cls)}el.classList.toggle('fold',!!fold);
   el.dir=EN?'ltr':'rtl';if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}rdPop(el,cls+'|'+x.k)}
 // the live script for a big role
-function rdLive(C,me,mine){let el=document.getElementById('rdlive');document.body.classList.toggle('rdlive-on',!!C&&!S.rdMin);
+function rdLive(C,me,mine){let el=document.getElementById('rdlive');const mn=!!S.rdMin||padOk(); // round 161: folded while my pad is in play (picking a ball)
+  document.body.classList.toggle('rdlive-on',!!C&&!mn);
   if(!C){el?.remove();return}
   const L=rdRaw(C.sc).filter(l=>l.said&&rkLineOn(l)),key=C.sc+'|'+(EN?'en':'he')+'|'+mine.join(',')+'|'+(C.sc==='rk-4'?[1,2].map(rkResW).join(''):'');
   if(!el){el=document.createElement('div');el.id='rdlive';document.body.appendChild(el)}
-  el.dir=EN?'ltr':'rtl';el.classList.toggle('min',!!S.rdMin);
+  el.dir=EN?'ltr':'rtl';el.classList.toggle('min',mn);
   if(el.dataset.key!==key){el.dataset.key=key;const roles=mine.filter(k=>rdScIs(k,C.sc)),lect=rdLect;
     el.innerHTML=`<div class="rdlh" onclick="S.rdMin=!S.rdMin;this.parentElement.dataset.cur='';rdCueTick()">${rdFace(roles[0],36)}<div><small>🎭 ${esc(roles.map(rdName).join(' · '))}</small><b class="rdlc"></b></div><button class="rdlm" aria-label="${ll('הקטנה','Minimize')}"></button></div>
       <div class="rdlb">${L.map(l=>`<p class="rdll${l.r.some(k=>mine.includes(k))?' me':''}${lect(l.w)?' lect':''}" data-k="${esc(l.k)}"><b>${esc(rdLN(l))}:</b> <span dir="auto">${esc(ll(l.he,l.en))}</span></p>`).join('')}</div>`;el.dataset.cur=''}
@@ -7591,6 +7618,7 @@ function rkPoll(){const M=S.rk,st=$('#scst');if(!M||!st||cur()?.id!=='rk-4')retu
 setInterval(()=>{try{if(isScreen()&&cur()?.id==='rk-4'){rkPoll();rkDuTick()}}catch(e){}},300);
 function rkGame(){const M=S.rk;if(!M)return null;if(M.pk)return {g:'rkpick',sid:M.pk.sid,ph:M.pk.ph,who:subjId()||''};if(M.duel){const D=M.duel;return {g:'rkduel',n:D.n,sid:D.sid,ph:D.ph,end:D.end||0,r:D.r||[],w:D.w||[],by:D.by||'',pick:D.pick??null,win:D.win||'',sc:rkDuScore()}}if(M.ph==='bet'&&M.bet)return {g:'rkbet',sid:M.bet.sid,ph:M.bet.ph};if(M.ph==='yr'&&M.yr&&['run','closed','rev'].includes(M.yr.ph))return {g:'moonw',sid:M.yr.sid,ph:M.yr.ph,end:M.yr.end};return null}
 function rkPickPhone(me,G){if(me.id!==G.who)return `<p class="eyebrow">${ll('הג׳ים של סלאדון','CELADON GYM')}</p><h1 style="font-size:26px">${ll(`${esc(subjectName())} ${sgF('בוחר','בוחרת')} כדור…`,`${esc(subjectName())} is picking a ball…`)}</h1><p class="muted">${ll('תסתכלו על המסך','Look at the screen')}</p>`;
+  if(mirOk())return mirView(me,ll(sgF('בחר כדור! לך עם החצים לשולחן, עמוד מול כדור ולחץ A','בחרי כדור! לכי עם החצים לשולחן, עמדי מול כדור ולחצי A'),'Pick a ball! Walk to the table, stand below a ball, press A'))+gbPad();
   return `<p class="eyebrow">${ll('שלושה כדורים','THREE BALLS')}</p><h1 style="margin:0 0 6px;font-size:26px">${ll(sgF('בחר כדור!','בחרי כדור!'),'Pick a ball!')}</h1><p class="muted" style="margin:0 0 14px">${ll(sgF('לך עם החצים עד לשולחן, עמוד מול כדור ולחץ A.','לכי עם החצים עד לשולחן, עמדי מול כדור ולחצי A.'),'Walk to the table with the arrows, stand below a ball and press A.')}</p>${gbPad()}`}
 function rkBetPhone(me,G){const v=S.myG?.['rb'+G.sid]??S.gIn?.[me.id]?.['rb'+G.sid],nm={g:ll('גיאראדוס','Gyarados'),p:ll('פיקאצ׳ו','Pikachu')};
   if(G.ph==='rev')return `<p class="eyebrow">${ll('קזינו סלאדון','GAME CORNER')}</p><h1 style="font-size:30px">${ll('פיקאצ׳ו ניצח!','Pikachu won!')}</h1><p style="font-size:22px">${v==='p'?ll('✓ צדקת, פי 4!','✓ You got it: ×4!'):v==='g'?ll('הפסדת יחד עם צוות רוקט 😅','You lost along with Team Rocket 😅'):ll('לא הימרת הפעם','No bet this time')}</p>`;
@@ -7960,7 +7988,7 @@ function townPhone(me,G){const nm=ll(...(TW_NAME[G.town]||TW_NAME.pallet));
   // round 149: wild Pokémon on this map
   const mon=G.mon&&G.ph==='go',got=mon&&(G.got||[]).includes(S.me),near=mon&&!got&&(G.near||[]).includes(S.me);
   const ml=!mon?'':got?ll('תפסת! הוא הולך אחריך. מחכה לך חפיסת קלפים','You caught one! It follows you. A card pack is waiting for you'):near?ll('פוקימון מולך! לחצו A','A Pokémon in front of you! Press A'):ll('פוקימון בדרך? מתקרבים, מסתכלים עליו ולוחצים A = חפיסת קלפים','A Pokémon on the way? Get close, face it, press A = a card pack');
-  const pad=near?gbPad().replace('gbbtn gb-a','gbbtn gb-a hot'):gbPad();if(mirOk()&&!introNudge())return mirView(me,`${txt}${ml?`<br><span class="twmph${near?' hot':''}${got?' got':''}">${ml}</span>`:''}`)+pad;
+  const pad=near?gbPad().replace('gbbtn gb-a','gbbtn gb-a hot'):gbPad();if(mirOk())return mirView(me,`${txt}${ml?`<br><span class="twmph${near?' hot':''}${got?' got':''}">${ml}</span>`:''}`)+pad+introNudge();
   return `<p class="eyebrow">${nm}</p><h1 style="margin:0 0 6px;font-size:26px">${txt}</h1>${ml?`<p class="twmph${near?' hot':''}${got?' got':''}">${ml}</p>`:''}${introNudge()}${near?gbPad().replace('gbbtn gb-a','gbbtn gb-a hot'):gbPad()}`}
 function twHand(){if(!S.db||!S.me)return;if(Date.now()-(S.handAt||0)<6000){toast(ll('היד כבר מורמת','Your hand is already up'));return}S.handAt=Date.now();try{navigator.vibrate?.(20)}catch(e){}
   S.db.doc('stage/hand-'+S.me).set({at:Date.now()}).catch(()=>{});toast(ll('✋ הרמת יד','✋ Hand raised'))}
@@ -8921,6 +8949,7 @@ function lakePhone(me,G){const head=`<p class="eyebrow">LAKE OF RAGE</p>`;if(G.p
   if(G.ph==='q'){const k=(S.myG||{})['lkv'+G.sid];return head+`<h1 style="margin:0 0 10px;font-size:28px">${ll('כל הגיאראדוסים כחולים?','Are all Gyarados blue?')}</h1><div class="lkvotes"><button class="qt${k===1?' on':''}" onclick="lakeVote(1)" ${k?'disabled':''}>${ll('כן','Yes')}</button><button class="qt${k===2?' on':''}" onclick="lakeVote(2)" ${k?'disabled':''}>${ll('לא','No')}</button></div><p class="muted center"><span class="gend" data-end="${G.end}"></span></p>`}
   const B=(d,t)=>`<button class="lkb lk-${d}" data-d="${d}" onpointerdown="lakeDir('${d}',event)" onpointerup="lakeStop(event)" onpointercancel="lakeStop(event)" onpointerleave="lakeStop(event)" oncontextmenu="return false">${t}</button>`;
   const my=(S.myG||{}).av,tk=new Set(Object.entries(S.gIn||{}).filter(([id,x])=>id!==S.me&&x?.av!=null).map(([,x])=>x.av)),pick=G.pick&&!pChr(person(S.me))?`<p style="margin:0 0 6px;font-weight:700">${my!=null?ll('הדמות שלך. אפשר להחליף:','Your character. You can still change it:'):ll('בחרו דמות:','Pick your character:')}</p><div class="lkav">${Array.from({length:LK_MINI},(_,i)=>`<button class="${my===i?'on':''}${tk.has(i)?' tk':''}" onclick="lakeAv(${i})"><img src="img/mini/${i}.png" alt=""></button>`).join('')}</div>`:'';
+  if(mirOk()&&!pick)return mirView(me,ll('תפסו את הגיאראדוס! מתקרבים, מסתובבים אליו ולוחצים A','Catch the Gyarados! Get close, face it, press A'))+gbPad();
   return head+pick+`<h1 style="margin:${G.pick?14:0}px 0 6px;font-size:26px">${ll('תפסו את הגיאראדוס!','Catch the Gyarados!')}</h1><p class="muted" style="margin:0 0 14px">${ll('מחזיקים חץ כדי ללכת. מתקרבים עד שתי משבצות, מסתובבים אליו, ולוחצים A כדי לזרוק פוקה בול.','Hold an arrow to walk. Get within two tiles, face it, and press A to throw a Poké Ball.')}</p>${gbPad()}`}
 
 // ---------- why so many Gyarados? the audience offers theories, the clues come in, and only then Team Rocket ----------
