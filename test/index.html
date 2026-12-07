@@ -14,12 +14,14 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 const FB_CONFIG = {
   apiKey: "AIzaSyDw2P3ZnpxVQaYOWdKGJqRaHYDcg4m6EJo",
   authDomain: "psp-evening.firebaseapp.com",
   projectId: "psp-evening",
   storageBucket: "psp-evening.firebasestorage.app",
+  databaseURL: "https://psp-evening-default-rtdb.europe-west1.firebasedatabase.app",
   messagingSenderId: "634212710488",
   appId: "1:634212710488:web:ada5fc839089791ce5f22d"
 };
@@ -1351,13 +1353,16 @@ html:not(.en) .ctrhint,html:not(.en) .facts,html:not(.en) .lgbreak{direction:rtl
 .mmti{margin:0;text-align:center;color:#F2C94C;font:700 16px var(--body)}
 .gbscr.mirm{padding:0;flex:none;min-height:0;aspect-ratio:10/9;overflow:hidden;justify-content:flex-start}
 .mir{position:relative;width:100%;height:100%;overflow:hidden;background:#000;border-radius:0 0 30px 0}
-.mirw{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .45s linear,width .45s linear,height .45s linear}
+.mirw{position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0;transition:transform .45s linear}
 /* round 114e: width/height don't glide: a sprite's box growing over a sheet shown at its new size showed the neighbouring frames (a row of little Chandlers) */
-.mira{position:absolute;image-rendering:pixelated;background-repeat:no-repeat;transition:left .42s linear,top .42s linear,opacity .3s}img.mira{transition:left .42s linear,top .42s linear,width .42s linear,height .42s linear,opacity .3s}
+.mira{position:absolute;box-sizing:border-box;image-rendering:pixelated;background-repeat:no-repeat;transform-origin:0 0;transition:left .42s linear,top .42s linear,opacity .3s}.mira.mirt{overflow:visible;overflow-wrap:break-word}.mira svg{display:block}video.mira{object-fit:cover}
+.mir.mini{height:auto;aspect-ratio:10/9;width:min(100%,300px);margin:4px auto 12px;border-radius:12px;border:3px solid #283040}
+.mircap{position:absolute;left:6px;right:6px;bottom:6px;z-index:9;background:#F8F8F0;border:3px solid #283040;border-radius:8px;padding:3px 8px 5px;color:#202020;text-align:start}.mircap b{display:block;font:800 11px var(--body);color:#C03028}.mircap b:empty{display:none}.mircap p{margin:0;font:600 13px/1.35 var(--body);min-height:2.7em}
+.mtr{font:700 12px var(--body)}
 img.mira{max-width:none}
 .mirt{display:grid;place-items:center;background:#fff;color:#22263A;border:2px solid #22263A;border-radius:8px;font-weight:800;line-height:1.1;text-align:center;overflow:hidden;padding:0 2px;box-sizing:border-box}
 .mirnm{position:absolute;left:0;right:0;bottom:0;background:rgba(22,26,46,.78);color:#F2C94C;font:700 12px var(--body);text-align:center;padding:3px 0;z-index:5}.mirnm:empty{display:none}
-.mirnote{position:absolute;left:8px;right:8px;top:8px;margin:0;z-index:6;background:rgba(22,26,46,.9);color:#6EE7A0;border-radius:8px;padding:4px 8px;text-align:center;font:700 14px var(--body)}
+.mirnote{position:absolute;left:6px;right:6px;top:6px;margin:0;z-index:6;background:rgba(22,26,46,.72);color:#6EE7A0;border-radius:6px;padding:2px 6px;text-align:center;font:700 11px/1.3 var(--body)}.mirnote .twmph{display:inline;font-size:10px;color:#F2C94C;background:none;padding:0;margin:0}
 .mmnote{margin:10px 0 0;text-align:center;color:#6EE7A0;font-weight:700}.twclock{display:flex;align-items:center;gap:18px;background:rgba(22,26,46,.94);border:4px solid #F2C94C;border-radius:20px;padding:10px 26px;color:#F6F1E7;font-size:32px;white-space:nowrap}
 .twclock b{font:400 46px var(--pixel);color:#F2C94C;min-width:76px;text-align:center}.twclock.low b{color:#FF6B6B}.twclock.help{font-size:30px}.twclock em{font-style:normal;font-size:22px;display:flex;align-items:center;gap:4px;color:#C9CCE0}.twclock em img{width:32px;height:32px}
 .twgot{position:absolute;transform:translate(-50%,-100%);display:flex;align-items:center;gap:4px;animation:twup 1.8s forwards;z-index:999}.twgot img{width:44px;height:44px}.twgot b{font:400 22px var(--pixel);color:#F2C94C;text-shadow:0 2px 0 #161A2E}@keyframes twup{to{transform:translate(-50%,-240%);opacity:0}}
@@ -2801,7 +2806,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796642785';
+const BUILDV='1796645309';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -2933,7 +2938,8 @@ async function boot(){
     render()},()=>{});
   S.db.doc('stage/quiz').onSnapshot(sn=>{const was=S.quiz;S.quiz=sn.exists?sn.data():null;if(isScreen())return;const Q=S.quiz,m=Q?.type&&(S.myQ||{})[Q.type];
     if(Q?.revealed&&m&&!(was?.type===Q.type&&was.revealed)&&person(S.me)&&!isPresenter(person(S.me)))sfx(m.g===Q.type?'sfx-caught-mon':'sfx-ball-poof');render()},()=>{});
-  S.db.collection('stage').onSnapshot(q=>{S.stageSeen=true;S.guesses={};S.album=null;S.trades={};S.packs=null;S.team=null;S.albx=null;q.docs.forEach(d=>{if(d.id==='album')S.album=clone(d.data());if(d.id==='packs')S.packs=clone(d.data());if(d.id==='team')S.team=clone(d.data());if(d.id==='albx')S.albx=clone(d.data());if(d.id==='view'&&!isScreen()){const x=d.data()||{};if(x.t!==S.mir?.t){S.mir={v:x.v||'',t:x.t||0};if(!S.mir.v!==!$('#mir'))setTimeout(render,0);else setTimeout(mirPaint,0)}}if(d.id.startsWith('trade-'))S.trades[d.id.slice(6)]=clone(d.data());if(d.id.startsWith('q-'))S.guesses[d.id.slice(2)]=clone(d.data());if(d.id.startsWith('say-')&&isScreen())sayIn(d.id.slice(4),d.data());if(d.id.startsWith('g-')){const G=S.gIn||(S.gIn={}),k=d.id.slice(2);G[k]=isScreen()&&botIds().includes(k)?{...clone(d.data()),...(G[k]||{})}:clone(d.data())}if(d.id.startsWith('mv-')&&isScreen())(S.mv||(S.mv={}))[d.id.slice(3)]=clone(d.data());if(d.id.startsWith('hand-')&&isScreen()){const at=+d.data().at||0;(S.hands||(S.hands={}))[d.id.slice(5)]=at;if(S.handHeard!=null&&at>S.handHeard&&Date.now()-at<8000)exclSfx();S.handHeard=Math.max(S.handHeard??Date.now(),at)}if(d.id.startsWith('intro-')){const x=d.data()||{};(S.intros||(S.intros={}))[d.id.slice(6)]={f:String(x.f||'').slice(0,90),s:String(x.s??x.t??'').slice(0,240),y:Number.isFinite(+x.y)&&x.y!==''&&x.y!=null?Math.max(0,Math.min(99,Math.round(+x.y))):null}}});if(isScreen()&&cur()?.id==='o-friends'&&S.ofr){const k=JSON.stringify(S.intros||{});if(k!==S.introK){S.introK=k;const y=document.querySelector('.ofsay');if(y&&!S.ofrHold)ofrPaint()}}if(isScreen())twHands();S.sayInit=true;gameIn();if(!isScreen()){const mg=S.gIn?.[S.me];if(mg&&JSON.stringify(mg)!==JSON.stringify(S.myG||{})){S.myG={...mg};if(S.game?.g)render()}}const was=S.stageLoaded;S.stageLoaded=true;if(!was&&!isScreen())render();if(isScreen()){quizBoardUpdate();qbSync()}else{const m=S.guesses[S.me];if(JSON.stringify(m||{})!==JSON.stringify(S.myQ||{})){S.myQ=m||{};render()}if(!isScreen()){albTick();try{evoTick()}catch(e){}}}if(isScreen()){albBotTrades();packBots()}else packFab()},()=>{});
+  rtInit();
+  S.db.collection('stage').onSnapshot(q=>{if(isScreen()){try{meterAdd(q.docChanges().length*(S.stageSeen?(S.joined?.size||0)+1:1))}catch(e){}}S.stageSeen=true;S.guesses={};S.album=null;S.trades={};S.packs=null;S.team=null;S.albx=null;q.docs.forEach(d=>{if(d.id==='album')S.album=clone(d.data());if(d.id==='packs')S.packs=clone(d.data());if(d.id==='team')S.team=clone(d.data());if(d.id==='albx')S.albx=clone(d.data());if(d.id==='view'&&!isScreen()){const x=d.data()||{};if(x.t&&x.t!==S.mirFsT){S.mirFsT=x.t;let D=null;try{D=JSON.parse(x.v||'null')}catch(e){}if(D&&D.v===2)mirGot({D,t:x.t,src:'fs'})}}if(d.id.startsWith('trade-'))S.trades[d.id.slice(6)]=clone(d.data());if(d.id.startsWith('q-'))S.guesses[d.id.slice(2)]=clone(d.data());if(d.id.startsWith('say-')&&isScreen())sayIn(d.id.slice(4),d.data());if(d.id.startsWith('g-')){const G=S.gIn||(S.gIn={}),k=d.id.slice(2);G[k]=isScreen()&&botIds().includes(k)?{...clone(d.data()),...(G[k]||{})}:clone(d.data())}if(d.id.startsWith('mv-')&&isScreen()){const M=S.mv||(S.mv={}),p=d.id.slice(3),x=clone(d.data());if(!M[p]||(x.at||0)>=(M[p].at||0))M[p]=x}if(d.id.startsWith('hand-')&&isScreen()){const at=+d.data().at||0;(S.hands||(S.hands={}))[d.id.slice(5)]=at;if(S.handHeard!=null&&at>S.handHeard&&Date.now()-at<8000)exclSfx();S.handHeard=Math.max(S.handHeard??Date.now(),at)}if(d.id.startsWith('intro-')){const x=d.data()||{};(S.intros||(S.intros={}))[d.id.slice(6)]={f:String(x.f||'').slice(0,90),s:String(x.s??x.t??'').slice(0,240),y:Number.isFinite(+x.y)&&x.y!==''&&x.y!=null?Math.max(0,Math.min(99,Math.round(+x.y))):null}}});if(isScreen()&&cur()?.id==='o-friends'&&S.ofr){const k=JSON.stringify(S.intros||{});if(k!==S.introK){S.introK=k;const y=document.querySelector('.ofsay');if(y&&!S.ofrHold)ofrPaint()}}if(isScreen())twHands();S.sayInit=true;gameIn();if(!isScreen()){const mg=S.gIn?.[S.me];if(mg&&JSON.stringify(mg)!==JSON.stringify(S.myG||{})){S.myG={...mg};if(S.game?.g)render()}}const was=S.stageLoaded;S.stageLoaded=true;if(!was&&!isScreen())render();if(isScreen()){quizBoardUpdate();qbSync()}else{const m=S.guesses[S.me];if(JSON.stringify(m||{})!==JSON.stringify(S.myQ||{})){S.myQ=m||{};render()}if(!isScreen()){albTick();try{evoTick()}catch(e){}}}if(isScreen()){albBotTrades();packBots()}else packFab()},()=>{});
   S.db.collection('remote').onSnapshot(q=>{S.remote={};q.docs.forEach(d=>{S.remote[d.id]=clone(d.data())});if(S.remoteMode&&S.rid&&S.remote[S.rid]&&(!S.rdoc||!S.rdoc.started))S.rdoc={...clone(S.remote[S.rid]),started:true};changed()},()=>{});
   S.db.collection('setup').onSnapshot(q=>{S.assets={};S.assetPeople={};q.docs.forEach(d=>{if(!d.id.startsWith('asset-'))return;const x=clone(d.data());S.assets[d.id.slice(6)]=x;if(x.person)(S.assetPeople[x.person]||(S.assetPeople[x.person]={}))[x.kind]=x.data});S.assetsLoaded=true;chrApply();if(!ROOM.legacy)castLoad().then(()=>{castApplyPQ();if(!isScreen())albTick()});changed()},()=>{});
   S.db.collection('answers').onSnapshot(q=>{
@@ -3376,7 +3382,7 @@ function render(){
     if(typing&&S.phH&&norm(H)===S.phH){try{albTick();rdFab();rdCueTick()}catch(e){}return}
     const fid=typing&&ae.id?{id:ae.id,v:ae.value,a:ae.selectionStart,b:ae.selectionEnd}:null;S.phH=norm(H);app.innerHTML=H;
     if(fid)setTimeout(()=>{const n=document.getElementById(fid.id);if(n&&n!==document.activeElement){if(n.value!==fid.v&&!n.value)n.value=fid.v;try{n.focus({preventScroll:true});n.setSelectionRange(fid.a,fid.b)}catch(e){}}},0)}
-  {const gbx=app.querySelector('.col>.gb');if(gbx){const col=gbx.parentElement,scr=document.createElement('div');scr.className='gbscr';[...col.children].filter(e=>e!==gbx).forEach(e=>scr.appendChild(e));col.insertBefore(scr,gbx);col.classList.add('gbcol');if(scr.querySelector('.mir'))scr.classList.add('mirm')}}
+  {const gbx=app.querySelector('.col>.gb');if(gbx){const col=gbx.parentElement,scr=document.createElement('div');scr.className='gbscr';[...col.children].filter(e=>e!==gbx).forEach(e=>scr.appendChild(e));col.insertBefore(scr,gbx);col.classList.add('gbcol');if(scr.querySelector('.mir:not(.mini)'))scr.classList.add('mirm')}}
   try{mirPaint()}catch(e){} // round 92: the whole phone is a Game Boy
   try{if(S.myIntro==null){try{const r=RAWSTORE.get('psp-intro')||'';S.myIntro=/^\{/.test(r)?JSON.parse(r):r}catch(e){S.myIntro=''}}introBtn()}catch(e){}
   try{albTick()}catch(e){console.error(e)}try{evoTick()}catch(e){console.error(e)}
@@ -3439,7 +3445,7 @@ function remoteCtlView(me){const pres=isPresenter(me);return `<p class="eyebrow"
    ${admSec('rd',ll('🎭 מי מקריא','🎭 Who reads'),rdSum(),rdHostHTML()?`<div id="rcrd">${rdHostHTML()}</div>`:'')}
    ${admSec('ppl',ll('👥 אנשים בערב','👥 People'),peopleSum(),nmHostHTML())}
    ${admSec('jump',ll('🧭 קפיצה לשקף','🧭 Jump to a slide'),'',`<div id="rcjt">${jtHTML()}</div>`)}
-   ${admSec('more',ll('⚙ עוד','⚙ More'),ll('קריין, שעון, קרבות','narrator, clock, battles'),`<div class="admbtns"><button class="btn ghost small" data-act="ctlnr">${ll('🎙️ השתקת הקריין / החזרה','🎙️ Mute / unmute the narrator')}</button><button class="btn ghost small" data-act="ctlclock">${ll('⏱ איפוס שעון הערב','⏱ Reset the evening clock')}</button><button class="btn ghost small" data-act="ctlskipbt">${ll('⏭ דילוג על הקרבות שנשארו','⏭ Skip the remaining battles')}</button></div>`)}
+   ${admSec('more',ll('⚙ עוד','⚙ More'),ll('קריין, שעון, קרבות','narrator, clock, battles'),`${S.mir?.D?.rd!=null?`<p style="margin:0 0 8px">${meterHTML(S.mir.D.rd,S.mir.src==='rt')}</p>`:''}<div class="admbtns"><button class="btn ghost small" data-act="ctlnr">${ll('🎙️ השתקת הקריין / החזרה','🎙️ Mute / unmute the narrator')}</button><button class="btn ghost small" data-act="ctlclock">${ll('⏱ איפוס שעון הערב','⏱ Reset the evening clock')}</button><button class="btn ghost small" data-act="ctlskipbt">${ll('⏭ דילוג על הקרבות שנשארו','⏭ Skip the remaining battles')}</button></div>`)}
   </div>
   ${pres?`<p class="muted" style="font-size:13px;text-align:center">${ll(`כשנפתח סבב שאלות, השאלון יופיע כאן במקום השלט.`,`When a question round opens, the questionnaire replaces the remote here.`)}</p>`:''}
   <div class="rcbar"><button class="rcback" data-act="ctlprev">${ll('חזרה','Back')}</button><button class="rcbig" data-act="ctlnext">${ll('הבא','Next')}</button></div>`}
@@ -3911,56 +3917,186 @@ function stagePhoto(){
   if(was)return;ov.dataset.id=id;ov.classList.toggle('pix',ey);ov.innerHTML=`<img src="${photoSrc(id,true)}" alt="">`;requestAnimationFrame(()=>ov.classList.add('show'));
   if(ey){sfx(id==='ey-5'?'sfx-excl':'sfx-dex-page-added',.5);if(id==='ey-6')setTimeout(()=>cmtCry(91,.6),350)}
 }
-// ---------- round 97: THE PHONE MIRROR. The big screen sends a light snapshot of the world it shows (the gym, the intros' stage, the lake,
-// the trainer's town, the finale): every picture and sprite in it with its place, as fractions of the world's width. Phones redraw it as the
-// Game Boy's screen, filling it, zoomed on the people, and glide between snapshots. Only when something changed, at most every 0.4 s.
-const MIR_ROOTS=['.lgp','#lkcam','.lsmap','.ofgym','#scmap','#scgym','#twgbox','#tw','#twmini'],MIR_TXT='.qbang,.lsbub,.twbang,.lwbang';
-function mirRoot(){for(const q of MIR_ROOTS){const e=document.querySelector(q);if(!e)continue;const r=e.getBoundingClientRect(),cs=getComputedStyle(e);if(r.width>40&&r.height>40&&+cs.opacity>.05&&cs.visibility!=='hidden'&&!e.classList.contains('off')&&!e.classList.contains('gone'))return e}return null}
+// ---------- round 97 + round 160: THE PHONE MIRROR. The big screen reads what it shows (a world: the gym, the lake, a scene's stage, a walk,
+// the finale; or the whole screen on save points / the Hall of Fame / the closing; plus the overlays that cover it: Mew's battle, the Friends
+// opener, the duels, a photo) into light ATOMS, each with its place in canvas px (1920 x 1080): pictures, sprite sheets, boxes (colour,
+// gradient, border, shadow, round corners), SVG, text, ::before/::after, with the filter / blend / mask / clip / rotation / flip they carry.
+// Idle loops (breathing, zz, flicker) are read at rest and sent as their keyframes: the phone runs them itself, so they cost no writes.
+// The atoms go to the Realtime Database (mir/<code>, one field per atom, only what changed, at most every ~0.4 s); with no RTDB the whole
+// snapshot goes to Firestore stage/view, slower and only while the day's read meter allows. The phone draws it in the Game Boy screen.
+const MIR_ROOTS=['.lgp','#lkcam','.lsmap','.ofgym','#scmap','#scgym','#twgbox','#tw','.ctrp','#twmini'],MIR_TXT='.qbang,.lsbub,.twbang,.lwbang';
+const MIR_OV=['#mgbt.on','#cpop','#rkdu','#photoov.show'],MIR_SKIP='#segclock,#twskip,.scbox,.rcmini,.twhud,#qclock,.toast,#toast,.gear';
+const mirScrOn=id=>/^(x-sum-|x-finale|hof|awards|closing)/.test(id||'');
+function mirVis(e){if(!e)return false;const r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.width>40&&r.height>40&&+cs.opacity>.05&&cs.visibility!=='hidden'&&cs.display!=='none'&&!e.classList.contains('off')&&!e.classList.contains('gone')}
+function mirRoot(){for(const q of MIR_ROOTS){const e=document.querySelector(q);if(e&&mirVis(e))return e}return null}
 const MIR_IMG={};function mirNat(u){let im=MIR_IMG[u];if(!im){im=MIR_IMG[u]=new Image();im.src=u}return im.naturalWidth?[im.naturalWidth,im.naturalHeight]:null}
 function mirRel(u){u=String(u||'');const b=location.href.replace(/[#?].*$/,'').replace(/[^/]*$/,'');return u.startsWith(b)?u.slice(b.length):u}
-function mirSnap(){const root=mirRoot();if(!root)return '';const R=root.getBoundingClientRect(),W=R.width,f=v=>Math.round(v/W*10000)/10000,A=[],opC=new Map(),seen={};
-  const K=(el,pid,x)=>{const b=(pid?pid:'e')+'/'+(el.id||String(el.className||el.tagName).split(' ')[0])+'/'+String(x||'').slice(-48),n=seen[b]=(seen[b]||0)+1;return n>1?b+'#'+n:b};
-  const opOf=el=>{if(el===root||!el)return 1;if(opC.has(el))return opC.get(el);const v=(+getComputedStyle(el).opacity)*opOf(el.parentElement);opC.set(el,v);return v};
-  const zOf=el=>{for(let e=el;e&&e!==root;e=e.parentElement){const z=getComputedStyle(e).zIndex;if(z!=='auto')return +z||0}return 0};
-  [...root.querySelectorAll('*')].forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.width<1||r.height<1||r.right<R.left||r.left>R.right||r.bottom<R.top||r.top>R.bottom)return;
-    const cs=getComputedStyle(el);if(cs.visibility==='hidden'||cs.display==='none')return;const op=opOf(el);if(op<.05)return;
-    const pid=el.closest('[data-p]')?.dataset.p,box=[f(r.left-R.left),f(r.top-R.top),f(r.width),f(r.height)],z=zOf(el),o=Math.round(op*100)/100;
-    if(el.matches(MIR_TXT)){const t=(el.textContent||'').trim().slice(0,60);if(t)A.push({k:K(el,pid,'t'),t:'t',b:box,z,o,x:t});return}
-    if(el.tagName==='IMG'){const u=el.getAttribute('src')||'';if(!u||(u.startsWith('data:')&&u.length>400)||!el.naturalWidth)return;A.push({k:K(el,pid,u),t:'i',b:box,z,o,u:mirRel(u)});return}
-    const bi=cs.backgroundImage;if(!bi||bi==='none'||!/^url\(/.test(bi))return;const u=bi.slice(4,-1).replace(/^["']|["']$/g,'');if(u.startsWith('data:')&&u.length>400)return;
-    const ow=el.offsetWidth||r.width,oh=el.offsetHeight||r.height,sx=r.width/ow,sy=r.height/oh,nat=mirNat(u);const[bw,bh]=(cs.backgroundSize||'auto').split(' ');
-    const px=v=>/px$/.test(v||'')?parseFloat(v):null;let BW=px(bw),BH=px(bh??'auto');
-    if(BW==null||BH==null){if(bw==='cover'||bw==='contain'){if(!nat)return;const k=(bw==='cover'?Math.max:Math.min)(ow/nat[0],oh/nat[1]);BW=nat[0]*k;BH=nat[1]*k}
-      else if(/%$/.test(bw)){BW=ow*parseFloat(bw)/100;BH=/%$/.test(bh||'')?oh*parseFloat(bh)/100:(nat?BW*nat[1]/nat[0]:oh)}
-      else{if(!nat)return;if(BW==null&&BH==null){BW=nat[0];BH=nat[1]}else if(BW==null)BW=BH*nat[0]/nat[1];else BH=BW*nat[1]/nat[0]}}
-    const[pxs,pys]=(cs.backgroundPosition||'0px 0px').split(' '),pp=(v,free)=>/%$/.test(v||'')?free*parseFloat(v)/100:(parseFloat(v)||0);
-    const fl=/^matrix\(-/.test(cs.transform)?1:0;
-    A.push({k:K(el,pid,u),t:'b',b:box,z,o,u:mirRel(u),s:[f(BW*sx),f(BH*sy)],p:[f(pp(pxs,ow-BW)*sx),f(pp(pys,oh-BH)*sy)],fl})});
-  A.forEach((a,i)=>a.n=i);A.sort((a,b)=>a.z-b.z||a.n-b.n);A.forEach(a=>{delete a.n;if(!a.z)delete a.z;if(a.o===1)delete a.o;if(!a.fl)delete a.fl});
-  const nm=root.querySelector('.twmn,.twname')?.textContent||'';return JSON.stringify({h:f(R.height),nm:nm.slice(0,40),a:A})}
-function mirPub(){if(!isScreen()||!S.db||ROOM.legacy||!twOn()||!S.screenOn)return;const it=cur();if(!it||it.kind==='town'||/^x-break-/.test(it.id))return;
-  const now=Date.now();if(now-(S.mirAt||0)<400)return;let v='';try{v=mirSnap()}catch(e){console.error(e)}if(v===S.mirLast)return;S.mirLast=v;S.mirAt=now;S.db.doc('stage/view').set({v,t:now}).catch(()=>{})}
+const mirR=v=>Math.round(v*10)/10,mirKey=s=>String(s).replace(/[.#$\[\]\/\s"'()]/g,'_').slice(0,120);
+function mirMat(cs){let m=new DOMMatrix(cs.transform&&cs.transform!=='none'?cs.transform:undefined);
+  if(cs.rotate&&cs.rotate!=='none'){const p=cs.rotate.trim().split(/\s+/),a=parseFloat(p[p.length-1])||0;m=new DOMMatrix().rotate(a).multiply(m)}
+  if(cs.scale&&cs.scale!=='none'){const p=cs.scale.trim().split(/\s+/).map(parseFloat);m=new DOMMatrix().scale(p[0],p[1]??p[0]).multiply(m)}return m}
+const MIR_CLR=c=>!c||c==='transparent'||/rgba\([^)]*,\s*0\)$/.test(c);
+// the box styles of an element (or a pseudo): only what draws something
+function mirBox(cs){const o=[];const bi=cs.backgroundImage||'none',g=bi!=='none'?(bi.match(/(repeating-)?(linear|radial|conic)-gradient\((?:[^()]|\([^()]*\))*\)/g)||[]).join(','):'';
+  if(!MIR_CLR(cs.backgroundColor))o.push('background-color:'+cs.backgroundColor);if(g)o.push('background-image:'+g);
+  const bw=['Top','Right','Bottom','Left'].map(s=>parseFloat(cs['border'+s+'Width'])||0);
+  if(bw.some(v=>v>0)){['Top','Right','Bottom','Left'].forEach((s,i)=>{if(bw[i]>0&&cs['border'+s+'Style']!=='none'&&!MIR_CLR(cs['border'+s+'Color']))o.push(`border-${s.toLowerCase()}:${bw[i]}px ${cs['border'+s+'Style']} ${cs['border'+s+'Color']}`)})}
+  if(cs.borderRadius&&cs.borderRadius!=='0px')o.push('border-radius:'+cs.borderRadius);
+  if(cs.boxShadow&&cs.boxShadow!=='none')o.push('box-shadow:'+cs.boxShadow);
+  if(cs.outlineStyle&&cs.outlineStyle!=='none'&&parseFloat(cs.outlineWidth)>0)o.push(`outline:${cs.outlineWidth} ${cs.outlineStyle} ${cs.outlineColor}`);
+  return o.join(';')}
+function mirSnap(){const cv=$('#cv');if(!cv)return null;const CR=cv.getBoundingClientRect(),k=CR.width/1920;if(!k)return null;
+  const it=cur(),root=mirRoot(),ovs=MIR_OV.map(q=>document.querySelector(q)).filter(mirVis);
+  const full=ovs.some(e=>{const r=e.getBoundingClientRect();return r.width*r.height>CR.width*CR.height*.4});
+  const scr=!root&&mirScrOn(it?.id);if(!root&&!scr&&!ovs.length)return {v:2,a:{}};
+  const tops=scr?[cv,...ovs.filter(e=>!cv.contains(e))]:[...(root?[root]:[]),...ovs];
+  // idle loops: read at rest (the animation is cancelled for the read, no paint happens in between) and handed to the phone
+  const AN=new Map(),KF={},RUN=[];
+  for(const a of document.getAnimations()){const t=a.effect?.target;if(!t||!(t instanceof Element)||!a.animationName||!tops.some(r=>r.contains(t)))continue;
+    const tm=a.effect.getTiming();if(tm.iterations!==Infinity||a.playState!=='running')continue;const nm=a.animationName;
+    if(!KF[nm]){try{KF[nm]=a.effect.getKeyframes().map(f=>{const o={offset:Math.round(f.computedOffset*1000)/1000};for(const p in f){if(['offset','computedOffset','composite'].includes(p)||f[p]==null||f[p]==='')continue;if(p==='easing'&&f[p]==='linear')continue;o[p]=String(f[p])}return o})}catch(e){continue}}
+    (AN.get(t)||AN.set(t,[]).get(t)).push([nm,Math.round(+tm.duration||1000),tm.easing==='linear'?'':tm.easing,tm.direction==='normal'?'':tm.direction]);RUN.push([a,a.currentTime]);try{a.cancel()}catch(e){}}
+  const X=CR.left,Y=CR.top,A=[],seen={},opC=new Map(),fC=new Map(),atomEl=new Set();
+  const K=(el,pid,x)=>{const b=mirKey((pid||'e')+'_'+(el.id||String(typeof el.className==='string'?el.className:el.tagName).split(' ')[0])+'_'+String(x||'').slice(-40)),n=seen[b]=(seen[b]||0)+1;return n>1?b+'_'+n:b};
+  const isTop=el=>tops.includes(el),clC=new Map();
+  const clOf=el=>{const p=el.parentElement;if(!p||isTop(el))return null;if(clC.has(p))return clC.get(p);let c=clOf(p);const cs=getComputedStyle(p);if(/hidden|clip/.test(cs.overflow)){const r=p.getBoundingClientRect(),b=[(r.left-X)/k,(r.top-Y)/k,(r.right-X)/k,(r.bottom-Y)/k];c=c?[Math.max(c[0],b[0]),Math.max(c[1],b[1]),Math.min(c[2],b[2]),Math.min(c[3],b[3])]:b}clC.set(p,c);return c};
+  const opOf=el=>{if(!el||el===document.body||isTop(el.parentElement||null)&&false)return 1;if(opC.has(el))return opC.get(el);const v=(+getComputedStyle(el).opacity)*(isTop(el)?1:opOf(el.parentElement));opC.set(el,v);return v};
+  const fOf=el=>{if(!el||el===document.body)return '';if(fC.has(el))return fC.get(el);const f=getComputedStyle(el).filter,up=isTop(el)?'':fOf(el.parentElement),v=[up,f&&f!=='none'?f:''].filter(Boolean).join(' ');fC.set(el,v);return v};
+  const zOf=el=>{let z=0;for(let e=el;e&&!isTop(e);e=e.parentElement){const v=getComputedStyle(e).zIndex;if(v!=='auto'){z=+v||0;break}}return z};
+  let order=0;const txtDone=new Set();
+  const atomOf=(el,cs,r,extra)=>{const ow=el.offsetWidth||0,oh=el.offsetHeight||0;let b,q=[1,1],m=null;const M=mirMat(cs),lin=Math.abs(M.b)>.01||Math.abs(M.c)>.01||M.a<0||M.d<0;
+    if(lin&&ow&&oh){const bw=Math.abs(M.a)*ow+Math.abs(M.c)*oh,s=r.width/k/(bw||1),w=ow*s,h=oh*s,cx=(r.left+r.width/2-X)/k,cy=(r.top+r.height/2-Y)/k,sc=Math.hypot(M.a,M.b)||1;
+      b=[mirR(cx-w/2),mirR(cy-h/2),mirR(w),mirR(h)];q=[s,s];m=[M.a,M.b,M.c,M.d].map(v=>Math.round(v*1000)/1000)}
+    else{const sx=ow?r.width/k/ow:1,sy=oh?r.height/k/oh:1;b=[mirR((r.left-X)/k),mirR((r.top-Y)/k),mirR(r.width/k),mirR(r.height/k)];q=[sx,sy]}
+    const a={b,n:order++,...extra};const z=zOf(el);if(z)a.z=z;const o=Math.round(opOf(el)*100)/100;if(o<1)a.o=o;if(m)a.m=m;if(Math.abs(q[0]-1)>.01||Math.abs(q[1]-1)>.01)a.q=[Math.round(q[0]*1000)/1000,Math.round(q[1]*1000)/1000];
+    const f=fOf(el);if(f)a.f=f;if(cs.mixBlendMode&&cs.mixBlendMode!=='normal')a.bl=cs.mixBlendMode;
+    const mk=cs.maskImage&&cs.maskImage!=='none'?cs.maskImage:cs.webkitMaskImage&&cs.webkitMaskImage!=='none'?cs.webkitMaskImage:'';if(mk)a.mk=[mk.replace(/url\(["']?([^"')]+)["']?\)/,(x,u)=>`url("${mirRel(u)}")`),cs.maskSize||cs.webkitMaskSize||'auto',cs.maskPosition||cs.webkitMaskPosition||'0 0'];
+    if(cs.clipPath&&cs.clipPath!=='none')a.cp=cs.clipPath;else if(!m){const c=clOf(el);if(c){const[x0,y0,w0,h0]=b,t=c[1]-y0,l=c[0]-x0,rr=x0+w0-c[2],bb=y0+h0-c[3];if(t>.5||l>.5||rr>.5||bb>.5){if(c[2]<=c[0]||c[3]<=c[1])a.o=0;else a.ci=[t,rr,bb,l].map(v=>mirR(Math.max(0,v)/(q[1]||1)))}}}if(cs.overflow==='hidden'&&false)a.ov=1;if(cs.borderRadius&&cs.borderRadius!=='0px'&&(a.u||extra?.u))a.br=cs.borderRadius;return a};
+  const push=(el,pid,x,a)=>{const an=[];for(let e=el;e;e=e.parentElement){const s=AN.get(e);if(s&&(e===el||!atomEl.has(e)))an.push(...s);if(isTop(e))break}if(an.length)a.an=an;a.k=K(el,pid,x);A.push(a);atomEl.add(el)};
+  const inView=r=>!(r.width<1||r.height<1||r.right<X||r.left>X+CR.width||r.bottom<Y||r.top>Y+CR.height);
+  for(const top of tops){const all=top===cv||top===root?[...top.querySelectorAll('*')]:[top,...top.querySelectorAll('*')];
+    for(const el of all){{const sk=el.closest(MIR_SKIP);if(sk&&!sk.contains(top))continue}const tg=el.tagName;if(tg!=='svg'&&el.closest('svg'))continue;if(tg==='SCRIPT'||tg==='STYLE'||tg==='BR')continue;
+      const r=el.getBoundingClientRect(),cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden')continue;
+      const pe=el.closest('[data-p],[id^="twp-"],[id^="lkp-"],[id^="ctp-"],[id^="cmp-"]'),pid=pe?(pe.dataset.p||pe.id.replace(/^[a-z]+-/,'')):'';
+      // ::before / ::after with something to draw (bubble tails, zz, tags): placed from their own computed box
+      if(r.width>=1&&r.height>=1)for(const ps of ['::before','::after']){const p=getComputedStyle(el,ps);if(!p.content||p.content==='none'||p.display==='none'||p.visibility==='hidden')continue;
+        const box=mirBox(p),txt=/^["']/.test(p.content)?p.content.slice(1,-1).replace(/\\a/g,'\n'):'',bu=(p.backgroundImage.match(/url\(["']?([^"')]+)/)||[])[1];if(!box&&!txt&&!bu)continue;
+        const pw=parseFloat(p.width),ph=parseFloat(p.height);if(!(pw>=0&&ph>=0)||p.position==='static'||p.position==='relative')continue;
+        const sx=el.offsetWidth?r.width/k/el.offsetWidth:1,ew=el.offsetWidth,eh=el.offsetHeight,bl=el.clientLeft||0,bt=el.clientTop||0;
+        const L=p.left!=='auto'?parseFloat(p.left):ew-bl*2-(parseFloat(p.right)||0)-pw-(parseFloat(p.borderLeftWidth)||0)-(parseFloat(p.borderRightWidth)||0)-(parseFloat(p.paddingLeft)||0)-(parseFloat(p.paddingRight)||0);
+        const T=p.top!=='auto'?parseFloat(p.top):eh-bt*2-(parseFloat(p.bottom)||0)-ph-(parseFloat(p.borderTopWidth)||0)-(parseFloat(p.borderBottomWidth)||0)-(parseFloat(p.paddingTop)||0)-(parseFloat(p.paddingBottom)||0);
+        const W=pw+(parseFloat(p.paddingLeft)||0)+(parseFloat(p.paddingRight)||0)+(parseFloat(p.borderLeftWidth)||0)+(parseFloat(p.borderRightWidth)||0),H=ph+(parseFloat(p.paddingTop)||0)+(parseFloat(p.paddingBottom)||0)+(parseFloat(p.borderTopWidth)||0)+(parseFloat(p.borderBottomWidth)||0);
+        const M=mirMat(p),x0=(r.left-X)/k+(bl+L)*sx+M.e*sx,y0=(r.top-Y)/k+(bt+T)*sx+M.f*sx,a={b:[mirR(x0),mirR(y0),mirR(W*sx),mirR(H*sx)],n:order++};
+        if(Math.abs(M.b)>.01||Math.abs(M.c)>.01||M.a<0||M.d<0)a.m=[M.a,M.b,M.c,M.d].map(v=>Math.round(v*1000)/1000);if(Math.abs(sx-1)>.01)a.q=[Math.round(sx*1000)/1000,Math.round(sx*1000)/1000];
+        const z=zOf(el),pz=parseInt(p.zIndex);a.z=z+(pz||0)+.5;const o=Math.round(opOf(el)*+p.opacity*100)/100;if(o<.05)continue;if(o<1)a.o=o;const f=fOf(el);if(f)a.f=f;
+        if(box)a.c=box;if(bu){a.u=mirRel(bu);a.s=p.backgroundSize;a.p=p.backgroundPosition}if(txt){a.x=txt.slice(0,40);a.ft=p.font;a.co=p.color;if(p.textShadow!=='none')a.ts=p.textShadow;a.ta=p.textAlign}
+        const an=AN.get(el);if(an)a.an=an;a.k=K(el,pid,ps);A.push(a)}
+      if(!inView(r))continue;const op=opOf(el);if(op<.05)continue;
+      if(tg==='svg'){let h=el.outerHTML;if(h.length>6000)continue;if(!el.getAttribute('viewBox')){const w=el.width?.baseVal?.value||r.width/k,hh=el.height?.baseVal?.value||r.height/k;h=h.replace(/^<svg/,`<svg viewBox="0 0 ${w} ${hh}"`)}
+        h=h.replace(/\s(width|height)="[^"]*"/g,'').replace(/^<svg/,'<svg width="100%" height="100%" preserveAspectRatio="none"');push(el,pid,'svg',atomOf(el,cs,r,{sv:h}));continue}
+      if(tg==='VIDEO'){const u=el.currentSrc||el.querySelector('source')?.src||el.src;if(u)push(el,pid,u,atomOf(el,cs,r,{vd:mirRel(u),...(cs.objectFit&&cs.objectFit!=='fill'?{of:cs.objectFit}:{})}));continue}
+      if(tg==='CANVAS'||tg==='INPUT'||tg==='TEXTAREA'||tg==='BUTTON'&&false)continue;
+      const ex={};let key='';
+      if(el.matches(MIR_TXT)){const t=(el.textContent||'').trim().slice(0,60);if(t){ex.x=t;ex.ft=cs.font;ex.co=cs.color;ex.ta='center';txtDone.add(el)}}
+      if(tg==='IMG'){const u=el.getAttribute('src')||'';if(!u||(u.startsWith('data:')&&u.length>400)||!el.naturalWidth)continue;ex.u=mirRel(u);ex.i=1;key=ex.u;if(cs.objectFit&&cs.objectFit!=='fill')ex.of=cs.objectFit}
+      else{const bi=cs.backgroundImage;const um=bi&&bi!=='none'?bi.match(/url\(["']?([^"')]+)["']?\)/):null;
+        if(um&&!(um[1].startsWith('data:')&&um[1].length>400)){const u=um[1],ow=el.offsetWidth||r.width/k,oh=el.offsetHeight||r.height/k,nat=mirNat(u);const[bw,bh]=(cs.backgroundSize||'auto').split(',')[0].trim().split(' ');
+          const px=v=>/px$/.test(v||'')?parseFloat(v):null;let BW=px(bw),BH=px(bh??'auto'),ok=true;
+          if(BW==null||BH==null){if(bw==='cover'||bw==='contain'){if(!nat)ok=false;else{const kk=(bw==='cover'?Math.max:Math.min)(ow/nat[0],oh/nat[1]);BW=nat[0]*kk;BH=nat[1]*kk}}
+            else if(/%$/.test(bw)){BW=ow*parseFloat(bw)/100;BH=/%$/.test(bh||'')?oh*parseFloat(bh)/100:(nat?BW*nat[1]/nat[0]:oh)}
+            else{if(!nat)ok=false;else if(BW==null&&BH==null){BW=nat[0];BH=nat[1]}else if(BW==null)BW=BH*nat[0]/nat[1];else BH=BW*nat[1]/nat[0]}}
+          if(ok){const[pxs,pys]=(cs.backgroundPosition||'0px 0px').split(',')[0].trim().split(' '),pp=(v,free)=>/%$/.test(v||'')?free*parseFloat(v)/100:(parseFloat(v)||0);
+            ex.u=mirRel(u);ex.s=[mirR(BW),mirR(BH)];ex.p=[mirR(pp(pxs,ow-BW)),mirR(pp(pys,oh-BH))];key=ex.u;const rp=cs.backgroundRepeat;if(rp&&rp!=='no-repeat')ex.rp=rp}
+          else S.mirMiss=1}
+        const box=mirBox(cs);if(box)ex.c=box}
+      // text: the element's own words (inline children are read with it)
+      if(!ex.x&&tg!=='IMG'){const own=[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());const inl=cs.display==='inline'&&el.parentElement&&txtDone.has(el.parentElement);
+        if(own&&!inl&&!MIR_CLR(cs.color)){let t=el.innerText!==undefined?el.innerText:el.textContent;t=String(t||'').replace(/\s+\n/g,'\n').trim();if(t){ex.x=t.slice(0,240);ex.ft=cs.font;ex.co=cs.color;if(cs.textAlign!=='start')ex.ta=cs.textAlign;if(cs.direction==='rtl')ex.dr=1;if(cs.textShadow&&cs.textShadow!=='none')ex.ts=cs.textShadow;if(cs.letterSpacing&&cs.letterSpacing!=='normal')ex.ls=cs.letterSpacing;if(cs.whiteSpace!=='normal')ex.ws=cs.whiteSpace;if(cs.webkitTextStrokeWidth&&parseFloat(cs.webkitTextStrokeWidth)>0)ex.st=cs.webkitTextStrokeWidth+' '+cs.webkitTextStrokeColor;
+          const pt=[cs.paddingTop,cs.paddingRight,cs.paddingBottom,cs.paddingLeft].map(parseFloat);if(pt.some(v=>v>0))ex.pd=pt;const al=cs.alignItems,jc=cs.justifyContent;if(/flex|grid/.test(cs.display)&&(al==='center'||jc==='center'))ex.fx=[al,jc];
+          el.querySelectorAll('*').forEach(c=>{if(getComputedStyle(c).display==='inline')txtDone.add(c)});txtDone.add(el)}}}
+      if(!ex.u&&!ex.c&&!ex.x)continue;
+      push(el,pid,key||(ex.x?'t':''),atomOf(el,cs,r,ex))}}
+  for(const[a,t]of RUN){try{a.play();if(t!=null)a.currentTime=t}catch(e){}}
+  A.sort((p,q)=>(p.z||0)-(q.z||0)||p.n-q.n);const out={};A.forEach((a,i)=>{a.n=i;out[a.k]=a;delete a.k});
+  const usedK={};A.forEach(a=>(a.an||[]).forEach(s=>usedK[s[0]]=KF[s[0]]));
+  const D={v:2,a:out,rd:Math.round(meterGet()/500)*500};if(Object.keys(usedK).length)D.K=usedK;
+  if(scr||full){D.sc=1}else if(root){const rr=root.getBoundingClientRect();D.w=[mirR((rr.left-X)/k),mirR((rr.top-Y)/k),mirR(rr.width/k),mirR(rr.height/k)];if(root.matches('#tw,.ctrp'))D.fm=1}
+  const nm=(root?.querySelector('.twmn,.twname')?.textContent||'').trim();if(nm)D.nm=nm.slice(0,40);
+  const sb=document.querySelector('.scbox');if(sb&&S.scLine&&mirVis(sb)&&!sb.closest('.trmode')){D.cap={n:(sb.querySelector('.scname')?.textContent||'').trim().slice(0,40),x:S.scLine.slice(0,400),i:S.scLineN||0}}
+  return D}
+// the channel: Realtime Database when it is connected (counted by GB, not by reads), else Firestore at a slower pace
+function mirRtOk(){return !!(S.rt&&S.rtOn)}
+function mirPub(){if(!isScreen()||!S.db||ROOM.legacy||!twOn()||!S.screenOn)return;const now=Date.now();if(now-(S.mirAt||0)<380)return;S.mirAt=now;
+  let D=null;try{D=mirSnap()}catch(e){console.error(e)}if(!D)D={v:2,a:{}};if(D.rd==null)D.rd=Math.round(meterGet()/500)*500;const rt=mirRtOk();
+  if(rt){const L=S.mirSent;if(!L||L.rt!==S.rtGen){const as={};for(const k in D.a)as[k]=JSON.stringify(D.a[k]);S.mirSent={rt:S.rtGen,as,f:{}};['w','sc','fm','nm','cap','K','rd'].forEach(f=>S.mirSent.f[f]=JSON.stringify(D[f]??null));
+      S.rt.ref('mir/'+ROOM.code).set({...D,t:now}).catch(e=>console.warn('mir set',e));S.mirN=(S.mirN||0)+1;return}
+    const up={};let n=0;for(const f of ['w','sc','fm','nm','cap','K','rd']){const s=JSON.stringify(D[f]??null);if(s!==L.f[f]){up[f]=D[f]??null;L.f[f]=s;n++}}
+    for(const k in D.a){const s=JSON.stringify(D.a[k]);if(s!==L.as[k]){up['a/'+k]=D.a[k];L.as[k]=s;n++}}for(const k in L.as)if(!(k in D.a)){up['a/'+k]=null;delete L.as[k];n++}
+    if(!n)return;up.t=now;S.rt.ref('mir/'+ROOM.code).update(up).catch(e=>console.warn('mir up',e));S.mirN=(S.mirN||0)+1;return}
+  // Firestore fallback: the whole snapshot, at most every 1 s (3 s once the day's reads pass 30k, none past 45k)
+  const v=JSON.stringify(D);if(v===S.mirLast)return;const rd=meterGet(),gap=rd>45000?Infinity:rd>30000?3000:1000;if(now-(S.mirFbAt||0)<gap||v.length>900000)return;
+  S.mirLast=v;S.mirFbAt=now;S.mirSent=null;S.db.doc('stage/view').set({v,t:now}).catch(()=>{});S.mirN=(S.mirN||0)+1}
 setInterval(()=>{try{mirPub()}catch(e){}},200);
-function mirOk(){return !ROOM.legacy&&!!S.mir?.v}
-function mirView(me,note){return `<div class="mir" id="mir"><div class="mirw" id="mirw"></div><b class="mirnm" id="mirnm"></b>${note?`<p class="mirnote">${note}</p>`:''}</div>`}
-function mirPaint(){const box=$('#mir'),w=$('#mirw');if(!box||!w||!S.mir?.v)return;let D;try{D=JSON.parse(S.mir.v)}catch(e){return}if(!D||!D.a)return;
-  const cw=box.clientWidth,ch=box.clientHeight;if(!cw||!ch)return;const H=D.h||1;
-  // the camera: cover the screen, and zoom in on the people (the small sprites) up to 3x
-  const P=D.a.filter(a=>a.t==='b'&&a.b[2]<.35&&a.b[3]<.35*H+.1);let sc=Math.max(cw,ch/H),fx=.5,fy=H/2;
-  if(P.length){const x0=Math.min(...P.map(a=>a.b[0])),x1=Math.max(...P.map(a=>a.b[0]+a.b[2])),y0=Math.min(...P.map(a=>a.b[1])),y1=Math.max(...P.map(a=>a.b[1]+a.b[3]));
-    fx=(x0+x1)/2;fy=(y0+y1)/2;const zs=Math.min(cw/((x1-x0)*1.35+.05),ch/((y1-y0)*1.35+.05));sc=Math.max(sc,Math.min(zs,sc*3))}
-  const ox=Math.min(0,Math.max(cw-sc,cw/2-fx*sc)),oy=Math.min(0,Math.max(ch-H*sc,ch/2-fy*sc)),fresh=!w.children.length;
-  if(fresh)w.style.transition='none';w.style.width=sc+'px';w.style.height=H*sc+'px';w.style.transform=`translate(${Math.round(ox)}px,${Math.round(oy)}px)`;
+// THE READ METER (screen): every stage doc change is read once per listener (phones + screen); counted per day on this screen
+function meterGet(){try{const o=JSON.parse(localStorage.getItem('psp-reads')||'{}');return o.d===new Date().toDateString()?o.n||0:0}catch(e){return 0}}
+function meterAdd(n){if(!n)return;try{const d=new Date().toDateString(),o=JSON.parse(localStorage.getItem('psp-reads')||'{}'),v=(o.d===d?o.n||0:0)+n;localStorage.setItem('psp-reads',JSON.stringify({d,n:v}))}catch(e){}}
+function meterHTML(n0,rt0){const n=n0??meterGet(),rt=rt0??mirRtOk(),c=n>45000?'#E5484D':n>30000?'#F2C94C':'#6EE7A0';return `<span class="mtr" style="color:${c}">📖 ${ll('קריאות היום','Reads today')}: ${n.toLocaleString()} / 50,000 · ${rt?ll('ערוץ מהיר מחובר','fast channel on'):ll('בלי ערוץ מהיר','no fast channel')}</span>`}
+// RTDB: the mirror and the pad presses. Connected = .info/connected; a phone that isn't connected keeps using Firestore.
+function rtInit(){if(S.rt!==undefined)return;S.rt=null;try{if(window.firebase&&firebase.database&&(firebase.app?.().options?.databaseURL||window.__rtFake)){S.rt=firebase.database();S.rtGen=0;
+    S.rt.ref('.info/connected').on('value',s=>{const on=!!s.val();if(on&&!S.rtOn){S.rtGen++;if(isScreen())S.mirSent=null}S.rtOn=on});
+    if(!ROOM.code||ROOM.legacy)return;
+    if(isScreen())S.rt.ref('mv/'+ROOM.code).on('value',s=>{const v=s.val()||{};const M=S.mv||(S.mv={});for(const p in v){const x=v[p];if(x&&(!M[p]||(x.at||0)>=(M[p].at||0)))M[p]=x}});
+    else S.rt.ref('mir/'+ROOM.code).on('value',s=>{const v=s.val();if(!v){if(S.mir?.src==='rt'){S.mir=null;setTimeout(render,0)}return}mirGot({D:v,t:v.t||0,src:'rt'})})}}catch(e){console.warn('rt',e);S.rt=null}}
+function mirGot(m){if(S.mir&&m.t<S.mir.t&&S.mir.src!==m.src)return;const had=mirOk();S.mir=m;if(had!==mirOk()||!$('#mir'))setTimeout(render,0);else setTimeout(mirPaint,0)}
+// a pad press: RTDB when connected (only the screen reads it), else the old Firestore doc
+function mvSend(o){o={...o,at:Date.now()};if(mirRtOk()&&!ROOM.legacy)S.rt.ref('mv/'+ROOM.code+'/'+S.me).set(o).catch(()=>S.db.doc('stage/mv-'+S.me).set(o).catch(()=>{}));else S.db.doc('stage/mv-'+S.me).set(o).catch(()=>{})}
+function mirOk(){return !ROOM.legacy&&!!S.mir?.D&&!!S.mir.D.a&&Object.keys(S.mir.D.a).length>0}
+// the phone: the Game Boy's screen (or a small window while waiting inside a game), the spoken line typed at the bottom
+function mirView(me,note,cls){return `<div class="mir${cls?' '+cls:''}" id="mir"><div class="mirw" id="mirw"></div><b class="mirnm" id="mirnm"></b>${note?`<p class="mirnote">${note}</p>`:''}<div class="mircap" id="mircap" hidden><b></b><p></p></div></div>`}
+function mirMini(){return mirOk()?mirView(null,'','mini'):''}
+const mirPx=(s,k)=>String(s).replace(/(-?\d*\.?\d+)px/g,(m,n)=>Math.round(n*k*100)/100+'px');
+function mirPaint(){const box=$('#mir'),w=$('#mirw');if(!box||!w||!mirOk())return;const D=S.mir.D,A=Object.entries(D.a).map(([k,a])=>({k,...a})).sort((p,q)=>p.n-q.n);
+  const cw=box.clientWidth,ch=box.clientHeight;if(!cw||!ch)return;let sc,ox,oy;
+  if(D.sc||!D.w){sc=Math.min(cw/1920,ch/1080);ox=(cw-1920*sc)/2;oy=(ch-1080*sc)/2}
+  else{const[wx,wy,ww,wh]=D.w;let fx=wx+ww/2,fy=wy+wh/2;sc=Math.max(cw/ww,ch/wh);
+    const me=D.fm&&['town','center'].includes(S.game?.g)&&A.find(a=>a.k.startsWith(mirKey(S.me+'_'))&&a.u);
+    if(me){fx=me.b[0]+me.b[2]/2;fy=me.b[1]+me.b[3]/2;sc=Math.max(sc,Math.min(cw/Math.min(ww,520),sc*3.2))}
+    const P=A.filter(a=>(a.o??1)>.05&&a.b[2]*a.b[3]<ww*wh*.6&&a.b[0]+a.b[2]>wx&&a.b[0]<wx+ww&&a.b[1]+a.b[3]>wy&&a.b[1]<wy+wh&&a.b[2]>4);
+    if(!me&&P.length){const x0=Math.min(...P.map(a=>a.b[0])),x1=Math.max(...P.map(a=>a.b[0]+a.b[2])),y0=Math.min(...P.map(a=>a.b[1])),y1=Math.max(...P.map(a=>a.b[1]+a.b[3]));
+      fx=(x0+x1)/2;fy=(y0+y1)/2;const zs=Math.min(cw/((x1-x0)*1.3+40),ch/((y1-y0)*1.3+40));sc=Math.max(sc,Math.min(zs,sc*3))}
+    ox=Math.min(-wx*sc,Math.max(cw-(wx+ww)*sc,cw/2-fx*sc));oy=Math.min(-wy*sc,Math.max(ch-(wy+wh)*sc,ch/2-fy*sc))}
+  const fresh=!w.children.length||w.dataset.sc!==String(Math.round(sc*1000));w.dataset.sc=String(Math.round(sc*1000));
+  if(fresh)w.style.transition='none';w.style.transform=`translate(${Math.round(ox)}px,${Math.round(oy)}px)`;
   const nm=$('#mirnm');if(nm)nm.textContent=D.nm||'';
   const old=new Map([...w.children].map(e=>[e.dataset.k,e])),keep=[];
-  D.a.forEach(a=>{let e=old.get(a.k);if(!e||e.dataset.t!==a.t){e=document.createElement(a.t==='i'?'img':'div');e.dataset.k=a.k;e.dataset.t=a.t;e.className='mira'+(a.t==='t'?' mirt':'');e.style.transition='none'}
-    old.delete(a.k);const[x,y,bw,bh]=a.b.map(v=>v*sc);e.style.left=x+'px';e.style.top=y+'px';e.style.width=bw+'px';e.style.height=bh+'px';e.style.opacity=a.o??1;
-    if(a.t==='i'){if(e.getAttribute('src')!==a.u)e.setAttribute('src',a.u)}
-    else if(a.t==='b'){const u=`url("${a.u}")`;if(e.style.backgroundImage!==u)e.style.backgroundImage=u;e.style.backgroundSize=`${a.s[0]*sc}px ${a.s[1]*sc}px`;e.style.backgroundPosition=`${a.p[0]*sc}px ${a.p[1]*sc}px`;e.style.transform=a.fl?'scaleX(-1)':''}
-    else{e.textContent=a.x;e.style.fontSize=Math.max(9,bh*.55)+'px'}
+  A.forEach(a=>{const ty=a.sv?'s':a.vd?'v':a.i?'i':'d';let e=old.get(a.k);if(!e||e.dataset.t!==ty){e=document.createElement(ty==='i'?'img':ty==='v'?'video':'div');e.dataset.k=a.k;e.dataset.t=ty;e.className='mira';e.style.transition='none';if(ty==='v'){e.muted=true;e.loop=true;e.playsInline=true;e.autoplay=true}}
+    old.delete(a.k);const q=a.q||[1,1],[x,y,bw,bh]=a.b.map(v=>v*sc);const st=e.style;st.left=x+'px';st.top=y+'px';
+    // the box is drawn at its own (unscaled) size and scaled to its place, so borders, shadows, fonts and sprite frames keep their proportions
+    const iw=bw/(q[0]*sc),ih=bh/(q[1]*sc),T=`${a.m?`matrix(${a.m.join(',')},0,0) `:''}scale(${q[0]*sc},${q[1]*sc})`;
+    st.width=iw+'px';st.height=ih+'px';if(a.m){st.transformOrigin='0 0';st.transform=`translate(${bw/2}px,${bh/2}px) matrix(${a.m.join(',')},0,0) translate(${-bw/2}px,${-bh/2}px) scale(${q[0]*sc},${q[1]*sc})`}else{st.transformOrigin='0 0';st.transform=`scale(${q[0]*sc},${q[1]*sc})`}
+    st.opacity=a.o??1;st.zIndex=a.n;
+    const css=a.c||'';if(e.dataset.c!==css){e.dataset.c=css;['background-color','background-image','border-top','border-right','border-bottom','border-left','border-radius','box-shadow','outline'].forEach(p=>st.removeProperty(p));css.split(';').filter(Boolean).forEach(d=>{const i=d.indexOf(':');st.setProperty(d.slice(0,i),d.slice(i+1))})}
+    st.filter=a.f||'';st.mixBlendMode=a.bl||'';if(a.mk){st.webkitMaskImage=st.maskImage=a.mk[0];st.webkitMaskSize=st.maskSize=a.mk[1];st.webkitMaskPosition=st.maskPosition=a.mk[2];st.webkitMaskRepeat=st.maskRepeat='no-repeat'}else{st.maskImage=st.webkitMaskImage=''}
+    st.clipPath=a.cp||(a.ci?`inset(${a.ci.map(v=>v+'px').join(' ')})`:'');if(a.br&&!a.c)st.borderRadius=a.br;
+    if(ty==='i'){if(e.getAttribute('src')!==a.u)e.setAttribute('src',a.u);st.objectFit=a.of||''}
+    else if(ty==='v'){if(e.dataset.u!==a.vd){e.dataset.u=a.vd;e.src=a.vd;e.play?.().catch(()=>{})}st.objectFit=a.of||''}
+    else if(ty==='s'){if(e.dataset.h!==a.sv){e.dataset.h=a.sv;e.innerHTML=a.sv}}
+    else{if(a.u){const u=`url("${a.u}")`;if(st.backgroundImage.indexOf(a.u)<0)st.backgroundImage=(a.c&&/background-image:/.test(a.c))?u+','+(a.c.match(/background-image:([^;]+)/)||[])[1]:u;st.backgroundSize=Array.isArray(a.s)?`${a.s[0]}px ${a.s[1]}px`:(a.s||'');st.backgroundPosition=Array.isArray(a.p)?`${a.p[0]}px ${a.p[1]}px`:(a.p||'');st.backgroundRepeat=a.rp||'no-repeat'}
+      else if(!/background-image:/.test(css))st.backgroundImage='';
+      if(a.x!=null){if(e.textContent!==a.x)e.textContent=a.x;st.font=a.ft||'';st.color=a.co||'';st.textAlign=a.ta||'';st.direction=a.dr?'rtl':'';st.textShadow=a.ts||'';st.letterSpacing=a.ls||'';st.whiteSpace=a.ws||'pre-line';st.webkitTextStroke=a.st||'';st.padding=a.pd?a.pd.map(v=>v+'px').join(' '):'';
+        if(a.fx){st.display='flex';st.alignItems=a.fx[0];st.justifyContent=a.fx[1]}else st.display='';e.classList.add('mirt')}else if(e.textContent)e.textContent=''}
+    // idle loops, run here (never sent frame by frame)
+    const ak=a.an?JSON.stringify(a.an)+st.transform:'null';if(e.dataset.an!==ak){e.dataset.an=ak;(e.__an||[]).forEach(x=>{try{x.cancel()}catch(_){}});e.__an=[];
+      (a.an||[]).forEach(([nm,du,ea,di])=>{const kf=D.K?.[nm];if(!kf)return;try{e.__an.push(e.animate(kf.map(f=>{const o={};for(const p in f)o[p]=f[p];if(o.transform)o.transform=`${st.transform} translate(${iw/2}px,${ih/2}px) ${o.transform} translate(${-iw/2}px,${-ih/2}px)`;return o}),{duration:du,iterations:Infinity,easing:ea||'linear',direction:di||'normal',delay:-Math.random()*du}))}catch(_){}})}
     keep.push(e)});
-  const ks=new Set(keep);[...w.children].forEach(e=>{if(!ks.has(e))e.remove()});keep.forEach((e,i)=>{if(w.children[i]!==e)w.insertBefore(e,w.children[i]||null)});
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{w.style.transition='';keep.forEach(e=>{if(e.style.transition==='none')e.style.transition=''})}))}
+  old.forEach(e=>e.remove());keep.forEach(e=>{if(e.parentNode!==w)w.appendChild(e)});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{w.style.transition='';keep.forEach(e=>{if(e.style.transition==='none')e.style.transition=''})}));
+  mirCapPaint()}
+function p0(t){return !!t&&t!=='none'}
+// the spoken line, typed like the screen's box; my own reading strip takes its place
+function mirCapPaint(){const b=$('#mircap');if(!b)return;const c=S.mir?.D?.cap,mine=!!document.querySelector('#rdcue:not([hidden]),#rdlive:not([hidden])');
+  if(!c||!c.x||mine||$('#mir')?.classList.contains('mini')){b.hidden=true;return}b.hidden=false;b.querySelector('b').textContent=c.n||'';const p=b.querySelector('p'),id=c.i+':'+c.x;
+  if(b.dataset.id===id)return;b.dataset.id=id;clearInterval(S.mirCapT);let i=0;p.textContent='';S.mirCapT=setInterval(()=>{if(!p.isConnected){clearInterval(S.mirCapT);return}i+=2;p.textContent=c.x.slice(0,i);if(i>=c.x.length)clearInterval(S.mirCapT)},30)}
 // round 96: the phone's default screen is the frame story: the gym inside the Game Boy, everyone seated, you marked
 function mmOk(){const m=S.deck?.mm;return !ROOM.legacy&&!!m&&!!TOWN[TOWN.gymOf?.[m.t]]}
 function mmView(me,note){const m=S.deck.mm,G=TOWN[TOWN.gymOf[m.t]],[x0,y0,x1,y1]=G.view,aw=Math.max(220,Math.min(innerWidth,520)-64),k=aw/((x1-x0+1)*G.t),c=G.t*k,h=Math.round((y1-y0+1)*c);
@@ -4518,7 +4654,7 @@ function ctrRun(C){let last=performance.now();const step=t=>{if(S.ctr!==C||cur()
 function ctrThrow(C,id,P){const d=P.d||'d',dx=d==='l'?-1:d==='r'?1:0,dy=d==='u'?-1:d==='d'?1:0,[tx,ty]=ctT(P.x,P.y),on=$('#ctron2');if(!on)return;const el=document.createElement('img');el.className='lkball';el.src='img/it-poke-ball.webp';on.appendChild(el);C.balls.push({x:P.x,y:P.y,dx,dy,tx,ty,k:0,n:0,who:id,el});sfx('sfx-ball-toss')}
 // a phone that still has questions to answer in an open round keeps the questionnaire; the others get the pad
 function roundNeed(me){const open=S.state?.open||0;if(!open)return false;const P=planFor(me.id),ans=myDoc()?.answers||{};for(let r=0;r<open;r++)if(P.rounds[r]?.some(u=>u.ids.some(id=>!(id in ans))))return true;return false}
-function centerPhone(me,G){return `<p class="eyebrow">POKÉMON CENTER</p><h1 style="margin:0 0 6px;font-size:26px">${ll('הפסקה! טיול בפוקימון סנטר','Break! A walk around the Pokémon Center')}</h1><p class="muted" style="margin:0 0 14px">${ll('הדמות שלכם על המסך. חצים כדי ללכת, A כדי לזרוק פוקה בול. בלי נקודות, רק בשביל הכיף.','Your character is on the screen. Arrows to walk, A to throw a Poké Ball. No points, just for fun.')}</p>${gbPad()}`}
+function centerPhone(me,G){if(mirOk())return mirView(me,ll('הפסקה! חצים כדי ללכת, A זורק פוקה בול','Break! Arrows to walk, A throws a Poké Ball'))+gbPad();return `<p class="eyebrow">POKÉMON CENTER</p><h1 style="margin:0 0 6px;font-size:26px">${ll('הפסקה! טיול בפוקימון סנטר','Break! A walk around the Pokémon Center')}</h1><p class="muted" style="margin:0 0 14px">${ll('הדמות שלכם על המסך. חצים כדי ללכת, A כדי לזרוק פוקה בול. בלי נקודות, רק בשביל הכיף.','Your character is on the screen. Arrows to walk, A to throw a Poké Ball. No points, just for fun.')}</p>${gbPad()}`}
 function breakFacts(id){clearInterval(S.factT);const m=id.match(/^x-break-(2)$/);if(!m)return;
   const F=factList();if(!F.length)return;const cv=$('#cv'),nurse=cv.querySelector('img[src*="tr-nurse"]');if(nurse)nurse.parentElement.style.visibility='hidden';
   cv.insertAdjacentHTML('beforeend','<div id="facts" class="facts"><b></b><p class="ft"></p><p class="fq"></p><i></i></div>');let k=0;
@@ -6101,7 +6237,7 @@ function scNoArrow(){const C=S.sc,id=C?.id;if(!C||cur()?.id!==id||!SC[id])return
     if(o==='pick'&&S.rk?.pk&&S.rk.pk.ph!=='open')return true;if(D&&D.b===b&&(D.ph==='run'||D.ph==='guess'))return true}
   return false}
 setInterval(()=>{try{if(!isScreen())return;const el=document.getElementById('sctx');if(el)el.classList.toggle('noar',scNoArrow());lgpArrow()}catch(e){}},200);
-function scType(t,anim){t=prTx(t);if(isScreen())setTimeout(()=>{try{cpCastPub()}catch(e){}},0);const el=$('#sctx'),C=S.sc;clearInterval(S.scT);el.classList.remove('done');if(!anim){el.textContent=t;el.classList.add('done');try{el.classList.toggle('noar',scNoArrow())}catch(e){};$('#scst')?.classList.remove('talk');return}
+function scType(t,anim){t=prTx(t);S.scLine=String(t||'').replace(/⁣/g,'');S.scLineN=(S.scLineN||0)+1;if(isScreen())setTimeout(()=>{try{cpCastPub()}catch(e){}},0);const el=$('#sctx'),C=S.sc;clearInterval(S.scT);el.classList.remove('done');if(!anim){el.textContent=t;el.classList.add('done');try{el.classList.toggle('noar',scNoArrow())}catch(e){};$('#scst')?.classList.remove('talk');return}
   C.typing=1;let i=0;el.textContent='';sfx('sfx-a',.25);$('#scst')?.classList.add('talk');S.scT=setInterval(()=>{if(!el.isConnected){clearInterval(S.scT);return}i+=2;el.textContent=t.slice(0,i);if(i>=t.length){clearInterval(S.scT);el.classList.add('done');try{el.classList.toggle('noar',scNoArrow())}catch(e){};C.typing=0;$('#scst')?.classList.remove('talk')}},30)}
 // a click while the line is typing or Dragonite is flying finishes it at once; otherwise the next beat (or back)
 function scGo(d){const it=cur(),C=S.sc;if(!C||C.id!==it?.id)return false;
@@ -7824,6 +7960,7 @@ function townPhone(me,G){const nm=ll(...(TW_NAME[G.town]||TW_NAME.pallet));
   // round 149: wild Pokémon on this map
   const mon=G.mon&&G.ph==='go',got=mon&&(G.got||[]).includes(S.me),near=mon&&!got&&(G.near||[]).includes(S.me);
   const ml=!mon?'':got?ll('תפסת! הוא הולך אחריך. מחכה לך חפיסת קלפים','You caught one! It follows you. A card pack is waiting for you'):near?ll('פוקימון מולך! לחצו A','A Pokémon in front of you! Press A'):ll('פוקימון בדרך? מתקרבים, מסתכלים עליו ולוחצים A = חפיסת קלפים','A Pokémon on the way? Get close, face it, press A = a card pack');
+  const pad=near?gbPad().replace('gbbtn gb-a','gbbtn gb-a hot'):gbPad();if(mirOk()&&!introNudge())return mirView(me,`${txt}${ml?`<br><span class="twmph${near?' hot':''}${got?' got':''}">${ml}</span>`:''}`)+pad;
   return `<p class="eyebrow">${nm}</p><h1 style="margin:0 0 6px;font-size:26px">${txt}</h1>${ml?`<p class="twmph${near?' hot':''}${got?' got':''}">${ml}</p>`:''}${introNudge()}${near?gbPad().replace('gbbtn gb-a','gbbtn gb-a hot'):gbPad()}`}
 function twHand(){if(!S.db||!S.me)return;if(Date.now()-(S.handAt||0)<6000){toast(ll('היד כבר מורמת','Your hand is already up'));return}S.handAt=Date.now();try{navigator.vibrate?.(20)}catch(e){}
   S.db.doc('stage/hand-'+S.me).set({at:Date.now()}).catch(()=>{});toast(ll('✋ הרמת יד','✋ Hand raised'))}
@@ -8768,7 +8905,7 @@ function crdHostHTML(){if(!S.wown||(S.wown.eve&&S.state?.eve&&S.wown.eve!==S.sta
 function gbPad(){const D=d=>`<button class="gbd gb-${d}${S.padD===d?' on':''}" data-d="${d}" onpointerdown="padDir('${d}',event)" onpointerup="padStop(event)" onpointercancel="padStop(event)" onpointerleave="padStop(event)" oncontextmenu="return false"></button>`;
   return `<div class="gb"><div class="gbpad">${D('u')}${D('l')}<i class="gbc"></i>${D('r')}${D('d')}</div><div class="gbab"><button class="gbbtn gb-b" onpointerdown="padB(event)" oncontextmenu="return false">B</button><button class="gbbtn gb-a" onpointerdown="padA(event)" oncontextmenu="return false">A</button></div><div class="gbss"><span class="gbsel" role="button" onclick="selMenu()"><i></i>SELECT</span><span><i></i>START</span></div></div>`}
 const padOk=()=>{const G=S.game;return !!G&&((G.g==='rkpick'&&G.who===S.me&&G.ph==='go')||(G.g==='lake'&&G.ph==='play')||G.g==='center'||(G.g==='town'&&(G.ph==='free'||G.ph==='go')))};
-function padSend(d){S.db.doc('stage/mv-'+S.me).set({d,s:S.game.sid,t:S.padT||0,b:S.padB||0}).catch(()=>{})}
+function padSend(d){mvSend({d,s:S.game.sid,t:S.padT||0,b:S.padB||0})}
 // B: where am I? my name lights up on the screen for a moment
 function padB(e){e&&e.preventDefault();if(!padOk()){const me=document.querySelector('.mmgym .mmme');if(me){me.classList.remove('blink');void me.offsetWidth;me.classList.add('blink')}return}S.padB=Date.now();try{navigator.vibrate?.(20)}catch(x){}const b=e?.currentTarget;if(b){b.classList.add('on');setTimeout(()=>b.classList.remove('on'),160)}padSend(S.padD||'')}
 document.addEventListener('selectstart',e=>{const t=e.target&&e.target.nodeType===3?e.target.parentElement:e.target;if(!(t&&t.closest&&t.closest('input,textarea,[contenteditable]')))e.preventDefault()});
@@ -8776,8 +8913,8 @@ document.addEventListener('pointerdown',e=>{const t=e.target;if(t&&t.closest&&t.
 function padDir(d,e){e&&e.preventDefault();if(!padOk())return;document.querySelectorAll('.gbd').forEach(b=>b.classList.toggle('on',b.dataset.d===d));try{navigator.vibrate?.(12)}catch(x){}S.padD=d;padSend(d)}
 function padStop(e){e&&e.preventDefault();if(!S.game||!['lake','center','town'].includes(S.game.g))return;document.querySelectorAll('.gbd').forEach(b=>b.classList.remove('on'));S.padD='';padSend('')}
 function padA(e){e&&e.preventDefault();if(!padOk())return;S.padT=Date.now();try{navigator.vibrate?.(30)}catch(x){}const b=e?.currentTarget;if(b){b.classList.add('on');setTimeout(()=>b.classList.remove('on'),160)}padSend(S.padD||'')}
-function lakeStop(e){e&&e.preventDefault();const G=S.game;if(G?.g!=='lake')return;document.querySelectorAll('.lkb').forEach(b=>b.classList.remove('on'));S.db.doc('stage/mv-'+S.me).set({d:'',s:G.sid}).catch(()=>{})}
-function lakeDir(d,e){e&&e.preventDefault();const G=S.game;if(G?.g!=='lake'||G.ph!=='play')return;document.querySelectorAll('.lkb').forEach(b=>b.classList.toggle('on',b.dataset.d===d));try{navigator.vibrate?.(12)}catch(x){}S.db.doc('stage/mv-'+S.me).set({d,s:G.sid}).catch(()=>{})}
+function lakeStop(e){e&&e.preventDefault();const G=S.game;if(G?.g!=='lake')return;document.querySelectorAll('.lkb').forEach(b=>b.classList.remove('on'));mvSend({d:'',s:G.sid})}
+function lakeDir(d,e){e&&e.preventDefault();const G=S.game;if(G?.g!=='lake'||G.ph!=='play')return;document.querySelectorAll('.lkb').forEach(b=>b.classList.toggle('on',b.dataset.d===d));try{navigator.vibrate?.(12)}catch(x){}mvSend({d,s:G.sid})}
 function lakeAv(n){const G=S.game;if(G?.g!=='lake'||!G.pick)return;if(Object.entries(S.gIn||{}).some(([id,x])=>id!==S.me&&x?.av===n)){toast(ll('מישהו כבר בחר בדמות הזו','Someone already took this one'));return}S.myG={...(S.myG||{}),av:n};try{navigator.vibrate?.(15)}catch(e){}render();S.db.doc('stage/g-'+S.me).set({av:n},{merge:true}).catch(()=>toast(ll('לא נשלח, נסו שוב','Not sent, try again')))}
 function lakeVote(v){const G=S.game;if(G?.g!=='lake'||G.ph!=='q')return;const k='lkv'+G.sid;if((S.myG||{})[k])return;S.myG={...(S.myG||{}),[k]:v};sfx('sfx-ball-toss');render();S.db.doc('stage/g-'+S.me).set({[k]:v},{merge:true}).catch(()=>toast(ll('לא נשלח, נסו שוב','Not sent, try again')))}
 function lakePhone(me,G){const head=`<p class="eyebrow">LAKE OF RAGE</p>`;if(G.ph==='done')return head+`<div class="card center"><p style="margin:0">${ll('מסתכלים על המסך.','Look at the screen.')}</p></div>`;
@@ -9322,7 +9459,9 @@ function gamePub(){if(!S.db)return;cpCastPub();const it=cur();let d={g:null};
 function gameIn(){if(!isScreen())return;pqIn();if(cur()?.id==='rk-4')rkDuIn();if(cur()?.id==='ap-8')apIn();if(cur()?.kind==='buzz')bzPaint();if(cur()?.kind==='kq')kqIn();if(cur()?.id==='x-guess')cgScreen();if(S.mem&&cur()?.id===S.mem.key)memIn();if(cur()?.id==='d-battle'&&S.btg){btgPaint();btgAllIn()}if(cur()?.kind==='lake')lakeIn();if(whyCur())whyPaint();if(cur()?.kind==='pika')pikaIn();if(cur()?.kind==='hof'&&HOF_STEPS[HOF]==='ball'){const sj=roster().find(p=>p.role==='self');if(sj&&S.ballAt&&S.gIn?.[sj.id]?.ball===S.ballAt)openBall()}if(cur()?.kind==='cmt')cmtIn();if(cur()?.id==='c-thinkers'&&S.cmt?.gm)glIn()}
 
 // ----- phone side -----
-function gameView(me){const G=S.game;if(G.g==='urge')return urgePhone(me);if(G.g==='apcut')return apPhone(me,G);if(G.g==='rkpick')return rkPickPhone(me,G);if(G.g==='rkbet')return rkBetPhone(me,G);if(G.g==='rkduel')return rkDuPhone(me,G);if(G.g==='moonw')return moonPhone(me,G);if(G.g==='town')return townPhone(me,G);if(G.g==='buzz')return buzzPhone(me,G);if(G.g==='kq')return kqPhone(me,G);if(G.g==='center')return centerPhone(me,G);if(G.g==='pq')return pqPhone(me,G);if(G.g==='scn')return scnPhone(me,G);if(G.g==='cg')return cgPhone(me);if(G.g==='mem')return memPhone(me,G);if(G.g==='bt')return btPhone(me,G);if(G.g==='lake')return lakePhone(me,G);if(G.g==='why')return whyPhone(me,G);if(G.g==='pika')return pikaPhone(me,G);if(G.g==='cmt')return cmtPhone(me,G);if(G.g==='ball')return ballPhone(me,G);return ''}
+function gameView(me){const h=gameView0(me),g=S.game?.g;if(g!=='town'&&g!=='center'&&h&&mirOk()&&!/<(input|textarea)/.test(h)&&!h.includes('id="mir"')&&MIR_WAIT().some(t=>h.includes(t)))return mirMini()+h;return h}
+const MIR_WAIT=()=>[ll('על המסך','on the screen'),ll('על המסך','On screen'),ll('על המסך','Watch the screen'),ll('על המסך','Look at the screen'),ll('מחכים','Waiting'),ll('מחכים','waiting')];
+function gameView0(me){const G=S.game;if(G.g==='urge')return urgePhone(me);if(G.g==='apcut')return apPhone(me,G);if(G.g==='rkpick')return rkPickPhone(me,G);if(G.g==='rkbet')return rkBetPhone(me,G);if(G.g==='rkduel')return rkDuPhone(me,G);if(G.g==='moonw')return moonPhone(me,G);if(G.g==='town')return townPhone(me,G);if(G.g==='buzz')return buzzPhone(me,G);if(G.g==='kq')return kqPhone(me,G);if(G.g==='center')return centerPhone(me,G);if(G.g==='pq')return pqPhone(me,G);if(G.g==='scn')return scnPhone(me,G);if(G.g==='cg')return cgPhone(me);if(G.g==='mem')return memPhone(me,G);if(G.g==='bt')return btPhone(me,G);if(G.g==='lake')return lakePhone(me,G);if(G.g==='why')return whyPhone(me,G);if(G.g==='pika')return pikaPhone(me,G);if(G.g==='cmt')return cmtPhone(me,G);if(G.g==='ball')return ballPhone(me,G);return ''}
 function memPhone(me,G){const set=MEM[G.key];if(!set)return '';const my=G.scores?.[me.id]||0,mine=G.cur===me.id,cp=person(G.cur);
   const picks=(S.mpick&&S.mpick.tid===G.tid)?S.mpick.picks:[];
   const head=`<p class="eyebrow">${set.eb}</p><div class="row" style="justify-content:space-between;align-items:center"><h1 style="margin:0;font-size:26px">${ll('משחק זיכרון','Memory')}</h1><b class="qsc">${set.n===2?my/2:my} ${set.n===2?ll('זוגות','pairs'):ll('שלישיות','sets')}</b></div>`;
@@ -11014,6 +11153,7 @@ function renderPanel(){
   ${ROOM.code?`<div class="card" style="margin:0 0 8px;display:flex;gap:12px;align-items:center;padding:10px">${ctlQR()?`<img src="${ctlQR()}" alt="" style="width:96px;height:96px;border-radius:8px;background:#fff">`:''}<div><b>${ll('📱 השלט בטלפון','📱 The remote on your phone')}</b><p class="muted" style="margin:4px 0;font-size:13px">${ll('סורקים וממשיכים משם: הכול שיש כאן נמצא גם שם.','Scan it and carry on from there: everything here is there too.')}</p><p class="mono" style="font-size:11px;direction:ltr;word-break:break-all;margin:0">${roomLink(ROOM.code,'ctl')}</p></div></div>`:''}
   <div class="rcquick"><button data-act="ctlprev">${EN?'◀':'▶'}<span>${ll('חזרה','Back')}</span></button><button data-act="ctlnext">${EN?'▶':'◀'}<span>${ll('הבא','Next')}</span></button><button data-act="ctlnextslide">⏩<span>${ll('לשקף הבא','Next slide')}</span></button><button data-act="ctlpopx">✕<span>${ll('סגירת חלון','Close popup')}</span></button><button data-act="ctlqr">📷<span>${ll('קוד כניסה','Join code')}</span></button><button data-act="ctlnr">🎙️<span>${ll('קריין (M)','Narrator (M)')}</span></button></div>
   <div class="admcard">
+  <p style="margin:4px 0 8px">${meterHTML()}</p>
   ${admSec('p-plan',ll('🗺️ תוכנית הערב','🗺️ Tonight’s plan'),planSum(),planHTML(),true)}
   ${admSec('p-round',ll('📝 סבבים והתקדמות','📝 Rounds and progress'),roundSum(),rounds)}
   ${admSec('p-rd',ll('🎭 מי מקריא','🎭 Who reads'),rdSum(),rdHostHTML())}
