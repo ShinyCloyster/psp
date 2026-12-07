@@ -475,7 +475,8 @@ body:has(.rcbar) .col{padding-bottom:124px}
 .mghp{position:absolute;left:150px;top:110px;width:560px;background:#FFFDF2;border:6px solid #3A3A48;border-radius:22px 6px 22px 6px;padding:16px 28px 22px;box-shadow:8px 8px 0 rgba(0,0,0,.18);direction:ltr}
 .mghp b{font:400 44px var(--pixel);color:#2A2E45}.mghp span{float:right;font:400 34px var(--pixel);color:#2A2E45;margin-top:8px}
 .mghp i{display:block;margin-top:14px;height:16px;border-radius:8px;background:#3A3A48;padding:3px}.mghp em{display:block;height:100%;width:100%;border-radius:6px;background:#4ADE80}
-.mgrow{position:absolute;left:110px;width:780px;top:610px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:2px 4px;direction:ltr}
+.mgrow{position:absolute;inset:0;pointer-events:none;direction:ltr}   /* round 159: the big line-up of the guessing games (qbPlHTML) */
+.mgrow .qbp.ok::after{content:'✓';position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:48px;height:48px;border-radius:50%;background:#22C55E;color:#fff;font:900 32px/48px Arial;text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.25);animation:twin .35s cubic-bezier(.3,1.6,.5,1);z-index:21}
 .mgpl{position:relative;width:96px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
 .mgpl .lks{transform:scale(1.9);transform-origin:50% 100%;margin-bottom:22px}.mgpl b{font:700 20px var(--body);color:#2A2E45;white-space:nowrap;max-width:110px;overflow:hidden;text-overflow:ellipsis}
 .mgpl.ok::after{content:'✓';position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;background:#22C55E;color:#fff;font:900 30px/44px Arial;text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.25);animation:twin .35s cubic-bezier(.3,1.6,.5,1)}
@@ -906,12 +907,13 @@ body:has(#bbsign) #twmini{visibility:hidden!important}
 @keyframes twmin{0%{filter:none}40%{filter:brightness(2.2) drop-shadow(0 0 8px #ff5a5a)}100%{transform:translateY(14px) scale(.05);opacity:0;filter:brightness(2) sepia(1) saturate(8) hue-rotate(-40deg)}}
 .twmon.pop .twmi{animation:twmpop .45s cubic-bezier(.3,1.8,.5,1)}
 @keyframes twmpop{0%{transform:scale(.1);filter:brightness(3)}60%{filter:brightness(1.6)}100%{transform:scale(1);filter:none}}
-.twfm{position:absolute;display:block;image-rendering:pixelated;background-image:url(img/walk-mons.png?v=157);background-repeat:no-repeat;pointer-events:none;transform-origin:50% 90%;animation:twfmf 1.3s steps(1) infinite}
+.twfm{position:absolute;display:block;image-rendering:pixelated;background-image:url(img/walk-mons.png?v=159);background-repeat:no-repeat;pointer-events:none;transform-origin:50% 90%;animation:twfmf 1.3s steps(1) infinite}
 @keyframes twfmf{0%{background-position-x:0}50%{background-position-x:calc(-1 * var(--w))}}
 .twfm.zz{animation:none;filter:brightness(.92)}.twfm.zz::after{content:'z';position:absolute;right:-2px;top:6%;font:700 calc(var(--w) * .28)/1 'Rubik',Arial,sans-serif;color:#fff;text-shadow:0 1px 0 #161A2E,0 0 4px #161A2E;animation:twfmz 2.6s ease-out infinite}
 @keyframes twfmz{0%{transform:translate(0,0) scale(.6);opacity:0}25%{opacity:1}100%{transform:translate(calc(var(--w) * .25),calc(var(--w) * -.45)) scale(1.15);opacity:0}}
 .twfm.pop{animation:twmpop .45s cubic-bezier(.3,1.8,.5,1),twfmf 1.3s steps(1) infinite}
 .lgpw .twfm.zz{animation:twfmf 1.3s steps(1) infinite;filter:none}.lgpw .twfm.zz::after{display:none}
+.twfm.wmbig,.twmi.wmbig{scale:2;transform-origin:50% 92%}
 .twfm.hop{animation:twfmh .26s 3 ease-out,twfmf .5s steps(1) infinite}.twfm.zz.hop::after{display:none}
 @keyframes twfmh{0%,100%{translate:0 0}50%{translate:0 calc(var(--w) * -.32)}}
 .twfol.heal .twmi{animation:twmpop .45s cubic-bezier(.3,1.8,.5,1),twfheal 1.8s ease-out}
@@ -1418,7 +1420,10 @@ img.mira{max-width:none}
 .kqclock{position:absolute;bottom:24px;inset-inline-start:26px;width:92px;height:92px;border-radius:50%;border:7px solid #E5484D;display:grid;place-items:center;background:#fff}.kqclock b{font:400 34px 'Press Start 2P',monospace;color:#E5484D}
 .kqclock.sm{position:static;width:64px;height:64px;border-width:5px}.kqclock.sm b{font-size:22px}
 .kqst{font:400 50px var(--display);margin:4px 0 16px;text-align:center;line-height:1.15}
-.kqgm{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 12px;width:100%}.kqg1{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}.kqg1 img{width:136px;height:136px;image-rendering:pixelated}.kqg1 b{font-size:25px;line-height:1.15}.kqg1 span{font-size:24px;font-weight:800;color:#E5484D}
+.kqgm{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 12px;width:100%}
+/* round 159: 8 games + the bonus gym race in a fifth column */
+.kqgm:has(.kqg1:nth-child(9)){grid-template-columns:repeat(5,1fr);gap:14px 8px}.kqgm:has(.kqg1:nth-child(9)) .kqg1 img{width:118px;height:118px}.kqgm:has(.kqg1:nth-child(9)) .kqg1 b{font-size:22px}
+.kqg1.bonus{position:relative;grid-column:5;grid-row:1 / span 2;justify-content:center;border:3px dashed #D99A00;border-radius:18px;padding:8px 4px}.kqbn{position:absolute;top:-16px;background:#D99A00;color:#fff;font:800 18px/1 'Rubik',Arial;font-style:normal;padding:5px 12px;border-radius:10px;letter-spacing:.04em}.kqg1{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}.kqg1 img{width:136px;height:136px;image-rendering:pixelated}.kqg1 b{font-size:25px;line-height:1.15}.kqg1 span{font-size:24px;font-weight:800;color:#E5484D}
 .kqrace{display:flex;gap:56px;justify-content:center;margin:24px 0}.kqrace div{display:flex;flex-direction:column;align-items:center;gap:8px}.kqrace img{width:150px;height:150px;image-rendering:pixelated}.kqrace b{font:400 40px 'Press Start 2P',monospace}.kqrace span{font-size:28px}
 .kqrace.sm img{width:90px;height:90px}.kqrace.sm b{font-size:26px}
 .kqalb{display:flex;justify-content:center;margin:20px 0 26px}.kqalb .pkf{margin:0 -16px}
@@ -2796,7 +2801,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796635506';
+const BUILDV='1796640323';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -4453,7 +4458,7 @@ const hhmm=d=>d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit',hour
 const HOF_HE=EN?{intro:'Opening',board:'The board',crowd:'Crowd vs. questionnaire',champ:'League champion',ball:'The Poké Ball',reveal:'The reveal',oak:'Prof. Oak',gaps:'Blind spots',legend:'The legendary',map:'Finale'}:{intro:'פתיחה',board:'הלוח',crowd:'הקהל מול השאלון',champ:'אלוף הליגה',ball:'הפוקבול',reveal:'החשיפה',oak:'פרופ׳ אוק',gaps:'נקודות עיוורון',legend:'הלג׳נדרי',map:'סיום'};
 function seqLabel(it){let label='';
   if(it.id==='d-battle')label=ll('קרבות: מי מנצח? (אופציונלי)','Battles: who wins? (optional)');else if(MEM[it.id])label=LL(MEM[it.id].ti);else if(PQ[it.id])label=LL(PQ[it.id].ti);else if(PQ_ROUND(it.id))label=LL(PQ[PQ_ROUND(it.id).key].ti)+' · '+LL(PQ[PQ_ROUND(it.id).key].items[PQ_ROUND(it.id).i].n);else if(it.kind==='league')label=ll('אלוף הליגה','League champion');else if(it.kind==='slide'){const d=document.createElement('div');d.innerHTML=S.slides[it.i].html;label=(d.querySelector('h1,h2')?.textContent||d.querySelector('p')?.textContent||it.id).replace(/\u202b/g,'').trim()}
-  else if(it.kind==='live')label=ll('מצב הסבב','Round status');else if(it.kind==='quizwin')label=ll('מנצח משחק הניחושים','Guessing game winner');else if(it.kind==='awards')label=ll('טקס התגים','Badge ceremony');else if(it.kind==='lake')label=ll('אגם הזעם','Lake of Rage');else if(it.kind==='pika')label=ll('פיקאצ׳ו מסרב','Pikachu refuses');else if(it.kind==='cmt')label=CMG()?ll('המשקפיים של ההוגים','The thinkers’ glasses'):ll('פרשני הקרב','Battle commentators');else if(it.kind==='why')label=ll('למה כל כך הרבה גיאראדוסים?','Why so many Gyarados?');else if(it.kind==='buzz')label=ll('חידון באזפיד','The BuzzFeed quiz');else if(it.kind==='kq')label=ll('חידון פוקימון ובחירת עולמות','Poké quiz and world draft');else if(it.kind==='scene'){const P=SC[it.id]?.part;label=SC[it.id]?.round?ll(`לפני סבב ${SC[it.id].round}`,`Before round ${SC[it.id].round}`):SC[it.id]?.label?ll(...SC[it.id].label):SC[it.id]?.rules?ll('חוקי ״מי הסוג?״',"Rules: Who's that type?"):SC[it.id]?.mid?ll(`פתיחת קורס ${SC[it.id].course}`,`Course ${SC[it.id].course} opening`):P===1?ll('פתיחה: המסע','Opening: the journey'):ll(`פתיחת חלק ${P}`,`Part ${P} opening`)}else if(it.kind==='town'){const L=TW_LEGS[it.id]||[],to=L[L.length-1]?.town;label='🚶 '+ll('הליכה ל','Walk to ')+ll(...(TW_NAME[to]||['','']))}else label=ll('היכל התהילה · ','Hall of Fame · ')+(HOF_HE[HOF_STEPS[HOF]]||'');
+  else if(it.kind==='live')label=ll('מצב הסבב','Round status');else if(it.kind==='quizwin')label=ll('מנצח משחק הניחושים','Guessing game winner');else if(it.kind==='awards')label=ll('טקס התגים','Badge ceremony');else if(it.kind==='lake')label=ll('אגם הזעם','Lake of Rage');else if(it.kind==='pika')label=ll('פיקאצ׳ו מסרב','Pikachu refuses');else if(it.kind==='cmt')label=CMG()?ll('המשקפיים של ההוגים','The thinkers’ glasses'):ll('פרשני הקרב','Battle commentators');else if(it.kind==='why')label=ll('למה כל כך הרבה גיאראדוסים?','Why so many Gyarados?');else if(it.kind==='buzz')label=ll('חידון באזפיד','The BuzzFeed quiz');else if(it.kind==='kq')label=ll('חידון פוקימון','Poké quiz');else if(it.kind==='scene'){const P=SC[it.id]?.part;label=SC[it.id]?.round?ll(`לפני סבב ${SC[it.id].round}`,`Before round ${SC[it.id].round}`):SC[it.id]?.label?ll(...SC[it.id].label):SC[it.id]?.rules?ll('חוקי ״מי הסוג?״',"Rules: Who's that type?"):SC[it.id]?.mid?ll(`פתיחת קורס ${SC[it.id].course}`,`Course ${SC[it.id].course} opening`):P===1?ll('פתיחה: המסע','Opening: the journey'):ll(`פתיחת חלק ${P}`,`Part ${P} opening`)}else if(it.kind==='town'){const L=TW_LEGS[it.id]||[],to=L[L.length-1]?.town;label='🚶 '+ll('הליכה ל','Walk to ')+ll(...(TW_NAME[to]||['','']))}else label=ll('היכל התהילה · ','Hall of Fame · ')+(HOF_HE[HOF_STEPS[HOF]]||'');
   return label}
 // round 72: the host's phone shows what to say on the current slide (stage/note {t,pos}): the slide's own notes (<aside>),
 // or a per-click line where a slide has one (the sorting table, CS_NOTE).
@@ -4540,7 +4545,7 @@ function closingHTML(){
    <div class="crow back">${lect}<span class="cgap"></span>${fr}<span class="cgap"></span>${th}</div>
    <div class="crow back2">${pk}<span class="cgap"></span>${fem}</div>
    <div class="crow mid">${tr}<span class="cgap"></span>${ppl}</div>
-   <div class="crow front">${runners.slice(0,2).join('')}<div class="chero">${win?spr(win,360).replace('cg mon','cg mon win'):''}${clParty(subjP(),380,avFull(subjP(),380))}</div>${runners.slice(2).join('')}</div>
+   <div class="crow front">${runners.slice(0,2).join('')}<div class="chero">${win?spr(win,360).replace('cg mon','cg mon win'):''}${avFull(subjP(),380)}</div>${runners.slice(2).join('')}</div>
   </div>`}
 function slideMusic(id){
   if(id==='cover')return music('mus-gts',{vol:.3});
@@ -4640,6 +4645,8 @@ function show(fresh,atEnd){{const rb=$('#roombadge'),it=SEQ[POS];if(rb){rb.style
   const it=cur();if(!it)return;store.set('psp-pos',POS);
   try{qbPreload()}catch(e){}
   if(it.id==='d-battle')typesPour();
+  // round 159: with the battles gone, the type games' points go into the league once the evening is past the last type round
+  {const lt=SEQ.reduce((a,x,i)=>/^t-/.test(x.id)?i:a,-1);if(lt>=0&&POS>lt)typesPour()}
   if(it.id==='s-memory'&&!memOn()){const n=POS+(atEnd?-1:1);if(n>=0&&n<SEQ.length){POS=n;show(fresh,atEnd);return}}
   if(it.id==='d-battle'&&!btOn()){const n=POS+(atEnd?-1:1);if(n>=0&&n<SEQ.length){POS=n;show(fresh,atEnd);return}}
   const cv=$('#cv');cv.classList.remove('ctron','twcover');document.body.classList.remove('twcov');
@@ -5259,7 +5266,9 @@ const WM_TOWN={pewter:['rock',0,6],cerulean:['water',6,14],vermilion:['electric'
 const TW_MON_RANGE=3,TW_MON_HOLD=1900,TW_MON_ROAM=2,TW_MON_PX=80;   // (a 32 px sheet cell drawn 2.5x: a bit bigger than in the game, for the TV)
    // tiles a ball reaches; the thrower's pause; how far a Pokémon strays from home
 const wmName=i=>ll(...(WM[i]||['','']));
-const wmBg=(i,r,f,px)=>`background-image:url(img/walk-mons.png?v=157);background-size:${px*2}px ${WM.length*px*4}px;background-position:${-f*px}px ${-(i*4+r)*px}px`;
+// round 159 (Eyal): Pokémon drawn in 64 px frames on the overworld sheet (Steelix) are twice as big as the rest, wherever a walking Pokémon is drawn
+const WM_BIG=new Set([WM.findIndex(m=>m[1]==='Steelix')].filter(i=>i>=0)),wmBigC=i=>WM_BIG.has(+i)?' wmbig':'';
+const wmBg=(i,r,f,px)=>`background-image:url(img/walk-mons.png?v=159);background-size:${px*2}px ${WM.length*px*4}px;background-position:${-f*px}px ${-(i*4+r)*px}px`;
 // where they live: like the card's spot (round 92), but balanced (Eyal): off the straight road, never too far for the time there is
 function twMonSpots(T,n,dur,o){const sp=o?.start||T.spawn||[],door=twCells(T,'door');if(!sp.length||!door.length||!n)return [];
   const dS=twBfs(T,sp),dD=twBfs(T,door),R=T.map.length,C=T.map[0].length,s0=Math.min(...sp.map(([x,y])=>dD[y]?.[x]).filter(v=>v>=0)),B=TW_CARD_V*dur/1000;
@@ -5349,9 +5358,9 @@ function folPrefill(P,x,y,ok){const b={u:[0,1],d:[0,-1],l:[1,0],r:[-1,0]}[P.d||'
   P.hs=L.reverse()}
 const folAt=(h,j)=>h[Math.max(0,h.length-3-j)];
 function folMove(F,tx,ty,dt){const dx=tx-F.x,dy=ty-F.y,d=Math.hypot(dx,dy);if(d<.03)return false;const s=Math.min(d,Math.max(5.5,d*5)*dt);F.x+=dx/d*s;F.y+=dy/d*s;F.d=Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u');return true}
-function folEl(on,id,sp,s){on.insertAdjacentHTML('beforeend',`<div class="twmon got twfol pop" id="${id}"${s?` style="--s:${s}"`:''}><div class="twmq"><i class="twmi" style="${wmBg(sp,1,0,TW_MON_PX)}"></i></div></div>`);const el=on.lastElementChild;setTimeout(()=>el.classList.remove('pop'),450);return el}
+function folEl(on,id,sp,s){on.insertAdjacentHTML('beforeend',`<div class="twmon got twfol pop" id="${id}"${s?` style="--s:${s}"`:''}><div class="twmq"><i class="twmi${wmBigC(sp)}" style="${wmBg(sp,1,0,TW_MON_PX)}"></i></div></div>`);const el=on.lastElementChild;setTimeout(()=>el.classList.remove('pop'),450);return el}
 function folFrame(F,t,walk){const sp=F.el.querySelector('.twmi'),f=walk?Math.floor(t/150)%2:Math.floor(t/650)%2,r=F.d==='u'?0:F.d==='d'?1:2,key=r+'|'+f+'|'+F.d;
-  if(sp.dataset.k!==key){sp.dataset.k=key;sp.style.backgroundPosition=`${-f*TW_MON_PX}px ${-((F.spShow??F.sp)*4+r)*TW_MON_PX}px`;sp.style.transform=F.d==='r'?'scaleX(-1)':''}}
+  sp.classList.toggle('wmbig',WM_BIG.has(F.spShow??F.sp));if(sp.dataset.k!==key){sp.dataset.k=key;sp.style.backgroundPosition=`${-f*TW_MON_PX}px ${-((F.spShow??F.sp)*4+r)*TW_MON_PX}px`;sp.style.transform=F.d==='r'?'scaleX(-1)':''}}
 function folBall(F){if(F.ball)return;F.ball=true;F.el.classList.remove('pop');F.el.classList.add('inball')}
 function folOut(F){if(!F.ball)return;F.ball=false;F.el.classList.remove('inball');F.el.classList.add('pop');setTimeout(()=>F.el?.classList.remove('pop'),450)}
 // every frame of a walk (from twRun)
@@ -5400,7 +5409,7 @@ function evoRun(){if(S.evoBusy||!S.evoQ?.length)return;if(document.getElementByI
 // in a gym (twGymInner, not the corner mini map): the lead sits by its trainer's seat, facing us; some doze off. Fresh out of the gym
 // door (or back from Monica's apartment) they pop out of their balls (S.folPop, used once).
 function gymMonHTML(pid,k,cs,c){const q=partyLead(pid);if(!q)return '';const w=Math.round(30*k*(cs||1)),zz=[...String(pid)].reduce((s,ch)=>s+ch.charCodeAt(0),0)%3===0,pop=Date.now()<(S.folPopT||0);
-  return `<i class="twfm${zz?' zz':''}${pop?' pop':''}" style="--w:${w}px;width:${w}px;height:${w}px;left:${Math.round(-w/2+c*.5)}px;top:${Math.round(-w*.9+c*.3)}px;background-size:${w*2}px ${WM.length*w*4}px;background-position:0 ${-(q.sp*4+1)*w}px"></i>`}
+  return `<i class="twfm${zz?' zz':''}${pop?' pop':''}${wmBigC(q.sp)}" style="--w:${w}px;width:${w}px;height:${w}px;left:${Math.round(-w/2+c*.5)}px;top:${Math.round(-w*.9+c*.3)}px;background-size:${w*2}px ${WM.length*w*4}px;background-position:0 ${-(q.sp*4+1)*w}px"></i>`}
 function folPopNow(){if(!S.folPop)return;S.folPop=false;if(!gamePlayers().some(p=>partyLead(p.id)))return;S.folPopT=Date.now()+400;setTimeout(()=>sfx('sfx-ball-poof',.35),60)}
 function twArrive(p,P){const tw=S.tw;if(tw.ph!=='go'||!tw.tgt)return;if(tw.leg?.end&&mgOn()){if(Math.round(P.y)<=9)twGone(p.id,P,'line');return}if(!tw.tgt.has(Math.round(P.x)+','+Math.round(P.y)))return;twGone(p.id,P,tw.to==='door'?'in':'out')}
 // someone made it: they leave the map; on a leg with balls the first three get an Ultra / Great / Poké Ball
@@ -5546,7 +5555,7 @@ function lwLead(who,goal){const tw=S.tw,T=TOWN[tw.town],D=lwDoor(T);if(!D)return
 const TW_SURF_AT={cinnabar:[[20,9,18.7,9],[21,9,22.3,9],[20,10,18.7,10],[21,10,22.3,10],[20,11,18.7,11],[21,11,22.3,11],[21,12,22.3,12],[21,13,22.3,13],
   [20,12,23.4,11.6],[20,13,23.4,13],[20,14,23.5,12.5],[21,14,22.5,12.5],[20,15,23.5,13.3],[21,15,22.4,13.3]]};
 // round 153: a player with a Cerulean water Pokémon in the party surfs on it (the same 4 rows in img/walk-mons.png)
-const surfOwnCss=()=>`background-image:url(img/walk-mons.png?v=157);background-size:128px ${WM.length*256}px`;
+const surfOwnCss=()=>`background-image:url(img/walk-mons.png?v=159);background-size:128px ${WM.length*256}px`;
 const SURF_N=18,SURF_DEX=[7,8,9,55,62,73,80,86,87,117,119,121,131,158,160,171,184,195];
 function twSurfP(p,P,i){const tw=S.tw,on=$('#twon'),el=$('#twp-'+p.id);P.done=true;P.to=null;tw.order.push(p.id);if(!on||!el)return;
   // round 133b (Eyal): each player turns side-on and throws; their Pokémon comes out in the water beside the pier facing them (its side view),
@@ -6257,7 +6266,11 @@ function mnSpr(k){if(/^ev\d$/.test(k))return{st:`width:48px;height:48px;backgrou
 function mnPos(k,d,f){if(k==='cptv')return '0px 0px';if(/^cp/.test(k)&&d&&d[0]==='s'&&MN_SPR[k]){const[,cw,ch,,,z]=MN_SPR[k];return `${-({s:0,sl:1,sr:2}[d]||0)*cw*z}px ${-4*ch*z}px`}if(/^ev\d$/.test(k)){const c={l:0,r:0,u:2,d:4}[d]??4;return `${-(c+((f||0)%2))*48}px 0px`}if(k==='oak')return oakPos(d,f);if(k==='oakx'&&endHost()!=='oak'&&chrSheet(endHost())&&chrRef('oak',3))return chrPos(endHost(),chrRef('oak',3),d,f);if((k==='eyal'||k==='bill'||k==='turo')&&prOn(k)&&MN_SPR[k])return chrPos(prId(k),chrRef(k,MN_SPR[k][5]),d,f);if(/^p:/.test(k))return owPos(S.mnN[k],d,f);const kind=k.replace(/\d+$/,''),[,cw,ch,,,z]=MN_SPR[kind];
   if(kind==='clef'||kind==='drago')return `${-(f||0)*cw*z}px ${-(d||0)*ch*z}px`;return `${-f*cw*z}px ${-'dlru'.indexOf(d)*ch*z}px`}
 // the sprite's bottom row sits 3 px under the feet point, and it is scaled from there
-function mnActorHTML(k,name){const s=mnSpr(k);return `<div class="lsp mna" data-k="${k}"${/^p:/.test(k)?` data-p="${k.slice(2)}"`:''} style="display:none">${name?`<b>${esc(name)}</b>`:''}<i class="lks" style="${s.st};left:${-s.w/2}px;top:${-s.h+3}px;transform:scale(${s.s});transform-origin:50% ${s.h-3}px"></i></div>`}
+function mnActorHTML(k,name){const s=mnSpr(k);return `<div class="lsp mna" data-k="${k}"${/^p:/.test(k)?` data-p="${k.slice(2)}"`:''} style="display:none">${name?`<b>${esc(name)}</b>`:''}<i class="lks" style="${s.st};left:${-s.w/2}px;top:${-s.h+3}px;transform:scale(${s.s});transform-origin:50% ${s.h-3}px"></i>${/^p:/.test(k)?mnMonHTML(k.slice(2),s.w*s.s):''}</div>`}
+// round 159 (Eyal): the lead Pokémon beside each player in the scene worlds too (the gyms of ep-2, rk-4, pv-3, g-mew, Monica's flat...), as in twGymInner;
+// P = the player's drawn cell (px), the same proportions as gymMonHTML (mon 30/34 of the cell, half a tile = .235 cell to the side)
+function mnMonHTML(pid,P){const q=partyLead(pid);if(!q)return '';const w=Math.round(P*30/34),zz=[...String(pid)].reduce((a,ch)=>a+ch.charCodeAt(0),0)%3===0;
+  return `<i class="twfm mnfm${zz?' zz':''}${wmBigC(q.sp)}" style="--w:${w}px;width:${w}px;height:${w}px;left:${Math.round(-w/2+P*.3)}px;top:${Math.round(-w*.9+P*.06)}px;background-size:${w*2}px ${WM.length*w*4}px;background-position:0 ${-(q.sp*4+1)*w}px"></i>`}
 const mnEl=k=>document.querySelector(`#mnin .mna[data-k="${k}"]`);
 // put an actor on map px (feet), facing d (people) or on sheet row d / column f (Clefairy, Dragonite); at=null hides it
 function mnPut(k,at,d,f){const el=mnEl(k);if(!el)return;clearTimeout(el._t);clearInterval(el._w);el.style.transition='none';if(!at){el.style.display='none';return}
@@ -7156,7 +7169,7 @@ const RK_GC={jes:[34,178],jam:[62,178],meo:[48,202],cam:[0,0,288,240]};
 // and stand in a row (fem), the one speaking a step forward
 const RK_MN={jes:[22,12],jam:[22,13],meo:[23,12],fr0:{mon:[15.05,15],rac:[16,15],pho:[16.95,15]},fem:{elsa:[18,15],kat:[20,14],bey:[20,16]},bush:[342,311,43,76],cam:[290,128,746,403]};
 const rkFeet=(w,t)=>w==='gym'||w==='moon'?mnFeet(w,t):t;
-function rkActorHTML(k,name){const s=mnSpr(k),f=(MN_GRID[S.mn.world]?.ts||22)/22;return `<div class="lsp mna" data-k="${k}"${/^p:/.test(k)?` data-p="${k.slice(2)}"`:''} style="display:none">${name?`<b>${esc(name)}</b>`:''}<i class="lks" style="${s.st};left:${-s.w/2}px;top:${-s.h+3}px;transform:scale(${(s.s*f).toFixed(3)});transform-origin:50% ${s.h-3}px"></i></div>`}
+function rkActorHTML(k,name){const s=mnSpr(k),f=(MN_GRID[S.mn.world]?.ts||22)/22;return `<div class="lsp mna" data-k="${k}"${/^p:/.test(k)?` data-p="${k.slice(2)}"`:''} style="display:none">${name?`<b>${esc(name)}</b>`:''}<i class="lks" style="${s.st};left:${-s.w/2}px;top:${-s.h+3}px;transform:scale(${(s.s*f).toFixed(3)});transform-origin:50% ${s.h-3}px"></i>${/^p:/.test(k)?mnMonHTML(k.slice(2),s.w*s.s*f):''}</div>`}
 const rkGi=(r,cls)=>`<img class="rkgi ${cls||''}" src="img/rk-gl-${RK_GK[r]}.png" alt="">`;
 const rkGl=(c,cls)=>`<svg class="rkgl ${cls||''}" viewBox="0 0 120 46" aria-hidden="true"><path d="M8 16 Q2 15 2 10" stroke="${c}" stroke-width="5" fill="none"/><path d="M112 16 Q118 15 118 10" stroke="${c}" stroke-width="5" fill="none"/><circle cx="34" cy="24" r="18" fill="${c}" fill-opacity=".35" stroke="${c}" stroke-width="6"/><circle cx="86" cy="24" r="18" fill="${c}" fill-opacity=".35" stroke="${c}" stroke-width="6"/><path d="M52 20 Q60 13 68 20" stroke="${c}" stroke-width="6" fill="none"/></svg>`;
 const rkGlPSP=cls=>`<svg class="rkgl psp ${cls||''}" viewBox="0 0 120 46" aria-hidden="true"><defs><linearGradient id="rkrb" x1="0" x2="1"><stop offset="0" stop-color="#E5484D"/><stop offset=".25" stop-color="#F2C94C"/><stop offset=".5" stop-color="#3DBE6A"/><stop offset=".75" stop-color="#4A7BE0"/><stop offset="1" stop-color="#9B5DE5"/></linearGradient></defs><path d="M8 16 Q2 15 2 10" stroke="url(#rkrb)" stroke-width="5" fill="none"/><path d="M112 16 Q118 15 118 10" stroke="url(#rkrb)" stroke-width="5" fill="none"/><circle cx="34" cy="24" r="18" fill="#fff" fill-opacity=".45" stroke="url(#rkrb)" stroke-width="6"/><circle cx="86" cy="24" r="18" fill="#fff" fill-opacity=".45" stroke="url(#rkrb)" stroke-width="6"/><path d="M52 20 Q60 13 68 20" stroke="url(#rkrb)" stroke-width="6" fill="none"/></svg>`;
@@ -8172,7 +8185,7 @@ function mgVoters(){return stats().filter(x=>x.all>=150)}
 function mgTickFn(){const C=S.sc;if(!C||C.id!=='mw-gate')return;const b=C.b,K=MG_K;
   if(b===K.battle){mgMewGo(1);const st=mgVoters(),n=st.filter(x=>x.mew).length,ready=S.state?.mew?.status==='ready'&&S.state.mew.go===1;
     const key=st.map(x=>x.p.id+(x.mew?1:0)).join()+'|'+ready;const row=$('#mgrow');
-    if(row&&row.dataset.k!==key){row.dataset.k=key;row.innerHTML=st.map(x=>{const a=twAv(x.p);return `<div class="mgpl${x.mew?' ok':''}"><i class="lks" style="${owStyle(a)};background-position:${owPos(a,'u',0)}"></i><b>${esc(x.p.name)}</b></div>`}).join('');
+    if(row&&row.dataset.k!==key){row.dataset.k=key;row.innerHTML=qbPlHTML(st.map(x=>x.p),[]);st.forEach(x=>{if(x.mew)row.querySelector(`.qbp[data-p="${CSS.escape(x.p.id)}"]`)?.classList.add('ok')});   // round 159 (Eyal): the players' big sprites, as in the types/stats/evolution games
       $('#mgbq').textContent=ready?ll('השאלה של מיו מחכה לכם בטלפון!','MEW\'S QUESTION IS ON YOUR PHONES!'):ll('מיו חושב…','Mew is thinking…');$('#mgbn').textContent=ready?`${n}/${st.length}`:''}
     if(ready&&n>=st.length&&!S.mg.allIn){S.mg.allIn=1;sfx('sfx-dex-page-added',.5);const run=S.mg.run;setTimeout(()=>{if(S.mg?.run===run&&S.sc?.b===K.battle&&cur()?.id==='mw-gate')scGo(1)},st.length?1800:4000)}}
   else if(b>K.battle)mgMewGo(2)}
@@ -8268,7 +8281,7 @@ const PV_WHO={turo:[['פרופ׳ טורו','PROF. TURO'],'img/tr-turo.webp']};
 function pvActorHTML(k){const ev=PV_EV[k];
   if(ev)return `<div class="lsp mna pvev" data-k="${k}" style="display:none"><i class="lks" style="width:48px;height:48px;background-image:url(img/cm-${ev}.png);background-size:288px 48px;left:-24px;top:-45px;transform:scale(${(PV_SC.ev*16/22).toFixed(3)});transform-origin:50% 45px"></i></div>`;
   const s=mnSpr(k),kind=/^p:/.test(k)?'p':k,sc=((PV_SC[kind]??s.s??1)*16/22).toFixed(3),gl=kind==='p'||k==='turo'?'<img class="pvgl" src="img/rk-gl-psp.png" alt="">':'';
-  return `<div class="lsp mna" data-k="${k}"${kind==='p'?` data-p="${k.slice(2)}"`:''} style="display:none"><i class="lks" style="${s.st};left:${-s.w/2}px;top:${-s.h+3}px;transform:scale(${sc});transform-origin:50% ${s.h-3}px"></i>${gl}${k==='turo'?'<i class="pvber"></i>':''}</div>`}
+  return `<div class="lsp mna" data-k="${k}"${kind==='p'?` data-p="${k.slice(2)}"`:''} style="display:none"><i class="lks" style="${s.st};left:${-s.w/2}px;top:${-s.h+3}px;transform:scale(${sc});transform-origin:50% ${s.h-3}px"></i>${gl}${k==='turo'?'<i class="pvber"></i>':''}${kind==='p'?mnMonHTML(k.slice(2),s.w*sc):''}</div>`}
 // an Eeveelution: side frames face left (mirrored for right), 2-3 back, 4-5 front
 function pvPutE(k,at,d,cls){const el=mnEl(k);if(!el)return;if(!at){el.style.display='none';return}el.style.display='';el.style.left=at[0]*MN_Z+'px';el.style.top=at[1]*MN_Z+'px';el.style.zIndex=Math.round(at[1]);
   el.classList.toggle('pvflip',d==='r');el.className=el.className.replace(/\bpv(faint|lie)\b/g,'').trim();if(cls)el.classList.add(cls);
@@ -8615,8 +8628,9 @@ const KQ_FR=[['פוקימון','Pokémon',288],['הלו קיטי','Hello Kitty',
  ['אנפנמן','Anpanman',56.5],['נסיכות דיסני','Disney Princess',46.3],['מארוול','Marvel (MCU)',45.1],['שונן ג׳אמפ','Shōnen Jump',40],['הארי פוטר','Harry Potter',37.7],['דרגון בול','Dragon Ball',31.6]];
 // the 8 games of the evening and the most one player can get in each (worked out from the games themselves)
 function kqGames(){const legs=Object.values(TW_LEGS).flat().filter(l=>l.balls).length,tb=TYPES_B.length,pqn=k=>(PQ[k]?.items||[]).filter(i=>i.k!=='none').length;
-  return [['quiz',['חידון פוקימון','Poké quiz'],KQ.length*3],['walk',['המירוץ לג׳ים','The gym race'],legs*3],['lake',['אגם הזעם','Lake of Rage'],12],['mem',['משחק הזיכרון','Memory'],(MEM['s-memory']?.pairs.length||6)*(MEM['s-memory']?.n===2?2:1)],
-    ['types1',['הסוגים א׳','Types I'],(18-tb)*3],['types2',['הסוגים ב׳','Types II'],tb*3],['stats',['ששת הסטטים','The six stats'],pqn('pq-stats')*3],['evo',['דרכי ההתפתחות','Ways of evolving'],pqn('pq-evo')*3]]}
+  // round 159 (Eyal): Team Rocket's duels are one of the 8 (after the memory game, in course 4); the gym race is the BONUS game (4th field)
+  return [['quiz',['חידון פוקימון','Poké quiz'],KQ.length*3],['lake',['אגם הזעם','Lake of Rage'],12],['mem',['משחק הזיכרון','Memory'],(MEM['s-memory']?.pairs.length||6)*(MEM['s-memory']?.n===2?2:1)],['rk',['צוות רוקט נגד העולם','Team Rocket vs. the world'],15],
+    ['types1',['הסוגים א׳','Types I'],(18-tb)*3],['types2',['הסוגים ב׳','Types II'],tb*3],['stats',['ששת הסטטים','The six stats'],pqn('pq-stats')*3],['evo',['דרכי ההתפתחות','Ways of evolving'],pqn('pq-evo')*3],['walk',['המירוץ לג׳ים','The gym race'],legs*3,1]]}
 const KQ_T=()=>S.fastOn?8:20,KQ_PT=()=>S.fastOn?6:15;
 const kqPl=()=>gamePlayers().filter(p=>!isPresenter(p));
 function kqWorlds(){const s=castSeats();if(!s||!CAST)return [];const W=new Set();Object.values(s).forEach(L=>(L||[]).forEach(id=>{const w=id&&CAST.chars[id]?.w;if(w)W.add(w)}));return CAST.worlds.map(w=>w[0]).filter(w=>W.has(w))}
@@ -8646,7 +8660,7 @@ function kqNext(){const K=S.kq;if(!K)return false;
   else if(K.ph==='q')kqReveal();
   else if(K.ph==='rev'&&KQ[K.q].stop){K.ph='stop';if(KQ[K.q].stop==='album')sfx('sfx-dex-page-added')}
   else if(K.ph==='rev'||K.ph==='stop'){if(K.q<KQ.length-1)kqAsk(K.q+1);else{K.ph='board';music('mus-fr-win-wild',{loop:false,vol:.35})}}
-  else if(K.ph==='board')kqDraftStart();
+  else if(K.ph==='board')return false;   // round 159 (Eyal): no world draft; every world's cards stay with Eyal (narration later)
   else if(K.ph==='draft'){const c=K.dr.ord[K.dr.picks.length];if(botIds().includes(c)||!S.joined?.has(c))kqPickAuto();else toast(ll(`${person(c)?.name||''} בוחר/ת עכשיו בטלפון`,`${person(c)?.name||''} is picking on their phone`));return true}
   else return false;
   kqPaint();gamePub();return true}
@@ -8664,7 +8678,7 @@ function kqOpts(Q,K,rev){const q=K.q,cnt=[0,0,0,0];kqPl().forEach(p=>{const v=S.
 function kqChart(){const m=KQ_FR[0][2];return `<div class="kqch">${KQ_FR.map((r,i)=>`<div class="kqbar${i===0?' top':i===1?' two':''}"><span>${esc(ll(r[0],r[1]))}</span><i style="width:${(r[2]/m*100).toFixed(1)}%"></i><b>${r[2]}</b></div>`).join('')}
   <p class="kqsrc">${ll('במיליארדי דולרים · פוקימון הכניס יותר מהמקום השני, השלישי והרביעי ביחד · Ultimate Pop Culture Wiki, דצמבר 2025','Billions of US$ · Pokémon earned more than places 2, 3 and 4 together · Ultimate Pop Culture Wiki, December 2025')}</p></div>`}
 function kqStopHTML(k){
-  if(k==='games')return `<h2 class="kqst">${ll('8 תגים, 8 משחקונים, ליגה אחת','8 badges, 8 games, one league')}</h2><div class="kqgm">${kqGames().map(([g,n,mx])=>`<div class="kqg1"><img src="img/gm-${g}.webp" alt=""><b>${esc(LL(n))}</b><span>${ll('עד','up to')} ${mx}</span></div>`).join('')}</div>
+  if(k==='games')return `<h2 class="kqst">${ll('8 תגים, 8 משחקונים, ליגה אחת','8 badges, 8 games, one league')}</h2><div class="kqgm">${kqGames().map(([g,n,mx,bn])=>`<div class="kqg1${bn?' bonus':''}">${bn?`<em class="kqbn">${ll('בונוס','BONUS')}</em>`:''}<img src="img/gm-${g}.webp" alt=""><b>${esc(LL(n))}</b><span>${ll('עד','up to')} ${mx}</span></div>`).join('')}</div>
     <p class="kqsub">${ll('כל הנקודות נספרות בליגת הערב, רגע לפני היכל התהילה.','Every point counts in the evening league, just before the Hall of Fame.')}</p>`;
   if(k==='race')return `<h2 class="kqst">${ll('המירוץ לג׳ים','The gym race')}</h2><div class="kqrace">${[1,2,3].map(i=>`<div><img src="img/${QBALL[i][0]}.webp" alt=""><b>${QBALL[i][2]}</b><span>${ll(['','ראשון','שני','שלישי'][i],['','First','Second','Third'][i])}</span></div>`).join('')}</div>
     <p class="kqsub">${ll('בכל עיר חדשה: מי שמגיע ראשון לדלת הג׳ים. פיוטר הייתה חימום, מהעיר הבאה זה נספר.','In every new town: whoever reaches the gym door first. Pewter was a warm-up; from the next town it counts.')}</p>`;
@@ -8674,8 +8688,7 @@ function kqStopHTML(k){
   if(k==='worlds')return `<h2 class="kqst">${ll('מאיפה באות הדמויות על הקלפים','Where the characters on the cards come from')}</h2><div class="kqwl">${kqWorlds().map(w=>`<div><img src="img/wl-${w}.webp" alt=""><b>${esc(kqWName(w))}</b></div>`).join('')}</div>
     <p class="kqsub">${ll('כל אחד בוחר שני עולמות, ואת המשפטים של הדמויות מהם יקריא במשחקים. הכול מחכה ב־🎭 ״התסריט שלי״ בטלפון.','Everyone picks two worlds and will read their characters’ lines in the games. It is all in 🎭 “My script” on the phone.')}</p>`;
   return ''}
-function kqBoard(){const K=S.kq,R=kqRank();return `<h2 class="kqst">${ll('תוצאות החידון','The quiz results')}</h2><div class="kqrank">${R.map((p,i)=>`<div class="${i===0&&(K.sc[p.id]||0)>0?'top':''}"><i>${i+1}</i>${avHead(p,46)}<span class="kqrn">${esc(p.name)}</span><b>${K.sc[p.id]||0}</b></div>`).join('')}</div>
-  <p class="kqsub">${ll('ועכשיו בחירת העולמות: מי שהוביל בוחר ראשון.','And now the world draft: the leader picks first.')}</p>`}
+function kqBoard(){const K=S.kq,R=kqRank();return `<h2 class="kqst">${ll('תוצאות החידון','The quiz results')}</h2><div class="kqrank">${R.map((p,i)=>`<div class="${i===0&&(K.sc[p.id]||0)>0?'top':''}"><i>${i+1}</i>${avHead(p,46)}<span class="kqrn">${esc(p.name)}</span><b>${K.sc[p.id]||0}</b></div>`).join('')}</div>`}
 function kqDraftHTML(){const K=S.kq,D=K.dr,i=D.picks.length,cp=person(D.ord[i]),by={};D.picks.forEach(([p,w])=>by[w]=p);const done=K.ph==='done';
   return `<h2 class="kqst">${done?ll('העולמות חולקו!','The worlds are picked!'):ll('בחירת העולמות','The world draft')}</h2>
    ${done?'':cp?`<div class="kqnow">${avHead(cp,58)}<span>${ll(`${esc(cp.name)} ${genderOf(cp)==='f'?'בוחרת':'בוחר'}`,`${esc(cp.name)} is picking`)}</span><small>${i+1}/${D.ord.length}</small><div class="kqclock sm"><b>${Math.max(0,Math.ceil((D.end-Date.now())/1000))}</b></div></div>`:''}
@@ -8707,7 +8720,7 @@ function kqPhone(me,G){const mine=v=>S.myG?.[v]??S.gIn?.[me.id]?.[v],eb=`<p clas
   if(G.ph==='stop'){const k=Q.stop;if(k==='album'&&S.kqAlb!==S.state?.eve){S.kqAlb=S.state?.eve;setTimeout(()=>{try{albOpen()}catch(e){}},400)}
     const ic={games:'gm-quiz',race:'gm-walk',album:'gm-mem',worlds:'wl-hp'}[k];
     return eb+`<div class="kqstp"><img src="img/${ic}.webp" alt=""><h1 style="font-size:26px">${ll('אייל מסביר. תסתכלו על המסך','Eyal is explaining. Look at the screen')}</h1>${k==='album'?`<button class="btn" onclick="albOpen()">📖 ${ll('פתיחת האלבום','Open the album')}</button>`:''}${k==='worlds'?`<p class="muted">${ll('עוד רגע כל אחד בוחר שני עולמות. את המשפטים של הדמויות מהם תקריאו במשחקים.','In a moment everyone picks two worlds. You will read their characters’ lines in the games.')}</p>`:''}</div>`}
-  if(G.ph==='board')return eb+`<h1>${ll('החידון נגמר!','The quiz is over!')}</h1><p style="font-size:22px">${ll('הנקודות שלך','Your points')}: <b>${sc}</b></p><p class="muted">${ll('עכשיו בוחרים עולמות, לפי התוצאות.','Now the world draft, by the results.')}</p>`;
+  if(G.ph==='board')return eb+`<h1>${ll('החידון נגמר!','The quiz is over!')}</h1><p style="font-size:22px">${ll('הנקודות שלך','Your points')}: <b>${sc}</b></p>`;
   if(G.ph==='draft'||G.ph==='done'){const D=G.dr||{},T=D.taken||{},myW=Object.keys(T).filter(w=>T[w]===me.id),myT=G.ph==='draft'&&D.cur===me.id,cp=person(D.cur),left=(D.ord||[]).slice(D.i||0).indexOf(me.id),inOrd=(D.ord||[]).includes(me.id);
     const minec=myW.length?`<div class="kqmy">${myW.map(w=>`<span><img src="img/wl-${w}.webp" alt="">${esc(kqWName(w))}</span>`).join('')}</div>`:'',eb2=`<p class="eyebrow">${ll('בחירת העולמות','THE WORLD DRAFT')}</p>`;
     if(myT){const free=(D.W||[]).filter(w=>!T[w]);return eb2+`<h1 style="font-size:26px">${ll('תורך לבחור עולם!','Your turn to pick a world!')}</h1><div class="kqwp">${free.map(w=>`<button onclick="kqPickMe(${D.i},'${w}')"><img src="img/wl-${w}.webp" alt=""><span>${esc(kqWName(w))}</span></button>`).join('')}</div>${minec}`}
@@ -9563,7 +9576,9 @@ function packGive(pid,m,town){const M=albModel();if(!M||!S.db)return;const have=
 async function packCommit(pid,k){const K=S.packs?.[pid]?.[k];if(!K||K.o||!S.db)return null;const have=albHas(pid),X=S.albx?.[pid]||{},t=Date.now(),A={},Xd={},res=[];
   K.c.forEach(i=>{if(have.has(i)||A[i]){const n=(Xd['n:'+i]??(+X['n:'+i]||0))+1;Xd['n:'+i]=n;res.push([i,'dup',n+1])}else{A[i]=t;if(!X['p:'+i])Xd['p:'+i]=1;res.push([i,'new',1])}});
   S.packs[pid][k]={...K,o:t};S.albx=S.albx||{};S.albx[pid]={...X,...Xd};
-  await Promise.all([S.db.doc('stage/album').set({[pid]:A},{merge:true}),Object.keys(Xd).length?S.db.doc('stage/albx').set({[pid]:Xd},{merge:true}):null,S.db.doc('stage/packs').set({[pid]:{[k]:{o:t}}},{merge:true})]).catch(()=>{});return res}
+  // round 159 (Eyal: the second pack sometimes tore and then hung): don't wait for the server to confirm the writes (a Firestore set resolves
+  // only on the server's ack, which can take long on a slow line or behind the first pack's writes); the cards show at once, the writes go on
+  Promise.all([S.db.doc('stage/album').set({[pid]:A},{merge:true}),Object.keys(Xd).length?S.db.doc('stage/albx').set({[pid]:Xd},{merge:true}):null,S.db.doc('stage/packs').set({[pid]:{[k]:{o:t}}},{merge:true})]).catch(()=>{});return res}
 // ---- the phone: a pack button under the album's, and the opening (swipe along the top edge to tear it, then 3 cards one by one)
 const packOn=()=>albTradeOn();
 const packMine=()=>Object.entries(S.packs?.[S.me]||{}).filter(([,K])=>!K.o&&K.c?.length).sort((a,b)=>a[1].t-b[1].t);
@@ -9593,7 +9608,7 @@ function packOpen(){const L=packMine();if(!L.length||document.getElementById('pa
   const up=()=>{if(sx==null)return;sx=null;pk.classList.remove('drag');if(O.ph==='pack'){glow.style.transition='width .25s';glow.style.width='0';setTimeout(()=>glow.style.transition='',260)}};
   st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
   async function tear(){if(O.ph!=='pack')return;O.ph='tear';sx=null;glow.style.width='100%';pk.classList.add('torn');try{sfx('sfx-flip',.9);navigator.vibrate?.([25,30,45])}catch(e){}
-    hint.textContent='';albSeenAdd(K.c);const res=await packCommit(me,k);O.res=res||K.c.map(i=>[i,'new',1]);
+    hint.textContent='';let res=null;try{albSeenAdd(K.c);res=await packCommit(me,k)}catch(e){}O.res=res||K.c.map(i=>[i,'new',1]);
     setTimeout(()=>{pk.classList.add('down');const cs=ov.querySelector('.pakcards');cs.innerHTML=O.res.map((r,j)=>`<div class="pakcd" data-j="${j}" style="z-index:${9-j};--o:${j}"><img class="pakback" src="img/card-back.webp" alt=""></div>`).join('');
       requestAnimationFrame(()=>cs.querySelectorAll('.pakcd').forEach(d=>d.classList.add('in')));sfx('sfx-ball-poof',.4)},450);
     setTimeout(()=>{O.ph='cards';hint.textContent=ll('נגיעה בקלף חושפת אותו','Tap the card to reveal it')},1100)}
@@ -10181,7 +10196,9 @@ function lgpConfetti(){const c=$('#lgpconf');if(!c)return;const C=['#F2C94C','#E
 // (the gym race = every walk's balls together, placed before the evolution round, the last game); one row per player, sorted by the running total.
 const LGB_G=[['quiz','gm-quiz',['חידון פוקימון','Poké quiz']],['lake','gm-lake',['אגם הזעם','Lake of Rage']],['mem','gm-mem',['משחק הזיכרון','Memory']],['types','gm-types1',['מי הסוג?','Types']],['bt','',['קרבות','Battles'],'⚔️'],['pq-stats','gm-stats',['ששת הסטטים','The six stats']],['walk','gm-walk',['המירוץ לג׳ים','The gym race']],['pq-evo','gm-evo',['דרכי ההתפתחות','Ways of evolving']],['rk','',['הדו־קרבים של צוות רוקט','Team Rocket\'s duels'],'🚀'],['guess','',['הניחוש','The guess'],'🔮']];
 function lgbCols(){const L=S.league||{};let mx={};try{const K=Object.fromEntries(kqGames().map(g=>[g[0],g[2]]));mx={quiz:K.quiz,lake:K.lake,mem:K.mem,types:(K.types1||0)+(K.types2||0),'pq-stats':K.stats,walk:K.walk,'pq-evo':K.evo,rk:15}}catch(e){}
-  return LGB_G.filter(([g])=>L[g]&&typeof L[g]==='object'&&Object.keys(L[g]).length).map(([g,img,nm,em])=>({g,img,em,nm:ll(...nm),mx:mx[g]||0}))}
+  // round 159 (Eyal): the league always shows every game of tonight's evening, not only the ones with points (the guess comes later: only with data)
+  const has=g=>L[g]&&typeof L[g]==='object'&&Object.keys(L[g]).length,inSeq=id=>SEQ.some(x=>x.id===id),tonight={quiz:inSeq('o-quiz'),lake:inSeq('s-lake'),mem:memOn()&&inSeq('s-memory'),types:SEQ.some(x=>/^t-/.test(x.id)),bt:btOn()&&inSeq('d-battle'),'pq-stats':inSeq('pq-stats')||SEQ.some(x=>/^pq-st-/.test(x.id)),walk:SEQ.some(x=>x.kind==='town'),'pq-evo':inSeq('pq-evo')||SEQ.some(x=>/^pq-ev-/.test(x.id)),rk:inSeq('rk-4')};
+  return LGB_G.filter(([g])=>has(g)||(!ROOM.legacy&&tonight[g])).map(([g,img,nm,em])=>({g,img,em,nm:ll(...nm),mx:mx[g]||0}))}
 const lgbVal=(id,g)=>Math.max(0,+(S.league?.[g]?.[id])||0);
 // a player's balls in throwing order: game by game, as the board's columns
 function lgbBalls(id){const L=S.league||{},o=[];lgbCols().forEach(c=>leagueBalls(id,{[c.g]:L[c.g]}).forEach(n=>o.push({n,g:c.g})));return o}
