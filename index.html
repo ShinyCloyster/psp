@@ -14,12 +14,14 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 const FB_CONFIG = {
   apiKey: "AIzaSyDw2P3ZnpxVQaYOWdKGJqRaHYDcg4m6EJo",
   authDomain: "psp-evening.firebaseapp.com",
   projectId: "psp-evening",
   storageBucket: "psp-evening.firebasestorage.app",
+  databaseURL: "https://psp-evening-default-rtdb.europe-west1.firebasedatabase.app",
   messagingSenderId: "634212710488",
   appId: "1:634212710488:web:ada5fc839089791ce5f22d"
 };
@@ -1351,13 +1353,19 @@ html:not(.en) .ctrhint,html:not(.en) .facts,html:not(.en) .lgbreak{direction:rtl
 .mmti{margin:0;text-align:center;color:#F2C94C;font:700 16px var(--body)}
 .gbscr.mirm{padding:0;flex:none;min-height:0;aspect-ratio:10/9;overflow:hidden;justify-content:flex-start}
 .mir{position:relative;width:100%;height:100%;overflow:hidden;background:#000;border-radius:0 0 30px 0}
-.mirw{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .45s linear,width .45s linear,height .45s linear}
+.mirw{position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0}
 /* round 114e: width/height don't glide: a sprite's box growing over a sheet shown at its new size showed the neighbouring frames (a row of little Chandlers) */
-.mira{position:absolute;image-rendering:pixelated;background-repeat:no-repeat;transition:left .42s linear,top .42s linear,opacity .3s}img.mira{transition:left .42s linear,top .42s linear,width .42s linear,height .42s linear,opacity .3s}
+.mira{position:absolute;box-sizing:border-box;image-rendering:pixelated;background-repeat:no-repeat;transform-origin:0 0;transition:left .42s linear,top .42s linear,transform .42s linear,opacity .3s}.mira.mirt{overflow:visible;overflow-wrap:break-word}.mira svg{display:block}video.mira{object-fit:cover}
+.gbscr.gbsm{width:min(100%,calc(34vh*10/9));aspect-ratio:10/9;align-self:center;min-height:0;flex:none}.gbsm .mircap{display:none!important}.gbscr.gbmm{padding:6px;gap:4px;overflow:hidden;justify-content:center}.gbmm .mmti{font-size:13px}.gbmm .mmgym{margin:0 auto}
+.gbwr .gbpan{margin-top:14px;background:var(--night);border:6px solid #4E5263;border-radius:12px;padding:14px;color:#F6F1E7;box-shadow:0 2px 0 #3B3E4C}
+.gbwr .gbpan .card{background:rgba(255,255,255,.05)}
+.mir.mini{height:auto;aspect-ratio:10/9;width:min(100%,300px);margin:4px auto 12px;border-radius:12px;border:3px solid #283040}
+.mircap{position:absolute;left:6px;right:6px;bottom:6px;z-index:9;background:#F8F8F0;border:3px solid #283040;border-radius:8px;padding:3px 8px 5px;color:#202020;text-align:start}.mircap b{display:block;font:800 11px var(--body);color:#C03028}.mircap b:empty{display:none}.mircap p{margin:0;font:600 13px/1.35 var(--body);min-height:2.7em}
+.mtr{font:700 12px var(--body)}
 img.mira{max-width:none}
 .mirt{display:grid;place-items:center;background:#fff;color:#22263A;border:2px solid #22263A;border-radius:8px;font-weight:800;line-height:1.1;text-align:center;overflow:hidden;padding:0 2px;box-sizing:border-box}
 .mirnm{position:absolute;left:0;right:0;bottom:0;background:rgba(22,26,46,.78);color:#F2C94C;font:700 12px var(--body);text-align:center;padding:3px 0;z-index:5}.mirnm:empty{display:none}
-.mirnote{position:absolute;left:8px;right:8px;top:8px;margin:0;z-index:6;background:rgba(22,26,46,.9);color:#6EE7A0;border-radius:8px;padding:4px 8px;text-align:center;font:700 14px var(--body)}
+.mirnote{position:absolute;left:6px;right:6px;top:6px;margin:0;z-index:6;background:rgba(22,26,46,.72);color:#6EE7A0;border-radius:6px;padding:2px 6px;text-align:center;font:700 11px/1.3 var(--body)}.mirnote .twmph{display:inline;font-size:10px;color:#F2C94C;background:none;padding:0;margin:0}
 .mmnote{margin:10px 0 0;text-align:center;color:#6EE7A0;font-weight:700}.twclock{display:flex;align-items:center;gap:18px;background:rgba(22,26,46,.94);border:4px solid #F2C94C;border-radius:20px;padding:10px 26px;color:#F6F1E7;font-size:32px;white-space:nowrap}
 .twclock b{font:400 46px var(--pixel);color:#F2C94C;min-width:76px;text-align:center}.twclock.low b{color:#FF6B6B}.twclock.help{font-size:30px}.twclock em{font-style:normal;font-size:22px;display:flex;align-items:center;gap:4px;color:#C9CCE0}.twclock em img{width:32px;height:32px}
 .twgot{position:absolute;transform:translate(-50%,-100%);display:flex;align-items:center;gap:4px;animation:twup 1.8s forwards;z-index:999}.twgot img{width:44px;height:44px}.twgot b{font:400 22px var(--pixel);color:#F2C94C;text-shadow:0 2px 0 #161A2E}@keyframes twup{to{transform:translate(-50%,-240%);opacity:0}}
@@ -2801,7 +2809,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796642876';
+const BUILDV='1796767329';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -2933,7 +2941,8 @@ async function boot(){
     render()},()=>{});
   S.db.doc('stage/quiz').onSnapshot(sn=>{const was=S.quiz;S.quiz=sn.exists?sn.data():null;if(isScreen())return;const Q=S.quiz,m=Q?.type&&(S.myQ||{})[Q.type];
     if(Q?.revealed&&m&&!(was?.type===Q.type&&was.revealed)&&person(S.me)&&!isPresenter(person(S.me)))sfx(m.g===Q.type?'sfx-caught-mon':'sfx-ball-poof');render()},()=>{});
-  S.db.collection('stage').onSnapshot(q=>{S.stageSeen=true;S.guesses={};S.album=null;S.trades={};S.packs=null;S.team=null;S.albx=null;q.docs.forEach(d=>{if(d.id==='album')S.album=clone(d.data());if(d.id==='packs')S.packs=clone(d.data());if(d.id==='team')S.team=clone(d.data());if(d.id==='albx')S.albx=clone(d.data());if(d.id==='view'&&!isScreen()){const x=d.data()||{};if(x.t!==S.mir?.t){S.mir={v:x.v||'',t:x.t||0};if(!S.mir.v!==!$('#mir'))setTimeout(render,0);else setTimeout(mirPaint,0)}}if(d.id.startsWith('trade-'))S.trades[d.id.slice(6)]=clone(d.data());if(d.id.startsWith('q-'))S.guesses[d.id.slice(2)]=clone(d.data());if(d.id.startsWith('say-')&&isScreen())sayIn(d.id.slice(4),d.data());if(d.id.startsWith('g-')){const G=S.gIn||(S.gIn={}),k=d.id.slice(2);G[k]=isScreen()&&botIds().includes(k)?{...clone(d.data()),...(G[k]||{})}:clone(d.data())}if(d.id.startsWith('mv-')&&isScreen())(S.mv||(S.mv={}))[d.id.slice(3)]=clone(d.data());if(d.id.startsWith('hand-')&&isScreen()){const at=+d.data().at||0;(S.hands||(S.hands={}))[d.id.slice(5)]=at;if(S.handHeard!=null&&at>S.handHeard&&Date.now()-at<8000)exclSfx();S.handHeard=Math.max(S.handHeard??Date.now(),at)}if(d.id.startsWith('intro-')){const x=d.data()||{};(S.intros||(S.intros={}))[d.id.slice(6)]={f:String(x.f||'').slice(0,90),s:String(x.s??x.t??'').slice(0,240),y:Number.isFinite(+x.y)&&x.y!==''&&x.y!=null?Math.max(0,Math.min(99,Math.round(+x.y))):null}}});if(isScreen()&&cur()?.id==='o-friends'&&S.ofr){const k=JSON.stringify(S.intros||{});if(k!==S.introK){S.introK=k;const y=document.querySelector('.ofsay');if(y&&!S.ofrHold)ofrPaint()}}if(isScreen())twHands();S.sayInit=true;gameIn();if(!isScreen()){const mg=S.gIn?.[S.me];if(mg&&JSON.stringify(mg)!==JSON.stringify(S.myG||{})){S.myG={...mg};if(S.game?.g)render()}}const was=S.stageLoaded;S.stageLoaded=true;if(!was&&!isScreen())render();if(isScreen()){quizBoardUpdate();qbSync()}else{const m=S.guesses[S.me];if(JSON.stringify(m||{})!==JSON.stringify(S.myQ||{})){S.myQ=m||{};render()}if(!isScreen()){albTick();try{evoTick()}catch(e){}}}if(isScreen()){albBotTrades();packBots()}else packFab()},()=>{});
+  rtInit();
+  S.db.collection('stage').onSnapshot(q=>{if(isScreen()){try{meterAdd(q.docChanges().length*(S.stageSeen?(S.joined?.size||0)+1:1))}catch(e){}}S.stageSeen=true;S.guesses={};S.album=null;S.trades={};S.packs=null;S.team=null;S.albx=null;q.docs.forEach(d=>{if(d.id==='album')S.album=clone(d.data());if(d.id==='packs')S.packs=clone(d.data());if(d.id==='team')S.team=clone(d.data());if(d.id==='albx')S.albx=clone(d.data());if(d.id==='view'&&!isScreen()){const x=d.data()||{};if(x.t&&x.t!==S.mirFsT){S.mirFsT=x.t;let D=null;try{D=JSON.parse(x.v||'null')}catch(e){}if(D&&D.v===2)mirGot({D,t:x.t,src:'fs'})}}if(d.id.startsWith('trade-'))S.trades[d.id.slice(6)]=clone(d.data());if(d.id.startsWith('q-'))S.guesses[d.id.slice(2)]=clone(d.data());if(d.id.startsWith('say-')&&isScreen())sayIn(d.id.slice(4),d.data());if(d.id.startsWith('g-')){const G=S.gIn||(S.gIn={}),k=d.id.slice(2);G[k]=isScreen()&&botIds().includes(k)?{...clone(d.data()),...(G[k]||{})}:clone(d.data())}if(d.id.startsWith('mv-')&&isScreen()){const M=S.mv||(S.mv={}),p=d.id.slice(3),x=clone(d.data());if(!M[p]||(x.at||0)>=(M[p].at||0))M[p]=x}if(d.id.startsWith('hand-')&&isScreen()){const at=+d.data().at||0;(S.hands||(S.hands={}))[d.id.slice(5)]=at;if(S.handHeard!=null&&at>S.handHeard&&Date.now()-at<8000)exclSfx();S.handHeard=Math.max(S.handHeard??Date.now(),at)}if(d.id.startsWith('intro-')){const x=d.data()||{};(S.intros||(S.intros={}))[d.id.slice(6)]={f:String(x.f||'').slice(0,90),s:String(x.s??x.t??'').slice(0,240),y:Number.isFinite(+x.y)&&x.y!==''&&x.y!=null?Math.max(0,Math.min(99,Math.round(+x.y))):null}}});if(isScreen()&&cur()?.id==='o-friends'&&S.ofr){const k=JSON.stringify(S.intros||{});if(k!==S.introK){S.introK=k;const y=document.querySelector('.ofsay');if(y&&!S.ofrHold)ofrPaint()}}if(isScreen())twHands();S.sayInit=true;gameIn();if(!isScreen()){const mg=S.gIn?.[S.me];if(mg&&JSON.stringify(mg)!==JSON.stringify(S.myG||{})){S.myG={...mg};if(S.game?.g)render()}}const was=S.stageLoaded;S.stageLoaded=true;if(!was&&!isScreen())render();if(isScreen()){quizBoardUpdate();qbSync()}else{const m=S.guesses[S.me];if(JSON.stringify(m||{})!==JSON.stringify(S.myQ||{})){S.myQ=m||{};render()}if(!isScreen()){albTick();try{evoTick()}catch(e){}}}if(isScreen()){albBotTrades();packBots()}else packFab()},()=>{});
   S.db.collection('remote').onSnapshot(q=>{S.remote={};q.docs.forEach(d=>{S.remote[d.id]=clone(d.data())});if(S.remoteMode&&S.rid&&S.remote[S.rid]&&(!S.rdoc||!S.rdoc.started))S.rdoc={...clone(S.remote[S.rid]),started:true};changed()},()=>{});
   S.db.collection('setup').onSnapshot(q=>{S.assets={};S.assetPeople={};q.docs.forEach(d=>{if(!d.id.startsWith('asset-'))return;const x=clone(d.data());S.assets[d.id.slice(6)]=x;if(x.person)(S.assetPeople[x.person]||(S.assetPeople[x.person]={}))[x.kind]=x.data});S.assetsLoaded=true;chrApply();if(!ROOM.legacy)castLoad().then(()=>{castApplyPQ();if(!isScreen())albTick()});changed()},()=>{});
   S.db.collection('answers').onSnapshot(q=>{
@@ -3039,9 +3048,10 @@ function castLabHTML(L){
   // round 94: THE BANK. Every world with all of its characters (not only who got a seat): how many there are, which dimensions they can take
   // and how strongly, so Eyal sees where a world is thin (fewer than 6 = it needs walk cards to fill the album) and which seats lack candidates.
   const seatedNow=new Set(Object.values(C.seats||{}).flat().filter(Boolean)),rowsOf=id=>CAST.rows.filter(r=>r[0]===id).sort((a,b)=>b[3]-a[3]);
-  const byW={};Object.entries(CAST.chars).forEach(([id,c])=>{(byW[c.w]=byW[c.w]||[]).push(id)});
+  const byW={};Object.entries(CAST.chars).forEach(([id,c])=>castWs(id).forEach(w=>(byW[w]=byW[w]||[]).push(id)));   // round 163: guests too (🔀)
+  const swNow=C.seats?castSWOf(C.seats,C.worlds):{},wOf=id=>swNow[id]||ch(id).w;
   const wRow=([k,he])=>{const ids=(byW[k]||[]).sort((a,b)=>(rowsOf(b)[0]?.[3]||0)-(rowsOf(a)[0]?.[3]||0)),n=ids.length,tag=n<6?`<em class="bkbad">חסרות ${6-n} עד 6</em>`:n<8?`<em class="bkmid">${n}</em>`:`<em class="bkok">${n}</em>`;
-    return `<details class="bkw"><summary><b>${esc(he)}</b> ${tag}<small>${n} דמויות${C.seats?` · ${ids.filter(i=>seatedNow.has(i)).length} בליהוק`:''}</small></summary><div class="bkch">${ids.map(id=>`<div class="${seatedNow.has(id)?'in':''}"><img src="img/ch/${id}.webp" alt=""><b>${esc(ch(id).n[0])}${seatedNow.has(id)?' ✓':''}</b><span>${rowsOf(id).map(r=>`${esc(castDimHe(r[1]))} ${r[3]}${r[2]==='S'?'*':''}`).join(' · ')||'—'}</span></div>`).join('')}</div></details>`};
+    return `<details class="bkw"><summary><b>${esc(he)}</b> ${tag}<small>${n} דמויות${C.seats?` · ${ids.filter(i=>seatedNow.has(i)).length} בליהוק`:''}</small></summary><div class="bkch">${ids.map(id=>`<div class="${seatedNow.has(id)?'in':''}"><img src="img/ch/${id}.webp" alt=""><b>${esc(ch(id).n[0])}${ch(id).w!==k?` <small title="עולם הבית: ${esc(wName(ch(id).w))}">🔀</small>`:ch(id).ws?` <small title="גם ב: ${esc(ch(id).ws.map(wName).join(', '))}">＋${ch(id).ws.length}</small>`:''}${seatedNow.has(id)?(wOf(id)===k?' ✓':' ·'):''}</b><span>${rowsOf(id).map(r=>`${esc(castDimHe(r[1]))} ${r[3]}${r[2]==='S'?'*':''}`).join(' · ')||'—'}</span></div>`).join('')}</div></details>`};
   const dRow=([d,v])=>{const rs=CAST.rows.filter(r=>r[1]===d),st=rs.filter(r=>r[3]>=8).length,need=v[3]+1;return `<div class="${st<need?'thin':''}"><b>${esc(castDimHe(d))}</b><span>${st} חזקים (8+) מתוך ${rs.length} · ${v[3]} מושבים</span></div>`};
   const bank=`<div class="card"><h3 style="margin:0 0 4px">📚 הבנק: כל העולמות וכל הדמויות</h3><p class="muted" style="margin:0 0 8px;font-size:13px">${Object.keys(CAST.chars).length} דמויות ב־${CAST.worlds.length} עולמות. בערב עולם נותן עד 6 דמויות למשחקים, ולאלבום צריך 6 בכל עולם. לחיצה על עולם פותחת את הדמויות שלו (* = מימד משני, ✓ = בליהוק הנוכחי).</p>
     <div class="bkws">${CAST.worlds.map(wRow).join('')}</div>
@@ -3052,17 +3062,17 @@ function castLabHTML(L){
   const rep=`<div class="cstrep ${empties.length?'bad':'ok'}"><b>${empties.length?`⚠️ ${got} מתוך ${need} מושבים מלאים`:`✅ כל ${need} המושבים מלאים, בלי כפילויות`}</b>
    ${empties.length?`<br>חסר: ${empties.map(esc).join(' · ')}<br><small>כדאי להוסיף עולם, או לשבץ ידנית דמות עם מימד נוסף.</small>`:''}${low.length?`<br><span class="cstlow">גיבוי אחרון (ציון 5 ומטה): ${low.map(esc).join(' · ')}</span>`:''}</div>`;
   const seat=(d,i)=>{const id=(S2[d]||[])[i],on=C.sel===d+'|'+i;if(!id)return `<button class="cseat empty ${on?'on':''}" data-cs="${d}|${i}">ריק<small>לחיצה לבחירה</small></button>`;
-    const r=castRow(id,d)||[];return `<button class="cseat ${on?'on':''}" data-cs="${d}|${i}"><img src="img/ch/${id}.webp" alt=""><b>${castPinned(d,id)?'📌 ':''}${esc(ch(id).n[0])}</b><small>${esc(wName(ch(id).w))}</small><em class="${r[3]<=5?'low':''}">${r[3]}${r[2]==='S'?' · נוסף':''}</em></button>`};
+    const r=castRow(id,d)||[];return `<button class="cseat ${on?'on':''}" data-cs="${d}|${i}"><img src="img/ch/${id}.webp" alt=""><b>${castPinned(d,id)?'📌 ':''}${esc(ch(id).n[0])}</b><small>${esc(wName(wOf(id)))}${ch(id).ws?' 🔀':''}</small><em class="${r[3]<=5?'low':''}">${r[3]}${r[2]==='S'?' · נוסף':''}</em></button>`};
   const cands=d=>{if(!C.sel||C.sel.split('|')[0]!==d)return '';const [dd,ii]=C.sel.split('|'),cur=(S2[dd]||[])[+ii],W=new Set(C.worlds);
     const where=id=>Object.entries(S2).find(([x,L2])=>(L2||[]).includes(id));
-    const rs=CAST.rows.filter(r=>r[1]===d&&W.has(ch(r[0]).w)).sort((a,b)=>b[3]-a[3]||(a[2]==='P'?-1:1));
+    const rs=CAST.rows.filter(r=>r[1]===d&&castWs(r[0]).some(w=>W.has(w))).sort((a,b)=>b[3]-a[3]||(a[2]==='P'?-1:1));
     return `<div class="cstc"><small class="muted">מי יכול לשבת ב${esc(castDimHe(d))}? (מהעולמות שנבחרו)</small>${rs.map(r=>{const w=where(r[0]);
-      return `<button class="${r[0]===cur?'here':''}" data-cc="${r[0]}"><img src="img/ch/${r[0]}.webp" alt=""><span>${esc(ch(r[0]).n[0])} · ${r[3]}${r[2]==='S'?' · נוסף':''}<small>${esc(wName(ch(r[0]).w))}${w?` · ${w[0]===d?'יושב כאן':'יושב ב'+esc(castDimHe(w[0]))+', יעבור לכאן'}`:' · פנוי'}</small></span></button>`}).join('')||'<p class="muted">אין אף אחד בעולמות שנבחרו.</p>'}
+      return `<button class="${r[0]===cur?'here':''}" data-cc="${r[0]}"><img src="img/ch/${r[0]}.webp" alt=""><span>${esc(ch(r[0]).n[0])} · ${r[3]}${r[2]==='S'?' · נוסף':''}<small>${esc(castWs(r[0]).filter(x=>W.has(x)).map(wName).join(' / '))}${w?` · ${w[0]===d?'יושב כאן':'יושב ב'+esc(castDimHe(w[0]))+', יעבור לכאן'}`:' · פנוי'}</small></span></button>`}).join('')||'<p class="muted">אין אף אחד בעולמות שנבחרו.</p>'}
       ${cur?`<button class="cx" data-cx="1">רוקן את המושב</button>`:''}</div>`};
   const types=all.filter(([d,v])=>v[0]==='type').map(([d])=>`<div class="cstrow"><div class="csth"><img src="img/ic-${d}.webp" alt="">${esc(castDimHe(d))} <small>${esc(CAST.dims[d][1])}</small></div><div class="csts">${[0,1,2].map(i=>seat(d,i)).join('')}</div>${cands(d)}</div>`).join('');
   const stats=['hp','atk','def','spa','spd','spe'].map(k=>`<div class="cstrow"><div class="csth">${esc(CAST.dims[k+'+'][1].replace('High ',''))} <small>גבוה · נמוך</small></div><div class="csts two">${seat(k+'+',0)}${seat(k+'-',0)}</div>${cands(k+'+')}${cands(k+'-')}</div>`).join('');
   const evo=all.filter(([d,v])=>v[0]==='evo').map(([d])=>`<div class="cstrow"><div class="csth">${esc(castDimHe(d))} <small>${esc(CAST.dims[d][1])}</small></div><div class="csts">${seat(d,0)}</div>${cands(d)}</div>`).join('');
-  const inW={};Object.entries(S2).forEach(([d,L2])=>(L2||[]).forEach(id=>{if(id)(inW[ch(id).w]=inW[ch(id).w]||[]).push(ch(id).n[0])}));
+  const inW={};Object.entries(S2).forEach(([d,L2])=>d!=='none'&&(L2||[]).forEach(id=>{if(id)(inW[wOf(id)]=inW[wOf(id)]||[]).push(ch(id).n[0]+(ch(id).w!==wOf(id)?' 🔀':''))}));
   const wl=`<div class="card"><h3 style="margin:0 0 8px">מי נכנס מכל עולם</h3><div class="cstwl">${C.worlds.map(k=>`<div><b>${esc(wName(k))}</b> (${(inW[k]||[]).length}): ${(inW[k]||[]).map(esc).join(', ')||'—'}</div>`).join('')}</div></div>`;
   return `<div class="cst">${head}${chrLabHTML(C)}${rdLabHTML(C)}${bank}${rep}<div class="card"><h3 style="margin:0">סוגים · 54</h3>${types}</div><div class="card"><h3 style="margin:0">סטטים · 12</h3>${stats}</div><div class="card"><h3 style="margin:0">התפתחות · 7</h3>${evo}</div>${wl}</div>`}
 async function castSave(){const C=S.cs;if(!C.room||!C.seats)return;C.saved=false;try{await S.db.raw.doc('setup/'+C.room+'~asset-cast').set({worlds:C.worlds,seats:C.seats,at:Date.now()});C.saved=true}catch(e){console.error(e);toast('לא נשמר')}if(S.labTab==='cast')roomsView()}
@@ -3374,9 +3384,18 @@ function render(){
       norm=h=>h.replace(/(<textarea[^>]*>)[\s\S]*?(<\/textarea>)/g,'$1$2').replace(/\svalue="[^"]*"/g,'');
     // round 114b: while someone types, a snapshot that changes nothing else on the page doesn't rebuild it (that closed the keyboard)
     if(typing&&S.phH&&norm(H)===S.phH){try{albTick();rdFab();rdCueTick()}catch(e){}return}
-    const fid=typing&&ae.id?{id:ae.id,v:ae.value,a:ae.selectionStart,b:ae.selectionEnd}:null;S.phH=norm(H);app.innerHTML=H;
+    // round 162b: a snapshot that changes nothing on this phone's page doesn't rebuild it (a rebuild detaches the mirror, which cuts every
+    // glide in the middle: the 'jump on every click'); only the mirror and the small strips are refreshed
+    const sig=norm(H)+'|'+[!!(S.game?.hand&&!S.game.g),!!S.intro?.live,randLeft(),S.deck?.seg||'',S.deck?.t0?1:0,mirOk()?1:0,mmOk()?1:0,S.dex?1:0].join(',');
+    if(!typing&&S.phSig===sig&&S.phCol&&app.firstElementChild===S.phCol&&S.phCol.isConnected){try{mirPaint()}catch(e){}try{albTick();evoTick();rdFab();rdCueTick();lgPhonePaint()}catch(e){}return}
+    S.phSig=sig;
+    const fid=typing&&ae.id?{id:ae.id,v:ae.value,a:ae.selectionStart,b:ae.selectionEnd}:null;S.phH=norm(H);S.mirKeep=app.querySelector('#mirw');app.innerHTML=H;
     if(fid)setTimeout(()=>{const n=document.getElementById(fid.id);if(n&&n!==document.activeElement){if(n.value!==fid.v&&!n.value)n.value=fid.v;try{n.focus({preventScroll:true});n.setSelectionRange(fid.a,fid.b)}catch(e){}}},0)}
-  {const gbx=app.querySelector('.col>.gb');if(gbx){const col=gbx.parentElement,scr=document.createElement('div');scr.className='gbscr';[...col.children].filter(e=>e!==gbx).forEach(e=>scr.appendChild(e));col.insertBefore(scr,gbx);col.classList.add('gbcol');if(scr.querySelector('.mir'))scr.classList.add('mirm')}}
+  {const gbx=app.querySelector('.col>.gb');if(gbx){const col=gbx.parentElement,scr=document.createElement('div');scr.className='gbscr';const kids=[...col.children],gi=kids.indexOf(gbx);kids.slice(0,gi).forEach(e=>scr.appendChild(e));col.insertBefore(scr,gbx);col.classList.add('gbcol');if(scr.querySelector('.mir:not(.mini)'))scr.classList.add('mirm')}
+    else gbWrap(app)}
+  // round 161: the mirror lives on across redraws (a redraw used to rebuild every object and restart every idle loop)
+  {const ow=S.mirKeep,nw=app.querySelector('#mirw');S.mirKeep=null;if(ow&&nw&&ow!==nw){nw.replaceWith(ow);ow.querySelectorAll('video').forEach(v=>v.play?.().catch(()=>{}))}}
+  S.phCol=app.firstElementChild;
   try{mirPaint()}catch(e){} // round 92: the whole phone is a Game Boy
   try{if(S.myIntro==null){try{const r=RAWSTORE.get('psp-intro')||'';S.myIntro=/^\{/.test(r)?JSON.parse(r):r}catch(e){S.myIntro=''}}introBtn()}catch(e){}
   try{albTick()}catch(e){console.error(e)}try{evoTick()}catch(e){console.error(e)}
@@ -3439,7 +3458,7 @@ function remoteCtlView(me){const pres=isPresenter(me);return `<p class="eyebrow"
    ${admSec('rd',ll('🎭 מי מקריא','🎭 Who reads'),rdSum(),rdHostHTML()?`<div id="rcrd">${rdHostHTML()}</div>`:'')}
    ${admSec('ppl',ll('👥 אנשים בערב','👥 People'),peopleSum(),nmHostHTML())}
    ${admSec('jump',ll('🧭 קפיצה לשקף','🧭 Jump to a slide'),'',`<div id="rcjt">${jtHTML()}</div>`)}
-   ${admSec('more',ll('⚙ עוד','⚙ More'),ll('קריין, שעון, קרבות','narrator, clock, battles'),`<div class="admbtns"><button class="btn ghost small" data-act="ctlnr">${ll('🎙️ השתקת הקריין / החזרה','🎙️ Mute / unmute the narrator')}</button><button class="btn ghost small" data-act="ctlclock">${ll('⏱ איפוס שעון הערב','⏱ Reset the evening clock')}</button><button class="btn ghost small" data-act="ctlskipbt">${ll('⏭ דילוג על הקרבות שנשארו','⏭ Skip the remaining battles')}</button></div>`)}
+   ${admSec('more',ll('⚙ עוד','⚙ More'),ll('קריין, שעון, קרבות','narrator, clock, battles'),`${S.mir?.D?.rd!=null?`<p style="margin:0 0 8px">${meterHTML(S.mir.D.rd,S.mir.src==='rt')}</p>`:''}<div class="admbtns"><button class="btn ghost small" data-act="ctlnr">${ll('🎙️ השתקת הקריין / החזרה','🎙️ Mute / unmute the narrator')}</button><button class="btn ghost small" data-act="ctlclock">${ll('⏱ איפוס שעון הערב','⏱ Reset the evening clock')}</button><button class="btn ghost small" data-act="ctlskipbt">${ll('⏭ דילוג על הקרבות שנשארו','⏭ Skip the remaining battles')}</button></div>`)}
   </div>
   ${pres?`<p class="muted" style="font-size:13px;text-align:center">${ll(`כשנפתח סבב שאלות, השאלון יופיע כאן במקום השלט.`,`When a question round opens, the questionnaire replaces the remote here.`)}</p>`:''}
   <div class="rcbar"><button class="rcback" data-act="ctlprev">${ll('חזרה','Back')}</button><button class="rcbig" data-act="ctlnext">${ll('הבא','Next')}</button></div>`}
@@ -3851,7 +3870,7 @@ function phoneView(){
   if(S.holdUnit)return unitView(S.holdUnit,me,dn,total,false);
   if(pending.length)return unitView(pending[0],me,dn,total,false);
   if(mirOk())return mirView(me,ll(`✓ סבב ${open} הושלם`,`✓ Round ${open} done`))+gbPad();
-  if(mmOk())return mmView(me,ll(`✓ סבב ${open} הושלם. אפשר לנוח עד הסבב הבא.`,`✓ Round ${open} done. Rest until the next one.`));
+  if(mmOk())return mmView(me,open>=(ROOM.legacy?4:3)?ll('✓ ענית על כל השאלות. תודה!','✓ You answered every question. Thank you!'):ll(`✓ סבב ${open} הושלם. אפשר לנוח עד הסבב הבא.`,`✓ Round ${open} done. Rest until the next one.`));
   return `<p class="eyebrow">ROUND ${open}/4 · CLEAR</p><div class="row" style="gap:12px">${avHead(me,52,avColor(me,0))}<h1 style="margin:0">${ll(`סבב ${open} הושלם`,`Round ${open} done`)}</h1></div>
   <div class="card center"><p>${ll(`ענית על כל השאלות של הסבב. אפשר לנוח עד הסבב הבא. ככה כולם מתקדמים:`,`You answered every question in this round. Rest until the next one. Here's how everyone is doing:`)}</p><div class="dialwrap" style="display:flex;justify-content:center;padding:34px 0 30px">${dialHTML(phoneDialSize(),open,{labelCol:'#F6F1E7'})}</div></div>${progressCard(P,ans)}${me.role==='self'?photosBtn():''}${switchLink(me)}`;
 }
@@ -3911,59 +3930,230 @@ function stagePhoto(){
   if(was)return;ov.dataset.id=id;ov.classList.toggle('pix',ey);ov.innerHTML=`<img src="${photoSrc(id,true)}" alt="">`;requestAnimationFrame(()=>ov.classList.add('show'));
   if(ey){sfx(id==='ey-5'?'sfx-excl':'sfx-dex-page-added',.5);if(id==='ey-6')setTimeout(()=>cmtCry(91,.6),350)}
 }
-// ---------- round 97: THE PHONE MIRROR. The big screen sends a light snapshot of the world it shows (the gym, the intros' stage, the lake,
-// the trainer's town, the finale): every picture and sprite in it with its place, as fractions of the world's width. Phones redraw it as the
-// Game Boy's screen, filling it, zoomed on the people, and glide between snapshots. Only when something changed, at most every 0.4 s.
-const MIR_ROOTS=['.lgp','#lkcam','.lsmap','.ofgym','#scmap','#scgym','#twgbox','#tw','#twmini'],MIR_TXT='.qbang,.lsbub,.twbang,.lwbang';
-function mirRoot(){for(const q of MIR_ROOTS){const e=document.querySelector(q);if(!e)continue;const r=e.getBoundingClientRect(),cs=getComputedStyle(e);if(r.width>40&&r.height>40&&+cs.opacity>.05&&cs.visibility!=='hidden'&&!e.classList.contains('off')&&!e.classList.contains('gone'))return e}return null}
+// ---------- round 97 + round 160: THE PHONE MIRROR. The big screen reads what it shows (a world: the gym, the lake, a scene's stage, a walk,
+// the finale; or the whole screen on save points / the Hall of Fame / the closing; plus the overlays that cover it: Mew's battle, the Friends
+// opener, the duels, a photo) into light ATOMS, each with its place in canvas px (1920 x 1080): pictures, sprite sheets, boxes (colour,
+// gradient, border, shadow, round corners), SVG, text, ::before/::after, with the filter / blend / mask / clip / rotation / flip they carry.
+// Idle loops (breathing, zz, flicker) are read at rest and sent as their keyframes: the phone runs them itself, so they cost no writes.
+// The atoms go to the Realtime Database (mir/<code>, one field per atom, only what changed, at most every ~0.4 s); with no RTDB the whole
+// snapshot goes to Firestore stage/view, slower and only while the day's read meter allows. The phone draws it in the Game Boy screen.
+const MIR_ROOTS=['.lgp','#lkcam','.lsmap','.ofgym','#scmap','#scgym','#twgbox','#tw','.ctrp','.svgym','#twmini'],MIR_TXT='.qbang,.lsbub,.twbang,.lwbang';
+const MIR_OV=['#qbt','#mgbt.on','#cpop','#photoov.show'],MIR_SKIP='#segclock,#twskip,.scbox,.rcmini,.twhud,#qclock,.toast,#toast,.gear,.rkdu,#rkdu,.twmn,.twname';
+// round 162: pictures made in the page (a recast lecturer's frames are data: URLs) go once into D.U and the atoms point at them ('@id')
+const mirScrOn=id=>false; // round 161: the phone never shows a slide (Eyal); no world = the last gym (mmView)
+function mirVis(e){if(!e)return false;const r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.width>40&&r.height>40&&+cs.opacity>.05&&cs.visibility!=='hidden'&&cs.display!=='none'&&!e.classList.contains('off')&&!e.classList.contains('gone')}
+function mirRoot(){for(const q of MIR_ROOTS){const e=document.querySelector(q);if(e&&mirVis(e))return e}return null}
 const MIR_IMG={};function mirNat(u){let im=MIR_IMG[u];if(!im){im=MIR_IMG[u]=new Image();im.src=u}return im.naturalWidth?[im.naturalWidth,im.naturalHeight]:null}
 function mirRel(u){u=String(u||'');const b=location.href.replace(/[#?].*$/,'').replace(/[^/]*$/,'');return u.startsWith(b)?u.slice(b.length):u}
-function mirSnap(){const root=mirRoot();if(!root)return '';const R=root.getBoundingClientRect(),W=R.width,f=v=>Math.round(v/W*10000)/10000,A=[],opC=new Map(),seen={};
-  const K=(el,pid,x)=>{const b=(pid?pid:'e')+'/'+(el.id||String(el.className||el.tagName).split(' ')[0])+'/'+String(x||'').slice(-48),n=seen[b]=(seen[b]||0)+1;return n>1?b+'#'+n:b};
-  const opOf=el=>{if(el===root||!el)return 1;if(opC.has(el))return opC.get(el);const v=(+getComputedStyle(el).opacity)*opOf(el.parentElement);opC.set(el,v);return v};
-  const zOf=el=>{for(let e=el;e&&e!==root;e=e.parentElement){const z=getComputedStyle(e).zIndex;if(z!=='auto')return +z||0}return 0};
-  [...root.querySelectorAll('*')].forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.width<1||r.height<1||r.right<R.left||r.left>R.right||r.bottom<R.top||r.top>R.bottom)return;
-    const cs=getComputedStyle(el);if(cs.visibility==='hidden'||cs.display==='none')return;const op=opOf(el);if(op<.05)return;
-    const pid=el.closest('[data-p]')?.dataset.p,box=[f(r.left-R.left),f(r.top-R.top),f(r.width),f(r.height)],z=zOf(el),o=Math.round(op*100)/100;
-    if(el.matches(MIR_TXT)){const t=(el.textContent||'').trim().slice(0,60);if(t)A.push({k:K(el,pid,'t'),t:'t',b:box,z,o,x:t});return}
-    if(el.tagName==='IMG'){const u=el.getAttribute('src')||'';if(!u||(u.startsWith('data:')&&u.length>400)||!el.naturalWidth)return;A.push({k:K(el,pid,u),t:'i',b:box,z,o,u:mirRel(u)});return}
-    const bi=cs.backgroundImage;if(!bi||bi==='none'||!/^url\(/.test(bi))return;const u=bi.slice(4,-1).replace(/^["']|["']$/g,'');if(u.startsWith('data:')&&u.length>400)return;
-    const ow=el.offsetWidth||r.width,oh=el.offsetHeight||r.height,sx=r.width/ow,sy=r.height/oh,nat=mirNat(u);const[bw,bh]=(cs.backgroundSize||'auto').split(' ');
-    const px=v=>/px$/.test(v||'')?parseFloat(v):null;let BW=px(bw),BH=px(bh??'auto');
-    if(BW==null||BH==null){if(bw==='cover'||bw==='contain'){if(!nat)return;const k=(bw==='cover'?Math.max:Math.min)(ow/nat[0],oh/nat[1]);BW=nat[0]*k;BH=nat[1]*k}
-      else if(/%$/.test(bw)){BW=ow*parseFloat(bw)/100;BH=/%$/.test(bh||'')?oh*parseFloat(bh)/100:(nat?BW*nat[1]/nat[0]:oh)}
-      else{if(!nat)return;if(BW==null&&BH==null){BW=nat[0];BH=nat[1]}else if(BW==null)BW=BH*nat[0]/nat[1];else BH=BW*nat[1]/nat[0]}}
-    const[pxs,pys]=(cs.backgroundPosition||'0px 0px').split(' '),pp=(v,free)=>/%$/.test(v||'')?free*parseFloat(v)/100:(parseFloat(v)||0);
-    const fl=/^matrix\(-/.test(cs.transform)?1:0;
-    A.push({k:K(el,pid,u),t:'b',b:box,z,o,u:mirRel(u),s:[f(BW*sx),f(BH*sy)],p:[f(pp(pxs,ow-BW)*sx),f(pp(pys,oh-BH)*sy)],fl})});
-  A.forEach((a,i)=>a.n=i);A.sort((a,b)=>a.z-b.z||a.n-b.n);A.forEach(a=>{delete a.n;if(!a.z)delete a.z;if(a.o===1)delete a.o;if(!a.fl)delete a.fl});
-  const nm=root.querySelector('.twmn,.twname')?.textContent||'';return JSON.stringify({h:f(R.height),nm:nm.slice(0,40),a:A})}
-function mirPub(){if(!isScreen()||!S.db||ROOM.legacy||!twOn()||!S.screenOn)return;const it=cur();if(!it||it.kind==='town'||/^x-break-/.test(it.id))return;
-  const now=Date.now();if(now-(S.mirAt||0)<400)return;let v='';try{v=mirSnap()}catch(e){console.error(e)}if(v===S.mirLast)return;S.mirLast=v;S.mirAt=now;S.db.doc('stage/view').set({v,t:now}).catch(()=>{})}
+const mirR=v=>Math.round(v*10)/10,mirKey=s=>String(s).replace(/[.#$\[\]\/\s"'()]/g,'_').slice(0,120);
+function mirMat(cs){let m=new DOMMatrix(cs.transform&&cs.transform!=='none'?cs.transform:undefined);
+  if(cs.rotate&&cs.rotate!=='none'){const p=cs.rotate.trim().split(/\s+/),a=parseFloat(p[p.length-1])||0;m=new DOMMatrix().rotate(a).multiply(m)}
+  if(cs.scale&&cs.scale!=='none'){const p=cs.scale.trim().split(/\s+/).map(parseFloat);m=new DOMMatrix().scale(p[0],p[1]??p[0]).multiply(m)}return m}
+const MIR_CLR=c=>!c||c==='transparent'||/rgba\([^)]*,\s*0\)$/.test(c);
+// the box styles of an element (or a pseudo): only what draws something
+function mirBox(cs){const o=[];const bi=cs.backgroundImage||'none',g=bi!=='none'?(bi.match(/(repeating-)?(linear|radial|conic)-gradient\((?:[^()]|\([^()]*\))*\)/g)||[]).join(','):'';
+  if(!MIR_CLR(cs.backgroundColor))o.push('background-color:'+cs.backgroundColor);if(g)o.push('background-image:'+g);
+  const bw=['Top','Right','Bottom','Left'].map(s=>parseFloat(cs['border'+s+'Width'])||0);
+  if(bw.some(v=>v>0)){['Top','Right','Bottom','Left'].forEach((s,i)=>{if(bw[i]>0&&cs['border'+s+'Style']!=='none'&&!MIR_CLR(cs['border'+s+'Color']))o.push(`border-${s.toLowerCase()}:${bw[i]}px ${cs['border'+s+'Style']} ${cs['border'+s+'Color']}`)})}
+  if(cs.borderRadius&&cs.borderRadius!=='0px')o.push('border-radius:'+cs.borderRadius);
+  if(cs.boxShadow&&cs.boxShadow!=='none')o.push('box-shadow:'+cs.boxShadow);
+  if(cs.outlineStyle&&cs.outlineStyle!=='none'&&parseFloat(cs.outlineWidth)>0)o.push(`outline:${cs.outlineWidth} ${cs.outlineStyle} ${cs.outlineColor}`);
+  return o.join(';')}
+function mirSnap(){const cv=$('#cv');if(!cv)return null;const CR=cv.getBoundingClientRect(),k=CR.width/1920;if(!k)return null;
+  const it=cur(),root=mirRoot(),ovs=MIR_OV.map(q=>document.querySelector(q)).filter(mirVis);
+  const full=ovs.some(e=>{const r=e.getBoundingClientRect();return r.width*r.height>CR.width*CR.height*.4});
+  const scr=!root&&mirScrOn(it?.id);if(!root&&!scr&&!ovs.length)return {v:2,a:{}};
+  const tops=scr?[cv,...ovs.filter(e=>!cv.contains(e))]:full?ovs:[...(root?[root]:[]),...ovs];
+  // idle loops: read at rest (the animation is cancelled for the read, no paint happens in between) and handed to the phone
+  const AN=new Map(),KF={},RUN=[];
+  for(const a of document.getAnimations()){const t=a.effect?.target;if(!t||!(t instanceof Element)||!a.animationName||!tops.some(r=>r.contains(t)))continue;
+    const tm=a.effect.getTiming();if(tm.iterations!==Infinity||a.playState!=='running')continue;const nm=a.animationName;
+    if(!KF[nm]){try{KF[nm]=a.effect.getKeyframes().map(f=>{const o={offset:Math.round(f.computedOffset*1000)/1000};for(const p in f){if(['offset','computedOffset','composite'].includes(p)||f[p]==null||f[p]==='')continue;if(p==='easing'&&f[p]==='linear')continue;o[p]=p==='transform'?String(f[p]).replace(/translate[XY]?\([^)]*%[^)]*\)/g,'').trim()||'none':String(f[p])}return o})}catch(e){continue}}
+    (AN.get(t)||AN.set(t,[]).get(t)).push([nm,Math.round(+tm.duration||1000),tm.easing==='linear'?'':tm.easing,tm.direction==='normal'?'':tm.direction]);RUN.push([a,a.currentTime]);try{a.cancel()}catch(e){}}
+  const X=CR.left,Y=CR.top,A=[],seen={},opC=new Map(),fC=new Map(),atomEl=new Set(),U={};
+  const uR=u=>{u=mirRel(u);if(!u.startsWith('data:'))return u;if(u.length>150000)return null;let h=0;for(let i=0;i<u.length;i+=3)h=(h*31+u.charCodeAt(i))|0;const id='d'+(h>>>0).toString(36)+u.length.toString(36);U[id]=u;return '@'+id};
+  const K=(el,pid,x)=>{const b=mirKey((pid||'e')+'_'+(el.id||String(typeof el.className==='string'?el.className:el.tagName).split(' ')[0])+'_'+String(x||'').slice(-40)),n=seen[b]=(seen[b]||0)+1;return n>1?b+'_'+n:b};
+  const isTop=el=>tops.includes(el),clC=new Map();
+  const clOf=el=>{const p=el.parentElement;if(!p||isTop(el))return null;if(clC.has(p))return clC.get(p);let c=clOf(p);const cs=getComputedStyle(p);if(/hidden|clip/.test(cs.overflow)){const r=p.getBoundingClientRect(),b=[(r.left-X)/k,(r.top-Y)/k,(r.right-X)/k,(r.bottom-Y)/k];c=c?[Math.max(c[0],b[0]),Math.max(c[1],b[1]),Math.min(c[2],b[2]),Math.min(c[3],b[3])]:b}clC.set(p,c);return c};
+  const opOf=el=>{if(!el||el===document.body||isTop(el.parentElement||null)&&false)return 1;if(opC.has(el))return opC.get(el);const v=(+getComputedStyle(el).opacity)*(isTop(el)?1:opOf(el.parentElement));opC.set(el,v);return v};
+  const fOf=el=>{if(!el||el===document.body)return '';if(fC.has(el))return fC.get(el);const f=getComputedStyle(el).filter,up=isTop(el)?'':fOf(el.parentElement),v=[up,f&&f!=='none'?f:''].filter(Boolean).join(' ');fC.set(el,v);return v};
+  const zOf=el=>{let z=0;for(let e=el;e&&!isTop(e);e=e.parentElement){const v=getComputedStyle(e).zIndex;if(v!=='auto'){z=+v||0;break}}return z};
+  let order=0;const txtDone=new Set();
+  const atomOf=(el,cs,r,extra)=>{const ow=el.offsetWidth||0,oh=el.offsetHeight||0;let b,q=[1,1],m=null;const M=mirMat(cs),lin=Math.abs(M.b)>.01||Math.abs(M.c)>.01||M.a<0||M.d<0;
+    if(lin&&ow&&oh){const bw=Math.abs(M.a)*ow+Math.abs(M.c)*oh,s=r.width/k/(bw||1),w=ow*s,h=oh*s,cx=(r.left+r.width/2-X)/k,cy=(r.top+r.height/2-Y)/k,sc=Math.hypot(M.a,M.b)||1;
+      b=[mirR(cx-w/2),mirR(cy-h/2),mirR(w),mirR(h)];q=[s,s];m=[M.a,M.b,M.c,M.d].map(v=>Math.round(v*1000)/1000)}
+    else{const sx=ow?r.width/k/ow:1,sy=oh?r.height/k/oh:1;b=[mirR((r.left-X)/k),mirR((r.top-Y)/k),mirR(r.width/k),mirR(r.height/k)];q=[sx,sy]}
+    const a={b,n:order++,...extra};const z=zOf(el);if(z)a.z=z;const o=Math.round(opOf(el)*100)/100;if(o<1)a.o=o;if(m)a.m=m;if(Math.abs(q[0]-1)>.01||Math.abs(q[1]-1)>.01)a.q=[Math.round(q[0]*1000)/1000,Math.round(q[1]*1000)/1000];
+    const f=fOf(el);if(f)a.f=f;if(cs.mixBlendMode&&cs.mixBlendMode!=='normal')a.bl=cs.mixBlendMode;
+    const mk=cs.maskImage&&cs.maskImage!=='none'?cs.maskImage:cs.webkitMaskImage&&cs.webkitMaskImage!=='none'?cs.webkitMaskImage:'';if(mk)a.mk=[mk.replace(/url\(["']?([^"')]+)["']?\)/,(x,u)=>`url("${mirRel(u)}")`),cs.maskSize||cs.webkitMaskSize||'auto',cs.maskPosition||cs.webkitMaskPosition||'0 0'];
+    if(cs.clipPath&&cs.clipPath!=='none')a.cp=cs.clipPath;else if(!m){const c=clOf(el);if(c){const[x0,y0,w0,h0]=b,t=c[1]-y0,l=c[0]-x0,rr=x0+w0-c[2],bb=y0+h0-c[3];if(t>.5||l>.5||rr>.5||bb>.5){if(c[2]<=c[0]||c[3]<=c[1])a.o=0;else a.ci=[t,rr,bb,l].map(v=>mirR(Math.max(0,v)/(q[1]||1)))}}}if(cs.overflow==='hidden'&&false)a.ov=1;if(cs.borderRadius&&cs.borderRadius!=='0px'&&(a.u||extra?.u))a.br=cs.borderRadius;return a};
+  const push=(el,pid,x,a)=>{const an=[];for(let e=el;e;e=e.parentElement){const s=AN.get(e);if(s&&(e===el||!atomEl.has(e)))an.push(...s);if(isTop(e))break}if(an.length)a.an=an;a.k=K(el,pid,x);A.push(a);atomEl.add(el)};
+  const inView=r=>!(r.width<1||r.height<1||r.right<X||r.left>X+CR.width||r.bottom<Y||r.top>Y+CR.height);
+  for(const top of tops){const all=top===cv||top===root?[...top.querySelectorAll('*')]:[top,...top.querySelectorAll('*')];
+    for(const el of all){{const sk=el.closest(MIR_SKIP);if(sk&&!sk.contains(top))continue}const tg=el.tagName;if(tg!=='svg'&&el.closest('svg'))continue;if(tg==='SCRIPT'||tg==='STYLE'||tg==='BR')continue;
+      const r=el.getBoundingClientRect(),cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden')continue;
+      const pe=el.closest('[data-p],[id^="twp-"],[id^="lkp-"],[id^="ctp-"],[id^="cmp-"]'),pid=pe?(pe.dataset.p||pe.id.replace(/^[a-z]+-/,'')):'';
+      // ::before / ::after with something to draw (bubble tails, zz, tags): placed from their own computed box
+      if(r.width>=1&&r.height>=1)for(const ps of ['::before','::after']){const p=getComputedStyle(el,ps);if(!p.content||p.content==='none'||p.display==='none'||p.visibility==='hidden')continue;
+        const box=mirBox(p),txt=/^["']/.test(p.content)?p.content.slice(1,-1).replace(/\\a/g,'\n'):'',bu=(p.backgroundImage.match(/url\(["']?([^"')]+)/)||[])[1];if(!box&&!txt&&!bu)continue;
+        const pw=parseFloat(p.width),ph=parseFloat(p.height);if(!(pw>=0&&ph>=0)||p.position==='static'||p.position==='relative')continue;
+        const sx=el.offsetWidth?r.width/k/el.offsetWidth:1,ew=el.offsetWidth,eh=el.offsetHeight,bl=el.clientLeft||0,bt=el.clientTop||0;
+        const L=p.left!=='auto'?parseFloat(p.left):ew-bl*2-(parseFloat(p.right)||0)-pw-(parseFloat(p.borderLeftWidth)||0)-(parseFloat(p.borderRightWidth)||0)-(parseFloat(p.paddingLeft)||0)-(parseFloat(p.paddingRight)||0);
+        const T=p.top!=='auto'?parseFloat(p.top):eh-bt*2-(parseFloat(p.bottom)||0)-ph-(parseFloat(p.borderTopWidth)||0)-(parseFloat(p.borderBottomWidth)||0)-(parseFloat(p.paddingTop)||0)-(parseFloat(p.paddingBottom)||0);
+        const W=pw+(parseFloat(p.paddingLeft)||0)+(parseFloat(p.paddingRight)||0)+(parseFloat(p.borderLeftWidth)||0)+(parseFloat(p.borderRightWidth)||0),H=ph+(parseFloat(p.paddingTop)||0)+(parseFloat(p.paddingBottom)||0)+(parseFloat(p.borderTopWidth)||0)+(parseFloat(p.borderBottomWidth)||0);
+        const M=mirMat(p),x0=(r.left-X)/k+(bl+L)*sx+M.e*sx,y0=(r.top-Y)/k+(bt+T)*sx+M.f*sx,a={b:[mirR(x0),mirR(y0),mirR(W*sx),mirR(H*sx)],n:order++};
+        if(Math.abs(M.b)>.01||Math.abs(M.c)>.01||M.a<0||M.d<0)a.m=[M.a,M.b,M.c,M.d].map(v=>Math.round(v*1000)/1000);if(Math.abs(sx-1)>.01)a.q=[Math.round(sx*1000)/1000,Math.round(sx*1000)/1000];
+        const z=zOf(el),pz=parseInt(p.zIndex);a.z=z+(pz||0)+.5;const o=Math.round(opOf(el)*+p.opacity*100)/100;if(o<.05)continue;if(o<1)a.o=o;const f=fOf(el);if(f)a.f=f;
+        if(box)a.c=box;if(bu&&uR(bu)){a.u=uR(bu);a.s=p.backgroundSize;a.p=p.backgroundPosition}if(txt){a.x=txt.slice(0,40);a.ft=p.font;a.co=p.color;if(p.textShadow!=='none')a.ts=p.textShadow;a.ta=p.textAlign}
+        const an=AN.get(el);if(an)a.an=an;a.k=K(el,pid,ps);A.push(a)}
+      if(!inView(r))continue;const op=opOf(el);if(op<.05)continue;
+      if(tg==='svg'){let h=el.outerHTML;if(h.length>6000)continue;if(!el.getAttribute('viewBox')){const w=el.width?.baseVal?.value||r.width/k,hh=el.height?.baseVal?.value||r.height/k;h=h.replace(/^<svg/,`<svg viewBox="0 0 ${w} ${hh}"`)}
+        h=h.replace(/\s(width|height)="[^"]*"/g,'').replace(/^<svg/,'<svg width="100%" height="100%" preserveAspectRatio="none"');push(el,pid,'svg',atomOf(el,cs,r,{sv:h}));continue}
+      if(tg==='VIDEO'){const u=el.currentSrc||el.querySelector('source')?.src||el.src;if(u)push(el,pid,u,atomOf(el,cs,r,{vd:mirRel(u),...(cs.objectFit&&cs.objectFit!=='fill'?{of:cs.objectFit}:{})}));continue}
+      if(tg==='CANVAS'||tg==='INPUT'||tg==='TEXTAREA'||tg==='BUTTON'&&false)continue;
+      const ex={};let key='';
+      if(el.matches(MIR_TXT)){const t=(el.textContent||'').trim().slice(0,60);if(t){ex.x=t;ex.ft=cs.font;ex.co=cs.color;ex.ta='center';txtDone.add(el)}}
+      if(tg==='IMG'){const u=el.getAttribute('src')||'';if(!u||!el.naturalWidth||!uR(u))continue;ex.u=uR(u);ex.i=1;key=ex.u;if(cs.objectFit&&cs.objectFit!=='fill')ex.of=cs.objectFit}
+      else{const bi=cs.backgroundImage;const um=bi&&bi!=='none'?bi.match(/url\(["']?([^"')]+)["']?\)/):null;
+        if(um&&uR(um[1])){const u=um[1],ow=el.offsetWidth||r.width/k,oh=el.offsetHeight||r.height/k,nat=mirNat(u);const[bw,bh]=(cs.backgroundSize||'auto').split(',')[0].trim().split(' ');
+          const px=v=>/px$/.test(v||'')?parseFloat(v):null;let BW=px(bw),BH=px(bh??'auto'),ok=true;
+          if(BW==null||BH==null){if(bw==='cover'||bw==='contain'){if(!nat)ok=false;else{const kk=(bw==='cover'?Math.max:Math.min)(ow/nat[0],oh/nat[1]);BW=nat[0]*kk;BH=nat[1]*kk}}
+            else if(/%$/.test(bw)){BW=ow*parseFloat(bw)/100;BH=/%$/.test(bh||'')?oh*parseFloat(bh)/100:(nat?BW*nat[1]/nat[0]:oh)}
+            else{if(!nat)ok=false;else if(BW==null&&BH==null){BW=nat[0];BH=nat[1]}else if(BW==null)BW=BH*nat[0]/nat[1];else BH=BW*nat[1]/nat[0]}}
+          if(ok){const[pxs,pys]=(cs.backgroundPosition||'0px 0px').split(',')[0].trim().split(' '),pp=(v,free)=>/%$/.test(v||'')?free*parseFloat(v)/100:(parseFloat(v)||0);
+            ex.u=uR(u);ex.s=[mirR(BW),mirR(BH)];ex.p=[mirR(pp(pxs,ow-BW)),mirR(pp(pys,oh-BH))];key=ex.u;const rp=cs.backgroundRepeat;if(rp&&rp!=='no-repeat')ex.rp=rp}
+          else S.mirMiss=1}
+        const box=mirBox(cs);if(box)ex.c=box}
+      // text: the element's own words (inline children are read with it)
+      if(!ex.x&&tg!=='IMG'){const own=[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());const inl=cs.display==='inline'&&el.parentElement&&txtDone.has(el.parentElement);
+        if(own&&!inl&&!MIR_CLR(cs.color)){let t=el.innerText!==undefined?el.innerText:el.textContent;t=String(t||'').replace(/\s+\n/g,'\n').trim();if(t){ex.x=t.slice(0,240);ex.ft=cs.font;ex.co=cs.color;if(cs.textAlign!=='start')ex.ta=cs.textAlign;if(cs.direction==='rtl')ex.dr=1;if(cs.textShadow&&cs.textShadow!=='none')ex.ts=cs.textShadow;if(cs.letterSpacing&&cs.letterSpacing!=='normal')ex.ls=cs.letterSpacing;if(cs.whiteSpace!=='normal')ex.ws=cs.whiteSpace;if(cs.webkitTextStrokeWidth&&parseFloat(cs.webkitTextStrokeWidth)>0)ex.st=cs.webkitTextStrokeWidth+' '+cs.webkitTextStrokeColor;
+          const pt=[cs.paddingTop,cs.paddingRight,cs.paddingBottom,cs.paddingLeft].map(parseFloat);if(pt.some(v=>v>0))ex.pd=pt;const al=cs.alignItems,jc=cs.justifyContent;if(/flex|grid/.test(cs.display)&&(al==='center'||jc==='center'))ex.fx=[al,jc];
+          el.querySelectorAll('*').forEach(c=>{if(getComputedStyle(c).display==='inline')txtDone.add(c)});txtDone.add(el)}}}
+      if(!ex.u&&!ex.c&&!ex.x)continue;
+      push(el,pid,key||(ex.x?'t':''),atomOf(el,cs,r,ex))}}
+  for(const[a,t]of RUN){try{a.play();if(t!=null)a.currentTime=t}catch(e){}}
+  A.sort((p,q)=>(p.z||0)-(q.z||0)||p.n-q.n);const out={};A.forEach((a,i)=>{a.n=i;out[a.k]=a;delete a.k});
+  const usedK={};A.forEach(a=>(a.an||[]).forEach(s=>usedK[s[0]]=KF[s[0]]));
+  const D={v:2,a:out,rd:Math.round(meterGet()/500)*500};if(Object.keys(usedK).length)D.K=usedK;if(Object.keys(U).length)D.U=U;if(S.mirZc)D.zc=S.mirZc;
+  if(scr||full){D.sc=1}else if(root){const rr=root.getBoundingClientRect();D.w=[mirR((rr.left-X)/k),mirR((rr.top-Y)/k),mirR(rr.width/k),mirR(rr.height/k)];if(root.matches('#tw,.ctrp,#lkcam,.lsmap,#scmap'))D.fm=1}
+  const nm=(root?.querySelector('.twmn,.twname')?.textContent||'').trim();if(nm)D.nm=nm.slice(0,40);
+  const sb=document.querySelector('.scbox');if(sb&&S.scLine&&mirVis(sb)&&!sb.closest('.trmode')){D.cap={n:(sb.querySelector('.scname')?.textContent||'').trim().slice(0,40),x:S.scLine.slice(0,400),i:S.scLineN||0}}
+  return D}
+// the channel: Realtime Database when it is connected (counted by GB, not by reads), else Firestore at a slower pace
+function mirRtOk(){return !!(S.rt&&S.rtOn)}
+// round 162b: while the screen's own camera zooms (a world container gliding by CSS), the phone isn't fed half-zoomed frames: it waits for
+// the end and then glides everything there at once (D.zc counts the zooms)
+function mirZooming(){const r=mirRoot();if(!r)return false;return document.getAnimations().some(a=>a instanceof CSSTransition&&a.transitionProperty==='transform'&&a.playState==='running'&&a.effect?.target&&r.contains(a.effect.target)&&a.effect.target.childElementCount>=4)}
+function mirPub(){if(!isScreen()||!S.db||ROOM.legacy||!twOn()||!S.screenOn)return;const now=Date.now();if(now-(S.mirAt||0)<380)return;
+  if(mirZooming()){if(!S.mirZ)S.mirZ=now;if(now-S.mirZ<2500)return}else if(S.mirZ){S.mirZ=0;S.mirZc=(S.mirZc||0)+1}
+  S.mirAt=now;
+  let D=null;try{D=mirSnap()}catch(e){console.error(e)}if(!D)D={v:2,a:{}};if(D.rd==null)D.rd=Math.round(meterGet()/500)*500;const rt=mirRtOk();
+  if(rt){const L=S.mirSent;if(!L||L.rt!==S.rtGen){const as={};for(const k in D.a)as[k]=JSON.stringify(D.a[k]);S.mirSent={rt:S.rtGen,as,f:{},us:{...(D.U||{})}};['w','sc','fm','nm','cap','K','rd','zc'].forEach(f=>S.mirSent.f[f]=JSON.stringify(D[f]??null));
+      S.rt.ref('mir/'+ROOM.code).set({...D,t:now}).catch(e=>console.warn('mir set',e));S.mirN=(S.mirN||0)+1;return}
+    const up={};let n=0;for(const f of ['w','sc','fm','nm','cap','K','rd','zc']){const s=JSON.stringify(D[f]??null);if(s!==L.f[f]){up[f]=D[f]??null;L.f[f]=s;n++}}
+    for(const h in (D.U||{}))if(!L.us[h]){up['U/'+h]=D.U[h];L.us[h]=1;n++}
+    for(const k in D.a){const s=JSON.stringify(D.a[k]);if(s!==L.as[k]){up['a/'+k]=D.a[k];L.as[k]=s;n++}}for(const k in L.as)if(!(k in D.a)){up['a/'+k]=null;delete L.as[k];n++}
+    if(!n)return;up.t=now;S.rt.ref('mir/'+ROOM.code).update(up).catch(e=>console.warn('mir up',e));S.mirN=(S.mirN||0)+1;return}
+  // Firestore fallback: the whole snapshot, at most every 1 s (3 s once the day's reads pass 30k, none past 45k)
+  const v=JSON.stringify(D);if(v===S.mirLast)return;const rd=meterGet(),gap=rd>45000?Infinity:rd>30000?3000:1000;if(now-(S.mirFbAt||0)<gap||v.length>900000)return;
+  S.mirLast=v;S.mirFbAt=now;S.mirSent=null;S.db.doc('stage/view').set({v,t:now}).catch(()=>{});S.mirN=(S.mirN||0)+1}
 setInterval(()=>{try{mirPub()}catch(e){}},200);
-function mirOk(){return !ROOM.legacy&&!!S.mir?.v}
-function mirView(me,note){return `<div class="mir" id="mir"><div class="mirw" id="mirw"></div><b class="mirnm" id="mirnm"></b>${note?`<p class="mirnote">${note}</p>`:''}</div>`}
-function mirPaint(){const box=$('#mir'),w=$('#mirw');if(!box||!w||!S.mir?.v)return;let D;try{D=JSON.parse(S.mir.v)}catch(e){return}if(!D||!D.a)return;
-  const cw=box.clientWidth,ch=box.clientHeight;if(!cw||!ch)return;const H=D.h||1;
-  // the camera: cover the screen, and zoom in on the people (the small sprites) up to 3x
-  const P=D.a.filter(a=>a.t==='b'&&a.b[2]<.35&&a.b[3]<.35*H+.1);let sc=Math.max(cw,ch/H),fx=.5,fy=H/2;
-  if(P.length){const x0=Math.min(...P.map(a=>a.b[0])),x1=Math.max(...P.map(a=>a.b[0]+a.b[2])),y0=Math.min(...P.map(a=>a.b[1])),y1=Math.max(...P.map(a=>a.b[1]+a.b[3]));
-    fx=(x0+x1)/2;fy=(y0+y1)/2;const zs=Math.min(cw/((x1-x0)*1.35+.05),ch/((y1-y0)*1.35+.05));sc=Math.max(sc,Math.min(zs,sc*3))}
-  const ox=Math.min(0,Math.max(cw-sc,cw/2-fx*sc)),oy=Math.min(0,Math.max(ch-H*sc,ch/2-fy*sc)),fresh=!w.children.length;
-  if(fresh)w.style.transition='none';w.style.width=sc+'px';w.style.height=H*sc+'px';w.style.transform=`translate(${Math.round(ox)}px,${Math.round(oy)}px)`;
+// THE READ METER (screen): every stage doc change is read once per listener (phones + screen); counted per day on this screen
+function meterGet(){try{const o=JSON.parse(localStorage.getItem('psp-reads')||'{}');return o.d===new Date().toDateString()?o.n||0:0}catch(e){return 0}}
+function meterAdd(n){if(!n)return;try{const d=new Date().toDateString(),o=JSON.parse(localStorage.getItem('psp-reads')||'{}'),v=(o.d===d?o.n||0:0)+n;localStorage.setItem('psp-reads',JSON.stringify({d,n:v}))}catch(e){}}
+function meterHTML(n0,rt0){const n=n0??meterGet(),rt=rt0??mirRtOk(),c=n>45000?'#E5484D':n>30000?'#F2C94C':'#6EE7A0';return `<span class="mtr" style="color:${c}">📖 ${ll('קריאות היום','Reads today')}: ${n.toLocaleString()} / 50,000 · ${rt?ll('ערוץ מהיר מחובר','fast channel on'):ll('בלי ערוץ מהיר','no fast channel')}</span>`}
+// RTDB: the mirror and the pad presses. Connected = .info/connected; a phone that isn't connected keeps using Firestore.
+function rtInit(){if(S.rt!==undefined)return;S.rt=null;try{if(window.firebase&&firebase.database&&(firebase.app?.().options?.databaseURL||window.__rtFake)){S.rt=firebase.database();S.rtGen=0;
+    S.rt.ref('.info/connected').on('value',s=>{const on=!!s.val();if(on&&!S.rtOn){S.rtGen++;if(isScreen())S.mirSent=null}S.rtOn=on});
+    if(!ROOM.code||ROOM.legacy)return;
+    if(isScreen())S.rt.ref('mv/'+ROOM.code).on('value',s=>{const v=s.val()||{};const M=S.mv||(S.mv={});for(const p in v){const x=v[p];if(x&&(!M[p]||(x.at||0)>=(M[p].at||0)))M[p]=x}});
+    else S.rt.ref('mir/'+ROOM.code).on('value',s=>{const v=s.val();if(!v){if(S.mir?.src==='rt'){S.mir=null;setTimeout(render,0)}return}mirGot({D:v,t:v.t||0,src:'rt'})})}}catch(e){console.warn('rt',e);S.rt=null}}
+function mirGot(m){if(S.mir&&m.t<S.mir.t&&S.mir.src!==m.src)return;const had=mirOk();S.mir=m;if(had!==mirOk()||!$('#mir'))setTimeout(render,0);else setTimeout(mirPaint,0)}
+// a pad press: RTDB when connected (only the screen reads it), else the old Firestore doc
+function mvSend(o){o={...o,at:Date.now()};if(mirRtOk()&&!ROOM.legacy)S.rt.ref('mv/'+ROOM.code+'/'+S.me).set(o).catch(()=>S.db.doc('stage/mv-'+S.me).set(o).catch(()=>{}));else S.db.doc('stage/mv-'+S.me).set(o).catch(()=>{})}
+// round 161 (Eyal): the phone is always a Game Boy. A page with no pad of its own (a question, a vote, a theory, a card) is put in the
+// Game Boy's lower half under the screen, and the screen shows the world (or the gym when the big screen has none)
+function gbWrap(app){const col=app.querySelector('.col');if(!col||ROOM.legacy||S.remoteMode||!S.state||!S.me)return;const me=person(S.me);if(!me||me.remote||isPresenter(me))return;
+  if(col.querySelector('#mir:not(.mini)')||!(mirOk()||mmOk()))return;if(S.state.revealed&&S.state.result)return;
+  col.querySelectorAll('.mir.mini').forEach(e=>e.remove());
+  const scr=document.createElement('div');const mm=!mirOk();scr.className=mm?'gbscr gbsm gbmm':'gbscr mirm gbsm';
+  // round 162: the gym fits INSIDE the small screen (it was drawn at the phone's full width and stuck out of the frame)
+  const W=Math.min(col.clientWidth||innerWidth-32,innerHeight*.34*10/9),fit=[W-24-12-6,W*.9-24-12-6-26];
+  scr.innerHTML=mm?mmView(me,'',fit).split(photosBtn()).join('').split(gbPad()).join(''):mirView(null,'');
+  const pan=document.createElement('div');pan.className='gbpan';[...col.children].forEach(e=>pan.appendChild(e));col.appendChild(scr);col.appendChild(pan);col.classList.add('gbcol','gbwr')}
+function mirFollow(){const g=S.game?.g;return ['town','center'].includes(g)||(g==='lake'&&S.game.ph==='play')||(g==='rkpick'&&S.game.who===S.me)}
+function mirOk(){return !ROOM.legacy&&!!S.mir?.D&&!!S.mir.D.a&&Object.keys(S.mir.D.a).length>0}
+// the phone: the Game Boy's screen (or a small window while waiting inside a game), the spoken line typed at the bottom
+function mirView(me,note,cls){return `<div class="mir${cls?' '+cls:''}" id="mir"><div class="mirw" id="mirw"></div><b class="mirnm" id="mirnm"></b>${note?`<p class="mirnote">${note}</p>`:''}<div class="mircap" id="mircap" hidden><b></b><p></p></div></div>`}
+function mirMini(){return mirOk()?mirView(null,'','mini'):''}
+const mirPx=(s,k)=>String(s).replace(/(-?\d*\.?\d+)px/g,(m,n)=>Math.round(n*k*100)/100+'px');
+function mirPaint(){const box=$('#mir'),w=$('#mirw');if(!box||!w||!mirOk())return;const D=S.mir.D,UU=D.U||{},A=Object.entries(D.a).map(([k,a])=>({k,...a,u:a.u&&a.u[0]==='@'?UU[a.u.slice(1)]||'':a.u})).filter(a=>a.u!==''||!('u' in a)).sort((p,q)=>p.n-q.n);
+  const cw=box.clientWidth,ch=box.clientHeight;if(!cw||!ch)return;let sc,ox,oy;
+  // round 162 (Eyal: 'the picture keeps sliding in on every click'): the camera is FIXED for a world. It is aimed once when the world
+  // changes (a cut, no glide) and moves again only if what happens in it leaves the frame; a click, a new line, a new beat never move it.
+  // Following me (walks, the Center, the lake, the ball pick) keeps one zoom and glides after me.
+  const fol=mirFollow();let follow=false;const bk=cw+'x'+ch,C=S.mirCam;
+  const wk=[D.sc?'s':'',(D.w||[]).map(Math.round).join(',')].join('|');
+  if(D.sc||!D.w){sc=Math.min(cw/1920,ch/1080);ox=(cw-1920*sc)/2;oy=(ch-1080*sc)/2}
+  else{const[wx,wy,ww,wh]=D.w,cov=Math.max(cw/ww,ch/wh);
+    const clamp=(s,fx,fy)=>[Math.min(-wx*s,Math.max(cw-(wx+ww)*s,cw/2-fx*s)),Math.min(-wy*s,Math.max(ch-(wy+wh)*s,ch/2-fy*s))];
+    const me=D.fm&&fol&&ww>1200&&A.filter(a=>a.k.startsWith(mirKey(S.me+'_'))&&a.u&&(a.o??1)>.3&&!/mon|fol|twm|zz|cr\//.test(a.k+a.u)&&a.b[2]>8&&a.b[0]>=wx&&a.b[0]+a.b[2]<=wx+ww&&a.b[1]>=wy&&a.b[1]+a.b[3]<=wy+wh).sort((p,q)=>q.b[2]*q.b[3]-p.b[2]*p.b[3])[0];
+    if(me){follow=true;sc=Math.max(cov,Math.min(cw/Math.min(ww,520),cov*3.2));[ox,oy]=clamp(sc,me.b[0]+me.b[2]/2,me.b[1]+me.b[3]/2)}
+    else{const P=A.filter(a=>(a.o??1)>.05&&a.b[2]*a.b[3]<ww*wh*.5&&a.b[0]+a.b[2]>wx&&a.b[0]<wx+ww&&a.b[1]+a.b[3]>wy&&a.b[1]<wy+wh&&a.b[2]>4&&a.b[3]>4);
+      const fg=P.length?[Math.max(wx,Math.min(...P.map(a=>a.b[0]))),Math.max(wy,Math.min(...P.map(a=>a.b[1]))),Math.min(wx+ww,Math.max(...P.map(a=>a.b[0]+a.b[2]))),Math.min(wy+wh,Math.max(...P.map(a=>a.b[1]+a.b[3])))]:null;
+      const same=C&&C.wk===wk&&!C.f&&w.dataset.bk===bk&&w.children.length;
+      // still in frame? (the view in world px vs the foreground box, with a little slack)
+      const inFrame=same&&(!fg||(()=>{const v0=-C.ox/C.sc,v1=(cw-C.ox)/C.sc,u0=-C.oy/C.sc,u1=(ch-C.oy)/C.sc,iw=Math.max(0,Math.min(v1,fg[2])-Math.max(v0,fg[0])),ih=Math.max(0,Math.min(u1,fg[3])-Math.max(u0,fg[1]));return iw*ih>=.8*(fg[2]-fg[0])*(fg[3]-fg[1])})());
+      if(inFrame){sc=C.sc;ox=C.ox;oy=C.oy}
+      else{sc=cov;let fx=wx+ww/2,fy=wy+wh/2;if(fg){fx=(fg[0]+fg[2])/2;fy=(fg[1]+fg[3])/2;const zs=Math.min(cw/((fg[2]-fg[0])*1.25+60),ch/((fg[3]-fg[1])*1.25+60));sc=Math.max(cov,Math.min(zs,cov*1.8))}
+        [ox,oy]=clamp(sc,fx,fy)}}}
+  const sk=wk+(follow?'|f':''),moved=!C||Math.abs(C.sc-sc)>1e-4||Math.abs(C.ox-ox)>.5||Math.abs(C.oy-oy)>.5;
+  let how='';const fresh=!C||w.dataset.bk!==bk||!w.children.length||C.wk!==wk;
+  if(fresh)how='none';else if(moved)how=follow&&C.f?'transform .45s linear':'transform .8s ease-in-out';
+  if(how||!w.style.transform){w.style.transition=how||'none';w.style.transform=`translate(${Math.round(ox)}px,${Math.round(oy)}px) scale(${sc})`;if(how)S.mirMoves=(S.mirMoves||0)+1}
+  S.mirCam={sc,ox,oy,sk,wk,f:follow};w.dataset.bk=bk;
   const nm=$('#mirnm');if(nm)nm.textContent=D.nm||'';
+  let zoom=S.mirZcSeen!=null&&(D.zc||0)!==S.mirZcSeen&&w.children.length;S.mirZcSeen=D.zc||0;
+  // a camera cut on the screen (most of the picture moves or rescales together) is one smooth zoom here, never half glide / half jump
+  if(!zoom&&w.children.length){let n=0,m=0;for(const a of A){const e=w.querySelector(`[data-k="${CSS.escape(a.k)}"]`);if(!e)continue;n++;const lx=parseFloat(e.style.left)||0,ly=parseFloat(e.style.top)||0,lw=parseFloat(e.style.width)*(+(e.style.transform.match(/scale\(([-\d.]+)/)||[])[1]||1);
+    if(Math.hypot(lx-a.b[0],ly-a.b[1])>30||Math.abs(lw-a.b[2])>Math.max(6,a.b[2]*.12))m++}if(n>=4&&m>=n*.6)zoom=true}const ZT='left .8s ease-in-out,top .8s ease-in-out,transform .8s ease-in-out,width .8s ease-in-out,height .8s ease-in-out,opacity .3s';
   const old=new Map([...w.children].map(e=>[e.dataset.k,e])),keep=[];
-  D.a.forEach(a=>{let e=old.get(a.k);if(!e||e.dataset.t!==a.t){e=document.createElement(a.t==='i'?'img':'div');e.dataset.k=a.k;e.dataset.t=a.t;e.className='mira'+(a.t==='t'?' mirt':'');e.style.transition='none'}
-    old.delete(a.k);const[x,y,bw,bh]=a.b.map(v=>v*sc);e.style.left=x+'px';e.style.top=y+'px';e.style.width=bw+'px';e.style.height=bh+'px';e.style.opacity=a.o??1;
-    if(a.t==='i'){if(e.getAttribute('src')!==a.u)e.setAttribute('src',a.u)}
-    else if(a.t==='b'){const u=`url("${a.u}")`;if(e.style.backgroundImage!==u)e.style.backgroundImage=u;e.style.backgroundSize=`${a.s[0]*sc}px ${a.s[1]*sc}px`;e.style.backgroundPosition=`${a.p[0]*sc}px ${a.p[1]*sc}px`;e.style.transform=a.fl?'scaleX(-1)':''}
-    else{e.textContent=a.x;e.style.fontSize=Math.max(9,bh*.55)+'px'}
+  A.forEach(a=>{const ty=a.sv?'s':a.vd?'v':a.i?'i':'d';let e=old.get(a.k);if(!e||e.dataset.t!==ty){e=document.createElement(ty==='i'?'img':ty==='v'?'video':'div');e.dataset.k=a.k;e.dataset.t=ty;e.className='mira';e.style.transition='none';if(ty==='v'){e.muted=true;e.loop=true;e.playsInline=true;e.autoplay=true}}
+    old.delete(a.k);const q=a.q||[1,1],[x,y,bw,bh]=a.b;const st=e.style;
+    // an object glides only when it really moved a little; a jump (a swap, a new place) is drawn at once
+    if(zoom&&e.isConnected){st.transition=ZT;e.__z=1}
+    else if(e.isConnected&&e.style.transition!=='none'){const lx=parseFloat(st.left)||0,ly=parseFloat(st.top)||0;if(Math.hypot(lx-x,ly-y)>260){st.transition='none';e.__jump=1}}
+    st.left=x+'px';st.top=y+'px';
+    // the box is drawn at its own (unscaled) size and scaled to its place, so borders, shadows, fonts and sprite frames keep their proportions
+    const iw=bw/q[0],ih=bh/q[1];
+    st.width=iw+'px';st.height=ih+'px';if(a.m){st.transformOrigin='0 0';st.transform=`translate(${bw/2}px,${bh/2}px) matrix(${a.m.join(',')},0,0) translate(${-bw/2}px,${-bh/2}px) scale(${q[0]},${q[1]})`}else{st.transformOrigin='0 0';st.transform=`scale(${q[0]},${q[1]})`}
+    st.opacity=a.o??1;st.zIndex=a.n;
+    const css=a.c||'';if(e.dataset.c!==css){e.dataset.c=css;['background-color','background-image','border-top','border-right','border-bottom','border-left','border-radius','box-shadow','outline'].forEach(p=>st.removeProperty(p));css.split(';').filter(Boolean).forEach(d=>{const i=d.indexOf(':');st.setProperty(d.slice(0,i),d.slice(i+1))})}
+    st.filter=a.f||'';st.mixBlendMode=a.bl||'';if(a.mk){st.webkitMaskImage=st.maskImage=a.mk[0];st.webkitMaskSize=st.maskSize=a.mk[1];st.webkitMaskPosition=st.maskPosition=a.mk[2];st.webkitMaskRepeat=st.maskRepeat='no-repeat'}else{st.maskImage=st.webkitMaskImage=''}
+    st.clipPath=a.cp||(a.ci?`inset(${a.ci.map(v=>v+'px').join(' ')})`:'');if(a.br&&!a.c)st.borderRadius=a.br;
+    if(ty==='i'){if(e.getAttribute('src')!==a.u)e.setAttribute('src',a.u);st.objectFit=a.of||''}
+    else if(ty==='v'){if(e.dataset.u!==a.vd){e.dataset.u=a.vd;e.src=a.vd;e.play?.().catch(()=>{})}st.objectFit=a.of||''}
+    else if(ty==='s'){if(e.dataset.h!==a.sv){e.dataset.h=a.sv;e.innerHTML=a.sv}}
+    else{if(a.u){const u=`url("${a.u}")`;if(st.backgroundImage.indexOf(a.u)<0)st.backgroundImage=(a.c&&/background-image:/.test(a.c))?u+','+(a.c.match(/background-image:([^;]+)/)||[])[1]:u;st.backgroundSize=Array.isArray(a.s)?`${a.s[0]}px ${a.s[1]}px`:(a.s||'');st.backgroundPosition=Array.isArray(a.p)?`${a.p[0]}px ${a.p[1]}px`:(a.p||'');st.backgroundRepeat=a.rp||'no-repeat'}
+      else if(!/background-image:/.test(css))st.backgroundImage='';
+      if(a.x!=null){if(e.textContent!==a.x)e.textContent=a.x;st.font=a.ft||'';st.color=a.co||'';st.textAlign=a.ta||'';st.direction=a.dr?'rtl':'';st.textShadow=a.ts||'';st.letterSpacing=a.ls||'';st.whiteSpace=a.ws||'pre-line';st.webkitTextStroke=a.st||'';st.padding=a.pd?a.pd.map(v=>v+'px').join(' '):'';
+        if(a.fx){st.display='flex';st.alignItems=a.fx[0];st.justifyContent=a.fx[1]}else st.display='';e.classList.add('mirt')}else if(e.textContent)e.textContent=''}
+    // idle loops, run here (never sent frame by frame)
+    const ak=a.an?JSON.stringify(a.an)+st.transform:'null';if(e.dataset.an!==ak){e.dataset.an=ak;(e.__an||[]).forEach(x=>{try{x.cancel()}catch(_){}});e.__an=[];
+      (a.an||[]).forEach(([nm,du,ea,di])=>{const kf=D.K?.[nm];if(!kf)return;try{e.__an.push(e.animate(kf.map(f=>{const o={};for(const p in f)o[p]=f[p];if(o.transform)o.transform=`${st.transform} translate(${iw/2}px,${ih/2}px) ${o.transform} translate(${-iw/2}px,${-ih/2}px)`;return o}),{duration:du,iterations:Infinity,easing:ea||'linear',direction:di||'normal',delay:-Math.random()*du}))}catch(_){}})}
     keep.push(e)});
-  const ks=new Set(keep);[...w.children].forEach(e=>{if(!ks.has(e))e.remove()});keep.forEach((e,i)=>{if(w.children[i]!==e)w.insertBefore(e,w.children[i]||null)});
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{w.style.transition='';keep.forEach(e=>{if(e.style.transition==='none')e.style.transition=''})}))}
+  old.forEach(e=>e.remove());keep.forEach(e=>{if(e.parentNode!==w)w.appendChild(e)});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{keep.forEach(e=>{if(e.style.transition==='none'){e.style.transition='';e.__jump=0}})}));
+  if(zoom)setTimeout(()=>keep.forEach(e=>{if(e.__z&&e.style.transition===ZT){e.style.transition='';e.__z=0}}),850);
+  mirCapPaint()}
+function p0(t){return !!t&&t!=='none'}
+// the spoken line, typed like the screen's box; my own reading strip takes its place
+function mirCapPaint(){const b=$('#mircap');if(!b)return;const c=S.mir?.D?.cap,mine=!!document.querySelector('#rdcue:not([hidden]),#rdlive:not([hidden])');
+  if(!c||!c.x||mine||$('#mir')?.classList.contains('mini')){b.hidden=true;return}b.hidden=false;b.querySelector('b').textContent=c.n||'';const p=b.querySelector('p'),id=c.i+':'+c.x;
+  if(b.dataset.id===id)return;b.dataset.id=id;clearInterval(S.mirCapT);let i=0;p.textContent='';S.mirCapT=setInterval(()=>{if(!p.isConnected){clearInterval(S.mirCapT);return}i+=2;p.textContent=c.x.slice(0,i);if(i>=c.x.length)clearInterval(S.mirCapT)},30)}
 // round 96: the phone's default screen is the frame story: the gym inside the Game Boy, everyone seated, you marked
 function mmOk(){const m=S.deck?.mm;return !ROOM.legacy&&!!m&&!!TOWN[TOWN.gymOf?.[m.t]]}
-function mmView(me,note){const m=S.deck.mm,G=TOWN[TOWN.gymOf[m.t]],[x0,y0,x1,y1]=G.view,aw=Math.max(220,Math.min(innerWidth,520)-64),k=aw/((x1-x0+1)*G.t),c=G.t*k,h=Math.round((y1-y0+1)*c);
+function mmView(me,note,fit){const m=S.deck.mm,G=TOWN[TOWN.gymOf[m.t]],[x0,y0,x1,y1]=G.view,aw=fit?Math.max(80,Math.min(fit[0],fit[1]*(x1-x0+1)/(y1-y0+1))):Math.max(200,Math.min(innerWidth,520)-100),k=aw/((x1-x0+1)*G.t),c=G.t*k,h=Math.round((y1-y0+1)*c);
   const at=(x,y)=>`left:${(x+.5-x0)*c}px;top:${(y+.95-y0)*c}px`,P=gamePlayers().filter(p=>lkAv(p)).slice(0,G.seats.length);
   let lect='';if(G.lect){const[lx,ly]=G.lect;lect=m.l?`<div class="twseat lect" style="${at(lx,ly)};z-index:${Math.round(ly*10)}"><img class="lectmini" src="img/lect-${m.l}.png" alt="" style="height:${Math.round(30*k*(G.cs||1)*.95)}px"></div>`
     :`<div class="twseat lect" style="${at(lx,ly)};z-index:${Math.round(ly*10)}"><i class="oaksp" style="${oakStyle()};background-position:${oakPos('d',0)};transform:scale(${(k/3*(G.cs||1)).toFixed(3)})"></i></div>`+(m.a?`<div class="twseat" style="${at(lx+1.3,ly)};z-index:${Math.round(ly*10)+1}"><i class="xalam" style="transform:scale(${(G.t*k*(G.cs||1)*1.5/75).toFixed(3)})"></i></div>`:'')}
@@ -4468,7 +4658,7 @@ function noteNow(){const it=cur();if(!it)return '';if(eyStory())return ll('המ�
 function notePub(){if(!isScreen()||!S.db||roomClosed())return;const t=noteNow().slice(0,900),k=POS+'|'+t;if(S.notePubK===k)return;S.notePubK=k;S.db.doc('stage/note').set({t,pos:POS+1}).catch(()=>{})}
 function noteFill(){const t=S.note||'';document.querySelectorAll('.rcnote').forEach(e=>{e.hidden=!t;const q=e.querySelector('.rcnt');if(q)q.textContent=t})}
 // round 96: the frame story on the phones: the gym the evening is in now (its town), the lecturer's mini and Alakazam, or null
-function mmNow(){try{if(ROOM.legacy||!twOn())return null;const t=twMiniTown();if(!t||!TOWN.gymOf?.[t])return null;return {t,l:LECT_MINI[partNow()]||null,a:['w-vermilion','x-part-2','s-divider','op-2'].includes(cur()?.id)?1:0}}catch(e){return null}}
+function mmNow(){try{if(ROOM.legacy||!twOn())return null;const t=twMiniTown()||(cur()?.id==='cover'?null:svTown());if(!t||!TOWN.gymOf?.[t])return null;return {t,l:LECT_MINI[partNow()]||null,a:['w-vermilion','x-part-2','s-divider','op-2'].includes(cur()?.id)?1:0}}catch(e){return null}}
 function deckPub(){if(roomClosed())return;clearTimeout(S.deckT);S.deckT=setTimeout(()=>{if(!S.deckLoaded&&(S.deckWait=(S.deckWait||0)+1)<12){deckPub();return}const it=cur();if(!it||!S.db)return;const label=seqLabel(it);
   const seg=segAt(POS),D=S.deck||{},now=Date.now();let t0=D.t0||null,log={...(D.log||{})};
   if(POS===0){t0=null;log={}}else if(!t0)t0=now;
@@ -4518,7 +4708,7 @@ function ctrRun(C){let last=performance.now();const step=t=>{if(S.ctr!==C||cur()
 function ctrThrow(C,id,P){const d=P.d||'d',dx=d==='l'?-1:d==='r'?1:0,dy=d==='u'?-1:d==='d'?1:0,[tx,ty]=ctT(P.x,P.y),on=$('#ctron2');if(!on)return;const el=document.createElement('img');el.className='lkball';el.src='img/it-poke-ball.webp';on.appendChild(el);C.balls.push({x:P.x,y:P.y,dx,dy,tx,ty,k:0,n:0,who:id,el});sfx('sfx-ball-toss')}
 // a phone that still has questions to answer in an open round keeps the questionnaire; the others get the pad
 function roundNeed(me){const open=S.state?.open||0;if(!open)return false;const P=planFor(me.id),ans=myDoc()?.answers||{};for(let r=0;r<open;r++)if(P.rounds[r]?.some(u=>u.ids.some(id=>!(id in ans))))return true;return false}
-function centerPhone(me,G){return `<p class="eyebrow">POKÉMON CENTER</p><h1 style="margin:0 0 6px;font-size:26px">${ll('הפסקה! טיול בפוקימון סנטר','Break! A walk around the Pokémon Center')}</h1><p class="muted" style="margin:0 0 14px">${ll('הדמות שלכם על המסך. חצים כדי ללכת, A כדי לזרוק פוקה בול. בלי נקודות, רק בשביל הכיף.','Your character is on the screen. Arrows to walk, A to throw a Poké Ball. No points, just for fun.')}</p>${gbPad()}`}
+function centerPhone(me,G){if(mirOk())return mirView(me,ll('הפסקה! חצים כדי ללכת, A זורק פוקה בול','Break! Arrows to walk, A throws a Poké Ball'))+gbPad();return `<p class="eyebrow">POKÉMON CENTER</p><h1 style="margin:0 0 6px;font-size:26px">${ll('הפסקה! טיול בפוקימון סנטר','Break! A walk around the Pokémon Center')}</h1><p class="muted" style="margin:0 0 14px">${ll('הדמות שלכם על המסך. חצים כדי ללכת, A כדי לזרוק פוקה בול. בלי נקודות, רק בשביל הכיף.','Your character is on the screen. Arrows to walk, A to throw a Poké Ball. No points, just for fun.')}</p>${gbPad()}`}
 function breakFacts(id){clearInterval(S.factT);const m=id.match(/^x-break-(2)$/);if(!m)return;
   const F=factList();if(!F.length)return;const cv=$('#cv'),nurse=cv.querySelector('img[src*="tr-nurse"]');if(nurse)nurse.parentElement.style.visibility='hidden';
   cv.insertAdjacentHTML('beforeend','<div id="facts" class="facts"><b></b><p class="ft"></p><p class="fq"></p><i></i></div>');let k=0;
@@ -6101,7 +6291,7 @@ function scNoArrow(){const C=S.sc,id=C?.id;if(!C||cur()?.id!==id||!SC[id])return
     if(o==='pick'&&S.rk?.pk&&S.rk.pk.ph!=='open')return true;if(D&&D.b===b&&(D.ph==='run'||D.ph==='guess'))return true}
   return false}
 setInterval(()=>{try{if(!isScreen())return;const el=document.getElementById('sctx');if(el)el.classList.toggle('noar',scNoArrow());lgpArrow()}catch(e){}},200);
-function scType(t,anim){t=prTx(t);if(isScreen())setTimeout(()=>{try{cpCastPub()}catch(e){}},0);const el=$('#sctx'),C=S.sc;clearInterval(S.scT);el.classList.remove('done');if(!anim){el.textContent=t;el.classList.add('done');try{el.classList.toggle('noar',scNoArrow())}catch(e){};$('#scst')?.classList.remove('talk');return}
+function scType(t,anim){t=prTx(t);S.scLine=String(t||'').replace(/⁣/g,'');S.scLineN=(S.scLineN||0)+1;if(isScreen())setTimeout(()=>{try{cpCastPub()}catch(e){}},0);const el=$('#sctx'),C=S.sc;clearInterval(S.scT);el.classList.remove('done');if(!anim){el.textContent=t;el.classList.add('done');try{el.classList.toggle('noar',scNoArrow())}catch(e){};$('#scst')?.classList.remove('talk');return}
   C.typing=1;let i=0;el.textContent='';sfx('sfx-a',.25);$('#scst')?.classList.add('talk');S.scT=setInterval(()=>{if(!el.isConnected){clearInterval(S.scT);return}i+=2;el.textContent=t.slice(0,i);if(i>=t.length){clearInterval(S.scT);el.classList.add('done');try{el.classList.toggle('noar',scNoArrow())}catch(e){};C.typing=0;$('#scst')?.classList.remove('talk')}},30)}
 // a click while the line is typing or Dragonite is flying finishes it at once; otherwise the next beat (or back)
 function scGo(d){const it=cur(),C=S.sc;if(!C||C.id!==it?.id)return false;
@@ -6626,8 +6816,8 @@ function cpPanel(b,stepIn){const key=cpKey(b),sec=cpSec(b),K=CP_K,Q=cpQ(key);
 // The screen publishes stage/cast {sid, sc, roles:{pid:[role]}, now:{r,w,he,en,k}, next} while a reading scene is on.
 const cpH=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return h};
 const RD_SC={'ep-2':[2,['פרק ״חברים״','The Friends episode']],'s-lpar':[3,['אגם הזעם · פיקאצ׳ו מסרב','Lake of Rage · Pikachu refuses']],'rk-4':[4,['למה דווקא פוקימון?','Why Pokémon?']]},RD_SCS=Object.keys(RD_SC);
-// round 134: Giovanni and the Sorting Hat are the NARRATOR's (NR_ROLES below), never cast
-const RD_ROLES=[['mon','ep-2'],['cha','ep-2'],['pho','ep-2'],['ros','ep-2'],['joe','ep-2'],['rac','ep-2'],['jenny','s-lpar'],['misty','s-lpar'],['brock','s-lpar'],['gary','s-lpar'],['joy','s-lpar'],['ash','s-lpar'],
+// round 134: Giovanni and the Sorting Hat are the NARRATOR's (NR_ROLES below), never cast; round 163: so are the six glasses of s-lpar (recorded voices)
+const RD_ROLES=[['mon','ep-2'],['cha','ep-2'],['pho','ep-2'],['ros','ep-2'],['joe','ep-2'],['rac','ep-2'],
   ['jes','rk-4'],['jam','rk-4'],['meo','rk-4']];
 // ---------- round 134: THE NARRATOR. Recorded lines the screen plays by itself, in place of a reader. NARR[scene][beat key] = [file in nr/, seconds, then]
 // (NR_EN the same for English rooms, empty for now). then 'next' = the next beat comes by itself half a second after the line ends; otherwise it
@@ -6636,7 +6826,10 @@ const RD_ROLES=[['mon','ep-2'],['cha','ep-2'],['pho','ep-2'],['ros','ep-2'],['jo
 // (kept on that screen): everything goes back to the silent text. To add lines: put the mp3 in pub2/nr/ (ffmpeg loudnorm I=-16, mono 96k) + one entry.
 // NR_ROLES are characters only the narrator voices: never cast; with no recording (the Hat, English) Eyal reads them, as with an uncast role.
 const NARR={'ep-2':{xmon:['fq-mon',3.53,'next'],xcha:['fq-cha',3.91,'next'],xpho:['fq-pho',3.48,'next'],xrac:['fq-rac',2.78,'next']},
-  },NR_EN={},NR_ROLES=['gio','hat'];
+  // round 163: the six glasses on the Lake of Rage in the characters' own voices (Eyal's recordings through voice models of the Hebrew dub);
+  // each goes on to the next by itself, Ash's waits for the click before Oak's 'def'
+  's-lpar':{jy:['lp-jenny',5.3,'next'],j:['lp-joy',5.36,'next'],m:['lp-misty',5.94,'next'],b:['lp-brock',5.46,'next'],g:['lp-gary',5.82,'next'],a:['lp-ash',4.68]},
+  },NR_EN={},NR_ROLES=['gio','hat','jenny','joy','misty','brock','gary','ash'];
 const NRS={a:null,k:'',t:0,to:0};
 const nrMuted=()=>{try{return localStorage.getItem('psp-nr-off')==='1'}catch(e){return false}};
 function nrOf(sc,k){if(!sc||!k||ROOM.legacy||!isScreen())return null;return (EN?NR_EN:NARR)[sc]?.[k]||null}
@@ -6745,11 +6938,12 @@ function rdCueTick0(){if(S.cast?.card&&!S.cast?.sc){rdLive(null);crdCue(S.me&&pe
   const cls=kn?'now':'next';if(!el.classList.contains(cls)){el.classList.remove('now','next');el.classList.add(cls)}el.classList.toggle('fold',!!fold);
   el.dir=EN?'ltr':'rtl';if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}rdPop(el,cls+'|'+x.k)}
 // the live script for a big role
-function rdLive(C,me,mine){let el=document.getElementById('rdlive');document.body.classList.toggle('rdlive-on',!!C&&!S.rdMin);
+function rdLive(C,me,mine){let el=document.getElementById('rdlive');const mn=!!S.rdMin||padOk(); // round 161: folded while my pad is in play (picking a ball)
+  document.body.classList.toggle('rdlive-on',!!C&&!mn);
   if(!C){el?.remove();return}
   const L=rdRaw(C.sc).filter(l=>l.said&&rkLineOn(l)),key=C.sc+'|'+(EN?'en':'he')+'|'+mine.join(',')+'|'+(C.sc==='rk-4'?[1,2].map(rkResW).join(''):'');
   if(!el){el=document.createElement('div');el.id='rdlive';document.body.appendChild(el)}
-  el.dir=EN?'ltr':'rtl';el.classList.toggle('min',!!S.rdMin);
+  el.dir=EN?'ltr':'rtl';el.classList.toggle('min',mn);
   if(el.dataset.key!==key){el.dataset.key=key;const roles=mine.filter(k=>rdScIs(k,C.sc)),lect=rdLect;
     el.innerHTML=`<div class="rdlh" onclick="S.rdMin=!S.rdMin;this.parentElement.dataset.cur='';rdCueTick()">${rdFace(roles[0],36)}<div><small>🎭 ${esc(roles.map(rdName).join(' · '))}</small><b class="rdlc"></b></div><button class="rdlm" aria-label="${ll('הקטנה','Minimize')}"></button></div>
       <div class="rdlb">${L.map(l=>`<p class="rdll${l.r.some(k=>mine.includes(k))?' me':''}${lect(l.w)?' lect':''}" data-k="${esc(l.k)}"><b>${esc(rdLN(l))}:</b> <span dir="auto">${esc(ll(l.he,l.en))}</span></p>`).join('')}</div>`;el.dataset.cur=''}
@@ -7455,6 +7649,7 @@ function rkPoll(){const M=S.rk,st=$('#scst');if(!M||!st||cur()?.id!=='rk-4')retu
 setInterval(()=>{try{if(isScreen()&&cur()?.id==='rk-4'){rkPoll();rkDuTick()}}catch(e){}},300);
 function rkGame(){const M=S.rk;if(!M)return null;if(M.pk)return {g:'rkpick',sid:M.pk.sid,ph:M.pk.ph,who:subjId()||''};if(M.duel){const D=M.duel;return {g:'rkduel',n:D.n,sid:D.sid,ph:D.ph,end:D.end||0,r:D.r||[],w:D.w||[],by:D.by||'',pick:D.pick??null,win:D.win||'',sc:rkDuScore()}}if(M.ph==='bet'&&M.bet)return {g:'rkbet',sid:M.bet.sid,ph:M.bet.ph};if(M.ph==='yr'&&M.yr&&['run','closed','rev'].includes(M.yr.ph))return {g:'moonw',sid:M.yr.sid,ph:M.yr.ph,end:M.yr.end};return null}
 function rkPickPhone(me,G){if(me.id!==G.who)return `<p class="eyebrow">${ll('הג׳ים של סלאדון','CELADON GYM')}</p><h1 style="font-size:26px">${ll(`${esc(subjectName())} ${sgF('בוחר','בוחרת')} כדור…`,`${esc(subjectName())} is picking a ball…`)}</h1><p class="muted">${ll('תסתכלו על המסך','Look at the screen')}</p>`;
+  if(mirOk())return mirView(me,ll(sgF('בחר כדור! לך עם החצים לשולחן, עמוד מול כדור ולחץ A','בחרי כדור! לכי עם החצים לשולחן, עמדי מול כדור ולחצי A'),'Pick a ball! Walk to the table, stand below a ball, press A'))+gbPad();
   return `<p class="eyebrow">${ll('שלושה כדורים','THREE BALLS')}</p><h1 style="margin:0 0 6px;font-size:26px">${ll(sgF('בחר כדור!','בחרי כדור!'),'Pick a ball!')}</h1><p class="muted" style="margin:0 0 14px">${ll(sgF('לך עם החצים עד לשולחן, עמוד מול כדור ולחץ A.','לכי עם החצים עד לשולחן, עמדי מול כדור ולחצי A.'),'Walk to the table with the arrows, stand below a ball and press A.')}</p>${gbPad()}`}
 function rkBetPhone(me,G){const v=S.myG?.['rb'+G.sid]??S.gIn?.[me.id]?.['rb'+G.sid],nm={g:ll('גיאראדוס','Gyarados'),p:ll('פיקאצ׳ו','Pikachu')};
   if(G.ph==='rev')return `<p class="eyebrow">${ll('קזינו סלאדון','GAME CORNER')}</p><h1 style="font-size:30px">${ll('פיקאצ׳ו ניצח!','Pikachu won!')}</h1><p style="font-size:22px">${v==='p'?ll('✓ צדקת, פי 4!','✓ You got it: ×4!'):v==='g'?ll('הפסדת יחד עם צוות רוקט 😅','You lost along with Team Rocket 😅'):ll('לא הימרת הפעם','No bet this time')}</p>`;
@@ -7824,6 +8019,7 @@ function townPhone(me,G){const nm=ll(...(TW_NAME[G.town]||TW_NAME.pallet));
   // round 149: wild Pokémon on this map
   const mon=G.mon&&G.ph==='go',got=mon&&(G.got||[]).includes(S.me),near=mon&&!got&&(G.near||[]).includes(S.me);
   const ml=!mon?'':got?ll('תפסת! הוא הולך אחריך. מחכה לך חפיסת קלפים','You caught one! It follows you. A card pack is waiting for you'):near?ll('פוקימון מולך! לחצו A','A Pokémon in front of you! Press A'):ll('פוקימון בדרך? מתקרבים, מסתכלים עליו ולוחצים A = חפיסת קלפים','A Pokémon on the way? Get close, face it, press A = a card pack');
+  const pad=near?gbPad().replace('gbbtn gb-a','gbbtn gb-a hot'):gbPad();if(mirOk())return mirView(me,`${txt}${ml?`<br><span class="twmph${near?' hot':''}${got?' got':''}">${ml}</span>`:''}`)+pad+introNudge();
   return `<p class="eyebrow">${nm}</p><h1 style="margin:0 0 6px;font-size:26px">${txt}</h1>${ml?`<p class="twmph${near?' hot':''}${got?' got':''}">${ml}</p>`:''}${introNudge()}${near?gbPad().replace('gbbtn gb-a','gbbtn gb-a hot'):gbPad()}`}
 function twHand(){if(!S.db||!S.me)return;if(Date.now()-(S.handAt||0)<6000){toast(ll('היד כבר מורמת','Your hand is already up'));return}S.handAt=Date.now();try{navigator.vibrate?.(20)}catch(e){}
   S.db.doc('stage/hand-'+S.me).set({at:Date.now()}).catch(()=>{});toast(ll('✋ הרמת יד','✋ Hand raised'))}
@@ -8633,7 +8829,7 @@ function kqGames(){const legs=Object.values(TW_LEGS).flat().filter(l=>l.balls).l
     ['types1',['הסוגים א׳','Types I'],(18-tb)*3],['types2',['הסוגים ב׳','Types II'],tb*3],['stats',['ששת הסטטים','The six stats'],pqn('pq-stats')*3],['evo',['דרכי ההתפתחות','Ways of evolving'],pqn('pq-evo')*3],['walk',['המירוץ לג׳ים','The gym race'],legs*3,1]]}
 const KQ_T=()=>S.fastOn?8:20,KQ_PT=()=>S.fastOn?6:15;
 const kqPl=()=>gamePlayers().filter(p=>!isPresenter(p));
-function kqWorlds(){const s=castSeats();if(!s||!CAST)return [];const W=new Set();Object.values(s).forEach(L=>(L||[]).forEach(id=>{const w=id&&CAST.chars[id]?.w;if(w)W.add(w)}));return CAST.worlds.map(w=>w[0]).filter(w=>W.has(w))}
+function kqWorlds(){const s=castSeats();if(!s||!CAST)return [];const W=new Set(),sw=castSWOf(s,S.assets?.cast?.worlds);Object.entries(s).forEach(([d,L])=>d!=='none'&&(L||[]).forEach(id=>{const w=id&&sw[id];if(w)W.add(w)}));return CAST.worlds.map(w=>w[0]).filter(w=>W.has(w))}
 const kqWName=w=>LL((CAST?.worlds.find(x=>x[0]===w)||[w,w,w]).slice(1));
 // who owns a world tonight ('' = Eyal reads it)
 function wOwn(w){const O=S.wown;if(!O||(O.eve&&S.state?.eve&&O.eve!==S.state.eve))return '';const p=O.own?.[w];return p&&person(p)?p:''}
@@ -8734,7 +8930,7 @@ function kqPickMe(i,w){if(S.game?.g!=='kq'||S.game.ph!=='draft'||S.game.dr?.cur!
 // strip (not the whole phone: they are guessing at the same time), "next" a card before, and the list in 🎭 My script (without the answer). ----------
 const CRD_GAME={types:['משחק הסוגים','The types game'],stats:['משחק הסטטים','The stats game'],evo:['משחק ההתפתחות','The evolution game']};
 function crdAll(){if(!isScreen()){const O=S.wown;return O&&(!O.eve||O.eve===S.state?.eve)?(O.cards||[]):[]}if(!CAST||ROOM.legacy||!castSeats())return [];const key=JSON.stringify(castSeats())+'|'+SEQ.length+'|'+(EN?1:0);if(S.crdC?.key===key)return S.crdC.L;
-  const L=[],row=(id,d)=>castRow(id,d)||[],add=(sid,game,k,id,d)=>{const c=CAST.chars[id];if(!c)return;const r=row(id,d);if(!r[4])return;L.push({sid,game,k,id,w:c.w,he:r[4],en:r[5]||r[4]})};
+  const L=[],row=(id,d)=>castRow(id,d)||[],add=(sid,game,k,id,d)=>{const c=CAST.chars[id];if(!c)return;const r=row(id,d);if(!r[4])return;L.push({sid,game,k,id,w:castWOf(id)||c.w,he:r[4],en:r[5]||r[4]})};
   const rounds={types:SEQ.filter(x=>x.kind==='slide'&&/^q-/.test(x.id)),stats:SEQ.filter(x=>/^pq-st-/.test(x.id)),evo:SEQ.filter(x=>/^pq-ev-/.test(x.id))};
   SEQ.forEach(x=>{const id=x.id;
     if(x.kind==='slide'&&/^q-/.test(id)){const t=id.slice(2),ids=(castSeats()[t]||[]).slice().sort(castCmp(t)).slice(0,3);ids.forEach((c,i)=>c&&add(id,'types',i+1,c,t))}
@@ -8768,7 +8964,7 @@ function crdHostHTML(){if(!S.wown||(S.wown.eve&&S.state?.eve&&S.wown.eve!==S.sta
 function gbPad(){const D=d=>`<button class="gbd gb-${d}${S.padD===d?' on':''}" data-d="${d}" onpointerdown="padDir('${d}',event)" onpointerup="padStop(event)" onpointercancel="padStop(event)" onpointerleave="padStop(event)" oncontextmenu="return false"></button>`;
   return `<div class="gb"><div class="gbpad">${D('u')}${D('l')}<i class="gbc"></i>${D('r')}${D('d')}</div><div class="gbab"><button class="gbbtn gb-b" onpointerdown="padB(event)" oncontextmenu="return false">B</button><button class="gbbtn gb-a" onpointerdown="padA(event)" oncontextmenu="return false">A</button></div><div class="gbss"><span class="gbsel" role="button" onclick="selMenu()"><i></i>SELECT</span><span><i></i>START</span></div></div>`}
 const padOk=()=>{const G=S.game;return !!G&&((G.g==='rkpick'&&G.who===S.me&&G.ph==='go')||(G.g==='lake'&&G.ph==='play')||G.g==='center'||(G.g==='town'&&(G.ph==='free'||G.ph==='go')))};
-function padSend(d){S.db.doc('stage/mv-'+S.me).set({d,s:S.game.sid,t:S.padT||0,b:S.padB||0}).catch(()=>{})}
+function padSend(d){mvSend({d,s:S.game.sid,t:S.padT||0,b:S.padB||0})}
 // B: where am I? my name lights up on the screen for a moment
 function padB(e){e&&e.preventDefault();if(!padOk()){const me=document.querySelector('.mmgym .mmme');if(me){me.classList.remove('blink');void me.offsetWidth;me.classList.add('blink')}return}S.padB=Date.now();try{navigator.vibrate?.(20)}catch(x){}const b=e?.currentTarget;if(b){b.classList.add('on');setTimeout(()=>b.classList.remove('on'),160)}padSend(S.padD||'')}
 document.addEventListener('selectstart',e=>{const t=e.target&&e.target.nodeType===3?e.target.parentElement:e.target;if(!(t&&t.closest&&t.closest('input,textarea,[contenteditable]')))e.preventDefault()});
@@ -8776,14 +8972,15 @@ document.addEventListener('pointerdown',e=>{const t=e.target;if(t&&t.closest&&t.
 function padDir(d,e){e&&e.preventDefault();if(!padOk())return;document.querySelectorAll('.gbd').forEach(b=>b.classList.toggle('on',b.dataset.d===d));try{navigator.vibrate?.(12)}catch(x){}S.padD=d;padSend(d)}
 function padStop(e){e&&e.preventDefault();if(!S.game||!['lake','center','town'].includes(S.game.g))return;document.querySelectorAll('.gbd').forEach(b=>b.classList.remove('on'));S.padD='';padSend('')}
 function padA(e){e&&e.preventDefault();if(!padOk())return;S.padT=Date.now();try{navigator.vibrate?.(30)}catch(x){}const b=e?.currentTarget;if(b){b.classList.add('on');setTimeout(()=>b.classList.remove('on'),160)}padSend(S.padD||'')}
-function lakeStop(e){e&&e.preventDefault();const G=S.game;if(G?.g!=='lake')return;document.querySelectorAll('.lkb').forEach(b=>b.classList.remove('on'));S.db.doc('stage/mv-'+S.me).set({d:'',s:G.sid}).catch(()=>{})}
-function lakeDir(d,e){e&&e.preventDefault();const G=S.game;if(G?.g!=='lake'||G.ph!=='play')return;document.querySelectorAll('.lkb').forEach(b=>b.classList.toggle('on',b.dataset.d===d));try{navigator.vibrate?.(12)}catch(x){}S.db.doc('stage/mv-'+S.me).set({d,s:G.sid}).catch(()=>{})}
+function lakeStop(e){e&&e.preventDefault();const G=S.game;if(G?.g!=='lake')return;document.querySelectorAll('.lkb').forEach(b=>b.classList.remove('on'));mvSend({d:'',s:G.sid})}
+function lakeDir(d,e){e&&e.preventDefault();const G=S.game;if(G?.g!=='lake'||G.ph!=='play')return;document.querySelectorAll('.lkb').forEach(b=>b.classList.toggle('on',b.dataset.d===d));try{navigator.vibrate?.(12)}catch(x){}mvSend({d,s:G.sid})}
 function lakeAv(n){const G=S.game;if(G?.g!=='lake'||!G.pick)return;if(Object.entries(S.gIn||{}).some(([id,x])=>id!==S.me&&x?.av===n)){toast(ll('מישהו כבר בחר בדמות הזו','Someone already took this one'));return}S.myG={...(S.myG||{}),av:n};try{navigator.vibrate?.(15)}catch(e){}render();S.db.doc('stage/g-'+S.me).set({av:n},{merge:true}).catch(()=>toast(ll('לא נשלח, נסו שוב','Not sent, try again')))}
 function lakeVote(v){const G=S.game;if(G?.g!=='lake'||G.ph!=='q')return;const k='lkv'+G.sid;if((S.myG||{})[k])return;S.myG={...(S.myG||{}),[k]:v};sfx('sfx-ball-toss');render();S.db.doc('stage/g-'+S.me).set({[k]:v},{merge:true}).catch(()=>toast(ll('לא נשלח, נסו שוב','Not sent, try again')))}
 function lakePhone(me,G){const head=`<p class="eyebrow">LAKE OF RAGE</p>`;if(G.ph==='done')return head+`<div class="card center"><p style="margin:0">${ll('מסתכלים על המסך.','Look at the screen.')}</p></div>`;
   if(G.ph==='q'){const k=(S.myG||{})['lkv'+G.sid];return head+`<h1 style="margin:0 0 10px;font-size:28px">${ll('כל הגיאראדוסים כחולים?','Are all Gyarados blue?')}</h1><div class="lkvotes"><button class="qt${k===1?' on':''}" onclick="lakeVote(1)" ${k?'disabled':''}>${ll('כן','Yes')}</button><button class="qt${k===2?' on':''}" onclick="lakeVote(2)" ${k?'disabled':''}>${ll('לא','No')}</button></div><p class="muted center"><span class="gend" data-end="${G.end}"></span></p>`}
   const B=(d,t)=>`<button class="lkb lk-${d}" data-d="${d}" onpointerdown="lakeDir('${d}',event)" onpointerup="lakeStop(event)" onpointercancel="lakeStop(event)" onpointerleave="lakeStop(event)" oncontextmenu="return false">${t}</button>`;
   const my=(S.myG||{}).av,tk=new Set(Object.entries(S.gIn||{}).filter(([id,x])=>id!==S.me&&x?.av!=null).map(([,x])=>x.av)),pick=G.pick&&!pChr(person(S.me))?`<p style="margin:0 0 6px;font-weight:700">${my!=null?ll('הדמות שלך. אפשר להחליף:','Your character. You can still change it:'):ll('בחרו דמות:','Pick your character:')}</p><div class="lkav">${Array.from({length:LK_MINI},(_,i)=>`<button class="${my===i?'on':''}${tk.has(i)?' tk':''}" onclick="lakeAv(${i})"><img src="img/mini/${i}.png" alt=""></button>`).join('')}</div>`:'';
+  if(mirOk()&&!pick)return mirView(me,ll('תפסו את הגיאראדוס! מתקרבים, מסתובבים אליו ולוחצים A','Catch the Gyarados! Get close, face it, press A'))+gbPad();
   return head+pick+`<h1 style="margin:${G.pick?14:0}px 0 6px;font-size:26px">${ll('תפסו את הגיאראדוס!','Catch the Gyarados!')}</h1><p class="muted" style="margin:0 0 14px">${ll('מחזיקים חץ כדי ללכת. מתקרבים עד שתי משבצות, מסתובבים אליו, ולוחצים A כדי לזרוק פוקה בול.','Hold an arrow to walk. Get within two tiles, face it, and press A to throw a Poké Ball.')}</p>${gbPad()}`}
 
 // ---------- why so many Gyarados? the audience offers theories, the clues come in, and only then Team Rocket ----------
@@ -9322,7 +9519,9 @@ function gamePub(){if(!S.db)return;cpCastPub();const it=cur();let d={g:null};
 function gameIn(){if(!isScreen())return;pqIn();if(cur()?.id==='rk-4')rkDuIn();if(cur()?.id==='ap-8')apIn();if(cur()?.kind==='buzz')bzPaint();if(cur()?.kind==='kq')kqIn();if(cur()?.id==='x-guess')cgScreen();if(S.mem&&cur()?.id===S.mem.key)memIn();if(cur()?.id==='d-battle'&&S.btg){btgPaint();btgAllIn()}if(cur()?.kind==='lake')lakeIn();if(whyCur())whyPaint();if(cur()?.kind==='pika')pikaIn();if(cur()?.kind==='hof'&&HOF_STEPS[HOF]==='ball'){const sj=roster().find(p=>p.role==='self');if(sj&&S.ballAt&&S.gIn?.[sj.id]?.ball===S.ballAt)openBall()}if(cur()?.kind==='cmt')cmtIn();if(cur()?.id==='c-thinkers'&&S.cmt?.gm)glIn()}
 
 // ----- phone side -----
-function gameView(me){const G=S.game;if(G.g==='urge')return urgePhone(me);if(G.g==='apcut')return apPhone(me,G);if(G.g==='rkpick')return rkPickPhone(me,G);if(G.g==='rkbet')return rkBetPhone(me,G);if(G.g==='rkduel')return rkDuPhone(me,G);if(G.g==='moonw')return moonPhone(me,G);if(G.g==='town')return townPhone(me,G);if(G.g==='buzz')return buzzPhone(me,G);if(G.g==='kq')return kqPhone(me,G);if(G.g==='center')return centerPhone(me,G);if(G.g==='pq')return pqPhone(me,G);if(G.g==='scn')return scnPhone(me,G);if(G.g==='cg')return cgPhone(me);if(G.g==='mem')return memPhone(me,G);if(G.g==='bt')return btPhone(me,G);if(G.g==='lake')return lakePhone(me,G);if(G.g==='why')return whyPhone(me,G);if(G.g==='pika')return pikaPhone(me,G);if(G.g==='cmt')return cmtPhone(me,G);if(G.g==='ball')return ballPhone(me,G);return ''}
+function gameView(me){const h=gameView0(me),g=S.game?.g;if(g!=='town'&&g!=='center'&&h&&mirOk()&&!/<(input|textarea)/.test(h)&&!h.includes('id="mir"')&&MIR_WAIT().some(t=>h.includes(t)))return mirMini()+h;return h}
+const MIR_WAIT=()=>[ll('על המסך','on the screen'),ll('על המסך','On screen'),ll('על המסך','Watch the screen'),ll('על המסך','Look at the screen'),ll('מחכים','Waiting'),ll('מחכים','waiting')];
+function gameView0(me){const G=S.game;if(G.g==='urge')return urgePhone(me);if(G.g==='apcut')return apPhone(me,G);if(G.g==='rkpick')return rkPickPhone(me,G);if(G.g==='rkbet')return rkBetPhone(me,G);if(G.g==='rkduel')return rkDuPhone(me,G);if(G.g==='moonw')return moonPhone(me,G);if(G.g==='town')return townPhone(me,G);if(G.g==='buzz')return buzzPhone(me,G);if(G.g==='kq')return kqPhone(me,G);if(G.g==='center')return centerPhone(me,G);if(G.g==='pq')return pqPhone(me,G);if(G.g==='scn')return scnPhone(me,G);if(G.g==='cg')return cgPhone(me);if(G.g==='mem')return memPhone(me,G);if(G.g==='bt')return btPhone(me,G);if(G.g==='lake')return lakePhone(me,G);if(G.g==='why')return whyPhone(me,G);if(G.g==='pika')return pikaPhone(me,G);if(G.g==='cmt')return cmtPhone(me,G);if(G.g==='ball')return ballPhone(me,G);return ''}
 function memPhone(me,G){const set=MEM[G.key];if(!set)return '';const my=G.scores?.[me.id]||0,mine=G.cur===me.id,cp=person(G.cur);
   const picks=(S.mpick&&S.mpick.tid===G.tid)?S.mpick.picks:[];
   const head=`<p class="eyebrow">${set.eb}</p><div class="row" style="justify-content:space-between;align-items:center"><h1 style="margin:0;font-size:26px">${ll('משחק זיכרון','Memory')}</h1><b class="qsc">${set.n===2?my/2:my} ${set.n===2?ll('זוגות','pairs'):ll('שלישיות','sets')}</b></div>`;
@@ -9391,6 +9590,25 @@ function castLoad(){if(CAST)return Promise.resolve(CAST);return CAST_P||(CAST_P=
 const CAST_FR={bug:'bug-hiccup',dark:'dark-catwoman',dragon:'dragon-simba',electric:'electric-genie',fairy:'fairy-leia',fighting:'fighting-mulan',fire:'fire-freddie',flying:'flying-moana',ghost:'ghost-snape',
  grass:'grass-hagrid',ground:'ground-gimli',ice:'ice-elsa',normal:'normal-samwise',poison:'poison-house',psychic:'psychic-luna',rock:'rock-carl',steel:'steel-monica',water:'water-obiwan'};
 const castRow=(id,dim)=>CAST?.rows.find(r=>r[0]===id&&r[1]===dim);
+// round 163: A CHARACTER IN SEVERAL WORLDS (Hades: Disney villains + mythology). chars[id].w = home world, .ws = the others it may be cast in.
+// In an evening each character sits once, in ONE world (each world still gives at most 6). The world it sits in is worked out from the seats
+// (castSWOf: a small min-cost flow, home world first, at most 6 per world), so it holds after the solver, frCast's pins and the Lab's hand moves.
+// The card takes that world's colours and the album counts it there (castWOf).
+const castWs=id=>{const c=CAST?.chars[id];return c?[c.w,...(c.ws||[])]:[]};
+const castInW=(id,W)=>castWs(id).some(w=>W.includes(w));
+function castSWOf(seats,worlds){if(!seats||!CAST)return {};const W=castW(worlds),key=JSON.stringify([seats,W]);if(S.swK===key)return S.swV;
+  const C=CAST.chars,ev=(seats.none||[])[0],ids=[...new Set(Object.entries(seats).filter(([d])=>d!=='none').flatMap(([,L])=>L||[]))].filter(i=>i&&C[i]);
+  const id=new Map(),nm=[],G=[],nd=k=>{if(!id.has(k)){id.set(k,G.length);nm.push(k);G.push([])}return id.get(k)},add=(u,v,c,w)=>{const a=nd(u),b=nd(v);G[a].push([b,c,w,G[b].length]);G[b].push([a,0,-w,G[a].length-1])};
+  ids.forEach(i=>{add('s','c'+i,1,0);castWs(i).filter(w=>W.includes(w)).forEach(w=>add('c'+i,'w'+w,1,w===C[i].w?0:1))});W.forEach(w=>add('w'+w,'t',ALB_PER,0));
+  const s=nd('s'),t=nd('t'),N=G.length;for(;;){const dist=new Array(N).fill(Infinity),pv=new Array(N).fill(null),inq=new Array(N).fill(false),q=[s];dist[s]=0;
+    while(q.length){const u=q.shift();inq[u]=false;G[u].forEach((e,k)=>{if(e[1]>0&&dist[u]+e[2]<dist[e[0]]){dist[e[0]]=dist[u]+e[2];pv[e[0]]=[u,k];if(!inq[e[0]]){inq[e[0]]=true;q.push(e[0])}}})}
+    if(dist[t]===Infinity)break;let v=t;while(v!==s){const [u,k]=pv[v];G[u][k][1]--;G[v][G[u][k][3]][1]++;v=u}}
+  const out={};ids.forEach(i=>{const e=G[id.get('c'+i)].find(e=>e[1]===0&&e[2]>=0&&nm[e[0]][0]==='w');out[i]=e?nm[e[0]].slice(1):castWs(i).find(w=>W.includes(w))||C[i].w});
+  if(ev&&C[ev])out[ev]=castWs(ev).find(w=>W.includes(w))||C[ev].w;
+  S.swK=key;S.swV=out;return out}
+// the world a card is drawn in tonight: the seat's world for a seated character (its before/after cards too), else its home
+function castWOf(id){if(!CAST||!id)return null;const b=String(id).replace(/-[ab]$/,''),c=CAST.chars[b];if(!c)return null;const s=castSeats();
+  return (s&&castSWOf(s,S.assets?.cast?.worlds)[b])||c.w}
 function castSeats(){if(!CAST||ROOM.legacy)return null;const c=S.assets?.cast;return frCast(c?.seats||CAST.def,c?.worlds)}
 // round 142: FRIENDS IS IN EVERY EVENING (Eyal: its six show the types, the stats and the evolution ways), so it can't be left out
 // anywhere: the Lab keeps it on, castSolveAlbum adds it, and every room (also one cast earlier) gets the six on fixed seats.
@@ -9408,16 +9626,16 @@ function frCast(seats,worlds){if(!seats)return seats;const W=castW(worlds);
   if(pins.every(([d,id,drop])=>(seats[d]||[]).includes(id)&&!(drop&&(seats[d]||[]).includes(drop))))return seats;
   const key=JSON.stringify([seats,W]);if(S.frCastK===key)return S.frCastV;const out={};Object.entries(seats).forEach(([k,v])=>out[k]=(v||[]).slice());
   // the one who makes room for a pin (Strange) leaves even when the solver already seated the pin elsewhere in the type: the best free fit takes his place
-  const freeFit=(d,w)=>{const used=new Set(Object.values(out).flat());return CAST.rows.filter(r=>r[1]===d&&!used.has(r[0])&&(!w||W.includes(CAST.chars[r[0]]?.w))).sort((x,y)=>y[3]-x[3]||(x[2]==='P'?-1:1))[0]?.[0]};
+  const freeFit=(d,w)=>{const used=new Set(Object.values(out).flat());return CAST.rows.filter(r=>r[1]===d&&!used.has(r[0])&&(!w||castInW(r[0],W))).sort((x,y)=>y[3]-x[3]||(x[2]==='P'?-1:1))[0]?.[0]};
   pins.forEach(([dim,id,drop])=>{const L=out[dim]||(out[dim]=[]);if(L.includes(id)){const j=drop?L.indexOf(drop):-1;if(j>=0){const r=freeFit(dim,1)||freeFit(dim);if(r)L[j]=r}return}const n=CAST.dims[dim][3],d=Object.keys(out).find(k=>k!==dim&&out[k].includes(id));
     // who leaves the seat: an empty place first, then the named one (Strange), then the weakest who isn't pinned
     let old=null,slot=L.findIndex(x=>!x);if(slot<0&&L.length<n)slot=L.length;
     if(slot<0){old=drop&&L.includes(drop)?drop:L.filter(x=>!castPinned(dim,x)).sort((x,y)=>(castRow(x,dim)?.[3]||0)-(castRow(y,dim)?.[3]||0))[0];slot=L.indexOf(old)}
     if(slot<0)return;L[slot]=id;
-    if(!d)return;const used=new Set(Object.values(out).flat()),cnt={};Object.entries(out).forEach(([k,v])=>k!=='none'&&v.forEach(x=>{const w=CAST.chars[x]?.w;if(w)cnt[w]=(cnt[w]||0)+1}));
+    if(!d)return;const used=new Set(Object.values(out).flat()),cnt={};Object.entries(out).forEach(([k,v])=>k!=='none'&&v.forEach(x=>{const w=castWs(x).find(y=>W.includes(y))||CAST.chars[x]?.w;if(w)cnt[w]=(cnt[w]||0)+1}));
     let rep=old&&castRow(old,d)&&!used.has(old)?old:null;
     // the best free character for the seat: the room's worlds first (a world under 6 first), else any world (Move Mastery has only two)
-    const pick=all=>CAST.rows.filter(r=>r[1]===d&&!used.has(r[0])&&(all||W.includes(CAST.chars[r[0]]?.w))).sort((x,y)=>((cnt[CAST.chars[x[0]].w]||0)>=6)-((cnt[CAST.chars[y[0]].w]||0)>=6)||y[3]-x[3]||(x[2]==='P'?-1:1))[0]?.[0];
+    const full=id=>castWs(id).filter(w=>W.includes(w)).every(w=>(cnt[w]||0)>=6),pick=all=>CAST.rows.filter(r=>r[1]===d&&!used.has(r[0])&&(all||castInW(r[0],W))).sort((x,y)=>full(x[0])-full(y[0])||y[3]-x[3]||(x[2]==='P'?-1:1))[0]?.[0];
     if(!rep)rep=pick(false)||pick(true)||null;
     const i=out[d].indexOf(id);if(rep)out[d][i]=rep;else out[d].splice(i,1)});
   S.frCastK=key;S.frCastV=out;return out}
@@ -9436,7 +9654,7 @@ function pkVars(w){const p=CARDS.worlds[w],f=p.f.map(c=>pkMix(c,[255,255,255],PK
 function pkIcon(w,cls){return `<i class="pkcat ${cls||''}"><svg viewBox="0 0 24 24" aria-hidden="true">${CARDS.worlds[w].svg}</svg></i>`}
 // round 118b (Eyal: style B): the card's big circle shows the world's own drawing (img/wi-<world>.webp, app/wicon_build.py); the small energy dots keep the plain symbol
 function pkIconArt(w){return `<i class="pkcat pkart"><img src="img/wi-${w}.webp" alt=""></i>`}
-function pkCard(id){const c=CARDS.chars[id],w=c.w,p=CARDS.worlds[w],an=c.atk,fs=an.length>16?1.3:an.length>13?1.5:1.75;
+function pkCard(id){const c=CARDS.chars[id],w0=castWOf(id),w=w0&&CARDS.worlds[w0]?w0:c.w,p=CARDS.worlds[w],an=c.atk,fs=an.length>16?1.3:an.length>13?1.5:1.75;
   const nm=c.evo||c.basic||c.holo?`<div class="pknm"><div class="pkname">${esc(c.en)}</div><div class="pkstg">${c.evo?`<b>STAGE 1</b><i>Evolves from ${esc(c.evo)}</i>`:c.holo?`<b>✦ HOLO</b><i>${esc(p.en)}</i>`:'<b>BASIC</b>'}</div></div>`:`<div class="pkname"${c.en.length>15?` style="font-size:${c.en.length>17?1.65:1.8}em"`:''}>${esc(c.en)}</div>`;
   return `<div class="pkc${c.evo||c.basic||c.holo?' evo':''}${c.holo?' holo':''}" style="${pkVars(w)}" dir="ltr">${c.pre?`<div class="pkpre"><img src="img/card/${c.pre}.webp" alt=""></div>`:''}<div class="pkface">
    <div class="pktop">${nm}<div class="pkhp"><small>HP</small><b>${c.hp}</b></div>${pkIconArt(w)}</div>
@@ -9487,14 +9705,15 @@ function pqPairHTML(it,rev){S.pqSide=S.pqSide||{};if(S.pqSide[it.k]==null)S.pqSi
 function pqImgHTML(it,rev){if(it.cid&&CAST&&pkOK(it.cid))return pkFlip(it.cid,{w:330,d:(S.pq?.flipAt||0)-Date.now(),attrs:'class="pqimg"'});return it.cid&&CAST?castCard(it.cid,'n-pq-'+(PQ_ORIG['pq-stats']?.[0]?.img||'mandela'),'width:400px;height:400px','class="pqimg"'):`<img src="img/${rev?'c':'n'}-pq-${it.img}.webp" alt="" class="pqimg">`}
 // the automatic casting (same as app/cast_solve.py): min-cost flow. Every seat filled if at all possible, then the highest scores,
 // primary before secondary on a tie, 5 and under only as a last resort, each character once, at most 2 per animated-sitcom show.
-function castSolve(worlds,o){o=o||{};const W=new Set(worlds),C=CAST.chars,sk=new Set(o.skip||[]),rows=CAST.rows.filter(r=>W.has(C[r[0]]?.w)&&!sk.has(r[0])&&!(o.no||[]).includes(r[1]));
+function castSolve(worlds,o){o=o||{};const W=new Set(worlds),C=CAST.chars,sk=new Set(o.skip||[]),rows=CAST.rows.filter(r=>castWs(r[0]).some(w=>W.has(w))&&!sk.has(r[0])&&!(o.no||[]).includes(r[1]));
   const id=new Map(),G=[],nd=k=>{if(!id.has(k)){id.set(k,G.length);G.push([])}return id.get(k)};
   const add=(u,v,c,w)=>{const a=nd(u),b=nd(v);G[a].push([b,c,w,G[b].length]);G[b].push([a,0,-w,G[a].length-1])};
   const wt=(s,p)=>(s>5?s*10:s)*10+(p==='P'?5:0),shows={};
   const evB=(id,d)=>o.cap&&CAST.dims[d]?.[0]==='evo'&&C[id].ev?ALB_EVB:0; // album casting: an evolution seat prefers a character with before/after pictures
   rows.forEach(r=>{add('c'+r[0],'d'+r[1],1,-(100000+wt(r[3],r[2])+evB(r[0],r[1])))});
-  const src=c=>o.cap?'w'+C[c].w:'s';if(o.cap)[...new Set(rows.map(r=>C[r[0]].w))].forEach(w=>add('s','w'+w,o.cap,0));
-  [...new Set(rows.map(r=>r[0]))].forEach(c=>{const s=C[c].s;if(s){const k='g'+C[c].w+s;if(!shows[k]){shows[k]=1;add(src(c),k,2,0)}add(k,'c'+c,1,0)}else add(src(c),'c'+c,1,0)});
+  // round 163: a character reaches its seat through any of its worlds in the evening (home first on a tie), and still sits only once (ci -> c)
+  const cws=c=>castWs(c).filter(w=>W.has(w)),src=w=>o.cap?'w'+w:'s';if(o.cap)[...new Set(rows.flatMap(r=>cws(r[0])))].forEach(w=>add('s','w'+w,o.cap,0));
+  [...new Set(rows.map(r=>r[0]))].forEach(c=>{add('ci'+c,'c'+c,1,0);const s=C[c].s;cws(c).forEach(w=>{const away=w===C[c].w?0:1;if(s){const k='g'+w+s;if(!shows[k]){shows[k]=1;add(src(w),k,2,0)}add(k,'ci'+c,1,away)}else add(src(w),'ci'+c,1,away)})});
   Object.entries(CAST.dims).forEach(([d,v])=>{if(!(o.no||[]).includes(d))add('d'+d,'t',v[3],0)});
   const s=nd('s'),t=nd('t'),N=G.length;let cost=0;
   for(;;){const dist=new Array(N).fill(Infinity),pv=new Array(N).fill(null),inq=new Array(N).fill(false),q=[s];dist[s]=0;
@@ -9508,7 +9727,7 @@ function castSolve(worlds,o){o=o||{};const W=new Set(worlds),C=CAST.chars,sk=new
 // worlds with fewer get the rest as cards picked up on the walks (albWalkIds). Everstone (none) is outside the worlds and the album:
 // its character is picked first (best score) and doesn't count for the world cap or the show rule.
 const ALB_PER=6,ALB_EVB=300;
-function castSolveAlbum(worlds){const C=CAST.chars,W=castW(worlds),ev=CAST.rows.filter(r=>r[1]==='none'&&W.includes(C[r[0]]?.w)).sort((a,b)=>b[3]-a[3]||(a[2]==='P'?-1:1));
+function castSolveAlbum(worlds){const C=CAST.chars,W=castW(worlds),ev=CAST.rows.filter(r=>r[1]==='none'&&castInW(r[0],W)).sort((a,b)=>b[3]-a[3]||(a[2]==='P'?-1:1));
   const none=ev[0]?.[0]||null,seats=castSolve(W,{cap:ALB_PER,skip:none?[none]:[],no:['none']});seats.none=none?[none]:[];return JSON.parse(JSON.stringify(frCast(seats,W)))}
 // ===== round 91: THE CARD ALBUM (new rooms with a cast; ERI1 has none). Spec: handoff/PSP-album-spec.md =====
 // Every friend and the subject (not the host) collects, for a RIGHT guess only: types = all three of the type's cards (however many
@@ -9523,7 +9742,7 @@ function albStatIds(k){const s=castSeats()||{};return [s[k+'+']?.[0],s[k+'-']?.[
 function albEvoId(k){const id=castSeats()?.[k]?.[0];if(!id||!CAST.chars[id])return null;const ev=CAST.chars[id].ev,c=ev&&pkOK(ev[1])?ev[1]:id;return pkOK(c)?c:null}
 function albModel(){if(!albOn())return null;const key=JSON.stringify(castSeats());if(S.albM?.key===key)return S.albM;
   const ids=[...new Set([...Object.keys(CAST_FR).flatMap(albTypeIds),...ALB_ST.flatMap(albStatIds),...ALB_EV.map(albEvoId).filter(Boolean)])],W={};
-  ids.forEach(id=>{const w=CARDS.chars[id].w;(W[w]=W[w]||[]).push(id)});
+  ids.forEach(id=>{const w=castWOf(id)||CARDS.chars[id].w;(W[w]=W[w]||[]).push(id)});
   // round 92: Everstone is out of the album (Eyal); a world with fewer than 6 cards in the games is topped up by cards lying on the walks
   const seats=castSeats()||{},used=new Set(),pref=i=>{const k=ALB_WALK_PREF.indexOf(i);return k<0?99:k},order=Object.keys(CAST.chars);
   Object.values(seats).flat().forEach(i=>{if(!i)return;used.add(i);(CAST.chars[i]?.ev||[]).forEach(e=>used.add(e))});
@@ -11014,6 +11233,7 @@ function renderPanel(){
   ${ROOM.code?`<div class="card" style="margin:0 0 8px;display:flex;gap:12px;align-items:center;padding:10px">${ctlQR()?`<img src="${ctlQR()}" alt="" style="width:96px;height:96px;border-radius:8px;background:#fff">`:''}<div><b>${ll('📱 השלט בטלפון','📱 The remote on your phone')}</b><p class="muted" style="margin:4px 0;font-size:13px">${ll('סורקים וממשיכים משם: הכול שיש כאן נמצא גם שם.','Scan it and carry on from there: everything here is there too.')}</p><p class="mono" style="font-size:11px;direction:ltr;word-break:break-all;margin:0">${roomLink(ROOM.code,'ctl')}</p></div></div>`:''}
   <div class="rcquick"><button data-act="ctlprev">${EN?'◀':'▶'}<span>${ll('חזרה','Back')}</span></button><button data-act="ctlnext">${EN?'▶':'◀'}<span>${ll('הבא','Next')}</span></button><button data-act="ctlnextslide">⏩<span>${ll('לשקף הבא','Next slide')}</span></button><button data-act="ctlpopx">✕<span>${ll('סגירת חלון','Close popup')}</span></button><button data-act="ctlqr">📷<span>${ll('קוד כניסה','Join code')}</span></button><button data-act="ctlnr">🎙️<span>${ll('קריין (M)','Narrator (M)')}</span></button></div>
   <div class="admcard">
+  <p style="margin:4px 0 8px">${meterHTML()}</p>
   ${admSec('p-plan',ll('🗺️ תוכנית הערב','🗺️ Tonight’s plan'),planSum(),planHTML(),true)}
   ${admSec('p-round',ll('📝 סבבים והתקדמות','📝 Rounds and progress'),roundSum(),rounds)}
   ${admSec('p-rd',ll('🎭 מי מקריא','🎭 Who reads'),rdSum(),rdHostHTML())}
@@ -11081,6 +11301,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 163';document.body.appendChild(t)}
 boot();
 </script>
