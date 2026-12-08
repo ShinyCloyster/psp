@@ -2809,7 +2809,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796761630';
+const BUILDV='1796766160';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -3048,9 +3048,10 @@ function castLabHTML(L){
   // round 94: THE BANK. Every world with all of its characters (not only who got a seat): how many there are, which dimensions they can take
   // and how strongly, so Eyal sees where a world is thin (fewer than 6 = it needs walk cards to fill the album) and which seats lack candidates.
   const seatedNow=new Set(Object.values(C.seats||{}).flat().filter(Boolean)),rowsOf=id=>CAST.rows.filter(r=>r[0]===id).sort((a,b)=>b[3]-a[3]);
-  const byW={};Object.entries(CAST.chars).forEach(([id,c])=>{(byW[c.w]=byW[c.w]||[]).push(id)});
+  const byW={};Object.entries(CAST.chars).forEach(([id,c])=>castWs(id).forEach(w=>(byW[w]=byW[w]||[]).push(id)));   // round 163: guests too (🔀)
+  const swNow=C.seats?castSWOf(C.seats,C.worlds):{},wOf=id=>swNow[id]||ch(id).w;
   const wRow=([k,he])=>{const ids=(byW[k]||[]).sort((a,b)=>(rowsOf(b)[0]?.[3]||0)-(rowsOf(a)[0]?.[3]||0)),n=ids.length,tag=n<6?`<em class="bkbad">חסרות ${6-n} עד 6</em>`:n<8?`<em class="bkmid">${n}</em>`:`<em class="bkok">${n}</em>`;
-    return `<details class="bkw"><summary><b>${esc(he)}</b> ${tag}<small>${n} דמויות${C.seats?` · ${ids.filter(i=>seatedNow.has(i)).length} בליהוק`:''}</small></summary><div class="bkch">${ids.map(id=>`<div class="${seatedNow.has(id)?'in':''}"><img src="img/ch/${id}.webp" alt=""><b>${esc(ch(id).n[0])}${seatedNow.has(id)?' ✓':''}</b><span>${rowsOf(id).map(r=>`${esc(castDimHe(r[1]))} ${r[3]}${r[2]==='S'?'*':''}`).join(' · ')||'—'}</span></div>`).join('')}</div></details>`};
+    return `<details class="bkw"><summary><b>${esc(he)}</b> ${tag}<small>${n} דמויות${C.seats?` · ${ids.filter(i=>seatedNow.has(i)).length} בליהוק`:''}</small></summary><div class="bkch">${ids.map(id=>`<div class="${seatedNow.has(id)?'in':''}"><img src="img/ch/${id}.webp" alt=""><b>${esc(ch(id).n[0])}${ch(id).w!==k?` <small title="עולם הבית: ${esc(wName(ch(id).w))}">🔀</small>`:ch(id).ws?` <small title="גם ב: ${esc(ch(id).ws.map(wName).join(', '))}">＋${ch(id).ws.length}</small>`:''}${seatedNow.has(id)?(wOf(id)===k?' ✓':' ·'):''}</b><span>${rowsOf(id).map(r=>`${esc(castDimHe(r[1]))} ${r[3]}${r[2]==='S'?'*':''}`).join(' · ')||'—'}</span></div>`).join('')}</div></details>`};
   const dRow=([d,v])=>{const rs=CAST.rows.filter(r=>r[1]===d),st=rs.filter(r=>r[3]>=8).length,need=v[3]+1;return `<div class="${st<need?'thin':''}"><b>${esc(castDimHe(d))}</b><span>${st} חזקים (8+) מתוך ${rs.length} · ${v[3]} מושבים</span></div>`};
   const bank=`<div class="card"><h3 style="margin:0 0 4px">📚 הבנק: כל העולמות וכל הדמויות</h3><p class="muted" style="margin:0 0 8px;font-size:13px">${Object.keys(CAST.chars).length} דמויות ב־${CAST.worlds.length} עולמות. בערב עולם נותן עד 6 דמויות למשחקים, ולאלבום צריך 6 בכל עולם. לחיצה על עולם פותחת את הדמויות שלו (* = מימד משני, ✓ = בליהוק הנוכחי).</p>
     <div class="bkws">${CAST.worlds.map(wRow).join('')}</div>
@@ -3061,17 +3062,17 @@ function castLabHTML(L){
   const rep=`<div class="cstrep ${empties.length?'bad':'ok'}"><b>${empties.length?`⚠️ ${got} מתוך ${need} מושבים מלאים`:`✅ כל ${need} המושבים מלאים, בלי כפילויות`}</b>
    ${empties.length?`<br>חסר: ${empties.map(esc).join(' · ')}<br><small>כדאי להוסיף עולם, או לשבץ ידנית דמות עם מימד נוסף.</small>`:''}${low.length?`<br><span class="cstlow">גיבוי אחרון (ציון 5 ומטה): ${low.map(esc).join(' · ')}</span>`:''}</div>`;
   const seat=(d,i)=>{const id=(S2[d]||[])[i],on=C.sel===d+'|'+i;if(!id)return `<button class="cseat empty ${on?'on':''}" data-cs="${d}|${i}">ריק<small>לחיצה לבחירה</small></button>`;
-    const r=castRow(id,d)||[];return `<button class="cseat ${on?'on':''}" data-cs="${d}|${i}"><img src="img/ch/${id}.webp" alt=""><b>${castPinned(d,id)?'📌 ':''}${esc(ch(id).n[0])}</b><small>${esc(wName(ch(id).w))}</small><em class="${r[3]<=5?'low':''}">${r[3]}${r[2]==='S'?' · נוסף':''}</em></button>`};
+    const r=castRow(id,d)||[];return `<button class="cseat ${on?'on':''}" data-cs="${d}|${i}"><img src="img/ch/${id}.webp" alt=""><b>${castPinned(d,id)?'📌 ':''}${esc(ch(id).n[0])}</b><small>${esc(wName(wOf(id)))}${ch(id).ws?' 🔀':''}</small><em class="${r[3]<=5?'low':''}">${r[3]}${r[2]==='S'?' · נוסף':''}</em></button>`};
   const cands=d=>{if(!C.sel||C.sel.split('|')[0]!==d)return '';const [dd,ii]=C.sel.split('|'),cur=(S2[dd]||[])[+ii],W=new Set(C.worlds);
     const where=id=>Object.entries(S2).find(([x,L2])=>(L2||[]).includes(id));
-    const rs=CAST.rows.filter(r=>r[1]===d&&W.has(ch(r[0]).w)).sort((a,b)=>b[3]-a[3]||(a[2]==='P'?-1:1));
+    const rs=CAST.rows.filter(r=>r[1]===d&&castWs(r[0]).some(w=>W.has(w))).sort((a,b)=>b[3]-a[3]||(a[2]==='P'?-1:1));
     return `<div class="cstc"><small class="muted">מי יכול לשבת ב${esc(castDimHe(d))}? (מהעולמות שנבחרו)</small>${rs.map(r=>{const w=where(r[0]);
-      return `<button class="${r[0]===cur?'here':''}" data-cc="${r[0]}"><img src="img/ch/${r[0]}.webp" alt=""><span>${esc(ch(r[0]).n[0])} · ${r[3]}${r[2]==='S'?' · נוסף':''}<small>${esc(wName(ch(r[0]).w))}${w?` · ${w[0]===d?'יושב כאן':'יושב ב'+esc(castDimHe(w[0]))+', יעבור לכאן'}`:' · פנוי'}</small></span></button>`}).join('')||'<p class="muted">אין אף אחד בעולמות שנבחרו.</p>'}
+      return `<button class="${r[0]===cur?'here':''}" data-cc="${r[0]}"><img src="img/ch/${r[0]}.webp" alt=""><span>${esc(ch(r[0]).n[0])} · ${r[3]}${r[2]==='S'?' · נוסף':''}<small>${esc(castWs(r[0]).filter(x=>W.has(x)).map(wName).join(' / '))}${w?` · ${w[0]===d?'יושב כאן':'יושב ב'+esc(castDimHe(w[0]))+', יעבור לכאן'}`:' · פנוי'}</small></span></button>`}).join('')||'<p class="muted">אין אף אחד בעולמות שנבחרו.</p>'}
       ${cur?`<button class="cx" data-cx="1">רוקן את המושב</button>`:''}</div>`};
   const types=all.filter(([d,v])=>v[0]==='type').map(([d])=>`<div class="cstrow"><div class="csth"><img src="img/ic-${d}.webp" alt="">${esc(castDimHe(d))} <small>${esc(CAST.dims[d][1])}</small></div><div class="csts">${[0,1,2].map(i=>seat(d,i)).join('')}</div>${cands(d)}</div>`).join('');
   const stats=['hp','atk','def','spa','spd','spe'].map(k=>`<div class="cstrow"><div class="csth">${esc(CAST.dims[k+'+'][1].replace('High ',''))} <small>גבוה · נמוך</small></div><div class="csts two">${seat(k+'+',0)}${seat(k+'-',0)}</div>${cands(k+'+')}${cands(k+'-')}</div>`).join('');
   const evo=all.filter(([d,v])=>v[0]==='evo').map(([d])=>`<div class="cstrow"><div class="csth">${esc(castDimHe(d))} <small>${esc(CAST.dims[d][1])}</small></div><div class="csts">${seat(d,0)}</div>${cands(d)}</div>`).join('');
-  const inW={};Object.entries(S2).forEach(([d,L2])=>(L2||[]).forEach(id=>{if(id)(inW[ch(id).w]=inW[ch(id).w]||[]).push(ch(id).n[0])}));
+  const inW={};Object.entries(S2).forEach(([d,L2])=>d!=='none'&&(L2||[]).forEach(id=>{if(id)(inW[wOf(id)]=inW[wOf(id)]||[]).push(ch(id).n[0]+(ch(id).w!==wOf(id)?' 🔀':''))}));
   const wl=`<div class="card"><h3 style="margin:0 0 8px">מי נכנס מכל עולם</h3><div class="cstwl">${C.worlds.map(k=>`<div><b>${esc(wName(k))}</b> (${(inW[k]||[]).length}): ${(inW[k]||[]).map(esc).join(', ')||'—'}</div>`).join('')}</div></div>`;
   return `<div class="cst">${head}${chrLabHTML(C)}${rdLabHTML(C)}${bank}${rep}<div class="card"><h3 style="margin:0">סוגים · 54</h3>${types}</div><div class="card"><h3 style="margin:0">סטטים · 12</h3>${stats}</div><div class="card"><h3 style="margin:0">התפתחות · 7</h3>${evo}</div>${wl}</div>`}
 async function castSave(){const C=S.cs;if(!C.room||!C.seats)return;C.saved=false;try{await S.db.raw.doc('setup/'+C.room+'~asset-cast').set({worlds:C.worlds,seats:C.seats,at:Date.now()});C.saved=true}catch(e){console.error(e);toast('לא נשמר')}if(S.labTab==='cast')roomsView()}
@@ -8828,7 +8829,7 @@ function kqGames(){const legs=Object.values(TW_LEGS).flat().filter(l=>l.balls).l
     ['types1',['הסוגים א׳','Types I'],(18-tb)*3],['types2',['הסוגים ב׳','Types II'],tb*3],['stats',['ששת הסטטים','The six stats'],pqn('pq-stats')*3],['evo',['דרכי ההתפתחות','Ways of evolving'],pqn('pq-evo')*3],['walk',['המירוץ לג׳ים','The gym race'],legs*3,1]]}
 const KQ_T=()=>S.fastOn?8:20,KQ_PT=()=>S.fastOn?6:15;
 const kqPl=()=>gamePlayers().filter(p=>!isPresenter(p));
-function kqWorlds(){const s=castSeats();if(!s||!CAST)return [];const W=new Set();Object.values(s).forEach(L=>(L||[]).forEach(id=>{const w=id&&CAST.chars[id]?.w;if(w)W.add(w)}));return CAST.worlds.map(w=>w[0]).filter(w=>W.has(w))}
+function kqWorlds(){const s=castSeats();if(!s||!CAST)return [];const W=new Set(),sw=castSWOf(s,S.assets?.cast?.worlds);Object.entries(s).forEach(([d,L])=>d!=='none'&&(L||[]).forEach(id=>{const w=id&&sw[id];if(w)W.add(w)}));return CAST.worlds.map(w=>w[0]).filter(w=>W.has(w))}
 const kqWName=w=>LL((CAST?.worlds.find(x=>x[0]===w)||[w,w,w]).slice(1));
 // who owns a world tonight ('' = Eyal reads it)
 function wOwn(w){const O=S.wown;if(!O||(O.eve&&S.state?.eve&&O.eve!==S.state.eve))return '';const p=O.own?.[w];return p&&person(p)?p:''}
@@ -8929,7 +8930,7 @@ function kqPickMe(i,w){if(S.game?.g!=='kq'||S.game.ph!=='draft'||S.game.dr?.cur!
 // strip (not the whole phone: they are guessing at the same time), "next" a card before, and the list in 🎭 My script (without the answer). ----------
 const CRD_GAME={types:['משחק הסוגים','The types game'],stats:['משחק הסטטים','The stats game'],evo:['משחק ההתפתחות','The evolution game']};
 function crdAll(){if(!isScreen()){const O=S.wown;return O&&(!O.eve||O.eve===S.state?.eve)?(O.cards||[]):[]}if(!CAST||ROOM.legacy||!castSeats())return [];const key=JSON.stringify(castSeats())+'|'+SEQ.length+'|'+(EN?1:0);if(S.crdC?.key===key)return S.crdC.L;
-  const L=[],row=(id,d)=>castRow(id,d)||[],add=(sid,game,k,id,d)=>{const c=CAST.chars[id];if(!c)return;const r=row(id,d);if(!r[4])return;L.push({sid,game,k,id,w:c.w,he:r[4],en:r[5]||r[4]})};
+  const L=[],row=(id,d)=>castRow(id,d)||[],add=(sid,game,k,id,d)=>{const c=CAST.chars[id];if(!c)return;const r=row(id,d);if(!r[4])return;L.push({sid,game,k,id,w:castWOf(id)||c.w,he:r[4],en:r[5]||r[4]})};
   const rounds={types:SEQ.filter(x=>x.kind==='slide'&&/^q-/.test(x.id)),stats:SEQ.filter(x=>/^pq-st-/.test(x.id)),evo:SEQ.filter(x=>/^pq-ev-/.test(x.id))};
   SEQ.forEach(x=>{const id=x.id;
     if(x.kind==='slide'&&/^q-/.test(id)){const t=id.slice(2),ids=(castSeats()[t]||[]).slice().sort(castCmp(t)).slice(0,3);ids.forEach((c,i)=>c&&add(id,'types',i+1,c,t))}
@@ -9589,6 +9590,25 @@ function castLoad(){if(CAST)return Promise.resolve(CAST);return CAST_P||(CAST_P=
 const CAST_FR={bug:'bug-hiccup',dark:'dark-catwoman',dragon:'dragon-simba',electric:'electric-genie',fairy:'fairy-leia',fighting:'fighting-mulan',fire:'fire-freddie',flying:'flying-moana',ghost:'ghost-snape',
  grass:'grass-hagrid',ground:'ground-gimli',ice:'ice-elsa',normal:'normal-samwise',poison:'poison-house',psychic:'psychic-luna',rock:'rock-carl',steel:'steel-monica',water:'water-obiwan'};
 const castRow=(id,dim)=>CAST?.rows.find(r=>r[0]===id&&r[1]===dim);
+// round 163: A CHARACTER IN SEVERAL WORLDS (Hades: Disney villains + mythology). chars[id].w = home world, .ws = the others it may be cast in.
+// In an evening each character sits once, in ONE world (each world still gives at most 6). The world it sits in is worked out from the seats
+// (castSWOf: a small min-cost flow, home world first, at most 6 per world), so it holds after the solver, frCast's pins and the Lab's hand moves.
+// The card takes that world's colours and the album counts it there (castWOf).
+const castWs=id=>{const c=CAST?.chars[id];return c?[c.w,...(c.ws||[])]:[]};
+const castInW=(id,W)=>castWs(id).some(w=>W.includes(w));
+function castSWOf(seats,worlds){if(!seats||!CAST)return {};const W=castW(worlds),key=JSON.stringify([seats,W]);if(S.swK===key)return S.swV;
+  const C=CAST.chars,ev=(seats.none||[])[0],ids=[...new Set(Object.entries(seats).filter(([d])=>d!=='none').flatMap(([,L])=>L||[]))].filter(i=>i&&C[i]);
+  const id=new Map(),nm=[],G=[],nd=k=>{if(!id.has(k)){id.set(k,G.length);nm.push(k);G.push([])}return id.get(k)},add=(u,v,c,w)=>{const a=nd(u),b=nd(v);G[a].push([b,c,w,G[b].length]);G[b].push([a,0,-w,G[a].length-1])};
+  ids.forEach(i=>{add('s','c'+i,1,0);castWs(i).filter(w=>W.includes(w)).forEach(w=>add('c'+i,'w'+w,1,w===C[i].w?0:1))});W.forEach(w=>add('w'+w,'t',ALB_PER,0));
+  const s=nd('s'),t=nd('t'),N=G.length;for(;;){const dist=new Array(N).fill(Infinity),pv=new Array(N).fill(null),inq=new Array(N).fill(false),q=[s];dist[s]=0;
+    while(q.length){const u=q.shift();inq[u]=false;G[u].forEach((e,k)=>{if(e[1]>0&&dist[u]+e[2]<dist[e[0]]){dist[e[0]]=dist[u]+e[2];pv[e[0]]=[u,k];if(!inq[e[0]]){inq[e[0]]=true;q.push(e[0])}}})}
+    if(dist[t]===Infinity)break;let v=t;while(v!==s){const [u,k]=pv[v];G[u][k][1]--;G[v][G[u][k][3]][1]++;v=u}}
+  const out={};ids.forEach(i=>{const e=G[id.get('c'+i)].find(e=>e[1]===0&&e[2]>=0&&nm[e[0]][0]==='w');out[i]=e?nm[e[0]].slice(1):castWs(i).find(w=>W.includes(w))||C[i].w});
+  if(ev&&C[ev])out[ev]=castWs(ev).find(w=>W.includes(w))||C[ev].w;
+  S.swK=key;S.swV=out;return out}
+// the world a card is drawn in tonight: the seat's world for a seated character (its before/after cards too), else its home
+function castWOf(id){if(!CAST||!id)return null;const b=String(id).replace(/-[ab]$/,''),c=CAST.chars[b];if(!c)return null;const s=castSeats();
+  return (s&&castSWOf(s,S.assets?.cast?.worlds)[b])||c.w}
 function castSeats(){if(!CAST||ROOM.legacy)return null;const c=S.assets?.cast;return frCast(c?.seats||CAST.def,c?.worlds)}
 // round 142: FRIENDS IS IN EVERY EVENING (Eyal: its six show the types, the stats and the evolution ways), so it can't be left out
 // anywhere: the Lab keeps it on, castSolveAlbum adds it, and every room (also one cast earlier) gets the six on fixed seats.
@@ -9606,16 +9626,16 @@ function frCast(seats,worlds){if(!seats)return seats;const W=castW(worlds);
   if(pins.every(([d,id,drop])=>(seats[d]||[]).includes(id)&&!(drop&&(seats[d]||[]).includes(drop))))return seats;
   const key=JSON.stringify([seats,W]);if(S.frCastK===key)return S.frCastV;const out={};Object.entries(seats).forEach(([k,v])=>out[k]=(v||[]).slice());
   // the one who makes room for a pin (Strange) leaves even when the solver already seated the pin elsewhere in the type: the best free fit takes his place
-  const freeFit=(d,w)=>{const used=new Set(Object.values(out).flat());return CAST.rows.filter(r=>r[1]===d&&!used.has(r[0])&&(!w||W.includes(CAST.chars[r[0]]?.w))).sort((x,y)=>y[3]-x[3]||(x[2]==='P'?-1:1))[0]?.[0]};
+  const freeFit=(d,w)=>{const used=new Set(Object.values(out).flat());return CAST.rows.filter(r=>r[1]===d&&!used.has(r[0])&&(!w||castInW(r[0],W))).sort((x,y)=>y[3]-x[3]||(x[2]==='P'?-1:1))[0]?.[0]};
   pins.forEach(([dim,id,drop])=>{const L=out[dim]||(out[dim]=[]);if(L.includes(id)){const j=drop?L.indexOf(drop):-1;if(j>=0){const r=freeFit(dim,1)||freeFit(dim);if(r)L[j]=r}return}const n=CAST.dims[dim][3],d=Object.keys(out).find(k=>k!==dim&&out[k].includes(id));
     // who leaves the seat: an empty place first, then the named one (Strange), then the weakest who isn't pinned
     let old=null,slot=L.findIndex(x=>!x);if(slot<0&&L.length<n)slot=L.length;
     if(slot<0){old=drop&&L.includes(drop)?drop:L.filter(x=>!castPinned(dim,x)).sort((x,y)=>(castRow(x,dim)?.[3]||0)-(castRow(y,dim)?.[3]||0))[0];slot=L.indexOf(old)}
     if(slot<0)return;L[slot]=id;
-    if(!d)return;const used=new Set(Object.values(out).flat()),cnt={};Object.entries(out).forEach(([k,v])=>k!=='none'&&v.forEach(x=>{const w=CAST.chars[x]?.w;if(w)cnt[w]=(cnt[w]||0)+1}));
+    if(!d)return;const used=new Set(Object.values(out).flat()),cnt={};Object.entries(out).forEach(([k,v])=>k!=='none'&&v.forEach(x=>{const w=castWs(x).find(y=>W.includes(y))||CAST.chars[x]?.w;if(w)cnt[w]=(cnt[w]||0)+1}));
     let rep=old&&castRow(old,d)&&!used.has(old)?old:null;
     // the best free character for the seat: the room's worlds first (a world under 6 first), else any world (Move Mastery has only two)
-    const pick=all=>CAST.rows.filter(r=>r[1]===d&&!used.has(r[0])&&(all||W.includes(CAST.chars[r[0]]?.w))).sort((x,y)=>((cnt[CAST.chars[x[0]].w]||0)>=6)-((cnt[CAST.chars[y[0]].w]||0)>=6)||y[3]-x[3]||(x[2]==='P'?-1:1))[0]?.[0];
+    const full=id=>castWs(id).filter(w=>W.includes(w)).every(w=>(cnt[w]||0)>=6),pick=all=>CAST.rows.filter(r=>r[1]===d&&!used.has(r[0])&&(all||castInW(r[0],W))).sort((x,y)=>full(x[0])-full(y[0])||y[3]-x[3]||(x[2]==='P'?-1:1))[0]?.[0];
     if(!rep)rep=pick(false)||pick(true)||null;
     const i=out[d].indexOf(id);if(rep)out[d][i]=rep;else out[d].splice(i,1)});
   S.frCastK=key;S.frCastV=out;return out}
@@ -9634,7 +9654,7 @@ function pkVars(w){const p=CARDS.worlds[w],f=p.f.map(c=>pkMix(c,[255,255,255],PK
 function pkIcon(w,cls){return `<i class="pkcat ${cls||''}"><svg viewBox="0 0 24 24" aria-hidden="true">${CARDS.worlds[w].svg}</svg></i>`}
 // round 118b (Eyal: style B): the card's big circle shows the world's own drawing (img/wi-<world>.webp, app/wicon_build.py); the small energy dots keep the plain symbol
 function pkIconArt(w){return `<i class="pkcat pkart"><img src="img/wi-${w}.webp" alt=""></i>`}
-function pkCard(id){const c=CARDS.chars[id],w=c.w,p=CARDS.worlds[w],an=c.atk,fs=an.length>16?1.3:an.length>13?1.5:1.75;
+function pkCard(id){const c=CARDS.chars[id],w0=castWOf(id),w=w0&&CARDS.worlds[w0]?w0:c.w,p=CARDS.worlds[w],an=c.atk,fs=an.length>16?1.3:an.length>13?1.5:1.75;
   const nm=c.evo||c.basic||c.holo?`<div class="pknm"><div class="pkname">${esc(c.en)}</div><div class="pkstg">${c.evo?`<b>STAGE 1</b><i>Evolves from ${esc(c.evo)}</i>`:c.holo?`<b>✦ HOLO</b><i>${esc(p.en)}</i>`:'<b>BASIC</b>'}</div></div>`:`<div class="pkname"${c.en.length>15?` style="font-size:${c.en.length>17?1.65:1.8}em"`:''}>${esc(c.en)}</div>`;
   return `<div class="pkc${c.evo||c.basic||c.holo?' evo':''}${c.holo?' holo':''}" style="${pkVars(w)}" dir="ltr">${c.pre?`<div class="pkpre"><img src="img/card/${c.pre}.webp" alt=""></div>`:''}<div class="pkface">
    <div class="pktop">${nm}<div class="pkhp"><small>HP</small><b>${c.hp}</b></div>${pkIconArt(w)}</div>
@@ -9685,14 +9705,15 @@ function pqPairHTML(it,rev){S.pqSide=S.pqSide||{};if(S.pqSide[it.k]==null)S.pqSi
 function pqImgHTML(it,rev){if(it.cid&&CAST&&pkOK(it.cid))return pkFlip(it.cid,{w:330,d:(S.pq?.flipAt||0)-Date.now(),attrs:'class="pqimg"'});return it.cid&&CAST?castCard(it.cid,'n-pq-'+(PQ_ORIG['pq-stats']?.[0]?.img||'mandela'),'width:400px;height:400px','class="pqimg"'):`<img src="img/${rev?'c':'n'}-pq-${it.img}.webp" alt="" class="pqimg">`}
 // the automatic casting (same as app/cast_solve.py): min-cost flow. Every seat filled if at all possible, then the highest scores,
 // primary before secondary on a tie, 5 and under only as a last resort, each character once, at most 2 per animated-sitcom show.
-function castSolve(worlds,o){o=o||{};const W=new Set(worlds),C=CAST.chars,sk=new Set(o.skip||[]),rows=CAST.rows.filter(r=>W.has(C[r[0]]?.w)&&!sk.has(r[0])&&!(o.no||[]).includes(r[1]));
+function castSolve(worlds,o){o=o||{};const W=new Set(worlds),C=CAST.chars,sk=new Set(o.skip||[]),rows=CAST.rows.filter(r=>castWs(r[0]).some(w=>W.has(w))&&!sk.has(r[0])&&!(o.no||[]).includes(r[1]));
   const id=new Map(),G=[],nd=k=>{if(!id.has(k)){id.set(k,G.length);G.push([])}return id.get(k)};
   const add=(u,v,c,w)=>{const a=nd(u),b=nd(v);G[a].push([b,c,w,G[b].length]);G[b].push([a,0,-w,G[a].length-1])};
   const wt=(s,p)=>(s>5?s*10:s)*10+(p==='P'?5:0),shows={};
   const evB=(id,d)=>o.cap&&CAST.dims[d]?.[0]==='evo'&&C[id].ev?ALB_EVB:0; // album casting: an evolution seat prefers a character with before/after pictures
   rows.forEach(r=>{add('c'+r[0],'d'+r[1],1,-(100000+wt(r[3],r[2])+evB(r[0],r[1])))});
-  const src=c=>o.cap?'w'+C[c].w:'s';if(o.cap)[...new Set(rows.map(r=>C[r[0]].w))].forEach(w=>add('s','w'+w,o.cap,0));
-  [...new Set(rows.map(r=>r[0]))].forEach(c=>{const s=C[c].s;if(s){const k='g'+C[c].w+s;if(!shows[k]){shows[k]=1;add(src(c),k,2,0)}add(k,'c'+c,1,0)}else add(src(c),'c'+c,1,0)});
+  // round 163: a character reaches its seat through any of its worlds in the evening (home first on a tie), and still sits only once (ci -> c)
+  const cws=c=>castWs(c).filter(w=>W.has(w)),src=w=>o.cap?'w'+w:'s';if(o.cap)[...new Set(rows.flatMap(r=>cws(r[0])))].forEach(w=>add('s','w'+w,o.cap,0));
+  [...new Set(rows.map(r=>r[0]))].forEach(c=>{add('ci'+c,'c'+c,1,0);const s=C[c].s;cws(c).forEach(w=>{const away=w===C[c].w?0:1;if(s){const k='g'+w+s;if(!shows[k]){shows[k]=1;add(src(w),k,2,0)}add(k,'ci'+c,1,away)}else add(src(w),'ci'+c,1,away)})});
   Object.entries(CAST.dims).forEach(([d,v])=>{if(!(o.no||[]).includes(d))add('d'+d,'t',v[3],0)});
   const s=nd('s'),t=nd('t'),N=G.length;let cost=0;
   for(;;){const dist=new Array(N).fill(Infinity),pv=new Array(N).fill(null),inq=new Array(N).fill(false),q=[s];dist[s]=0;
@@ -9706,7 +9727,7 @@ function castSolve(worlds,o){o=o||{};const W=new Set(worlds),C=CAST.chars,sk=new
 // worlds with fewer get the rest as cards picked up on the walks (albWalkIds). Everstone (none) is outside the worlds and the album:
 // its character is picked first (best score) and doesn't count for the world cap or the show rule.
 const ALB_PER=6,ALB_EVB=300;
-function castSolveAlbum(worlds){const C=CAST.chars,W=castW(worlds),ev=CAST.rows.filter(r=>r[1]==='none'&&W.includes(C[r[0]]?.w)).sort((a,b)=>b[3]-a[3]||(a[2]==='P'?-1:1));
+function castSolveAlbum(worlds){const C=CAST.chars,W=castW(worlds),ev=CAST.rows.filter(r=>r[1]==='none'&&castInW(r[0],W)).sort((a,b)=>b[3]-a[3]||(a[2]==='P'?-1:1));
   const none=ev[0]?.[0]||null,seats=castSolve(W,{cap:ALB_PER,skip:none?[none]:[],no:['none']});seats.none=none?[none]:[];return JSON.parse(JSON.stringify(frCast(seats,W)))}
 // ===== round 91: THE CARD ALBUM (new rooms with a cast; ERI1 has none). Spec: handoff/PSP-album-spec.md =====
 // Every friend and the subject (not the host) collects, for a RIGHT guess only: types = all three of the type's cards (however many
@@ -9721,7 +9742,7 @@ function albStatIds(k){const s=castSeats()||{};return [s[k+'+']?.[0],s[k+'-']?.[
 function albEvoId(k){const id=castSeats()?.[k]?.[0];if(!id||!CAST.chars[id])return null;const ev=CAST.chars[id].ev,c=ev&&pkOK(ev[1])?ev[1]:id;return pkOK(c)?c:null}
 function albModel(){if(!albOn())return null;const key=JSON.stringify(castSeats());if(S.albM?.key===key)return S.albM;
   const ids=[...new Set([...Object.keys(CAST_FR).flatMap(albTypeIds),...ALB_ST.flatMap(albStatIds),...ALB_EV.map(albEvoId).filter(Boolean)])],W={};
-  ids.forEach(id=>{const w=CARDS.chars[id].w;(W[w]=W[w]||[]).push(id)});
+  ids.forEach(id=>{const w=castWOf(id)||CARDS.chars[id].w;(W[w]=W[w]||[]).push(id)});
   // round 92: Everstone is out of the album (Eyal); a world with fewer than 6 cards in the games is topped up by cards lying on the walks
   const seats=castSeats()||{},used=new Set(),pref=i=>{const k=ALB_WALK_PREF.indexOf(i);return k<0?99:k},order=Object.keys(CAST.chars);
   Object.values(seats).flat().forEach(i=>{if(!i)return;used.add(i);(CAST.chars[i]?.ev||[]).forEach(e=>used.add(e))});
