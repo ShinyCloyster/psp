@@ -1355,7 +1355,7 @@ html:not(.en) .ctrhint,html:not(.en) .facts,html:not(.en) .lgbreak{direction:rtl
 .mir{position:relative;width:100%;height:100%;overflow:hidden;background:#000;border-radius:0 0 30px 0}
 .mirw{position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0}
 /* round 114e: width/height don't glide: a sprite's box growing over a sheet shown at its new size showed the neighbouring frames (a row of little Chandlers) */
-.mira{position:absolute;box-sizing:border-box;image-rendering:pixelated;background-repeat:no-repeat;transform-origin:0 0;transition:left .42s linear,top .42s linear,opacity .3s}.mira.mirt{overflow:visible;overflow-wrap:break-word}.mira svg{display:block}video.mira{object-fit:cover}
+.mira{position:absolute;box-sizing:border-box;image-rendering:pixelated;background-repeat:no-repeat;transform-origin:0 0;transition:left .42s linear,top .42s linear,transform .42s linear,opacity .3s}.mira.mirt{overflow:visible;overflow-wrap:break-word}.mira svg{display:block}video.mira{object-fit:cover}
 .gbscr.gbsm{width:min(100%,calc(34vh*10/9));aspect-ratio:10/9;align-self:center;min-height:0;flex:none}.gbsm .mircap{display:none!important}.gbscr.gbmm{padding:6px;gap:4px;overflow:hidden;justify-content:center}.gbmm .mmti{font-size:13px}.gbmm .mmgym{margin:0 auto}
 .gbwr .gbpan{margin-top:14px;background:var(--night);border:6px solid #4E5263;border-radius:12px;padding:14px;color:#F6F1E7;box-shadow:0 2px 0 #3B3E4C}
 .gbwr .gbpan .card{background:rgba(255,255,255,.05)}
@@ -2809,7 +2809,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796660716';
+const BUILDV='1796761630';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -3383,12 +3383,18 @@ function render(){
       norm=h=>h.replace(/(<textarea[^>]*>)[\s\S]*?(<\/textarea>)/g,'$1$2').replace(/\svalue="[^"]*"/g,'');
     // round 114b: while someone types, a snapshot that changes nothing else on the page doesn't rebuild it (that closed the keyboard)
     if(typing&&S.phH&&norm(H)===S.phH){try{albTick();rdFab();rdCueTick()}catch(e){}return}
+    // round 162b: a snapshot that changes nothing on this phone's page doesn't rebuild it (a rebuild detaches the mirror, which cuts every
+    // glide in the middle: the 'jump on every click'); only the mirror and the small strips are refreshed
+    const sig=norm(H)+'|'+[!!(S.game?.hand&&!S.game.g),!!S.intro?.live,randLeft(),S.deck?.seg||'',S.deck?.t0?1:0,mirOk()?1:0,mmOk()?1:0,S.dex?1:0].join(',');
+    if(!typing&&S.phSig===sig&&S.phCol&&app.firstElementChild===S.phCol&&S.phCol.isConnected){try{mirPaint()}catch(e){}try{albTick();evoTick();rdFab();rdCueTick();lgPhonePaint()}catch(e){}return}
+    S.phSig=sig;
     const fid=typing&&ae.id?{id:ae.id,v:ae.value,a:ae.selectionStart,b:ae.selectionEnd}:null;S.phH=norm(H);S.mirKeep=app.querySelector('#mirw');app.innerHTML=H;
     if(fid)setTimeout(()=>{const n=document.getElementById(fid.id);if(n&&n!==document.activeElement){if(n.value!==fid.v&&!n.value)n.value=fid.v;try{n.focus({preventScroll:true});n.setSelectionRange(fid.a,fid.b)}catch(e){}}},0)}
   {const gbx=app.querySelector('.col>.gb');if(gbx){const col=gbx.parentElement,scr=document.createElement('div');scr.className='gbscr';const kids=[...col.children],gi=kids.indexOf(gbx);kids.slice(0,gi).forEach(e=>scr.appendChild(e));col.insertBefore(scr,gbx);col.classList.add('gbcol');if(scr.querySelector('.mir:not(.mini)'))scr.classList.add('mirm')}
     else gbWrap(app)}
   // round 161: the mirror lives on across redraws (a redraw used to rebuild every object and restart every idle loop)
   {const ow=S.mirKeep,nw=app.querySelector('#mirw');S.mirKeep=null;if(ow&&nw&&ow!==nw){nw.replaceWith(ow);ow.querySelectorAll('video').forEach(v=>v.play?.().catch(()=>{}))}}
+  S.phCol=app.firstElementChild;
   try{mirPaint()}catch(e){} // round 92: the whole phone is a Game Boy
   try{if(S.myIntro==null){try{const r=RAWSTORE.get('psp-intro')||'';S.myIntro=/^\{/.test(r)?JSON.parse(r):r}catch(e){S.myIntro=''}}introBtn()}catch(e){}
   try{albTick()}catch(e){console.error(e)}try{evoTick()}catch(e){console.error(e)}
@@ -4027,18 +4033,23 @@ function mirSnap(){const cv=$('#cv');if(!cv)return null;const CR=cv.getBoundingC
   for(const[a,t]of RUN){try{a.play();if(t!=null)a.currentTime=t}catch(e){}}
   A.sort((p,q)=>(p.z||0)-(q.z||0)||p.n-q.n);const out={};A.forEach((a,i)=>{a.n=i;out[a.k]=a;delete a.k});
   const usedK={};A.forEach(a=>(a.an||[]).forEach(s=>usedK[s[0]]=KF[s[0]]));
-  const D={v:2,a:out,rd:Math.round(meterGet()/500)*500};if(Object.keys(usedK).length)D.K=usedK;if(Object.keys(U).length)D.U=U;
+  const D={v:2,a:out,rd:Math.round(meterGet()/500)*500};if(Object.keys(usedK).length)D.K=usedK;if(Object.keys(U).length)D.U=U;if(S.mirZc)D.zc=S.mirZc;
   if(scr||full){D.sc=1}else if(root){const rr=root.getBoundingClientRect();D.w=[mirR((rr.left-X)/k),mirR((rr.top-Y)/k),mirR(rr.width/k),mirR(rr.height/k)];if(root.matches('#tw,.ctrp,#lkcam,.lsmap,#scmap'))D.fm=1}
   const nm=(root?.querySelector('.twmn,.twname')?.textContent||'').trim();if(nm)D.nm=nm.slice(0,40);
   const sb=document.querySelector('.scbox');if(sb&&S.scLine&&mirVis(sb)&&!sb.closest('.trmode')){D.cap={n:(sb.querySelector('.scname')?.textContent||'').trim().slice(0,40),x:S.scLine.slice(0,400),i:S.scLineN||0}}
   return D}
 // the channel: Realtime Database when it is connected (counted by GB, not by reads), else Firestore at a slower pace
 function mirRtOk(){return !!(S.rt&&S.rtOn)}
-function mirPub(){if(!isScreen()||!S.db||ROOM.legacy||!twOn()||!S.screenOn)return;const now=Date.now();if(now-(S.mirAt||0)<380)return;S.mirAt=now;
+// round 162b: while the screen's own camera zooms (a world container gliding by CSS), the phone isn't fed half-zoomed frames: it waits for
+// the end and then glides everything there at once (D.zc counts the zooms)
+function mirZooming(){const r=mirRoot();if(!r)return false;return document.getAnimations().some(a=>a instanceof CSSTransition&&a.transitionProperty==='transform'&&a.playState==='running'&&a.effect?.target&&r.contains(a.effect.target)&&a.effect.target.childElementCount>=4)}
+function mirPub(){if(!isScreen()||!S.db||ROOM.legacy||!twOn()||!S.screenOn)return;const now=Date.now();if(now-(S.mirAt||0)<380)return;
+  if(mirZooming()){if(!S.mirZ)S.mirZ=now;if(now-S.mirZ<2500)return}else if(S.mirZ){S.mirZ=0;S.mirZc=(S.mirZc||0)+1}
+  S.mirAt=now;
   let D=null;try{D=mirSnap()}catch(e){console.error(e)}if(!D)D={v:2,a:{}};if(D.rd==null)D.rd=Math.round(meterGet()/500)*500;const rt=mirRtOk();
-  if(rt){const L=S.mirSent;if(!L||L.rt!==S.rtGen){const as={};for(const k in D.a)as[k]=JSON.stringify(D.a[k]);S.mirSent={rt:S.rtGen,as,f:{},us:{...(D.U||{})}};['w','sc','fm','nm','cap','K','rd'].forEach(f=>S.mirSent.f[f]=JSON.stringify(D[f]??null));
+  if(rt){const L=S.mirSent;if(!L||L.rt!==S.rtGen){const as={};for(const k in D.a)as[k]=JSON.stringify(D.a[k]);S.mirSent={rt:S.rtGen,as,f:{},us:{...(D.U||{})}};['w','sc','fm','nm','cap','K','rd','zc'].forEach(f=>S.mirSent.f[f]=JSON.stringify(D[f]??null));
       S.rt.ref('mir/'+ROOM.code).set({...D,t:now}).catch(e=>console.warn('mir set',e));S.mirN=(S.mirN||0)+1;return}
-    const up={};let n=0;for(const f of ['w','sc','fm','nm','cap','K','rd']){const s=JSON.stringify(D[f]??null);if(s!==L.f[f]){up[f]=D[f]??null;L.f[f]=s;n++}}
+    const up={};let n=0;for(const f of ['w','sc','fm','nm','cap','K','rd','zc']){const s=JSON.stringify(D[f]??null);if(s!==L.f[f]){up[f]=D[f]??null;L.f[f]=s;n++}}
     for(const h in (D.U||{}))if(!L.us[h]){up['U/'+h]=D.U[h];L.us[h]=1;n++}
     for(const k in D.a){const s=JSON.stringify(D.a[k]);if(s!==L.as[k]){up['a/'+k]=D.a[k];L.as[k]=s;n++}}for(const k in L.as)if(!(k in D.a)){up['a/'+k]=null;delete L.as[k];n++}
     if(!n)return;up.t=now;S.rt.ref('mir/'+ROOM.code).update(up).catch(e=>console.warn('mir up',e));S.mirN=(S.mirN||0)+1;return}
@@ -4101,11 +4112,16 @@ function mirPaint(){const box=$('#mir'),w=$('#mirw');if(!box||!w||!mirOk())retur
   if(how||!w.style.transform){w.style.transition=how||'none';w.style.transform=`translate(${Math.round(ox)}px,${Math.round(oy)}px) scale(${sc})`;if(how)S.mirMoves=(S.mirMoves||0)+1}
   S.mirCam={sc,ox,oy,sk,wk,f:follow};w.dataset.bk=bk;
   const nm=$('#mirnm');if(nm)nm.textContent=D.nm||'';
+  let zoom=S.mirZcSeen!=null&&(D.zc||0)!==S.mirZcSeen&&w.children.length;S.mirZcSeen=D.zc||0;
+  // a camera cut on the screen (most of the picture moves or rescales together) is one smooth zoom here, never half glide / half jump
+  if(!zoom&&w.children.length){let n=0,m=0;for(const a of A){const e=w.querySelector(`[data-k="${CSS.escape(a.k)}"]`);if(!e)continue;n++;const lx=parseFloat(e.style.left)||0,ly=parseFloat(e.style.top)||0,lw=parseFloat(e.style.width)*(+(e.style.transform.match(/scale\(([-\d.]+)/)||[])[1]||1);
+    if(Math.hypot(lx-a.b[0],ly-a.b[1])>30||Math.abs(lw-a.b[2])>Math.max(6,a.b[2]*.12))m++}if(n>=4&&m>=n*.6)zoom=true}const ZT='left .8s ease-in-out,top .8s ease-in-out,transform .8s ease-in-out,width .8s ease-in-out,height .8s ease-in-out,opacity .3s';
   const old=new Map([...w.children].map(e=>[e.dataset.k,e])),keep=[];
   A.forEach(a=>{const ty=a.sv?'s':a.vd?'v':a.i?'i':'d';let e=old.get(a.k);if(!e||e.dataset.t!==ty){e=document.createElement(ty==='i'?'img':ty==='v'?'video':'div');e.dataset.k=a.k;e.dataset.t=ty;e.className='mira';e.style.transition='none';if(ty==='v'){e.muted=true;e.loop=true;e.playsInline=true;e.autoplay=true}}
     old.delete(a.k);const q=a.q||[1,1],[x,y,bw,bh]=a.b;const st=e.style;
     // an object glides only when it really moved a little; a jump (a swap, a new place) is drawn at once
-    if(e.isConnected&&e.style.transition!=='none'){const lx=parseFloat(st.left)||0,ly=parseFloat(st.top)||0;if(Math.hypot(lx-x,ly-y)>260){st.transition='none';e.__jump=1}}
+    if(zoom&&e.isConnected){st.transition=ZT;e.__z=1}
+    else if(e.isConnected&&e.style.transition!=='none'){const lx=parseFloat(st.left)||0,ly=parseFloat(st.top)||0;if(Math.hypot(lx-x,ly-y)>260){st.transition='none';e.__jump=1}}
     st.left=x+'px';st.top=y+'px';
     // the box is drawn at its own (unscaled) size and scaled to its place, so borders, shadows, fonts and sprite frames keep their proportions
     const iw=bw/q[0],ih=bh/q[1];
@@ -4127,6 +4143,7 @@ function mirPaint(){const box=$('#mir'),w=$('#mirw');if(!box||!w||!mirOk())retur
     keep.push(e)});
   old.forEach(e=>e.remove());keep.forEach(e=>{if(e.parentNode!==w)w.appendChild(e)});
   requestAnimationFrame(()=>requestAnimationFrame(()=>{keep.forEach(e=>{if(e.style.transition==='none'){e.style.transition='';e.__jump=0}})}));
+  if(zoom)setTimeout(()=>keep.forEach(e=>{if(e.__z&&e.style.transition===ZT){e.style.transition='';e.__z=0}}),850);
   mirCapPaint()}
 function p0(t){return !!t&&t!=='none'}
 // the spoken line, typed like the screen's box; my own reading strip takes its place
@@ -6798,8 +6815,8 @@ function cpPanel(b,stepIn){const key=cpKey(b),sec=cpSec(b),K=CP_K,Q=cpQ(key);
 // The screen publishes stage/cast {sid, sc, roles:{pid:[role]}, now:{r,w,he,en,k}, next} while a reading scene is on.
 const cpH=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return h};
 const RD_SC={'ep-2':[2,['פרק ״חברים״','The Friends episode']],'s-lpar':[3,['אגם הזעם · פיקאצ׳ו מסרב','Lake of Rage · Pikachu refuses']],'rk-4':[4,['למה דווקא פוקימון?','Why Pokémon?']]},RD_SCS=Object.keys(RD_SC);
-// round 134: Giovanni and the Sorting Hat are the NARRATOR's (NR_ROLES below), never cast
-const RD_ROLES=[['mon','ep-2'],['cha','ep-2'],['pho','ep-2'],['ros','ep-2'],['joe','ep-2'],['rac','ep-2'],['jenny','s-lpar'],['misty','s-lpar'],['brock','s-lpar'],['gary','s-lpar'],['joy','s-lpar'],['ash','s-lpar'],
+// round 134: Giovanni and the Sorting Hat are the NARRATOR's (NR_ROLES below), never cast; round 163: so are the six glasses of s-lpar (recorded voices)
+const RD_ROLES=[['mon','ep-2'],['cha','ep-2'],['pho','ep-2'],['ros','ep-2'],['joe','ep-2'],['rac','ep-2'],
   ['jes','rk-4'],['jam','rk-4'],['meo','rk-4']];
 // ---------- round 134: THE NARRATOR. Recorded lines the screen plays by itself, in place of a reader. NARR[scene][beat key] = [file in nr/, seconds, then]
 // (NR_EN the same for English rooms, empty for now). then 'next' = the next beat comes by itself half a second after the line ends; otherwise it
@@ -6808,7 +6825,10 @@ const RD_ROLES=[['mon','ep-2'],['cha','ep-2'],['pho','ep-2'],['ros','ep-2'],['jo
 // (kept on that screen): everything goes back to the silent text. To add lines: put the mp3 in pub2/nr/ (ffmpeg loudnorm I=-16, mono 96k) + one entry.
 // NR_ROLES are characters only the narrator voices: never cast; with no recording (the Hat, English) Eyal reads them, as with an uncast role.
 const NARR={'ep-2':{xmon:['fq-mon',3.53,'next'],xcha:['fq-cha',3.91,'next'],xpho:['fq-pho',3.48,'next'],xrac:['fq-rac',2.78,'next']},
-  },NR_EN={},NR_ROLES=['gio','hat'];
+  // round 163: the six glasses on the Lake of Rage in the characters' own voices (Eyal's recordings through voice models of the Hebrew dub);
+  // each goes on to the next by itself, Ash's waits for the click before Oak's 'def'
+  's-lpar':{jy:['lp-jenny',5.3,'next'],j:['lp-joy',5.36,'next'],m:['lp-misty',5.94,'next'],b:['lp-brock',5.46,'next'],g:['lp-gary',5.82,'next'],a:['lp-ash',4.68]},
+  },NR_EN={},NR_ROLES=['gio','hat','jenny','joy','misty','brock','gary','ash'];
 const NRS={a:null,k:'',t:0,to:0};
 const nrMuted=()=>{try{return localStorage.getItem('psp-nr-off')==='1'}catch(e){return false}};
 function nrOf(sc,k){if(!sc||!k||ROOM.legacy||!isScreen())return null;return (EN?NR_EN:NARR)[sc]?.[k]||null}
@@ -11260,6 +11280,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 162';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 163';document.body.appendChild(t)}
 boot();
 </script>
