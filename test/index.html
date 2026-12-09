@@ -3159,7 +3159,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796855474';
+const BUILDV='1796855616';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -10276,7 +10276,7 @@ function bkDef(id,dm,out){const D0=CAST.def||{},need=CAST.dims[dm][3],L=(D0[dm]|
   S.bkRep=null;
   bkDo(['def'],here?`${bkNm(id)} יצא מברירת המחדל (${lbDimHe(dm)})`:`${bkNm(id)} נכנס לברירת המחדל (${lbDimHe(dm)})${out?' במקום '+bkNm(out):''}`,o=>{
     const D=o.def||(o.def=JSON.parse(JSON.stringify(CAST.def)));const M=(D[dm]||(D[dm]=[])).slice(0,need);while(M.length<need)M.push(null);
-    if(here){M[M.indexOf(id)]=null}else{Object.keys(D).forEach(x=>{if(x!==dm)D[x]=(D[x]||[]).map(i=>i===id?null:i)});const j=out?M.indexOf(out):M.findIndex(x=>!x);M[j<0?0:j]=id}
+    if(here){M[M.indexOf(id)]=null}else{Object.keys(D).forEach(x=>{if(x!==dm)D[x]=(D[x]||[]).map(i=>i===id?null:i)});const j=out&&M.includes(out)?M.indexOf(out):M.findIndex(x=>!x);if(j<0)return;M[j]=id}
     D[dm]=M.filter(Boolean).sort((a,b)=>(castRow(b,dm)?.[3]||0)-(castRow(a,dm)?.[3]||0)).concat(M.filter(x=>!x))})}
 function bkClick(b){const [a,id,dm,x]=b.dataset.bk.split('|');
   if(a==='edit'){S.lbEdit=!S.lbEdit;S.bkRep=null;bkView();return}
@@ -12087,6 +12087,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 182 · 10/12 00:31';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 182b · 10/12 00:33';document.body.appendChild(t)}
 boot();
 </script>
