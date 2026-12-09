@@ -1140,6 +1140,11 @@ body.rdpad #app{padding-bottom:var(--rdpad)!important}
 .albs.off.holo{border:2px dashed rgba(150,255,255,.55);background:rgba(150,255,255,.06)}.albs.off.holo b{font-size:30px;color:#9ff}
 .albs.off.holo small{position:relative;font-size:12px;color:#9ff;padding:4px 6px 0;line-height:1.2}
 /* world completion shows */
+.hlg{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+.hlc{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:4px;cursor:pointer;color:inherit;font:inherit}
+.hlc>b{font-size:13px}.hlc>small{font-size:11px;opacity:.7;text-align:center}
+.hlnone{width:118px;height:141px;position:relative;border-radius:7px;overflow:hidden;opacity:.55}.hlnone img{width:100%;height:100%;object-fit:cover}
+.hlnone b{position:absolute;inset:auto 0 40% 0;text-align:center;color:#fff;font-size:12px;background:rgba(0,0,0,.6);padding:3px 0}
 #albcel{position:fixed;inset:0;z-index:2100;overflow:hidden;background:#0b0e1c;animation:alcin .3s both}
 #albcel.out{opacity:0;transition:opacity .4s}
 #albcel .alt{position:absolute;left:0;right:0;top:9%;margin:0;text-align:center;font:800 30px var(--body);color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.7);animation:alcti .7s .5s both;z-index:5}
@@ -2809,7 +2814,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796771684';
+const BUILDV='1796803595';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -3056,7 +3061,10 @@ function castLabHTML(L){
   const bank=`<div class="card"><h3 style="margin:0 0 4px">📚 הבנק: כל העולמות וכל הדמויות</h3><p class="muted" style="margin:0 0 8px;font-size:13px">${Object.keys(CAST.chars).length} דמויות ב־${CAST.worlds.length} עולמות. בערב עולם נותן עד 6 דמויות למשחקים, ולאלבום צריך 6 בכל עולם. לחיצה על עולם פותחת את הדמויות שלו (* = מימד משני, ✓ = בליהוק הנוכחי).</p>
     <div class="bkws">${CAST.worlds.map(wRow).join('')}</div>
     <details class="bkw" style="margin-top:8px"><summary><b>עומק לפי מושב</b><small>כמה מועמדים חזקים יש לכל מימד (באדום: פחות ממספר המושבים + 1)</small></summary><div class="bkd">${Object.entries(CAST.dims).map(dRow).join('')}</div></details></div>`;
-  if(!C.seats)return `<div class="cst">${head}${chrLabHTML(C)}${rdLabHTML(C)}${bank}</div>`;
+  // round 165: THE HOLO CARDS. Every world's 7th card; a tap plays that world's completion show and then its holo, as a phone sees it.
+  const holo=`<div class="card"><h3 style="margin:0 0 4px">✦ קלפי ההולו</h3><p class="muted" style="margin:0 0 8px;font-size:13px">הקלף השביעי של כל עולם, למי שאוסף את כל השישה בערב. לחיצה על קלף מפעילה את אנימציית העולם שהושלם, כמו בטלפון.${CAST.worlds.filter(([k])=>!CARDS?.worlds?.[k]?.holo).length?` <b>${CAST.worlds.filter(([k])=>!CARDS?.worlds?.[k]?.holo).length} עולמות עוד בלי הולו.</b>`:''}</p>
+    <div class="hlg">${CAST.worlds.map(([k,he])=>{const h=CARDS?.worlds?.[k]?.holo;return `<button class="hlc${h?'':' none'}" data-hlw="${k}">${h?pkFlip(h,{w:118}):`<div class="hlnone"><img src="img/card-back.webp" alt=""><b>אין עדיין הולו</b></div>`}<b>${esc(he)}</b><small>${h?esc(CARDS.chars[h].en)+(CARDS.chars[h].ph?' · בלי תמונה':''):'רק האנימציה'}${ALB_TH[k]?'':' · אנימציה כללית'}</small></button>`}).join('')}</div></div>`;
+  if(!C.seats)return `<div class="cst">${head}${chrLabHTML(C)}${rdLabHTML(C)}${bank}${holo}</div>`;
   const S2=C.seats,all=Object.entries(CAST.dims),need=all.reduce((a,[d,v])=>a+v[3],0),empties=[],low=[];let got=0;
   all.forEach(([d,v])=>{const L2=S2[d]||[];got+=L2.filter(Boolean).length;for(let i=0;i<v[3];i++)if(!L2[i])empties.push(castDimHe(d));L2.forEach(id=>{const r=id&&castRow(id,d);if(r&&r[3]<=5)low.push(`${ch(id).n[0]} (${castDimHe(d)}, ${r[3]})`)})});
   const rep=`<div class="cstrep ${empties.length?'bad':'ok'}"><b>${empties.length?`⚠️ ${got} מתוך ${need} מושבים מלאים`:`✅ כל ${need} המושבים מלאים, בלי כפילויות`}</b>
@@ -3074,12 +3082,13 @@ function castLabHTML(L){
   const evo=all.filter(([d,v])=>v[0]==='evo').map(([d])=>`<div class="cstrow"><div class="csth">${esc(castDimHe(d))} <small>${esc(CAST.dims[d][1])}</small></div><div class="csts">${seat(d,0)}</div>${cands(d)}</div>`).join('');
   const inW={};Object.entries(S2).forEach(([d,L2])=>d!=='none'&&(L2||[]).forEach(id=>{if(id)(inW[wOf(id)]=inW[wOf(id)]||[]).push(ch(id).n[0]+(ch(id).w!==wOf(id)?' 🔀':''))}));
   const wl=`<div class="card"><h3 style="margin:0 0 8px">מי נכנס מכל עולם</h3><div class="cstwl">${C.worlds.map(k=>`<div><b>${esc(wName(k))}</b> (${(inW[k]||[]).length}): ${(inW[k]||[]).map(esc).join(', ')||'—'}</div>`).join('')}</div></div>`;
-  return `<div class="cst">${head}${chrLabHTML(C)}${rdLabHTML(C)}${bank}${rep}<div class="card"><h3 style="margin:0">סוגים · 54</h3>${types}</div><div class="card"><h3 style="margin:0">סטטים · 12</h3>${stats}</div><div class="card"><h3 style="margin:0">התפתחות · 7</h3>${evo}</div>${wl}</div>`}
+  return `<div class="cst">${head}${chrLabHTML(C)}${rdLabHTML(C)}${bank}${holo}${rep}<div class="card"><h3 style="margin:0">סוגים · 54</h3>${types}</div><div class="card"><h3 style="margin:0">סטטים · 12</h3>${stats}</div><div class="card"><h3 style="margin:0">התפתחות · 7</h3>${evo}</div>${wl}</div>`}
 async function castSave(){const C=S.cs;if(!C.room||!C.seats)return;C.saved=false;try{await S.db.raw.doc('setup/'+C.room+'~asset-cast').set({worlds:C.worlds,seats:C.seats,at:Date.now()});C.saved=true}catch(e){console.error(e);toast('לא נשמר')}if(S.labTab==='cast')roomsView()}
 async function castPickRoom(code){const C=S.cs;C.room=code;C.sel=null;C.saved=false;rdLabLoad(code);chrLabLoad(code);
   if(code){const d=await rawOnce('setup/'+code+'~asset-cast');if(d&&d.seats){C.worlds=castW(d.worlds);C.seats=frCast(d.seats,C.worlds);C.saved=C.seats===d.seats;C.seats=JSON.parse(JSON.stringify(C.seats));if(!C.saved)castSave()}else{C.seats=castSolveAlbum(C.worlds);castSave()}}
   roomsView()}
 async function castLabClick(b){const C=S.cs;if(!C)return false;const ds=b.dataset;if(chrLabClick(b))return true;
+  if(ds.hlw){if(!document.getElementById('albcel')&&!document.querySelector('.albnew'))albCelebrate(ds.hlw,null,true);return true}
   if(ds.rdauto&&C.rd){C.rd.roles={...Object.fromEntries(RD_KEYS.map(k=>[k,''])),...rdAuto(C.rd.ppl,C.rd.sj,C.room+Date.now())};rdLabSave();return true}
   if(ds.cw){if(ds.cw==='friends'){toast('חברים נמצא בכל ערב: דרכו מדגימים את הסוגים, הסטטים וההתפתחות');return true}const i=C.worlds.indexOf(ds.cw);if(i>=0)C.worlds.splice(i,1);else C.worlds.push(ds.cw);C.worlds.sort((a,b)=>CAST.worlds.findIndex(w=>w[0]===a)-CAST.worlds.findIndex(w=>w[0]===b));roomsView();return true}
   if(ds.call){C.worlds=castW(C.worlds.length===CAST.worlds.length?[]:null);roomsView();return true}
@@ -9930,8 +9939,8 @@ function albThemeHTML(th){const R=Math.random,pc=(a,b)=>(a+R()*(b-a)).toFixed(1)
   if(th==='medal')return albParts(26,'',()=>({x:pc(0,98),y:pc(0,60),a:'alflash',dl:s(0,2.2),t:'.35s'}))+`<i class="alc-md">🥇</i>`;
   if(th==='mirror')return `<div class="alc-mir"><svg viewBox="0 0 100 140"><path d="M50 62 L38 30 L30 8 M50 62 L70 36 L84 20 M50 62 L22 70 L4 66 M50 62 L80 82 L96 96 M50 62 L56 98 L52 136 M50 62 L30 104 L18 128"/></svg></div>`;
   return ''}
-function albCelebrate(w,cb){const M=albModel(),x=M?.worlds.find(y=>y.w===w),th=ALB_TH[w]||'castle',wn=LL(CAST.worlds.find(y=>y[0]===w)?.slice(1)||['',''])||w;
-  const ov=document.createElement('div');ov.id='albcel';ov.className='alc-'+th;ov.innerHTML=albThemeHTML(th)+`<p class="alt">${esc(wn)}<br><small>${ll('העולם הושלם!','World complete!')} ${x?albAll(x).length:6}/${x?albAll(x).length:6}</small></p>`;document.body.appendChild(ov);
+function albCelebrate(w,cb,lab){const M=lab?null:albModel(),x=lab?{holo:CARDS?.worlds?.[w]?.holo,ids:[],walk:[]}:M?.worlds.find(y=>y.w===w),th=ALB_TH[w]||'castle',wn=LL(CAST.worlds.find(y=>y[0]===w)?.slice(1)||['',''])||w;
+  const ov=document.createElement('div');ov.id='albcel';ov.className='alc-'+th;ov.innerHTML=albThemeHTML(th)+`<p class="alt">${esc(wn)}<br><small>${ll('העולם הושלם!','World complete!')} ${x&&!lab?albAll(x).length:6}/${x&&!lab?albAll(x).length:6}</small></p>`;document.body.appendChild(ov);
   try{sfx('sfx-dex-page-added');navigator.vibrate?.([40,60,40,60,80])}catch(e){}
   setTimeout(()=>{const done=()=>{ov.classList.add('out');setTimeout(()=>{ov.remove();cb&&cb()},400)};
     if(x?.holo)albFly(x.holo,{big:true,dim:false,title:ll(`קלף הולוגרפי: ${esc(CARDS.chars[x.holo].en)}!`,`Holo card: ${esc(CARDS.chars[x.holo].en)}!`),hold:2800},done);else done()},2900)}
