@@ -79,6 +79,153 @@ p{margin:0}
 .labtabs{display:flex;gap:6px;background:var(--night2);border:1px solid var(--line);border-radius:14px;padding:5px;position:sticky;top:6px;z-index:5}
 .labtab{flex:1;border:0;background:transparent;color:var(--mist);border-radius:10px;padding:10px 4px;font:500 15px var(--body);display:flex;align-items:center;justify-content:center;gap:6px}
 .labtab small{font-size:12px;background:var(--night3);border-radius:999px;padding:1px 7px}.labtab.on{background:var(--gold);color:#1B1A12;font-weight:700}.labtab.on small{background:rgba(0,0,0,.12)}
+/* round 179: the Lab by day. Everything under .lab2; the old dark components inside it (forms, casting, bank, sprites) are re-themed by their variables */
+body.labday{background:#F6F2E9;background-image:none;color-scheme:light}
+body.labday #app{padding:0}
+.lab2{--night:#F6F2E9;--night2:#fff;--night3:#FBF8F2;--line:#E8E1D2;--cream:#22252E;--mist:#5B6070;--gold:#B97F00;--red:#E3350D;--ok:#2E9E52;--sky:#2F6DB5;
+  --l2ink:#22252E;--l2ink2:#5B6070;--l2ink3:#8D92A0;--l2line:#E8E1D2;--l2line2:#F0EBE0;--l2sunk:#FBF8F2;--l2blue:#2F6DB5;--l2blueL:#EAF2FB;--l2green:#2E9E52;--l2amber:#B97F00;--l2purple:#7C4DDB;
+  --l2sh:0 1px 2px rgba(60,48,20,.06),0 4px 14px rgba(60,48,20,.05);color:var(--l2ink);direction:rtl;font:15px/1.5 var(--body);min-height:100vh}
+.lab2 img{image-rendering:pixelated}
+.lab2 .grow{flex:1;min-width:0}
+.lab2 h1,.lab2 h2,.lab2 h3{color:var(--l2ink);text-wrap:balance}.lab2 h2{font-size:19px}.lab2 h3{font:600 15px var(--body)}
+.lab2 .btn{background:var(--red);color:#fff;box-shadow:0 2px 0 #B42A0A;font-size:14px;font-weight:600;padding:9px 15px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;white-space:nowrap}
+.lab2 .btn.small{padding:6px 11px;font-size:13px;border-radius:9px}
+.lab2 .btn.ghost{background:#fff;color:var(--l2ink);border:1px solid var(--l2line);box-shadow:0 1px 0 var(--l2line)}
+.lab2 .btn.ghost:hover{border-color:#CFC6B2}
+.lab2 .btn.red{background:var(--red);color:#fff}
+.lab2 .l2wa{background:#1FA855;box-shadow:0 2px 0 #157A3D}
+.lab2 .card{box-shadow:var(--l2sh);border-radius:14px}
+.lab2 input[type=text],.lab2 select,.lab2 textarea,.lab2 input[type=date]{background:#fff;color:var(--l2ink);border:1px solid var(--l2line)}
+.lab2 .labcode,.lab2 .l2code{font:400 9px var(--pixel);color:var(--l2ink3);letter-spacing:.5px;direction:ltr}
+.lab2 .np-t{background:#fff}.lab2 .np-t.on{filter:none;opacity:1;border-color:#A9D3F2;color:var(--l2ink);background:#fff}.lab2 .np-t b{color:var(--l2blue)}.lab2 .np-ck{background:var(--l2blue);color:#fff}.lab2 .np-t:not(.on){background:var(--l2sunk)}
+.lab2 .np-o.on{border-color:var(--l2blue);background:var(--l2blueL);color:var(--l2blue)}
+.lab2 .np-h{color:var(--l2ink2)}.lab2 .eyebrow{color:var(--l2amber)}
+.lab2 .labnote{background:var(--l2sunk)}
+.l2top{background:#fff;border-bottom:1px solid var(--l2line);position:sticky;top:0;z-index:20}
+.l2top::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#EE8130 0 11%,#6390F0 11% 22%,#7AC74C 22% 33%,#F7D02C 33% 44%,#F95587 44% 55%,#735797 55% 66%,#96D9D6 66% 77%,#6F35FC 77% 88%,#E2BF65 88%)}
+.l2bari{max-width:1240px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:16px}
+.l2logo{display:flex;align-items:center;gap:10px;font:400 20px var(--display);white-space:nowrap}.l2logo img{height:26px}
+.l2nav{display:flex;gap:2px}.l2nav button{border:0;background:none;padding:8px 14px;border-radius:9px;color:var(--l2ink2);font-weight:500}
+.l2nav button.on{background:var(--l2blueL);color:var(--l2blue);font-weight:600}
+.l2search{display:flex;align-items:center;gap:6px;background:var(--l2sunk);border:1px solid var(--l2line);border-radius:10px;padding:5px 10px;width:220px;color:var(--l2ink3);font-size:14px}
+.l2search input{border:0;background:none;outline:0;width:100%;padding:2px;color:var(--l2ink);font:inherit}
+.l2tog{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--l2ink2);background:none;border:0;padding:4px}
+.l2tog i{width:34px;height:20px;border-radius:999px;background:#D9D3C5;position:relative;transition:.2s}
+.l2tog i::after{content:"";position:absolute;top:2px;right:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:.2s}
+.l2tog.on i{background:var(--l2purple)}.l2tog.on i::after{right:16px}
+.l2page{max-width:1240px;margin:0 auto;padding:22px 24px 90px}
+.l2card{background:#fff;border:1px solid var(--l2line);border-radius:14px;box-shadow:var(--l2sh)}
+.l2sec{padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.l2mut{color:var(--l2ink2)}.l2sm{font-size:13px}
+.l2c{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;padding:2px 9px;border-radius:999px;background:var(--l2line2);color:var(--l2ink2);white-space:nowrap;font-weight:500}
+.l2c.g{background:#E7F5EC;color:var(--l2green)}.l2c.a{background:#FFF3D3;color:var(--l2amber)}.l2c.b{background:var(--l2blueL);color:var(--l2blue)}.l2c.p{background:#F1EBFD;color:var(--l2purple)}.l2c.r{background:#FDECE7;color:var(--red)}
+.l2oak{display:flex;gap:16px;align-items:stretch;background:#fff;border:3px solid var(--l2blue);border-radius:12px;box-shadow:inset 0 0 0 3px #A9D3F2,var(--l2sh);padding:14px 18px 14px 14px;margin-bottom:18px}
+.l2oak>img{height:86px;align-self:flex-end}
+.l2oak .say{font:400 17px var(--display);margin-bottom:6px}.l2oak .say small{font:400 14px var(--body);color:var(--l2ink2);margin-inline-start:6px}
+.l2todo{display:grid;gap:2px;max-width:860px}
+.l2todo .it{display:flex;align-items:center;gap:12px;padding:6px 8px;border-radius:9px;cursor:pointer}.l2todo .it:hover{background:var(--l2sunk)}
+.l2todo .it>img{height:22px;width:22px}.l2todo .cur{color:var(--red);font-size:12px;width:10px}
+.l2kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:22px;background:#fff;border:1px solid var(--l2line);border-radius:14px;box-shadow:var(--l2sh)}
+.l2kpis .kpi{padding:12px 16px;display:flex;align-items:center;gap:12px}.l2kpis .kpi+.kpi{border-inline-start:1px solid var(--l2line2)}
+.l2kpis img{height:30px;width:30px;object-fit:contain}.l2kpis b{display:block;font:700 22px var(--body);line-height:1.1;font-variant-numeric:tabular-nums}.l2kpis span{font-size:12.5px;color:var(--l2ink2)}
+.l2trial{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#F1EBFD;border:1px dashed #B9A2EE;border-radius:12px;padding:10px 14px;margin-bottom:18px;font-size:14px}
+.l2done{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;margin-bottom:18px;border-color:#9FD7B3;background:#F3FBF6}.l2done>img{height:34px}
+.l2bh{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.l2seg{display:flex;background:#fff;border:1px solid var(--l2line);border-radius:10px;padding:3px}
+.l2seg button{border:0;background:none;border-radius:7px;padding:5px 12px;font-size:13px;color:var(--l2ink2)}.l2seg button.on{background:var(--l2ink);color:#fff}
+.l2cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.l2colh{display:flex;align-items:center;gap:8px;padding:0 4px 10px;border-bottom:2px solid var(--l2line);margin-bottom:12px}
+.l2colh img{height:20px}.l2colh b{font:400 16px var(--display)}.l2colh .n{color:var(--l2ink3);font-size:13px}.l2colh .hint{margin-inline-start:auto;font-size:12px;color:var(--l2ink3)}
+.l2empty{color:var(--l2ink3);font-size:13.5px;text-align:center;padding:18px 8px;border:1.5px dashed var(--l2line);border-radius:12px;margin:0}
+.l2fc{background:#fff;border:1px solid var(--l2line);border-radius:14px;box-shadow:var(--l2sh);padding:14px;margin-bottom:12px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.l2fc:hover{border-color:#A9D3F2;box-shadow:0 0 0 3px var(--l2blueL),var(--l2sh)}
+.l2fc.trial{border:1.5px dashed #B9A2EE;background:#FDFBFF}
+.l2fh{display:flex;align-items:center;gap:10px}.l2fh>img{height:38px}.l2fh .nm{font:400 18px var(--display);line-height:1.15}
+.l2balls{display:flex;align-items:center;gap:3px;margin:10px 0 6px}.l2balls img{height:16px;width:16px}
+.l2balls img.off{filter:grayscale(1);opacity:.28}.l2balls img.now{animation:l2shake 1.6s infinite}.l2balls span{font-size:12.5px;color:var(--l2ink2);margin-inline-start:8px}
+@keyframes l2shake{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-14deg)}86%{transform:rotate(12deg)}93%{transform:rotate(-6deg)}}
+.l2minis{display:flex;flex-wrap:wrap;margin-top:4px}.l2minis span{position:relative;width:26px;height:30px}.l2minis img{height:30px;position:absolute;inset-inline-start:-3px}.l2minis img.nav{filter:grayscale(1) opacity(.35)}
+.l2minis i{position:absolute;bottom:-2px;inset-inline-end:-1px;font-style:normal;font-size:9px;width:13px;height:13px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--l2green);border:1.5px solid #fff}
+.l2minis i.w{background:#C9C1AE}.l2minis i.n{background:var(--red)}
+.l2facts{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--l2ink2);margin-top:8px}
+.l2next{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--l2line2);font-size:13px}.l2next .k{color:var(--l2ink3)}
+.lab2 .ivstuck{color:var(--l2ink);font-size:13px;margin:0}
+.l2res{display:flex;align-items:center;gap:10px;margin-top:8px}.l2res img.mon{height:56px;width:56px;object-fit:contain}
+.l2types{display:flex;gap:3px}.l2types img{height:18px}
+.l2lt{width:100%;border-collapse:collapse;font-size:14px}
+.l2lt th{font-weight:500;color:var(--l2ink3);font-size:12.5px;text-align:right;padding:10px 12px;border-bottom:1px solid var(--l2line)}
+.l2lt td{padding:9px 12px;border-bottom:1px solid var(--l2line2);vertical-align:middle}.l2lt tr[data-lf]:hover td{background:var(--l2sunk);cursor:pointer}
+.l2lt .l2balls{margin:0}
+.l2back{border:0;background:none;color:var(--l2ink2);padding:0;margin-bottom:12px;font-size:14px}
+.l2fhead{display:flex;gap:18px;align-items:center;padding:18px 20px;flex-wrap:wrap}.l2fhead>img{height:84px}.l2fhead h1{font:400 30px var(--display);line-height:1.05}
+.l2fact{display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:340px;text-align:left}
+.l2prog{display:grid;grid-template-columns:repeat(7,1fr);margin-top:12px;max-width:620px;position:relative}
+.l2prog::before{content:"";position:absolute;top:11px;right:7%;left:7%;height:2px;background:var(--l2line)}
+.l2prog div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;color:var(--l2ink3);position:relative}
+.l2prog img{height:24px;width:24px;background:#fff;border-radius:50%}.l2prog .off img{filter:grayscale(1);opacity:.3}
+.l2prog .ok{color:var(--l2ink2)}.l2prog .now{color:var(--red);font-weight:600}.l2prog .now img{animation:l2shake 1.6s infinite}
+.l2menu{position:relative}.l2menu summary{list-style:none;cursor:pointer}.l2menu summary::-webkit-details-marker{display:none}
+.l2menu .pop{position:absolute;top:calc(100% + 6px);inset-inline-end:0;background:#fff;border:1px solid var(--l2line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.12);padding:6px;min-width:220px;z-index:30;display:flex;flex-direction:column}
+.l2menu .pop button,.l2menu .pop a{display:flex;gap:8px;width:100%;border:0;background:none;padding:8px 10px;border-radius:8px;font-size:14px;text-align:right;color:var(--l2ink);text-decoration:none}
+.l2menu .pop button:hover,.l2menu .pop a:hover{background:var(--l2sunk)}.l2menu hr{border:0;border-top:1px solid var(--l2line2);margin:4px 0;width:100%}.l2menu .del{color:var(--red)!important}
+.l2tabs{display:flex;gap:4px;border-bottom:1px solid var(--l2line);margin:18px 0;overflow-x:auto}
+.l2tabs button{border:0;background:none;padding:10px 14px;color:var(--l2ink2);border-bottom:2.5px solid transparent;margin-bottom:-1px;font-weight:500;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.l2tabs button.on{color:var(--l2ink);border-bottom-color:var(--red);font-weight:600}
+.l2tabs .cnt{font-size:11px;background:#FDECE7;color:var(--red);border-radius:999px;padding:0 7px}
+.l2g2{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}
+.l2stack{display:grid;gap:18px;min-width:0}
+.l2ck{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--l2line2)}
+.l2sec>.row+.l2ck{border-top:0}
+.l2ck .ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:none;font-size:15px}.l2ck .ic.w{background:#FFF3D3}.l2ck .ic.ok{background:#E7F5EC;color:var(--l2green)}
+.l2ck small{display:block;color:var(--l2ink2);font-size:13px}
+.l2kv{display:grid;grid-template-columns:auto 1fr;gap:9px 16px;font-size:14px;margin:0}.l2kv dt{color:var(--l2ink3)}.l2kv dd{margin:0}
+.l2tl{position:relative;padding-inline-start:18px}
+.l2tl::before{content:"";position:absolute;top:6px;bottom:6px;right:5px;width:2px;background:var(--l2line)}
+.l2tl div{position:relative;font-size:13.5px;padding:4px 0}
+.l2tl div::before{content:"";position:absolute;right:-17px;top:10px;width:8px;height:8px;border-radius:50%;background:#A9D3F2;border:2px solid #fff}
+.l2tl span{color:var(--l2ink3);font-size:12px;margin-inline-start:8px}
+.l2pp{display:flex;align-items:center;gap:10px;padding:4px 0;font-size:14px}.l2pp img{height:32px;width:28px;object-fit:contain}
+.l2poll{width:100%;border-collapse:collapse;font-size:14px}
+.l2poll th{font-weight:500;font-size:12px;color:var(--l2ink2);padding:6px 4px;text-align:center}.l2poll th img{height:30px;display:block;margin:0 auto}
+.l2poll td{text-align:center;padding:8px 4px;border-top:1px solid var(--l2line2)}.l2poll td:first-child{text-align:right;font-weight:500;white-space:nowrap}
+.l2poll .y{color:var(--l2green);font-weight:700}.l2poll .n{color:#CFC7B6}.l2poll tr.best td{background:#FFFBEC}.l2poll tr.set td{background:#F3FBF6}
+.l2poll small{color:var(--l2ink3);font-size:11.5px}
+.l2bar{height:6px;border-radius:3px;background:var(--l2line2);overflow:hidden;min-width:56px}.l2bar i{display:block;height:100%;background:var(--l2green);border-radius:3px}
+.l2link{min-width:0;display:flex;align-items:center;gap:10px;border:1px solid var(--l2line);border-radius:10px;padding:6px 6px 6px 10px;font-size:13px;white-space:nowrap}
+.l2link code{flex:1;min-width:0;color:var(--l2ink2);direction:ltr;text-align:left;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.l2links{display:grid;gap:8px;margin-top:12px}
+.l2big{font-size:17px!important;padding:13px 22px!important;align-self:flex-start}
+.l2del{margin-top:10px;color:var(--red)!important}
+.l2center{align-items:center;text-align:center;padding:36px}.l2center>img{height:54px}.l2center p{max-width:560px;margin:0}
+.l2hero{display:flex;align-items:center;gap:22px;padding:20px 22px;background:linear-gradient(180deg,#fff,#FFF8E6);margin-bottom:18px}
+.l2hero img.mon{height:120px;width:120px;object-fit:contain}.l2hero img.mon.fb{height:56px;width:56px;margin:32px}.l2hero h2{font-size:26px}
+.l2acs{padding:4px 18px}
+.l2acc{border-top:1px solid var(--l2line2)}.l2acc:first-child{border-top:0}
+.l2acch{display:flex;align-items:center;gap:14px;padding:14px 4px;width:100%;border:0;background:none;text-align:right;color:var(--l2ink)}
+.l2acch .ai{width:40px;height:40px;border-radius:10px;background:var(--l2sunk);display:grid;place-items:center;flex:none}.l2acch .ai img{height:28px;width:28px;object-fit:contain}
+.l2acch b{display:block;font-weight:600}.l2acch small{color:var(--l2ink2);font-size:13px}
+.l2acch .chev{color:var(--l2ink3);transition:.2s;font-size:18px}.l2acc.open .chev{transform:rotate(-90deg)}
+.l2accb{padding:2px 4px 18px}
+.l2accb .cst>.card{box-shadow:none;border-color:var(--l2line2)}
+.l2lnav{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.l2lnav button{display:flex;align-items:center;gap:8px;border:1px solid var(--l2line);background:#fff;border-radius:10px;padding:8px 14px;font-weight:500;color:var(--l2ink)}
+.l2lnav button img{height:22px;width:22px;object-fit:contain}.l2lnav button.on{border-color:var(--l2blue);background:var(--l2blueL);color:var(--l2blue)}
+.l2libb{max-width:980px}
+.l2dim{position:fixed;inset:0;background:rgba(34,37,46,.35);z-index:40}
+.l2drawer{position:fixed;top:0;bottom:0;left:0;width:480px;max-width:100%;background:#fff;box-shadow:0 0 40px rgba(0,0,0,.15);z-index:41;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px;animation:l2in .22s ease-out}
+@keyframes l2in{from{transform:translateX(-30px);opacity:0}}
+.l2drawer>.card{box-shadow:none;border:0;padding:4px}
+.l2dway{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.l2dway button{border:1.5px solid var(--l2line);background:#fff;border-radius:12px;padding:10px 12px;text-align:right;color:var(--l2ink)}
+.l2dway button.on{border-color:var(--l2blue);background:var(--l2blueL)}
+.l2dway b{display:flex;align-items:center;gap:6px;font-weight:600}.l2dway b img{height:20px}.l2dway small{color:var(--l2ink2);font-size:12.5px}
+.l2dtest{display:flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:9px 12px;background:#F7F3FE;color:var(--l2ink);text-align:right;font-size:14px}
+.l2dtest.on{background:#EDE3FD}.l2dtest small{color:var(--l2ink2)}
+@media(max-width:980px){.l2cols,.l2g2{grid-template-columns:1fr}.l2kpis{grid-template-columns:repeat(2,1fr)}.l2kpis .kpi+.kpi{border:0}.l2search{display:none}}
+@media(max-width:700px){.l2bari{flex-wrap:wrap;padding:8px 12px;gap:8px}.l2bari>.grow{display:none}.l2nav{order:5;width:100%}.l2nav button{flex:1}.l2page{padding:14px 12px 80px}
+ .l2oak{padding:12px}.l2oak>img{display:none}.l2todo .it{flex-wrap:wrap}.l2todo .it .grow{min-width:70%}.l2fhead{padding:14px}.l2fhead>img{height:56px}.l2prog div{font-size:9.5px}.l2fact{align-items:stretch;max-width:none;text-align:right;width:100%}
+ .l2lt{font-size:13px}.l2lt th,.l2lt td{padding:7px 6px}.l2poll th img{height:22px}}
+
 .labnew{width:100%}.labempty{color:var(--mist);text-align:center;font-size:14px;margin:18px 0}.labnote{margin:0;font-size:14px;color:var(--mist);background:var(--night2);border:1px dashed var(--line);border-radius:12px;padding:10px 12px}
 .cst{display:flex;flex-direction:column;gap:12px}.cst select{width:100%;min-height:44px;font:inherit;font-size:16px;background:var(--night3);border:1px solid var(--line);border-radius:10px;color:var(--cream);padding:8px 10px}
 .cstw{display:flex;flex-wrap:wrap;gap:6px}.cstw button{border:1px solid var(--line);background:var(--night3);color:var(--mist);border-radius:999px;padding:7px 11px;font:inherit;font-size:14px;cursor:pointer}.cstw button.on{background:rgba(242,201,76,.16);border-color:var(--gold);color:var(--cream)}
@@ -2876,7 +3023,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796820958';
+const BUILDV='1796825927';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -3099,8 +3246,8 @@ function invCard(v){const T=Object.values(v.team||{}).filter(x=>x&&x.ans!=='remo
      <a class="btn ghost small" href="${esc(invLink(v,v.id))}" target="_blank" rel="noopener" style="text-decoration:none">לפתוח כנבדק</a><button class="btn ghost small" data-copy="${esc(invMsg(v,v.id))}">קישור לנבדק</button><button class="btn ghost small" data-invdel="${esc(v.id)}">מחיקה</button></div></div>`}
 // ---- the Lab's casting tab: pick an evening, pick the worlds, cast automatically, fix by hand. Saved per room as setup/<code>~asset-cast
 function castDimHe(d){const v=CAST.dims[d];return v?(EN?v[1]:v[2]):d}
-function castLabHTML(L){
-  if(!CAST){castLoad().then(()=>{if(S.labTab==='cast')roomsView()});return `<p class="labempty">טוען את הדמויות…</p>`}
+function castLabHTML(L,part){
+  if(!CAST){castLoad().then(()=>{if(labOn())roomsView()});return `<p class="labempty">טוען את הדמויות…</p>`}
   const C=S.cs||(S.cs={room:'',worlds:CAST.worlds.map(w=>w[0]),seats:null,sel:null});C.worlds=castW(C.worlds);
   const rooms=L.filter(r=>r.code!==LEGACY_ROOM&&r.status!=='closed');
   const wName=k=>(CAST.worlds.find(w=>w[0]===k)||[k,k])[1],ch=id=>CAST.chars[id];
@@ -3126,7 +3273,9 @@ function castLabHTML(L){
   // round 165: THE HOLO CARDS. Every world's 7th card; a tap plays that world's completion show and then its holo, as a phone sees it.
   const holo=`<div class="card"><h3 style="margin:0 0 4px">✦ קלפי ההולו</h3><p class="muted" style="margin:0 0 8px;font-size:13px">הקלף השביעי של כל עולם, למי שאוסף את כל השישה בערב. לחיצה על קלף מפעילה את אנימציית העולם שהושלם, כמו בטלפון.${CAST.worlds.filter(([k])=>!CARDS?.worlds?.[k]?.holo).length?` <b>${CAST.worlds.filter(([k])=>!CARDS?.worlds?.[k]?.holo).length} עולמות עוד בלי הולו.</b>`:''}</p>
     <div class="hlg">${CAST.worlds.map(([k,he])=>{const h=CARDS?.worlds?.[k]?.holo;return `<button class="hlc${h?'':' none'}" data-hlw="${k}">${h?pkFlip(h,{w:118}):`<div class="hlnone"><img src="img/card-back.webp" alt=""><b>אין עדיין הולו</b></div>`}<b>${esc(he)}</b><small>${h?esc(CARDS.chars[h].en)+(CARDS.chars[h].ph?' · בלי תמונה':''):'רק האנימציה'}${ALB_TH[k]?'':' · אנימציה כללית'}</small></button>`}).join('')}</div></div>`;
-  if(!C.seats)return `<div class="cst">${head}${chrLabHTML(C)}${rdLabHTML(C)}${bank}${holo}</div>`;
+  if(part==='bank')return `<div class="cst">${bank}</div>`;if(part==='holo')return `<div class="cst">${holo}</div>`;
+  const CR=part==='seats'?'':null,H=part==='room'||part==='seats'?head.replace(/<h2[\s\S]*?<\/h2>/,'').replace(/<label class="lab-l" for="cs-room">[\s\S]*?<\/select>/,''):head,BH=part==='room'||part==='seats'?'':bank+holo,CH=CR===''?'':chrLabHTML(C)+rdLabHTML(C);
+  if(!C.seats)return `<div class="cst">${H}${CH}${BH}</div>`;
   const S2=C.seats,all=Object.entries(CAST.dims),need=all.reduce((a,[d,v])=>a+v[3],0),empties=[],low=[];let got=0;
   all.forEach(([d,v])=>{const L2=S2[d]||[];got+=L2.filter(Boolean).length;for(let i=0;i<v[3];i++)if(!L2[i])empties.push(castDimHe(d));L2.forEach(id=>{const r=id&&castRow(id,d);if(r&&r[3]<=5)low.push(`${ch(id).n[0]} (${castDimHe(d)}, ${r[3]})`)})});
   const rep=`<div class="cstrep ${empties.length?'bad':'ok'}"><b>${empties.length?`⚠️ ${got} מתוך ${need} מושבים מלאים`:`✅ כל ${need} המושבים מלאים, בלי כפילויות`}</b>
@@ -3144,8 +3293,8 @@ function castLabHTML(L){
   const evo=all.filter(([d,v])=>v[0]==='evo').map(([d])=>`<div class="cstrow"><div class="csth">${esc(castDimHe(d))} <small>${esc(CAST.dims[d][1])}</small></div><div class="csts">${seat(d,0)}</div>${cands(d)}</div>`).join('');
   const inW={};Object.entries(S2).forEach(([d,L2])=>d!=='none'&&(L2||[]).forEach(id=>{if(id)(inW[wOf(id)]=inW[wOf(id)]||[]).push(ch(id).n[0]+(ch(id).w!==wOf(id)?' 🔀':''))}));
   const wl=`<div class="card"><h3 style="margin:0 0 8px">מי נכנס מכל עולם</h3><div class="cstwl">${C.worlds.map(k=>`<div><b>${esc(wName(k))}</b> (${(inW[k]||[]).length}): ${(inW[k]||[]).map(esc).join(', ')||'—'}</div>`).join('')}</div></div>`;
-  return `<div class="cst">${head}${chrLabHTML(C)}${rdLabHTML(C)}${bank}${holo}${rep}<div class="card"><h3 style="margin:0">סוגים · 54</h3>${types}</div><div class="card"><h3 style="margin:0">סטטים · 12</h3>${stats}</div><div class="card"><h3 style="margin:0">התפתחות · 7</h3>${evo}</div>${wl}</div>`}
-async function castSave(){const C=S.cs;if(!C.room||!C.seats)return;C.saved=false;try{await S.db.raw.doc('setup/'+C.room+'~asset-cast').set({worlds:C.worlds,seats:C.seats,at:Date.now()});C.saved=true}catch(e){console.error(e);toast('לא נשמר')}if(S.labTab==='cast')roomsView()}
+  return `<div class="cst">${H}${CH}${BH}${rep}<div class="card"><h3 style="margin:0">סוגים · 54</h3>${types}</div><div class="card"><h3 style="margin:0">סטטים · 12</h3>${stats}</div><div class="card"><h3 style="margin:0">התפתחות · 7</h3>${evo}</div>${wl}</div>`}
+async function castSave(){const C=S.cs;if(!C.room||!C.seats)return;C.saved=false;try{await S.db.raw.doc('setup/'+C.room+'~asset-cast').set({worlds:C.worlds,seats:C.seats,at:Date.now()});C.saved=true}catch(e){console.error(e);toast('לא נשמר')}if(labOn())roomsView()}
 async function castPickRoom(code){const C=S.cs;C.room=code;C.sel=null;C.saved=false;rdLabLoad(code);chrLabLoad(code);
   if(code){const d=await rawOnce('setup/'+code+'~asset-cast');if(d&&d.seats){C.worlds=castW(d.worlds);C.seats=frCast(d.seats,C.worlds);C.saved=C.seats===d.seats;C.seats=JSON.parse(JSON.stringify(C.seats));if(!C.saved)castSave()}else{C.seats=castSolveAlbum(C.worlds);castSave()}}
   roomsView()}
@@ -3160,6 +3309,159 @@ async function castLabClick(b){const C=S.cs;if(!C)return false;const ds=b.datase
     if(ds.cc){Object.values(C.seats).forEach(X=>{const j=(X||[]).indexOf(ds.cc);if(j>=0)X[j]=null});L2[+i]=ds.cc}else L2[+i]=null;C.seats=JSON.parse(JSON.stringify(frCast(C.seats,C.worlds)));
     C.sel=null;roomsView();castSave();return true}
   return false}
+// ---- round 179: THE LAB, day edition (Eyal's pick from handoff/lab-redesign/lab-v2.html). One page with two places: the evenings (a board of
+// subjects, Oak's "what's waiting for you", a list view) and the library (casting, bank, holo, sprites). Each subject = an invitation and/or its room;
+// clicking one opens its FILE: overview / invitation / preparing the evening / the evening (or results). Every old data-* handler is reused as is.
+const L2B=['it-poke-ball','it-poke-ball','it-poke-ball','it-poke-ball','it-great-ball','it-ultra-ball','it-master-ball'];
+const L2S=['נשלחה','אמר כן','מקום','צוות','תאריך','ערב','חשיפה'];
+const labOn=()=>isScreen()&&!ROOM.code&&!!document.querySelector('.lab2');
+const l2Team=v=>Object.values(v?.team||{}).filter(x=>x&&x.ans!=='removed');
+const l2Room=c=>c?(S.roomList||[]).find(r=>r.code===c):null;
+const l2Done=r=>!!r&&(r.revealed||r.status==='closed'||(r.code===LEGACY_ROOM&&r.status!=='open'));
+const l2Days=v=>Math.max(0,Math.floor((Date.now()-(Date.parse(v?.at||'')||Date.now()))/864e5));
+const l2Day=t=>{try{return new Date(t).toLocaleDateString('he-IL',{day:'numeric',month:'numeric',year:'2-digit'})}catch(e){return ''}};
+const l2Today=d=>!!d&&String(d).slice(0,10)===new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+function l2Miss(v){const T=l2Team(v),yes=T.filter(x=>x.ans==='yes'),W=T.filter(x=>x.ans==='inv'),D=v.dates||[],miss=[];
+  if(v.ans!=='yes')miss.push(['תשובה','an answer','✉️']);else{if(!v.loc)miss.push(['מקום','the place','📍']);if(T.length<4)miss.push(['עוד חברים','more friends','👥']);if(W.length)miss.push([W.length+' חברים לא ענו',W.length+' friends to answer','⏳']);if(D.length&&!v.date)miss.push(['תאריך','the date','📅']);if(!Array.isArray(v.tr)||v.tr.filter(x=>x&&String(x).trim()).length<v.tr.length)miss.push(['מאמנים','the trainers','🧢'])}
+  return miss}
+function l2Nudge(v,miss){const EN=v.lang==='en';return (EN?`Hi ${v.subject}! A small reminder from PSP: still to do: ${miss.map(x=>x[1]).join(', ')}. It's all here:`:`היי ${v.subject}! תזכורת קטנה מ־PSP: נשאר עוד ${miss.map(x=>x[0]).join(', ')}. הכל כאן:`)+'\n'+invLink(v,v.id)}
+const l2D=d=>{const [a,t]=String(d).split('T'),p=a.split('-');return (p.length===3?(+p[2])+'.'+(+p[1]):a)+(t?' · '+t:'')};
+const l2Wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
+function l2Poll(v){const here=l2Team(v).filter(x=>x.ans==='yes'&&!x.r),tot=1+here.length,cnt=d=>((v.sd||[]).includes(d)?1:0)+here.filter(x=>(x.d||[]).includes(d)).length;
+  const D=(v.dates||[]).map(d=>({d,c:cnt(d)}));const best=D.slice().sort((a,b)=>b.c-a.c)[0];return {D,tot,here,best,full:best&&best.c===tot&&tot>1?best:null}}
+function l2Step(it){if(it.r)return l2Done(it.r)?7:5;const v=it.v,yes=l2Team(v).filter(x=>x.ans==='yes');const f=[1,v.ans==='yes',!!v.loc,yes.length>=4,!!v.date];let i=0;while(i<f.length&&f[i])i++;return i}
+function l2Items(){const I=S.invites||[],out=[],linked=new Set(I.map(v=>v.room).filter(Boolean));
+  I.forEach(v=>out.push({k:'inv',id:v.id,v,r:l2Room(v.room),test:!!v.test,name:v.subject||'',g:v.g,lang:v.lang}));
+  (S.roomList||[]).filter(r=>r.status!=='pre'&&!linked.has(r.code)).forEach(r=>out.push({k:'room',id:r.code,r,test:!!r.rehearsal,name:r.code===LEGACY_ROOM?'ערי':(r.subject||''),g:r.gender,lang:r.lang}));
+  out.forEach(it=>{it.st=l2Step(it);it.col=it.r?(l2Done(it.r)?'done':'eve'):'inv';it.code=it.r?.code||it.v?.rc||'';it.t=it.r?.eve||Date.parse(it.v?.at||'')||0});
+  return out.sort((a,b)=>b.t-a.t)}
+const l2Spr=it=>`img/${it.g==='f'?'ow-girl':'ow-boy'}.png`;
+function l2Balls(s,lbl=true){return `<div class="l2balls">${L2B.map((b,i)=>`<img src="img/${b}.webp" class="${i<s?'':i===s?'now':'off'}" alt="" title="${L2S[i]}">`).join('')}${lbl?`<span>${s>=7?'אחרי החשיפה':L2S[s]}</span>`:''}</div>`}
+function l2Chip(it){const v=it.v,r=it.r;
+  if(r){if(l2Done(r))return `<span class="l2c">${l2Day(r.eve)}</span>`;if(r.open)return `<span class="l2c g">● ערב פעיל</span>`;return v?.date?`<span class="l2c ${l2Today(v.date)?'g':'b'}">${l2Today(v.date)?'היום · '+String(v.date).slice(11):invFmt(v.date)}</span>`:`<span class="l2c b">פתוח</span>`}
+  if(v.ans!=='yes'){const d=l2Days(v);return d>=7&&!v.test?`<span class="l2c r">${d} ימים בלי תשובה</span>`:`<span class="l2c a">מחכה לתשובה</span>`}
+  const m=l2Miss(v);return m.length?`<span class="l2c a">חסר ${m.length===1?m[0][0]:m.length+' דברים'}</span>`:`<span class="l2c g">מוכן לפתיחה</span>`}
+// the one next step of a subject: [what, button html, priority (lower = more urgent)]
+function l2Next(it){const v=it.v,r=it.r,c=esc(r?.code||''),go=`onclick="setTimeout(()=>location.reload(),30)"`;
+  if(r){if(l2Done(r))return ['התוצאות והסיכומים',`<a class="btn ghost small" href="#admin=${c}" ${go}>📊 תוצאות</a>`,9];
+    const today=l2Today(v?.date);return [r.open?'הערב רץ עכשיו':today?'הערב היום'+(v.date.length>10?' ב־'+v.date.slice(11):''):'הערב פתוח ומחכה',`<a class="btn small" href="#screen=${c}">▶ פתיחה במסך</a>`,r.open||today?0:6]}
+  const m=l2Miss(v),P=l2Poll(v),id=esc(v.id);
+  if(v.ans!=='yes'){const d=l2Days(v);return [d?`ההזמנה נשלחה לפני ${d} ימים`:'ההזמנה נשלחה היום',v.test?`<a class="btn ghost small" href="${esc(invLink(v,v.id))}" target="_blank" rel="noopener">לפתוח כנבדק</a>`:`<a class="btn ghost small" target="_blank" rel="noopener" href="${l2Wa(l2Nudge(v,m))}">🔔 להזכיר</a>`,d>=5?2:7]}
+  if(P.full&&!v.date)return [`${invFmt(P.full.d)} מתאים לכל מי שענה`,`<button class="btn small" data-invset="${id}|${P.full.d}">לקבוע ${l2D(P.full.d)}</button>`,1];
+  if(m.length)return ['חסר: '+m.map(x=>x[0]).join(' · '),v.test?`<button class="btn ghost small" data-lf="inv|${id}" data-lft="inv">✏️ למלא</button>`:`<a class="btn ghost small" target="_blank" rel="noopener" href="${l2Wa(l2Nudge(v,m))}">🔔 להזכיר</a>`,3];
+  return ['הכול מוכן, אפשר לפתוח את הערב',`<button class="btn small" data-inv="${id}">🎮 פתיחת הערב</button>`,1]}
+function l2Minis(v){const T=l2Team(v);if(!T.length)return '';return `<div class="l2minis">${T.slice(0,10).map(x=>`<span title="${esc(x.n||'')}"><img src="img/mini/${/^\d+$/.test(String(x.av??''))?x.av:'22'}.png" alt=""${x.av==null?' class="nav"':''}><i class="${x.ans==='yes'?'':x.ans==='no'?'n':'w'}">${x.ans==='yes'?'✓':x.ans==='no'?'✕':'…'}</i></span>`).join('')}</div>`}
+function l2Res(r){const R=r?.result;if(!R)return '';const sp=R.spriteData?spriteURL(R.spriteData):'';return `<div class="l2res">${sp?`<img class="mon" src="${sp}" alt="">`:''}<div><b>${esc(R.finalName||R.lineName||'')}</b><div class="l2types">${(R.types||[]).map(t=>`<img src="img/ic-${t}.webp" alt="" title="${t}">`).join('')}</div></div></div>`}
+function l2Card(it){const v=it.v,r=it.r,[nt,nb]=l2Next(it),T=l2Team(v),yes=T.filter(x=>x.ans==='yes').length;
+  const facts=it.col==='done'?[r.pre?.n?`👥 ${r.pre.n} משתתפים`:'',r.lang==='en'?'English':'']:[v?.date?`📅 ${invFmt(v.date)}`:v?.dates?.length?`📅 ${v.dates.length} מועדים מוצעים`:'',T.length?`👥 ${yes}/${T.length} באים`:r?.pre?.n?`👥 ${r.pre.n}`:'',v?.loc?`📍 ${esc(String(v.loc.a||'').split(',')[0])}`:'',r?.rehearsal&&r.fast?'⏩ מהיר':''];
+  return `<div class="l2fc${it.test?' trial':''}" data-lf="${it.k}|${esc(it.id)}" data-q="${esc((it.name+' '+it.code).toLowerCase())}">
+   <div class="l2fh"><img src="${l2Spr(it)}" alt=""><div class="grow"><div class="nm">${esc(it.name)}</div>${it.code?`<span class="labcode l2code">${esc(it.code)}</span>`:''}</div>${it.test?'<span class="l2c p">🧪</span>':''}${l2Chip(it)}</div>
+   ${it.col==='done'&&r?.result?l2Res(r):l2Balls(it.st)}${v?l2Minis(v):''}
+   <div class="l2facts">${facts.filter(Boolean).map(x=>`<span>${x}</span>`).join('')}</div>
+   <div class="l2next"><span class="k">הבא</span><span class="grow ivstuck">${nt}</span>${nb}${v&&!r&&v.ans==='yes'&&!nb.includes('data-inv=')?`<button class="btn ghost small l2ico" data-inv="${esc(v.id)}" title="פתיחת הערב" aria-label="פתיחת הערב">🎮</button>`:''}</div></div>`}
+function l2Home(items){const vis=items.filter(it=>S.l2tr||!it.test),T=S.l2tr?items.filter(it=>it.test):[];
+  const todo=vis.filter(it=>it.col!=='done').map(it=>({it,n:l2Next(it)})).filter(x=>x.n[2]<=3).sort((a,b)=>a.n[2]-b.n[2]).slice(0,4);
+  const hr=new Date().getHours(),hi=hr<5?'לילה טוב':hr<12?'בוקר טוב':hr<17?'צהריים טובים':'ערב טוב';
+  const oak=`<div class="l2oak"><img src="img/tr-oak.webp" alt=""><div class="grow"><div class="say">${hi}, שושו! <small>${todo.length?(todo.length===1?'דבר אחד מחכה לך':todo.length+' דברים מחכים לך'):'אין כרגע משהו שמחכה לך. הכול זז לבד.'}</small></div>
+   ${todo.length?`<div class="l2todo">${todo.map(({it,n},i)=>`<div class="it" data-lf="${it.k}|${esc(it.id)}"><span class="cur">${i?'':'▶'}</span><img src="img/${L2B[Math.min(6,it.st)]}.webp" alt=""><span class="grow"><b>${esc(it.name)}</b> · ${n[0]}</span>${n[1]}</div>`).join('')}</div>`:''}</div></div>`;
+  const real=items.filter(it=>!it.test),runs=real.filter(it=>it.col==='done'),ppl=runs.reduce((a,it)=>a+(+it.r.pre?.n||0),0),openI=real.filter(it=>it.k==='inv'&&!it.r).length;
+  const yesF=real.reduce((a,it)=>a+l2Team(it.v).filter(x=>x.ans==='yes').length,0),tc={};runs.forEach(it=>(it.r.result?.types||[]).forEach(t=>tc[t]=(tc[t]||0)+1));const top=Object.entries(tc).sort((a,b)=>b[1]-a[1])[0];
+  const kp=[['badge-8.webp',runs.length,'ערבים שהורצו'],['mini/22.png',ppl||'—','משתתפים בערבים'],['it-poke-ball.webp',openI,'הזמנות פתוחות'],['it-great-ball.webp',yesF,'חברים שאמרו כן'],[top?`ic-${top[0]}.webp`:'it-master-ball.webp',top?(TYPE_HE[top[0]]||top[0]):'—',top?`הסוג שיצא הכי הרבה (${top[1]})`:'עוד אין תוצאות']];
+  const kpis=`<div class="l2kpis">${kp.map(([i,b,s])=>`<div class="kpi"><img src="img/${i}" alt=""><div><b>${b}</b><span>${s}</span></div></div>`).join('')}</div>`;
+  const col=(k,ic,t,hint)=>{const L=vis.filter(it=>it.col===k);return `<div class="l2col"><div class="l2colh"><img src="img/${ic}.webp" alt=""><b>${t}</b><span class="n">${L.length}</span><span class="hint">${hint}</span></div>${L.map(l2Card).join('')||`<p class="l2empty">${k==='inv'?'אין הזמנות פתוחות. "+ חדש" פותח אחת.':k==='eve'?'אין ערב פתוח.':'עוד אין ערבים שנגמרו.'}</p>`}</div>`};
+  const board=`<div class="l2cols">${col('inv','it-poke-ball','בהזמנה','מזמינים ומתאמים')}${col('eve','it-ultra-ball','ערבים','לפני ובזמן')}${col('done','it-master-ball','ארכיון','אחרי החשיפה')}</div>`;
+  const list=`<div class="l2card"><table class="l2lt"><tr><th>נבדק</th><th>שלב</th><th>תאריך</th><th>צוות</th><th>מקום</th><th>הבא</th><th></th></tr>${vis.map(it=>{const v=it.v,[nt,nb]=l2Next(it),T=l2Team(v);return `<tr data-lf="${it.k}|${esc(it.id)}" data-q="${esc((it.name+' '+it.code).toLowerCase())}"><td><div class="row" style="gap:8px"><img src="${l2Spr(it)}" style="height:30px" alt=""><b>${esc(it.name)}</b>${it.code?`<span class="labcode l2code">${esc(it.code)}</span>`:''}${it.test?'<span class="l2c p">🧪</span>':''}</div></td><td>${l2Balls(it.st,false)}</td><td>${v?.date?invFmt(v.date):it.r?l2Day(it.r.eve):'—'}</td><td>${T.length?T.filter(x=>x.ans==='yes').length+'/'+T.length:it.r?.pre?.n||'—'}</td><td>${esc(String(v?.loc?.a||v?.place||(v?INV_PLACE:'')).split(',')[0])||'—'}</td><td class="l2mut">${nt}</td><td>${nb}</td></tr>`}).join('')}</table></div>`;
+  const done=S.niDone?`<div class="l2card l2done"><img src="img/it-poke-ball.webp" alt=""><div class="grow"><b>ההזמנה של ${esc(S.niDone.subject)} מוכנה. לשלוח לו:</b><div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">${S.niDone.test?'':`<a class="btn small l2wa" target="_blank" rel="noopener" href="${l2Wa(invMsg(S.niDone,S.niDone.id))}">בוואטסאפ</a>`}<button class="btn ghost small" data-copy="${esc(invMsg(S.niDone,S.niDone.id))}">להעתיק</button><button class="btn ghost small" data-lf="inv|${esc(S.niDone.id)}">לתיק שלו</button></div></div><button class="x" data-l2nodone="1" aria-label="סגירה">✕</button></div>`:'';
+  const trials=S.l2tr?`<div class="l2trial"><span class="grow">🧪 <b>ניסויים</b> · חברים מדומים ובוטים עונים לבד, ושום הודעה לא יוצאת באמת. ${T.length} פתוחים.</span><button class="btn ghost small" data-niopen="1">+ הזמנת ניסוי</button><button class="btn ghost small" data-nropen="1">+ ערב ניסוי</button></div>`:'';
+  return `${done}${oak}${kpis}${trials}<div class="l2bh"><h2 class="grow">הערבים</h2><div class="l2seg"><button class="${S.l2view!=='list'?'on':''}" data-l2view="board">לוח</button><button class="${S.l2view==='list'?'on':''}" data-l2view="list">רשימה</button></div></div>${S.l2view==='list'?list:board}`}
+// ---- the file
+function l2Cur(){const f=S.lf;if(!f)return null;return l2Items().find(it=>it.k===f.k&&it.id===f.id)||null}
+function l2Acc(id,ic,t,s,st,body){const o=(S.lacc||(S.lacc={plan:1}))[id];return `<div class="l2acc${o?' open':''}"><button class="l2acch" data-lacc="${id}"><span class="ai">${ic}</span><span class="grow"><b>${t}</b><small>${s}</small></span>${st}<span class="chev">‹</span></button>${o?`<div class="l2accb">${body}</div>`:''}</div>`}
+function l2Over(it){const v=it.v,r=it.r;let h='';
+  if(v){const m=l2Miss(v),T=l2Team(v),yes=T.filter(x=>x.ans==='yes'),P=l2Poll(v),id=esc(v.id);
+    const act=x=>x[2]==='📅'&&P.full?`<button class="btn small" data-invset="${id}|${P.full.d}">לקבוע ${l2D(P.full.d)}</button>`:x[2]==='📅'?`<button class="btn ghost small" data-lft="inv">לטבלת המועדים</button>`:x[2]==='📍'||x[2]==='👥'?`<button class="btn ghost small" data-lft="inv" data-fill2="${id}">✏️ למלא בשבילו</button>`:x[2]==='🧢'?`<button class="btn ghost small" data-lft="prep">למאמנים</button>`:'';
+    const sub={'✉️':`נשלחה ${l2Days(v)?'לפני '+l2Days(v)+' ימים':'היום'}`,'📍':`ברירת המחדל: ${esc(v.place||INV_PLACE)}`,'👥':`${T.length} ברשימה, צריך לפחות 4`,'⏳':T.filter(x=>x.ans==='inv').map(x=>esc(x.n||'')).join(', '),'📅':P.D.length?`${P.best?.c||0} מתוך ${P.tot} סימנו את המועד הכי טוב`:'','🧢':'השמות של המאמנים'};
+    const ok=[v.ans==='yes'&&'אמר כן',v.loc&&'מקום נקבע',yes.length&&`${yes.length} חברים באים`,v.date&&'תאריך נקבע',Array.isArray(v.tr)&&v.tr.length&&'מאמנים',r&&'הערב נפתח'].filter(Boolean);
+    h+=`<div class="l2card l2sec"><div class="row"><h2 class="grow">מה חסר</h2><span class="l2c ${m.length?'a':'g'}">${m.length?m.length+' פתוחים':'הכול מוכן'}</span></div>
+     ${m.map(x=>`<div class="l2ck"><span class="ic w">${x[2]}</span><div class="grow"><b>${x[0]}</b><small>${sub[x[2]]||''}</small></div>${act(x)}</div>`).join('')}
+     ${ok.length?`<div class="l2ck"><span class="ic ok">✓</span><div class="grow l2mut">${ok.join(' · ')}</div></div>`:''}
+     ${m.length&&!v.test?`<div class="row" style="margin-top:6px"><a class="btn small l2wa" target="_blank" rel="noopener" href="${l2Wa(l2Nudge(v,m))}">תזכורת אחת ל${esc(v.subject)} עם כל מה שחסר</a></div>`:''}</div>`;
+    const ev=[[v.at,`ההזמנה נפתחה ל${esc(v.subject)}`],...T.filter(x=>x.at).map(x=>[x.at,`${esc(x.n||'')} ${x.ans==='yes'?(x.r?'יענה מרחוק':'אמר כן'):x.ans==='no'?'לא יכול':'נוסף לצוות'}`]),...(r?[[r.eve,`הערב נפתח: ${esc(r.code)}`]]:[])].filter(x=>x[0]).map(x=>[typeof x[0]==='number'?x[0]:Date.parse(x[0]),x[1]]).filter(x=>x[0]).sort((a,b)=>a[0]-b[0]);
+    h+=`<div class="l2card l2sec"><h2>מה קרה עד עכשיו</h2><div class="l2tl">${ev.map(([t,s])=>`<div>${s}<span>${new Date(t).toLocaleDateString('he-IL',{day:'numeric',month:'numeric'})} · ${new Date(t).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}</span></div>`).join('')}${v.date?`<div>התאריך: ${invFmt(v.date)}<span>נקבע</span></div>`:''}</div></div>`}
+  else h+=`<div class="l2card l2sec"><h2>הערב הזה נפתח בלי הזמנה</h2><p class="l2mut" style="margin:0">${r.rehearsal?'ערב ניסוי: בוטים משחקים במקום המשתתפים.':'השמות והמאמנים הוקלדו כשהערב נפתח.'} נפתח ${l2Day(r.eve)}.</p></div>`;
+  const kv=[['תאריך',v?.date?invFmt(v.date):v?'<span class="l2c a">עוד לא נקבע</span>':l2Day(r?.eve)],['מקום',v?`📍 ${esc(v.loc?.a||v.place||INV_PLACE)}${v.loc?'':' <span class="l2mut">(עוד לא אושר)</span>'}`:''],['שפה',(v?.lang||r?.lang)==='en'?'English':'עברית'],
+    ['מאמנים',Array.isArray(v?.tr)?v.tr.map(x=>x?esc(x):'<span class="l2mut">חסר</span>').join(' · '):''],['קוד ערב',it.code?`<span class="labcode l2code">${esc(it.code)}</span>${r?'':' <span class="l2mut">שמור מראש</span>'}`:''],['מנחה',r?.host?.name?esc(r.host.name):''],['נ.ב.',v?.ps?`"${esc(v.ps)}"`:'']].filter(x=>x[1]);
+  const T=l2Team(v),names=r?.pre?.names||[];
+  const team=v?`<div class="l2pp"><img src="${l2Spr(it)}" alt=""><b class="grow">${esc(it.name)}</b><span class="l2c b">${it.g==='f'?'הנבדקת':'הנבדק'}</span></div>${T.map(x=>`<div class="l2pp"><img src="img/mini/${/^\d+$/.test(String(x.av??''))?x.av:'22'}.png" alt=""><span class="grow">${esc(x.n||'')}${x.o?' <small class="l2mut">(רשות)</small>':''}</span>${x.ans==='yes'?`<span class="l2c g">✓ ${x.r?'מרחוק':'בא'}</span>`:x.ans==='no'?'<span class="l2c r">לא יכול</span>':'<span class="l2c">לא ענה</span>'}</div>`).join('')}`
+    :names.map(n=>`<div class="l2pp"><img src="img/mini/22.png" alt=""><span class="grow">${esc(n)}</span></div>`).join('')||'<p class="l2mut" style="margin:0">בלי שמות מראש.</p>';
+  return `<div class="l2g2"><div class="l2stack">${h}</div><div class="l2stack"><div class="l2card l2sec"><h3>בקצרה</h3><dl class="l2kv">${kv.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div>
+   <div class="l2card l2sec"><div class="row"><h3 class="grow">הצוות</h3>${v?`<span class="l2mut">${T.filter(x=>x.ans==='yes').length}/${T.length} באים</span>`:''}</div>${team}</div></div></div>`}
+function l2Inv(it){const v=it.v;if(!v)return `<div class="l2card l2sec l2center"><img src="img/it-poke-ball.webp" alt=""><h2>אין הזמנה לערב הזה</h2><p class="l2mut">הערב נפתח ישירות, בלי הזמנה. כל השאר נמצא ב"הכנת הערב" וב"הערב".</p></div>`;
+  const P=l2Poll(v),T=l2Team(v),id=esc(v.id),nph=Object.values(v.ph||{}).flat().length,mk=(x,d)=>(x.d||[]).includes(d);
+  const poll=P.D.length?`<table class="l2poll"><tr><th></th><th><img src="${l2Spr(it)}" alt="">${esc(v.subject)}</th>${P.here.map(x=>`<th><img src="img/mini/${/^\d+$/.test(String(x.av??''))?x.av:'22'}.png" alt="">${esc(x.n||'')}</th>`).join('')}<th></th><th></th></tr>
+    ${P.D.map(({d,c})=>`<tr class="${v.date===d?'set':P.full?.d===d?'best':''}"><td>${v.date===d?'🏆 ':''}${invFmt(d)}</td><td class="${(v.sd||[]).includes(d)?'y':'n'}">${(v.sd||[]).includes(d)?'✓':'—'}</td>${P.here.map(x=>`<td class="${mk(x,d)?'y':'n'}">${mk(x,d)?'✓':(x.d||[]).length?'✕':'—'}</td>`).join('')}<td><div class="l2bar"><i style="width:${Math.round(c/P.tot*100)}%"></i></div><small>${c}/${P.tot}</small></td><td>${v.date===d?'<span class="l2c g">נקבע</span>':`<button class="btn ${P.full?.d===d?'':'ghost'} small" data-invset="${id}|${d}">לקבוע</button>`}</td></tr>`).join('')}</table><p class="l2mut l2sm">${v.date?'לחיצה על מועד אחר תחליף את התאריך לכולם.':'לחיצה על "לקבוע" קובעת את המועד לכולם. מי שלא סימן כלום מופיע כ"—" ולא חוסם.'}</p>`:'<p class="l2mut">אין מועדים בהזמנה הזאת.</p>';
+  const team=`<table class="l2lt"><tr><th>חבר</th><th>תשובה</th><th>איך</th><th>מועדים</th><th>דמות</th></tr>${T.map(x=>`<tr><td><div class="row" style="gap:8px"><img src="img/mini/${/^\d+$/.test(String(x.av??''))?x.av:'22'}.png" style="height:28px" alt="">${esc(x.n||'')} ${x.g==='f'?'♀':'♂'}</div></td><td>${x.ans==='yes'?'<span class="l2c g">כן</span>':x.ans==='no'?'<span class="l2c r">לא יכול</span>':'<span class="l2c">ממתין</span>'}</td><td>${x.ans==='yes'?(x.r?'מרחוק':'פנים אל פנים'):'—'}${x.o?' · רשות':''}</td><td>${x.ans==='yes'&&!x.r?(x.d||[]).length+'/'+P.D.length:'—'}</td><td>${x.av!=null?'✓':'—'}</td></tr>`).join('')||'<tr><td colspan="5" class="l2mut">עוד אין חברים ברשימה.</td></tr>'}</table>`;
+  const fill=S.fillOpen===v.id?`<div class="labfill"><p class="labsm" style="margin:0">מה שתמלא כאן מופיע אצל ${esc(v.subject)} מיד.</p>
+     <div class="row" style="gap:6px;flex-wrap:wrap"><input type="text" placeholder="שם של חבר" value="${esc(S.fln||'')}" oninput="S.fln=this.value" style="flex:1 1 140px"><button class="np-o labo ${S.flg!=='f'?'on':''}" data-flg="m">בן ♂</button><button class="np-o labo ${S.flg==='f'?'on':''}" data-flg="f">בת ♀</button><button class="btn small" data-fladd="${id}">+ לצוות</button></div>
+     <div class="row" style="gap:6px"><input type="text" placeholder="מקום (כתובת בתל אביב)" value="${esc(S.flp??(v.loc?.a||''))}" oninput="S.flp=this.value" style="flex:1"><button class="btn small" data-flp="${id}">לקבוע מקום</button></div></div>`:'';
+  const phs=`${nph?`<button class="btn ghost small" data-phview="${id}">📷 ${S.phOpen===v.id?'להסתיר':'להראות'} ${nph} תמונות</button>`:'<p class="l2mut l2sm" style="margin:0">עוד אין תמונות.</p>'}${S.phOpen===v.id?`<div class="ivph">${[0,1,2,3].map(t=>(v.ph?.[t]||[]).length?`<div><b class="labsm">${esc((v.tr||[])[t]||'מאמן '+(t+1))}</b><div class="ivphr">${v.ph[t].map(p=>S.phCache?.[p]?`<img src="${S.phCache[p]}" alt="">`:'<span class="ivphw">…</span>').join('')}</div></div>`:'').join('')}</div>`:''}`;
+  return `<div class="l2g2"><div class="l2stack"><div class="l2card l2sec"><div class="row"><h2 class="grow">מועדים</h2></div>${poll}</div>
+   <div class="l2card l2sec"><div class="row"><h2 class="grow">הצוות</h2><button class="btn ghost small" data-fill="${id}">${S.fillOpen===v.id?'סגירה':'✏️ למלא בשבילו'}</button></div>${fill}${team}</div></div>
+   <div class="l2stack"><div class="l2card l2sec"><h3>ההזמנה של ${esc(v.subject)}</h3><div class="l2link"><code>${esc(invLink(v,v.id))}</code><button class="btn ghost small" data-copy="${esc(invMsg(v,v.id))}">העתקה</button></div>
+     <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">${v.test?'':`<a class="btn small l2wa" target="_blank" rel="noopener" href="${l2Wa(invMsg(v,v.id))}">בוואטסאפ</a>`}<a class="btn ghost small" href="${esc(invLink(v,v.id))}" target="_blank" rel="noopener">לפתוח כנבדק</a></div>
+     <p class="l2mut l2sm">נפתחה ${l2Day(v.at)}${v.lang==='en'?' · באנגלית':''}${v.test?' · 🧪 ניסוי':''}</p></div>
+    <div class="l2card l2sec"><div class="row"><h3 class="grow">מקום</h3>${v.loc?'<span class="l2c g">נקבע</span>':'<span class="l2c a">עוד לא</span>'}</div><p style="margin:0">📍 ${esc(v.loc?.a||v.place||INV_PLACE)}</p></div>
+    <div class="l2card l2sec"><div class="row"><h3 class="grow">תמונות המאמנים</h3><span class="l2mut">${nph}</span></div>${phs}</div></div></div>`}
+function l2Prep(it){const r=it.r,v=it.v;
+  if(!r)return `<div class="l2card l2sec l2center"><img src="img/it-ultra-ball.webp" alt=""><h2>מכינים את הערב אחרי שפותחים אותו</h2><p class="l2mut">התכנית, הליהוק, הדמויות ותפקידי ההקראה נקבעים לכל ערב בנפרד. כשפותחים את הערב, השמות, הדמויות, המאמנים והתמונות עוברים מההזמנה לבד.</p>${v&&Array.isArray(v.tr)?`<p>המאמנים עד עכשיו: <b>${v.tr.map(x=>x?esc(x):'חסר').join(' · ')}</b></p>`:''}<button class="btn" data-inv="${esc(v.id)}">🎮 פתיחת הערב</button></div>`;
+  const code=r.code,sk=r.skip||[],nc=8-sk.filter(x=>x[0]==='c').length,nt=3-sk.filter(x=>x[0]==='t'&&x!=='t4').length,m=planMinutes(sk);
+  if(code===LEGACY_ROOM)return `<div class="l2card l2sec"><h2>הערב של ערי</h2><p class="l2mut" style="margin:0">ערב הפיילוט: התכנית והדמויות שלו קבועות ולא משתנים כאן.</p></div>`;
+  if(!CAST)castLoad().then(()=>{if(labOn())roomsView()});else if(S.cs?.room!==code){S.cs=S.cs||{room:'',worlds:CAST.worlds.map(w=>w[0]),seats:null,sel:null};castPickRoom(code)}
+  const C=S.cs,seats=C?.room===code&&C.seats?Object.values(C.seats).flat().filter(Boolean).length:null;
+  return `<div class="l2card l2acs">
+   ${l2Acc('plan','<img src="img/badge-1.webp" alt="">','תכנית הערב',`${nc} קורסים · ${nt} מאמנים · כ־${Math.floor(m/60)}:${String(m%60).padStart(2,'0')} שעות`,'<span class="l2c g">נשמר לבד</span>',planPick(sk,'rs:'+code))}
+   ${l2Acc('chr','<img src="img/tr-silhouette.webp" alt="">','דמויות הערב','המאמנים, הפרופסורים והמשתתפים: שם, ספרייט ומי מופיע איפה',C?.ch?'<span class="l2c g">מוכן</span>':'<span class="l2c">טוען…</span>',C?.room===code?`<div class="cst">${chrLabHTML(C)}</div>`:'<p class="l2mut">טוען…</p>')}
+   ${l2Acc('rd','<img src="img/it-great-ball.webp" alt="">','תפקידי ההקראה','מי מקריא את מי בסצנות',C?.rd?(C.rd.saved?'<span class="l2c g">נשמר</span>':'<span class="l2c">הצעה אוטומטית</span>'):'<span class="l2c">טוען…</span>',C?.room===code?`<div class="cst">${rdLabHTML(C)}</div>`:'<p class="l2mut">טוען…</p>')}
+   ${l2Acc('cast','<img src="img/wi-friends.webp" alt="">','הליהוק','עולמות התוכן ו־73 המושבים של משחקי הסוגים, הסטטים וההתפתחות',seats==null?'<span class="l2c">טוען…</span>':`<span class="l2c ${seats>=73?'g':'a'}">${seats}/73</span>`,CAST&&C?.room===code?castLabHTML(S.roomList||[],'seats'):'<p class="l2mut">טוען את הליהוק…</p>')}</div>`}
+function l2Eve(it){const r=it.r,v=it.v;
+  if(!r)return `<div class="l2card l2sec l2center"><img src="img/it-ultra-ball.webp" alt=""><h2>הערב עוד לא נפתח</h2><p class="l2mut">${v?.date?`התאריך: ${invFmt(v.date)}. `:''}כשפותחים מכאן, טופס הערב מתמלא מההזמנה: השמות, הדמויות, המאמנים והתמונות.</p><button class="btn" data-inv="${esc(v.id)}">🎮 פתיחת הערב</button></div>`;
+  const c=esc(r.code),go=`onclick="setTimeout(()=>location.reload(),30)"`,lk=(ic,t,u)=>`<div class="l2link"><span>${ic} ${t}</span><code>${esc(u)}</code><button class="btn ghost small" data-copy="${esc(u)}">העתקה</button></div>`;
+  const links=`<div class="l2links">${lk('📱','משתתפים',roomLink(r.code))}${lk('🌍','משיבים מרחוק',roomLink(r.code,'remote'))}${lk('🎮','שלט למנחה',roomLink(r.code,'ctl'))}</div>`;
+  const del=r.rehearsal?`<button class="btn ghost small l2del" data-del="${c}">🗑 למחוק את ערב הניסוי</button>`:'';
+  if(l2Done(r)){const R=r.result,sp=R?.spriteData?spriteURL(R.spriteData):'';
+    return `<div class="l2card l2hero">${sp?`<img class="mon" src="${sp}" alt="">`:'<img class="mon fb" src="img/it-master-ball.webp" alt="">'}<div class="grow"><span class="l2mut">${r.revealed?'היכל התהילה':'הערב נסגר'} · ${l2Day(r.eve)}</span><h2>${R?esc(R.finalName||R.lineName||''):'עוד אין תוצאה'}</h2><div class="row" style="gap:8px;margin-top:6px;flex-wrap:wrap"><div class="l2types">${(R?.types||[]).map(t=>`<img src="img/ic-${t}.webp" alt="">`).join('')}</div>${R?.pct?`<span class="l2c g">התאמה ${Math.round(R.pct)}%</span>`:''}${r.pre?.n?`<span class="l2c">${r.pre.n} משתתפים</span>`:''}</div></div></div>
+     <div class="l2g2"><div class="l2card l2sec"><h2>תוצאות, משתתפים וסיכומים</h2><p class="l2mut" style="margin:0 0 10px">התוצאות המלאות, מה היה אם, התמונות, הקבצים ולוח הזמנים, וגם סגירה או פתיחה מחדש.</p><div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn" href="#admin=${c}" ${go}>📊 לתוצאות ולניהול</a><a class="btn ghost" href="#screen=${c}">🏆 היכל התהילה במסך</a></div></div>
+     <div class="l2card l2sec"><h3>קישורים</h3>${links}${del}</div></div>`}
+  return `<div class="l2g2"><div class="l2card l2sec"><div class="row"><h2 class="grow">הערב · <span class="labcode l2code">${c}</span></h2>${r.open?'<span class="l2c g">● פעיל</span>':v?.date&&l2Today(v.date)?'<span class="l2c g">היום</span>':'<span class="l2c b">פתוח, טרם התחיל</span>'}</div>
+    <a class="btn l2big" href="#screen=${c}">▶ פתיחה במסך הגדול</a>${links}</div>
+   <div class="l2card l2sec"><h3>פרטי הערב</h3><dl class="l2kv"><dt>שפה</dt><dd>${r.lang==='en'?'English':'עברית'}</dd><dt>משתתפים</dt><dd>${r.pre?.n||'—'}${(r.pre?.names||[]).length?' · '+r.pre.names.map(esc).join(', '):''}</dd>${r.host?.name?`<dt>מנחה</dt><dd>${esc(r.host.name)}</dd>`:''}${r.rehearsal?`<dt>ניסוי</dt><dd>🧪 בוטים${r.fast?' · ⏩ מהיר':''}</dd>`:''}</dl>
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px"><a class="btn ghost small" href="#admin=${c}" ${go}>⚙️ ניהול, תמונות וקבצים</a>${del}</div></div></div>`}
+function l2File(it){if(!it)return `<button class="l2back" data-l2v="home">→ כל הערבים</button><div class="l2card l2sec">הערב הזה כבר לא קיים.</div>`;
+  const v=it.v,r=it.r,[nt,nb]=l2Next(it),m=v?l2Miss(v).length:0,tab=S.lft||'over';
+  const tabs=[['over','סקירה',m],['inv','ההזמנה'],['prep','הכנת הערב'],['eve',it.col==='done'?'תוצאות':'הערב']];
+  const body=tab==='inv'?l2Inv(it):tab==='prep'?l2Prep(it):tab==='eve'?l2Eve(it):l2Over(it);
+  const menu=`<details class="l2menu"><summary class="btn ghost" aria-label="עוד">⋯</summary><div class="pop">${v?`<button data-copy="${esc(invMsg(v,v.id))}">📋 קישור לנבדק</button><a href="${esc(invLink(v,v.id))}" target="_blank" rel="noopener">👤 לפתוח כנבדק</a>`:''}${r?`<button data-copy="${esc(roomLink(r.code))}">📱 קישור למשתתפים</button><a href="#admin=${esc(r.code)}" onclick="setTimeout(()=>location.reload(),30)">⚙️ ניהול הערב</a>`:''}${v?`<hr><button class="del" data-invdel="${esc(v.id)}">🗑 למחוק את ההזמנה…</button>`:r?.rehearsal?`<hr><button class="del" data-del="${esc(r.code)}">🗑 למחוק את ערב הניסוי…</button>`:''}</div></details>`;
+  return `<button class="l2back" data-l2v="home">→ כל הערבים</button>
+  <div class="l2card l2fhead"><img src="${l2Spr(it)}" alt=""><div class="grow"><div class="row" style="gap:10px;flex-wrap:wrap"><h1>${esc(it.name)}</h1>${l2Chip(it)}${it.test?'<span class="l2c p">🧪 ניסוי</span>':''}</div>
+   <div class="l2mut l2sm">${it.g==='f'?'♀ בת':'♂ בן'} · ${it.lang==='en'?'English':'עברית'}${it.code?` · <span class="labcode l2code">${esc(it.code)}</span>`:''}</div>
+   <div class="l2prog">${L2S.map((s,i)=>`<div class="${i<it.st?'ok':i===it.st?'now':'off'}"><img src="img/${L2B[i]}.webp" alt="">${s}</div>`).join('')}</div></div>
+   <div class="l2fact"><span class="l2mut l2sm">${nt}</span><div class="row" style="gap:8px">${nb}${menu}</div></div></div>
+  <div class="l2tabs">${tabs.map(([k,n,c])=>`<button class="${tab===k?'on':''}" data-lft="${k}">${n}${c?`<span class="cnt">${c}</span>`:''}</button>`).join('')}</div>${body}`}
+function l2Lib(){const lib=S.l2lib||'cast',L=S.roomList||[];const nav=[['cast','wi-friends.webp','ליהוק לערב'],['bank','badge-7.webp','הבנק'],['holo','it-master-ball.webp','קלפי הולו'],['chr','mini/22.png','ספרייטים']];
+  const body=lib==='chr'?chbHTML():castLabHTML(L,lib==='cast'?'':lib);
+  return `<div class="row" style="margin-bottom:12px"><h2 class="grow">הספרייה</h2><span class="l2mut l2sm">משותף לכל הערבים. הליהוק של ערב מסוים נמצא גם בתיק שלו, ב"הכנת הערב".</span></div>
+   <div class="l2lnav">${nav.map(([k,i,n])=>`<button class="${lib===k?'on':''}" ${k==='cast'||k==='chr'?'data-labtab':'data-l2lib'}="${k}"><img src="img/${i}" alt="">${n}</button>`).join('')}</div><div class="l2libb">${body}</div>`}
+function l2Bar(){return `<div class="l2bari"><div class="l2logo"><img src="img/it-poke-ball.webp" alt="">המעבדה של אוק</div>
+  <nav class="l2nav"><button class="${S.l2v!=='lib'?'on':''}" data-labtab="eve">ערבים</button><button class="${S.l2v==='lib'?'on':''}" data-labtab="cast">ספרייה</button></nav><span class="grow"></span>
+  ${S.l2v==='lib'?'':`<label class="l2search">🔍 <input type="search" placeholder="חיפוש נבדק או קוד" value="${esc(S.l2q||'')}" oninput="l2Filter(this.value)"></label>`}
+  <button class="l2tog${S.l2tr?' on':''}" data-labtab="test" aria-pressed="${!!S.l2tr}"><i></i>ניסויים</button><button class="btn" data-niopen="0">+ חדש</button></div>`}
+function l2Filter(q){S.l2q=q;q=String(q||'').trim().toLowerCase();document.querySelectorAll('.lab2 [data-q]').forEach(el=>el.style.display=!q||el.dataset.q.includes(q)?'':'none')}
+function l2Drawer(roomForm){if(!S.niOpen&&!S.nrOpen)return '';const inv=S.niOpen,t=inv?!!S.ni.test:!!S.nrr;
+  return `<div class="l2dim" data-l2close="1"></div><aside class="l2drawer"><div class="l2dway"><button class="${inv?'on':''}" data-drway="inv"><b><img src="img/it-poke-ball.webp" alt="">בהזמנה</b><small>דרגונייט, צוות ומועדים. הערב נפתח ממנה בהמשך.</small></button><button class="${inv?'':'on'}" data-drway="room"><b><img src="img/it-ultra-ball.webp" alt="">ישר לערב</b><small>כשהכול כבר סגור ורק צריך חדר.</small></button></div>
+   <button class="l2dtest${t?' on':''}" data-drtest="1">${t?'☑':'☐'} <b>🧪 ניסוי</b> <small>${inv?'חברים מדומים שעונים לבד, שום הודעה לא יוצאת':'בוטים במקום המשתתפים'}</small></button>${inv?invForm():roomForm()}</aside>`}
+
+function l2Open(x,tab){const [k,...r]=x.split('|');S.lf={k,id:r.join('|')};S.l2v='file';S.lft=tab||'over';S.fillOpen=null;S.phOpen=null;roomsView();window.scrollTo(0,0)}
+
 function roomsView(){
   const app=$('#app');app.hidden=false;invSub();S.ni=S.ni||{n:'',g:'m',lang:'he',dates:[],place:INV_PLACE,ps:'',time:'20:00'};
   if(!S.db||!S.userReady){app.innerHTML=`<div class="col"><p class="eyebrow">PSP · SCREEN</p><h1>מתחבר…</h1></div>`;return}
@@ -3183,21 +3485,25 @@ function roomsView(){
    <button class="btn np-go" data-act="newroom">${S.nrr?'🧪 פתיחת ערב ניסוי':'⚡ פתיחת הערב'}</button></div>`;
   const roomCard=r=>`<div class="card"><div class="row"><b class="grow">${esc(r.subject||'')}</b><span class="labcode">${esc(r.code)}</span></div><p class="muted" style="margin:4px 0 10px">${st(r)}${r.lang==='en'?' · English':''}${r.rehearsal?' · 🧪 ניסוי'+(r.fast?' ⏩':''):''}</p>
    <div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn small" href="#screen=${esc(r.code)}" style="text-decoration:none">פתיחה במסך</a><a class="btn ghost small" href="#admin=${esc(r.code)}" onclick="setTimeout(()=>location.reload(),30)" style="text-decoration:none">ניהול ותמונות</a><button class="btn ghost small" data-copy="${esc(roomLink(r.code))}">קישור למשתתפים</button><button class="btn ghost small" data-copy="${esc(roomLink(r.code,'remote'))}">קישור למשיבים מרחוק</button>${r.rehearsal?`<button class="btn red small" data-del="${esc(r.code)}">מחיקה</button>`:''}<button class="btn ghost small" data-plan="${esc(r.code)}">תכנית הערב${(r.skip||[]).length?` · ${8-(r.skip||[]).filter(x=>x[0]==='c').length}/8 קורסים, ${4-(r.skip||[]).filter(x=>x[0]==='t').length} מאמנים`:''}</button></div>${S.planOpen===r.code?planPick(r.skip||[],'rs:'+r.code):''}</div>`;
-  const empty=t=>`<p class="labempty">${t}</p>`;
-  let body=tab==='cast'?'':tab==='inv'?`${S.niOpen?invForm():`<button class="btn labnew" data-niopen="0">+ הזמנה חדשה</button>`}${invs.map(invCard).join('')||empty('עוד אין הזמנות. כל הזמנה מתחילה כאן, וממשיכה עד הערב עצמו.')}`
-    :tab==='eve'?`${S.nrOpen?roomForm():`<button class="btn labnew" data-nropen="0">+ ערב חדש</button>`}${evs.map(roomCard).join('')||empty('עוד אין ערבים.')}`
-    :`<p class="labnote">🧪 ניסוי הוא הרצה לבדיקה: חברים מדומים עונים לבד, ושום הודעה לא נשלחת באמת.</p>
-     ${S.niOpen?invForm():S.nrOpen?roomForm():`<div class="row" style="gap:8px"><button class="btn labnew grow" data-niopen="1">+ הזמנת ניסוי</button><button class="btn labnew grow" data-nropen="1">+ ערב ניסוי</button></div>`}
-     ${tinv.length?`<h3 class="labh">הזמנות</h3>${tinv.map(invCard).join('')}`:''}${tevs.length?`<h3 class="labh">ערבים</h3>${tevs.map(roomCard).join('')}`:''}${!tinv.length&&!tevs.length?empty('אין ניסויים פתוחים.'):''}`;
-  if(tab==='cast'){body=castLabHTML(L)}
-  if(tab==='chr'){body=chbHTML()}
-  const cnt={inv:invs.length,eve:evs.length,test:tinv.length+tevs.length,cast:CAST?Object.keys(CAST.chars).length:'',chr:chbIds().filter(chbFull).length};
-  app.innerHTML=`<div class="col lab"><div class="labhead"><img src="img/tr-oak.webp" alt=""><div><h1>המעבדה של אוק</h1><p class="muted">הזמנות, ערבים וניסויים, במקום אחד.</p></div></div>
-  <div class="labtabs">${[['inv','✉️ הזמנות'],['eve','🎮 ערבים'],['test','🧪 ניסויים'],['cast','🎭 ליהוק'],['chr','🗂️ דמויות']].map(([k,nm])=>`<button class="labtab${tab===k?' on':''}" data-labtab="${k}">${nm}<small>${cnt[k]}</small></button>`).join('')}</div>
-  ${body}</div>`;
-  if(tab==='chr')chbFilter();
-  app.onclick=async e=>{const b=e.target.closest('button');if(!b){if(e.target.classList?.contains('chbov')&&S.chb){S.chb.open=null;roomsView()}return}
-    if(b.dataset.labtab){S.labTab=b.dataset.labtab;roomsView();return}
+  const page=S.l2v==='lib'?l2Lib():S.l2v==='file'?l2File(l2Cur()):l2Home(l2Items());
+  document.body.classList.add('labday');
+  app.innerHTML=`<div class="lab2"><header class="l2top">${l2Bar()}</header><main class="l2page">${page}</main>${l2Drawer(roomForm)}</div>`;
+  if(S.l2v==='lib'&&S.l2lib==='chr')chbFilter();
+  if(S.l2q)l2Filter(S.l2q);
+  app.onclick=async e=>{
+    {const lf=e.target.closest('[data-lf]');if(lf&&lf.tagName!=='BUTTON'&&!e.target.closest('button,a,input,select,textarea,summary,label')){l2Open(lf.dataset.lf);return}}
+    if(e.target.closest('[data-l2close]')){S.niOpen=false;S.nrOpen=false;S.nrInv=null;roomsView();return}
+    const b=e.target.closest('button');if(!b){if(e.target.classList?.contains('chbov')&&S.chb){S.chb.open=null;roomsView()}return}
+    if(b.dataset.labtab){const k=b.dataset.labtab;S.labTab=k;if(k==='test')S.l2tr=!S.l2tr;else if(k==='cast'||k==='chr'){S.l2v='lib';S.l2lib=k}else{S.l2v='home'}roomsView();return}
+    if(b.dataset.l2v){S.l2v=b.dataset.l2v;S.lf=null;roomsView();window.scrollTo(0,0);return}
+    if(b.dataset.lf){l2Open(b.dataset.lf,b.dataset.lft);return}
+    if(b.dataset.lft){S.lft=b.dataset.lft;if(b.dataset.fill2){S.fillOpen=b.dataset.fill2;S.fln='';S.flp=null}roomsView();return}
+    if(b.dataset.l2view){S.l2view=b.dataset.l2view;roomsView();return}
+    if(b.dataset.l2lib){S.l2lib=b.dataset.l2lib;roomsView();return}
+    if(b.dataset.lacc){const A=S.lacc||(S.lacc={plan:1});A[b.dataset.lacc]=!A[b.dataset.lacc];roomsView();return}
+    if(b.dataset.l2nodone){S.niDone=null;roomsView();return}
+    if(b.dataset.drway){const t=S.niOpen?!!S.ni.test:!!S.nrr;if(b.dataset.drway==='inv'){S.niOpen=true;S.nrOpen=false;S.ni.test=t}else{S.nrOpen=true;S.niOpen=false;S.nrr=t;if(!S.nrInv)S.nrs=[...(S.nrs||[]).filter(x=>!/^t[123]$/.test(x)),'t1','t3']}roomsView();return}
+    if(b.dataset.drtest){if(S.niOpen)S.ni.test=!S.ni.test;else S.nrr=!S.nrr;roomsView();return}
     if(b.closest('.cst')&&await castLabClick(b))return;
     if(b.closest('.chbk')&&chbClick(b))return;
     if(b.dataset.fill){S.fillOpen=S.fillOpen===b.dataset.fill?null:b.dataset.fill;S.fln='';S.flp=null;roomsView();return}
@@ -3221,15 +3527,15 @@ function roomsView(){
     if(b.dataset.nidel){S.ni.dates=S.ni.dates.filter(x=>x!==b.dataset.nidel);roomsView();return}
     if(b.dataset.act==='newinvite'){const N=S.ni,n=(N.n||'').trim().slice(0,40);if(!n){toast('מה השם?');return}if(!N.dates.length){toast('צריך לפחות מועד אחד');return}
       const id=invId(),v={subject:n,g:N.g,lang:N.lang,at:new Date().toISOString(),ans:'open',team:{},dates:[...N.dates],...(N.test?{test:true}:{}),...(N.test&&fakeList(N.fake).length?{fake:fakeList(N.fake).map(([n,g])=>({n,g}))}:{}),...(N.place.trim()&&N.place.trim()!==INV_PLACE?{place:N.place.trim()}:{}),...(N.ps.trim()?{ps:N.ps.trim()}:{})};
-      b.disabled=true;try{await S.db.raw.doc('invites/'+id).set(v);S.niDone={...v,id};S.niOpen=false;S.ni={n:'',g:'m',lang:'he',dates:[],place:INV_PLACE,ps:'',time:'20:00'};toast('ההזמנה נפתחה')}catch(e){console.error(e);toast('לא נשמר. האם הודבקו החוקים החדשים בקונסול?')}roomsView();return}
+      b.disabled=true;try{await S.db.raw.doc('invites/'+id).set(v);S.niDone={...v,id};S.niOpen=false;S.l2v='home';S.ni={n:'',g:'m',lang:'he',dates:[],place:INV_PLACE,ps:'',time:'20:00'};toast('ההזמנה נפתחה')}catch(e){console.error(e);toast('לא נשמר. האם הודבקו החוקים החדשים בקונסול?')}roomsView();return}
     if(b.dataset.invset){const [id,d]=b.dataset.invset.split('|');await S.db.raw.doc('invites/'+id).update({date:d}).catch(()=>toast('לא נשמר'));return}
     if(b.dataset.inv){const v=(S.invites||[]).find(x=>x.id===b.dataset.inv);if(!v)return;const names=Object.values(v.team||{}).filter(x=>x&&x.ans==='yes'&&!x.r).map(x=>x.n);
       S.nrn=v.subject||'';S.nrg=v.g==='f'?'f':'m';S.nrl=v.lang==='en'?'en':'he';S.nrnames=names.join(', ');S.nrc=Math.max(1,Math.min(14,names.length||S.nrc||5));
       S.nrInv=v.id;S.nrr=!!v.test;S.nrOpen=true;S.niOpen=false;S.labTab=v.test?'test':'eve';if(Array.isArray(v.tr)){const sl=trSlotsOf(v.tr);S.nrt=['','',''];sl.forEach((k,j)=>S.nrt[k-1]=String(v.tr[j]||'').slice(0,40));S.nrs=[...(S.nrs||[]).filter(x=>!/^t[123]$/.test(x)),...[1,2,3].filter(k=>!sl.includes(k)).map(k=>'t'+k)]}else S.nrs=[...(S.nrs||[]).filter(x=>!/^t[123]$/.test(x)),'t1','t3'];roomsView();window.scrollTo(0,0);return}
-    if(b.dataset.invdel){const v=(S.invites||[]).find(x=>x.id===b.dataset.invdel);if(!confirm('למחוק את ההזמנה של '+(v?.subject||'')+'?'))return;await S.db.raw.doc('invites/'+b.dataset.invdel).delete().catch(()=>toast('לא נמחק'));if(v?.rc&&!v.room&&(S.roomList||[]).find(r=>r.code===v.rc)?.status==='pre')await S.db.raw.doc('state/'+v.rc).delete().catch(()=>{});return}
+    if(b.dataset.invdel){const v=(S.invites||[]).find(x=>x.id===b.dataset.invdel);if(!confirm('למחוק את ההזמנה של '+(v?.subject||'')+'?'))return;await S.db.raw.doc('invites/'+b.dataset.invdel).delete().catch(()=>toast('לא נמחק'));S.l2v='home';S.lf=null;if(v?.rc&&!v.room&&(S.roomList||[]).find(r=>r.code===v.rc)?.status==='pre')await S.db.raw.doc('state/'+v.rc).delete().catch(()=>{});return}
     if(b.dataset.nrhg){S.nrhg=b.dataset.nrhg;roomsView();return}
     if(b.dataset.nrc){S.nrc=Math.max(1,Math.min(14,(S.nrc||5)+(+b.dataset.nrc)));roomsView();return}
-    if(b.dataset.del){if(!confirm('למחוק את חדר הבדיקה '+b.dataset.del+'?'))return;await S.db.raw.doc('state/'+b.dataset.del).delete().catch(()=>{});await S.db.raw.doc('setup/'+b.dataset.del).delete().catch(()=>{});toast('נמחק');return}
+    if(b.dataset.del){if(!confirm('למחוק את חדר הבדיקה '+b.dataset.del+'?'))return;await S.db.raw.doc('state/'+b.dataset.del).delete().catch(()=>{});await S.db.raw.doc('setup/'+b.dataset.del).delete().catch(()=>{});toast('נמחק');S.l2v='home';S.lf=null;roomsView();return}
     if(b.dataset.plan){S.planOpen=S.planOpen===b.dataset.plan?null:b.dataset.plan;roomsView();return}
     if(b.dataset.pk){const [tgt,k]=b.dataset.pk.split('|');if(tgt==='nrs'){const a=new Set(S.nrs||[]);a.has(k)?a.delete(k):a.add(k);S.nrs=[...a];roomsView();return}
       const code=tgt.slice(3),r=(S.roomList||[]).find(x=>x.code===code);if(!r)return;const a=new Set(r.skip||[]);a.has(k)?a.delete(k):a.add(k);r.skip=[...a];roomsView();
@@ -7083,8 +7389,8 @@ function rdLabHTML(C){if(!C.room)return '';if(!C.rd)return `<div class="card"><p
     <button class="btn ghost small" data-rdauto="1">🎲 הצעה חדשה</button>${secs}<p class="np-h" style="margin:14px 0 6px">לפי משתתף</p><div class="cstwl">${sum}</div>${C.rd.saved?`<p class="muted" style="font-size:12px;margin:8px 0 0">✓ נשמר לערב ${esc(C.room)}</p>`:''}</div>`}
 async function rdLabLoad(code){const C=S.cs;C.rd=null;if(!code)return;const [st,su,ro]=await Promise.all([rawOnce('state/'+code),rawOnce('setup/'+code),rawOnce('setup/'+code+'~asset-roles')]);
   if(S.cs?.room!==code)return;const pres=String(st?.presenter||'').trim(),all=su?.roster||[],ppl=all.filter(p=>p&&p.id&&!p.remote&&!(pres&&String(p.name||'').trim()===pres)),sj=all.find(p=>p.role==='self')?.id;
-  C.rd={ppl,sj,roles:{...Object.fromEntries(RD_KEYS.map(k=>[k,''])),...(ro?.roles||rdAuto(ppl,sj,code))},saved:!!ro};if(!ro)await rdLabSave();else if(S.labTab==='cast')roomsView()}
-async function rdLabSave(){const C=S.cs;if(!C?.room||!C.rd)return;C.rd.saved=false;try{await S.db.raw.doc('setup/'+C.room+'~asset-roles').set({roles:C.rd.roles,at:Date.now()});C.rd.saved=true}catch(e){console.error(e);toast('לא נשמר')}if(S.labTab==='cast')roomsView()}
+  C.rd={ppl,sj,roles:{...Object.fromEntries(RD_KEYS.map(k=>[k,''])),...(ro?.roles||rdAuto(ppl,sj,code))},saved:!!ro};if(!ro)await rdLabSave();else if(labOn())roomsView()}
+async function rdLabSave(){const C=S.cs;if(!C?.room||!C.rd)return;C.rd.saved=false;try{await S.db.raw.doc('setup/'+C.room+'~asset-roles').set({roles:C.rd.roles,at:Date.now()});C.rd.saved=true}catch(e){console.error(e);toast('לא נשמר')}if(labOn())roomsView()}
 function rdLabSet(k,v){const C=S.cs;if(!C?.rd)return;C.rd.roles[k]=v;rdLabSave()}
 // ---------- round 118: THE EVENING'S CHARACTERS (casting professors, trainers and participants in the Lab's 🎭 tab) ----------
 // One registry, CHR (written by app/chars_build.py): every character's name, walking sheet (the mini) and big sprite, always together.
@@ -7180,11 +7486,11 @@ async function chrLabLoad(code){const C=S.cs;C.ch=null;if(!code)return;
   const ppl=ros.length?ros:[{id:'subj',name:String(st?.subject||''),self:true,fixed:1},...names];
   const labels=trs.map(t=>String(t?.label||'')),orig={tr:a?.orig?.tr||labels.slice(),names:a?.orig?.names||Object.fromEntries(ppl.map(p=>[p.id,p.name]))};
   C.ch={prof:a?.prof?PROF_DEFAULT.map((d,i)=>a.prof[i]||d):PROF_DEFAULT.slice(),tr:a?.tr?[0,1,2].map(i=>a.tr[i]||''):['','',''],labels,orig,eyTr:a?.eyTr===true,ppl,ros:!!ros.length,su,st,src:pre.inv?'inv':'oak',subject:String(st?.subject||su?.name||''),saved:!!a,pick:null,grp:'all'};
-  if(!a)await chrLabSave();else if(S.labTab==='cast')roomsView()}
+  if(!a)await chrLabSave();else if(labOn())roomsView()}
 function chrLabEyTr(v){const H=S.cs?.ch;if(!H)return;H.eyTr=!!v;chrLabSave()}
 const chrX=id=>chr(id)?.x||'';
 async function chrLabSave(){const C=S.cs,H=C?.ch;if(!C?.room||!H)return;H.saved=false;
-  try{await S.db.raw.doc('setup/'+C.room+'~asset-chars').set({prof:H.prof,tr:H.tr,orig:H.orig,eyTr:H.eyTr===true,at:Date.now()});H.saved=true}catch(e){console.error(e);toast('לא נשמר')}if(S.labTab==='cast')roomsView()}
+  try{await S.db.raw.doc('setup/'+C.room+'~asset-chars').set({prof:H.prof,tr:H.tr,orig:H.orig,eyTr:H.eyTr===true,at:Date.now()});H.saved=true}catch(e){console.error(e);toast('לא נשמר')}if(labOn())roomsView()}
 function chrIssues(H){const out=[],cnt={};[...H.prof,...H.tr].filter(Boolean).forEach(id=>cnt[id]=(cnt[id]||0)+1);
   const dup=Object.keys(cnt).filter(k=>cnt[k]>1);dup.forEach(id=>out.push(['bad',`אותה דמות מופיעה פעמיים: ${esc(chrName(id))}`]));
   H.tr.forEach((id,i)=>{if((H.st?.skip||[]).includes('t'+(i+1)))return;if(!id)out.push(['warn',`המאמן ${i+1}${H.labels[i]?' ('+esc(H.labels[i])+')':''} עדיין בלי דמות`]);if(!H.labels[i].trim())out.push(['warn',`למאמן ${i+1} אין שם`])});
@@ -7229,7 +7535,7 @@ const chbSeq=id=>{const c=chr(id);return c&&c.s&&c.s[3]>=4?[0,1,2,3]:[0,1,0,2]};
 function chbWalkHTML(id,h,d){const s=chrSheet(id);if(!s)return `<i class="chmi none" style="width:${h*.7}px;height:${h}px">?</i>`;const c=chr(id),m=c.m||[0,0],vis=Math.max(4,s.ch-m[0]-m[1]),k=h/vis*(c.t||1);
   return `<i class="chmi" style="width:${(s.cw*k).toFixed(1)}px;height:${h}px;overflow:hidden"><i class="chbw" data-ch="${esc(id)}" data-d="${d}" data-k="${k.toFixed(4)}" style="display:block;${chrCss(id,d==='*'?'d':d,0,k)};margin-top:${(h-vis*k-m[0]*k).toFixed(1)}px"></i></i>`}
 let CHB_T=0,CHB_N=0;
-function chbTick(){if(S.labTab!=='chr'||!document.querySelector('.chbk')){clearInterval(CHB_T);CHB_T=0;return}CHB_N++;
+function chbTick(){if(!document.querySelector('.chbk')){clearInterval(CHB_T);CHB_T=0;return}CHB_N++;
   document.querySelectorAll('.chbw').forEach(el=>{const id=el.dataset.ch,sq=chbSeq(id),k=+el.dataset.k;let d=el.dataset.d,n=CHB_N;
     if(d==='*'){d='dlur'[Math.floor(n/8)%4]}const f=sq[n%sq.length],r=chrRect(id,d,f);el.style.backgroundPosition=`${(-r[0]*k).toFixed(2)}px ${(-r[1]*k).toFixed(2)}px`})}
 const CHB_GRP=()=>Object.fromEntries(CHR_GRP);
@@ -7250,7 +7556,7 @@ function chbDetail(id){const c=chr(id);if(!c)return '';const s=chrSheet(id),full
     ${s?`<div class="chbdirs">${dirs.map(([d,he])=>`<figure>${chbWalkHTML(id,64,d)}<figcaption>${he}</figcaption></figure>`).join('')}<figure>${chbWalkHTML(id,64,'*')}<figcaption>מסתובב</figcaption></figure></div>`:''}
     ${frames?`<div><p class="muted" style="margin:0 0 6px;font-size:12px">כל הפריימים</p><div class="chbfr">${frames}</div></div>`:''}</div></div>`}
 function chbHTML(){const B=S.chb||(S.chb={q:'',g:'all',x:'',f:'1',open:null});
-  if(!S.chbLd&&S.db?.raw){S.chbLd=1;rawOnce('setup/_chars').then(l=>chrLoadCustom([...Object.keys(l?.list||{}),...Object.keys(l?.fix||{})])).then(()=>{if(S.labTab==='chr')roomsView()})}
+  if(!S.chbLd&&S.db?.raw){S.chbLd=1;rawOnce('setup/_chars').then(l=>chrLoadCustom([...Object.keys(l?.list||{}),...Object.keys(l?.fix||{})])).then(()=>{if(labOn())roomsView()})}
   if(!CHB_T)CHB_T=setInterval(chbTick,170);
   const ids=chbIds(),nf=ids.filter(chbFull).length;
   const cnt=g=>ids.filter(id=>{const c=chr(id);return chbFull(id)&&(g==='all'||(c.cu?'custom':c.g)===g)}).length;
@@ -11383,6 +11689,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 178 · 09/12 14:56';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 09/12 16:18';document.body.appendChild(t)}
 boot();
 </script>
