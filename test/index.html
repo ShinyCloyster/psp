@@ -168,7 +168,7 @@ p{margin:0}
 /* seats */
 .lbstop{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}.lbstop p{flex:1}
 .lbsec{padding:16px 18px;margin-bottom:16px}
-.lbsh,.lbsr{display:grid;grid-template-columns:190px 130px minmax(0,1fr) 128px;gap:12px;align-items:center}
+.lbsh,.lbsr{display:grid;grid-template-columns:190px 130px 74px minmax(0,1fr) 128px;gap:12px;align-items:center}
 .lbsh{font-size:12px;color:var(--l2ink3);padding:8px 8px 6px;border-bottom:1px solid var(--l2line)}
 .lbsr{padding:8px;border-bottom:1px solid var(--l2line2);border-inline-start:3px solid transparent}
 .lbsr.thin{background:#FFF8F6;border-inline-start-color:var(--red)}
@@ -179,7 +179,10 @@ p{margin:0}
 .lbscand img{width:34px;height:34px;border-radius:50%;object-fit:cover;opacity:.75;image-rendering:auto;border:2px solid transparent;transition:transform .15s}
 .lbscand img.s{opacity:1;border-color:#2E9E52}.lbscand span:hover img{transform:scale(1.18)}
 .lbscand em{position:absolute;bottom:-4px;left:-4px;font:700 9.5px var(--body);color:#fff;border-radius:6px;padding:0 3px;font-style:normal}
-.lbscand small{color:var(--l2ink3)}
+.lbscand small{color:var(--l2ink3)}.lbscand img.sec,.lbsseat img.sec{border-style:dashed}.lbscand img.sec:not(.s){border-color:#999}
+.bkavg2{text-align:center;line-height:1.1}.bkavg2 b{display:block;font-size:20px}.bkavg2 small{font-size:11px;color:var(--l2ink3)}
+.bkhs{display:flex;gap:4px;margin:0 0 8px;flex-wrap:wrap}.bkhs button{font:inherit;font-size:13px;padding:4px 12px;border-radius:99px;border:1px solid var(--l2line2);background:#fff;cursor:pointer}.bkhs button.on{background:var(--l2ink,#222);color:#fff}
+.lbci .bkg{font-size:11px;color:var(--l2ink3);display:block}
 .lbsdep{display:flex;align-items:center;gap:6px}.lbsdep b{font:700 24px var(--body)}.lbsdep small{font-size:11px;color:var(--l2ink3);line-height:1.3;white-space:nowrap}
 /* album: a binder with clear sleeves */
 .lbatop{display:flex;align-items:flex-end;gap:12px;margin-bottom:14px}.lbatop h2{font:400 22px var(--display)}
@@ -212,7 +215,7 @@ p{margin:0}
 .lbsubj .lbslots{grid-template-columns:repeat(7,minmax(0,1fr))}
 .lbq{min-height:140px}.lbq img{width:104px;border-radius:6px;filter:brightness(.8)}.lbq b{position:absolute!important;font:400 44px var(--display);color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6)}
 @media(max-width:1180px){.lbslots{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:980px){.lbnav{grid-template-columns:repeat(3,1fr)}.lbwg{grid-template-columns:1fr 1fr}.lbbind{grid-template-columns:1fr}.lbidx{position:static;flex-direction:row;flex-wrap:wrap;max-height:none}.lbsh,.lbsr{grid-template-columns:150px 90px minmax(0,1fr) 70px}}
+@media(max-width:980px){.lbnav{grid-template-columns:repeat(3,1fr)}.lbwg{grid-template-columns:1fr 1fr}.lbbind{grid-template-columns:1fr}.lbidx{position:static;flex-direction:row;flex-wrap:wrap;max-height:none}.lbsh,.lbsr{grid-template-columns:150px 90px 60px minmax(0,1fr) 70px}}
 @media(max-width:700px){.lbnav{grid-template-columns:1fr 1fr}.lbtile small{display:none}.lbwg{grid-template-columns:1fr}.lbsh{display:none}.lbsr{grid-template-columns:1fr auto;}.lbsseat{display:none}.lbslots{grid-template-columns:repeat(2,minmax(0,1fr))}.lbalb{padding:12px}.lbpage{width:100%}.lbhero{flex-direction:column;align-items:center}.lbgrid{grid-template-columns:repeat(2,1fr)}}
 
 /* round 179: the Lab by day. Everything under .lab2; the old dark components inside it (forms, casting, bank, sprites) are re-themed by their variables */
@@ -3159,7 +3162,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796855733';
+const BUILDV='1796856577';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -3618,7 +3621,9 @@ function lbNav(lib){const D=lbData(),M=l2AlbModel(),nsp=(()=>{try{return chbIds(
   return `<div class="lbnav">${T.map(([k,ic,n,t,s])=>`<button class="lbtile${lib===k?' on':''}" ${k==='chr'?'data-labtab':'data-l2lib'}="${k}"><span class="ic"><img src="${ic}" alt=""></span><span class="tx"><b>${n}</b><span>${t}</span><small>${s}</small></span></button>`).join('')}</div>`}
 // the characters
 function lbChars(){const D=lbData(),F=S.lbc||(S.lbc={w:'',d:'',f:{}});let ids=Object.keys(CAST.chars);
-  if(F.w==='_nocard')ids=ids.filter(id=>!pkOK(id));else if(F.w)ids=ids.filter(id=>castWs(id).includes(F.w));
+  let HS='';if(F.w==='_nocard')ids=ids.filter(id=>!pkOK(id));else if(F.w){ids=ids.filter(id=>castWs(id).includes(F.w));const nh=ids.filter(id=>CAST.chars[id].w===F.w).length,h=F.h||'';
+    HS=`<div class="bkhs"><button class="${!h?'on':''}" data-lbh="">הכול (${ids.length})</button><button class="${h==='home'?'on':''}" data-lbh="home">עולם הבית שלהן (${nh})</button><button class="${h==='guest'?'on':''}" data-lbh="guest">אורחות מעולם אחר (${ids.length-nh})</button></div>`;
+    if(h)ids=ids.filter(id=>(CAST.chars[id].w===F.w)===(h==='home'))}
   if(F.d)ids=ids.filter(id=>castRow(id,F.d));
   const sc=id=>F.d?castRow(id,F.d)?.[3]||0:lbRows(id)[0]?.[3]||0;
   if(F.f.m8)ids=ids.filter(id=>sc(id)>=8);if(F.f.def)ids=ids.filter(id=>D.defOf[id]);if(F.f.ev)ids=ids.filter(id=>CAST.chars[id].ev);
@@ -3628,11 +3633,11 @@ function lbChars(){const D=lbData(),F=S.lbc||(S.lbc={w:'',d:'',f:{}});let ids=Ob
   const tog=(k,t)=>`<button class="fchip${F.f[k]?' on':''}" data-lbf="${k}">${t}</button>`;
   const item=id=>{const c=CAST.chars[id],r=F.d?castRow(id,F.d):lbRows(id)[0],d=r?.[1];
     return `<div class="lbci" data-lbch="${id}" data-q="${esc((c.n[0]+' '+c.n[1]+' '+(c.f||'')).toLowerCase())}">${pkOK(id)?pkFlip(id,{w:148}).replace(/<img /g,'<img loading="lazy" '):`<div class="lbnoc"><img loading="lazy" src="img/ch/${id}.webp" alt=""><small>בלי קלף</small></div>`}
-     <b>${esc(c.n[0])}</b><span class="lbcm">${d?`${lbDimIc(d,16)}${esc(lbDimHe(d))} <em style="color:${lbScC(r[3])}">${r[3]}</em>`:'—'}${D.defOf[id]?' <i class="lbdef" title="בליהוק ברירת המחדל">★</i>':''}</span></div>`};
+     <b>${esc(c.n[0])}${F.w&&F.w!=='_nocard'&&c.w!==F.w?`<small class="bkg">🔀 אורחת · הבית: ${esc(lbWName(c.w))}</small>`:''}</b><span class="lbcm">${d?`${lbDimIc(d,16)}${esc(lbDimHe(d))} <em style="color:${lbScC(r[3])}">${r[3]}</em>`:'—'}${D.defOf[id]?' <i class="lbdef" title="בליהוק ברירת המחדל">★</i>':''}</span></div>`};
   return `${bkLogHTML()}<div class="lbbar"><label class="l2search lbsearch">🔍 <input type="search" placeholder="שם בעברית או באנגלית, או מאיפה" value="${esc(S.lbq||'')}" oninput="lbSearch(this.value)"></label>
     <select class="lbsel" onchange="S.lbc.d=this.value;roomsView()"><option value="">כל המימדים</option><optgroup label="סוגים">${grp('type')}</optgroup><optgroup label="סטטים">${grp('stat')}</optgroup><optgroup label="התפתחות">${grp('evo')}</optgroup></select>
     ${tog('m8','ציון 8+')}${tog('def','★ בליהוק ברירת המחדל')}${tog('ev','לפני / אחרי')}<span class="grow"></span><span class="l2mut l2sm">${ids.length} דמויות${F.d?' · ממוין לפי '+esc(lbDimHe(F.d)):''}</span></div>
-   ${wchips}${F.w==='_nocard'?'<p class="l2mut">דמויות בלי קלף מוכן (cards_build.py לא יצר להן קלף).</p>':''}<div class="lbgrid">${ids.map(item).join('')||'<p class="l2empty">אין דמויות שמתאימות לסינון.</p>'}</div>`}
+   ${wchips}${HS}${F.w==='_nocard'?'<p class="l2mut">דמויות בלי קלף מוכן (cards_build.py לא יצר להן קלף).</p>':''}<div class="lbgrid">${ids.map(item).join('')||'<p class="l2empty">אין דמויות שמתאימות לסינון.</p>'}</div>`}
 function lbSearch(q){S.lbq=q;q=String(q||'').trim().toLowerCase();document.querySelectorAll('.lbgrid [data-q]').forEach(el=>el.style.display=!q||el.dataset.q.includes(q)?'':'none')}
 function lbCharPage(id){const c=CAST.chars[id];if(!c)return '';const D=lbData(),R=lbRows(id),ev=c.ev;
   const rows=R.map(r=>`<div class="lbdr"><div class="lbdrh">${lbDimIc(r[1],26)}<b>${esc(lbDimHe(r[1]))}</b><small>${esc(CAST.dims[r[1]]?.[1]||'')}</small><span class="l2c ${r[2]==='P'?'b':''}">${r[2]==='P'?'ראשי':'משני'}</span>${D.defOf[id]===r[1]?'<span class="l2c g">★ יושב כאן בברירת המחדל</span>':''}<span class="grow"></span><b class="lbsc" style="color:${lbScC(r[3])}">${r[3]}</b></div>
@@ -3656,11 +3661,12 @@ function lbWorlds(){const D=lbData();
 // the seats
 function lbSeats(){const D=lbData(),row=(d,v)=>{const need=v[3]+1,st=D.strong[d],thin=st<need,cands=CAST.rows.filter(r=>r[1]===d).sort((a,b)=>b[3]-a[3]),seat=(D.def[d]||[]).filter(Boolean);
     return `<div class="lbsr${thin?' thin':''}"><div class="lbsn">${lbDimIc(d,30)}<div><b>${esc(v[2])}</b><small dir="ltr">${esc(v[1])}</small></div></div>
-     <div class="lbsseat" title="ממוצע של מי שיושב כאן · הכי טוב שאפשר">${seat.map(i=>`<img src="img/ch/${i}.webp" alt="" title="${esc(CAST.chars[i]?.n[0]||i)}" data-lbch="${i}">`).join('')}${Array(Math.max(0,v[3]-seat.length)).fill('<i></i>').join('')}<small class="bkavg">${bkSeatSc(D.def,d)??'—'}<span> · ${bkMean(cands.slice(0,v[3]).map(r=>r[3]))??'—'}</span></small></div>
-     <div class="lbscand">${cands.slice(0,8).map(r=>`<span data-lbch="${r[0]}" title="${esc(CAST.chars[r[0]]?.n[0]||'')}"><img loading="lazy" src="img/ch/${r[0]}.webp" alt=""${r[3]>=8?' class="s"':''}><em style="background:${lbScC(r[3])}">${r[3]}</em></span>`).join('')}${cands.length>8?`<small>+${cands.length-8}</small>`:''}</div>
+     <div class="lbsseat">${seat.map(i=>`<img src="img/ch/${i}.webp" alt="" title="${esc(CAST.chars[i]?.n[0]||i)}${castRow(i,d)?.[2]==='S'?' · משני':''}" data-lbch="${i}"${castRow(i,d)?.[2]==='S'?' class="sec"':''}>`).join('')}${Array(Math.max(0,v[3]-seat.length)).fill('<i></i>').join('')}</div>
+     <div class="bkavg2"><b style="color:${lbScC(bkSeatSc(D.def,d)||0)}">${bkSeatSc(D.def,d)??'—'}</b><small>אפשרי ${bkMean(cands.slice(0,v[3]).map(r=>r[3]))??'—'}</small></div>
+     <div class="lbscand">${cands.slice(0,8).map(r=>`<span data-lbch="${r[0]}" title="${esc(CAST.chars[r[0]]?.n[0]||'')} · ${r[2]==='P'?'ראשי':'משני'}"><img loading="lazy" src="img/ch/${r[0]}.webp" alt="" class="${r[3]>=8?'s':''}${r[2]==='S'?' sec':''}"><em style="background:${lbScC(r[3])}">${r[3]}</em></span>`).join('')}${cands.length>8?`<small>+${cands.length-8}</small>`:''}</div>
      <div class="lbsdep"><b style="color:${thin?'#E3350D':'#2E9E52'}">${st}</b><small>חזקים מתוך ${cands.length}<br>צריך ${need}</small></div></div>`};
-  const sec=(t,title,sub)=>`<div class="l2card lbsec"><div class="row"><h2 class="grow">${title}</h2><span class="l2mut l2sm">${sub}</span></div><div class="lbsh"><span>מימד</span><span>בברירת המחדל</span><span>המועמדים (ירוק = 8+)</span><span>עומק</span></div>${Object.entries(CAST.dims).filter(([d,v])=>v[0]===t).map(([d,v])=>row(d,v)).join('')}</div>`;
-  return `<div class="lbstop bkst"><b>ציון ברירת המחדל: ${bkCastSc(D.def)??'—'}</b><span class="l2mut">ממוצע של כל המושבים. ליד כל מושב: הממוצע של מי שיושב בו · הממוצע של הטובים ביותר שיכלו לשבת בו.</span></div>
+  const sec=(t,title,sub)=>`<div class="l2card lbsec"><div class="row"><h2 class="grow">${title}</h2><span class="l2mut l2sm">${sub}</span></div><div class="lbsh"><span>מימד</span><span>בברירת המחדל</span><span>ממוצע</span><span>המועמדים (ירוק = 8+ · עיגול מקווקו = מימד משני)</span><span>עומק</span></div>${Object.entries(CAST.dims).filter(([d,v])=>v[0]===t).map(([d,v])=>row(d,v)).join('')}</div>`;
+  return `<div class="lbstop bkst"><b>ציון ברירת המחדל: ${bkCastSc(D.def)??'—'}</b><span class="l2mut">ממוצע של כל המושבים. בעמודת "ממוצע": מי שיושב במושב, ומתחת הממוצע של הטובים ביותר שיכלו לשבת בו. עיגול מקווקו = הדמות במימד משני שלה.</span></div>
    <div class="lbstop"><p class="l2mut" style="margin:0">מושב "דליל" = פחות מועמדים חזקים (ציון 8+) ממספר המושבים ועוד אחד, כלומר אין גיבוי אמיתי.</p><button class="btn" data-copy="${esc(lbThinText())}">📋 להעתיק רשימת חוסרים</button></div>
    ${sec('type','סוגים','18 סוגים × 3 דמויות')}${sec('stat','סטטים','6 סטטים × קוטב גבוה ונמוך')}${sec('evo','התפתחות','דרך אחת = דמות אחת')}`}
 function lbThinText(){const D=lbData(),L=[],W=[];Object.entries(CAST.dims).forEach(([d,v])=>{const st=D.strong[d];if(st<v[3]+1)L.push(`- ${v[1]} / ${v[2]} (${v[3]} מושבים): ${st} מועמדים חזקים. היום: ${CAST.rows.filter(r=>r[1]===d).sort((a,b)=>b[3]-a[3]).slice(0,5).map(r=>`${CAST.chars[r[0]]?.n[1]||r[0]} ${r[3]}`).join(', ')||'אין'}`)});
@@ -3752,7 +3758,8 @@ function roomsView(){
     if(b.dataset.l2hl){if(!document.getElementById('albcel')&&!document.querySelector('.albnew'))albCelebrate(b.dataset.l2hl,null,true);return}
     if(b.dataset.l2go){lbGo(b.dataset.l2go);roomsView();return}
     if(b.dataset.lbmore){S.lbMore=!S.lbMore;roomsView();return}
-    if(b.dataset.lbw!=null){S.lbc=S.lbc||{w:'',d:'',f:{}};S.lbc.w=b.dataset.lbw;S.l2lib='chars';S.lbOpen=null;roomsView();return}
+    if(b.dataset.lbw!=null){S.lbc=S.lbc||{w:'',d:'',f:{}};S.lbc.w=b.dataset.lbw;S.lbc.h='';S.l2lib='chars';S.lbOpen=null;roomsView();return}
+    if(b.dataset.lbh!=null){S.lbc.h=b.dataset.lbh;roomsView();return}
     if(b.dataset.lbf){S.lbc=S.lbc||{w:'',d:'',f:{}};S.lbc.f[b.dataset.lbf]=!S.lbc.f[b.dataset.lbf];roomsView();return}
     if(b.dataset.lbdown){S.lbDown=b.dataset.lbdown==='1';document.querySelectorAll('.lbalb .pkf').forEach(f=>f.classList.toggle('fl',S.lbDown));document.querySelectorAll('[data-lbdown]').forEach(x=>x.classList.toggle('on',x.dataset.lbdown===(S.lbDown?'1':'0')));return}
     if(b.dataset.lacc){const A=S.lacc||(S.lacc={plan:1});A[b.dataset.lacc]=!A[b.dataset.lacc];roomsView();return}
@@ -10297,6 +10304,9 @@ function bkHealth(){const out=[],def=CAST.def||{},seen={};
   Object.entries(CAST.dims).forEach(([d,v])=>{const L=(def[d]||[]).slice(0,v[3]),n=L.filter(Boolean).length;if(n<v[3])out.push(['s',`<b>מושב ריק בברירת המחדל</b>: ${esc(lbDimHe(d))} (${n} מתוך ${v[3]})`,'img/badge-7.webp','seats|','למושבים']);
     L.forEach(i=>{if(!i)return;(seen[i]=seen[i]||[]).push(d);const r=castRow(i,d);if(!r)out.push(['ch',`<b>${esc(bkNm(i))}</b> בברירת המחדל ב${esc(lbDimHe(d))}, אבל השורה הזאת מושבתת או לא קיימת`,`img/ch/${i}.webp`,'ch|'+i,'לדמות']);
       else if(r[3]<=6)out.push(['ch',`<b>${esc(bkNm(i))}</b> בברירת המחדל ב${esc(lbDimHe(d))} עם ציון ${r[3]} בלבד`,`img/ch/${i}.webp`,'ch|'+i,'לדמות'])})});
+  {const fs=frCast(def,null)||{},sw=castSWOf(fs,null),cnt={};Object.values(fs).flat().forEach(i=>{if(!i)return;const w=sw[i]||CAST.chars[i]?.w;(cnt[w]=cnt[w]||[]).push(i)});
+   Object.entries(cnt).forEach(([w,L])=>{if(L.length>6)out.push(['w',`<b>${esc(lbWName(w))}</b>: ${L.length} דמויות בברירת המחדל, ובעמוד האלבום יש 6 מקומות (${L.map(bkNm).map(esc).join(', ')})`,`img/wi-${w}.webp`,'seats|','למושבים'])});
+   Object.entries(def).forEach(([d,L])=>(L||[]).forEach(i=>{if(i&&!(fs[d]||[]).includes(i))out.push(['ch',`<b>${esc(bkNm(i))}</b> לא נכנס ל${esc(lbDimHe(d))}: המושב שמור לדמות מ"חברים" שיושבת שם קבוע`,`img/ch/${i}.webp`,'ch|'+i,'לדמות'])}))}
   Object.entries(seen).forEach(([i,L])=>{if(L.length>1)out.push(['ch',`<b>${esc(bkNm(i))}</b> יושב פעמיים בברירת המחדל (${L.map(lbDimHe).map(esc).join(', ')})`,`img/ch/${i}.webp`,'ch|'+i,'לדמות'])});
   const rs=[...CAST.rows],long=rs.filter(r=>bkWords(r[4])>20),noEn=rs.filter(r=>!r[5]||!r[4]),ov=CAST_OV||{},stale=Object.entries({...(ov.rows||{}),...(ov.add||{})}).filter(([k,v])=>v&&v.stale&&!v.off).map(([k])=>k.split('|'));
   const lst=(L,f)=>L.slice(0,5).map(f).join(', ')+(L.length>5?` ועוד ${L.length-5}`:'');
@@ -12087,6 +12097,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 182c · 10/12 00:35';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 183 · 10/12 00:49';document.body.appendChild(t)}
 boot();
 </script>
