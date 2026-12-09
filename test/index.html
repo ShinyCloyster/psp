@@ -1268,6 +1268,14 @@ body.rdpad #app{padding-bottom:var(--rdpad)!important}
 .alc-mic{position:absolute;left:50%;top:44%;font-size:120px;font-style:normal;transform:translateX(-50%);animation:alpowb .6s 1s cubic-bezier(.3,1.6,.5,1) both}
 .alc-crowd{position:absolute;left:0;right:0;bottom:-10px;font-size:46px;text-align:center;letter-spacing:4px;white-space:nowrap;overflow:hidden;animation:alcrowd .5s 1.3s ease-in-out 6 alternate both}
 @keyframes alcrowd{from{transform:translateY(20px)}to{transform:translateY(-6px)}}
+#albcel.alc-qblock{background:linear-gradient(#5c94fc 78%,#c84c0c 78% 80%,#e09c3c 80%)}
+.alc-qb{position:absolute;left:50%;top:46%;width:96px;height:96px;margin:-48px;background:#f8b800;border:5px solid #8b4513;box-sizing:border-box;box-shadow:inset -6px -6px 0 #c87000,inset 6px 6px 0 #ffe080;display:grid;place-items:center;font:56px var(--pixel);color:#fff;text-shadow:3px 3px 0 #8b4513;animation:alqb .25s var(--dl) 3 both}
+@keyframes alqb{50%{transform:translateY(-22px)}}
+.alc-coin{position:absolute;left:50%;top:46%;width:30px;height:44px;margin:-22px -15px;border-radius:50%;background:#ffd800;border:3px solid #c87000;box-sizing:border-box;opacity:0;animation:alcoin .6s var(--dl) ease-out both}
+@keyframes alcoin{0%{opacity:1;transform:translateY(-40px) scaleX(1)}50%{transform:translateY(-150px) scaleX(.2)}100%{opacity:0;transform:translateY(-110px) scaleX(1)}}
+.alc-mush{position:absolute;left:50%;top:46%;font-size:70px;font-style:normal;margin:-35px;animation:almush 1.2s 1.2s ease-out both}
+@keyframes almush{from{transform:translateY(0);opacity:0}30%{opacity:1;transform:translateY(-90px)}to{transform:translate(130px,180px)}}
+.alc-1up{position:absolute;left:0;right:0;top:68%;margin:0;text-align:center;direction:ltr;font:30px var(--pixel);color:#fff;text-shadow:3px 3px 0 #000;animation:alcti .5s 2.1s both}
 .pq32 .pq3row{display:flex;align-items:center;gap:12px}.pq32 .pq3col{display:flex;flex-direction:column;align-items:center;gap:6px}.pq3lab{font-size:22px;font-weight:700;color:#9FA7C7}
 .pqaft{animation:pqevo 3s both;animation-timing-function:steps(1,end);animation-delay:var(--d,0ms)}.pqaft.done{animation:none}
 @keyframes pqevo{0%{opacity:0}1%{opacity:1;filter:brightness(0) invert(1)}13%{opacity:0}24%{opacity:1;filter:brightness(0) invert(1)}33%{opacity:0}41%{opacity:1;filter:brightness(0) invert(1)}48%{opacity:0}54%{opacity:1;filter:brightness(0) invert(1)}59%{opacity:0}64%{opacity:1;filter:brightness(0) invert(1)}68%{opacity:0}72%{opacity:1;filter:brightness(0) invert(1)}75%{opacity:0}78%{opacity:1;filter:brightness(0) invert(1)}80.5%{opacity:0}83%{opacity:1;filter:brightness(0) invert(1)}85%{opacity:0}87%{opacity:1;filter:brightness(0) invert(1) drop-shadow(0 0 30px #fff)}97%{opacity:1;filter:brightness(1.6) drop-shadow(0 0 40px #fff)}100%{opacity:1;filter:none}}
@@ -2868,7 +2876,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796809972';
+const BUILDV='1796810390';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -9975,7 +9983,7 @@ function albFly(id,o,cb){o=o||{};const w=Math.min(innerWidth-80,o.big?300:250),o
   ov.onclick=fly;setTimeout(fly,o.hold||(o.fast?1100:2000))}
 // world completion: the world's own little show (2.9 s), then its holo card
 const ALB_TH={classic:'castle',modern:'balloons',hp:'letters',lotr:'ring',got:'winter',sw:'hyper',friends:'friends',cinema:'leader',tv:'crt',hero:'pow',sitcom:'bubbles',hist:'paper',music:'record',sport:'medal',villain:'mirror',
-  pixar:'lamp',anime:'anime',games:'arcade',israel:'flag',tanakh:'sea',myth:'storm',tales:'book',lit:'quill',singers:'stage'};  // round 167: the new worlds
+  pixar:'lamp',anime:'anime',games:'arcade',israel:'flag',tanakh:'sea',myth:'storm',tales:'book',lit:'quill',singers:'stage',nintendo:'qblock'};  // round 167: the new worlds
 function albParts(n,ch,f){let h='';for(let i=0;i<n;i++){const v=f(i,n);h+=`<i class="alp" style="animation-name:${v.a};${Object.entries(v).map(([k,x])=>'--'+k+':'+x).join(';')}">${Array.isArray(ch)?ch[i%ch.length]:ch}</i>`}return h}
 function albThemeHTML(th){const R=Math.random,pc=(a,b)=>(a+R()*(b-a)).toFixed(1)+'%',s=(a,b)=>(a+R()*(b-a)).toFixed(2)+'s';
   if(th==='castle')return `<i class="alc-cs">🏰</i>`+albParts(26,'✨',(i,n)=>({x:(8+i/n*84).toFixed(1)+'%',y:(62-Math.sin(i/n*Math.PI)*42).toFixed(1)+'%',a:'alpop',dl:(i*.045).toFixed(2)+'s',t:'1.1s',s:'26px'}))+albParts(5,'🎆',()=>({x:pc(10,80),y:pc(6,40),a:'alboom',dl:s(.9,2),t:'1.2s',s:'64px'}));
@@ -10001,6 +10009,7 @@ function albThemeHTML(th){const R=Math.random,pc=(a,b)=>(a+R()*(b-a)).toFixed(1)
   if(th==='storm')return [.35,1.15,1.9].map((d,i)=>`<svg class="alc-bolt" style="--dl:${d}s;left:${[34,62,48][i]}%" viewBox="0 0 60 200"><path d="M34 0 L8 92 H30 L14 200 L54 72 H32 L48 0 Z"/></svg>`).join('')+`<i class="alc-col a">🏛️</i><i class="alc-col b">🏛️</i>`;
   if(th==='book')return `<i class="alc-bk">📖</i>`+albParts(30,['✨','⭐','🌟'],()=>({x:pc(44,56),y:'78%',a:'alsw',dx:(R()*90-45|0)+'vw',dl:s(.4,2),t:s(1.6,2.4),s:(16+R()*18|0)+'px'}))+`<p class="alc-hap">${ll('והם חיו באושר ועושר','…happily ever after')}</p>`;
   if(th==='quill')return `<p class="alc-end${EN?'':' rtl'}">${ll('סוף','The End')}</p><i class="alc-ink${EN?"":" rtl"}">✒️</i>`;
+  if(th==='qblock')return `<i class="alc-qb" style="--dl:.3s">?</i>`+[.3,.55,.8].map(d=>`<i class="alc-coin" style="--dl:${d}s"></i>`).join('')+`<i class="alc-mush">🍄</i><p class="alc-1up">1-UP!</p>`;
   if(th==='stage')return [20,50,80].map((x,i)=>`<i class="alc-beam" style="left:${x}%;--dl:${(i*.2).toFixed(1)}s"></i>`).join('')+`<i class="alc-mic">🎤</i><div class="alc-crowd">${'🙌👏🙌🤘🙌👏🙌🤘🙌👏🙌🤘🙌'}</div>`;
   return ''}
 function albCelebrate(w,cb,lab){const M=lab?null:albModel(),x=lab?{holo:CARDS?.worlds?.[w]?.holo,ids:[],walk:[]}:M?.worlds.find(y=>y.w===w),th=ALB_TH[w]||'castle',wn=LL(CAST.worlds.find(y=>y[0]===w)?.slice(1)||['',''])||w;
@@ -11374,6 +11383,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 168 · 09/12 11:52';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 168 · 09/12 11:59';document.body.appendChild(t)}
 boot();
 </script>
