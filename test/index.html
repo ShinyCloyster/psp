@@ -130,6 +130,19 @@ p{margin:0}
 .lbsc{font:700 20px var(--body)}
 .lbsb{height:6px;border-radius:3px;background:var(--l2line2);margin:6px 0 4px;overflow:hidden}.lbsb i{display:block;height:100%;border-radius:3px}
 .lbdr p{margin:4px 0 0;font-size:13.5px;color:var(--l2ink2)}
+.bked textarea{width:100%;box-sizing:border-box;margin-top:2px;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--l2line2);border-radius:8px;resize:vertical}
+.bked.off{opacity:.55;background:#f4f4f4}.bked .l2c{cursor:pointer;border:0}.bksc{width:64px;font-size:20px;font-weight:800;text-align:center;border:1px solid var(--l2line2);border-radius:8px;padding:2px}
+.bkl{display:block;margin-top:6px;font-size:12px;font-weight:700;color:var(--l2ink2)}.bkl small{font-weight:400;color:var(--l2ink3)}.bkl small.bad,.bkl .bad{color:#E3350D}
+.bknote{width:100%;box-sizing:border-box;margin-top:6px;font-size:13px;padding:5px 8px;border:1px dashed var(--l2line2);border-radius:8px}
+.bkrep{margin:6px 0;padding:6px;background:#FFF3D3;border-radius:8px;font-size:13px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bkadd{border-style:dashed}.bkadd select,.bkw select{font:inherit;padding:4px 6px;border-radius:8px;border:1px solid var(--l2line2)}
+.bkwch{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.bkwch button{display:flex;align-items:center;gap:4px;font-size:12px;padding:3px 8px;border-radius:99px;border:1px solid var(--l2line2);background:#fff;cursor:pointer;opacity:.6}
+.bkwch button.on{opacity:1;background:#E7F5EC;border-color:#2E9E52}.bkwch img{width:16px;height:16px}
+.bklog{margin:0 0 10px;padding:8px 12px;border:1px solid var(--l2line2);border-radius:12px;background:#fff}.bklog summary{cursor:pointer;font-weight:700}.bklog summary small{display:block;font-weight:400;color:var(--l2ink3);font-size:12px}
+.bklog .it{display:flex;gap:8px;align-items:center;padding:5px 0;border-top:1px solid var(--l2line2);font-size:13px}.bklog .it small{display:block;color:var(--l2ink3);font-size:11px}
+.bkavg{font-weight:800;font-size:13px;margin-inline-start:6px;align-self:center}.bkavg span{font-weight:400;color:var(--l2ink3)}
+.bkst{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.bkst b{font-size:18px}
+.bkwsc{display:inline-block;min-width:34px;text-align:center;font-weight:800;background:#E7F5EC;color:#2E9E52;border-radius:8px;padding:1px 6px;margin-inline-end:6px}
 /* worlds */
 .lbwg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .lbwc{background:#fff;border:1px solid var(--l2line);border-radius:16px;box-shadow:var(--l2sh);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
@@ -3146,7 +3159,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796849824';
+const BUILDV='1796855474';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -3390,7 +3403,7 @@ function castLabHTML(L,part){
   const wRow=([k,he])=>{const ids=(byW[k]||[]).sort((a,b)=>(rowsOf(b)[0]?.[3]||0)-(rowsOf(a)[0]?.[3]||0)),n=ids.length,tag=n<6?`<em class="bkbad">חסרות ${6-n} עד 6</em>`:n<8?`<em class="bkmid">${n}</em>`:`<em class="bkok">${n}</em>`;
     return `<details class="bkw"><summary><b>${esc(he)}</b> ${tag}<small>${n} דמויות${C.seats?` · ${ids.filter(i=>seatedNow.has(i)).length} בליהוק`:''}</small></summary><div class="bkch">${ids.map(id=>`<div class="${seatedNow.has(id)?'in':''}"><img src="img/ch/${id}.webp" alt=""><b>${esc(ch(id).n[0])}${ch(id).w!==k?` <small title="עולם הבית: ${esc(wName(ch(id).w))}">🔀</small>`:ch(id).ws?` <small title="גם ב: ${esc(ch(id).ws.map(wName).join(', '))}">＋${ch(id).ws.length}</small>`:''}${seatedNow.has(id)?(wOf(id)===k?' ✓':' ·'):''}</b><span>${rowsOf(id).map(r=>`${esc(castDimHe(r[1]))} ${r[3]}${r[2]==='S'?'*':''}`).join(' · ')||'—'}</span></div>`).join('')}</div></details>`};
   const dRow=([d,v])=>{const rs=CAST.rows.filter(r=>r[1]===d),st=rs.filter(r=>r[3]>=8).length,need=v[3]+1;return `<div class="${st<need?'thin':''}"><b>${esc(castDimHe(d))}</b><span>${st} חזקים (8+) מתוך ${rs.length} · ${v[3]} מושבים</span></div>`};
-  const bank=castSheetHTML(C)+`<div class="card"><h3 style="margin:0 0 4px">📚 הבנק: כל העולמות וכל הדמויות</h3><p class="muted" style="margin:0 0 8px;font-size:13px">${Object.keys(CAST.chars).length} דמויות ב־${CAST.worlds.length} עולמות. בערב עולם נותן עד 6 דמויות למשחקים, ולאלבום צריך 6 בכל עולם. לחיצה על עולם פותחת את הדמויות שלו (* = מימד משני, ✓ = בליהוק הנוכחי).</p>
+  const bank=`<div class="card"><h3 style="margin:0 0 4px">📚 הבנק: כל העולמות וכל הדמויות</h3><p class="muted" style="margin:0 0 8px;font-size:13px">${Object.keys(CAST.chars).length} דמויות ב־${CAST.worlds.length} עולמות. בערב עולם נותן עד 6 דמויות למשחקים, ולאלבום צריך 6 בכל עולם. לחיצה על עולם פותחת את הדמויות שלו (* = מימד משני, ✓ = בליהוק הנוכחי).</p>
     <div class="bkws">${CAST.worlds.map(wRow).join('')}</div>
     <details class="bkw" style="margin-top:8px"><summary><b>עומק לפי מושב</b><small>כמה מועמדים חזקים יש לכל מימד (באדום: פחות ממספר המושבים + 1)</small></summary><div class="bkd">${Object.entries(CAST.dims).map(dRow).join('')}</div></details></div>`;
   // round 165: THE HOLO CARDS. Every world's 7th card; a tap plays that world's completion show and then its holo, as a phone sees it.
@@ -3402,7 +3415,7 @@ function castLabHTML(L,part){
   const S2=C.seats,all=Object.entries(CAST.dims),need=all.reduce((a,[d,v])=>a+v[3],0),empties=[],low=[];let got=0;
   all.forEach(([d,v])=>{const L2=S2[d]||[];got+=L2.filter(Boolean).length;for(let i=0;i<v[3];i++)if(!L2[i])empties.push(castDimHe(d));L2.forEach(id=>{const r=id&&castRow(id,d);if(r&&r[3]<=5)low.push(`${ch(id).n[0]} (${castDimHe(d)}, ${r[3]})`)})});
   const rep=`<div class="cstrep ${empties.length?'bad':'ok'}"><b>${empties.length?`⚠️ ${got} מתוך ${need} מושבים מלאים`:`✅ כל ${need} המושבים מלאים, בלי כפילויות`}</b>
-   ${empties.length?`<br>חסר: ${empties.map(esc).join(' · ')}<br><small>כדאי להוסיף עולם, או לשבץ ידנית דמות עם מימד נוסף.</small>`:''}${low.length?`<br><span class="cstlow">גיבוי אחרון (ציון 5 ומטה): ${low.map(esc).join(' · ')}</span>`:''}</div>`;
+   <br>ציון ממוצע לליהוק: <b>${bkCastSc(S2)??'—'}</b>${empties.length?`<br>חסר: ${empties.map(esc).join(' · ')}<br><small>כדאי להוסיף עולם, או לשבץ ידנית דמות עם מימד נוסף.</small>`:''}${low.length?`<br><span class="cstlow">גיבוי אחרון (ציון 5 ומטה): ${low.map(esc).join(' · ')}</span>`:''}</div>`;
   const seat=(d,i)=>{const id=(S2[d]||[])[i],on=C.sel===d+'|'+i;if(!id)return `<button class="cseat empty ${on?'on':''}" data-cs="${d}|${i}">ריק<small>לחיצה לבחירה</small></button>`;
     const r=castRow(id,d)||[];return `<button class="cseat ${on?'on':''}" data-cs="${d}|${i}"><img src="img/ch/${id}.webp" alt=""><b>${castPinned(d,id)?'📌 ':''}${esc(ch(id).n[0])}</b><small>${esc(wName(wOf(id)))}${ch(id).ws?' 🔀':''}</small><em class="${r[3]<=5?'low':''}">${r[3]}${r[2]==='S'?' · נוסף':''}</em></button>`};
   const cands=d=>{if(!C.sel||C.sel.split('|')[0]!==d)return '';const [dd,ii]=C.sel.split('|'),cur=(S2[dd]||[])[+ii],W=new Set(C.worlds);
@@ -3589,7 +3602,7 @@ function lbData(){const k=CAST.rows.length+'|'+Object.keys(CAST.chars).length;if
   const def=frCast(CAST.def,null)||{},defOf={};Object.entries(def).forEach(([d,L])=>(L||[]).forEach(id=>{if(id)defOf[id]=d}));
   const strong={};Object.keys(CAST.dims).forEach(d=>strong[d]=CAST.rows.filter(r=>r[1]===d&&r[3]>=8).length);
   return S.lbD={k,byW,def,defOf,strong}}
-function lbMissing(){const D=lbData(),out=[];
+function lbMissing(){const D=lbData(),out=bkHealth();
   CAST.worlds.forEach(([k,he])=>{const n=(D.byW[k]||[]).length;if(n<6)out.push(['w',`<b>${esc(he)}</b>: ${n} דמויות, חסרות עוד ${6-n} כדי למלא עמוד באלבום`,`img/wi-${k}.webp`,`chars|${k}`,'לדמויות של העולם'])});
   CAST.worlds.forEach(([k,he])=>{const h=CARDS?.worlds?.[k]?.holo;if(!h)out.push(['h',`<b>${esc(he)}</b>: אין קלף הולו`,'img/it-master-ball.webp',`worlds|${k}`,'לעולם']);else if(CARDS.chars[h]?.ph)out.push(['h',`<b>${esc(he)}</b>: קלף ההולו (${esc(CARDS.chars[h].en)}) עוד בלי תמונה`,'img/it-master-ball.webp',`worlds|${k}`,'לעולם'])});
   const thin=Object.entries(CAST.dims).filter(([d,v])=>D.strong[d]<v[3]+1);if(thin.length)out.push(['s',`<b>${thin.length} מושבים דלים</b>: ${thin.slice(0,6).map(([d])=>esc(lbDimHe(d))).join(', ')}${thin.length>6?'…':''}`,'img/badge-7.webp','seats|','למושבים']);
@@ -3616,7 +3629,7 @@ function lbChars(){const D=lbData(),F=S.lbc||(S.lbc={w:'',d:'',f:{}});let ids=Ob
   const item=id=>{const c=CAST.chars[id],r=F.d?castRow(id,F.d):lbRows(id)[0],d=r?.[1];
     return `<div class="lbci" data-lbch="${id}" data-q="${esc((c.n[0]+' '+c.n[1]+' '+(c.f||'')).toLowerCase())}">${pkOK(id)?pkFlip(id,{w:148}).replace(/<img /g,'<img loading="lazy" '):`<div class="lbnoc"><img loading="lazy" src="img/ch/${id}.webp" alt=""><small>בלי קלף</small></div>`}
      <b>${esc(c.n[0])}</b><span class="lbcm">${d?`${lbDimIc(d,16)}${esc(lbDimHe(d))} <em style="color:${lbScC(r[3])}">${r[3]}</em>`:'—'}${D.defOf[id]?' <i class="lbdef" title="בליהוק ברירת המחדל">★</i>':''}</span></div>`};
-  return `<div class="lbbar"><label class="l2search lbsearch">🔍 <input type="search" placeholder="שם בעברית או באנגלית, או מאיפה" value="${esc(S.lbq||'')}" oninput="lbSearch(this.value)"></label>
+  return `${bkLogHTML()}<div class="lbbar"><label class="l2search lbsearch">🔍 <input type="search" placeholder="שם בעברית או באנגלית, או מאיפה" value="${esc(S.lbq||'')}" oninput="lbSearch(this.value)"></label>
     <select class="lbsel" onchange="S.lbc.d=this.value;roomsView()"><option value="">כל המימדים</option><optgroup label="סוגים">${grp('type')}</optgroup><optgroup label="סטטים">${grp('stat')}</optgroup><optgroup label="התפתחות">${grp('evo')}</optgroup></select>
     ${tog('m8','ציון 8+')}${tog('def','★ בליהוק ברירת המחדל')}${tog('ev','לפני / אחרי')}<span class="grow"></span><span class="l2mut l2sm">${ids.length} דמויות${F.d?' · ממוין לפי '+esc(lbDimHe(F.d)):''}</span></div>
    ${wchips}${F.w==='_nocard'?'<p class="l2mut">דמויות בלי קלף מוכן (cards_build.py לא יצר להן קלף).</p>':''}<div class="lbgrid">${ids.map(item).join('')||'<p class="l2empty">אין דמויות שמתאימות לסינון.</p>'}</div>`}
@@ -3624,30 +3637,31 @@ function lbSearch(q){S.lbq=q;q=String(q||'').trim().toLowerCase();document.query
 function lbCharPage(id){const c=CAST.chars[id];if(!c)return '';const D=lbData(),R=lbRows(id),ev=c.ev;
   const rows=R.map(r=>`<div class="lbdr"><div class="lbdrh">${lbDimIc(r[1],26)}<b>${esc(lbDimHe(r[1]))}</b><small>${esc(CAST.dims[r[1]]?.[1]||'')}</small><span class="l2c ${r[2]==='P'?'b':''}">${r[2]==='P'?'ראשי':'משני'}</span>${D.defOf[id]===r[1]?'<span class="l2c g">★ יושב כאן בברירת המחדל</span>':''}<span class="grow"></span><b class="lbsc" style="color:${lbScC(r[3])}">${r[3]}</b></div>
     <div class="lbsb"><i style="width:${r[3]*10}%;background:${lbScC(r[3])}"></i></div>${r[4]?`<p>${esc(r[4])}</p>`:''}</div>`).join('');
-  return `<div class="l2dim" data-lbx="1"></div><aside class="l2drawer lbpage"><div class="row"><span class="grow"></span><button class="x" data-lbx="1" aria-label="סגירה">✕</button></div>
+  return `<div class="l2dim" data-lbx="1"></div><aside class="l2drawer lbpage"><div class="row"><button class="btn ${S.lbEdit?'':'ghost '}small" data-bk="edit">${S.lbEdit?'✓ סיום עריכה':'✏️ עריכה'}</button><span class="grow"></span><button class="x" data-lbx="1" aria-label="סגירה">✕</button></div>
    <div class="lbhero"><div class="lbtilt">${pkOK(id)?pkFlip(id,{w:230}):`<img src="img/ch/${id}.webp" alt="" style="width:200px;border-radius:50%">`}</div><div class="grow"><h2>${esc(c.n[0])}</h2><p class="l2mut" style="margin:0" dir="auto">${esc(c.n[1])}</p>${c.f?`<p class="l2sm" style="margin:6px 0 0">מתוך <b>${esc(c.f)}</b></p>`:''}
-    <div class="lbwl">${castWs(id).map(w=>`<button class="lbwp" data-lbw="${w}"><img src="img/wi-${w}.webp" alt="">${esc(lbWName(w))}</button>`).join('')}</div>
+    ${S.lbEdit?bkWorldsHTML(id):`<div class="lbwl">${castWs(id).map(w=>`<button class="lbwp" data-lbw="${w}"><img src="img/wi-${w}.webp" alt="">${esc(lbWName(w))}</button>`).join('')}</div>`}
     ${CARDS?.chars?.[id]?`<p class="l2mut l2sm" style="margin:8px 0 0">בקלף: HP ${CARDS.chars[id].hp} · ${esc(CARDS.chars[id].atk)} ${CARDS.chars[id].dmg}</p>`:''}</div></div>
    ${ev&&pkOK(ev[0])&&pkOK(ev[1])?`<div class="lbev"><div>${pkFlip(ev[0],{w:110})}<small>לפני</small></div><span>➜</span><div>${pkFlip(ev[1],{w:110})}<small>אחרי</small></div></div>`:''}
-   <h3 style="margin:6px 0 0">איפה ${esc(c.n[0])} יכול${''} לשבת (${R.length})</h3><div class="lbdrs">${rows||'<p class="l2mut">אין שורות ליהוק.</p>'}</div></aside>`}
+   <h3 style="margin:6px 0 0">איפה ${esc(c.n[0])} יכול${''} לשבת (${R.length})</h3><div class="lbdrs">${S.lbEdit?bkRowsHTML(id):rows||'<p class="l2mut">אין שורות ליהוק.</p>'}</div></aside>`}
 // the worlds
 function lbWorlds(){const D=lbData();
   return `<div class="lbwg">${CAST.worlds.map(([k,he,en])=>{const ids=(D.byW[k]||[]).slice().sort((a,b)=>(lbRows(b)[0]?.[3]||0)-(lbRows(a)[0]?.[3]||0)),n=ids.length,P=CARDS?.worlds?.[k],h=P?.holo,inDef=ids.filter(i=>D.defOf[i]).length;
     const band=P?`background:linear-gradient(135deg,${P.f[0]},${P.f[1]} 55%,${P.f[2]})`:'background:#eee';
     return `<div class="lbwc${n<6?' thin':''}${S.lbwf===k?' flash':''}" id="lbw-${k}"><div class="lbwb" style="${band}"><img class="wi" src="img/wi-${k}.webp" alt=""><div class="grow"><h3 style="color:${P?.ink||'#222'}">${esc(he)}</h3><small style="color:${P?.ink||'#222'}" dir="ltr">${esc(en||'')}</small></div>
       ${h&&pkOK(h)?`<div class="lbholo" data-l2hl="${k}" title="אנימציית ההשלמה">${pkFlip(h,{w:78})}</div>`:`<div class="lbholo none" data-l2hl="${k}" title="אנימציית ההשלמה"><img src="img/card-back.webp" alt=""><b>אין הולו</b></div>`}</div>
-     <div class="lbwbody"><div class="lbcount"><b>${n}</b> דמויות ${n<6?`<span class="l2c r">חסרות ${6-n}</span>`:n<8?'<span class="l2c a">בדיוק מספיק</span>':'<span class="l2c g">עמוק</span>'}<span class="grow"></span><span class="l2mut l2sm">★ ${inDef} בברירת המחדל</span></div>
+     <div class="lbwbody"><div class="lbcount"><span class="bkwsc" title="ממוצע 6 הדמויות הכי חזקות (לפי השורה הכי טובה של כל אחת)">${bkWorldSc(k).sc??'—'}</span><b>${n}</b> דמויות ${n<6?`<span class="l2c r">חסרות ${6-n}</span>`:n<8?'<span class="l2c a">בדיוק מספיק</span>':'<span class="l2c g">עמוק</span>'}<span class="grow"></span><span class="l2mut l2sm">★ ${inDef} בברירת המחדל</span></div>
       <div class="lbmeter"><i style="width:${Math.min(100,n/12*100)}%;background:${n<6?'#E3350D':n<8?'#C98A00':'#2E9E52'}"></i><span style="right:50%" title="6"></span></div>
       <div class="lbfaces">${ids.slice(0,12).map(i=>`<img loading="lazy" src="img/ch/${i}.webp" alt="" title="${esc(CAST.chars[i].n[0])}" data-lbch="${i}"${D.defOf[i]?' class="d"':''}>`).join('')}${n>12?`<span>+${n-12}</span>`:''}</div>
       <div class="row" style="gap:6px;margin-top:2px"><button class="btn ghost small" data-lbw="${k}">כל ${n} הדמויות</button><button class="btn ghost small" data-l2hl="${k}">▶ אנימציית ההשלמה</button>${h&&CARDS.chars[h]?.ph?'<span class="l2c a">הולו בלי תמונה</span>':''}</div></div></div>`}).join('')}</div>`}
 // the seats
 function lbSeats(){const D=lbData(),row=(d,v)=>{const need=v[3]+1,st=D.strong[d],thin=st<need,cands=CAST.rows.filter(r=>r[1]===d).sort((a,b)=>b[3]-a[3]),seat=(D.def[d]||[]).filter(Boolean);
     return `<div class="lbsr${thin?' thin':''}"><div class="lbsn">${lbDimIc(d,30)}<div><b>${esc(v[2])}</b><small dir="ltr">${esc(v[1])}</small></div></div>
-     <div class="lbsseat">${seat.map(i=>`<img src="img/ch/${i}.webp" alt="" title="${esc(CAST.chars[i]?.n[0]||i)}" data-lbch="${i}">`).join('')}${Array(Math.max(0,v[3]-seat.length)).fill('<i></i>').join('')}</div>
+     <div class="lbsseat" title="ממוצע של מי שיושב כאן · הכי טוב שאפשר">${seat.map(i=>`<img src="img/ch/${i}.webp" alt="" title="${esc(CAST.chars[i]?.n[0]||i)}" data-lbch="${i}">`).join('')}${Array(Math.max(0,v[3]-seat.length)).fill('<i></i>').join('')}<small class="bkavg">${bkSeatSc(D.def,d)??'—'}<span> · ${bkMean(cands.slice(0,v[3]).map(r=>r[3]))??'—'}</span></small></div>
      <div class="lbscand">${cands.slice(0,8).map(r=>`<span data-lbch="${r[0]}" title="${esc(CAST.chars[r[0]]?.n[0]||'')}"><img loading="lazy" src="img/ch/${r[0]}.webp" alt=""${r[3]>=8?' class="s"':''}><em style="background:${lbScC(r[3])}">${r[3]}</em></span>`).join('')}${cands.length>8?`<small>+${cands.length-8}</small>`:''}</div>
      <div class="lbsdep"><b style="color:${thin?'#E3350D':'#2E9E52'}">${st}</b><small>חזקים מתוך ${cands.length}<br>צריך ${need}</small></div></div>`};
   const sec=(t,title,sub)=>`<div class="l2card lbsec"><div class="row"><h2 class="grow">${title}</h2><span class="l2mut l2sm">${sub}</span></div><div class="lbsh"><span>מימד</span><span>בברירת המחדל</span><span>המועמדים (ירוק = 8+)</span><span>עומק</span></div>${Object.entries(CAST.dims).filter(([d,v])=>v[0]===t).map(([d,v])=>row(d,v)).join('')}</div>`;
-  return `<div class="lbstop"><p class="l2mut" style="margin:0">מושב "דליל" = פחות מועמדים חזקים (ציון 8+) ממספר המושבים ועוד אחד, כלומר אין גיבוי אמיתי.</p><button class="btn" data-copy="${esc(lbThinText())}">📋 להעתיק רשימת חוסרים</button></div>
+  return `<div class="lbstop bkst"><b>ציון ברירת המחדל: ${bkCastSc(D.def)??'—'}</b><span class="l2mut">ממוצע של כל המושבים. ליד כל מושב: הממוצע של מי שיושב בו · הממוצע של הטובים ביותר שיכלו לשבת בו.</span></div>
+   <div class="lbstop"><p class="l2mut" style="margin:0">מושב "דליל" = פחות מועמדים חזקים (ציון 8+) ממספר המושבים ועוד אחד, כלומר אין גיבוי אמיתי.</p><button class="btn" data-copy="${esc(lbThinText())}">📋 להעתיק רשימת חוסרים</button></div>
    ${sec('type','סוגים','18 סוגים × 3 דמויות')}${sec('stat','סטטים','6 סטטים × קוטב גבוה ונמוך')}${sec('evo','התפתחות','דרך אחת = דמות אחת')}`}
 function lbThinText(){const D=lbData(),L=[],W=[];Object.entries(CAST.dims).forEach(([d,v])=>{const st=D.strong[d];if(st<v[3]+1)L.push(`- ${v[1]} / ${v[2]} (${v[3]} מושבים): ${st} מועמדים חזקים. היום: ${CAST.rows.filter(r=>r[1]===d).sort((a,b)=>b[3]-a[3]).slice(0,5).map(r=>`${CAST.chars[r[0]]?.n[1]||r[0]} ${r[3]}`).join(', ')||'אין'}`)});
   CAST.worlds.forEach(([k,he,en])=>{const n=(D.byW[k]||[]).length;if(n<6)W.push(`- ${en} / ${he}: ${n} דמויות (צריך 6)`)});
@@ -3671,7 +3685,7 @@ function lbAlbum(){const M=l2AlbModel();if(!M)return '<p class="l2mut">טוען 
    <div class="lbbind"><nav class="lbidx">${M.worlds.map(x=>`<a href="#" data-lbpg="${x.w}"><img src="img/wi-${x.w}.webp" alt=""><span class="grow">${esc(lbWName(x.w))}</span><small>${x.ids.length+x.walk.length}${x.holo?' ✦':''}</small></a>`).join('')}<a href="#" data-lbpg="_subj"><img src="img/it-master-ball.webp" alt=""><span class="grow">קלף הנבדק</span><small>1</small></a></nav>
     <div class="lbalb">${M.worlds.map(pg).join('')}<section class="lbpg lbsubj" id="lbp-_subj"><header><img src="img/it-master-ball.webp" alt=""><div class="grow"><h3>קלף הנבדק</h3><small>כולם מקבלים אותו בצעד האחרון של היכל התהילה: הספרייט של הנבדק ליד הפוקימון שיצא לו.</small></div></header>
      <div class="lbslots"><div class="lbsl holo lbq"><img src="img/card-back.webp" alt=""><b>?</b></div></div></section></div></div>`}
-function lbGo(v){const [t,w]=String(v).split('|');if(t==='chr'){S.l2v='lib';S.l2lib='chr';return}S.l2lib=t;if(t==='chars'){S.lbc=S.lbc||{w:'',d:'',f:{}};S.lbc.w=w||''}if(t==='worlds'&&w){S.lbwf=w;setTimeout(()=>{document.getElementById('lbw-'+w)?.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>{S.lbwf=null},1600)},60)}}
+function lbGo(v){const [t,w]=String(v).split('|');if(t==='ch'){S.l2v='lib';S.l2lib='chars';S.lbOpen=w;return}if(t==='chr'){S.l2v='lib';S.l2lib='chr';return}S.l2lib=t;if(t==='chars'){S.lbc=S.lbc||{w:'',d:'',f:{}};S.lbc.w=w||''}if(t==='worlds'&&w){S.lbwf=w;setTimeout(()=>{document.getElementById('lbw-'+w)?.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>{S.lbwf=null},1600)},60)}}
 function l2Lib(){if(!CAST||!CARDS){castLoad().then(()=>{if(labOn())roomsView()});return '<p class="l2mut">טוען את הספרייה…</p>'}
   let lib=S.l2lib||'chars';if(lib==='bank')lib='worlds';if(lib==='holo')lib='worlds';
   const body=lib==='cast'?castLabHTML(S.roomList||[],'tool'):lib==='chr'?chbHTML():lib==='worlds'?lbWorlds():lib==='seats'?lbSeats():lib==='album'?lbAlbum():lbChars();
@@ -3732,6 +3746,7 @@ function roomsView(){
     if(b.dataset.lf){l2Open(b.dataset.lf,b.dataset.lft);return}
     if(b.dataset.lft){S.lft=b.dataset.lft;if(b.dataset.fill2){S.fillOpen=b.dataset.fill2;S.fln='';S.flp=null}roomsView();return}
     if(b.dataset.l2view){S.l2view=b.dataset.l2view;roomsView();return}
+    if(b.dataset.bk){bkClick(b);return}
     if(b.dataset.l2lib){S.l2lib=b.dataset.l2lib;S.lbOpen=null;roomsView();return}
     if(b.dataset.lbx){S.lbOpen=null;roomsView();return}
     if(b.dataset.l2hl){if(!document.getElementById('albcel')&&!document.querySelector('.albnew'))albCelebrate(b.dataset.l2hl,null,true);return}
@@ -10203,13 +10218,121 @@ function pqItem(){const Q=S.pq;return PQ[Q.key].items[Q.ord[Q.i]]}
 // cast.json (app/cast_build.py, from the sheet's "ליהוק" tab): worlds, dims {key:[kind,en,he,seats]}, chars {id:{w,n,f,s}}, rows [id,dim,P|S,score,why he,why en], def = the cast of all worlds.
 // A room's own cast: setup/<code>~asset-cast {worlds, seats:{dim:[ids]}}, made in the Lab's casting tab. ERI1 keeps its fixed slides.
 let CAST=null,CAST_P=null,CARDS=null;
-function castLoad(){if(CAST)return Promise.resolve(CAST);return CAST_P||(CAST_P=Promise.all([fetch('cast.json?v='+BUILDV).then(r=>r.json()),fetch('cards.json?v='+BUILDV).then(r=>r.json()).catch(()=>null)]).then(async([d,c])=>{CARDS=c;try{if(S.db?.raw){const ov=await rawOnce('setup/_castbank');if(ov){castPatch(d,ov);CAST_OV=ov}}}catch(e){}return (CAST=d)}).catch(()=>{CAST_P=null;return null}))}
+function castLoad(){if(CAST)return Promise.resolve(CAST);return CAST_P||(CAST_P=Promise.all([fetch('cast.json?v='+BUILDV).then(r=>r.json()),fetch('cards.json?v='+BUILDV).then(r=>r.json()).catch(()=>null)]).then(async([d,c])=>{CARDS=c;try{if(S.db?.raw){const ov=await rawOnce('setup/_castbank');if(ov)CAST_OV=ov}}catch(e){}castApply(d);return (CAST=d)}).catch(()=>{CAST_P=null;return null}))}
 // round 179: THE SHEET IS THE MASTER OF THE SCORES. The Lab's "refresh from the Sheet" reads the tab "ליהוק" (shared view-by-link) as CSV,
 // stores its scores and definitions in setup/_castbank {rows:{'id|dim':[score,he,en]}, def, at, n}, and every evening applies them when the
 // cast loads (castPatch), so a score Eyal changes in the Sheet changes the casting. def = the default cast solved again over the same worlds.
 let CAST_OV=null;
 const CAST_SHEET='https://docs.google.com/spreadsheets/d/1Wi1UedoBIGM1gjwy96x-vF5erWEBd2YFiBROhEe5dtU/gviz/tq?tqx=out:csv&sheet='+encodeURIComponent('ליהוק');
-function castPatch(d,ov){if(!ov||!ov.rows)return;d.rows.forEach(r=>{const v=ov.rows[r[0]+'|'+r[1]];if(v){if(v[0]!==''&&!isNaN(+v[0]))r[3]=+v[0];if(v[1])r[4]=v[1];if(v[2])r[5]=v[2]}});if(ov.def)d.def=ov.def}
+function castPatch(d,ov){CAST_OV=ov;castApply(d)}
+// ---- round 182: THE LAB IS THE MASTER OF THE BANK (Eyal: edit in Oak's Lab instead of the Sheet). Every edit lands in setup/_castbank:
+// rows:{'id|dim':{s,he,en,ps,off,note,stale}} changes to a built row · add:{'id|dim':{s,he,en,ps,off,note}} new rows of existing characters ·
+// chars:{id:{w,ws}} home world + extra worlds (the card's colours, icon and "X Character" strip follow the world by themselves, pkCard) ·
+// def:{dim:[ids]} the default cast · log:[{at,txt,path,prev}] the last 100 edits, each one undoable. castApply re-applies everything on top of
+// the built bank (d.base) every time, so it is idempotent. Before each build Claude folds these into the source files (handoff/review).
+function castApply(d){d=d||CAST;if(!d)return;const ov=CAST_OV||{};
+  if(!d.base){d.base=JSON.parse(JSON.stringify(d.rows));d.baseDef=JSON.parse(JSON.stringify(d.def));d.baseCh={};Object.entries(d.chars).forEach(([i,c])=>d.baseCh[i]={w:c.w,ws:c.ws?c.ws.slice():null})}
+  const R=ov.rows||{},rows=[],off=[];
+  d.base.forEach(b=>{const k=b[0]+'|'+b[1];let v=R[k];if(Array.isArray(v))v={s:v[0],he:v[1],en:v[2]};const r=b.slice();
+    if(v){if(v.s!==''&&v.s!=null&&!isNaN(+v.s))r[3]=+v.s;if(v.he)r[4]=v.he;if(v.en)r[5]=v.en;if(v.ps)r[2]=v.ps}(v&&v.off?off:rows).push(r)});
+  Object.entries(ov.add||{}).forEach(([k,v])=>{const [i,dm]=k.split('|');if(!d.chars[i]||!d.dims[dm]||d.base.some(b=>b[0]===i&&b[1]===dm))return;(v.off?off:rows).push([i,dm,v.ps||'S',+v.s||0,v.he||'',v.en||''])});
+  d.rows=rows;d.off=off;
+  Object.entries(d.baseCh).forEach(([i,b])=>{const c=d.chars[i],v=(ov.chars||{})[i];if(!c)return;c.w=v?.w||b.w;const ws=(v?v.ws:b.ws)||[];if(ws.filter(x=>x!==c.w).length)c.ws=ws.filter(x=>x!==c.w);else delete c.ws;
+    if(CARDS?.chars?.[i]&&CARDS.worlds?.[c.w])CARDS.chars[i].w=c.w});
+  d.def=JSON.parse(JSON.stringify(ov.def||d.baseDef));if(S){S.lbD=null;S.lbAlb=null}}
+function bkOv(){const o=CAST_OV||(CAST_OV={});['rows','add','chars'].forEach(k=>o[k]=o[k]||{});o.log=o.log||[];return o}
+let BK_T=null;
+function bkSave(){clearTimeout(BK_T);BK_T=setTimeout(async()=>{try{CAST_OV.at=Date.now();await S.db.raw.doc('setup/_castbank').set(JSON.parse(JSON.stringify(CAST_OV)))}catch(e){console.error(e);toast('לא נשמר')}},300)}
+function bkView(){const el=document.querySelector('.lbpage'),y=el?el.scrollTop:0;roomsView();const n=document.querySelector('.lbpage');if(n)n.scrollTop=y}
+function bkDo(path,txt,fn){const ov=bkOv(),get=()=>path.reduce((o,p)=>o==null?o:o[p],ov),prev=get();
+  ov.log.unshift({at:Date.now(),txt,path,prev:prev===undefined?null:JSON.parse(JSON.stringify(prev))});ov.log=ov.log.slice(0,100);fn(ov);castApply(CAST);bkSave();bkView()}
+function bkUndo(i){const ov=bkOv(),e=ov.log[i];if(!e)return;let o=ov;e.path.slice(0,-1).forEach(p=>o=o[p]=o[p]||{});const last=e.path[e.path.length-1];
+  if(e.prev==null)delete o[last];else o[last]=e.prev;ov.log.splice(i,1);castApply(CAST);bkSave();bkView();toast('בוטל: '+e.txt)}
+const bkAll=id=>[...CAST.rows,...(CAST.off||[])].filter(r=>r[0]===id).sort((a,b)=>b[3]-a[3]);
+const bkBase=(id,dm)=>CAST.base?.find(b=>b[0]===id&&b[1]===dm);
+const bkWords=t=>String(t||'').split(/\s+/).filter(Boolean).length;
+const bkNm=id=>CAST.chars[id]?.n[0]||id;
+function bkEd(id,dm,f,val){const ov=bkOv(),k=id+'|'+dm,add=!!ov.add[k],T=add?'add':'rows',r=bkAll(id).find(x=>x[1]===dm);if(!r)return;
+  const cur=f==='off'?!!(CAST.off||[]).includes(r):f==='note'?(ov[T][k]?.note||''):r[{s:3,he:4,en:5,ps:2}[f]];
+  if(f==='s'){val=String(val).replace(',','.').trim();if(val===''||isNaN(+val)||+val<0||+val>10){toast('ציון בין 0 ל־10');bkView();return}val=Math.round(+val*2)/2}
+  if(f==='he'||f==='en'||f==='note')val=String(val).trim();if((f==='he'||f==='en')&&!val){toast('ההגדרה לא יכולה להיות ריקה');bkView();return}
+  if(String(cur)===String(val))return;
+  const what={s:`ציון ${cur} ← ${val}`,he:'הגדרה בעברית',en:'הגדרה באנגלית',ps:val==='P'?'ראשי':'משני',off:val?'הושבת':'הוחזר',note:'הערה'}[f];
+  bkDo([T,k],`${bkNm(id)} · ${lbDimHe(dm)}: ${what}`,o=>{let v=o[T][k];if(Array.isArray(v))v={s:v[0],he:v[1],en:v[2]};v=o[T][k]={...(v||{}),[f]:val};
+    if(f==='he')v.stale=true;if(f==='en')delete v.stale})}
+function bkRevert(id,dm){const k=id+'|'+dm;bkDo(['rows',k],`${bkNm(id)} · ${lbDimHe(dm)}: חזר למקור`,o=>{delete o.rows[k]})}
+function bkDel(id,dm){const k=id+'|'+dm;if(!confirm('למחוק את השורה שהוספת?'))return;bkDo(['add',k],`${bkNm(id)} · ${lbDimHe(dm)}: נמחקה`,o=>{delete o.add[k]})}
+function bkAdd(id){const g=x=>document.getElementById('bka-'+x)?.value||'',dm=g('d'),sc=String(g('s')).replace(',','.'),he=g('he').trim(),en=g('en').trim();
+  if(!dm||sc===''||isNaN(+sc)||+sc<0||+sc>10||!he){toast('צריך מימד, ציון 0–10 והגדרה בעברית');return}
+  bkDo(['add',id+'|'+dm],`${bkNm(id)} · ${lbDimHe(dm)}: שורה חדשה`,o=>{o.add[id+'|'+dm]={s:Math.round(+sc*2)/2,he,en,ps:g('p')||'S',...(en?{}:{stale:true})}})}
+function bkW(id,w){const c=CAST.chars[id];if(!c||c.w===w)return;const ws=[...new Set([...(c.ws||[]).filter(x=>x!==w),c.w])];
+  bkDo(['chars',id],`${bkNm(id)}: עולם הבית ${lbWName(c.w)} ← ${lbWName(w)}`,o=>{o.chars[id]={w,ws}})}
+function bkWs(id,w){const c=CAST.chars[id];if(!c||c.w===w)return;const ws=c.ws||[],on=ws.includes(w);
+  bkDo(['chars',id],`${bkNm(id)}: ${on?'יצא מ':'נוסף ל'}${lbWName(w)}`,o=>{o.chars[id]={w:c.w,ws:on?ws.filter(x=>x!==w):[...ws,w]}})}
+// the default cast: ★ on a row puts the character in that seat (one seat per character: it leaves any other seat), or takes it out.
+// A full seat asks whom to replace (S.bkRep).
+function bkDef(id,dm,out){const D0=CAST.def||{},need=CAST.dims[dm][3],L=(D0[dm]||[]).slice(0,need),here=L.includes(id);
+  if(!here&&!out&&L.filter(Boolean).length>=need){S.bkRep=S.bkRep?.id===id&&S.bkRep.dm===dm?null:{id,dm};bkView();return}
+  S.bkRep=null;
+  bkDo(['def'],here?`${bkNm(id)} יצא מברירת המחדל (${lbDimHe(dm)})`:`${bkNm(id)} נכנס לברירת המחדל (${lbDimHe(dm)})${out?' במקום '+bkNm(out):''}`,o=>{
+    const D=o.def||(o.def=JSON.parse(JSON.stringify(CAST.def)));const M=(D[dm]||(D[dm]=[])).slice(0,need);while(M.length<need)M.push(null);
+    if(here){M[M.indexOf(id)]=null}else{Object.keys(D).forEach(x=>{if(x!==dm)D[x]=(D[x]||[]).map(i=>i===id?null:i)});const j=out?M.indexOf(out):M.findIndex(x=>!x);M[j<0?0:j]=id}
+    D[dm]=M.filter(Boolean).sort((a,b)=>(castRow(b,dm)?.[3]||0)-(castRow(a,dm)?.[3]||0)).concat(M.filter(x=>!x))})}
+function bkClick(b){const [a,id,dm,x]=b.dataset.bk.split('|');
+  if(a==='edit'){S.lbEdit=!S.lbEdit;S.bkRep=null;bkView();return}
+  if(a==='ps'){const r=bkAll(id).find(q=>q[1]===dm);bkEd(id,dm,'ps',r[2]==='P'?'S':'P');return}
+  if(a==='off'){bkEd(id,dm,'off',!(CAST.off||[]).some(q=>q[0]===id&&q[1]===dm));return}
+  if(a==='def'){bkDef(id,dm);return}if(a==='rep'){bkDef(id,dm,x);return}if(a==='norep'){S.bkRep=null;bkView();return}
+  if(a==='rev'){bkRevert(id,dm);return}if(a==='del'){bkDel(id,dm);return}if(a==='add'){bkAdd(id);return}
+  if(a==='ws'){bkWs(id,dm);return}if(a==='undo'){bkUndo(+id);return}
+  if(a==='copy'){navigator.clipboard?.writeText(JSON.stringify(CAST_OV||{},null,1)).then(()=>toast('הועתק'));return}}
+// the scores: a world = the mean of its 6 best characters (the album page has 6 places; a character counts by its best row);
+// a seat = the mean of who sits there; the evening = the mean of all its seats.
+const bkMean=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length*10)/10:null;
+function bkWorldSc(k){const D=lbData(),best=(D.byW[k]||[]).map(i=>lbRows(i)[0]?.[3]||0).sort((a,b)=>b-a);return {sc:bkMean(best.slice(0,6)),n:best.length}}
+function bkSeatSc(seats,d){return bkMean((seats?.[d]||[]).filter(Boolean).map(i=>castRow(i,d)?.[3]).filter(x=>x!=null))}
+function bkCastSc(seats){const L=[];Object.entries(seats||{}).forEach(([d,ids])=>(ids||[]).forEach(i=>{const r=i&&castRow(i,d);if(r)L.push(r[3])}));return bkMean(L)}
+// the health check (Bill's list): what an edit could have broken
+function bkHealth(){const out=[],def=CAST.def||{},seen={};
+  Object.entries(CAST.dims).forEach(([d,v])=>{const L=(def[d]||[]).slice(0,v[3]),n=L.filter(Boolean).length;if(n<v[3])out.push(['s',`<b>מושב ריק בברירת המחדל</b>: ${esc(lbDimHe(d))} (${n} מתוך ${v[3]})`,'img/badge-7.webp','seats|','למושבים']);
+    L.forEach(i=>{if(!i)return;(seen[i]=seen[i]||[]).push(d);const r=castRow(i,d);if(!r)out.push(['ch',`<b>${esc(bkNm(i))}</b> בברירת המחדל ב${esc(lbDimHe(d))}, אבל השורה הזאת מושבתת או לא קיימת`,`img/ch/${i}.webp`,'ch|'+i,'לדמות']);
+      else if(r[3]<=6)out.push(['ch',`<b>${esc(bkNm(i))}</b> בברירת המחדל ב${esc(lbDimHe(d))} עם ציון ${r[3]} בלבד`,`img/ch/${i}.webp`,'ch|'+i,'לדמות'])})});
+  Object.entries(seen).forEach(([i,L])=>{if(L.length>1)out.push(['ch',`<b>${esc(bkNm(i))}</b> יושב פעמיים בברירת המחדל (${L.map(lbDimHe).map(esc).join(', ')})`,`img/ch/${i}.webp`,'ch|'+i,'לדמות'])});
+  const rs=[...CAST.rows],long=rs.filter(r=>bkWords(r[4])>20),noEn=rs.filter(r=>!r[5]||!r[4]),ov=CAST_OV||{},stale=Object.entries({...(ov.rows||{}),...(ov.add||{})}).filter(([k,v])=>v&&v.stale&&!v.off).map(([k])=>k.split('|'));
+  const lst=(L,f)=>L.slice(0,5).map(f).join(', ')+(L.length>5?` ועוד ${L.length-5}`:'');
+  if(stale.length)out.push(['ch',`<b>${stale.length} הגדרות</b> שהעברית שלהן שונתה והאנגלית עוד לא: ${lst(stale,([i,d])=>esc(bkNm(i))+' · '+esc(lbDimHe(d)))}`,`img/ch/${stale[0][0]}.webp`,'ch|'+stale[0][0],'לראשונה']);
+  if(noEn.length)out.push(['ch',`<b>${noEn.length} הגדרות</b> בלי עברית או בלי אנגלית: ${lst(noEn,r=>esc(bkNm(r[0])))}`,`img/ch/${noEn[0][0]}.webp`,'ch|'+noEn[0][0],'לראשונה']);
+  if(long.length)out.push(['ch',`<b>${long.length} הגדרות ארוכות</b> (מעל 20 מילים, יותר מ־4 שניות): ${lst(long,r=>esc(bkNm(r[0]))+' ('+bkWords(r[4])+')')}`,`img/ch/${long[0][0]}.webp`,'ch|'+long[0][0],'לראשונה']);
+  const none=Object.keys(CAST.chars).filter(i=>!CAST.rows.some(r=>r[0]===i));if(none.length)out.push(['ch',`<b>${none.length} דמויות</b> בלי אף שורה פעילה: ${lst(none,i=>esc(bkNm(i)))}`,`img/ch/${none[0]}.webp`,'ch|'+none[0],'לראשונה']);
+  return out}
+function bkLogHTML(){const L=(CAST_OV?.log||[]);if(!L.length)return '';
+  return `<details class="bklog"><summary>📝 יומן השינויים שלך (${L.length})<small>כל שינוי במעבדה נשמר מיד ונכנס לכל ערב חדש. אפשר לבטל כל אחד.</small></summary>
+   ${L.map((e,i)=>`<div class="it"><span class="grow">${esc(e.txt)}<small>${new Date(e.at).toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'})}</small></span><button class="btn ghost small" data-bk="undo|${i}">↩ בטל</button></div>`).join('')}
+   <button class="btn ghost small" data-bk="copy" style="margin-top:6px">📋 להעתיק את כל השינויים (בשביל Claude)</button></details>`}
+// the editable rows of the character page
+function bkRowsHTML(id){const D=lbData(),ov=CAST_OV||{},q=s=>String(s).replace(/'/g,"\\'");
+  const row=r=>{const dm=r[1],k=id+'|'+dm,off=(CAST.off||[]).includes(r),add=!!ov.add?.[k],b=bkBase(id,dm),ch=add||!!ov.rows?.[k],v=(add?ov.add:ov.rows||{})[k]||{},inDef=(CAST.def?.[dm]||[]).includes(id),w=bkWords(r[4]),R=S.bkRep?.id===id&&S.bkRep.dm===dm;
+    return `<div class="lbdr bked${off?' off':''}"><div class="lbdrh">${lbDimIc(dm,26)}<b>${esc(lbDimHe(dm))}</b>
+      <button class="l2c ${r[2]==='P'?'b':''}" data-bk="ps|${id}|${dm}" title="ראשי / משני">${r[2]==='P'?'ראשי':'משני'}</button>
+      <button class="l2c ${inDef?'g':''}" data-bk="def|${id}|${dm}" title="ברירת המחדל">${inDef?'★ בברירת המחדל':'☆ לברירת המחדל'}</button>
+      ${add?'<span class="l2c a">שורה שהוספת</span>':ch?'<span class="l2c a">שונה</span>':''}<span class="grow"></span>
+      <input class="bksc" type="number" min="0" max="10" step="0.5" value="${r[3]}" style="color:${lbScC(r[3])}" onchange="bkEd('${id}','${q(dm)}','s',this.value)" aria-label="ציון"></div>
+     ${R?`<div class="bkrep">המושב מלא. במקום מי? ${(CAST.def[dm]||[]).filter(Boolean).map(o=>`<button class="btn ghost small" data-bk="rep|${id}|${dm}|${o}">${esc(bkNm(o))} · ${castRow(o,dm)?.[3]??''}</button>`).join('')}<button class="btn ghost small" data-bk="norep">ביטול</button></div>`:''}
+     <label class="bkl">עברית <small class="${w>20?'bad':''}">${w} מילים${w>20?' · ארוך מ־4 שניות':''}</small></label><textarea rows="2" onchange="bkEd('${id}','${q(dm)}','he',this.value)">${esc(r[4]||'')}</textarea>
+     <label class="bkl">English ${v.stale?'<small class="bad">⚠ העברית שונתה, האנגלית עוד לא</small>':''}</label><textarea rows="2" dir="ltr" onchange="bkEd('${id}','${q(dm)}','en',this.value)">${esc(r[5]||'')}</textarea>
+     <input class="bknote" placeholder="הערה (לא מוצגת בערב)" value="${esc(v.note||'')}" onchange="bkEd('${id}','${q(dm)}','note',this.value)">
+     <div class="row" style="gap:6px;margin-top:6px"><button class="btn ghost small" data-bk="off|${id}|${dm}">${off?'✓ להחזיר לליהוק':'🚫 להשבית (בלי למחוק)'}</button>
+      ${ch&&!add&&b?`<button class="btn ghost small" data-bk="rev|${id}|${dm}" title="${esc(b[3]+' · '+b[4])}">↩ חזרה למקור (${b[3]})</button>`:''}${add?`<button class="btn ghost small" data-bk="del|${id}|${dm}">🗑 למחוק</button>`:''}</div></div>`};
+  const have=new Set(bkAll(id).map(r=>r[1])),free=Object.entries(CAST.dims).filter(([d])=>!have.has(d));
+  const form=`<div class="lbdr bked bkadd"><b>➕ מימד נוסף ל${esc(bkNm(id))}</b><div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap">
+     <select id="bka-d"><option value="">בחר מימד…</option>${['type','stat','evo'].map(t=>`<optgroup label="${{type:'סוגים',stat:'סטטים',evo:'התפתחות'}[t]}">${free.filter(([d,v])=>v[0]===t).map(([d,v])=>`<option value="${d}">${esc(v[2])}</option>`).join('')}</optgroup>`).join('')}</select>
+     <input id="bka-s" class="bksc" type="number" min="0" max="10" step="0.5" placeholder="ציון"><select id="bka-p"><option value="S">משני</option><option value="P">ראשי</option></select></div>
+     <textarea id="bka-he" rows="2" placeholder="ההגדרה בעברית: משפט אחד, 3–4 שניות, סצנה שזוכרים"></textarea><textarea id="bka-en" rows="2" dir="ltr" placeholder="English (optional, can come later)"></textarea>
+     <button class="btn small" data-bk="add|${id}">להוסיף</button></div>`;
+  return bkAll(id).map(row).join('')+form}
+function bkWorldsHTML(id){const c=CAST.chars[id];
+  return `<div class="bkw"><label class="bkl">עולם הבית <small>(הקלף מקבל את הצבעים והסמל שלו לבד)</small></label><select onchange="bkW('${id}',this.value)">${CAST.worlds.map(([k,he])=>`<option value="${k}"${c.w===k?' selected':''}>${esc(he)}</option>`).join('')}</select>
+   <label class="bkl">עוד עולמות שאפשר ללהק אותו דרכם</label><div class="bkwch">${CAST.worlds.filter(([k])=>k!==c.w).map(([k,he])=>`<button class="${(c.ws||[]).includes(k)?'on':''}" data-bk="ws|${id}|${k}"><img src="img/wi-${k}.webp" alt="">${esc(he)}</button>`).join('')}</div></div>`}
 function csvParse(t){const out=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
   else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);out.push(row);row=[];f=''}else f+=c}
   if(f||row.length){row.push(f);out.push(row)}return out}
@@ -11964,6 +12087,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 181 · 09/12 22:57';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 182 · 10/12 00:31';document.body.appendChild(t)}
 boot();
 </script>
