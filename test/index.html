@@ -135,8 +135,8 @@ p{margin:0}
 .bkl{display:block;margin-top:6px;font-size:12px;font-weight:700;color:var(--l2ink2)}.bkl small{font-weight:400;color:var(--l2ink3)}.bkl small.bad,.bkl .bad{color:#E3350D}
 .bknote{width:100%;box-sizing:border-box;margin-top:6px;font-size:13px;padding:5px 8px;border:1px dashed var(--l2line2);border-radius:8px}
 .bkrep{margin:6px 0;padding:6px;background:#FFF3D3;border-radius:8px;font-size:13px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.bkadd{border-style:dashed}.bkadd select,.bkw select{font:inherit;padding:4px 6px;border-radius:8px;border:1px solid var(--l2line2)}
-.bkwch{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.bkwch button{display:flex;align-items:center;gap:4px;font-size:12px;padding:3px 8px;border-radius:99px;border:1px solid var(--l2line2);background:#fff;cursor:pointer;opacity:.6}
+.bkadd{border-style:dashed}.bkadd .row select,.bkadd .row input{width:auto;flex:0 1 auto}.bkadd select,.bkw select{font:inherit;padding:4px 6px;border-radius:8px;border:1px solid var(--l2line2)}
+.bkw{margin:8px 0;padding:8px 10px;border:1px dashed var(--l2line2);border-radius:12px}.bkwd summary{cursor:pointer}.bkwch{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.bkwch button{display:flex;align-items:center;gap:4px;font-size:12px;padding:3px 8px;border-radius:99px;border:1px solid var(--l2line2);background:#fff;cursor:pointer;opacity:.6}
 .bkwch button.on{opacity:1;background:#E7F5EC;border-color:#2E9E52}.bkwch img{width:16px;height:16px}
 .bklog{margin:0 0 10px;padding:8px 12px;border:1px solid var(--l2line2);border-radius:12px;background:#fff}.bklog summary{cursor:pointer;font-weight:700}.bklog summary small{display:block;font-weight:400;color:var(--l2ink3);font-size:12px}
 .bklog .it{display:flex;gap:8px;align-items:center;padding:5px 0;border-top:1px solid var(--l2line2);font-size:13px}.bklog .it small{display:block;color:var(--l2ink3);font-size:11px}
@@ -3159,7 +3159,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796855616';
+const BUILDV='1796855733';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -3639,10 +3639,10 @@ function lbCharPage(id){const c=CAST.chars[id];if(!c)return '';const D=lbData(),
     <div class="lbsb"><i style="width:${r[3]*10}%;background:${lbScC(r[3])}"></i></div>${r[4]?`<p>${esc(r[4])}</p>`:''}</div>`).join('');
   return `<div class="l2dim" data-lbx="1"></div><aside class="l2drawer lbpage"><div class="row"><button class="btn ${S.lbEdit?'':'ghost '}small" data-bk="edit">${S.lbEdit?'✓ סיום עריכה':'✏️ עריכה'}</button><span class="grow"></span><button class="x" data-lbx="1" aria-label="סגירה">✕</button></div>
    <div class="lbhero"><div class="lbtilt">${pkOK(id)?pkFlip(id,{w:230}):`<img src="img/ch/${id}.webp" alt="" style="width:200px;border-radius:50%">`}</div><div class="grow"><h2>${esc(c.n[0])}</h2><p class="l2mut" style="margin:0" dir="auto">${esc(c.n[1])}</p>${c.f?`<p class="l2sm" style="margin:6px 0 0">מתוך <b>${esc(c.f)}</b></p>`:''}
-    ${S.lbEdit?bkWorldsHTML(id):`<div class="lbwl">${castWs(id).map(w=>`<button class="lbwp" data-lbw="${w}"><img src="img/wi-${w}.webp" alt="">${esc(lbWName(w))}</button>`).join('')}</div>`}
+    ${`<div class="lbwl">${castWs(id).map(w=>`<button class="lbwp" data-lbw="${w}"><img src="img/wi-${w}.webp" alt="">${esc(lbWName(w))}</button>`).join('')}</div>`}
     ${CARDS?.chars?.[id]?`<p class="l2mut l2sm" style="margin:8px 0 0">בקלף: HP ${CARDS.chars[id].hp} · ${esc(CARDS.chars[id].atk)} ${CARDS.chars[id].dmg}</p>`:''}</div></div>
    ${ev&&pkOK(ev[0])&&pkOK(ev[1])?`<div class="lbev"><div>${pkFlip(ev[0],{w:110})}<small>לפני</small></div><span>➜</span><div>${pkFlip(ev[1],{w:110})}<small>אחרי</small></div></div>`:''}
-   <h3 style="margin:6px 0 0">איפה ${esc(c.n[0])} יכול${''} לשבת (${R.length})</h3><div class="lbdrs">${S.lbEdit?bkRowsHTML(id):rows||'<p class="l2mut">אין שורות ליהוק.</p>'}</div></aside>`}
+   ${S.lbEdit?bkWorldsHTML(id):''}<h3 style="margin:6px 0 0">איפה ${esc(c.n[0])} יכול${''} לשבת (${R.length})</h3><div class="lbdrs">${S.lbEdit?bkRowsHTML(id):rows||'<p class="l2mut">אין שורות ליהוק.</p>'}</div></aside>`}
 // the worlds
 function lbWorlds(){const D=lbData();
   return `<div class="lbwg">${CAST.worlds.map(([k,he,en])=>{const ids=(D.byW[k]||[]).slice().sort((a,b)=>(lbRows(b)[0]?.[3]||0)-(lbRows(a)[0]?.[3]||0)),n=ids.length,P=CARDS?.worlds?.[k],h=P?.holo,inDef=ids.filter(i=>D.defOf[i]).length;
@@ -10332,7 +10332,7 @@ function bkRowsHTML(id){const D=lbData(),ov=CAST_OV||{},q=s=>String(s).replace(/
   return bkAll(id).map(row).join('')+form}
 function bkWorldsHTML(id){const c=CAST.chars[id];
   return `<div class="bkw"><label class="bkl">עולם הבית <small>(הקלף מקבל את הצבעים והסמל שלו לבד)</small></label><select onchange="bkW('${id}',this.value)">${CAST.worlds.map(([k,he])=>`<option value="${k}"${c.w===k?' selected':''}>${esc(he)}</option>`).join('')}</select>
-   <label class="bkl">עוד עולמות שאפשר ללהק אותו דרכם</label><div class="bkwch">${CAST.worlds.filter(([k])=>k!==c.w).map(([k,he])=>`<button class="${(c.ws||[]).includes(k)?'on':''}" data-bk="ws|${id}|${k}"><img src="img/wi-${k}.webp" alt="">${esc(he)}</button>`).join('')}</div></div>`}
+   <details class="bkwd"><summary class="bkl">עוד עולמות שאפשר ללהק אותו דרכם: ${(c.ws||[]).map(lbWName).map(esc).join(', ')||'אין'} <small>(לחיצה לשינוי)</small></summary><div class="bkwch">${CAST.worlds.filter(([k])=>k!==c.w).map(([k,he])=>`<button class="${(c.ws||[]).includes(k)?'on':''}" data-bk="ws|${id}|${k}"><img src="img/wi-${k}.webp" alt="">${esc(he)}</button>`).join('')}</div></details></div>`}
 function csvParse(t){const out=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
   else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);out.push(row);row=[];f=''}else f+=c}
   if(f||row.length){row.push(f);out.push(row)}return out}
@@ -12087,6 +12087,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 182b · 10/12 00:33';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 182c · 10/12 00:35';document.body.appendChild(t)}
 boot();
 </script>
