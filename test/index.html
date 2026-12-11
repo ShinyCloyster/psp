@@ -3226,7 +3226,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796960426';
+const BUILDV='1796961200';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -4107,6 +4107,7 @@ function render(){
   try{lgPhonePaint()}catch(e){}
   if(!S.remoteMode&&S.game?.hand&&!S.game.g&&S.me&&person(S.me))app.querySelector('.col').insertAdjacentHTML('beforeend',`<button class="handbtn" onclick="twHand()">✋ ${ll('יש לי משהו להגיד','I have something to say')}</button>`);
   if(!S.remoteMode&&S.intro?.live&&S.me&&person(S.me))app.querySelector('.col').insertAdjacentHTML('beforeend',`<button class="btn ghost small" data-act="switch" style="margin-top:10px">${ll(`לא ${esc(person(S.me).name)}? החלפת שם`,`Not ${esc(person(S.me).name)}? Switch name`)}</button>`);
+  if(!S.remoteMode&&S.intro?.live&&isRehearsal()&&S.me&&person(S.me))app.querySelector('.col').insertAdjacentHTML('afterbegin',`<button class="btn ghost small" data-act="introskip" style="margin-bottom:10px;border-style:dashed">${ll(`⏩ ניסוי: לדלג על הפתיח של אוק`,`⏩ Rehearsal: skip Oak's opening`)}</button>`);
   if(randLeft())app.querySelector('.col').insertAdjacentHTML('afterbegin',`<button class="btn ghost small" data-act="randfill" style="margin-bottom:10px;border-style:dashed">${ll(`🎲 ניסוי: לענות בשבילי באקראי (${randLeft()})`,`🎲 Rehearsal: answer for me at random (${randLeft()})`)}</button>`);
   if(!S.remoteMode&&S.state&&person(S.me)&&!person(S.me).remote&&!(S.intro?.live)&&/^(tr|b|r)\d$/.test(S.deck?.seg||''))app.insertAdjacentHTML('beforeend',`<button class="saybtn" data-act="say">💬</button>`);
   if(!S.remoteMode&&S.state&&S.deck?.t0&&!(S.intro?.live)&&!isPresenter(person(S.me))&&person(S.me)?.role==='self'&&/^tr\d$/.test(S.deck?.seg||'')&&!app.querySelector('.eritime'))app.insertAdjacentHTML('beforeend',`<div class="rcmini tonly"><span class="rmn"></span><span class="rml"></span><b class="rmt" style="font:400 15px var(--pixel)"></b></div>`);
@@ -4545,8 +4546,9 @@ function phoneView(){
   if(!S.joinSent&&S.db){S.joinSent=true;S.db.doc('joined/'+me.id).set({at:new Date().toISOString(),...(S.joinedDev?.[me.id]&&!['bot','free'].includes(S.joinedDev[me.id])?{}:{dev:DEV})},{merge:true}).catch(()=>{S.joinSent=false})}
   if(!S.setupLoaded)return `<p class="eyebrow">PSP · CONNECTING</p>${ll(`<h1>רגע…</h1>`,`<h1>One moment…</h1>`)}`;
   if(roomClosed()){const a=answersOf(me.id);return a&&Object.keys(a).length?cardView(me):`<p class="eyebrow">PSP · RESULTS</p><h1>${ll(`אין כאן תשובות של ${esc(me.name)}`,`No answers here from ${esc(me.name)}`)}</h1><p class="muted">${ll(`החדר כבר נסגר.`,`The room is already closed.`)}</p>${switchLink(me)}${deepBtn()}`}
-  if(me.role==='self'&&(S.intro?.live||(!S.setup&&S.view!=='setup')))return introView();
-  if(me.role!=='self'&&(S.intro?.live||(S.joinedLoaded&&!S.joinedG?.[me.id])))return introView();
+  const rOak=oakRehNeed(me);
+  if(me.role==='self'&&(S.intro?.live||rOak||(!S.setup&&S.view!=='setup')))return introView();
+  if(me.role!=='self'&&(S.intro?.live||rOak||(S.joinedLoaded&&!S.joinedG?.[me.id])))return introView();
   if(me.role==='self'&&(!S.setup||S.view==='setup'))return setupView();
   const trSeg=/^tr\d$/.test(S.deck?.seg||'')?S.deck.seg:null;
   if(me.role==='self'&&(S.view==='photos'||(trSeg&&S.view!=='nophotos-'+trSeg)))return (trSeg?eriTimer():'')+photosView();
@@ -4943,6 +4945,17 @@ function roomHost(){const h=S.state?.host;if(h?.name)return h;return ROOM.code==
 // the gender already given in the invitation (the subject's on the invitation, each friend's on their team entry): Oak doesn't ask again
 function introKnownG(me){const st=S.state||{},pre=st.pre||{};if(!pre.inv)return null;
   if(me.role==='self')return st.gender==='f'?'f':st.gender==='m'?'m':null;const g=(pre.g||{})[me.name];return g==='f'||g==='m'?g:null}
+// round 188 (Eyal): in a rehearsal the bots come in already "joined" (gender, roster), so a phone taking a bot's place used to skip Oak's opening.
+// Now it runs the opening like a real evening, once per evening on this phone; a rehearsal-only button skips it (like "answer at random").
+const oakRehKey=me=>String(S.state?.eve||'')+'|'+me.id;
+function oakRehNeed(me){return !!(isRehearsal()&&me&&me.bot&&!me.remote&&!S.remoteMode&&store.get('psp-oakr')!==oakRehKey(me))}
+function oakRehDone(){const me=person(S.me);if(me&&isRehearsal())store.set('psp-oakr',oakRehKey(me))}
+function introSkip(){const me=person(S.me),I=S.intro;if(!me)return;clearInterval(S.introT);
+  const g=I?.g||S.joinedG?.[me.id]||(me.role==='self'?S.setup?.gender:me.g)||'m';
+  if(introAsk()&&!(I&&(I.from||I.line))){const r=botIntro();S.myIntro={f:r.f,s:r.s,y:null};try{RAWSTORE.set('psp-intro',JSON.stringify(S.myIntro))}catch(e){}
+    S.db?.doc('stage/intro-'+me.id).set({f:r.f,s:r.s,y:null,t:r.f+' · '+r.s,at:Date.now()}).catch(()=>{})}
+  S.joinedG={...(S.joinedG||{}),[me.id]:g};S.joinSent=true;S.db?.doc('joined/'+me.id).set({at:new Date().toISOString(),gender:g},{merge:true}).catch(()=>{});
+  oakRehDone();S.intro=null;S.view='';sfx('sfx-tink');toast(ll('דילגנו על הפתיח','Opening skipped'));render()}
 function introScript(){const L=introScript0(),I=S.intro;if(!I||!I.gk)return L;
   // the opening's last line asks boy or girl, and the next step opens with "Ah, a boy!": drop both and run the two steps as one
   return [{...L[1],say:[...L[0].say.slice(0,-1),...L[1].say.slice(1)]},...L.slice(2)]}
@@ -4951,6 +4964,8 @@ function introScript0(){
   if(EN){const open=['Hello there! Welcome to the world of PSP!','My name is Oak. People call me the Pokémon Professor.','This world is inhabited by creatures called Pokémon. Some people live with them as pets, others fight alongside them.','Myself? I study Pokémon. And tonight I\'m studying one person in particular.','But first, tell me: are you a boy or a girl?'];
     // round 157 (Eyal): no more handing the stage to the host (he no longer lectures part one): off to Pallet Town, and the trainer shrinks into their character
     const grandson=[...(eyal?[`Wait… ${nm}? Then you\'re my grandchild!`]:[]),`Go on, ${nm}, the world of Pokémon awaits!`,'We begin our journey where everything usually begins: in Pallet Town…'];
+    if(self&&I.reh)return [{say:open,ask:'gender'},{say:[gx('Ah, a boy! Excellent.','Ah, a girl! Excellent.'),`So you\'re ${nm}!`,`Tonight your friends will help me study you, ${nm}.`,'45% of the picture is yours. The other 55% is split between them: whoever knows you better gets more.',
+      'Your very own PSP adventure is about to unfold!','A world of dreams and adventures with Pokémon awaits!',...grandson],ask:'done',end:1}];
     if(self)return [{say:open,ask:'gender'},{say:[gx('Ah, a boy! Excellent.','Ah, a girl! Excellent.'),'And what is your name?'],ask:'name'},
       {say:[`${nm}! What a great name.`,`Tonight your friends will help me study you, ${nm}.`,'45% of the picture is yours. The other 55% is split between them: whoever knows you better gets more.'],ask:'roster'},
       {say:[`${nm}!`,'Your very own PSP adventure is about to unfold!','A world of dreams and adventures with Pokémon awaits!',...grandson],ask:'done',end:1}];
@@ -4964,6 +4979,8 @@ function introScript0(){
       {say:[I.lineLater?'No problem, you can write it later from the yellow card.':`Great! It goes up on the screen when it\'s your turn.`,'Your questionnaire answers are private: the screen only shows what the group thinks together.',...grandson],ask:'done',end:1}]}
   const open=['שלום! ברוכים הבאים לעולם של PSP!','שמי אוק. אנשים קוראים לי פרופסור הפוקימונים.','העולם הזה מלא ביצורים שנקראים פוקימונים. יש אנשים שחיים איתם כחיות מחמד, ויש שנלחמים לצידם.','ואני? אני חוקר פוקימונים. והערב אני חוקר מישהו אחד במיוחד.','אבל קודם, ספרו לי: בן או בת?'];
   const grandson=[...(eyal?[`רגע… ${nm}? אז ${gx('אתה','את')} ${gx('הנכד','הנכדה')} שלי!`]:[]),`קדימה ${nm}, עולם הפוקימון מחכה!`,'אנחנו מתחילים את המסע שלנו איפה שהכול בדרך כלל מתחיל: בעיר פאלט…'];
+  if(self&&I.reh)return [{say:open,ask:'gender'},{say:[gx('אה, בן! מצוין.','אה, בת! מצוין.'),`אז ${gx('אתה','את')} ${nm}!`,`הערב החברים שלך יעזרו לי לחקור אותך, ${nm}.`,'45% מהתמונה שמורים לך. את 55% הנותרים מחלקים ביניהם: מי שמכיר אותך טוב יותר, מקבל יותר.',
+    'המסע שלך בעולם של PSP עומד להתחיל!','עולם שלם של חלומות והרפתקאות עם פוקימונים מחכה לך.',...grandson],ask:'done',end:1}];
   if(self)return [
     {say:open,ask:'gender'},
     {say:[gx('אה, בן! מצוין.','אה, בת! מצוין.'),'ומה השם שלך?'],ask:'name'},
@@ -5017,13 +5034,13 @@ function introSaveAsk(){const I=S.intro;if(!I)return;const v=introGet(),o={f:(I.
 const sayText=x=>typeof x==='string'?x:x.t;
 function introView(){
   const me=person(S.me)||{id:S.me,name:subjectName(),role:'self'};
-  const I=S.intro||(S.intro=(()=>{const gk=introKnownG(me);return {role:me.role==='self'?'self':'friend',step:0,page:0,g:gk,gk:!!gk,name:me.role==='self'?null:me.name,ci:0,typed:'',live:true}})());
+  const I=S.intro||(S.intro=(()=>{const gk=introKnownG(me);const reh=me.role==='self'&&oakRehNeed(me);return {role:me.role==='self'?'self':'friend',step:0,page:0,g:gk,gk:!!gk,name:me.role==='self'&&!reh?null:me.name,reh,ci:0,typed:'',live:true}})());
   const sc=introScript()[I.step],last=I.page>=sc.say.length-1,key=I.step+':'+I.page,typed=I.typed===key,asking=last&&typed&&sc.ask!=='done',cur=sc.say[I.page];
   const who={...me,name:I.name||me.name};
   const sprite=g=>roomAv(who,'f')||(avKey(who)?`img/av-f-${avKey(who)}${g==='f'?'-g':''}.webp`:`img/ow-${g==='f'?'girl':'boy'}.png`);
   let figs=`<img class="gbp-fig" src="img/tr-oak.webp" alt="${ll(`פרופסור אוק`,`Professor Oak`)}">`;
   if(sc.ask==='gender'&&last)figs=`<img class="gbp-fig${I.g==='m'?' pick':''}" src="img/ow-boy.png" ${ll(`alt="בן">`,`alt="Boy">`)}<img class="gbp-fig${I.g==='f'?' pick':''}" src="img/ow-girl.png" ${ll(`alt="בת">`,`alt="Girl">`)}`;
-  else if(I.g&&(I.role==='self'?I.step+(I.gk?1:0)>=2:true)){
+  else if(I.g&&(I.role==='self'?I.step+(I.gk?1:0)>=(I.reh?1:2):true)){
     figs+=`<img class="gbp-fig gbp-me${I.shrink?' shrink':''}" src="${sprite(I.g)}" alt="${esc(who.name)}">`;
     if(cur&&cur.subj){const sp=subjP();figs=`<img class="gbp-fig" src="img/tr-oak.webp" alt="פרופסור אוק"><img class="gbp-fig gbp-subj" src="${roomAv(sp,'f')||(avKey(sp)?`img/av-f-${avKey(sp)}${avG(sp)}.webp`:'img/gb-'+(S.setup?.gender==='f'?'girl':'boy')+'.png')}" alt="${esc(sp.name)}">`}
   }
@@ -5072,7 +5089,7 @@ function introAdvance(){
   if(sc.ask==='done'){
     const g=I.g||'m';S.joinedG={...(S.joinedG||{}),[S.me]:g};S.joinSent=true;
     S.db.doc('joined/'+S.me).set({at:new Date().toISOString(),gender:g},{merge:true}).catch(()=>{});
-    S.intro=null;S.view='';render();
+    oakRehDone();S.intro=null;S.view='';render();
   }
 }
 function introNext(){const I=S.intro;I.step++;I.page=0;I.ci=0;I.typed='';render()}
@@ -5162,6 +5179,7 @@ function bindPhone(){
     if(b.dataset.act==='tchart'){S.tchart=!S.tchart;render();return}
     if(b.dataset.act==='say'){sayOpen();return}
     if(b.dataset.act==='randfill'){randFill();return}
+    if(b.dataset.act==='introskip'){introSkip();return}
     if(b.dataset.act&&/^ctl/.test(b.dataset.act)){admClick(b);return}
     if(b.dataset.w){const p=draft()[+b.dataset.w];p.weight=Math.max(0,Math.min(55,(+p.weight||0)+(+b.dataset.d)));S.setupErr=null;render();return}
     if(b.dataset.del){draft().splice(+b.dataset.del,1);S.setupErr=null;render();return}
@@ -12443,6 +12461,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 187f · 11/12 05:40';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 188 · 11/12';document.body.appendChild(t)}
 boot();
 </script>
