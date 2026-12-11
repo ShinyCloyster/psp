@@ -1001,6 +1001,26 @@ body:has(.rcbar) .col{padding-bottom:124px}
 .gbp-line .gbp-sug{width:100%;background:#EEF1FA;border:1px solid #9FA7C7;border-radius:8px;color:#1E2238;font:17px/1.35 var(--body);padding:7px 10px;text-align:start}
 .gbp-lb{display:flex;gap:8px;align-items:center;margin-top:4px}.gbp-ok2{flex:1;background:#2A2E45;color:#F8F8F8;border:0;border-radius:8px;font:700 19px var(--body);padding:10px}
 .gbp-fig.gbp-me.shrink{animation:gbpshrink .9s ease-in forwards}@keyframes gbpshrink{0%{transform:none}35%{transform:scale(1.08)}100%{transform:scale(.18) translateY(60%);opacity:0;filter:brightness(3)}}
+/* round 188: Oak's Lab on the phone (labView/labLoop): the map at native size (256 x 240) scaled to the screen; everyone placed by their feet */
+.lab{display:flex;flex-direction:column;gap:8px;width:100%}
+.labscr{position:relative;width:100%;overflow:hidden;border-radius:8px;background:#000;aspect-ratio:256/240}
+.labwld{position:absolute;left:0;top:0;width:256px;height:240px;transform-origin:0 0;background:url(img/lab-oak.png) 0 0/256px 240px;image-rendering:pixelated}
+.lbch{position:absolute;left:0;top:0;width:0;height:0}
+.lbch>i{position:absolute;display:block;image-rendering:pixelated;background-repeat:no-repeat}
+.lbme>i{left:-34px;top:-64px;scale:.5;transform-origin:50% 94%}
+.lboak>i{left:-36px;top:-68px;scale:.3333;transform-origin:50% 94%}
+.lboak{transition:opacity .4s}.lboak.gone{opacity:0}
+.lbmo>i.lbm{left:-16px;top:-30px;width:32px;height:32px;transform-origin:50% 92%}
+.lbmo>i.lbm.wmbig{scale:2}
+.lbmo.aim>i.lbm{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 2px #F2C94C)}
+.lbmo.aim::after{content:'▼';position:absolute;left:-4px;top:-40px;font:700 8px/1 Arial,sans-serif;color:#F2C94C;text-shadow:0 0 2px #000;animation:lbbob .5s ease-in-out infinite alternate}
+@keyframes lbbob{to{transform:translateY(-3px)}}
+.lbball{position:absolute;left:0;top:0;width:10px;height:10px;image-rendering:pixelated;z-index:300;transition:filter .2s,scale .2s}
+.lbball.open{filter:brightness(2.2);scale:1.5}.lbthrow{z-index:600}
+.lbfade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .6s;z-index:999}.lbfade.on{opacity:1}
+.labbox{min-height:96px}
+.labmenu{display:flex;gap:10px;justify-content:center}.labmenu:empty{display:none}
+.labmenu button{flex:1;max-width:140px;padding:10px 0;border-radius:10px;border:3px solid #161A2E;background:#fff;font:700 20px/1 var(--body);color:#161A2E}
 .ofyrs{margin:18px 0 0;font:500 40px/1.3 var(--body);color:#F6F1E7;text-align:center}.ofyrs b{color:#F2C94C;font-family:var(--display);font-weight:400;font-size:1.25em}
 .gbp-naming{display:flex;gap:8px;padding:12px}.gbp-naming input{flex:1;font-size:22px;background:#fff;color:#1E2238;border:2px solid #2A2E45;border-radius:8px;padding:8px 10px}
 .gbp-naming>button{width:auto;flex:none;border:2px solid #2A2E45;border-radius:8px}.gbp-naming>button::before{display:none}
@@ -1259,7 +1279,7 @@ body:has(#bbsign) #twmini{visibility:hidden!important}
 @keyframes twmin{0%{filter:none}40%{filter:brightness(2.2) drop-shadow(0 0 8px #ff5a5a)}100%{transform:translateY(14px) scale(.05);opacity:0;filter:brightness(2) sepia(1) saturate(8) hue-rotate(-40deg)}}
 .twmon.pop .twmi{animation:twmpop .45s cubic-bezier(.3,1.8,.5,1)}
 @keyframes twmpop{0%{transform:scale(.1);filter:brightness(3)}60%{filter:brightness(1.6)}100%{transform:scale(1);filter:none}}
-.twfm{position:absolute;display:block;image-rendering:pixelated;background-image:url(img/walk-mons.png?v=159);background-repeat:no-repeat;pointer-events:none;transform-origin:50% 90%;animation:twfmf 1.3s steps(1) infinite}
+.twfm{position:absolute;display:block;image-rendering:pixelated;background-image:url(img/walk-mons.png?v=188);background-repeat:no-repeat;pointer-events:none;transform-origin:50% 90%;animation:twfmf 1.3s steps(1) infinite}
 @keyframes twfmf{0%{background-position-x:0}50%{background-position-x:calc(-1 * var(--w))}}
 .twfm.zz{animation:none;filter:brightness(.92)}.twfm.zz::after{content:'z';position:absolute;right:-2px;top:6%;font:700 calc(var(--w) * .28)/1 'Rubik',Arial,sans-serif;color:#fff;text-shadow:0 1px 0 #161A2E,0 0 4px #161A2E;animation:twfmz 2.6s ease-out infinite}
 @keyframes twfmz{0%{transform:translate(0,0) scale(.6);opacity:0}25%{opacity:1}100%{transform:translate(calc(var(--w) * .25),calc(var(--w) * -.45)) scale(1.15);opacity:0}}
@@ -1374,12 +1394,12 @@ input,textarea,select{font-size:max(16px,1em)}.gb,.gb *{touch-action:none}
 #albfab img{height:22px;width:auto;display:block}#albfab i{font-style:normal;color:#9ff;font-size:13px}#albfab u{text-decoration:none;font-size:15px;line-height:1;opacity:.85}#albfab .mfd{width:8px;height:8px;border-radius:50%;background:#F2C94C;margin-inline-start:-2px}
 #meov.teamov .card{gap:8px;max-height:calc(100vh - 80px);overflow:auto}.tmr{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.07);border-radius:12px;padding:4px 12px 4px 6px}.tmr.lead{background:rgba(242,201,76,.16);box-shadow:inset 0 0 0 2px rgba(242,201,76,.55)}
 .tmr>div{flex:1;display:flex;flex-direction:column;text-align:start}button.tmr{border:0;color:inherit;font:inherit;width:100%;cursor:pointer}.tmr u{text-decoration:none;font-size:24px;opacity:.5}.tmhint{font-size:13px;opacity:.7;margin:-4px 0 2px}
-.tmd{align-items:center;text-align:center}.tmbig{width:168px;height:168px;image-rendering:pixelated;background:radial-gradient(circle,rgba(255,255,255,.14) 0 55%,transparent 56%);margin:2px auto 0}.tmd h2{margin:0}.tmsp{margin:-6px 0 0;opacity:.7;font-size:14px}
+.tmd{align-items:center;text-align:center}.tmbig{width:168px;height:168px;object-fit:contain;image-rendering:pixelated;background:radial-gradient(circle,rgba(255,255,255,.14) 0 55%,transparent 56%);margin:2px auto 0}.tmd h2{margin:0}.tmsp{margin:-6px 0 0;opacity:.7;font-size:14px}
 .tmst{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.tmst span{background:rgba(255,255,255,.08);border-radius:10px;padding:3px 10px;font-size:14px}.tmst b{font-size:17px;margin-inline-start:4px}
 .tmmv{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;direction:ltr}.tmmv b{background:#f8f8f0;color:#222;border-radius:8px;padding:7px 4px;font:700 13px/1.1 'Press Start 2P',monospace,sans-serif;box-shadow:inset 0 0 0 2px #333}
 .tmev{font-size:13px;opacity:.8;margin:0}.tmnk{display:flex;gap:6px;width:100%}.tmnk input{flex:1;min-width:0;border-radius:10px;border:0;padding:10px;font:inherit;font-size:16px}.tmnk .btn{width:auto;padding:0 14px}.tmlead{color:#F2C94C;font-weight:700;font-size:14px;margin:0}
 #evoov{position:fixed;inset:0;z-index:9000;background:#000;display:flex;align-items:center;justify-content:center}.evocard{width:min(92vw,420px);display:flex;flex-direction:column;align-items:center;gap:18px}
-.evost{position:relative;width:224px;height:224px}.evost img{position:absolute;inset:0;width:224px;height:224px;image-rendering:pixelated}.evost.wh img{filter:brightness(0) invert(1)}.evost.done{animation:evofl .7s}@keyframes evofl{0%{filter:brightness(4)}100%{filter:none}}
+.evost{position:relative;width:224px;height:224px}.evost img{position:absolute;inset:0;width:224px;height:224px;object-fit:contain;image-rendering:pixelated}.evost.wh img{filter:brightness(0) invert(1)}.evost.done{animation:evofl .7s}@keyframes evofl{0%{filter:brightness(4)}100%{filter:none}}
 .evotx{background:#f8f8f0;color:#222;border:4px double #333;border-radius:8px;padding:14px;width:100%;margin:0;font-size:18px;min-height:3.2em}#evoov .btn{width:60%}
 .twfol.evo .twmi{filter:brightness(0) invert(1) drop-shadow(0 0 6px #fff)}
 .cll{align-self:flex-end;margin-inline-end:-14px;z-index:0;position:relative}.tmr b{font-size:18px}.tmr span{font-size:14px;opacity:.75}.tmr em{font-style:normal;font-size:13px;font-weight:700;color:#F2C94C}
@@ -3226,7 +3246,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796962500';
+const BUILDV='1796966255';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -3342,7 +3362,7 @@ async function boot(){
   if(!ROOM.code){render();return}
   S.db.doc('state/main').onSnapshot(s=>{S.state=s.exists?clone(s.data()):null;S.stateLoaded=true;langSync();skipSync();speedSync();changed()},()=>{});
   S.db.doc('setup/main').onSnapshot(s=>{S.setup=s.exists?clone(s.data()):null;S.setupLoaded=true;changed()},()=>{});
-  S.db.collection('joined').onSnapshot(q=>{const was=S.joinedDev?.[S.me];S.joined=new Set(q.docs.filter(d=>(d.data()||{}).dev!=='free').map(d=>d.id));S.joinedLoaded=true;S.joinedG={};S.joinedDev={};q.docs.forEach(d=>{const x=d.data()||{};if(x.gender)S.joinedG[d.id]=x.gender;if(x.dev)S.joinedDev[d.id]=x.dev});if(S.me&&!isScreen()&&was===DEV&&['free','bot'].includes(S.joinedDev[S.me])){nmLeave();toast(ll('המנחה שחרר את השם. בחרו את השם שלכם','The host freed this name. Pick your own name'))}changed()},()=>{});
+  S.db.collection('joined').onSnapshot(q=>{const was=S.joinedDev?.[S.me];S.joined=new Set(q.docs.filter(d=>(d.data()||{}).dev!=='free').map(d=>d.id));S.joinedLoaded=true;S.joinedG={};S.joinedDev={};S.joinedLab={};q.docs.forEach(d=>{const x=d.data()||{};if(x.gender)S.joinedG[d.id]=x.gender;if(x.lab!=null)S.joinedLab[d.id]=x.lab;if(x.dev)S.joinedDev[d.id]=x.dev});if(S.me&&!isScreen()&&was===DEV&&['free','bot'].includes(S.joinedDev[S.me])){nmLeave();toast(ll('המנחה שחרר את השם. בחרו את השם שלכם','The host freed this name. Pick your own name'))}changed()},()=>{});
   S.db.doc('stage/main').onSnapshot(sn=>{S.stage=sn.exists?clone(sn.data()):null;if(isScreen())stagePhoto();else render()},()=>{});
   // presenter remote: the phone sends next/back to stage/ctl, the screen publishes where it is to stage/deck
   S.db.doc('stage/ctl').onSnapshot(sn=>{if(!isScreen())return;const d=sn.exists?sn.data():null;if(S.ctlN==null){S.ctlN=d?.n||0;return}if(d&&d.n!==S.ctlN){S.ctlN=d.n;if(S.screenOn){if(d.cmd)ctlCmd(d);else go(d.d>0?1:-1)}}},()=>{});
@@ -4101,13 +4121,12 @@ function render(){
   {const ow=S.mirKeep,nw=app.querySelector('#mirw');S.mirKeep=null;if(ow&&nw&&ow!==nw){nw.replaceWith(ow);ow.querySelectorAll('video').forEach(v=>v.play?.().catch(()=>{}))}}
   S.phCol=app.firstElementChild;
   try{mirPaint()}catch(e){} // round 92: the whole phone is a Game Boy
-  try{if(S.myIntro==null){try{const r=RAWSTORE.get('psp-intro')||'';S.myIntro=/^\{/.test(r)?JSON.parse(r):r}catch(e){S.myIntro=''}}introBtn()}catch(e){}
+  try{if(S.myIntro==null){try{const r=RAWSTORE.get(introKey())||'';S.myIntro=/^\{/.test(r)?JSON.parse(r):r}catch(e){S.myIntro=''}}introBtn()}catch(e){}
   try{albTick()}catch(e){console.error(e)}try{evoTick()}catch(e){console.error(e)}
   try{rdFab();rdCueTick()}catch(e){console.error(e)}
   try{lgPhonePaint()}catch(e){}
   if(!S.remoteMode&&S.game?.hand&&!S.game.g&&S.me&&person(S.me))app.querySelector('.col').insertAdjacentHTML('beforeend',`<button class="handbtn" onclick="twHand()">✋ ${ll('יש לי משהו להגיד','I have something to say')}</button>`);
   if(!S.remoteMode&&S.intro?.live&&S.me&&person(S.me))app.querySelector('.col').insertAdjacentHTML('beforeend',`<button class="btn ghost small" data-act="switch" style="margin-top:10px">${ll(`לא ${esc(person(S.me).name)}? החלפת שם`,`Not ${esc(person(S.me).name)}? Switch name`)}</button>`);
-  if(!S.remoteMode&&S.intro?.live&&isRehearsal()&&S.me&&person(S.me))app.querySelector('.col').insertAdjacentHTML('afterbegin',`<button class="btn ghost small" data-act="introskip" style="margin-bottom:10px;border-style:dashed">${EN?`⏩ Rehearsal: skip Oak's opening`:`⏩ ניסוי: לדלג על הפתיח של אוק`}</button>`);
   if(randLeft())app.querySelector('.col').insertAdjacentHTML('afterbegin',`<button class="btn ghost small" data-act="randfill" style="margin-bottom:10px;border-style:dashed">${ll(`🎲 ניסוי: לענות בשבילי באקראי (${randLeft()})`,`🎲 Rehearsal: answer for me at random (${randLeft()})`)}</button>`);
   if(!S.remoteMode&&S.state&&person(S.me)&&!person(S.me).remote&&!(S.intro?.live)&&/^(tr|b|r)\d$/.test(S.deck?.seg||''))app.insertAdjacentHTML('beforeend',`<button class="saybtn" data-act="say">💬</button>`);
   if(!S.remoteMode&&S.state&&S.deck?.t0&&!(S.intro?.live)&&!isPresenter(person(S.me))&&person(S.me)?.role==='self'&&/^tr\d$/.test(S.deck?.seg||'')&&!app.querySelector('.eritime'))app.insertAdjacentHTML('beforeend',`<div class="rcmini tonly"><span class="rmn"></span><span class="rml"></span><b class="rmt" style="font:400 15px var(--pixel)"></b></div>`);
@@ -4543,12 +4562,12 @@ function phoneView(){
   if(!me||!S.me)return pickView();
   if(S.joinedLoaded&&S.joinedDev?.[me.id]&&S.joinedDev[me.id]!==DEV&&!['bot','free'].includes(S.joinedDev[me.id])&&S.sameOk!==me.id)return `<p class="eyebrow">PSP · WHO'S THAT TRAINER?</p><h1>${ll(`${esc(me.name)} כבר ${genderOf(me)==='f'?'נכנסה':'נכנס'} מטלפון אחר`,`${esc(me.name)} already joined from another phone`)}</h1><p class="muted">${ll(`זה באמת ${esc(me.name)}, או שבחרת בטעות?`,`Is this really ${esc(me.name)}, or did you pick by mistake?`)}</p>
     <button class="btn" data-act="sameok">${ll(`כן, זה אני`,`Yes, it's me`)}</button><button class="btn ghost" data-act="switch">${ll(`לא, לבחור שם אחר`,`No, pick another name`)}</button>`;
-  if(!S.joinSent&&S.db){S.joinSent=true;S.db.doc('joined/'+me.id).set({at:new Date().toISOString(),...(S.joinedDev?.[me.id]&&!['bot','free'].includes(S.joinedDev[me.id])?{}:{dev:DEV})},{merge:true}).catch(()=>{S.joinSent=false})}
+  if(!S.joinSent&&S.db&&(S.joinedLoaded||!twOn())){S.joinSent=true;S.db.doc('joined/'+me.id).set({at:new Date().toISOString(),...(S.joinedDev?.[me.id]&&!['bot','free'].includes(S.joinedDev[me.id])?{}:{dev:DEV}),...(labWant(me)&&S.joinedLab?.[me.id]==null&&!labHas(me.id)?{lab:1}:{})},{merge:true}).catch(()=>{S.joinSent=false})}
   if(!S.setupLoaded)return `<p class="eyebrow">PSP · CONNECTING</p>${ll(`<h1>רגע…</h1>`,`<h1>One moment…</h1>`)}`;
   if(roomClosed()){const a=answersOf(me.id);return a&&Object.keys(a).length?cardView(me):`<p class="eyebrow">PSP · RESULTS</p><h1>${ll(`אין כאן תשובות של ${esc(me.name)}`,`No answers here from ${esc(me.name)}`)}</h1><p class="muted">${ll(`החדר כבר נסגר.`,`The room is already closed.`)}</p>${switchLink(me)}${deepBtn()}`}
-  const rOak=oakRehNeed(me);
-  if(me.role==='self'&&(S.intro?.live||rOak||(!S.setup&&S.view!=='setup')))return introView();
-  if(me.role!=='self'&&(S.intro?.live||rOak||(S.joinedLoaded&&!S.joinedG?.[me.id])))return introView();
+  if(me.role==='self'&&(S.intro?.live||(!S.setup&&S.view!=='setup')))return introView();
+  if(me.role!=='self'&&(S.intro?.live||(S.joinedLoaded&&!S.joinedG?.[me.id])))return introView();
+  if(labRoute(me))return labView();   // round 188: Oak's Lab, right after the opening
   if(me.role==='self'&&(!S.setup||S.view==='setup'))return setupView();
   const trSeg=/^tr\d$/.test(S.deck?.seg||'')?S.deck.seg:null;
   if(me.role==='self'&&(S.view==='photos'||(trSeg&&S.view!=='nophotos-'+trSeg)))return (trSeg?eriTimer():'')+photosView();
@@ -4779,7 +4798,7 @@ function mirGot(m){if(S.mir&&m.t<S.mir.t&&S.mir.src!==m.src)return;const had=mir
 function mvSend(o){o={...o,at:Date.now()};if(mirRtOk()&&!ROOM.legacy)S.rt.ref('mv/'+ROOM.code+'/'+S.me).set(o).catch(()=>S.db.doc('stage/mv-'+S.me).set(o).catch(()=>{}));else S.db.doc('stage/mv-'+S.me).set(o).catch(()=>{})}
 // round 161 (Eyal): the phone is always a Game Boy. A page with no pad of its own (a question, a vote, a theory, a card) is put in the
 // Game Boy's lower half under the screen, and the screen shows the world (or the gym when the big screen has none)
-function gbWrap(app){const col=app.querySelector('.col');if(!col||ROOM.legacy||S.remoteMode||!S.state||!S.me)return;const me=person(S.me);if(!me||me.remote||isPresenter(me)||S.intro?.live)return;
+function gbWrap(app){const col=app.querySelector('.col');if(!col||ROOM.legacy||S.remoteMode||!S.state||!S.me)return;const me=person(S.me);if(!me||me.remote||isPresenter(me))return;
   if(col.querySelector('#mir:not(.mini)')||!(mirOk()||mmOk()))return;if(S.state.revealed&&S.state.result)return;
   col.querySelectorAll('.mir.mini').forEach(e=>e.remove());
   const scr=document.createElement('div');const mm=!mirOk();scr.className=mm?'gbscr gbsm gbmm':'gbscr mirm gbsm';
@@ -4945,30 +4964,17 @@ function roomHost(){const h=S.state?.host;if(h?.name)return h;return ROOM.code==
 // the gender already given in the invitation (the subject's on the invitation, each friend's on their team entry): Oak doesn't ask again
 function introKnownG(me){const st=S.state||{},pre=st.pre||{};if(!pre.inv)return null;
   if(me.role==='self')return st.gender==='f'?'f':st.gender==='m'?'m':null;const g=(pre.g||{})[me.name];return g==='f'||g==='m'?g:null}
-// round 188 (Eyal): in a rehearsal the bots come in already "joined" (gender, roster), so a phone taking a bot's place used to skip Oak's opening.
-// Now it runs the opening like a real evening, once per evening on this phone; a rehearsal-only button skips it (like "answer at random").
-const oakRehKey=me=>String(S.state?.eve||'')+'|'+me.id;
-function oakRehNeed(me){return !!(isRehearsal()&&me&&me.bot&&!me.remote&&!S.remoteMode&&store.get('psp-oakr')!==oakRehKey(me))}
-function oakRehDone(){const me=person(S.me);if(me&&isRehearsal())store.set('psp-oakr',oakRehKey(me))}
-function introSkip(){const me=person(S.me),I=S.intro;if(!me)return;clearInterval(S.introT);
-  const g=I?.g||S.joinedG?.[me.id]||(me.role==='self'?S.setup?.gender:me.g)||'m';
-  if(introAsk()&&!(I&&(I.from||I.line))){const r=botIntro();S.myIntro={f:r.f,s:r.s,y:null};try{RAWSTORE.set('psp-intro',JSON.stringify(S.myIntro))}catch(e){}
-    S.db?.doc('stage/intro-'+me.id).set({f:r.f,s:r.s,y:null,t:r.f+' · '+r.s,at:Date.now()}).catch(()=>{})}
-  S.joinedG={...(S.joinedG||{}),[me.id]:g};S.joinSent=true;S.db?.doc('joined/'+me.id).set({at:new Date().toISOString(),gender:g},{merge:true}).catch(()=>{});
-  oakRehDone();S.intro=null;S.view='';sfx('sfx-tink');toast(ll('דילגנו על הפתיח','Opening skipped'));render()}
 function introScript(){const L=introScript0(),I=S.intro;if(!I||!I.gk)return L;
   // the opening's last line asks boy or girl, and the next step opens with "Ah, a boy!": drop both and run the two steps as one
   return [{...L[1],say:[...L[0].say.slice(0,-1),...L[1].say.slice(1)]},...L.slice(2)]}
 function introScript0(){
   const I=S.intro,self=I.role==='self',nm=I.name||'',subj=subjectName(),H=roomHost(),hn=H?.name||'',gh=(m,f)=>H?.g==='f'?f:m,eyal=!!H&&[hn,...(H.aka||[])].map(x=>String(x).trim().toLowerCase()).includes(nm.trim().toLowerCase());
-  if(EN){const open=['Hello there! Welcome to the world of Pokémon!','My name is Oak. People call me the Pokémon Professor.','This world is inhabited by creatures called Pokémon. Some people live with them as pets, others fight alongside them.','Myself? I study Pokémon. And tonight I\'m studying one person in particular.','But first, tell me: are you a boy or a girl?'];
+  if(EN){const open=['Hello there! Welcome to the world of PSP!','My name is Oak. People call me the Pokémon Professor.','This world is inhabited by creatures called Pokémon. Some people live with them as pets, others fight alongside them.','Myself? I study Pokémon. And tonight I\'m studying one person in particular.','But first, tell me: are you a boy or a girl?'];
     // round 157 (Eyal): no more handing the stage to the host (he no longer lectures part one): off to Pallet Town, and the trainer shrinks into their character
     const grandson=[...(eyal?[`Wait… ${nm}? Then you\'re my grandchild!`]:[]),`Go on, ${nm}, the world of Pokémon awaits!`,'We begin our journey where everything usually begins: in Pallet Town…'];
-    if(self&&I.reh)return [{say:open,ask:'gender'},{say:[gx('Ah, a boy! Excellent.','Ah, a girl! Excellent.'),`So you\'re ${nm}!`,`Tonight your friends will help me study you, ${nm}.`,'45% of the picture is yours. The other 55% is split between them: whoever knows you better gets more.',
-      'Your very own Pokémon adventure is about to unfold!','A world of dreams and adventures with Pokémon awaits!',...grandson],ask:'done',end:1}];
     if(self)return [{say:open,ask:'gender'},{say:[gx('Ah, a boy! Excellent.','Ah, a girl! Excellent.'),'And what is your name?'],ask:'name'},
       {say:[`${nm}! What a great name.`,`Tonight your friends will help me study you, ${nm}.`,'45% of the picture is yours. The other 55% is split between them: whoever knows you better gets more.'],ask:'roster'},
-      {say:[`${nm}!`,'Your very own Pokémon adventure is about to unfold!','A world of dreams and adventures with Pokémon awaits!',...grandson],ask:'done',end:1}];
+      {say:[`${nm}!`,'Your very own PSP adventure is about to unfold!','A world of dreams and adventures with Pokémon awaits!',...grandson],ask:'done',end:1}];
     if(!introAsk())return [{say:open,ask:'gender'},{say:[gx('Ah, a boy! Excellent.','Ah, a girl! Excellent.'),`So you\'re ${nm}! I\'ve heard a lot about you.`,`Tonight ${subj} is looking for ${gs('his','her')} Pokémon, and you\'re here to help me find it.`,
       {t:`Here is ${subj}.`,subj:1},{t:`You know ${gs('him','her')} from an angle nobody else sees, and that\'s exactly what I need.`,subj:1},
       {t:'Your answers are private: the screen only shows what the group thinks together.',subj:1},...grandson],ask:'done',end:1}];
@@ -4977,15 +4983,13 @@ function introScript0(){
       {say:[{t:`And how many years have you known each other?`,subj:1}],ask:'years'},
       {say:[{t:`Last one: if you had to describe ${subj} in one sentence?`,subj:1}],ask:'line'},
       {say:[I.lineLater?'No problem, you can write it later from the yellow card.':`Great! It goes up on the screen when it\'s your turn.`,'Your questionnaire answers are private: the screen only shows what the group thinks together.',...grandson],ask:'done',end:1}]}
-  const open=[`שלום! ${gx('ברוך הבא','ברוכה הבאה')} לעולם של פוקימון!`,'שמי אוק. אנשים קוראים לי פרופסור הפוקימונים.','העולם הזה מלא ביצורים שנקראים פוקימונים. יש אנשים שחיים איתם כחיות מחמד, ויש שנלחמים לצידם.','ואני? אני חוקר פוקימונים. והערב אני חוקר מישהו אחד במיוחד.','אבל קודם, ספרו לי: בן או בת?'];
+  const open=['שלום! ברוכים הבאים לעולם של PSP!','שמי אוק. אנשים קוראים לי פרופסור הפוקימונים.','העולם הזה מלא ביצורים שנקראים פוקימונים. יש אנשים שחיים איתם כחיות מחמד, ויש שנלחמים לצידם.','ואני? אני חוקר פוקימונים. והערב אני חוקר מישהו אחד במיוחד.','אבל קודם, ספרו לי: בן או בת?'];
   const grandson=[...(eyal?[`רגע… ${nm}? אז ${gx('אתה','את')} ${gx('הנכד','הנכדה')} שלי!`]:[]),`קדימה ${nm}, עולם הפוקימון מחכה!`,'אנחנו מתחילים את המסע שלנו איפה שהכול בדרך כלל מתחיל: בעיר פאלט…'];
-  if(self&&I.reh)return [{say:open,ask:'gender'},{say:[gx('אה, בן! מצוין.','אה, בת! מצוין.'),`אז ${gx('אתה','את')} ${nm}!`,`הערב החברים שלך יעזרו לי לחקור אותך, ${nm}.`,'45% מהתמונה שמורים לך. את 55% הנותרים מחלקים ביניהם: מי שמכיר אותך טוב יותר, מקבל יותר.',
-    'המסע שלך בעולם של פוקימון עומד להתחיל!','עולם שלם של חלומות והרפתקאות עם פוקימונים מחכה לך.',...grandson],ask:'done',end:1}];
   if(self)return [
     {say:open,ask:'gender'},
     {say:[gx('אה, בן! מצוין.','אה, בת! מצוין.'),'ומה השם שלך?'],ask:'name'},
     {say:[`${nm}! איזה שם נהדר.`,`הערב החברים שלך יעזרו לי לחקור אותך, ${nm}.`,'45% מהתמונה שמורים לך. את 55% הנותרים מחלקים ביניהם: מי שמכיר אותך טוב יותר, מקבל יותר.'],ask:'roster'},
-    {say:[`${nm}!`,'המסע שלך בעולם של פוקימון עומד להתחיל!','עולם שלם של חלומות והרפתקאות עם פוקימונים מחכה לך.',...grandson],ask:'done',end:1},
+    {say:[`${nm}!`,'המסע שלך בעולם של PSP עומד להתחיל!','עולם שלם של חלומות והרפתקאות עם פוקימונים מחכה לך.',...grandson],ask:'done',end:1},
   ];
   const meet=[gx('אה, בן! מצוין.','אה, בת! מצוין.'),`אז ${gx('אתה','את')} ${nm}! שמעתי עליך הרבה.`,`הערב ${subj} ${gs('מחפש','מחפשת')} את הפוקימון ${gs('שלו','שלה')}, ו${gx('אתה','את')} כאן כדי לעזור לי לגלות אותו.`,
       {t:`הנה ${subj}.`,subj:1},{t:`${gx('אתה מכיר','את מכירה')} ${gs('אותו','אותה')} מזווית שאף אחד אחר לא רואה, וזה בדיוק מה שאני צריך.`,subj:1}];
@@ -5002,8 +5006,12 @@ function introScript0(){
 
 // ---- round 157 (Eyal): the intro (where from, how many years, one sentence) is asked inside Oak's opening on the phone ----
 // asked of a friend who will be introduced on the screen (not the subject, the presenter or a remote friend), and not if already written
+// round 188 (Eyal: Oak skipped the questions in a new room): the answers were kept in ONE phone store for every room, so a phone that
+// had answered once (any rehearsal) was never asked again and the new room never got them (no "N years together"). Now the store is
+// per room (introKey) and Oak asks unless THIS room already has my intro (stage/intro-<id>)
+const introKey=()=>'psp-intro-'+(ROOM.code||'');
 function introAsk(){const me=S.me&&person(S.me);if(!me||isScreen()||S.remoteMode||me.role==='self'||isPresenter(me))return false;
-  if(S.intro?.askOn!=null)return S.intro.askOn;const v=introGet();return S.intro?(S.intro.askOn=!(v.f.trim()||v.s.trim())):false}
+  if(S.intro?.askOn!=null)return S.intro.askOn;const v=S.intros?.[S.me]||{};return S.intro?(S.intro.askOn=!(String(v.f||'').trim()||String(v.s||'').trim())):false}
 const INTRO_FROM=()=>[['family',ll('מהמשפחה','Family')],['kid',ll('מהילדות','Since childhood')],['school',ll('מבית הספר','From school')],['army',ll('מהצבא','From the army')],
   ['uni',ll('מהלימודים','From uni')],['work',ll('מהעבודה','From work')],['hood',ll('מהשכונה','From the neighbourhood')],['fof',ll('חבר של חבר','A friend of a friend')],
   ['partner',ll(gx('בן זוג','בת זוג'),'Partner')]];
@@ -5029,20 +5037,20 @@ function introTaken(){return new Set(Object.entries(S.intros||{}).filter(([id])=
 const yearsTxt=y=>EN?`${y} year${y===1?'':'s'}`:y===1?'שנה אחת':y===2?'שנתיים':y<=10?`${y} שנים`:`${y} שנה`;
 // save what was asked so far to stage/intro-<id> (and this phone), the same doc the yellow card writes
 function introSaveAsk(){const I=S.intro;if(!I)return;const v=introGet(),o={f:(I.from??v.f??'').slice(0,80),s:(I.line??v.s??'').slice(0,160),y:I.years??v.y??null};
-  S.myIntro=o;try{RAWSTORE.set('psp-intro',JSON.stringify(o))}catch(e){}
+  S.myIntro=o;try{RAWSTORE.set(introKey(),JSON.stringify(o))}catch(e){}
   S.db?.doc('stage/intro-'+S.me).set({f:o.f,s:o.s,y:o.y,t:[o.f,o.s].filter(Boolean).join(' · '),at:Date.now()}).catch(()=>{})}
 const sayText=x=>typeof x==='string'?x:x.t;
 function introView(){
   const me=person(S.me)||{id:S.me,name:subjectName(),role:'self'};
-  const I=S.intro||(S.intro=(()=>{const gk=introKnownG(me);const reh=me.role==='self'&&oakRehNeed(me);return {role:me.role==='self'?'self':'friend',step:0,page:0,g:gk,gk:!!gk,name:me.role==='self'&&!reh?null:me.name,reh,ci:0,typed:'',live:true}})());
+  const I=S.intro||(S.intro=(()=>{const gk=introKnownG(me);return {role:me.role==='self'?'self':'friend',step:0,page:0,g:gk,gk:!!gk,name:me.role==='self'?null:me.name,ci:0,typed:'',live:true}})());
   const sc=introScript()[I.step],last=I.page>=sc.say.length-1,key=I.step+':'+I.page,typed=I.typed===key,asking=last&&typed&&sc.ask!=='done',cur=sc.say[I.page];
   const who={...me,name:I.name||me.name};
   const sprite=g=>roomAv(who,'f')||(avKey(who)?`img/av-f-${avKey(who)}${g==='f'?'-g':''}.webp`:`img/ow-${g==='f'?'girl':'boy'}.png`);
-  let figs=`<img class="gbp-fig" src="img/tr-oak.webp?op" alt="${ll(`פרופסור אוק`,`Professor Oak`)}">`;
+  let figs=`<img class="gbp-fig" src="img/tr-oak.webp" alt="${ll(`פרופסור אוק`,`Professor Oak`)}">`;
   if(sc.ask==='gender'&&last)figs=`<img class="gbp-fig${I.g==='m'?' pick':''}" src="img/ow-boy.png" ${ll(`alt="בן">`,`alt="Boy">`)}<img class="gbp-fig${I.g==='f'?' pick':''}" src="img/ow-girl.png" ${ll(`alt="בת">`,`alt="Girl">`)}`;
-  else if(I.g&&(I.role==='self'?I.step+(I.gk?1:0)>=(I.reh?1:2):true)){
+  else if(I.g&&(I.role==='self'?I.step+(I.gk?1:0)>=2:true)){
     figs+=`<img class="gbp-fig gbp-me${I.shrink?' shrink':''}" src="${sprite(I.g)}" alt="${esc(who.name)}">`;
-    if(cur&&cur.subj){const sp=subjP();figs=`<img class="gbp-fig" src="img/tr-oak.webp?op" alt="פרופסור אוק"><img class="gbp-fig gbp-subj" src="${roomAv(sp,'f')||(avKey(sp)?`img/av-f-${avKey(sp)}${avG(sp)}.webp`:'img/gb-'+(S.setup?.gender==='f'?'girl':'boy')+'.png')}" alt="${esc(sp.name)}">`}
+    if(cur&&cur.subj){const sp=subjP();figs=`<img class="gbp-fig" src="img/tr-oak.webp" alt="פרופסור אוק"><img class="gbp-fig gbp-subj" src="${roomAv(sp,'f')||(avKey(sp)?`img/av-f-${avKey(sp)}${avG(sp)}.webp`:'img/gb-'+(S.setup?.gender==='f'?'girl':'boy')+'.png')}" alt="${esc(sp.name)}">`}
   }
   let below='';
   if(asking&&sc.ask==='gender')below=`<div class="gbp-menu">${ll(`<button data-ig="m">בן</button><button data-ig="f">בת</button>`,`<button data-ig="m">Boy</button><button data-ig="f">Girl</button>`)}</div>`;
@@ -5089,10 +5097,155 @@ function introAdvance(){
   if(sc.ask==='done'){
     const g=I.g||'m';S.joinedG={...(S.joinedG||{}),[S.me]:g};S.joinSent=true;
     S.db.doc('joined/'+S.me).set({at:new Date().toISOString(),gender:g},{merge:true}).catch(()=>{});
-    oakRehDone();S.intro=null;S.view='';render();
+    S.intro=null;S.view='';const me=person(S.me);if(me&&labWant(me)&&S.joinedLab?.[me.id]===1&&!labHas(me.id))S.lab=labNew(me);render();
   }
 }
 function introNext(){const I=S.intro;I.step++;I.page=0;I.ci=0;I.typed='';render()}
+// ---- round 188 (Eyal): OAK'S LAB, on each phone right after Oak's opening (the trainer shrinks into their character and appears here).
+// Phone only, everyone in their own lab at their own pace. Oak: "before you head out, pick a Pokémon"; three Poké Balls on his table
+// burst open one by one, nine starters out of each (Grass, Fire, Water, generations 1-9, WM 116-142 = the PMD SpriteCollab sprites).
+// Walk up to one, face it, press A, confirm: the ball, three wiggles, Gotcha; the other 26 go back into their balls; the starter follows.
+// Oak's closing lines, he walks out; the door is locked until a Pokémon is caught. Out the door = the screen's Pallet Town: the player
+// pops out of the lab's door there (joined/<id>.lab: 1 while in the lab, 0 once out; the cover hides lab:1 players). The starter is a
+// pack entry with no cards (`town:'lab'`, already opened), so the party, team page, levels and evolution treat it like any catch.
+// Map: Eyal's HGSS picture (img/lab-oak.png, 16 x 15 tiles of 16 px), drawn at native size and scaled to the Game Boy screen.
+const LAB_MAP=['################','################','################','################',
+  '####.#.........#','####...........#','####.......###.#','####.......###.#','#..............#',
+  '#####......#####','#####......#####','#####......#####','#..............#','#..............#','################'];
+const LAB_OAK=[10,6],LAB_ME=[9,6],LAB_DOOR=[[7,13],[8,13]],LAB_BALL=[[186,100],[199,100],[212,100]];
+const labFree=(x,y)=>LAB_MAP[y]?.[x]==='.';
+const labWant=me=>twOn()&&!!me&&!me.remote&&!isPresenter(me)&&!S.remoteMode&&!isScreen()&&!(S.state?.revealed&&S.state?.result);
+const labHas=pid=>Object.values(S.packs?.[pid]||{}).some(K=>K?.town==='lab');
+const labG=(m,f)=>S.lab?.g==='f'?f:m;
+function labGive(pid,m){if(!S.db)return;const t=Date.now(),k='lab'+t.toString(36),K={c:[],m,town:'lab',t,o:t};S.packs=S.packs||{};S.packs[pid]={...(S.packs[pid]||{}),[k]:K};
+  S.db.doc('stage/packs').set({[pid]:{[k]:K}},{merge:true}).catch(()=>{})}
+function labClear(){if(S.labCleared||!S.db||!S.me)return;S.labCleared=1;S.db.doc('joined/'+S.me).set({lab:0},{merge:true}).catch(()=>{S.labCleared=0})}
+// the phone's router asks this after Oak's opening: the lab (true) or on as before
+function labRoute(me){if(!labWant(me))return false;if(S.lab?.live)return true;if(!S.stageLoaded||!S.joinedLoaded||S.joinedLab?.[me.id]!==1)return false;
+  if(labHas(me.id)){labClear();return false}S.lab=labNew(me);return true}
+function labNew(me){const g=S.joinedG?.[me.id]||genderOf(me)||'m',L={live:1,g,name:me.name,ph:'in',P:{x:LAB_ME[0],y:LAB_ME[1],d:'r',k:1},oak:{x:LAB_OAK[0],y:LAB_OAK[1],d:'l',k:1,vis:1},mons:[],q:[],txt:'',shown:0,t0:performance.now()};
+  // nine homes per ball: Grass on the carpet up top, Fire bottom left, Water bottom right (not next to Oak or the door)
+  const busy=new Set([LAB_OAK,LAB_ME,[LAB_ME[0]-1,LAB_ME[1]],...LAB_DOOR].map(a=>a.join(','))),zones=[[],[],[]];
+  for(let y=4;y<14;y++)for(let x=1;x<15;x++){if(!labFree(x,y)||busy.has(x+','+y))continue;zones[y<=7?0:x<=7?1:2].push([x,y])}
+  zones.forEach((Z,k)=>{Z.sort(()=>Math.random()-.5);for(let j=0;j<9;j++){const[hx,hy]=Z[j];L.mons.push({i:LAB0+k*9+j,k,hx,hy,x:hx,y:hy,d:'d',out:0,next:0})}});
+  return L}
+// what the phone shows: the lab screen, Oak's text box (a tap = A), a yes/no menu when asked; the rest is drawn by labLoop
+function labView(){if(!S.lab.raf)S.lab.raf=requestAnimationFrame(labLoop);
+  return `<p class="eyebrow">${ll('המעבדה של פרופ׳ אוק','PROF. OAK\'S LAB')}</p><div class="lab"><div class="labscr" id="labw"></div>
+    <button class="gbp-box labbox" onclick="labA(event)" aria-label="A"><span id="labtx"></span><i class="gbp-tri" id="labtri">▼</i></button><div class="labmenu" id="labmenu"></div></div>`+gbPad()}
+// Oak's lines: [he, en] by the player's gender, then what happens after each one
+function labLines(which){const L=S.lab,nm=L.name||'',mn=L.got!=null?wmName(L.got):'';
+  if(which==='open')return [[`רגע, ${nm}! לפני ש${labG('אתה יוצא','את יוצאת')} לדרך…`,`Wait, ${nm}! Before you head out…`],
+    ['אף מאמן לא יוצא למסע בלי פוקימון משלו.','No trainer sets out on a journey without a Pokémon of their own.'],
+    ['על השולחן שלי יש שלושה פוקבולים: עשב, אש ומים.','On my table are three Poké Balls: Grass, Fire and Water.','burst'],
+    ['תשעה סטארטרים בכל כדור, מכל הדורות!','Nine starters in each ball, from every generation!'],
+    [`${labG('תסתובב','תסתובבי')} ביניהם. כש${labG('תמצא','תמצאי')} את זה שהלב שלך בוחר, ${labG('תעמוד מולו ותלחץ','תעמדי מולו ותלחצי')} A.`,'Walk among them. When you find the one your heart picks, face it and press A.','free']];
+  if(which==='got')return [[`${mn}! בחירה מצוינת.`,`${mn}! An excellent choice.`],[`מעכשיו ${mn} ילך אחריך לכל מקום.`,`From now on, ${mn} will follow you everywhere.`],
+    [`ובכל עיר חדשה הערב ${labG('תוכל','תוכלי')} לתפוס ככה עוד פוקימון שיצטרף אלינו למסע.`,'And in every new town tonight, you can catch another Pokémon this way to join our journey.'],
+    [`קדימה ${nm}, החברים שלך מחכים בחוץ!`,`Come on, ${nm}, your friends are waiting outside!`,'oakout']];
+  return []}
+function labSay(lines){const L=S.lab;L.q=lines.slice();L.ph='talk';labNext()}
+function labNext(){const L=S.lab,x=L.q.shift();if(!x){return}L.cur=x;labType(ll(x[0],x[1]))}
+function labType(t,hint){const L=S.lab;L.txt=t;L.shown=hint?t.length:0;L.tt=performance.now();L.hint=!!hint;if(!hint)sfx('sfx-a',.5)}
+function labHint(){const L=S.lab;if(L.ph==='free'){const a=L.aim;labType(a?`${wmName(a.i)} · ${ll('לחיצה על A','press A')}`:ll(`${labG('תתקרב','תתקרבי')} לפוקימון, ${labG('תסתכל','תסתכלי')} עליו ו${labG('תלחץ','תלחצי')} A`,'Get close to a Pokémon, face it and press A'),1)}
+  else if(L.ph==='go')labType(ll(`${labG('צא','צאי')} מהדלת למטה ↓`,'Out the door, down below ↓'),1)}
+// A (or a tap on the box)
+function labA(e){e&&e.preventDefault?.();const L=S.lab;if(!L?.live)return;try{navigator.vibrate?.(20)}catch(x){}
+  if(L.ph==='talk'||L.ph==='note'){if(L.shown<L.txt.length){L.shown=L.txt.length;return}const act=L.cur?.[2];
+    if(L.ph==='note'){L.ph=L.after;L.cur=null;labHint();return}
+    if(act==='burst'){L.ph='burst';labBurst();return}if(act==='free'){L.ph='free';L.cur=null;labHint();return}if(act==='oakout'){L.ph='go';L.cur=null;labOakOut();labHint();return}
+    if(L.q.length)labNext();return}
+  if(L.ph==='free'&&L.aim){L.ph='conf';L.pick=L.aim;labType(ll(`אז ${labG('אתה בוחר','את בוחרת')} ב${wmName(L.pick.i)}?`,`So you choose ${wmName(L.pick.i)}?`));return}}
+function labYes(ok){const L=S.lab;if(L?.ph!=='conf')return;if(!ok){L.ph='free';L.pick=null;labHint();return}L.ph='catch';labType(ll('קדימה, פוקבול!','Go, Poké Ball!'),1);labCatch(L.pick)}
+function labDir(d,e){e&&e.preventDefault?.();const L=S.lab;if(!L)return;S.padD=d;document.querySelectorAll('.gbd').forEach(b=>b.classList.toggle('on',b.dataset.d===d));try{navigator.vibrate?.(12)}catch(x){}}
+function labStop(e){e&&e.preventDefault?.();S.padD='';document.querySelectorAll('.gbd').forEach(b=>b.classList.remove('on'))}
+document.addEventListener('keydown',e=>{if(!S.lab?.live||e.target?.closest?.('input,textarea'))return;const d={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key];
+  if(d){e.preventDefault();S.padD=d}else if(e.key===' '||e.key==='Enter'||e.key==='a'){e.preventDefault();if(S.lab.ph==='conf')labYes(true);else labA()}});
+document.addEventListener('keyup',e=>{if(!S.lab?.live)return;const d={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key];if(d&&S.padD===d)S.padD=''});
+// the world: built once per lab and re-attached whenever the phone redraws
+const labFeet=(x,y)=>[x*16+8,y*16+14];
+function labBuild(){const L=S.lab,me=person(S.me)||{id:S.me},n=twAv(me),root=document.createElement('div');root.className='labwld';
+  root.innerHTML=`<div class="lbch lbme" id="lbme"><i style="width:68px;height:68px;${owStyle(n)}"></i></div><div class="lbch lboak" id="lboak"><i style="${oakStyle()}"></i></div>`+
+    LAB_BALL.map(([x,y],k)=>`<img class="lbball" id="lbb${k}" src="img/it-poke-ball.webp" alt="" style="left:${x-5}px;top:${y-5}px">`).join('')+
+    L.mons.map((m,j)=>`<div class="lbch lbmo" id="lbm${j}" hidden><i class="lbm${wmBigC(m.i)}" style="${wmBg(m.i,1,0,32)}"></i></div>`).join('')+`<div class="lbfade" id="lbfade"></div>`;
+  L.n=n;L.root=root;return root}
+function labPlace(el,x,y,z){el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;el.style.zIndex=Math.round(z??y)}
+function labOcc(x,y,skip){const L=S.lab;if(L.oak.vis&&Math.round(L.oak.x)===x&&Math.round(L.oak.y)===y)return true;
+  return L.mons.some(m=>m!==skip&&m.out&&!m.home&&!m.fol&&(Math.round(m.x)===x&&Math.round(m.y)===y||(m.to&&m.to[0]===x&&m.to[1]===y)))}
+const LAB_D={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]};
+// the Pokémon the player would pick right now: up to two tiles straight ahead, nothing solid in between
+function labAimAt(){const L=S.lab,P=L.P;if(P.to)return null;const[dx,dy]=LAB_D[P.d];for(let k=1;k<=2;k++){const x=P.x+dx*k,y=P.y+dy*k;
+  const m=L.mons.find(q=>q.out&&!q.home&&!q.fol&&!q.fly&&Math.round(q.x)===x&&Math.round(q.y)===y);if(m)return m;if(!labFree(x,y))return null}return null}
+function labLoop(t){const L=S.lab;if(!L?.live)return;L.raf=requestAnimationFrame(labLoop);const box=document.getElementById('labw');if(!box)return;
+  const dt=Math.min(.05,(t-(L.lt||t))/1000);L.lt=t;
+  if(!L.root)labBuild();if(L.root.parentNode!==box){box.innerHTML='';box.appendChild(L.root)}
+  const k=box.clientWidth/256;if(k>0&&L.k!==k){L.k=k;L.root.style.scale=k;box.style.height=Math.round(240*k)+'px'}
+  if(L.ph==='in'&&t-L.t0>700){L.ph='talk0';labSay(labLines('open'))}
+  // the text box: typed at reading pace
+  const tx=document.getElementById('labtx');if(tx){if(L.shown<L.txt.length)L.shown=Math.min(L.txt.length,Math.floor((t-L.tt)/28));const s=L.txt.slice(0,L.shown);if(tx.textContent!==s)tx.textContent=s}
+  const tri=document.getElementById('labtri');if(tri)tri.style.visibility=(L.ph==='talk'||L.ph==='note')&&L.shown>=L.txt.length?'visible':'hidden';
+  const mn=document.getElementById('labmenu');if(mn){const key=L.ph==='conf'&&L.shown>=L.txt.length?'conf':'';if(mn.dataset.k!==key){mn.dataset.k=key;
+    mn.innerHTML=key?`<button onclick="labYes(true)">${ll('כן','Yes')}</button><button onclick="labYes(false)">${ll('לא','No')}</button>`:''}}
+  // the player
+  const P=L.P,walkable=['free','go','note'].includes(L.ph)&&!L.exit;
+  if(!P.to&&walkable&&S.padD){const d=S.padD,[dx,dy]=LAB_D[d],nx=P.x+dx,ny=P.y+dy;P.d=d;
+    if(d==='d'&&LAB_DOOR.some(([a,b])=>a===P.x&&b===P.y)){if(L.got!=null&&L.ph==='go')labExit();else if(L.ph==='free'&&!L.doorT){L.doorT=1;L.after='free';L.ph='note';L.cur=null;labType(ll('רגע! לא יוצאים מהמעבדה בלי פוקימון!','Wait! Nobody leaves the lab without a Pokémon!'));sfx('sfx-denied',.5)}}
+    else if(labFree(nx,ny)&&!labOcc(nx,ny)){P.from=[P.x,P.y];P.to=[nx,ny];P.k=0;L.doorT=0;const F=L.mons.find(m=>m.fol);if(F){F.from=[F.x,F.y];F.to=[P.x,P.y];F.s=0}}}
+  if(P.to){P.k+=dt*5;if(P.k>=1){P.x=P.to[0];P.y=P.to[1];P.to=null}}
+  const px=P.to?P.from[0]+(P.to[0]-P.from[0])*P.k:P.x,py=P.to?P.from[1]+(P.to[1]-P.from[1])*P.k:P.y;
+  const me=document.getElementById('lbme');if(me){const[fx,fy]=labFeet(px,py);labPlace(me,fx,fy);const fr=P.to?[1,0,2,0][Math.floor(t/125)%4]:0,key=P.d+fr;if(me.dataset.k!==key){me.dataset.k=key;me.firstElementChild.style.backgroundPosition=owPos(L.n,P.d,fr)}}
+  // Oak (walks out along his path at the end)
+  const O=L.oak,oe=document.getElementById('lboak');if(O.path?.length&&!O.to){O.to=O.path.shift();O.from=[O.x,O.y];O.k=0;O.d=O.to[0]>O.x?'r':O.to[0]<O.x?'l':O.to[1]>O.y?'d':'u'}
+  if(O.to){O.k+=dt*4.2;if(O.k>=1){O.x=O.to[0];O.y=O.to[1];O.to=null;if(!O.path.length&&O.vis){O.vis=0;sfx('sfx-door',.5)}}}
+  if(oe){const ox=O.to?O.from[0]+(O.to[0]-O.from[0])*O.k:O.x,oy=O.to?O.from[1]+(O.to[1]-O.from[1])*O.k:O.y,[fx,fy]=labFeet(ox,oy);labPlace(oe,fx,fy);oe.classList.toggle('gone',!O.vis);
+    const d=L.ph==='talk'&&!O.path?(P.x<O.x?'l':P.x>O.x?'r':P.y<O.y?'u':'d'):O.d,fr=O.to?[1,0,2,0][Math.floor(t/140)%4]:0,key=d+fr;if(oe.dataset.k!==key){oe.dataset.k=key;oe.firstElementChild.style.backgroundPosition=oakPos(d,fr)}}
+  // the Pokémon: wander a step around home now and then; the chosen one follows the player
+  const now=performance.now();L.mons.forEach((m,j)=>{const el=document.getElementById('lbm'+j);if(!el||!m.out||m.fly)return;
+    if(m.fol){if(m.to){m.s+=dt*5;if(m.s>=1){m.x=m.to[0];m.y=m.to[1];m.to=null}}m.d=m.to?(m.to[0]>m.from[0]?'r':m.to[0]<m.from[0]?'l':m.to[1]>m.from[1]?'d':'u'):m.d}
+    else if(!m.home){if(!m.to&&now>m.next&&['free','note','conf','talk'].includes(L.ph)&&L.pick!==m){m.next=now+1500+Math.random()*2500;const ds=Object.entries(LAB_D).filter(([,[a,b]])=>{const x=m.x+a,y=m.y+b;
+        return labFree(x,y)&&Math.abs(x-m.hx)<=1&&Math.abs(y-m.hy)<=1&&!labOcc(x,y,m)&&!(x===P.x&&y===P.y)&&!(P.to&&x===P.to[0]&&y===P.to[1])&&!LAB_DOOR.some(([u,v])=>u===x&&v===y)});
+        if(ds.length&&Math.random()<.7){const[d,[a,b]]=brnd(ds);m.d=d;m.from=[m.x,m.y];m.to=[m.x+a,m.y+b];m.s=0}else if(Math.random()<.5)m.d=brnd(['u','d','l','r'])}
+      if(m.to){m.s+=dt*3;if(m.s>=1){m.x=m.to[0];m.y=m.to[1];m.to=null}}}
+    const x=m.to?m.from[0]+(m.to[0]-m.from[0])*m.s:m.x,y=m.to?m.from[1]+(m.to[1]-m.from[1])*m.s:m.y,[fx,fy]=labFeet(x,y);labPlace(el,fx,fy);
+    const fr=m.to?Math.floor(t/150)%2:Math.floor(t/650+j)%2,r=m.d==='u'?0:m.d==='d'?1:2,key=r+'|'+fr+m.d;if(el.dataset.k!==key){el.dataset.k=key;const i=el.firstElementChild;i.style.backgroundPosition=`${-fr*32}px ${-(m.i*4+r)*32}px`;i.style.transform=m.d==='r'?'scaleX(-1)':''}});
+  // aiming: the A button glows, the box names the Pokémon
+  if(L.ph==='free'){const a=labAimAt();if(a!==L.aim){L.aim=a;labHint()}}else L.aim=null;
+  document.querySelectorAll('.gb-a').forEach(b=>b.classList.toggle('hot',!!L.aim||L.ph==='talk'&&L.shown>=L.txt.length));
+  L.mons.forEach((m,j)=>{const el=document.getElementById('lbm'+j);if(el)el.classList.toggle('aim',L.aim===m||L.pick===m&&L.ph==='conf')})}
+// the three balls open one after the other; nine Pokémon fly out of each to their spots
+function labBurst(){const L=S.lab;let w=0;[0,1,2].forEach(k=>{setTimeout(()=>{if(S.lab!==L)return;const b=document.getElementById('lbb'+k);b?.classList.add('open');sfx('sfx-ball-poof',.5)},w);w+=250;
+    L.mons.filter(m=>m.k===k).forEach(m=>{setTimeout(()=>{if(S.lab!==L)return;labFly(m,LAB_BALL[k],labFeet(m.hx,m.hy),false)},w);w+=120});w+=350});
+  setTimeout(()=>{if(S.lab!==L)return;[0,1,2].forEach(k=>document.getElementById('lbb'+k)?.classList.remove('open'));L.ph='talk';labNext()},w+400)}
+// one Pokémon flies in an arc between a ball and a spot (out: from the ball, red flash fading; back: into the ball)
+function labFly(m,a,b,back){const L=S.lab,j=L.mons.indexOf(m),el=document.getElementById('lbm'+j);if(!el)return;m.fly=1;el.hidden=false;m.out=1;el.style.zIndex=400;
+  const mid=[(a[0]+b[0])/2,Math.min(a[1],b[1])-26],tr=(p,s)=>`translate(${p[0]}px,${p[1]}px) scale(${s})`;
+  const an=el.animate([{transform:tr(a,back?1:.1)},{transform:tr(mid,back?.7:.8)},{transform:tr(b,back?.1:1)}],{duration:back?380:460,easing:'ease-out'});
+  el.firstElementChild.animate(back?[{filter:'none'},{filter:'brightness(.6) sepia(1) saturate(9) hue-rotate(-30deg)'}]:[{filter:'brightness(.6) sepia(1) saturate(9) hue-rotate(-30deg)'},{filter:'none'}],{duration:back?380:460});
+  an.onfinish=()=>{m.fly=0;if(back){m.home=1;el.hidden=true}else{m.x=m.hx;m.y=m.hy}};labPlace(el,b[0],b[1])}
+// the catch: the ball arcs to it, in it goes, three wiggles, Gotcha; the rest go home; the starter pops out behind the player
+function labCatch(m){const L=S.lab,P=L.P,j=L.mons.indexOf(m),el=document.getElementById('lbm'+j);if(!el||!L.root)return;L.got=m.i;m.fly=1;
+  labGive(S.me,m.i);
+  const b=document.createElement('img');b.className='lbball lbthrow';b.src='img/it-poke-ball.webp';L.root.appendChild(b);sfx('sfx-ball-toss');
+  const[sx,sy]=labFeet(P.x,P.y),[ex,ey]=labFeet(m.x,m.y),at=(x,y,r)=>`translate(${x-5}px,${y-5}px) rotate(${r}deg)`;
+  b.animate([{transform:at(sx,sy-14,0)},{transform:at((sx+ex)/2,Math.min(sy,ey)-34,300)},{transform:at(ex,ey-12,600)}],{duration:420,easing:'ease-out',fill:'forwards'});
+  setTimeout(()=>{if(S.lab!==L)return;el.firstElementChild.animate([{filter:'none',scale:1},{filter:'brightness(.6) sepia(1) saturate(9) hue-rotate(-30deg)',scale:.2}],{duration:300,fill:'forwards'});sfx('sfx-ball-poof',.45);
+    b.animate([{transform:at(ex,ey-12,600)},{transform:at(ex,ey-5,720)}],{duration:220,easing:'ease-in',fill:'forwards'})},420);
+  [0,1,2].forEach(q=>setTimeout(()=>{if(S.lab!==L)return;b.animate([{transform:at(ex,ey-5,0)},{transform:at(ex-2,ey-5,-24)},{transform:at(ex+2,ey-5,24)},{transform:at(ex,ey-5,0)}],{duration:300,fill:'forwards'});sfx('sfx-tink',.25)},850+q*450));
+  setTimeout(()=>{if(S.lab!==L)return;sfx('sfx-caught-mon',.6);L.ph='note0';labType(ll(`נתפס! ${wmName(m.i)} ${labG('שלך','שלך')}!`,`Gotcha! ${wmName(m.i)} is yours!`),1);
+    // the others back into their balls, quickly
+    let w=300;L.mons.forEach(q=>{if(q===m)return;setTimeout(()=>{if(S.lab!==L)return;labFly(q,labFeet(q.x,q.y),LAB_BALL[q.k],true);if(Math.random()<.3)sfx('sfx-ball-poof',.25)},w);w+=60});
+    setTimeout(()=>{if(S.lab!==L)return;b.remove();el.firstElementChild.getAnimations().forEach(a=>a.cancel());
+      // out it pops, a tile behind the player
+      const[dx,dy]=LAB_D[P.d],c=[[P.x-dx,P.y-dy],[P.x,P.y+1],[P.x,P.y-1],[P.x-1,P.y],[P.x+1,P.y]].find(([x,y])=>labFree(x,y)&&!labOcc(x,y,m))||[P.x,P.y];
+      m.x=c[0];m.y=c[1];m.fol=1;m.fly=0;m.to=null;m.d=P.d;el.firstElementChild.animate([{scale:.2},{scale:1.25},{scale:1}],{duration:420});sfx('sfx-ball-poof',.35);
+      setTimeout(()=>{if(S.lab!==L)return;L.ph='talk';labSay(labLines('got'))},900)},w+500)},2300)}
+// Oak walks to the door and out
+function labOakOut(){const L=S.lab,O=L.oak,goal=[8,13],seen=new Map([[O.x+','+O.y,null]]),Q=[[O.x,O.y]];
+  while(Q.length){const[x,y]=Q.shift();if(x===goal[0]&&y===goal[1])break;for(const[a,b]of Object.values(LAB_D)){const u=x+a,v=y+b,kk=u+','+v;if(seen.has(kk)||!labFree(u,v))continue;seen.set(kk,[x,y]);Q.push([u,v])}}
+  const path=[];let c=goal;while(c&&!(c[0]===O.x&&c[1]===O.y)){path.unshift(c);c=seen.get(c[0]+','+c[1])}path.push([8,14]);O.path=path}
+// out the door: fade, the door sound, then the phone goes on (and the screen shows them leaving the lab in Pallet Town)
+function labExit(){const L=S.lab;if(L.exit)return;L.exit=1;sfx('sfx-door',.6);document.getElementById('lbfade')?.classList.add('on');
+  setTimeout(()=>{if(S.lab!==L)return;labClear();cancelAnimationFrame(L.raf);S.lab=null;S.padD='';render()},700)}
 function remoteAvail(){const d=draft();return Object.entries(S.remote||{}).filter(([id,r])=>r.done&&!d.some(p=>p.id===id))}
 function remoteBlock(){const av=remoteAvail();if(!av.length)return '';
   return `<div class="ravail"><p class="muted" style="margin:10px 0 4px">${ll(`ענו מרחוק ועוד לא בחלוקה:`,`Answered remotely, not in the split yet:`)}</p>${av.map(([id,r])=>`<button class="btn ghost small" data-addr="${esc(id)}">+ ${esc(r.name)}</button>`).join(' ')}</div>`}
@@ -5179,7 +5332,6 @@ function bindPhone(){
     if(b.dataset.act==='tchart'){S.tchart=!S.tchart;render();return}
     if(b.dataset.act==='say'){sayOpen();return}
     if(b.dataset.act==='randfill'){randFill();return}
-    if(b.dataset.act==='introskip'){introSkip();return}
     if(b.dataset.act&&/^ctl/.test(b.dataset.act)){admClick(b);return}
     if(b.dataset.w){const p=draft()[+b.dataset.w];p.weight=Math.max(0,Math.min(55,(+p.weight||0)+(+b.dataset.d)));S.setupErr=null;render();return}
     if(b.dataset.del){draft().splice(+b.dataset.del,1);S.setupErr=null;render();return}
@@ -5192,6 +5344,8 @@ function bindPhone(){
     if(b.dataset.iy){const I=S.intro;I.years=b.dataset.iy==='x'?null:+b.dataset.iy;introSaveAsk();introNext();return}
     if(b.dataset.isr){const I=S.intro,ta=$('#gbp-line');if(ta)I.lineDraft=ta.value;if(b.dataset.isr==='s')I.sSeed=(I.sSeed||1)+1;else I.rSeed=(I.rSeed||1)+1;render();return}
     if(b.dataset.ist||b.dataset.ird){const I=S.intro,L=b.dataset.ist?introStarters():introReady(),t=L[+(b.dataset.ist||b.dataset.ird)]||'';I.lineDraft=t;render();
+      // round 188: render skips a page whose only change is the textarea's text (round 162b's sig ignores it), so put the line in ourselves
+      {const ta=$('#gbp-line');if(ta)ta.value=t}
       setTimeout(()=>{const ta=$('#gbp-line');if(!ta)return;ta.focus();const k=t.indexOf('___');if(k>=0)ta.setSelectionRange(k,k+3);else ta.setSelectionRange(t.length,t.length)},40);return}
 
     if(b.dataset.in){if(b.dataset.in==='def'){S.intro.name=S.state?.subject||'ערי';introNext()}else{S.intro.naming=true;render();setTimeout(()=>$('#gbp-name')?.focus(),50)}return}
@@ -5439,7 +5593,7 @@ function breakFacts(id){clearInterval(S.factT);const m=id.match(/^x-break-(2)$/)
   show();S.factT=setInterval(show,10000)}
 // closing: one group photo of the whole evening
 // round 157 (Eyal): only the lead, as a big Crystal sprite beside its trainer (like the subject's Pokémon beside the subject)
-function clParty(p,h,av){const q=p?partyLead(p.id):null;if(!q)return av;const w=Math.round(h*.56);return `<span class="clp"><img class="cg mon cll" src="img/cr/${WM_DEX[q.sp]}.png" alt="" style="width:${w}px;height:${w}px">${av}</span>`}
+function clParty(p,h,av){const q=p?partyLead(p.id):null;if(!q)return av;const w=Math.round(h*.56);return `<span class="clp"><img class="cg mon cll" src="img/cr/${WM_DEX[q.sp]}.png" alt="" style="width:${w}px;height:${w}px;object-fit:contain">${av}</span>`}
 function closingHTML(){
   const n=esc(subjectName()),R=S.R,top=R?.main?.slice(0,5)||[],win=top[0]?.line;
   const im=(src,h,cls='')=>`<img class="cg ${cls}" src="img/${src}.webp" alt="" style="height:${h}px">`;
@@ -6081,10 +6235,13 @@ function twBfs(T,src){const R=T.map.length,C=T.map[0].length,d=T.map.map(r=>[...
   for(let i=0;i<q.length;i++){const[x,y]=q[i];for(const[a,b]of[[x+1,y],[x-1,y],[x,y+1],[x,y-1],[x+2,y],[x-2,y]]){if(a<0||b<0||a>=C||b>=R||d[b][a]>=0)continue;
     if(!['r','l','d','u'].some(dd=>{const st=twStep(T,a,b,dd);return st&&st.to[0]===x&&st.to[1]===y}))continue;d[b][a]=d[y][x]+1;q.push([a,b])}}return d}
 // a free tile for someone new: the town's spawn tiles (or the tiles in front of the gym door), as far from the others as possible
-function twSpot(tw){const T=TOWN[tw.town];let src=T.spawn;if(tw.from==='door')src=(T.door||[]).map(([x,y])=>[x,y+1]).concat((T.door||[]).map(([x,y])=>[x,y+2])).filter(([x,y])=>twOk(T,x,y));
+// round 188: someone who just walked out of Oak's Lab on their phone steps out of the lab's door in Pallet Town (16,19)
+const TW_LABOUT=[[16,20],[15,20],[17,20],[16,21],[15,21],[17,21]];
+function twSpot(tw,pid){const T=TOWN[tw.town];if(tw.town==='pallet'&&pid&&S.joinedLab?.[pid]===0&&cur()?.id==='cover'){const took=Object.values(tw.pos).filter(P=>!P.done);
+    const c=TW_LABOUT.find(([x,y])=>!took.some(P=>Math.round(P.x)===x&&Math.round(P.y)===y))||TW_LABOUT[0];sfx('sfx-door',.5);return {x:c[0],y:c[1],d:'d'}}let src=T.spawn;if(tw.from==='door')src=(T.door||[]).map(([x,y])=>[x,y+1]).concat((T.door||[]).map(([x,y])=>[x,y+2])).filter(([x,y])=>twOk(T,x,y));
   if(!src?.length)src=T.spawn;const took=Object.values(tw.pos).filter(P=>!P.done);let best=src[0],bd=-1;
   src.forEach(([x,y])=>{const m=took.length?Math.min(...took.map(P=>Math.hypot(P.x-x,P.y-y))):Math.random();if(m>bd){bd=m;best=[x,y]}});return {x:best[0],y:best[1],d:tw.from==='door'?'d':'u'}}
-const twPpl=()=>gamePlayers().filter(p=>lkAv(p));
+const twPpl=()=>gamePlayers().filter(p=>lkAv(p)&&!(S.joinedLab?.[p.id]===1&&cur()?.id==='cover'));   // round 188: still in Oak's Lab
 // the map, fitted into a box of the screen; characters are scaled to the town's tiles (a character is ~1.5 tiles tall, like the games)
 function twMount(host,bw,bh,ox,oy){$('#tw')?.remove();$('#twhud')?.remove();const tw=S.tw,T=TOWN[tw.town],k=Math.min(bw/T.w,bh/T.h),W=Math.round(T.w*k),H=Math.round(T.h*k);tw.c=T.t*k;
   host.insertAdjacentHTML('beforeend',`<div class="tw" id="tw" style="left:${Math.round(ox+(bw-W)/2)}px;top:${Math.round(oy+(bh-H)/2)}px;width:${W}px;height:${H}px"><img class="twimg" src="${T.img}" alt="" style="width:${W}px;height:${H}px"><div id="twmk" class="twmk"></div><div id="twon" class="twon" style="--s:${(tw.c/32).toFixed(3)}">${twCardsHTML(tw)}</div>${(T.over||[]).map(([x0,y0,x1,y1,top])=>{const kk=tw.c/T.t,tp=(top??y0*T.t)*kk;return `<div class="twover" style="left:${x0*tw.c}px;top:${tp}px;width:${(x1-x0+1)*tw.c}px;height:${(y1+1)*tw.c-tp}px;background-image:url(${T.img});background-size:${W}px ${H}px;background-position:${-x0*tw.c}px ${-tp}px;z-index:${y1*10+4}"></div>`}).join('')}${T.top?`<img class="twtop" src="${T.top}" alt="" style="width:${W}px;height:${H}px">`:''}${tw.town==='indigo'?mgArchHTML(W,H,k):''}<div class="twname">${ll(...TW_NAME[tw.town])}</div></div><div id="twhud" class="twhud"></div>`);
@@ -6096,7 +6253,7 @@ function twMarks(){const tw=S.tw,mk=$('#twmk');if(!mk)return;const T=TOWN[tw.tow
     :`<div class="twdoor" style="left:${x0*c}px;top:${(y0-.6)*c}px;width:${(x1-x0)*c}px;height:${(y1-y0+.6)*c}px"><i>▼</i></div>`}
 function twRun(){const tw=S.tw,run=S.twRun=(S.twRun||0)+1;let last=performance.now();
   const step=t=>{if(S.twRun!==run||S.tw!==tw||!$('#twon'))return;const dt=Math.min(.05,(t-last)/1000);last=t;const T=TOWN[tw.town],c=tw.c,on=$('#twon');
-    twPpl().forEach(p=>{let P=tw.pos[p.id];if(!P)P=tw.pos[p.id]=twSpot(tw);let el=$('#twp-'+p.id);if(P.done)return;
+    twPpl().forEach(p=>{let P=tw.pos[p.id];if(!P)P=tw.pos[p.id]=twSpot(tw,p.id);let el=$('#twp-'+p.id);if(P.done)return;
       if(!el){on.insertAdjacentHTML('beforeend',`<div class="lkp twp" id="twp-${p.id}"><div class="lkq"><b>${esc(p.name)}</b><span class="lki"><i class="lks" data-s=""></i></span></div></div>`);el=$('#twp-'+p.id)}
       const m=S.mv?.[p.id],d=m&&m.s===tw.sid?m.d:null;
       if(!P.to&&d&&tw.ph!=='help'&&tw.ph!=='intro'&&!P.held&&!(P.ch>Date.now())){const dx=d==='l'?-1:d==='r'?1:0,dy=d==='u'?-1:d==='d'?1:0;if(dx||dy){P.d=d;const x0=Math.round(P.x),y0=Math.round(P.y),nx=x0+dx,ny=y0+dy;
@@ -6180,7 +6337,7 @@ const TW_MON_RANGE=3,TW_MON_HOLD=1900,TW_MON_ROAM=2,TW_MON_PX=80;   // (a 32 px 
 const wmName=i=>ll(...(WM[i]||['','']));
 // round 159 (Eyal): Pokémon drawn in 64 px frames on the overworld sheet (Steelix) are twice as big as the rest, wherever a walking Pokémon is drawn
 const WM_BIG=new Set([WM.findIndex(m=>m[1]==='Steelix')].filter(i=>i>=0)),wmBigC=i=>WM_BIG.has(+i)?' wmbig':'';
-const wmBg=(i,r,f,px)=>`background-image:url(img/walk-mons.png?v=159);background-size:${px*2}px ${WM.length*px*4}px;background-position:${-f*px}px ${-(i*4+r)*px}px`;
+const wmBg=(i,r,f,px)=>`background-image:url(img/walk-mons.png?v=188);background-size:${px*2}px ${WM.length*px*4}px;background-position:${-f*px}px ${-(i*4+r)*px}px`;
 // where they live: like the card's spot (round 92), but balanced (Eyal): off the straight road, never too far for the time there is
 function twMonSpots(T,n,dur,o){const sp=o?.start||T.spawn||[],door=twCells(T,'door');if(!sp.length||!door.length||!n)return [];
   const dS=twBfs(T,sp),dD=twBfs(T,door),R=T.map.length,C=T.map[0].length,s0=Math.min(...sp.map(([x,y])=>dD[y]?.[x]).filter(v=>v>=0)),B=TW_CARD_V*dur/1000;
@@ -6253,7 +6410,27 @@ const WM_EVO=(()=>{const ix=n=>WM.findIndex(w=>w[1]===n),E={};'Geodude>Graveler>
 const wmEvo=(m,e)=>{for(let i=0;i<e&&WM_EVO[m]!=null;i++)m=WM_EVO[m];return m};
 const WM_MV=Object.fromEntries('Geodude:TACKLE,DEFENSE CURL,ROCK THROW,MAGNITUDE|Graveler:DEFENSE CURL,ROCK THROW,MAGNITUDE,SELFDESTRUCT|Golem:ROCK THROW,MAGNITUDE,SELFDESTRUCT,EARTHQUAKE|Onix:BIND,ROCK THROW,RAGE,SANDSTORM|Steelix:BIND,ROCK THROW,IRON TAIL,CRUNCH|Rhyhorn:HORN ATTACK,STOMP,FURY ATTACK,SCARY FACE|Rhydon:STOMP,FURY ATTACK,HORN DRILL,TAKE DOWN|Omanyte:CONSTRICT,WITHDRAW,BITE,WATER GUN|Omastar:BITE,WATER GUN,LEER,SPIKE CANNON|Kabuto:SCRATCH,HARDEN,ABSORB,LEER|Kabutops:ABSORB,LEER,SLASH,ANCIENTPOWER|Sudowoodo:ROCK THROW,MIMIC,FLAIL,LOW KICK|Psyduck:SCRATCH,TAIL WHIP,DISABLE,CONFUSION|Golduck:DISABLE,CONFUSION,FURY SWIPES,HYDRO PUMP|Poliwag:BUBBLE,HYPNOSIS,WATER GUN,DOUBLESLAP|Poliwhirl:HYPNOSIS,WATER GUN,DOUBLESLAP,RAIN DANCE|Poliwrath:WATER GUN,DOUBLESLAP,SUBMISSION,BODY SLAM|Slowpoke:CURSE,TACKLE,GROWL,WATER GUN|Slowbro:WATER GUN,CONFUSION,DISABLE,WITHDRAW|Horsea:BUBBLE,SMOKESCREEN,LEER,WATER GUN|Seadra:SMOKESCREEN,WATER GUN,TWISTER,AGILITY|Kingdra:WATER GUN,TWISTER,AGILITY,HYDRO PUMP|Staryu:TACKLE,HARDEN,WATER GUN,RAPID SPIN|Starmie:WATER GUN,RAPID SPIN,CONFUSE RAY,RECOVER|Marill:TACKLE,DEFENSE CURL,TAIL WHIP,WATER GUN|Azumarill:WATER GUN,ROLLOUT,BUBBLEBEAM,DOUBLE-EDGE|Wooper:WATER GUN,TAIL WHIP,SLAM,AMNESIA|Quagsire:WATER GUN,SLAM,AMNESIA,EARTHQUAKE|Goldeen:PECK,TAIL WHIP,SUPERSONIC,HORN ATTACK|Seaking:SUPERSONIC,HORN ATTACK,FLAIL,WATERFALL|Pikachu:THUNDERSHOCK,GROWL,QUICK ATTACK,DOUBLE TEAM|Raichu:THUNDERSHOCK,QUICK ATTACK,THUNDERBOLT,TAIL WHIP|Magnemite:TACKLE,THUNDERSHOCK,SUPERSONIC,SONICBOOM|Magneton:THUNDERSHOCK,SONICBOOM,THUNDER WAVE,TRI ATTACK|Voltorb:TACKLE,SCREECH,SONICBOOM,SPARK|Electrode:SONICBOOM,SPARK,SELFDESTRUCT,ROLLOUT|Electabuzz:QUICK ATTACK,THUNDERPUNCH,LIGHT SCREEN,SWIFT|Pichu:THUNDERSHOCK,CHARM,TAIL WHIP,SWEET KISS|Mareep:TACKLE,GROWL,THUNDERSHOCK,THUNDER WAVE|Flaaffy:THUNDERSHOCK,THUNDER WAVE,COTTON SPORE,LIGHT SCREEN|Ampharos:THUNDERSHOCK,THUNDERPUNCH,COTTON SPORE,THUNDER|Elekid:QUICK ATTACK,LEER,THUNDERPUNCH,LIGHT SCREEN|Bulbasaur:TACKLE,GROWL,LEECH SEED,VINE WHIP|Ivysaur:LEECH SEED,VINE WHIP,POISONPOWDER,RAZOR LEAF|Venusaur:VINE WHIP,RAZOR LEAF,SWEET SCENT,SOLARBEAM|Oddish:ABSORB,SWEET SCENT,POISONPOWDER,STUN SPORE|Gloom:POISONPOWDER,STUN SPORE,SLEEP POWDER,ACID|Vileplume:ACID,STUN SPORE,MOONLIGHT,PETAL DANCE|Bellsprout:VINE WHIP,GROWTH,WRAP,SLEEP POWDER|Weepinbell:WRAP,SLEEP POWDER,ACID,RAZOR LEAF|Victreebel:ACID,RAZOR LEAF,SLAM,SWEET SCENT|Exeggcute:BARRAGE,HYPNOSIS,REFLECT,LEECH SEED|Exeggutor:BARRAGE,HYPNOSIS,CONFUSION,STOMP|Tangela:CONSTRICT,SLEEP POWDER,ABSORB,VINE WHIP|Chikorita:TACKLE,GROWL,RAZOR LEAF,REFLECT|Bayleef:RAZOR LEAF,REFLECT,POISONPOWDER,BODY SLAM|Meganium:RAZOR LEAF,BODY SLAM,LIGHT SCREEN,SOLARBEAM|Hoppip:SPLASH,SYNTHESIS,TAIL WHIP,TACKLE|Skiploom:TACKLE,POISONPOWDER,STUN SPORE,LEECH SEED|Jumpluff:STUN SPORE,SLEEP POWDER,LEECH SEED,COTTON SPORE|Sunkern:ABSORB,GROWTH,MEGA DRAIN,SUNNY DAY|Sunflora:POUND,RAZOR LEAF,PETAL DANCE,SOLARBEAM|Ekans:WRAP,LEER,POISON STING,BITE|Arbok:BITE,GLARE,SCREECH,ACID|Nidoran♀:GROWL,SCRATCH,TAIL WHIP,DOUBLE KICK|Nidorina:SCRATCH,DOUBLE KICK,POISON STING,BITE|Nidoqueen:DOUBLE KICK,POISON STING,BODY SLAM,EARTHQUAKE|Nidoran♂:LEER,PECK,FOCUS ENERGY,DOUBLE KICK|Nidorino:PECK,DOUBLE KICK,POISON STING,HORN ATTACK|Nidoking:DOUBLE KICK,POISON STING,THRASH,EARTHQUAKE|Zubat:LEECH LIFE,SUPERSONIC,BITE,CONFUSE RAY|Golbat:BITE,CONFUSE RAY,WING ATTACK,MEAN LOOK|Crobat:CONFUSE RAY,WING ATTACK,MEAN LOOK,HAZE|Venonat:TACKLE,DISABLE,FORESIGHT,SUPERSONIC|Venomoth:SUPERSONIC,CONFUSION,POISONPOWDER,GUST|Grimer:POISON GAS,POUND,HARDEN,DISABLE|Muk:HARDEN,DISABLE,SLUDGE,MINIMIZE|Koffing:POISON GAS,TACKLE,SMOG,SELFDESTRUCT|Weezing:SMOG,SELFDESTRUCT,SLUDGE,SMOKESCREEN|Spinarak:POISON STING,STRING SHOT,SCARY FACE,CONSTRICT|Ariados:CONSTRICT,NIGHT SHADE,LEECH LIFE,SPIDER WEB|Abra:TELEPORT|Kadabra:TELEPORT,KINESIS,CONFUSION,DISABLE|Alakazam:CONFUSION,DISABLE,PSYBEAM,RECOVER|Drowzee:POUND,HYPNOSIS,DISABLE,CONFUSION|Hypno:HYPNOSIS,DISABLE,CONFUSION,HEADBUTT|Mr. Mime:BARRIER,CONFUSION,SUBSTITUTE,MEDITATE|Natu:PECK,LEER,NIGHT SHADE,TELEPORT|Xatu:NIGHT SHADE,TELEPORT,FUTURE SIGHT,CONFUSE RAY|Espeon:TACKLE,QUICK ATTACK,CONFUSION,SWIFT|Girafarig:TACKLE,GROWL,CONFUSION,STOMP|Charmander:SCRATCH,GROWL,EMBER,SMOKESCREEN|Charmeleon:EMBER,SMOKESCREEN,RAGE,SCARY FACE|Charizard:EMBER,RAGE,SLASH,WING ATTACK|Vulpix:EMBER,TAIL WHIP,QUICK ATTACK,ROAR|Ninetales:EMBER,QUICK ATTACK,CONFUSE RAY,FLAMETHROWER|Growlithe:BITE,ROAR,EMBER,LEER|Arcanine:ROAR,EMBER,LEER,EXTREMESPEED|Ponyta:TACKLE,GROWL,TAIL WHIP,EMBER|Rapidash:EMBER,STOMP,FIRE SPIN,FURY ATTACK|Magmar:EMBER,LEER,SMOG,FIRE PUNCH|Cyndaquil:TACKLE,LEER,SMOKESCREEN,EMBER|Quilava:SMOKESCREEN,EMBER,QUICK ATTACK,FLAME WHEEL|Typhlosion:EMBER,QUICK ATTACK,FLAME WHEEL,SWIFT|Slugma:SMOG,EMBER,ROCK THROW,HARDEN|Magcargo:EMBER,ROCK THROW,HARDEN,AMNESIA|Magby:EMBER,LEER,SMOG,FIRE PUNCH|Sandshrew:SCRATCH,DEFENSE CURL,SAND-ATTACK,POISON STING|Sandslash:SAND-ATTACK,POISON STING,SLASH,SWIFT|Diglett:SCRATCH,GROWL,MAGNITUDE,DIG|Dugtrio:MAGNITUDE,DIG,SAND-ATTACK,TRI ATTACK|Cubone:GROWL,TAIL WHIP,BONE CLUB,HEADBUTT|Marowak:BONE CLUB,HEADBUTT,LEER,BONEMERANG|Gligar:POISON STING,SAND-ATTACK,HARDEN,QUICK ATTACK|Phanpy:ODOR SLEUTH,TACKLE,GROWL,DEFENSE CURL|Donphan:HORN ATTACK,ROLLOUT,FURY ATTACK,RAPID SPIN'.split('|').map(x=>{const i=x.indexOf(':');return[x.slice(0,i),x.slice(i+1).split(',')]}));
 const wmMoves=i=>WM_MV[WM[i]?.[1]]||['TACKLE'],TOWN_ORD=Object.keys(WM_TOWN);
-const wmLv=q=>[9,14,19,24,29,33,38,43][Math.max(0,TOWN_ORD.indexOf(q.town))]+Math.floor((q.t||0)/1000)%4+q.e*7;
+const wmLv=q=>(q.town==='lab'?5:[9,14,19,24,29,33,38,43][Math.max(0,TOWN_ORD.indexOf(q.town))]+Math.floor((q.t||0)/1000)%4)+q.e*7;   // round 188: a lab starter starts at Lv.5
+// ---- round 188 (Eyal: Oak's Lab): the 27 starters of all nine generations, each with its two evolutions, from the PMD SpriteCollab
+// (cut into img/walk-mons.png after the 116 above by `python app/walk_mons_build.py`; the big pictures by `... lab`). WM 116-142 = the
+// basics (grass 116-124, fire 125-133, water 134-142, generation order); 143 on = each line's two evolutions in the same line order.
+// Never wild: they come only from the lab (town 'lab'). The basics that already exist above (Bulbasaur…) are separate entries here (PMD look).
+const LAB_LINES=[[1,'בולבזאור','Bulbasaur','אייביזאור','Ivysaur','ונוזאור','Venusaur'],[152,'צ׳יקוריטה','Chikorita','ביילף','Bayleef','מגניום','Meganium'],[252,'טריקו','Treecko','גרובייל','Grovyle','ספטייל','Sceptile'],
+  [387,'טרטוויג','Turtwig','גרוטל','Grotle','טורטרה','Torterra'],[495,'סניבי','Snivy','סרוויין','Servine','סרפיריור','Serperior'],[650,'צ׳ספין','Chespin','קווילאדין','Quilladin','צ׳סנוט','Chesnaught'],
+  [722,'רולט','Rowlet','דארטריקס','Dartrix','דסידואיי','Decidueye'],[810,'גרוקי','Grookey','ת׳וואקי','Thwackey','רילאבום','Rillaboom'],[906,'ספריגטיטו','Sprigatito','פלורגטו','Floragato','מיאוסקרדה','Meowscarada'],
+  [4,'צ׳רמנדר','Charmander','צ׳רמיליון','Charmeleon','צ׳ריזארד','Charizard'],[155,'סינדקוויל','Cyndaquil','קווילבה','Quilava','טייפלוז׳ן','Typhlosion'],[255,'טורצ׳יק','Torchic','קומבוסקן','Combusken','בלייזיקן','Blaziken'],
+  [390,'צ׳ימצ׳אר','Chimchar','מונפרנו','Monferno','אינפרנייפ','Infernape'],[498,'טפיג','Tepig','פיגנייט','Pignite','אמבור','Emboar'],[653,'פנקין','Fennekin','בריקסן','Braixen','דלפוקס','Delphox'],
+  [725,'ליטן','Litten','טוראקט','Torracat','אינסינרואר','Incineroar'],[813,'סקורבאני','Scorbunny','רבוט','Raboot','סינדרייס','Cinderace'],[909,'פואקוקו','Fuecoco','קרוקלור','Crocalor','סקלדירג׳','Skeledirge'],
+  [7,'סקווירטל','Squirtle','וורטורטל','Wartortle','בלסטויז','Blastoise'],[158,'טוטודייל','Totodile','קרוקונאו','Croconaw','פרליגייטור','Feraligatr'],[258,'מאדקיפ','Mudkip','מארשטומפ','Marshtomp','סוואמפרט','Swampert'],
+  [393,'פיפלאפ','Piplup','פרינפלאפ','Prinplup','אמפוליאון','Empoleon'],[501,'אושאווט','Oshawott','דוואט','Dewott','סמורוט','Samurott'],[656,'פרואקי','Froakie','פרוגדייר','Frogadier','גרנינג׳ה','Greninja'],
+  [728,'פופליו','Popplio','בריון','Brionne','פרימרינה','Primarina'],[816,'סובל','Sobble','דריזייל','Drizzile','אינטליאון','Inteleon'],[912,'קוואקסלי','Quaxly','קוואקסוול','Quaxwell','קוואקוואבל','Quaquaval']];
+const LAB0=WM.length,LAB_BIG=[123,145,146,147,150,152,154,157,158,160,166,167,168,170,173,176,178,182,184,186,188,191,192,194,196];   // LAB_BIG: printed by walk_mons_build.py (drawn 2x like Steelix)
+LAB_LINES.forEach(L=>{WM.push([L[1],L[2]]);WM_DEX.push(L[0])});
+LAB_LINES.forEach((L,k)=>{WM.push([L[3],L[4]],[L[5],L[6]]);WM_DEX.push(L[0]+1,L[0]+2);const b=LAB0+k,e1=LAB0+27+k*2;WM_EVO[b]=e1;WM_EVO[e1]=e1+1});
+LAB_BIG.forEach(i=>WM_BIG.add(i));
+const LAB_KIND=i=>i<LAB0||i>=LAB0+27?-1:Math.floor((i-LAB0)/9);   // 0 grass, 1 fire, 2 water (the ball it comes out of)
+Object.assign(WM_MV,Object.fromEntries('Squirtle:TACKLE,TAIL WHIP,BUBBLE,WITHDRAW|Wartortle:BUBBLE,WITHDRAW,BITE,WATER GUN|Blastoise:WATER GUN,BITE,RAPID SPIN,HYDRO PUMP|Totodile:SCRATCH,LEER,RAGE,WATER GUN|Croconaw:RAGE,WATER GUN,BITE,SCARY FACE|Feraligatr:WATER GUN,BITE,SLASH,HYDRO PUMP|Treecko:POUND,LEER,ABSORB,QUICK ATTACK|Grovyle:ABSORB,QUICK ATTACK,FURY CUTTER,LEAF BLADE|Sceptile:QUICK ATTACK,LEAF BLADE,AGILITY,DETECT|Turtwig:TACKLE,WITHDRAW,ABSORB,RAZOR LEAF|Grotle:WITHDRAW,RAZOR LEAF,BITE,CURSE|Torterra:RAZOR LEAF,BITE,EARTHQUAKE,WOOD HAMMER|Snivy:TACKLE,LEER,VINE WHIP,WRAP|Servine:VINE WHIP,WRAP,GROWTH,LEAF TORNADO|Serperior:LEAF TORNADO,GLARE,COIL,LEAF STORM|Chespin:TACKLE,GROWL,VINE WHIP,ROLLOUT|Quilladin:VINE WHIP,ROLLOUT,BITE,NEEDLE ARM|Chesnaught:NEEDLE ARM,SPIKY SHIELD,HAMMER ARM,WOOD HAMMER|Rowlet:TACKLE,LEAFAGE,GROWL,PECK|Dartrix:LEAFAGE,PECK,ASTONISH,RAZOR LEAF|Decidueye:RAZOR LEAF,SPIRIT SHACKLE,LEAF BLADE,BRAVE BIRD|Grookey:SCRATCH,GROWL,BRANCH POKE,TAUNT|Thwackey:BRANCH POKE,RAZOR LEAF,KNOCK OFF,DOUBLE HIT|Rillaboom:DRUM BEATING,KNOCK OFF,SLAM,WOOD HAMMER|Sprigatito:SCRATCH,TAIL WHIP,LEAFAGE,BITE|Floragato:LEAFAGE,BITE,MAGICAL LEAF,QUICK ATTACK|Meowscarada:FLOWER TRICK,MAGICAL LEAF,NIGHT SLASH,PLAY ROUGH|Torchic:SCRATCH,GROWL,EMBER,PECK|Combusken:EMBER,PECK,DOUBLE KICK,FLAME CHARGE|Blaziken:DOUBLE KICK,BLAZE KICK,SKY UPPERCUT,FLARE BLITZ|Chimchar:SCRATCH,LEER,EMBER,TAUNT|Monferno:EMBER,MACH PUNCH,FURY SWIPES,FLAME WHEEL|Infernape:MACH PUNCH,FLAME WHEEL,CLOSE COMBAT,FLARE BLITZ|Tepig:TACKLE,TAIL WHIP,EMBER,ODOR SLEUTH|Pignite:EMBER,ARM THRUST,FLAME CHARGE,HEAT CRASH|Emboar:ARM THRUST,FLAME CHARGE,HEAT CRASH,FLARE BLITZ|Fennekin:SCRATCH,TAIL WHIP,EMBER,HOWL|Braixen:EMBER,HOWL,PSYBEAM,FIRE SPIN|Delphox:PSYBEAM,FIRE SPIN,MYSTICAL FIRE,PSYCHIC|Litten:SCRATCH,GROWL,EMBER,LICK|Torracat:EMBER,LICK,BITE,FIRE FANG|Incineroar:FIRE FANG,DARKEST LARIAT,THRASH,FLARE BLITZ|Scorbunny:TACKLE,GROWL,EMBER,QUICK ATTACK|Raboot:EMBER,QUICK ATTACK,DOUBLE KICK,FLAME CHARGE|Cinderace:PYRO BALL,DOUBLE KICK,BOUNCE,FLARE BLITZ|Fuecoco:TACKLE,LEER,EMBER,ROUND|Crocalor:EMBER,ROUND,BITE,INCINERATE|Skeledirge:TORCH SONG,SHADOW BALL,HYPER VOICE,OVERHEAT|Mudkip:TACKLE,GROWL,WATER GUN,MUD-SLAP|Marshtomp:WATER GUN,MUD SHOT,BIDE,MUDDY WATER|Swampert:MUD SHOT,MUDDY WATER,EARTHQUAKE,HAMMER ARM|Piplup:POUND,GROWL,BUBBLE,PECK|Prinplup:BUBBLE,PECK,METAL CLAW,BUBBLEBEAM|Empoleon:METAL CLAW,BUBBLEBEAM,DRILL PECK,HYDRO PUMP|Oshawott:TACKLE,TAIL WHIP,WATER GUN,FOCUS ENERGY|Dewott:WATER GUN,FURY CUTTER,RAZOR SHELL,REVENGE|Samurott:RAZOR SHELL,REVENGE,SLASH,HYDRO PUMP|Froakie:POUND,GROWL,BUBBLE,QUICK ATTACK|Frogadier:BUBBLE,QUICK ATTACK,WATER PULSE,SMOKESCREEN|Greninja:WATER SHURIKEN,NIGHT SLASH,EXTRASENSORY,HYDRO PUMP|Popplio:POUND,GROWL,WATER GUN,DISARMING VOICE|Brionne:WATER GUN,DISARMING VOICE,AQUA JET,BUBBLEBEAM|Primarina:SPARKLING ARIA,MOONBLAST,AQUA JET,HYDRO PUMP|Sobble:POUND,GROWL,WATER GUN,BIND|Drizzile:WATER GUN,BIND,WATER PULSE,U-TURN|Inteleon:SNIPE SHOT,WATER PULSE,SUCKER PUNCH,HYDRO PUMP|Quaxly:POUND,GROWL,WATER GUN,WING ATTACK|Quaxwell:WATER GUN,WING ATTACK,DOUBLE HIT,AQUA STEP|Quaquaval:AQUA STEP,CLOSE COMBAT,AERIAL ACE,BRAVE BIRD'.split('|').map(x=>{const[a,b]=x.split(':');return [a,b.split(',')]})));
+TW_NAME.lab=['מעבדת פרופ׳ אוק','PROF. OAK\'S LAB'];
 const monName=q=>q.nk||wmName(q.sp);
 // the party, newest first, except the lead the player picked on the phone's team page (`stage/team` {<pid>: {lead: pack key, nk: {<pack key>: nickname}}})
 function partyAll(pid){const T=S.team?.[pid]||{},L=Object.entries(S.packs?.[pid]||{}).filter(([,K])=>Number.isInteger(K?.m)&&WM[K.m]).sort((a,b)=>(b[1].t||0)-(a[1].t||0))
@@ -6278,7 +6455,7 @@ function folOut(F){if(!F.ball)return;F.ball=false;F.el.classList.remove('inball'
 // every frame of a walk (from twRun)
 function twPartyTick(tw,t,dt){const on=$('#twon');if(!on)return;const T=TOWN[tw.town],c=tw.c,max=T.inside?1:PARTY_MAX,keep=new Set();tw.pf=tw.pf||{};
   twPpl().forEach(p=>{const P=tw.pos[p.id];if(!P)return;const x=Math.round(P.x),y=Math.round(P.y);if(!P.hs)folPrefill(P,x,y,(u,v)=>twWalk(T,u,v));const h=folTrail(P,x,y);
-    const hand=tw.hand?.[p.id],L=partyOf(p.id).filter(q=>q.t<tw.t0||hand).slice(0,max),hid=P.done||P.lift||P.ride||(P.held&&tw.ph==='help');
+    const hand=tw.hand?.[p.id],L=partyOf(p.id).filter(q=>q.t<tw.t0||hand||q.town==='lab').slice(0,max),hid=P.done||P.lift||P.ride||(P.held&&tw.ph==='help');
     L.forEach((q,j)=>{const k=p.id+'-'+q.t;keep.add(k);let F=tw.pf[k];if(F&&!F.el.isConnected)F=null;const[tx,ty]=folAt(h,j);
       if(!F){if(hid)return;const s0=q.t>=tw.t0?tw.handAt?.[p.id]:null;F=tw.pf[k]={sp:q.sp,x:s0?s0[0]:tx,y:s0?s0[1]:ty,d:'d'};F.el=folEl(on,'twf-'+k.replace(/[^\w-]/g,''),q.sp);if(!s0&&!tw.popd){tw.popd=1;sfx('sfx-ball-poof',.3)}}
       if(hid){folBall(F);return}folOut(F);
@@ -6467,7 +6644,7 @@ function lwLead(who,goal){const tw=S.tw,T=TOWN[tw.town],D=lwDoor(T);if(!D)return
 const TW_SURF_AT={cinnabar:[[20,9,18.7,9],[21,9,22.3,9],[20,10,18.7,10],[21,10,22.3,10],[20,11,18.7,11],[21,11,22.3,11],[21,12,22.3,12],[21,13,22.3,13],
   [20,12,23.4,11.6],[20,13,23.4,13],[20,14,23.5,12.5],[21,14,22.5,12.5],[20,15,23.5,13.3],[21,15,22.4,13.3]]};
 // round 153: a player with a Cerulean water Pokémon in the party surfs on it (the same 4 rows in img/walk-mons.png)
-const surfOwnCss=()=>`background-image:url(img/walk-mons.png?v=159);background-size:128px ${WM.length*256}px`;
+const surfOwnCss=()=>`background-image:url(img/walk-mons.png?v=188);background-size:128px ${WM.length*256}px`;
 const SURF_N=18,SURF_DEX=[7,8,9,55,62,73,80,86,87,117,119,121,131,158,160,171,184,195];
 function twSurfP(p,P,i){const tw=S.tw,on=$('#twon'),el=$('#twp-'+p.id);P.done=true;P.to=null;tw.order.push(p.id);if(!on||!el)return;
   // round 133b (Eyal): each player turns side-on and throws; their Pokémon comes out in the water beside the pier facing them (its side view),
@@ -8619,7 +8796,7 @@ function trMeet(it){const t=+it.id.slice(-1),walk=[...SEQ.slice(0,POS)].reverse(
 function twCover(){if(!twOn())return;const cv=$('#cv');cv.classList.add('twcover');document.body.classList.add('twcov');
   if(!S.tw||S.tw.town!=='pallet'||S.tw.ph!=='free'){S.tw=twNew('pallet');S.tw.from='spawn'}
   twMount(cv,1000,1000,40,40);$('#tw')?.insertAdjacentHTML('beforeend',`<p class="twhint">${ll('📱 נכנסים מהטלפון, ומזיזים את הדמות עם החצים','📱 Join from your phone and move your character with the arrows')}</p>`);gamePub()}
-function twArrivals(){if(!twOn()||cur()?.id!=='cover')return;const j=[...(S.joined||new Set())];if(!S.twSeen){S.twSeen=new Set(j);return}
+function twArrivals(){if(!twOn()||cur()?.id!=='cover')return;const j=[...(S.joined||new Set())].filter(id=>S.joinedLab?.[id]!==1);if(!S.twSeen){S.twSeen=new Set(j);return}
   j.forEach(id=>{if(S.twSeen.has(id))return;S.twSeen.add(id);const p=person(id);if(p&&!isPresenter(p))(S.twQ=S.twQ||[]).push(p)});twArrNext()}
 function twArrNext(){if(S.twArrBusy||!S.twQ?.length)return;const p=S.twQ.shift(),box=$('#tw');if(!box||cur()?.id!=='cover'){S.twQ=[];return}S.twArrBusy=true;
   box.insertAdjacentHTML('beforeend',`<div class="twarr" id="twarr">${avFull(p,330)}<b>${esc(p.name)}</b><span>${ll(genderOf(p)==='f'?'הצטרפה!':'הצטרף!','joined!')}</span></div>`);sfx('sfx-dex-page-added');
@@ -8733,7 +8910,7 @@ function introOpen(){if(document.getElementById('introbox'))return;const n=esc(s
     <label>${ll(`משפט אחד על ${n}`,`One sentence about ${n}`)}</label><textarea id="introt" dir="auto" maxlength="160" rows="3"></textarea><div class="ibb"><button id="introsave">${ll('שמירה','Save')}</button><button id="introno" class="ghost">${ll('סגירה','Close')}</button></div></div>`;
   document.body.appendChild(d);const f=d.querySelector('#introf'),t=d.querySelector('#introt');f.value=v.f;t.value=v.s;(v.f?t:f).focus();
   d.querySelector('#introno').onclick=()=>d.remove();
-  d.querySelector('#introsave').onclick=()=>{S.myIntro={f:f.value.trim().slice(0,80),s:t.value.trim().slice(0,160),y:v.y??null};try{RAWSTORE.set('psp-intro',JSON.stringify(S.myIntro))}catch(e){}
+  d.querySelector('#introsave').onclick=()=>{S.myIntro={f:f.value.trim().slice(0,80),s:t.value.trim().slice(0,160),y:v.y??null};try{RAWSTORE.set(introKey(),JSON.stringify(S.myIntro))}catch(e){}
     S.db.doc('stage/intro-'+S.me).set({f:S.myIntro.f,s:S.myIntro.s,y:S.myIntro.y,t:[S.myIntro.f,S.myIntro.s].filter(Boolean).join(' · '),at:Date.now()}).catch(()=>{});d.remove();introBtn();render();toast(ll('נשמר ✓','Saved ✓'))}}
 // ----- phone side: the pad in town, and the raise-hand button during the lectures -----
 function townPhone(me,G){const nm=ll(...(TW_NAME[G.town]||TW_NAME.pallet));
@@ -9689,12 +9866,12 @@ function gbPad(){const D=d=>`<button class="gbd gb-${d}${S.padD===d?' on':''}" d
 const padOk=()=>{const G=S.game;return !!G&&((G.g==='rkpick'&&G.who===S.me&&G.ph==='go')||(G.g==='lake'&&G.ph==='play')||G.g==='center'||(G.g==='town'&&(G.ph==='free'||G.ph==='go')))};
 function padSend(d){mvSend({d,s:S.game.sid,t:S.padT||0,b:S.padB||0})}
 // B: where am I? my name lights up on the screen for a moment
-function padB(e){e&&e.preventDefault();if(!padOk()){const me=document.querySelector('.mmgym .mmme');if(me){me.classList.remove('blink');void me.offsetWidth;me.classList.add('blink')}return}S.padB=Date.now();try{navigator.vibrate?.(20)}catch(x){}const b=e?.currentTarget;if(b){b.classList.add('on');setTimeout(()=>b.classList.remove('on'),160)}padSend(S.padD||'')}
+function padB(e){e&&e.preventDefault();if(S.lab?.live){if(S.lab.ph==='conf')labYes(false);return}if(!padOk()){const me=document.querySelector('.mmgym .mmme');if(me){me.classList.remove('blink');void me.offsetWidth;me.classList.add('blink')}return}S.padB=Date.now();try{navigator.vibrate?.(20)}catch(x){}const b=e?.currentTarget;if(b){b.classList.add('on');setTimeout(()=>b.classList.remove('on'),160)}padSend(S.padD||'')}
 document.addEventListener('selectstart',e=>{const t=e.target&&e.target.nodeType===3?e.target.parentElement:e.target;if(!(t&&t.closest&&t.closest('input,textarea,[contenteditable]')))e.preventDefault()});
 document.addEventListener('pointerdown',e=>{const t=e.target;if(t&&t.closest&&t.closest('button,.gb')){try{const s=getSelection();if(s&&!s.isCollapsed)s.removeAllRanges()}catch(x){}}},true);
-function padDir(d,e){e&&e.preventDefault();if(!padOk())return;document.querySelectorAll('.gbd').forEach(b=>b.classList.toggle('on',b.dataset.d===d));try{navigator.vibrate?.(12)}catch(x){}S.padD=d;padSend(d)}
-function padStop(e){e&&e.preventDefault();if(!S.game||!['lake','center','town'].includes(S.game.g))return;document.querySelectorAll('.gbd').forEach(b=>b.classList.remove('on'));S.padD='';padSend('')}
-function padA(e){e&&e.preventDefault();if(!padOk())return;S.padT=Date.now();try{navigator.vibrate?.(30)}catch(x){}const b=e?.currentTarget;if(b){b.classList.add('on');setTimeout(()=>b.classList.remove('on'),160)}padSend(S.padD||'')}
+function padDir(d,e){e&&e.preventDefault();if(S.lab?.live)return labDir(d);if(!padOk())return;document.querySelectorAll('.gbd').forEach(b=>b.classList.toggle('on',b.dataset.d===d));try{navigator.vibrate?.(12)}catch(x){}S.padD=d;padSend(d)}
+function padStop(e){e&&e.preventDefault();if(S.lab?.live)return labStop();if(!S.game||!['lake','center','town'].includes(S.game.g))return;document.querySelectorAll('.gbd').forEach(b=>b.classList.remove('on'));S.padD='';padSend('')}
+function padA(e){e&&e.preventDefault();if(S.lab?.live){if(S.lab.ph==='conf')return labYes(true);return labA()}if(!padOk())return;S.padT=Date.now();try{navigator.vibrate?.(30)}catch(x){}const b=e?.currentTarget;if(b){b.classList.add('on');setTimeout(()=>b.classList.remove('on'),160)}padSend(S.padD||'')}
 function lakeStop(e){e&&e.preventDefault();const G=S.game;if(G?.g!=='lake')return;document.querySelectorAll('.lkb').forEach(b=>b.classList.remove('on'));mvSend({d:'',s:G.sid})}
 function lakeDir(d,e){e&&e.preventDefault();const G=S.game;if(G?.g!=='lake'||G.ph!=='play')return;document.querySelectorAll('.lkb').forEach(b=>b.classList.toggle('on',b.dataset.d===d));try{navigator.vibrate?.(12)}catch(x){}mvSend({d,s:G.sid})}
 function lakeAv(n){const G=S.game;if(G?.g!=='lake'||!G.pick)return;if(Object.entries(S.gIn||{}).some(([id,x])=>id!==S.me&&x?.av===n)){toast(ll('מישהו כבר בחר בדמות הזו','Someone already took this one'));return}S.myG={...(S.myG||{}),av:n};try{navigator.vibrate?.(15)}catch(e){}render();S.db.doc('stage/g-'+S.me).set({av:n},{merge:true}).catch(()=>toast(ll('לא נשלח, נסו שוב','Not sent, try again')))}
@@ -11756,6 +11933,7 @@ function botTick(){if(!isScreen()||!isRehearsal()||!S.screenOn)return;const it=c
   if(S.answersLoaded||S.answers)for(let k=0;k<(S.state?.open||0);k++)B.forEach(id=>once('ans'+k+id,(S.fastOn?800+Math.random()*5000:3000+Math.random()*30000),()=>botRound(id,k)));
   const m=S.state?.mew;if(m?.status==='ready'&&m.statements?.length&&(!mewLate()||m.go===1))B.forEach(id=>once('mew'+id,2000+Math.random()*8000,()=>{if(!S.answers?.[id]?.mew)S.db.doc('answers/'+id).set({mew:brnd(m.statements).id},{merge:true}).catch(()=>{})}));
   {const oi=SEQ.findIndex(x=>x.id==='o-friends');if(oi>=0&&POS<=oi)B.forEach(id=>{if(roster().find(p=>p.id===id)?.role==='self')return;once('intro'+id,1000+Math.random()*19000,()=>{if(S.intros?.[id])return;const r=botIntro();S.db.doc('stage/intro-'+id).set({...r,t:r.f+' · '+r.s,at:Date.now()}).catch(()=>{})})})}
+  if(twOn()&&S.packs)B.forEach(id=>once('lab'+id,800+Math.random()*12000,()=>{if(!labHas(id))labGive(id,LAB0+Math.floor(Math.random()*27))}));   // round 188: a starter from the lab
   const put=(id,o)=>{S.gIn=S.gIn||{};S.gIn[id]={...(S.gIn[id]||{}),...o};gameIn()};
   // memory: the bot whose turn it is flips two cards, and half the time it remembers a pair it saw
   const M=S.mem;if(M&&it.id===M.key){M.seen=M.seen||{};(M.flips||[]).forEach(i=>M.seen[i]=1)}
@@ -12461,6 +12639,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 188c · 11/12';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 11/12 07:18';document.body.appendChild(t)}
 boot();
 </script>
