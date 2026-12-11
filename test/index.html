@@ -3196,7 +3196,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796954143';
+const BUILDV='1796954325';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -11017,7 +11017,7 @@ function tlMons(it){const h=S.slides[it.i]?.html||'';return [...h.matchAll(/src=
 const TLF=()=>EN?{x0:1150,x1:1760,y0:548,y1:580}:{x0:1125,x1:1665,y0:548,y1:580};
 const TL_PX=112;  // a 32 px walk-mons cell drawn 3.5x (the arena is closer than a town map)
 const tlPx=d=>TL_BIG.has(d)?TL_PX*2:TL_PX;  // a big one's frame holds its art at 1x (the others are doubled): twice the box = the same pixel size
-function tlMonHTML(d,k){const i=TL_MI[d],px=tlPx(d);return `<i class="tlmon${TL_BIG.has(d)?' big':''}" data-k="${k}" style="width:${px}px;height:${px}px;background-image:url(img/tl-mons.png?v=185);background-size:${px*2}px ${TL_MN*px*4}px;background-position:0 ${-(i*4+1)*px}px"></i>`}
+function tlMonHTML(d,k){const i=TL_MI[d],px=tlPx(d);return `<i class="tlmon${TL_BIG.has(d)?' big':''}" data-k="${k}" style="width:${px}px;height:${px}px;background-image:url(img/tl-mons.png?v=186);background-size:${px*2}px ${TL_MN*px*4}px;background-position:0 ${-(i*4+1)*px}px"></i>`}
 function tlMonsGo(T,inst){const TL_FLOOR=TLF();const L=T.querySelector('#tlmons');if(!L)return;const ds=T._mons,n=ds.length,w=(TL_FLOOR.x1-TL_FLOOR.x0)/Math.max(n,1);
   T._mv=ds.map((d,k)=>{const hx=TL_FLOOR.x0+w*(k+.5);return {d,k,hx,x:hx,y:k%2?TL_FLOOR.y1:TL_FLOOR.y0,dir:0,go:0,face:k<n/2?1:-1,next:Date.now()+800+Math.random()*2600,f:0,ft:0}});
   L.innerHTML=ds.map((d,k)=>tlMonHTML(d,k)).join('');tlMonPaint(T);
@@ -12307,6 +12307,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 186d · 11/12 03:55';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 186e · 11/12 03:59';document.body.appendChild(t)}
 boot();
 </script>
