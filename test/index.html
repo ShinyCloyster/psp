@@ -852,7 +852,11 @@ body:has(.rcbar) .col{padding-bottom:124px}
 .tlt.gone .qbcap{opacity:0;transition-delay:0s}
 .tlmons{position:absolute;inset:0;pointer-events:none;z-index:3}
 .tlmon{position:absolute;display:block;image-rendering:pixelated;background-repeat:no-repeat;filter:drop-shadow(0 5px 0 rgba(0,0,0,.18))}
-.tlmon.st{background:none!important;right:auto!important;bottom:auto!important;width:max-content!important;height:max-content!important;line-height:0;padding:0;margin:0;border:0;font-size:0}.tlmon.st img{display:block;max-width:none;image-rendering:pixelated}
+.tlmon.big{filter:drop-shadow(0 7px 0 rgba(0,0,0,.18))}
+.tlwd{font-weight:800;color:color-mix(in srgb,var(--tc) 72%,#1B1F33);border-radius:8px;padding:0 3px;margin:0 -3px;transition:background .25s,box-shadow .25s}
+.tlwd.hit{background:color-mix(in srgb,var(--tc) 30%,transparent);box-shadow:0 0 0 3px var(--tc)}
+.tlme{opacity:0;transition:opacity .5s}.tlt.gone .tlme{opacity:1}
+.tlsay.sm{font-size:34px;-webkit-text-stroke:2px #2A2E45;animation-duration:1.4s}
 .tlop{position:absolute;inset:0;pointer-events:none;z-index:6}
 .tlo{position:absolute}.tlo .pkf{filter:drop-shadow(0 10px 12px rgba(0,0,0,.28))}
 .tlbadge{position:absolute;left:50%;top:0;transform:translate(-50%,-55%);z-index:2;filter:drop-shadow(0 3px 0 rgba(0,0,0,.3));border-radius:50%;box-shadow:0 0 0 4px #FFFDF2}
@@ -3181,7 +3185,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796947683';
+const BUILDV='1796950245';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -6605,6 +6609,7 @@ const TK={
   "h-noevo":{who:"bill",lines:[["", "לא מתפתח: אוורסטון. מגיע כבר שלם.", "Doesn’t evolve: Everstone. Arrives already whole."], ["", "לליין של פוקימון אחד יש בגרות מובנית: מה שרואים מההתחלה הוא מה שיש. אדם כזה מגיע לכל מסגרת חדשה כבר שלם, ומשתנה פחות מהסביבה.", "A single-stage line comes complete: what you see is what you get. Such a person arrives anywhere new already whole, and changes less than others."], ["", "121 ליינים במנוע הם כאלה, בלי לספור לג׳נדריים.", "121 lines in the engine are like this, not counting legendaries."], ["", "והמנוע לא מעניש ולא מתגמל על זה. זה לא פחות טוב, רק שונה.", "And the engine neither penalizes nor rewards it. It isn’t worse, just different."]]},
   "g-bst":{who:"bill",lines:[["", "ועכשיו, כשמכירים את ששת הסטטים: הסכום מספר כמה, הצורה מספרת מי.", "Now that you know all six stats: the total tells you how much, the shape tells you who."], ["mew", "מיו: מאה בכל סטט, 600 בסך הכול. טוב בכל דבר, בלי נקודת תורפה, ובלי שום דבר שבולט.", "Mew: 100 in every stat, 600 in all. Good at everything, no weak spot, and nothing that stands out."], ["shk", "שאקל: רק 505. כמעט אפס בהתקפה ובמהירות, אבל 230 בשתי ההגנות: מומחה עולמי.", "Shuckle: only 505. Next to nothing in Attack and Speed, but 230 in both Defenses: a world-class expert."], ["hex", "ולכן מי שנותן 5 על הכול לא הופך למיו: המנוע משווה את הצורה, לא את הגודל.", "So someone who gives 5 to everything doesn’t become Mew: the engine compares the shape, not the size."]]},
 };
+const TKM={"t-normal": {"1": [["weak", "fighting", "עימות ישיר", "head-on confrontation"]], "2": [["imm", "ghost", "מסתורי ומפחיד", "mystery and spookiness"]]}, "t-fire": {"1": [["se", "ice", "הקרים", "the cold"], ["se", "steel", "הנוקשים", "the rigid"], ["se", "grass", "הסבלניים", "the patient"], ["se", "bug", "החרוצים", "the diligent"]], "2": [["weak", "water", "מאוזן ומחובר לקבוצה", "calm, rooted"], ["weak", "ground", "מקורקע", "down-to-earth"], ["weak", "rock", "כמו סלע", "solid as a rock"]]}, "t-water": {"1": [["se", "fire", "המתלהבים", "hotheads"], ["se", "rock", "העקשנים", "the stubborn"], ["se", "ground", "המעשיים", "the practical"]], "2": [["weak", "electric", "הילה חדה", "real spark"], ["weak", "grass", "מטפח לאט ובסבלנות", "patient and nurturing"]]}, "t-electric": {"1": [["se", "water", "כל הקבוצה", "a whole group"], ["se", "flying", "החופשיים", "free spirits"]], "2": [["weak", "ground", "המעשיים", "down-to-earth people"]]}, "t-grass": {"1": [["se", "ground", "המעשיים", "the practical"], ["se", "water", "המאוזנים", "the calm"], ["se", "rock", "העקשנים", "the stubborn"]], "2": [["", "rock", "סלע", "Rock"], ["weak", "fire", "מתלהבים", "hotheads"], ["weak", "ice", "מרוחקים", "loners"], ["weak", "poison", "עוקצניים", "critics"], ["weak", "flying", "חופשיים", "free spirits"], ["weak", "bug", "חרוצים", "hard workers"]]}, "t-ice": {"1": [["se", "dragon", "השאפתנים הגאים", "proud high achievers"], ["se", "flying", "החופשיים", "free spirits"], ["se", "grass", "המטפחים", "nurturers"], ["se", "ground", "המעשיים", "doers"]], "2": [["weak", "fire", "המתלהבים", "hotheads"], ["weak", "fighting", "הישירים", "blunt people"], ["weak", "rock", "העקשנים", "the stubborn"], ["weak", "steel", "אנשי השיטה", "the systematic"]]}, "t-psychic": {"1": [["se", "fighting", "הישירים", "the blunt"], ["se", "poison", "העוקצניים", "the sarcastic"]], "2": [["weak", "dark", "הציניקנים", "cynics"], ["weak", "ghost", "המסתוריים", "mysterious types"], ["weak", "bug", "החרוצים השקטים", "quiet hard workers"]]}, "t-dragon": {"1": [["res", "fire", "המתלהבים", "hotheads"], ["res", "water", "המאוזנים", "the calm"], ["res", "electric", "החדים", "the sharp"], ["res", "grass", "הסבלניים", "the patient"]], "2": [["weak", "ice", "המרוחקים", "loners"], ["weak", "fairy", "התמימים", "the purely kind-hearted"], ["weak", "dragon", "שאפתן גאה אחר", "another proud high achiever"]]}, "t-dark": {"1": [["imm", "psychic", "משחקי ראש", "Mind games"], ["se", "psychic", "אנשי הראש", "thinkers"], ["se", "ghost", "המסתוריים", "mystics"]], "2": [["weak", "fighting", "ישירות", "directness"], ["weak", "bug", "התמדה", "persistence"], ["weak", "fairy", "תמימות טהורה", "plain kindness"]]}, "t-fairy": {"1": [["se", "dragon", "מבני הכוח הגאים", "proud power"], ["se", "fighting", "הלוחמים", "fighters"], ["se", "dark", "הערמומיים", "schemers"], ["imm", "dragon", "הדרקון", "Dragon"]], "2": [["weak", "poison", "המבקר העוקצני", "the critic"], ["weak", "steel", "אנשי הסדר והשיטה", "people of rules and method"]]}, "t-fighting": {"1": [["se", "steel", "הנוקשים", "the rigid"], ["se", "rock", "העקשנים", "the stubborn"], ["se", "ice", "הקרים", "the cold"], ["se", "dark", "הערמומיים", "the scheming"]], "2": [["weak", "flying", "החופשיים", "free spirits"], ["weak", "psychic", "אנשי הראש", "thinkers"], ["weak", "fairy", "התמימים", "the purely kind-hearted"]]}, "t-poison": {"1": [["se", "fairy", "בתמימים", "the kind-hearted"], ["se", "grass", "במטפחים", "the nurturing"], ["res", "*", "קשה מאוד לפגוע בו בחזרה", "hard to hurt back"]], "2": [["weak", "ground", "המעשיים", "practical people"], ["weak", "psychic", "מי שרואה דרכו", "see right through them"]]}, "t-ground": {"1": [["imm", "electric", "הילה", "hype"], ["se", "fire", "המתלהבים", "hotheads"], ["se", "poison", "העוקצניים", "critics"], ["se", "rock", "העקשנים", "the stubborn"], ["se", "steel", "אנשי השיטה", "the systematic"]], "2": [["weak", "water", "המאוזנים", "the calm"], ["weak", "grass", "הסבלניים", "the patient"], ["weak", "ice", "המרוחקים", "the distant"]]}, "t-flying": {"1": [["imm", "ground", "המעשיים", "practical"], ["se", "grass", "הסבלניים", "the patient"], ["se", "fighting", "הישירים", "the blunt"], ["se", "bug", "החרוצים", "the diligent"]], "2": [["weak", "electric", "החדים", "sharp personalities"], ["weak", "ice", "המרוחקים", "loners"], ["weak", "rock", "אנשי העקרונות", "people of principle"]]}, "t-bug": {"1": [["se", "psychic", "אנשי הראש", "thinkers"], ["se", "dark", "הערמומיים", "schemers"], ["se", "grass", "הסבלניים", "the patient"]], "2": [["weak", "fire", "המתלהבים", "hotheads"], ["weak", "flying", "החופשיים", "free spirits"], ["weak", "rock", "אנשי העקרונות", "people of principle"]]}, "t-rock": {"1": [["se", "fire", "המתלהבים", "hotheads"], ["se", "flying", "החופשיים", "free spirits"], ["se", "ice", "הקרים", "the cold"], ["se", "bug", "החרוצים", "the hard-working"]], "2": [["weak", "water", "המאוזנים", "the calm"], ["weak", "grass", "הסבלניים", "the patient"], ["weak", "fighting", "הישירים", "the blunt"], ["weak", "ground", "המעשיים", "the practical"], ["weak", "steel", "אנשי השיטה", "the systematic"]]}, "t-ghost": {"1": [["imm", "normal", "שגרה", "Routine"], ["imm", "fighting", "כוח פיזי", "brute force"], ["se", "psychic", "אנשי הראש", "thinkers"]], "2": [["weak", "ghost+dark", "מי שמכיר את החושך כמוהו", "someone who knows the dark"]]}, "t-steel": {"1": [["res", "*", "עשר עמידויות", "Ten resistances"], ["se", "ice", "הקרים", "the cold"], ["se", "rock", "העקשנים", "the stubborn"], ["se", "fairy", "התמימים", "the kind"]], "2": [["weak", "fire", "המתלהבים", "hotheads"], ["weak", "fighting", "הישירים", "blunt people"], ["weak", "ground", "המעשיים", "practical doers"]]}};
 // <TK_LINES
 const tkOn=it=>it?.kind==='slide'&&!ROOM.legacy&&!!TK[it.id];
 // what of the slide is spoken (removed from the stage, said in the box) and what a cue can light, per slide family
@@ -10974,7 +10979,10 @@ function qbSync(){const ids=qbOnTypes();if(!ids){if(S.qb?.k==='t')qbOff();return
 // a type already played tonight brings one of tonight's cards, a type still to come brings a bank card not cast tonight (tlCard).
 // A click mid-line finishes the line AND the clash; back steps lines; after the last line an outro turns the arena back into the
 // next type's opening frame (cards face down, neutral ground, players and menu back) and the deck moves on, so the cut never shows.
-const TL_WM={65:102,122:39,196:41,97:103,59:108,157:111,26:73,181:77,3:79,154:86,184:70,89:98,110:99,169:96,34:94,51:54,105:114,232:115,76:58,139:61,208:59};  // dex -> WM index
+// round 185: every Pokémon is a walking mini of one style, cut by app/tl_mons_build.py from Eyal's Mini Sprites (dex -> index in img/tl-mons.png)
+const TL_MI={3:0,6:1,9:2,12:3,15:4,18:5,22:6,26:7,34:8,36:9,51:10,59:11,65:12,68:13,76:14,89:15,94:16,97:17,105:18,106:19,107:20,110:21,115:22,122:23,123:24,128:25,130:26,131:27,134:28,135:29,139:30,143:31,144:32,145:33,149:34,154:35,157:36,169:37,181:38,184:39,185:40,196:41,197:42,200:43,208:44,210:45,214:46,227:47,229:48,232:49,242:50,248:51,254:52,257:53,277:54,282:55,289:56,297:57,303:58,306:59,330:60,350:61,354:62,359:63,362:64,373:65,376:66,377:67,384:68,389:69,392:70,398:71,416:72,429:73,430:74,445:75,448:76,450:77,452:78,461:79,462:80,466:81,468:82,470:83,471:84,473:85,478:86,959:87,1000:88},TL_MN=89,TL_BIG=new Set([208,384]);
+// Pokémon on the type slides with no walking mini (generations 5-8) -> one of the same type (Eyal approved the list)
+const TL_SUB={609:{'t-fire':6,'t-ghost':94},658:9,523:466,894:145,615:362,635:384,571:430,700:959,858:210,701:297,663:277,823:22,637:123,526:185,778:200,887:1000};
 const TL_FX={se:['סופר אפקטיבי!',"It's super effective!"],weak:['סופר אפקטיבי!',"It's super effective!"],res:['לא כל כך אפקטיבי…',"It's not very effective…"],imm:['זה לא משפיע!',"It doesn't affect them!"]};
 const TL_ORD=['normal','fire','water','electric','grass','ice','fighting','poison','ground','flying','psychic','bug','rock','ghost','dragon','dark','steel','fairy'];
 const tlOn=it=>/^t-/.test(it?.id||'')&&it.kind==='slide'&&!ROOM.legacy&&isScreen()&&!!CAST&&!!TK[it.id]&&!!qbTypesIds(it.id.slice(2));
@@ -10989,18 +10997,18 @@ function tlCard(X,used){const q=SEQ.findIndex(x=>x.id==='q-'+X),ids=qbTypesIds(X
   const r=(CAST?.rows||[]).filter(r=>r[1]===X&&!seated.has(r[0])&&!used.has(r[0])&&pkOK(r[0])).sort((a,b)=>(b[3]||0)-(a[3]||0))[0];
   return r?r[0]:null}
 // the type's Pokémon (the slide's right panel, 5 of them)
-function tlMons(it){const h=S.slides[it.i]?.html||'';return [...h.matchAll(/src="img\/s(\d+)\.webp"/g)].map(m=>+m[1]).slice(-5)}
+function tlMons(it){const h=S.slides[it.i]?.html||'';return [...h.matchAll(/src="img\/s(\d+)\.webp"/g)].map(m=>+m[1]).slice(-5).map(d=>{const x=TL_SUB[d];return x==null?d:typeof x==='number'?x:x[it.id]}).filter(d=>TL_MI[d]!=null)}
 const TLF=()=>EN?{x0:430,x1:1320,y0:600,y1:735}:{x0:110,x1:990,y0:600,y1:735};  // the floor the Pokémon walk on (clear of Turo, who stands on the right in Hebrew, the left in English)
 const TL_PX=112;  // a 32 px walk-mons cell drawn 3.5x (the arena is closer than a town map)
-function tlMonHTML(d,k){const i=TL_WM[d],px=TL_PX;return i!=null?`<i class="tlmon" data-k="${k}" style="width:${px}px;height:${px}px;${wmBg(i,1,0,px)}"></i>`:`<div class="tlmon st" data-k="${k}"><img src="img/tlm/${d}.png" alt="" onload="this.style.width=this.naturalWidth*2+'px'"></div>`}
+const tlPx=d=>TL_BIG.has(d)?TL_PX*2:TL_PX;  // a big one's frame holds its art at 1x (the others are doubled): twice the box = the same pixel size
+function tlMonHTML(d,k){const i=TL_MI[d],px=tlPx(d);return `<i class="tlmon${TL_BIG.has(d)?' big':''}" data-k="${k}" style="width:${px}px;height:${px}px;background-image:url(img/tl-mons.png?v=185);background-size:${px*2}px ${TL_MN*px*4}px;background-position:0 ${-(i*4+1)*px}px"></i>`}
 function tlMonsGo(T,inst){const TL_FLOOR=TLF();const L=T.querySelector('#tlmons');if(!L)return;const ds=T._mons,n=ds.length,w=(TL_FLOOR.x1-TL_FLOOR.x0)/Math.max(n,1);
   T._mv=ds.map((d,k)=>({d,k,x:TL_FLOOR.x0+w*(k+.5)+(Math.random()-.5)*w*.4,y:TL_FLOOR.y0+((k*37)%(TL_FLOOR.y1-TL_FLOOR.y0)),dir:0,go:0,next:Date.now()+800+Math.random()*2200,f:0,ft:0}));
   L.innerHTML=ds.map((d,k)=>tlMonHTML(d,k)).join('');tlMonPaint(T);
   if(!inst)[...L.children].forEach((e,k)=>e.animate([{translate:'-1200px 0'},{translate:'0 0'}],{duration:1100,delay:k*120,easing:'cubic-bezier(.2,.7,.3,1)',fill:'backwards'}));
   clearInterval(S.tlMT);S.tlMT=setInterval(()=>{if(!T.isConnected){clearInterval(S.tlMT);return}tlMonStep(T)},120)}
-function tlMonPaint(T){const px=TL_PX;T._mv.forEach(m=>{const e=T.querySelector(`.tlmon[data-k="${m.k}"]`);if(!e)return;e.style.left=m.x.toFixed(1)+'px';e.style.top=m.y.toFixed(1)+'px';e.style.zIndex=Math.round(m.y);
-  const i=TL_WM[m.d];if(i!=null){const r=m.go?2:1;e.style.backgroundPosition=`${-m.f*px}px ${-(i*4+r)*px}px`;e.style.transform=`translate(-50%,-90%)${m.go&&m.dir>0?' scaleX(-1)':''}`}
-  else e.style.transform=`translate(-50%,-100%)${m.go?` translateY(${m.f?-6:0}px)`:''}${(m.go?m.dir:m.face)>0?' scaleX(-1)':''}`})}
+function tlMonPaint(T){T._mv.forEach(m=>{const px=tlPx(m.d);const e=T.querySelector(`.tlmon[data-k="${m.k}"]`);if(!e)return;e.style.left=m.x.toFixed(1)+'px';e.style.top=m.y.toFixed(1)+'px';e.style.zIndex=Math.round(m.y);
+  const i=TL_MI[m.d],r=m.go?2:1;e.style.backgroundPosition=`${-m.f*px}px ${-(i*4+r)*px}px`;e.style.transform=`translate(-50%,-90%)${m.go&&m.dir>0?' scaleX(-1)':''}`})}
 // slow walks with long stops facing the screen, now and then a few steps left or right
 function tlMonStep(T){const TL_FLOOR=TLF();const now=Date.now();T._mv.forEach(m=>{
   if(m.go){const v=m.dir*5.5;m.x+=v;m.left-=Math.abs(v);if(now>m.ft){m.f^=1;m.ft=now+260}
@@ -11015,7 +11023,7 @@ function tlEnter(it,atEnd){const t=it.id.slice(2),ids=qbTypesIds(t),T0=TK[it.id]
   const foe={bx:QB_T.HX,by:QB_T.top+HH+38},cv=$('#cv');cv.innerHTML='';
   cv.insertAdjacentHTML('beforeend',`<div class="qbt tlt" id="tlt" dir="${EN?'ltr':'rtl'}"><i class="qbbg" style="background-image:url(img/bb-neutral.webp)"></i><i class="qbbg qbbg2 on" id="tlbg2" style="background-image:url(img/bb-${BB_KEYS.has(t)?t:'neutral'}.webp)"></i>
     <img class="qbpf" src="img/bp-${t}.png" alt="" style="left:${foe.bx-360}px;top:${foe.by-10-54}px;width:720px;height:108px"><img class="qbpf" src="img/bp-${t}.png" alt="" style="left:-40px;top:772px;width:1120px;height:165px">
-    ${qbTypesTop(ids,t)}<div class="qbfoe" id="tlfoe">${ids.map((id,i)=>`<div class="qbk" data-i="${i}"><div class="tlw">${pkFlip(id,{w:QB_T.HW,fl:true})}</div></div>`).join('')}</div>
+    ${qbTypesTop(ids,t)}<div class="qbfoe" id="tlfoe">${ids.map((id,i)=>`<div class="qbk" data-i="${i}"><div class="tlw">${pkFlip(id,{w:QB_T.HW,fl:true})}<span class="tlbadge tlme">${qIcon(t,Math.round(QB_T.HW*.24))}</span></div></div>`).join('')}</div>
     <div class="tlmons" id="tlmons"></div><div class="tlop" id="tlop"></div><div class="tlfx" id="tlfx"></div>
     <div class="qbpl" id="tlpl">${qbPlHTML(pl,[])}</div>
     ${qbPanelHTML({top:QB_T.top+HH+92,name:esc(LL(CAST.chars[ids[2]].n)),cnt:`${ti+1}/${all.length}`,dots:'<i class="done"></i><i class="done"></i><i class="done"></i>',dlg:qbTypesRev(t,ok,pl)})}${qbMenuHTML(opts)}
@@ -11035,24 +11043,34 @@ function tlEnter(it,atEnd){const t=it.id.slice(2),ids=qbTypesIds(t),T0=TK[it.id]
     T.querySelector('#qbmenu')?.animate([{translate:'0 0'},{translate:'0 180px'}],{duration:450,easing:'ease-in',fill:'forwards'});
     T.querySelector('#tlhp')?.animate([{translate:'0 0',opacity:1},{translate:'0 420px',opacity:0}],{duration:500,easing:'ease-in',fill:'forwards'});
     T.classList.add('gone');lesson(false);tlLine(0,true)},250)}
-// one of Turo's lines: type it, and play its clash at the same time
-function tlLine(b,anim){const L=S.tl,Ln=TK[L.id].lines[b],t=ll(Ln[1],Ln[2]),el=$('#tlx');if(!el)return;clearInterval(S.tlT);el.classList.remove('done');
-  if(!anim){el.textContent=t;el.classList.add('done');L.typing=0;return}
-  L.typing=1;let i=0;el.textContent='';sfx('sfx-a',.25);S.tlT=setInterval(()=>{if(!el.isConnected){clearInterval(S.tlT);return}i+=2;el.textContent=t.slice(0,i);if(i>=t.length){clearInterval(S.tlT);el.classList.add('done');L.typing=0}},30);
-  const cs=(Ln[0]||'').split('+').filter(c=>TL_FX[c]);let at=0;const tok=++L.tok;L.busy=cs.some(c=>tlList(L.t,c).length>0);
-  cs.forEach((c,j)=>{const d=tlClash(c,at,tok,j===cs.length-1);at=d})}
+// round 185 (Eyal): the clash follows the reading. Each word that names a type (TKM, i18n/tk_lines.py) fires its attack when the
+// reading reaches it (a reading pace, ~6 s for a long line: the box types faster than anyone reads), the word takes its type's colour
+// and lights up on the hit; the other side's cards stand in the order they are named (right to left in Hebrew).
+const TL_PACE=()=>EN?60:70;   // ms per character, read aloud
+function tlMarks(id,b,txt){const ms=TKM[id]?.[b]||[],out=[];let p=0;
+  ms.forEach((m,k)=>{const w=m[EN?3:2],i=txt.indexOf(w,p);if(i<0)return;let a=i,e=i+w.length;const lt=/[\u05D0-\u05EAA-Za-z]/;  // the whole word, prefix letters too
+    while(a>p&&lt.test(txt[a-1]))a--;while(e<txt.length&&lt.test(txt[e]))e++;p=e;out.push({k,cue:m[0],ts:m[1],s:a,e})});
+  if(b===0){const c=txt.indexOf(':');if(c>0&&c<24)out.unshift({k:-1,cue:'',ts:S.tl.t,s:0,e:c})}  // the title line: the type's own name
+  return out}
+function tlHTML(txt,marks,n,hit){let h='',p=0;n=Math.min(n,txt.length);
+  for(const m of marks){if(m.s>=n)break;const tc=m.ts==='*'?TYPE_COL[S.tl.t]:TYPE_COL[m.ts.split('+')[0]];
+    h+=esc(txt.slice(p,m.s))+`<span class="tlwd${hit?.has(m.k)?' hit':''}" data-m="${m.k}" style="--tc:${tc}">${esc(txt.slice(m.s,Math.min(m.e,n)))}</span>`;p=Math.min(m.e,n)}
+  return h+esc(txt.slice(p,n))}
+// who is hit when: one entry per opposing card, in the order the line names them; targets of the line's cues that no word names come after
+function tlPlan(L,b){const Ln=TK[L.id].lines[b],txt=ll(Ln[1],Ln[2]),marks=tlMarks(L.id,b,txt),cues=(Ln[0]||'').split('+').filter(c=>TL_FX[c]),pace=TL_PACE(),P=[],seen={};
+  marks.forEach(m=>{if(!TL_FX[m.cue])return;const list=tlList(L.t,m.cue),ts=(m.ts==='*'?list:m.ts.split('+')).filter(x=>list.includes(x)),at=Math.max(900,Math.round((m.s+m.e)/2*pace));
+    ts.forEach((X,j)=>{P.push({cue:m.cue,X,at:at+j*(m.ts==='*'?160:240),k:m.k});(seen[m.cue]=seen[m.cue]||new Set).add(X)})});
+  let last=P.length?Math.max(...P.map(p=>p.at)):Math.round(txt.length*pace*.5);
+  cues.forEach(c=>tlList(L.t,c).filter(X=>!seen[c]?.has(X)).forEach(X=>{last+=450;P.push({cue:c,X,at:Math.max(900,last),k:null})}));
+  return {txt,marks,P}}
+// one of Turo's lines: type it, and play its clashes word by word
+function tlLine(b,anim){const L=S.tl,el=$('#tlx');if(!el)return;clearInterval(S.tlT);el.classList.remove('done');const pl=tlPlan(L,b);L.hit=new Set();
+  if(!anim){el.innerHTML='<span>'+tlHTML(pl.txt,pl.marks,1e9)+'</span>';el.classList.add('done');L.typing=0;return}
+  L.typing=1;let i=0;el.innerHTML='';sfx('sfx-a',.25);
+  S.tlT=setInterval(()=>{if(!el.isConnected){clearInterval(S.tlT);return}i+=2;el.innerHTML='<span>'+tlHTML(pl.txt,pl.marks,i,L.hit)+'</span>';if(i>=pl.txt.length){clearInterval(S.tlT);el.classList.add('done');L.typing=0}},30);
+  const tok=++L.tok;L.busy=pl.P.length>0;if(L.busy)tlClash(pl,tok)}
 const tlCen=k=>{const r=k.getBoundingClientRect(),p=$('#tlt').getBoundingClientRect(),z=p.width/1920;return {x:(r.left+r.width/2-p.left)/z,y:(r.top+r.height/2-p.top)/z}};
 function tlAt(ms,tok,fn){setTimeout(()=>{if(S.tl&&S.tl.tok===tok&&$('#tlt'))fn()},ms)}
-// the other side's cards for one cue, slid in from the right
-function tlFoes(c){const L=S.tl,used=new Set(L.ids),ts=tlList(L.t,c),n=ts.length;if(!n)return [];
-  const two=n>4,per=two?Math.ceil(n/2):n,Wd=two?Math.min(200,(840-(per-1)*22)/per):Math.min(250,(840-(n-1)*22)/n),Hd=Math.round(Wd*1.1963);
-  const out=[];ts.forEach((X,j)=>{const id=tlCard(X,used);if(!id)return;used.add(id);const r=two&&j>=per?1:0,cnt=two?(r?n-per:per):n,cI=r?j-per:j,rowW=cnt*Wd+(cnt-1)*22,
-    x=1060+(840-rowW)/2+cI*(Wd+22),y=two?(r?44+Hd+40:44):70;
-    out.push({X,id,x,y,w:Wd,h:Hd})});
-  const lay=$('#tlop');lay.insertAdjacentHTML('beforeend',out.map(o=>`<div class="tlo" data-x="${o.X}" style="left:${o.x}px;top:${o.y}px;width:${o.w}px"><div class="tlw">${pkFlip(o.id,{w:o.w,fl:true,attrs:'data-b="show"'})}</div><span class="tlbadge">${qIcon(o.X,Math.round(o.w*.24))}</span></div>`).join(''));
-  const els=[...lay.querySelectorAll('.tlo:not(.used)')];els.forEach((e,j)=>{e.classList.add('used');e.animate([{translate:'1000px 0',opacity:0},{translate:'0 0',opacity:1}],{duration:560,delay:j*80,easing:'cubic-bezier(.2,.8,.3,1.05)',fill:'backwards'})});sfx('sfx-flip',.4);
-  return els}
-// one shot: the icon flies on an arc from a to b; done(at) runs on impact
 function tlShot(type,a,b,ms,how){const fx=$('#tlfx');if(!fx)return;const s=document.createElement('div');s.className='tlshot';s.innerHTML=qIcon(type,70);s.style.setProperty('--tc',TYPE_COL[type]);fx.appendChild(s);
   const mx=(a.x+b.x)/2,my=Math.min(a.y,b.y)-140,end=how==='thru'?{x:b.x+(b.x-a.x)*.5,y:b.y+(b.y-a.y)*.5}:b;
   const kf=[{translate:`${a.x}px ${a.y}px`,rotate:'0deg',scale:.6},{translate:`${mx}px ${my}px`,rotate:'200deg',scale:1.1,offset:.5},{translate:`${b.x}px ${b.y}px`,rotate:'380deg',scale:1,offset:how==='thru'?.75:1}];
@@ -11061,22 +11079,36 @@ function tlShot(type,a,b,ms,how){const fx=$('#tlfx');if(!fx)return;const s=docum
   [1,2].forEach(k=>{const g=s.cloneNode(true);g.classList.add('tr');fx.appendChild(g);g.animate(kf,{duration:dur,delay:k*45,easing:'cubic-bezier(.35,.1,.45,1)',fill:'forwards'});setTimeout(()=>g.remove(),dur+k*45+40)});
   setTimeout(()=>s.remove(),dur+40);sfx('sfx-ball-toss',.35)}
 function tlBoom(p,type,kind){const fx=$('#tlfx');if(!fx)return;fx.insertAdjacentHTML('beforeend',`<i class="tlboom ${kind||''}" style="left:${p.x}px;top:${p.y}px;--tc:${TYPE_COL[type]}"></i>`);const e=fx.lastElementChild;setTimeout(()=>e.remove(),700)}
-function tlSay(txt,p){const fx=$('#tlfx');if(!fx)return;fx.insertAdjacentHTML('beforeend',`<b class="tlsay" style="left:${p.x}px;top:${p.y}px">${txt}</b>`);const e=fx.lastElementChild;setTimeout(()=>e.remove(),2300)}
 const tlShake=(e,soft)=>e?.animate(soft?[{filter:'brightness(1)'},{filter:'brightness(1.6) drop-shadow(0 0 16px #8FD3FF)'},{filter:'brightness(1)'}]:[{translate:'0 0',filter:'brightness(1)'},{translate:'-14px 0',filter:'brightness(2.4)'},{translate:'12px 0'},{translate:'-6px 0'},{translate:'0 0',filter:'brightness(1)'}],{duration:soft?520:420});
-// a clash for one cue, starting at `at` ms; returns when it is over (ms)
-function tlClash(c,at,tok,last){const L=S.tl;
-  tlAt(at,tok,()=>{const ours=[...document.querySelectorAll('#tlfoe .qbk')];if(L.down){ours.forEach(k=>k.querySelector('.pkf').dataset.b='show');L.down=false;sfx('sfx-flip',.4)}
-    const them=tlFoes(c);if(!them.length)return;L.them=them;const mine=c==='se',n=them.length,step=170,fly=520,t0=820;
-    them.forEach((o,j)=>{const a=mine?ours[j%3]:o,b=mine?o:ours[j%3],how=c==='res'?'bounce':c==='imm'?'thru':'';
-      tlAt(t0+j*step,tok,()=>{const A=tlCen(a.querySelector('.tlw')),B=tlCen(b.querySelector('.tlw'));a.querySelector('.tlw').animate([{translate:'0 0'},{translate:`${(B.x-A.x)*.06}px ${(B.y-A.y)*.06-10}px`},{translate:'0 0'}],{duration:360});
-        tlShot(mine?L.t:o.dataset.x,A,B,fly,how);
-        tlAt(fly*(how?1.09:1),tok,()=>{const w=b.querySelector('.tlw');if(how==='thru'){w.animate([{opacity:1},{opacity:.35},{opacity:1}],{duration:600});return}
-          tlBoom(B,mine?L.t:o.dataset.x,how==='bounce'?'shield':'');tlShake(w,how==='bounce');sfx(how==='bounce'?'sfx-tink':'sfx-ball-poof',.45)})})});
-    const hit=t0+(n-1)*step+fly+60;
-    tlAt(hit+120,tok,()=>{const p=mine?{x:1480,y:them.length>4?600:380}:{x:540,y:430};tlSay(LL(TL_FX[c]),p)});
-    tlAt(hit+700,tok,()=>{if(mine)them.forEach(o=>delete o.querySelector('.pkf').dataset.b);else if(c==='weak'){ours.forEach(k=>delete k.querySelector('.pkf').dataset.b);L.down=true}sfx('sfx-flip',.5)});
-    tlAt(hit+(c==='se'||c==='weak'?1500:1100),tok,()=>{them.forEach((o,j)=>o.animate([{translate:'0 0',opacity:1},{translate:`${mine?260:900}px ${mine?420:0}px`,rotate:mine?'18deg':'0deg',opacity:0}],{duration:520,delay:j*60,easing:'ease-in',fill:'forwards'}));setTimeout(()=>them.forEach(o=>o.remove()),520+n*60+40);if(last)L.busy=false})});
-  const n=tlList(L.t,c).length;return at+820+(n-1)*170+580+1500+620}
+// the other side's cards for a line, all at once, in the order they are named
+function tlFoes(P){const L=S.tl,used=new Set(L.ids),out=[];
+  P.forEach(p=>{const id=tlCard(p.X,used);if(!id)return;used.add(id);out.push({p,id,j:L.fj=(L.fj||0)+1})});const n=out.length;if(!n)return [];
+  const two=n>5,per=two?Math.ceil(n/2):n,Wd=two?Math.min(190,(840-(per-1)*22)/per):Math.min(250,(840-(n-1)*22)/n),Hd=Math.round(Wd*1.1963);
+  out.forEach((o,j)=>{const r=two&&j>=per?1:0,cnt=two?(r?n-per:per):n,c0=r?j-per:j,cI=EN?c0:cnt-1-c0,rowW=cnt*Wd+(cnt-1)*22;
+    o.x=1060+(840-rowW)/2+cI*(Wd+22);o.y=two?(r?44+Hd+40:44):70;o.w=Wd});
+  const lay=$('#tlop');lay.insertAdjacentHTML('beforeend',out.map(o=>`<div class="tlo" data-j="${o.j}" data-x="${o.p.X}" style="left:${o.x}px;top:${o.y}px;width:${o.w}px"><div class="tlw">${pkFlip(o.id,{w:o.w,fl:true,attrs:'data-b="show"'})}</div><span class="tlbadge">${qIcon(o.p.X,Math.round(o.w*.24))}</span></div>`).join(''));
+  out.forEach((o,k)=>{o.el=lay.querySelector(`.tlo[data-j="${o.j}"]`);o.el.animate([{translate:'1000px 0',opacity:0},{translate:'0 0',opacity:1}],{duration:560,delay:k*70,easing:'cubic-bezier(.2,.8,.3,1.05)',fill:'backwards'})});
+  sfx('sfx-flip',.4);return out}
+function tlSay(txt,p,cls){const fx=$('#tlfx');if(!fx)return;fx.insertAdjacentHTML('beforeend',`<b class="tlsay ${cls||''}" style="left:${p.x}px;top:${p.y}px">${txt}</b>`);const e=fx.lastElementChild;setTimeout(()=>e.remove(),cls?1400:2300)}
+const tlOut=(e,down)=>{if(!e?.isConnected||e._out)return;e._out=1;e.animate([{translate:'0 0',opacity:1},{translate:down?'240px 420px':'900px 0',rotate:down?'18deg':'0deg',opacity:0}],{duration:520,easing:'ease-in',fill:'forwards'});setTimeout(()=>e.remove(),560)};
+// the line's clashes: each card is hit when its word is read
+function tlClash(pl,tok){const L=S.tl,ours=[...document.querySelectorAll('#tlfoe .qbk')];
+  if(L.down){ours.forEach(k=>k.querySelector('.pkf').dataset.b='show');L.down=false;sfx('sfx-flip',.4)}
+  const them=tlFoes(pl.P);if(!them.length){L.busy=false;return}
+  const fly=520,lastWeak=them.reduce((a,o,j)=>o.p.cue==='weak'?j:a,-1);let end=0,wk=0,sk=0;
+  them.forEach((o,j)=>{const c=o.p.cue,mine=c==='se',how=c==='res'?'bounce':c==='imm'?'thru':'',ok=ours[mine?(sk++)%3:(wk++)%3];
+    tlAt(o.p.at,tok,()=>{if(o.p.k!=null){L.hit.add(o.p.k);document.querySelectorAll(`#tlx .tlwd[data-m="${o.p.k}"]`).forEach(e=>e.classList.add('hit'))}
+      const a=mine?ok:o.el,b=mine?o.el:ok,A=tlCen(a.querySelector('.tlw')),B=tlCen(b.querySelector('.tlw'));
+      a.querySelector('.tlw').animate([{translate:'0 0'},{translate:`${(B.x-A.x)*.06}px ${(B.y-A.y)*.06-10}px`},{translate:'0 0'}],{duration:360});
+      tlShot(mine?L.t:o.p.X,A,B,fly,how);
+      tlAt(fly*(how?1.09:1),tok,()=>{const w=b.querySelector('.tlw');const bh=b.querySelector(".tlw").getBoundingClientRect().height*1920/$("#tlt").getBoundingClientRect().width;tlSay(LL(TL_FX[c]),{x:B.x,y:B.y+bh/2+34+(j%2)*38},"sm");
+        if(how==='thru'){w.animate([{opacity:1},{opacity:.35},{opacity:1}],{duration:600});return}
+        tlBoom(B,mine?L.t:o.p.X,how==='bounce'?'shield':'');tlShake(w,how==='bounce');sfx(how==='bounce'?'sfx-tink':'sfx-ball-poof',.45)})});
+    if(mine){tlAt(o.p.at+fly+650,tok,()=>{delete o.el.querySelector('.pkf').dataset.b;sfx('sfx-flip',.35)});tlAt(o.p.at+fly+1350,tok,()=>tlOut(o.el,true))}
+    if(j===lastWeak)tlAt(o.p.at+fly+700,tok,()=>{ours.forEach(k=>delete k.querySelector('.pkf').dataset.b);L.down=true;sfx('sfx-flip',.5)});
+    end=Math.max(end,o.p.at+fly+1400)});
+  tlAt(end+300,tok,()=>them.forEach((o,k)=>setTimeout(()=>tlOut(o.el,false),k*60)));
+  tlAt(end+900,tok,()=>{L.busy=false})}
 // the finished state of line b (a click mid-clash, back, or arriving at the end)
 function tlSettle(b){const L=S.tl;L.tok++;L.busy=false;$('#tlop')&&($('#tlop').innerHTML='');$('#tlfx')&&($('#tlfx').innerHTML='');
   let down=false;for(let i=0;i<=b;i++){const cs=(TK[L.id].lines[i][0]||'').split('+').filter(c=>TL_FX[c]);if(cs.length)down=cs[cs.length-1]==='weak'}
@@ -12257,6 +12289,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 184 · 11/12 02:08';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 185 · 11/12 02:51';document.body.appendChild(t)}
 boot();
 </script>
