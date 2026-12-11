@@ -3249,7 +3249,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796968955';
+const BUILDV='1796969731';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -4974,7 +4974,7 @@ function introScript0(){
   const I=S.intro,self=I.role==='self',nm=I.name||'',subj=subjectName(),H=roomHost(),hn=H?.name||'',gh=(m,f)=>H?.g==='f'?f:m,eyal=!!H&&[hn,...(H.aka||[])].map(x=>String(x).trim().toLowerCase()).includes(nm.trim().toLowerCase());
   if(EN){const open=['Hello there! Welcome to the world of PSP!','My name is ⁣Oak⁣. People call me the Pokémon Professor.','This world is inhabited by creatures called Pokémon. Some people live with them as pets, others fight alongside them.','Myself? I study Pokémon. And tonight I\'m studying one person in particular.','But first, tell me: are you a boy or a girl?'];
     // round 157 (Eyal): no more handing the stage to the host (he no longer lectures part one): off to Pallet Town, and the trainer shrinks into their character
-    const grandson=[...(eyal?[`Wait… ${nm}? Then you\'re my grandchild!`]:[]),`Go on, ${nm}, the world of Pokémon awaits!`,'We begin our journey where everything usually begins: in Pallet Town…'];
+    const grandson=[...(eyal?[`Wait… ${nm}? Then you\'re my grandchild!`]:[]),`Go on, ${nm}, the world of Pokémon awaits!`,...(labDue()?['But first, come with me to my lab. I have something for you there…']:['We begin our journey where everything usually begins: in Pallet Town…'])];
     if(self)return [{say:open,ask:'gender'},{say:[gx('Ah, a boy! Excellent.','Ah, a girl! Excellent.'),'And what is your name?'],ask:'name'},
       {say:[`${nm}! What a great name.`,`Tonight your friends will help me study you, ${nm}.`,'45% of the picture is yours. The other 55% is split between them: whoever knows you better gets more.'],ask:'roster'},
       {say:[`${nm}!`,'Your very own PSP adventure is about to unfold!','A world of dreams and adventures with Pokémon awaits!',...grandson],ask:'done',end:1}];
@@ -4987,7 +4987,7 @@ function introScript0(){
       {say:[{t:`Last one: if you had to describe ${subj} in one sentence?`,subj:1}],ask:'line'},
       {say:[I.lineLater?'No problem, you can write it later from the yellow card.':`Great! It goes up on the screen when it\'s your turn.`,'Your questionnaire answers are private: the screen only shows what the group thinks together.',...grandson],ask:'done',end:1}]}
   const open=['שלום! ברוכים הבאים לעולם של PSP!','שמי ⁣אוק⁣. אנשים קוראים לי פרופסור הפוקימונים.','העולם הזה מלא ביצורים שנקראים פוקימונים. יש אנשים שחיים איתם כחיות מחמד, ויש שנלחמים לצידם.','ואני? אני חוקר פוקימונים. והערב אני חוקר מישהו אחד במיוחד.','אבל קודם, ספרו לי: בן או בת?'];
-  const grandson=[...(eyal?[`רגע… ${nm}? אז ${gx('אתה','את')} ${gx('הנכד','הנכדה')} שלי!`]:[]),`קדימה ${nm}, עולם הפוקימון מחכה!`,'אנחנו מתחילים את המסע שלנו איפה שהכול בדרך כלל מתחיל: בעיר פאלט…'];
+  const grandson=[...(eyal?[`רגע… ${nm}? אז ${gx('אתה','את')} ${gx('הנכד','הנכדה')} שלי!`]:[]),`קדימה ${nm}, עולם הפוקימון מחכה!`,...(labDue()?[`אבל קודם, ${gx('בוא','בואי')} איתי למעבדה שלי. יש לי שם משהו ${gx('בשבילך','בשבילך')}…`]:['אנחנו מתחילים את המסע שלנו איפה שהכול בדרך כלל מתחיל: בעיר פאלט…'])];
   if(self)return [
     {say:open,ask:'gender'},
     {say:[gx('אה, בן! מצוין.','אה, בת! מצוין.'),'ומה השם שלך?'],ask:'name'},
@@ -5124,6 +5124,8 @@ function labGive(pid,m,bot){if(!S.db)return;const t=Date.now(),k=(!bot&&Object.k
   S.db.doc('stage/packs').set({[pid]:{[k]:K}},{merge:true}).catch(()=>{})}
 function labClear(){if(S.labCleared||!S.db||!S.me)return;S.labCleared=1;eveSet('lab');S.db.doc('joined/'+S.me).set({lab:0},{merge:true}).catch(()=>{S.labCleared=0})}
 // the phone's router asks this after Oak's opening: the lab (true) or on as before
+// will this phone go to the lab when Oak's opening ends? (his last line says so)
+function labDue(){const me=S.me&&person(S.me);if(!me||!labWant(me)||S.labCleared)return false;return isRehearsal()?!eveDone('lab')&&!labHas(me.id,1):S.joinedLab?.[me.id]===1&&!labHas(me.id,1)}
 function labRoute(me){if(!labWant(me))return false;if(S.lab?.live)return true;if(S.labCleared)return false;
   if(isRehearsal()){if(!S.stageLoaded||!S.joinedLoaded||eveDone('lab')||labHas(me.id,1))return false;S.lab=labNew(me);if(S.joinedLab?.[me.id]!==1)S.db?.doc('joined/'+me.id).set({lab:1},{merge:true}).catch(()=>{});return true}
   if(!S.stageLoaded||!S.joinedLoaded||S.joinedLab?.[me.id]!==1)return false;
@@ -5181,6 +5183,10 @@ function labDir(d,e){e&&e.preventDefault?.();const L=S.lab;if(!L)return;S.padD=d
 function labStop(e){e&&e.preventDefault?.();S.padD='';document.querySelectorAll('.gbd').forEach(b=>b.classList.remove('on'))}
 document.addEventListener('keydown',e=>{if(!S.lab?.live||e.target?.closest?.('input,textarea'))return;const d={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key];
   if(d){e.preventDefault();S.padD=d}else if(e.key===' '||e.key==='Enter'||e.key==='a'){e.preventDefault();if(S.lab.ph==='conf')labYes(true);else labA()}});
+// round 189c: the walking pad had no keyboard (only the lab did): arrows walk, space/enter/z = A, x/b = B, wherever the phone shows the pad
+document.addEventListener('keydown',e=>{if(S.lab?.live||isScreen()||e.target?.closest?.('input,textarea')||!document.querySelector('.gb'))return;const d={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key];
+  if(d){e.preventDefault();if(S.padD!==d)padDir(d);return}if(e.repeat)return;if([' ','Enter','z','Z','a','A'].includes(e.key)){e.preventDefault();padA()}else if(['x','X','b','B'].includes(e.key)){e.preventDefault();padB()}});
+document.addEventListener('keyup',e=>{if(S.lab?.live||isScreen())return;const d={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key];if(d&&S.padD===d)padStop()});
 document.addEventListener('keyup',e=>{if(!S.lab?.live)return;const d={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key];if(d&&S.padD===d)S.padD=''});
 // the world: built once per lab and re-attached whenever the phone redraws
 const labFeet=(x,y)=>[x*16+8,y*16+14];
@@ -8916,7 +8922,7 @@ function urgePaint(){if(cur()?.id!=='cu-4')return;const g=$('#scgym');if(!g)retu
 setInterval(()=>{try{if(isScreen())urgePaint()}catch(e){}},400);
 
 // ----- phone side: what I'll say in the friends' intros (open from the moment you join until your turn) -----
-function introOk(){const me=S.me&&person(S.me);return !!(me&&!isScreen()&&!S.remoteMode&&me.role!=='self'&&!isPresenter(me)&&S.game?.io&&!(S.game.iDone||[]).includes(S.me))}
+function introOk(){const me=S.me&&person(S.me);return !!(!S.intro?.live&&!S.lab?.live&&me&&!isScreen()&&!S.remoteMode&&me.role!=='self'&&!isPresenter(me)&&S.game?.io&&!(S.game.iDone||[]).includes(S.me))}
 function introGet(){const v=S.myIntro;if(v&&typeof v==='object')return {f:String(v.f||''),s:String(v.s||''),y:v.y??null};return {f:'',s:String(v||''),y:null}}
 function introHas(){const v=introGet();return !!(v.f.trim()||v.s.trim())}
 function introBtn(){let b=document.getElementById('introfab');const on=introOk();if(!on){b?.remove();document.getElementById('introbox')?.remove();return}
@@ -12674,6 +12680,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 11/12 08:02';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 11/12 08:15';document.body.appendChild(t)}
 boot();
 </script>
