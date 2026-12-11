@@ -3251,7 +3251,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796975670';
+const BUILDV='1796985997';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -4803,7 +4803,8 @@ function mirGot(m){if(S.mir&&m.t<S.mir.t&&S.mir.src!==m.src)return;const had=mir
 function mvSend(o){o={...o,at:Date.now()};if(mirRtOk()&&!ROOM.legacy)S.rt.ref('mv/'+ROOM.code+'/'+S.me).set(o).catch(()=>S.db.doc('stage/mv-'+S.me).set(o).catch(()=>{}));else S.db.doc('stage/mv-'+S.me).set(o).catch(()=>{})}
 // round 161 (Eyal): the phone is always a Game Boy. A page with no pad of its own (a question, a vote, a theory, a card) is put in the
 // Game Boy's lower half under the screen, and the screen shows the world (or the gym when the big screen has none)
-function gbWrap(app){const col=app.querySelector('.col');if(!col||ROOM.legacy||S.remoteMode||!S.state||!S.me||S.intro?.live||S.lab?.live)return;   // round 189d: not over Oak's opening or the labconst me=person(S.me);if(!me||me.remote||isPresenter(me))return;
+function gbWrap(app){const col=app.querySelector('.col');if(!col||ROOM.legacy||S.remoteMode||!S.state||!S.me||S.intro?.live||S.lab?.live)return;   // round 189d: not over Oak's opening or the lab
+  const me=person(S.me);if(!me||me.remote||isPresenter(me))return;
   if(col.querySelector('#mir:not(.mini)')||!(mirOk()||mmOk()))return;if(S.state.revealed&&S.state.result)return;
   col.querySelectorAll('.mir.mini').forEach(e=>e.remove());
   const scr=document.createElement('div');const mm=!mirOk();scr.className=mm?'gbscr gbsm gbmm':'gbscr mirm gbsm';
@@ -7057,14 +7058,12 @@ SC['rl-3']={rules:1,part:3,drop:['f-disclaimer'],src:'f-disclaimer',bar:'f-divid
     ['i5','ועוד דבר: כל שיוך של דמות לסוג הוא דעה אישית שלי. כל אדם, וכל דמות טובה, הם הרבה יותר מסוג אחד.','One more thing: matching a character to a type is my personal opinion. Every person, and every good character, is much more than one type.'],
     [0,'אז מותר, ואפילו רצוי, לא להסכים!',"So you're allowed, even encouraged, to disagree!"]]};
 // round 58: the PSP slide (end of course 3) as Oak's scene: one letter per line, and he hurries everyone to the S.S. Anne
-SC['sm-psp']={rules:1,part:2,drop:['s-psp'],src:'s-psp',bar:'s-psp',title:'PSP',label:['PSP: פרדיגמה משלנו','PSP: a paradigm of our own'],
-  items:()=>[['P',ll('Pokémon · פוקימון','Pokémon'),'<img class="scrimg" src="img/it-poke-ball.webp" alt="">','psp pr'],['S',ll('Sociological · סוציולוגית','Sociological'),'<img class="scrimg" src="img/tr-oak.webp" alt="">','psp pb'],
-    ['P',ll('Paradigm · פרדיגמה','Paradigm'),'<img class="scrimg" src="img/it-silph-scope.webp" alt="">','psp pg']],
+SC['sm-psp']={rules:1,part:2,drop:['s-psp'],src:'s-psp',bar:'s-psp',label:['פרדיגמה משלנו','A paradigm of our own'],
+  // Dec 11 (Eyal): no letter-by-letter PSP here (we haven't said yet why Pokémon); the summary line leads straight to the next course
+  items:()=>[],
   lines:()=>[['gym','עד עכשיו: מה זו פרדיגמה. מכאן: פרדיגמה אחת, משלנו.','So far: what a paradigm is. From here: one paradigm, our own.'],
-    ['i1','P, פוקימון: כי עולם בדיוני עשיר ועקבי מספיק מתחיל להקביל למציאות.','P, Pokémon: because a fictional world rich and consistent enough starts to parallel reality.'],
-    ['i2','S, סוציולוגית: מסתכלים על אדם דרך העיניים של מי שמכיר אותו.','S, Sociological: we look at a person through the eyes of those who know them.'],
-    ['i3','P, פרדיגמה: משקפיים שדרכם כולנו נלמד יחד איך מסתכלים.',"P, Paradigm: glasses through which we'll all learn, together, how to look."],
-    trOn(1)?['wild','ועכשיו מהר, חברים! יש לכם אונייה לתפוס!','And now hurry, friends! You have a ship to catch!']:['i3','ועכשיו בואו אחריי, חברים! הקורס הבא מחכה בסלדון.','And now follow me, friends! The next course is waiting in Celadon.']]};
+    trOn(1)?[0,'ועל איזו פרדיגמה אני מדבר? את זה נבין בסלדון. אבל קודם מהר, חברים: יש לכם אונייה לתפוס!','Which paradigm do I mean? We\'ll find out in Celadon. But first hurry, friends: you have a ship to catch!']
+      :[0,'ועל איזו פרדיגמה אני מדבר? בואו אחריי, חברים, ונבין את זה בסלדון.','Which paradigm do I mean? Follow me, friends, and we\'ll find out in Celadon.']]};
 // round 59: "the urge to sort" (c-urge) as Oak talking over the big gym. Round 60: every phone picks its star sign, then its Hogwarts
 // house (or "don't know"), in its own time from the first line; each answer pops up as an icon over that player's seat (urgePaint)
 SC['cu-4']={rules:1,part:2,drop:['c-urge'],src:'c-urge',bar:'c-urge',label:['הדחף למיין','The urge to sort'],items:()=>[],
@@ -7209,7 +7208,7 @@ function scFlyTile(t,run){const C=S.sc,vis=$('#scvis');if(!$('#scbar0')||!t)retu
 // An empty box never shows it (CSS :empty). Checked every 200 ms on the screen, so it appears the moment its wait is over.
 function scNoArrow(){const C=S.sc,id=C?.id;if(!C||cur()?.id!==id||!SC[id])return false;if(C.fly)return true;
   const B=scBeats(id),b=C.b,k=B[b]?.st,cf=SC[id];if(!B[b])return false;
-  {const e=nrOf(id,k);if(e&&e[2]==='next'&&!nrMuted()&&((NRS.a&&NRS.k===k)||NRS.nx===k))return true}   // only while the narrator really plays it
+  {const e=nrOf(id,k);if(e&&(e[2]==='next'||(e[2]==='chain'&&nrChain(id)))&&!nrMuted()&&((NRS.a&&NRS.k===k)||NRS.nx===k))return true}   // only while the narrator really plays it
   if((cf.ex||cf.bs)&&b<B.length-1)return true;                       // Bill's pull, Mew in the gym: play by themselves to the last line
   if(cf.mg&&['wild','q','wait'].includes(k))return true;             // Mew at the gate
   if(cf.rules&&cf.wild&&k==='wild')return true;                      // "Wild questions appeared!" goes into the round by itself
@@ -7758,6 +7757,9 @@ const NARR={'ep-2':{xmon:['fq-mon',3.53,'next'],xcha:['fq-cha',3.91,'next'],xpho
   // round 163: the six glasses on the Lake of Rage in the characters' own voices (Eyal's recordings through voice models of the Hebrew dub);
   // each goes on to the next by itself, Ash's waits for the click before Oak's 'def'
   's-lpar':{jy:['lp-jenny',5.3,'next'],j:['lp-joy',5.36,'next'],m:['lp-misty',5.94,'next'],b:['lp-brock',5.46,'next'],g:['lp-gary',5.82,'next'],a:['lp-ash',4.68]},
+  // Dec 11: Team Rocket in their own voices (Eyal's recording through the dub's voice models: Jessie +12, James +3, Meowth +8, the chorus = all three);
+  // 'chain' = goes on by itself only when the next beat that will really play is another recorded Rocket line, else waits for the click (Oak, the duels)
+  'rk-4':{a5:['rk-a5',1.62,'chain'],a6:['rk-a6',2.0,'chain'],a7:['rk-a7',1.42,'chain'],a8:['rk-a8',6.66,'chain'],g0:['rk-g0',5.38,'chain'],g1:['rk-g1',4.58,'chain'],g2:['rk-g2',3.3,'chain'],g3:['rk-g3',3.3,'chain'],gr1:['rk-gr1',3.96,'chain'],gr2:['rk-gr2',3.6,'chain'],gr3:['rk-gr3',3.28,'chain'],g4:['rk-g4',4.18,'chain'],g5:['rk-g5',5.1,'chain'],g7:['rk-g7',2.73,'chain'],b5:['rk-b5',2.67,'chain'],b6:['rk-b6',3.74,'chain'],c0:['rk-c0',5.86,'chain'],c2:['rk-c2',3.9,'chain'],c5:['rk-c5',6.62,'chain'],cr1:['rk-cr1',2.92,'chain'],cr2:['rk-cr2',3.08,'chain'],c8:['rk-c8',1.76,'chain'],c9:['rk-c9',2.69,'chain'],d5:['rk-d5',2.0,'chain'],m0:['rk-m0',6.14,'chain'],m0b:['rk-m0b',8.06,'chain'],m1:['rk-m1',3.34,'chain'],m2:['rk-m2',4.6,'chain'],m4:['rk-m4',7.3,'chain'],m6:['rk-m6',4.24,'chain'],m17:['rk-m17',3.16,'chain'],m23:['rk-m23',3.33,'chain']},
   },NR_EN={},NR_ROLES=['gio','hat','jenny','joy','misty','brock','gary','ash'];
 const NRS={a:null,k:'',t:0,to:0};
 const nrMuted=()=>{try{return localStorage.getItem('psp-nr-off')==='1'}catch(e){return false}};
@@ -7767,10 +7769,11 @@ function nrStop(){clearTimeout(NRS.t);clearTimeout(NRS.to);const a=NRS.a;NRS.a=n
 function nrBeat(sc,k,stepIn){nrStop();NRS.nx='';const e=nrOf(sc,k);if(!e||!stepIn||nrMuted())return false;const run=S.sc?.run,live=()=>S.sc?.id===sc&&S.sc?.run===run&&cur()?.id===sc;
   const a=audioNew('nr/'+e[0]+'.mp3?v='+BUILDV);a.volume=1;NRS.a=a;NRS.k=k;let ok=false;
   a.onplaying=()=>{ok=true};a.ontimeupdate=()=>{if(NRS.a===a&&!live())nrStop()};a.onerror=()=>{if(NRS.a===a)nrStop()};
-  a.onended=()=>{if(NRS.a!==a)return;nrStop();if(e[2]==='next'&&live()){NRS.nx=k;NRS.t=setTimeout(()=>{if(live())scGo(1)},500)}};
+  a.onended=()=>{if(NRS.a!==a)return;nrStop();if((e[2]==='next'||(e[2]==='chain'&&nrChain(sc)))&&live()){NRS.nx=k;NRS.t=setTimeout(()=>{if(live())scGo(1)},500)}};
   a.play().catch(()=>{if(NRS.a===a)nrStop()});
   NRS.to=setTimeout(()=>{if(NRS.a===a&&!ok)nrStop()},1500);
   return true}
+function nrChain(sc){const n=scBeats(sc).length;let nb=(S.sc?.b??-1)+1;if(sc==='rk-4')while(nb<n&&rkHide(nb))nb++;return nb<n&&!!nrOf(sc,scBeats(sc)[nb]?.st)}
 function nrToggle(){const off=!nrMuted();try{localStorage.setItem('psp-nr-off',off?'1':'0')}catch(e){}if(off)nrStop();
   toast(off?ll('🎙️ הקריין מושתק','🎙️ Narrator muted'):ll('🎙️ הקריין פועל','🎙️ Narrator on'));try{const it=cur();if(S.sc&&it?.id===S.sc.id)scApply(S.sc.b,false)}catch(e){}}
 // the questionnaire's narrated sentence: the speaker is the questionnaire itself (a pixel microphone), not the friend
@@ -7796,7 +7799,7 @@ function rdFace(w,sz){sz=sz||44;if(CP_FILE[w]){const k=sz/28,fw=Math.round(24*k)
 function rdRaw(sc){const L=sc==='ep-2'?CP_L():sc==='rk-4'?RK_L():SC[sc].town?SC[sc].lines(subjectName(),ll(...(TW_NAME[SC[sc].town]||['','']))):SC[sc].lines();
   return L.map((l,b)=>{const w=l[3]||'oak',t=String(l[1]||'').trim(),said=!!t&&t!=='…'&&!(sc==='ep-2'&&l[0][0]==='x'),r=(w==='sj'?['sj']:RD_CHORUS[w]||(RD_KEYS.includes(w)?[w]:[])).filter(k=>k==='sj'||rdScIs(k,sc)),
       c=sc==='rk-4'&&RK_COS[w]&&b>=RK_K.m9?1:0;
-    return {sc,b,k:l[0],w,he:l[1],en:l[2],said,r:said?r:[],c}})}
+    return {sc,b,k:l[0],w,he:l[1],en:l[2],said,r:said&&!(sc==='rk-4'&&nrOf0(sc,l[0]))?r:[],c}})}
 // per scene, in the evening's order: who speaks (first appearance first), lines here, lines in the whole evening, chorus lines, and whether this
 // is the character's first scene (the Lab and the remote put the reader's select there and only show the name later on)
 function rdPlan(){const tot={},seen=new Set();const out=rdScs().map(sc=>{const L=rdRaw(sc),cnt={},ch={};L.forEach(l=>l.r.forEach(k=>{cnt[k]=(cnt[k]||0)+1;if(l.r.length>1)ch[k]=(ch[k]||0)+1}));
@@ -8378,7 +8381,7 @@ function rkApply(b,anim){const C=S.sc,B=scBeats(C.id),L=RK_L();++C.run;clearInte
   gamePub();rkPoll();
   scType(B[b].t,anim);
   // what plays by itself once the line is typed: the interruptions, the grab, Dragon Rage
-  if(stepIn&&['auto','grab','rage','lol','aww'].includes(opt)){let td=0;S.rkAT=setInterval(()=>{if(S.sc?.run!==run||cur()?.id!=='rk-4'){clearInterval(S.rkAT);return}if(S.sc.typing){td=0;return}td=td||Date.now();
+  if(stepIn&&['auto','grab','rage','lol','aww'].includes(opt)){let td=0;S.rkAT=setInterval(()=>{if(S.sc?.run!==run||cur()?.id!=='rk-4'){clearInterval(S.rkAT);return}if(S.sc.typing||(NRS.a&&opt!=='grab')){td=0;return}td=td||Date.now();
     if(Date.now()-td<(opt==='auto'?1200:opt==='lol'||opt==='aww'?250:450))return;clearInterval(S.rkAT);
     if(opt==='lol')cpLaugh();else if(opt==='aww')sfx('sfx-aww',.7);else if(opt==='auto')go(1);else if(opt==='grab')rkGrab(run);else if(opt==='rage')rkRage(run,()=>{if(S.sc?.run===run)go(1)})},90)}}
 function rkDark(b,stepIn,run){const K=RK_K,d=$('#rkdark'),R=$('#rkR'),on=b===K.a4||b===K.b4;if(!d)return;
@@ -12682,6 +12685,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 11/12 09:54';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 11/12 12:46';document.body.appendChild(t)}
 boot();
 </script>
