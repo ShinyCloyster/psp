@@ -861,6 +861,12 @@ body:has(.rcbar) .col{padding-bottom:124px}
 @keyframes tlsaysm{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}10%{transform:translate(-50%,-50%) scale(1.15);opacity:1}18%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-70%) scale(1)}}
 .tlme.off{opacity:0!important;transition:opacity .35s}
 .plfx{position:absolute;inset:0;pointer-events:none;z-index:9}
+.plstage{position:absolute;inset:0;pointer-events:none;z-index:2}
+.plbar{position:absolute;box-sizing:border-box;border:4px solid #2A2E45;border-bottom:0;border-radius:6px 6px 0 0;background:linear-gradient(#8ED36B 0 12px,#4E9A3F 12px 18px,transparent 18px),repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0 3px,transparent 3px 30px),linear-gradient(90deg,#C8B386,#B39C6B 70%,#9C855A);box-shadow:inset 6px 0 0 rgba(255,255,255,.18),0 8px 0 rgba(0,0,0,.15);image-rendering:pixelated}
+.plbar>b{position:absolute;left:0;right:0;top:26px;text-align:center;font:400 30px/1 var(--pixel);color:#fff;-webkit-text-stroke:4px #2A2E45;paint-order:stroke fill}
+.plbar.up{animation:plbup 1.7s ease-out}.plbar.dn{animation:plbdn 1.7s ease-out}
+@keyframes plbup{0%,100%{filter:none}25%{filter:brightness(1.25) drop-shadow(0 0 18px #6FB8FF)}}
+@keyframes plbdn{0%,100%{filter:none}25%{filter:saturate(.6) brightness(.9) drop-shadow(0 0 18px #FF6B60)}}
 .plar{position:absolute;width:64px;height:58px;margin:-29px 0 0 -32px;clip-path:polygon(50% 0,100% 55%,72% 55%,72% 100%,28% 100%,28% 55%,0 55%);background:linear-gradient(#DDF2FF,#4FA3FF);filter:drop-shadow(0 0 6px #fff);animation:plup 1.15s ease-out forwards}
 .plar.dn{transform:rotate(180deg);background:linear-gradient(#FF8A80,#C62828);animation-name:pldn}
 .plar.sm{width:30px;height:27px;margin:-13px 0 0 -15px}
@@ -3210,7 +3216,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796955088';
+const BUILDV='1796955783';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -11008,7 +11014,7 @@ function qbSync(){const ids=qbOnTypes();if(!ids){if(S.qb?.k==='t')qbOff();return
 // A click mid-line finishes the line AND the clash; back steps lines; after the last line an outro turns the arena back into the
 // next type's opening frame (cards face down, neutral ground, players and menu back) and the deck moves on, so the cut never shows.
 // round 185: every Pokémon is a walking mini of one style, cut by app/tl_mons_build.py from Eyal's Mini Sprites (dex -> index in img/tl-mons.png)
-const TL_MI={3:0,6:1,9:2,12:3,15:4,18:5,22:6,26:7,34:8,36:9,51:10,59:11,65:12,68:13,76:14,89:15,94:16,97:17,105:18,106:19,107:20,110:21,115:22,122:23,123:24,128:25,130:26,131:27,134:28,135:29,139:30,143:31,144:32,145:33,149:34,154:35,157:36,169:37,181:38,184:39,185:40,196:41,197:42,200:43,208:44,210:45,214:46,227:47,229:48,232:49,242:50,248:51,254:52,257:53,277:54,282:55,289:56,297:57,303:58,306:59,330:60,350:61,354:62,359:63,362:64,373:65,376:66,377:67,384:68,389:69,392:70,398:71,416:72,429:73,430:74,445:75,448:76,450:77,452:78,461:79,462:80,466:81,468:82,470:83,471:84,473:85,478:86,959:87,1000:88,25:89,133:90,386:91,409:92,113:93,213:94},TL_MN=95,TL_BIG=new Set([208,384]);
+const TL_MI={3:0,6:1,9:2,12:3,15:4,18:5,22:6,26:7,34:8,36:9,51:10,59:11,65:12,68:13,76:14,89:15,94:16,97:17,105:18,106:19,107:20,110:21,115:22,122:23,123:24,128:25,130:26,131:27,134:28,135:29,139:30,143:31,144:32,145:33,149:34,154:35,157:36,169:37,181:38,184:39,185:40,196:41,197:42,200:43,208:44,210:45,214:46,227:47,229:48,232:49,242:50,248:51,254:52,257:53,277:54,282:55,289:56,297:57,303:58,306:59,330:60,350:61,354:62,359:63,362:64,373:65,376:66,377:67,384:68,389:69,392:70,398:71,416:72,429:73,430:74,445:75,448:76,450:77,452:78,461:79,462:80,466:81,468:82,470:83,471:84,473:85,478:86,959:87,1000:88,25:89,133:90,386:91,409:92,113:93,213:94,35:95,37:96,38:97,44:98,45:99},TL_MN=100,TL_BIG=new Set([208,384]);
 // Pokémon on the type slides with no walking mini (generations 5-8) -> one of the same type (Eyal approved the list)
 const TL_SUB={609:{'t-fire':6,'t-ghost':94},658:9,523:466,894:145,615:362,635:384,571:430,700:959,858:210,701:297,663:277,823:22,637:123,526:185,778:200,887:1000};
 const TL_FX={se:['זה סופר אפקטיבי!',"It's super effective!"],weak:['זה סופר אפקטיבי!',"It's super effective!"],res:['זה לא כל כך אפקטיבי…',"It's not very effective…"],imm:['זה לא משפיע!',"It had no effect!"]};
@@ -11031,7 +11037,7 @@ function tlMons(it){const h=S.slides[it.i]?.html||'';return [...h.matchAll(/src=
 const TLF=()=>EN?{x0:1150,x1:1760,y0:548,y1:580}:{x0:1125,x1:1665,y0:548,y1:580};
 const TL_PX=112;  // a 32 px walk-mons cell drawn 3.5x (the arena is closer than a town map)
 const tlPx=d=>TL_BIG.has(d)?TL_PX*2:TL_PX;  // a big one's frame holds its art at 1x (the others are doubled): twice the box = the same pixel size
-function tlMonHTML(d,k){const i=TL_MI[d],px=tlPx(d);return `<i class="tlmon${TL_BIG.has(d)?' big':''}" data-k="${k}" style="width:${px}px;height:${px}px;background-image:url(img/tl-mons.png?v=187);background-size:${px*2}px ${TL_MN*px*4}px;background-position:0 ${-(i*4+1)*px}px"></i>`}
+function tlMonHTML(d,k){const i=TL_MI[d],px=tlPx(d);return `<i class="tlmon${TL_BIG.has(d)?' big':''}" data-k="${k}" style="width:${px}px;height:${px}px;background-image:url(img/tl-mons.png?v=187b);background-size:${px*2}px ${TL_MN*px*4}px;background-position:0 ${-(i*4+1)*px}px"></i>`}
 function tlMonsGo(T,inst){const TL_FLOOR=TLF();const L=T.querySelector('#tlmons');if(!L)return;const ds=T._mons,n=ds.length,w=(TL_FLOOR.x1-TL_FLOOR.x0)/Math.max(n,1);
   T._mv=ds.map((d,k)=>{const hx=TL_FLOOR.x0+w*(k+.5);return {d,k,hx,x:hx,y:k%2?TL_FLOOR.y1:TL_FLOOR.y0,dir:0,go:0,face:k<n/2?1:-1,next:Date.now()+800+Math.random()*2600,f:0,ft:0}});
   L.innerHTML=ds.map((d,k)=>tlMonHTML(d,k)).join('');tlMonPaint(T);
@@ -11173,7 +11179,11 @@ function tlGo(d){const L=S.tl;if(!L||L.id!==cur()?.id)return false;if(L.out)retu
 // Stats: the high card's stat RISES (blue arrows up + the game's line) at the word that says high, the low card's FALLS at low;
 // the stat's record holders stand on the platform under their card with the number over their head.
 // Evolution: two Pokémon stand on the platform; at the marked word the way's item flies to one and it evolves like in the games.
-const PL_DRAFT={'st-atk':{up:[[386,150],[409,165]],dn:[[113,5],[213,10]]},'ev-item':{evo:[[25,26,'thunder-stone',['פיקאצ׳ו','PIKACHU'],['ראיצ׳ו','RAICHU']],[133,134,'water-stone',['איווי','EEVEE'],['ווייפוריון','VAPOREON']]]}};
+// round 187b (Eyal): the left side is the Pokémon's stage. Stats: six pillars, one Pokémon on each at its real value (low to high in the
+// reading direction); evolution: five Pokémon on a platform, one per stone on the slide, the first two at their words, the rest in a chain.
+const PL_DRAFT={'st-atk':{bars:[[113,5],[213,10],[25,55],[6,84],[68,130],[409,165]]},
+ 'ev-item':{evo:[[25,26,'thunder-stone',['פיקאצ׳ו','PIKACHU'],['ראיצ׳ו','RAICHU']],[133,134,'water-stone',['איווי','EEVEE'],['ווייפוריון','VAPOREON']],[37,38,'fire-stone',['וולפיקס','VULPIX'],['ניינטיילס','NINETALES']],[44,45,'leaf-stone',['גלום','GLOOM'],['וויילפלום','VILEPLUME']],[35,36,'moon-stone',['קלפיירי','CLEFAIRY'],['קלפייבל','CLEFABLE']]]}};
+const PL_L=()=>EN?[400,1060]:[110,1000];   // the free left side (Bill stands on the left in English, on the right in Hebrew)
 const PL_COL={hp:'#E0453F',atk:'#E8742A',def:'#C9A300',spa:'#4D7FE0',spd:'#3E9E4E',spe:'#E0508A',up:'#22A05A',dn:'#D9434A',stone:'#B07A14'};
 const plRound=id=>{const m=id.match(/^(st|ev)-([a-z]+)$/);if(!m)return null;const key=m[1]==='st'?'pq-stats':'pq-evo',k=m[2]==='item'?'item':m[2],slide='pq-'+m[1]+'-'+k,r=PQ_ROUND(slide);return r?{key,k,slide,i:r.i,it:PQ[key].items[r.i]}:null};
 const plOn=it=>!!PL_DRAFT[it?.id]&&it.kind==='slide'&&!ROOM.legacy&&isScreen()&&!!CAST&&!!TK[it.id]&&(r=>!!r&&qbOnPQ(r.it))(plRound(it.id));
@@ -11187,21 +11197,23 @@ function plEnter(it,atEnd){const R=plRound(it.id),P=PQ[R.key],T0=TK[it.id],W=TK_
   T.insertAdjacentHTML('beforeend',`<div class="tlmons" id="plmons"></div><div class="plfx" id="plfx"></div><img class="sclect tlhide" id="pllect" src="${W[1]}" alt=""><div class="scbox tlhide" id="plbox"><b class="scname">${ll(...W[0])}</b><p class="sctx" id="plx"></p></div>`);
   T.querySelectorAll('.pkf').forEach(f=>{f.classList.remove('ft');f.style.removeProperty('--d')});T.querySelectorAll('.pqaft').forEach(e=>e.classList.add('done'));
   // who stands where: under the card of their side (stats) or side by side (evolution); in Hebrew Bill stands on the platform's right end
-  const cards=[...T.querySelectorAll('.qbcard')],cx=e=>parseFloat(e.style.left)+e.offsetWidth/2,xmax=EN?1760:1640,xmin=1140,M=[];
-  if(st){const up=cards.find(c=>c.querySelector('.qbtag.up')),dn=cards.find(c=>c.querySelector('.qbtag.dn'));
-    [['up',up,D.up],['dn',dn,D.dn]].forEach(([s0,c,L0])=>{if(!c)return;const x0=Math.max(xmin+70,Math.min(xmax-70,cx(c)));L0.forEach(([d,v],j)=>M.push({d,v,s:s0,x:x0+(j-(L0.length-1)/2)*120,y:j%2?578:552}))})}
-  else D.evo.forEach((e,j)=>M.push({d:e[0],e,x:[1290,1530][j]+(EN?60:0),y:j?578:556}));
-  L.M=M;T.querySelector('#plmons').innerHTML=M.map((m,k)=>tlMonHTML(m.d,k)+(m.v!=null?`<b class="plnum ${m.s}" data-k="${k}" style="left:${m.x}px;top:${m.y+40}px">${m.v}</b>`:'')).join('');
+  const [X0,X1]=PL_L(),M=[];let stage='';
+  if(st){const n=D.bars.length,w=(X1-X0)/n;D.bars.forEach(([d,v],j)=>{const x=EN?X0+w*(j+.5):X1-w*(j+.5),h=Math.round(46+v*2.4),y=760-h;
+      M.push({d,v,s:j>=n-2?'up':j<2?'dn':'',x,y:y+6});stage+=`<i class="plbar" style="left:${Math.round(x-w*.42)}px;top:${y}px;width:${Math.round(w*.84)}px;height:${h}px"><b>${v}</b></i>`})}
+  else{const n=D.evo.length,w=(X1-X0)/n;stage=`<img class="qbpf" src="img/bp-neutral.png" alt="" style="left:${X0-50}px;top:${590}px;width:${X1-X0+100}px;height:150px">`;
+    D.evo.forEach((e,j)=>M.push({d:e[0],e,x:EN?X0+w*(j+.5):X1-w*(j+.5),y:j%2?684:656}))}
+  L.M=M;T.querySelector('#plmons').insertAdjacentHTML('beforebegin',`<div class="plstage" id="plstage">${stage}</div>`);T.querySelector('#plmons').innerHTML=M.map((m,k)=>tlMonHTML(m.d,k)).join('');
   M.forEach((m,k)=>{const e=T.querySelector(`.tlmon[data-k="${k}"]`);m.el=e;plMonPut(m)});
   const lesson=inst=>{['#pllect','#plbox'].forEach(s=>{const e=T.querySelector(s);e.classList.remove('tlhide');if(!inst)e.classList.add('rise')});
-    T.querySelectorAll('.tlmon,.plnum').forEach((e,k)=>{if(!inst)e.animate([{translate:'800px 0',opacity:0},{translate:'0 0',opacity:1}],{duration:1000,delay:k*110,easing:'cubic-bezier(.2,.7,.3,1)',fill:'backwards'})})};
+    if(!inst){T.querySelectorAll('.plbar,#plstage .qbpf').forEach((e,k)=>e.animate([{translate:'0 520px'},{translate:'0 0'}],{duration:650,delay:k*70,easing:'cubic-bezier(.2,.8,.3,1.1)',fill:'backwards'}));
+      T.querySelectorAll('.tlmon').forEach((e,k)=>e.animate([{translate:'0 -700px',opacity:0},{translate:'0 0',opacity:1}],{duration:700,delay:500+k*110,easing:'cubic-bezier(.3,.8,.4,1.15)',fill:'backwards'}))}};
   const away=inst=>{const o={duration:inst?0:650,easing:'cubic-bezier(.5,0,.8,.4)',fill:'forwards'};
     [...T.querySelectorAll('#qbpl .qbp,#qbpl .qbnm')].forEach((e,i)=>e.animate([{translate:'0 0'},{translate:'-1500px 0'}],{...o,delay:inst?0:i*40}));
     T.querySelector('#qbmenu')?.animate([{translate:'0 0'},{translate:'0 180px'}],o);T.querySelector('#qbhp')?.animate([{translate:'0 0',opacity:1},{translate:'0 420px',opacity:0}],o);
     T.querySelector('.qbti')?.animate([{opacity:1},{opacity:0}],o);T.querySelectorAll('.qbtag').forEach(e=>e.style.opacity=1)};
-  T.querySelectorAll('.tlmon,.plnum').forEach(e=>e.style.opacity=0);
-  if(atEnd){away(true);T.querySelectorAll('.tlmon,.plnum').forEach(e=>e.style.opacity='');lesson(true);plSettle(L.b);plLine(L.b,false);return}
-  setTimeout(()=>{if(S.pl!==L)return;away(false);T.querySelectorAll('.tlmon,.plnum').forEach(e=>e.style.opacity='');lesson(false);plLine(0,true)},300)}
+  T.querySelectorAll('.tlmon,.plbar,#plstage .qbpf').forEach(e=>e.style.opacity=0);
+  if(atEnd){away(true);T.querySelectorAll('.tlmon,.plbar,#plstage .qbpf').forEach(e=>e.style.opacity='');lesson(true);plSettle(L.b);plLine(L.b,false);return}
+  setTimeout(()=>{if(S.pl!==L)return;away(false);T.querySelectorAll('.tlmon,.plbar,#plstage .qbpf').forEach(e=>e.style.opacity='');lesson(false);plLine(0,true)},300)}
 function plMonPut(m){const e=m.el;if(!e)return;const px=tlPx(m.d),i=TL_MI[m.d];e.style.left=m.x+'px';e.style.top=m.y+'px';e.style.zIndex=Math.round(m.y);e.style.transform='translate(-50%,-90%)';e.style.backgroundPosition=`0 ${-(i*4+1)*px}px`}
 function plMarks(id,b,txt){const ms=TKM[id]?.[b]||[],out=[];let p=0;const lt=/[א-תA-Za-z]/;
   ms.forEach((m,k)=>{const w=m[EN?3:2],i=txt.indexOf(w,p);if(i<0)return;let a=i,e=i+w.length;while(a>p&&lt.test(txt[a-1]))a--;while(e<txt.length&&lt.test(txt[e]))e++;p=e;out.push({k,cue:m[0],col:PL_COL[m[1]]||'#2A2E45',s:a,e})});return out}
@@ -11213,13 +11225,15 @@ function plLine(b,anim){const L=S.pl,el=$('#plx');if(!el)return;clearInterval(S.
   const tok=++L.tok,acts=marks.filter(m=>m.cue);L.busy=acts.length>0;let end=0;
   acts.forEach(m=>{const at=Math.max(700,Math.round((m.s+m.e)/2*TL_PACE()));const hit=()=>{L.hit.add(m.k)};
     if(m.cue==='up'||m.cue==='dn'){plAt(at,tok,()=>{hit();plStat(m.cue)});end=Math.max(end,at+1900)}
-    else if(/^evo\d$/.test(m.cue)){const j=+m.cue[3];plAt(at,tok,()=>{hit();plEvo(j,tok)});end=Math.max(end,at+5200)}});
+    else if(/^evo\d$/.test(m.cue)){const j=+m.cue[3];plAt(at,tok,()=>{hit();plEvo(j,tok)});end=Math.max(end,at+5200);
+      if(j===1)for(let k=2;k<(L.D.evo||[]).length;k++){const t2=at+1500*(k-1);plAt(t2,tok,()=>plEvo(k,tok));end=Math.max(end,t2+5200)}}});
   plAt(end+200,tok,()=>{L.busy=false})}
 // the game's stat change: arrows over the card, a wash of colour, the line, and smaller arrows over that side's Pokémon
 function plStat(s){const L=S.pl,T=$('#plt'),fx=$('#plfx');if(!T||!fx)return;const c=[...T.querySelectorAll('.qbcard')].find(e=>e.querySelector('.qbtag.'+s));if(!c)return;
   const B=plCen(c.querySelector('.pkf')),up=s==='up',nm=PQ_OPT.stats.find(o=>o[0]===L.id.slice(3))?.[1]||'';
   for(let k=0;k<9;k++){fx.insertAdjacentHTML('beforeend',`<i class="plar${up?'':' dn'}" style="left:${B.x-B.w*.38+(k%3)*B.w*.38}px;top:${B.y+(up?B.h*.25:-B.h*.25)-((k/3|0)*40)*(up?1:-1)}px;animation-delay:${(k*.11).toFixed(2)}s"></i>`)}
   c.querySelector('.pkf').insertAdjacentHTML('beforeend',`<i class="plwash" style="background:${up?'#7EC3FF':'#FF6B60'}"></i>`);
+  T.querySelectorAll('.plbar').forEach((b,j)=>{if(L.M[j]?.s===s){b.classList.remove('up','dn');void b.offsetWidth;b.classList.add(s)}});
   L.M.filter(m=>m.s===s).forEach(m=>{for(let k=0;k<3;k++)fx.insertAdjacentHTML('beforeend',`<i class="plar sm${up?'':' dn'}" style="left:${m.x-26+k*26}px;top:${m.y-(up?40:70)}px;animation-delay:${(.25+k*.12).toFixed(2)}s"></i>`);m.el?.animate([{translate:'0 0'},{translate:`0 ${up?-16:10}px`},{translate:'0 0'}],{duration:500,delay:300})});
   fx.insertAdjacentHTML('beforeend',`<b class="tlsay sm ${up?'res':'se'}" dir="${EN?'ltr':'rtl'}" style="left:${B.x}px;top:${B.y}px;--w:${Math.round(B.w+30)}px">${ll(`ה־${nm} ${up?'עלה':'ירד'} מאוד!`,`${nm} ${up?'rose sharply':'harshly fell'}!`)}</b>`);const sy=fx.lastElementChild;setTimeout(()=>sy.remove(),1950);
   sfx(up?'sfx-shooting-star':'sfx-faint-fall',.45);setTimeout(()=>{fx.querySelectorAll('.plar').forEach(e=>{if(e.getAnimations().every(a=>a.playState==='finished'))e.remove()})},2200)}
@@ -11227,13 +11241,14 @@ function plStat(s){const L=S.pl,T=$('#plt'),fx=$('#plfx');if(!T||!fx)return;cons
 function plEvo(j,tok){const L=S.pl,T=$('#plt'),fx=$('#plfx'),m=L.M[j];if(!T||!m||m.done)return;const [d0,d1,stone,n0,n1]=m.e,px=tlPx(d0),i0=TL_MI[d0],i1=TL_MI[d1];
   const lk=T.querySelector('.qblink img'),A=lk?plCen(lk):{x:1500,y:300};fx.insertAdjacentHTML('beforeend',`<img class="plstone" src="img/it-${stone}.webp" alt="" style="left:${A.x}px;top:${A.y}px">`);const so=fx.lastElementChild;
   so.animate([{translate:'0 0',scale:1},{translate:`${(m.x-A.x)/2}px ${(m.y-90-A.y)/2-120}px`,scale:1.3},{translate:`${m.x-A.x}px ${m.y-90-A.y}px`,scale:.7}],{duration:800,easing:'ease-in-out',fill:'forwards'});sfx('sfx-ball-toss',.4);
-  const say=(t,ms)=>{fx.insertAdjacentHTML('beforeend',`<b class="plgb" dir="${EN?'ltr':'rtl'}" style="left:${m.x}px;top:${m.y+112}px">${t}</b>`);const g=fx.lastElementChild;setTimeout(()=>g.remove(),ms)};
-  plAt(820,tok,()=>{so.remove();if(j===0)music('mus-evolution',{vol:.35,loop:false});say(ll(`מה? ${n0[0]} מתפתח!`,`What? ${n0[1]} is evolving!`),1500);m.el.classList.add('wh')});
+  const say=(t,ms)=>{const [a,b]=PL_L();let g=fx.querySelector('.plgb');if(!g){fx.insertAdjacentHTML('beforeend',`<b class="plgb" dir="${EN?'ltr':'rtl'}" style="left:${(a+b)/2}px;top:520px"></b>`);g=fx.lastElementChild}
+    g.textContent=t;g.getAnimations().forEach(x=>x.cancel());g.animate([{scale:.6},{scale:1}],{duration:260,easing:'cubic-bezier(.3,1.6,.5,1)'});clearTimeout(g._t);g._t=setTimeout(()=>g.remove(),ms)};
+  plAt(820,tok,()=>{so.remove();if(!L.mus){L.mus=1;music('mus-evolution',{vol:.35,loop:false})}say(ll(`מה? ${n0[0]} מתפתח!`,`What? ${n0[1]} is evolving!`),1500);m.el.classList.add('wh')});
   let t=1300,gap=420,on=0;while(t<4100){const tt=t,o=on^=1;plAt(tt,tok,()=>{m.el.style.backgroundPosition=`0 ${-((o?i1:i0)*4+1)*px}px`});t+=gap;gap=Math.max(70,gap*.78)}
   plAt(4150,tok,()=>{m.done=1;m.d=d1;m.el.style.backgroundPosition=`0 ${-(i1*4+1)*px}px`;m.el.classList.remove('wh');m.el.animate([{filter:'brightness(3)'},{filter:'brightness(1)'}],{duration:500});sfx('sfx-tink',.5);
     say(ll(`${n0[0]} התפתח ל${n1[0]}!`,`${n0[1]} evolved into ${n1[1]}!`),2300)})}
 function plSettle(b){const L=S.pl;L.tok++;L.busy=false;$('#plfx')&&($('#plfx').innerHTML='');
-  L.M.forEach((m,j)=>{if(!m.e)return;let done=false;for(let i=0;i<=b;i++)(TKM[L.id]?.[i]||[]).forEach(x=>{if(x[0]==='evo'+j)done=true});m.d=done?m.e[1]:m.e[0];m.done=done;m.el?.classList.remove('wh');plMonPut(m)})}
+  L.M.forEach((m,j)=>{if(!m.e)return;let done=false;for(let i=0;i<=b;i++)(TKM[L.id]?.[i]||[]).forEach(x=>{if(x[0]==='evo'+Math.min(j,1))done=true});m.d=done?m.e[1]:m.e[0];m.done=done;m.el?.classList.remove('wh');plMonPut(m)})}
 function plOutro(){const L=S.pl,T=$('#plt');L.out=1;plSettle(TK[L.id].lines.length-1);if(!T){go(1);return}
   ['#pllect','#plbox'].forEach(s=>T.querySelector(s)?.animate([{translate:'0 0',opacity:1},{translate:'0 260px',opacity:0}],{duration:420,easing:'ease-in',fill:'forwards'}));
   T.querySelectorAll('.tlmon,.plnum').forEach((e,k)=>e.animate([{opacity:1},{opacity:0}],{duration:400,delay:k*40,fill:'forwards'}));setTimeout(()=>{if(S.pl===L)go(1)},600)}
@@ -12395,6 +12410,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 187 · 11/12 04:11';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 187b · 11/12 04:23';document.body.appendChild(t)}
 boot();
 </script>
