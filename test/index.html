@@ -856,7 +856,10 @@ body:has(.rcbar) .col{padding-bottom:124px}
 .tlwd{font-weight:800;color:color-mix(in srgb,var(--tc) 72%,#1B1F33);border-radius:8px;padding:0 3px;margin:0 -3px;transition:background .25s,box-shadow .25s}
 .tlwd.hit{background:color-mix(in srgb,var(--tc) 30%,transparent);box-shadow:0 0 0 3px var(--tc)}
 .tlme{opacity:0;transition:opacity .5s}.tlt.gone .tlme{opacity:1}
-.tlsay.sm{font-size:34px;-webkit-text-stroke:2px #2A2E45;animation-duration:1.4s}
+.tlsay.sm{white-space:normal;text-align:center;width:var(--w);font-size:40px;line-height:1.05;color:#fff;-webkit-text-stroke:5px #2A2E45;text-shadow:0 5px 0 rgba(0,0,0,.4);animation:tlsaysm 1.9s ease-out forwards;z-index:3}
+.tlsay.sm.se{color:#FFE15A}.tlsay.sm.res{color:#BFE6FF}.tlsay.sm.imm{color:#D8D8E0}
+@keyframes tlsaysm{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}10%{transform:translate(-50%,-50%) scale(1.15);opacity:1}18%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-70%) scale(1)}}
+.tlme.off{opacity:0!important;transition:opacity .35s}
 .tlop{position:absolute;inset:0;pointer-events:none;z-index:6}
 .tlo{position:absolute}.tlo .pkf{filter:drop-shadow(0 10px 12px rgba(0,0,0,.28))}
 .tlbadge{position:absolute;left:50%;top:0;transform:translate(-50%,-55%);z-index:2;filter:drop-shadow(0 3px 0 rgba(0,0,0,.3));border-radius:50%;box-shadow:0 0 0 4px #FFFDF2}
@@ -3193,7 +3196,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796952676';
+const BUILDV='1796953354';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -10952,7 +10955,7 @@ const qbTX=()=>EN?[60,380,700]:[700,380,60];
 function qbTypesTop(ids,t){const X=qbTX(),SH=Math.round(QB_T.SW*1.1963);return ids.map((id,i)=>{const w=qbWhy(id,t);return `<div class="qbph" data-i="${i}" style="left:${X[i]}px;top:${QB_T.ST}px;width:${QB_T.SW}px;height:${SH}px"><b>${i+1}</b></div><div class="qbcap${w.length>95?' sm':''}" data-i="${i}" style="left:${X[i]-14}px;width:${QB_T.SW+28}px;top:${QB_T.ST+SH+12}px"><b>${esc(LL(CAST.chars[id].n))}</b>${esc(w)}</div><b class="qbnum" data-i="${i}" style="left:${X[i]}px;width:${QB_T.SW}px;top:${QB_T.ST+SH+10}px">${i+1}</b>`}).join('')}
 function qbTypesCards(ids){return ids.map((id,i)=>`<div class="qbk" data-i="${i}">${pkFlip(id,{w:QB_T.HW,fl:true})}</div>`).join('')}
 // build b (0 = before the first card): the hero = card b-1 (card 0 face down at 0); earlier cards open in their slots, later ones face down
-function qbTypesPlace(b,rev,inst){const B=S.qb,X=qbTX(),h=rev?2:Math.max(0,b-1),sc=QB_T.SW/QB_T.HW,moved=B.h!==h&&B.h>=0&&!inst;B.h=h;
+function qbTypesPlace(b,rev,inst){const B=S.qb,X=qbTX(),h=rev?-1:Math.max(0,b-1),sc=QB_T.SW/QB_T.HW,moved=B.h!==h&&B.h>=0&&!inst;B.h=h;
   document.querySelectorAll('#qbfoe .qbk').forEach(k=>{const i=+k.dataset.i,hero=i===h,open=rev||(hero?b>=1:i<h),f=k.querySelector('.pkf');
     k.classList.toggle('hero',hero);k.style.transform=hero?`translate(${QB_T.HX-QB_T.HW/2}px,${QB_T.top}px)`:`translate(${X[i]}px,${QB_T.ST}px) scale(${sc})`;
     if(open!==(f.dataset.b==='show')){const go=()=>{if(S.qb!==B)return;if(open)f.dataset.b='show';else delete f.dataset.b};if(open&&hero&&moved)setTimeout(go,620);else go()}});
@@ -10961,7 +10964,7 @@ function qbTypesPlace(b,rev,inst){const B=S.qb,X=qbTX(),h=rev?2:Math.max(0,b-1),
   document.querySelectorAll('#qbt .qbnum').forEach(e=>{const i=+e.dataset.i;e.classList.toggle('on',i!==h&&!(rev||i<h))})}
 function qbTypesDlg(t,id){if(!id)return `<p>${ll('שלוש דמויות, סוג אחד. הקלף הראשון מתהפך…','Three characters, one type. The first card turns over…')}</p>`;const w=qbWhy(id,t);return `<p${qbFs(w)}>${esc(w)}</p>`}
 function qbTypesRev(t,ok,pl){const nm=pl.filter(p=>ok[p.id]).map(p=>esc(p.name)),l=nm.length?ll('תפסו: ','Caught by: ')+nm.join(', '):ll('הפעם אף אחד לא תפס','Nobody caught it this time');
-  return `<b class="qbrv">${qIcon(t,64)} ${ll(`זה סוג ${TYPE_HE[t]}!`,`It's ${TYPE_HE[t]} type!`)}</b><p class="${l.length>70?'sm2':'sm'}">${l}</p>`}
+  return `<b class="qbrv">${qIcon(t,64)} ${ll(`זה סוג ${TYPE_HE[t]}!`,`It's ${t[0].toUpperCase()+t.slice(1)} type!`)}</b><p class="${l.length>70?'sm2':'sm'}">${l}</p>`}
 function qbSync(){const ids=qbOnTypes();if(!ids){if(S.qb?.k==='t')qbOff();return}
   const it=cur(),t=it.id.slice(2),Q=quizState(),G=S.guesses||{},n=buildOrders().length,b=Math.min(3,BUILD),rev=BUILD>=n,key='t:'+POS+':'+t;
   let B=S.qb;if(B&&(B.key!==key||!$('#qbt')||b<B.b||(B.rev&&!rev)))B=null;
@@ -10994,7 +10997,7 @@ function qbSync(){const ids=qbOnTypes();if(!ids){if(S.qb?.k==='t')qbOff();return
 const TL_MI={3:0,6:1,9:2,12:3,15:4,18:5,22:6,26:7,34:8,36:9,51:10,59:11,65:12,68:13,76:14,89:15,94:16,97:17,105:18,106:19,107:20,110:21,115:22,122:23,123:24,128:25,130:26,131:27,134:28,135:29,139:30,143:31,144:32,145:33,149:34,154:35,157:36,169:37,181:38,184:39,185:40,196:41,197:42,200:43,208:44,210:45,214:46,227:47,229:48,232:49,242:50,248:51,254:52,257:53,277:54,282:55,289:56,297:57,303:58,306:59,330:60,350:61,354:62,359:63,362:64,373:65,376:66,377:67,384:68,389:69,392:70,398:71,416:72,429:73,430:74,445:75,448:76,450:77,452:78,461:79,462:80,466:81,468:82,470:83,471:84,473:85,478:86,959:87,1000:88},TL_MN=89,TL_BIG=new Set([208,384]);
 // Pokémon on the type slides with no walking mini (generations 5-8) -> one of the same type (Eyal approved the list)
 const TL_SUB={609:{'t-fire':6,'t-ghost':94},658:9,523:466,894:145,615:362,635:384,571:430,700:959,858:210,701:297,663:277,823:22,637:123,526:185,778:200,887:1000};
-const TL_FX={se:['סופר אפקטיבי!',"It's super effective!"],weak:['סופר אפקטיבי!',"It's super effective!"],res:['לא כל כך אפקטיבי…',"It's not very effective…"],imm:['זה לא משפיע!',"It doesn't affect them!"]};
+const TL_FX={se:['זה סופר אפקטיבי!',"It's super effective!"],weak:['זה סופר אפקטיבי!',"It's super effective!"],res:['זה לא כל כך אפקטיבי…',"It's not very effective…"],imm:['זה לא משפיע!',"It had no effect!"]};
 const TL_ORD=['normal','fire','water','electric','grass','ice','fighting','poison','ground','flying','psychic','bug','rock','ghost','dragon','dark','steel','fairy'];
 const tlOn=it=>/^t-/.test(it?.id||'')&&it.kind==='slide'&&!ROOM.legacy&&isScreen()&&!!CAST&&!!TK[it.id]&&!!qbTypesIds(it.id.slice(2));
 // who stands on the other side for a cue
@@ -11047,8 +11050,8 @@ function tlEnter(it,atEnd){const t=it.id.slice(2),ids=qbTypesIds(t),T0=TK[it.id]
     ['#tllect','#tlbox'].forEach(s=>{const e=T.querySelector(s);e.classList.remove('tlhide');if(!inst)e.classList.add('rise')});tlMonsGo(T,inst)};
   if(atEnd){T.classList.add('nt','gone');lesson(true);setTimeout(()=>T.classList.remove('nt'),60);tlSettle(L.b);tlLine(L.b,false);return}
   // the first frame = the quiz's last one; then everything that belonged to the quiz leaves
-  toRow();const hero=T.querySelector('#tlfoe .qbk[data-i="2"]');hero.classList.add('hero');hero.style.transform=`translate(${QB_T.HX-QB_T.HW/2}px,${QB_T.top}px)`;
-  T.querySelectorAll('.qbcap[data-i="0"],.qbcap[data-i="1"]').forEach(e=>e.classList.add('on'));T.classList.add('nt');
+  toRow();  // the reveal already put the third card in the row with its friends
+  T.querySelectorAll('.qbcap').forEach(e=>e.classList.add('on'));T.classList.add('nt');
   setTimeout(()=>{if(S.tl!==L)return;T.classList.remove('nt');
     [...T.querySelectorAll('#tlpl .qbp')].forEach((e,i)=>{const nm=T.querySelectorAll('#tlpl .qbnm')[i];[e,nm].forEach(x=>x?.animate([{translate:'0 0'},{translate:'-1500px 0'}],{duration:650,delay:i*55,easing:'cubic-bezier(.5,0,.8,.4)',fill:'forwards'}))});
     T.querySelector('#qbmenu')?.animate([{translate:'0 0'},{translate:'0 180px'}],{duration:450,easing:'ease-in',fill:'forwards'});
@@ -11100,11 +11103,11 @@ function tlFoes(P){const L=S.tl,used=new Set(L.ids),out=[];
   const lay=$('#tlop');lay.insertAdjacentHTML('beforeend',out.map(o=>`<div class="tlo" data-j="${o.j}" data-x="${o.p.X}" style="left:${o.x}px;top:${o.y}px;width:${o.w}px"><div class="tlw">${pkFlip(o.id,{w:o.w,fl:true,attrs:'data-b="show"'})}</div></div>`).join(''));
   out.forEach((o,k)=>{o.el=lay.querySelector(`.tlo[data-j="${o.j}"]`);o.el.animate([{translate:'1000px 0',opacity:0},{translate:'0 0',opacity:1}],{duration:560,delay:k*70,easing:'cubic-bezier(.2,.8,.3,1.05)',fill:'backwards'})});
   sfx('sfx-flip',.4);return out}
-function tlSay(txt,p,cls){const fx=$('#tlfx');if(!fx)return;fx.insertAdjacentHTML('beforeend',`<b class="tlsay ${cls||''}" style="left:${p.x}px;top:${p.y}px">${txt}</b>`);const e=fx.lastElementChild;setTimeout(()=>e.remove(),cls?1400:2300)}
+function tlSay(txt,p,cls){const fx=$('#tlfx');if(!fx)return;fx.insertAdjacentHTML('beforeend',`<b class="tlsay ${cls||''}" style="left:${p.x}px;top:${p.y}px;${p.w?`--w:${Math.round(p.w)}px`:''}">${txt}</b>`);const e=fx.lastElementChild;setTimeout(()=>e.remove(),cls?1950:2300)}
 const tlOut=(e,down)=>{if(!e?.isConnected||e._out)return;e._out=1;e.animate([{translate:'0 0',opacity:1},{translate:down?'240px 420px':'900px 0',rotate:down?'18deg':'0deg',opacity:0}],{duration:520,easing:'ease-in',fill:'forwards'});setTimeout(()=>e.remove(),560)};
 // the line's clashes: each card is hit when its word is read
 function tlClash(pl,tok){const L=S.tl,ours=[...document.querySelectorAll('#tlfoe .qbk')];
-  if(L.down){ours.forEach(k=>k.querySelector('.pkf').dataset.b='show');L.down=false;sfx('sfx-flip',.4)}
+  if(L.down){tlDown(false);sfx('sfx-flip',.4)}
   const them=tlFoes(pl.P);if(!them.length){L.busy=false;return}
   const fly=520,lastWeak=them.reduce((a,o,j)=>o.p.cue==='weak'?j:a,-1);let end=0,wk=0,sk=0;
   them.forEach((o,j)=>{const c=o.p.cue,mine=c==='se',how=c==='res'?'bounce':c==='imm'?'thru':'',ok=ours[mine?(sk++)%3:(wk++)%3];
@@ -11112,18 +11115,19 @@ function tlClash(pl,tok){const L=S.tl,ours=[...document.querySelectorAll('#tlfoe
       const a=mine?ok:o.el,b=mine?o.el:ok,A=tlCen(a.querySelector('.tlw')),B=tlCen(b.querySelector('.tlw'));
       a.querySelector('.tlw').animate([{translate:'0 0'},{translate:`${(B.x-A.x)*.06}px ${(B.y-A.y)*.06-10}px`},{translate:'0 0'}],{duration:360});
       tlShot(mine?L.t:o.p.X,A,B,fly,how);
-      tlAt(fly*(how?1.09:1),tok,()=>{const w=b.querySelector('.tlw');const bh=b.querySelector(".tlw").getBoundingClientRect().height*1920/$("#tlt").getBoundingClientRect().width;tlSay(LL(TL_FX[c]),{x:B.x,y:B.y+bh/2+34+(j%2)*38},"sm");
+      tlAt(fly*(how?1.09:1),tok,()=>{const w=b.querySelector('.tlw');const bw=b.querySelector(".tlw").getBoundingClientRect().width*1920/$("#tlt").getBoundingClientRect().width;tlSay(LL(TL_FX[c]),{x:B.x,y:B.y,w:Math.max(bw+16,200)},'sm '+(c==='weak'?'se':c));
         if(how==='thru'){w.animate([{opacity:1},{opacity:.35},{opacity:1}],{duration:600});return}
         tlBoom(B,mine?L.t:o.p.X,how==='bounce'?'shield':'');tlShake(w,how==='bounce');sfx(how==='bounce'?'sfx-tink':'sfx-ball-poof',.45)})});
     if(mine){tlAt(o.p.at+fly+650,tok,()=>{delete o.el.querySelector('.pkf').dataset.b;sfx('sfx-flip',.35)});tlAt(o.p.at+fly+1350,tok,()=>tlOut(o.el,true))}
-    if(j===lastWeak)tlAt(o.p.at+fly+700,tok,()=>{ours.forEach(k=>delete k.querySelector('.pkf').dataset.b);L.down=true;sfx('sfx-flip',.5)});
+    if(j===lastWeak)tlAt(o.p.at+fly+700,tok,()=>{tlDown(true);sfx('sfx-flip',.5)});
     end=Math.max(end,o.p.at+fly+1400)});
   tlAt(end+300,tok,()=>them.forEach((o,k)=>setTimeout(()=>tlOut(o.el,false),k*60)));
   tlAt(end+900,tok,()=>{L.busy=false})}
 // the finished state of line b (a click mid-clash, back, or arriving at the end)
+const tlDown=v=>{document.querySelectorAll('#tlfoe .pkf').forEach(f=>{if(v)delete f.dataset.b;else f.dataset.b='show'});document.querySelectorAll('#tlfoe .tlme').forEach(e=>e.classList.toggle('off',v));S.tl.down=v};
 function tlSettle(b){const L=S.tl;L.tok++;L.busy=false;$('#tlop')&&($('#tlop').innerHTML='');$('#tlfx')&&($('#tlfx').innerHTML='');
   let down=false;for(let i=0;i<=b;i++){const cs=(TK[L.id].lines[i][0]||'').split('+').filter(c=>TL_FX[c]);if(cs.length)down=cs[cs.length-1]==='weak'}
-  L.down=down;document.querySelectorAll('#tlfoe .pkf').forEach(f=>{if(down)delete f.dataset.b;else f.dataset.b='show'})}
+  tlDown(down)}
 // the outro: the arena becomes the next type's first frame, then the deck moves on
 function tlOutro(){const L=S.tl,T=$('#tlt'),nx=SEQ[POS+1],nt=/^q-/.test(nx?.id||'')?nx.id.slice(2):null,ok=nt&&qbTypesIds(nt);L.out=1;tlSettle(TK[L.id].lines.length-1);
   if(!T){go(1);return}
@@ -12300,6 +12304,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 186b · 11/12 03:31';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 186c · 11/12 03:42';document.body.appendChild(t)}
 boot();
 </script>
