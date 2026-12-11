@@ -1156,8 +1156,7 @@ body:has(.rcbar) .col{padding-bottom:124px}
 .pketop{position:absolute;left:0;right:0;top:.55em;text-align:center;font:900 1.7em/1 'Rubik',Arial,sans-serif;letter-spacing:.14em;color:#fff;text-shadow:0 .08em 0 rgba(0,0,0,.35);z-index:2}
 .pkeic{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:15.5em;height:15.5em;border-radius:50%;background:#fff;box-shadow:0 0 0 .5em rgba(255,255,255,.4),0 .4em 1.2em rgba(0,0,0,.35);display:grid;place-items:center;z-index:2}
 .pkeic .qic{box-shadow:none!important}
-.en .pkenm{font-size:2.75em!important}
-.pkenm{position:absolute;left:8%;right:8%;bottom:1em;padding:.3em 0;border-radius:.6em;background:#FFFDF2;text-align:center;font:800 3.4em/1.1 'Secular One','Rubik',Arial,sans-serif;color:color-mix(in srgb,var(--tc) 70%,#1B1F33);box-shadow:0 .1em .4em rgba(0,0,0,.3);z-index:2;white-space:nowrap}
+.pkenm{position:absolute;left:8%;right:8%;bottom:1em;padding:.3em 0;border-radius:.6em;background:#FFFDF2;text-align:center;font:800 2.75em/1.1 'Secular One','Rubik',Arial,sans-serif;color:color-mix(in srgb,var(--tc) 70%,#1B1F33);box-shadow:0 .1em .4em rgba(0,0,0,.3);z-index:2;white-space:nowrap}
 .pkin{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.3,.75,.3,1)}
 .pkfr,.pkbk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .pkbk{transform:rotateY(180deg)}.pkbk img{display:block;width:100%;height:100%;filter:drop-shadow(0 .5em 1.2em rgba(0,0,0,.45))}
@@ -3194,7 +3193,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796952562';
+const BUILDV='1796952676';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -10481,8 +10480,8 @@ function pkCard(id,home){const c=CARDS.chars[id],w0=home?null:castWOf(id),w=w0&&
    <div class="pkatk"><div class="pkcost">${pkIcon(w,'pknrg').repeat(c.cost[0])}${'<i class="pknrg pkcl"></i>'.repeat(c.cost[1])}</div><div class="pkan" style="font-size:${fs}em">${esc(an)}</div><div class="pkdmg">${c.dmg}</div></div>
    <div class="pkrule"></div><div class="pkret"><span>RETREAT</span>${c.ret?'<i class="pknrg pkcl"></i>'.repeat(c.ret):'<span class="pknone">—</span>'}</div></div></div>`}
 // round 186 (draft): the type lesson's other side = 18 type energy cards instead of other characters
-function pkEnergy(t,w){const nm=EN?t[0].toUpperCase()+t.slice(1)+' Energy':'אנרגיית '+TYPE_HE[t];
-  return `<div class="pke" style="--tc:${TYPE_COL[t]}"><div class="pkei"><b class="pketop">${EN?'BASIC ENERGY':'אנרגיה בסיסית'}</b><span class="pkeic">${qIcon(t,Math.round(w*.4))}</span><b class="pkenm">${nm}</b></div></div>`}
+function pkEnergy(t,w){const nm=t[0].toUpperCase()+t.slice(1)+' Energy';  // English in every evening, like all the cards
+  return `<div class="pke" style="--tc:${TYPE_COL[t]}"><div class="pkei"><b class="pketop">BASIC ENERGY</b><span class="pkeic">${qIcon(t,Math.round(w*.4))}</span><b class="pkenm">${nm}</b></div></div>`}
 function pkFlip(id,o){o=o||{};const w=o.w||300,h=Math.round(w*1.1963),cls=o.fl?' fl':o.d!=null?' ft':'';
   return `<div class="pkf${cls}" ${o.attrs||''} style="width:${w}px;height:${h}px;font-size:${(w/34).toFixed(3)}px;${o.d!=null?`--d:${Math.round(o.d)}ms;`:''}${o.st||''}"><div class="pkin"><div class="pkfr">${id==='_subj'?pkSubjCard():id.startsWith('e:')?pkEnergy(id.slice(2),w):pkCard(id,o.home)}</div><div class="pkbk"><img src="img/card-back.webp" alt=""></div></div>${o.tc?`<i class="pkglow" ${o.glow||''} style="--tc:${o.tc}"></i>`:''}${o.extra||''}</div>`}
 // q-<type>: swap the three characters (photo, name, the line of the row they were cast through) for the room's
@@ -12301,6 +12300,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 186 · 11/12 03:29';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 186b · 11/12 03:31';document.body.appendChild(t)}
 boot();
 </script>
