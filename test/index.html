@@ -1391,6 +1391,9 @@ input,textarea,select{font-size:max(16px,1em)}.gb,.gb *{touch-action:none}
 .pkpic.sjpic .sjav{position:absolute;left:2%;bottom:0;height:92%;width:auto;max-width:60%;object-fit:contain;object-position:left bottom;filter:drop-shadow(0 .3em .4em rgba(0,0,0,.35))}
 .pkpic.sjpic .sjmon{position:absolute;right:0;bottom:4%;width:50%;height:auto;image-rendering:pixelated;filter:drop-shadow(0 .3em .4em rgba(0,0,0,.35))}
 #albfab{direction:ltr;position:fixed;top:8px;inset-inline-end:8px;z-index:880;display:flex;align-items:center;gap:5px;padding:4px 9px 4px 6px;border-radius:12px;font-size:15px!important;border:2px solid var(--gold);background:rgba(22,26,46,.94);color:var(--cream);font:700 18px var(--body);box-shadow:0 4px 14px rgba(0,0,0,.45)}
+#albfab{padding:3px 4px!important;gap:2px!important}#albfab>button{display:flex;align-items:center;gap:4px;background:none;border:0;color:inherit;font:inherit;padding:2px 6px;border-radius:8px;cursor:pointer;position:relative}#albfab>button+button{border-inline-start:1px solid rgba(255,255,255,.18);border-radius:0}#albfab>button.pend{visibility:hidden}#albfab>button.bump{animation:albbump .5s cubic-bezier(.3,1.6,.5,1)}#albfab>button[data-f=dex] img,#albfab>button[data-f=case] img{height:26px;image-rendering:pixelated}#albfab>button .mfd{position:absolute;top:1px;inset-inline-end:2px}
+.dexey{display:flex;align-items:center;gap:6px}.dexey img{height:24px;image-rendering:pixelated}.casebox{display:flex;flex-direction:column;align-items:center;gap:10px;background:rgba(255,255,255,.06);border-radius:14px;padding:14px}.caseic{height:72px;image-rendering:pixelated}.caseb{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}.caseb img{width:34px;height:34px}.caselg{display:flex;gap:12px;justify-content:center;font-size:13px}.caselg span{display:flex;align-items:center;gap:3px}.caselg img{width:18px;height:18px}
+.labgift{object-fit:contain;position:fixed;z-index:2300;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 0 14px rgba(255,240,170,.9));animation:labgin .5s cubic-bezier(.3,1.6,.5,1)}@keyframes labgin{from{transform:scale(.2);opacity:0}}.labgift.fly{transition:transform .75s cubic-bezier(.5,0,.6,1),opacity .2s .6s;filter:none;animation:none}
 #albfab img{height:22px;width:auto;display:block}#albfab i{font-style:normal;color:#9ff;font-size:13px}#albfab u{text-decoration:none;font-size:15px;line-height:1;opacity:.85}#albfab .mfd{width:8px;height:8px;border-radius:50%;background:#F2C94C;margin-inline-start:-2px}
 #meov.teamov .card{gap:8px;max-height:calc(100vh - 80px);overflow:auto}.tmr{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.07);border-radius:12px;padding:4px 12px 4px 6px}.tmr.lead{background:rgba(242,201,76,.16);box-shadow:inset 0 0 0 2px rgba(242,201,76,.55)}
 .tmr>div{flex:1;display:flex;flex-direction:column;text-align:start}button.tmr{border:0;color:inherit;font:inherit;width:100%;cursor:pointer}.tmr u{text-decoration:none;font-size:24px;opacity:.5}.tmhint{font-size:13px;opacity:.7;margin:-4px 0 2px}
@@ -3246,7 +3249,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796966966';
+const BUILDV='1796968331';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -4562,7 +4565,7 @@ function phoneView(){
   if(!me||!S.me)return pickView();
   if(S.joinedLoaded&&S.joinedDev?.[me.id]&&S.joinedDev[me.id]!==DEV&&!['bot','free'].includes(S.joinedDev[me.id])&&S.sameOk!==me.id)return `<p class="eyebrow">PSP · WHO'S THAT TRAINER?</p><h1>${ll(`${esc(me.name)} כבר ${genderOf(me)==='f'?'נכנסה':'נכנס'} מטלפון אחר`,`${esc(me.name)} already joined from another phone`)}</h1><p class="muted">${ll(`זה באמת ${esc(me.name)}, או שבחרת בטעות?`,`Is this really ${esc(me.name)}, or did you pick by mistake?`)}</p>
     <button class="btn" data-act="sameok">${ll(`כן, זה אני`,`Yes, it's me`)}</button><button class="btn ghost" data-act="switch">${ll(`לא, לבחור שם אחר`,`No, pick another name`)}</button>`;
-  if(!S.joinSent&&S.db&&(S.joinedLoaded||!twOn())){S.joinSent=true;S.db.doc('joined/'+me.id).set({at:new Date().toISOString(),...(S.joinedDev?.[me.id]&&!['bot','free'].includes(S.joinedDev[me.id])?{}:{dev:DEV}),...(['bot','free'].includes(S.joinedDev?.[me.id])&&S.joinedG?.[me.id]&&me.role!=='self'?(S.hiPend=me.id,{hi:0}):{}),...(labWant(me)&&S.joinedLab?.[me.id]==null&&!labHas(me.id,1)?{lab:1}:{})},{merge:true}).catch(()=>{S.joinSent=false})}
+  if(!S.joinSent&&S.db&&(S.joinedLoaded||!twOn())){S.joinSent=true;S.db.doc('joined/'+me.id).set({at:new Date().toISOString(),...(S.joinedDev?.[me.id]&&!['bot','free'].includes(S.joinedDev[me.id])?{}:{dev:DEV}),...(['bot','free'].includes(S.joinedDev?.[me.id])&&S.joinedG?.[me.id]&&me.role!=='self'?(S.hiPend=me.id,{hi:0}):{}),...(labWant(me)&&S.joinedLab?.[me.id]==null&&(!S.joinedG?.[me.id]||['bot','free'].includes(S.joinedDev?.[me.id]))&&!labHas(me.id,1)?{lab:1}:{})},{merge:true}).catch(()=>{S.joinSent=false})}
   if(!S.setupLoaded)return `<p class="eyebrow">PSP · CONNECTING</p>${ll(`<h1>רגע…</h1>`,`<h1>One moment…</h1>`)}`;
   if(roomClosed()){const a=answersOf(me.id);return a&&Object.keys(a).length?cardView(me):`<p class="eyebrow">PSP · RESULTS</p><h1>${ll(`אין כאן תשובות של ${esc(me.name)}`,`No answers here from ${esc(me.name)}`)}</h1><p class="muted">${ll(`החדר כבר נסגר.`,`The room is already closed.`)}</p>${switchLink(me)}${deepBtn()}`}
   if(me.role==='self'&&(S.intro?.live||(!S.setup&&S.view!=='setup')))return introView();
@@ -5142,10 +5145,25 @@ function labLines(which){const L=S.lab,nm=L.name||'',mn=L.got!=null?wmName(L.got
     [`${labG('תסתובב','תסתובבי')} ביניהם. כש${labG('תמצא','תמצאי')} את זה שהלב שלך בוחר, ${labG('תעמוד מולו ותלחץ','תעמדי מולו ותלחצי')} A.`,'Walk among them. When you find the one your heart picks, face it and press A.','free']];
   if(which==='got')return [[`${mn}! בחירה מצוינת.`,`${mn}! An excellent choice.`],[`מעכשיו ${mn} ילך אחריך לכל מקום.`,`From now on, ${mn} will follow you everywhere.`],
     [`ובכל עיר חדשה הערב ${labG('תוכל','תוכלי')} לתפוס ככה עוד פוקימון שיצטרף אלינו למסע.`,'And in every new town tonight, you can catch another Pokémon this way to join our journey.'],
+    // round 189: Oak's three gifts, each line flies its item into the corner (labGift)
+    [`רגע, עוד משהו! ${labG('קח','קחי')} את זה.`,'Wait, one more thing! Take this.'],
+    [`${nm} ${labG('קיבל','קיבלה')} פוקדקס!`,`${nm} received a POKéDEX!`,'gift:dex'],
+    [`בפוקדקס ${labG('תמצא','תמצאי')} את הקבוצה שלך, ו${mn} כבר שם. ואם משהו לא עובד, או שזה בכלל לא ${labG('אתה','את')}, גם זה שם.`,`In the Pokédex you'll find your team, and ${mn} is already there. And if something isn't working, or it isn't you at all, that's in there too.`],
+    ...(albMine()?[[`${nm} ${labG('קיבל','קיבלה')} אלבום קלפים!`,`${nm} received a CARD ALBUM!`,'gift:alb'],
+    ['קלפים אוספים לאורך הערב. אסביר בהמשך.','You collect cards through the evening. I\'ll explain later.']]:[]),
+    [`${nm} ${labG('קיבל','קיבלה')} קייס לפוקבולים!`,`${nm} received a POKé BALL CASE!`,'gift:case'],
+    [`כל כדור ש${labG('תרוויח','תרוויחי')} הערב נכנס לכאן. גם על זה, בהמשך.`,'Every ball you win tonight goes in here. More on that later, too.'],
     [`קדימה ${nm}, החברים שלך מחכים בחוץ!`,`Come on, ${nm}, your friends are waiting outside!`,'oakout']];
   return []}
 function labSay(lines){const L=S.lab;L.q=lines.slice();L.ph='talk';labNext()}
-function labNext(){const L=S.lab,x=L.q.shift();if(!x){return}L.cur=x;labType(ll(x[0],x[1]))}
+function labNext(){const L=S.lab,x=L.q.shift();if(!x){return}L.cur=x;labType(ll(x[0],x[1]));if(String(x[2]||'').startsWith('gift:'))labGift(x[2].slice(5))}
+// round 189: the item pops up big over the lab with the game's 'Obtained an item!' jingle, then flies into its place in the corner
+function labGift(k){const L=S.lab;L.gift=L.gift||{};sfx('sfx-item',.8);const r=(document.querySelector('.labscr')||document.querySelector('#labw'))?.getBoundingClientRect();
+  const el=document.createElement('img');el.className='labgift';el.src={dex:'img/it-dex.png',alb:'img/card-back.webp',case:'img/it-case.png'}[k];
+  el.style.transform=`translate(${r?r.left+r.width/2:innerWidth/2}px,${r?r.top+r.height*.45:innerHeight/3}px)`;document.body.appendChild(el);L.gift[k]=1;S.itPend=k;meFab();
+  setTimeout(()=>{const t=document.querySelector(`#albfab [data-f="${k}"]`)?.getBoundingClientRect();el.classList.add('fly');
+    if(t)el.style.transform=`translate(${t.left+t.width/2}px,${t.top+t.height/2}px) scale(.28)`;else el.style.opacity=0;
+    setTimeout(()=>{el.remove();if(S.itPend===k)S.itPend='';meFab();itBump(k);sfx('sfx-tink',.5)},800)},1800)}
 function labType(t,hint){const L=S.lab;L.txt=t;L.shown=hint?t.length:0;L.tt=performance.now();L.hint=!!hint;if(!hint)sfx('sfx-a',.5)}
 function labHint(){const L=S.lab;if(L.ph==='free'){const a=L.aim;labType(a?`${wmName(a.i)} · ${ll('לחיצה על A','press A')}`:ll(`${labG('תתקרב','תתקרבי')} לפוקימון, ${labG('תסתכל','תסתכלי')} עליו ו${labG('תלחץ','תלחצי')} A`,'Get close to a Pokémon, face it and press A'),1)}
   else if(L.ph==='go')labType(ll(`${labG('צא','צאי')} מהדלת למטה ↓`,'Out the door, down below ↓'),1)}
@@ -10895,7 +10913,7 @@ function packOpen(){const L=packMine();if(!L.length||document.getElementById('pa
 // the three fly into the album button
 function packClose(ov){const f=document.getElementById('albfab'),b=f?.getBoundingClientRect();ov.classList.add('out');
   ov.querySelectorAll('.pakri').forEach((c,j)=>{if(!b)return;const a=c.getBoundingClientRect();c.style.transition=`transform .55s cubic-bezier(.5,0,.75,0) ${j*90}ms,opacity .55s ${j*90}ms`;c.style.transform=`translate(${b.left+b.width/2-(a.left+a.width/2)}px,${b.top+b.height/2-(a.top+a.height/2)}px) scale(.1)`;c.style.opacity='.2'});
-  setTimeout(()=>{ov.remove();S.pko=null;const f2=document.getElementById('albfab');if(f2){f2.classList.remove('bump');void f2.offsetWidth;f2.classList.add('bump')}try{sfx('sfx-tink',.6)}catch(e){}packFab();albRun()},800)}
+  setTimeout(()=>{ov.remove();S.pko=null;itBump('alb');try{sfx('sfx-tink',.6)}catch(e){}packFab();albRun()},800)}
 // cards that came out of a pack aren't "new" again for the album's fly-in (albTick)
 function albSeenAdd(ids){const k='psp-alb-'+ROOM.code+'-'+(S.state?.eve||'')+'-'+S.me,raw=RAWSTORE.get(k);if(raw==null)return;let s;try{s=new Set(JSON.parse(raw))}catch(e){s=new Set()}ids.forEach(i=>s.add(i));RAWSTORE.set(k,JSON.stringify([...s]))}
 // rehearsal bots open their packs by themselves (the screen does it), 3 s after the catch
@@ -10910,12 +10928,24 @@ function albMine(){const M=albModel();if(!M||!S.me)return null;const have=albHas
 function albWho(){const me=person(S.me);return !isScreen()&&!S.remoteMode&&!!me&&!isPresenter(me)&&!me.remote}
 function albFab(A){S.albA=A||null;meFab()}
 // round 114d: the album count and "my script" were two floating buttons that covered headings; now one small corner button opens a menu
+// round 189 (Eyal): Oak hands out three items in the lab, and the corner shows them side by side: the POKéDEX (the menu: my team, my
+// script, not me?), the CARD ALBUM (the count) and the BALL CASE (the league balls you won, no numbers). In the lab each appears only when given.
+const itHas=k=>!S.lab?.live||!!S.lab.gift?.[k];
 function meFab(){let b=document.getElementById('albfab');const me=S.me&&person(S.me),A=S.albA;
-  if(!me||S.remoteMode||isPresenter(me)||S.intro?.live||!S.setupLoaded||isScreen()){b?.remove();document.getElementById('meov')?.remove();return}
-  if(!b){b=document.createElement('button');b.id='albfab';b.onclick=meMenu;b.setAttribute('aria-label',ll('תפריט','Menu'));document.body.appendChild(b)}
-  const h=(A?`<img src="img/card-back.webp" alt=""><b>${A.n}</b>${A.holos?`<i>✦${A.holos}</i>`:''}`:'')+`<u>☰</u>${S.rdN?'<span class="mfd"></span>':''}`;if(b.innerHTML!==h)b.innerHTML=h}
+  if(!me||S.remoteMode||isPresenter(me)||S.intro?.live||!S.setupLoaded||isScreen()||!['dex','alb','case'].some(itHas)){b?.remove();if(!me||S.intro?.live||isScreen())document.getElementById('meov')?.remove();return}
+  if(!b){b=document.createElement('div');b.id='albfab';b.onclick=e=>{const k=e.target.closest('[data-f]')?.dataset.f;if(k==='dex')meMenu();else if(k==='alb')albOpen();else if(k==='case')caseOpen()};document.body.appendChild(b)}
+  const pend=S.itPend||'',f=(k,inner,lab)=>itHas(k)?`<button data-f="${k}" class="${pend===k?'pend':''}" aria-label="${lab}">${inner}</button>`:'';
+  const h=f('dex',`<img src="img/it-dex.png" alt="">${S.rdN?'<span class="mfd"></span>':''}`,ll('פוקדקס','Pokédex'))+(A?f('alb',`<img src="img/card-back.webp" alt=""><b>${A.n}</b>${A.holos?`<i>✦${A.holos}</i>`:''}`,ll('אלבום הקלפים','Card album')):'')+f('case',`<img src="img/it-case.png" alt="">`,ll('קייס הפוקבולים','Poké Ball case'));
+  if(b.innerHTML!==h)b.innerHTML=h}
+// the ball case: every league ball you won, best first, no points
+function caseOpen(){const me=S.me&&person(S.me);if(!me)return;document.getElementById('meov')?.remove();const ov=document.createElement('div');ov.id='meov';ov.className='caseov';ov.dir=EN?'ltr':'rtl';
+  const B=leagueBalls(me.id).slice().sort((a,b)=>a-b);
+  ov.innerHTML=`<div class="card"><p class="eyebrow">${ll('קייס הפוקבולים','POKé BALL CASE')}</p><div class="casebox"><img class="caseic" src="img/it-case.png" alt="">${B.length?`<div class="caseb">${B.map(n=>`<img src="img/${QBALL[n][0]}.webp" alt="${QBALL[n][1]}">`).join('')}</div>`:`<p class="muted">${ll('עוד אין כאן כדורים. מרוויחים אותם במשחקים לאורך הערב.','No balls here yet. You win them in the games through the evening.')}</p>`}</div>
+    <p class="muted caselg">${[1,2,3].map(n=>`<span><img src="img/${QBALL[n][0]}.webp" alt="">${QBALL[n][1]}</span>`).join('')}</p><p class="muted" style="font-size:13px">${ll('סופרים רק בסוף הערב.','We count only at the end of the evening.')}</p><button class="btn ghost" data-me="x">${ll('סגירה','Close')}</button></div>`;
+  ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-me]'))ov.remove()};document.body.appendChild(ov)}
+function itBump(k){const el=document.querySelector(`#albfab [data-f="${k}"]`);if(!el)return;el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}
 function meMenu(){const me=S.me&&person(S.me);if(!me)return;document.getElementById('meov')?.remove();const A=S.albA,ov=document.createElement('div');ov.id='meov';ov.dir=EN?'ltr':'rtl';
-  ov.innerHTML=`<div class="card"><h2>${esc(me.name)}</h2>${A?`<button class="btn" data-me="alb">🃏 ${ll('אלבום הקלפים','Card album')} · ${A.n}${A.holos?' ✦'+A.holos:''}</button>`:''}${S.rdN?`<button class="btn" data-me="rd">🎭 ${ll('התסריט שלי','My script')} · ${S.rdN} ${ll('משפטים','lines')}</button>`:''}${partyAll(me.id).length?`<button class="btn" data-me="tm">🎒 ${ll('הקבוצה שלי','My team')} · ${partyAll(me.id).length}</button>`:''}
+  ov.innerHTML=`<div class="card"><p class="eyebrow dexey"><img src="img/it-dex.png" alt="">${ll('פוקדקס','POKéDEX')}</p><h2>${esc(me.name)}</h2>${S.rdN?`<button class="btn" data-me="rd">🎭 ${ll('התסריט שלי','My script')} · ${S.rdN} ${ll('משפטים','lines')}</button>`:''}${partyAll(me.id).length?`<button class="btn" data-me="tm">🎒 ${ll('הקבוצה שלי','My team')} · ${partyAll(me.id).length}</button>`:''}
     <button class="btn ghost" data-me="sw">🔄 ${ll(`לא ${esc(me.name)}? החלפת שם`,`Not ${esc(me.name)}? Switch name`)}</button><button class="btn ghost" data-me="x">${ll('סגירה','Close')}</button></div>`;
   ov.onclick=e=>{const k=e.target.closest('[data-me]')?.dataset.me;if(!k&&e.target!==ov)return;ov.remove();if(k==='alb')albOpen();else if(k==='rd')rdOpen();else if(k==='tm')teamOpen();else if(k==='sw')selMenu()};document.body.appendChild(ov)}
 // round 153: the phone's party screen (like START → POKéMON): who you caught and where, the lead first; past six they wait in Bill's PC
@@ -10958,7 +10988,7 @@ function albFly(id,o,cb){o=o||{};const w=Math.min(innerWidth-80,o.big?300:250),o
   try{sfx('sfx-flip',.8);navigator.vibrate?.(25)}catch(e){}
   let gone=false;const fly=()=>{if(gone)return;gone=true;const f=document.getElementById('albfab'),c=ov.querySelector('.albfw');
     if(f&&c){const a=c.getBoundingClientRect(),b=f.getBoundingClientRect();c.style.transform=`translate(${b.left+b.width/2-(a.left+a.width/2)}px,${b.top+b.height/2-(a.top+a.height/2)}px) scale(${Math.max(.08,b.height/a.height)})`;c.style.opacity='.2'}
-    ov.classList.add('out');setTimeout(()=>{ov.remove();const f2=document.getElementById('albfab');if(f2){f2.classList.remove('bump');void f2.offsetWidth;f2.classList.add('bump')}try{sfx('sfx-tink',.6)}catch(e){}cb&&cb()},o.fast?420:620)};
+    ov.classList.add('out');setTimeout(()=>{ov.remove();itBump('alb');try{sfx('sfx-tink',.6)}catch(e){}cb&&cb()},o.fast?420:620)};
   ov.onclick=fly;setTimeout(fly,o.hold||(o.fast?1100:2000))}
 // world completion: the world's own little show (2.9 s), then its holo card
 const ALB_TH={classic:'castle',modern:'balloons',hp:'letters',lotr:'ring',got:'winter',sw:'hyper',friends:'friends',cinema:'leader',tv:'crt',hero:'pow',sitcom:'bubbles',hist:'paper',music:'record',sport:'medal',villain:'mirror',
@@ -11547,9 +11577,9 @@ function lgPhoneDiff(prev,now){if(!S.lgInit){S.lgInit=1;return}const id=S.me,me=
   ['mem','bt','types','pq-stats','pq-evo','rk'].forEach(g=>{const d=(+now?.[g]?.[id]||0)-(+prev?.[g]?.[id]||0);if(d>0){add[g]={[id]:d};any=1}});if(!any)return;
   const won=leagueBalls(id,add),P=S.lgPop&&!S.lgPop.t0?S.lgPop:null;S.lgPop={won:[...(P?.won||[]),...won],pile:leagueBalls(id,now),t0:0};lgPhonePaint()}
 function lgPhonePaint(){const P=S.lgPop,scr=document.querySelector('.gbscr');document.querySelector('.gblg')?.remove();if(!P||!scr)return;
-  if(!P.t0){P.t0=Date.now();clearTimeout(S.lgpT1);clearTimeout(S.lgpT2);S.lgpT1=setTimeout(()=>{sfx('sfx-tink');lgPhonePaint()},2600);S.lgpT2=setTimeout(()=>{S.lgPop=null;lgPhonePaint()},6800);try{navigator.vibrate?.(30)}catch(e){}}
+  if(!P.t0){P.t0=Date.now();clearTimeout(S.lgpT1);clearTimeout(S.lgpT2);S.lgpT1=setTimeout(()=>{sfx('sfx-tink');lgPhonePaint();itBump('case')},2600);S.lgpT2=setTimeout(()=>{S.lgPop=null;lgPhonePaint()},6800);try{navigator.vibrate?.(30)}catch(e){}}
   const el=Date.now()-P.t0;if(el>6800){S.lgPop=null;return}const pile=el>=2600,b=pile?P.pile:P.won;
-  scr.insertAdjacentHTML('beforeend',`<div class="gblg${el>400?' still':''}"><button class="popx" onclick="S.lgPop=null;this.parentElement.remove()" aria-label="${ll('סגירה','Close')}">✕</button><p class="lgh">🏆 ${ll('ליגת הערב','THE EVENING LEAGUE')}</p><p class="gblgs">${pile?ll('נשפך לערימה שלך','Into your pile'):ll('מה זכית עכשיו','What you just won')}</p><div class="gblgb">${b.map(i=>`<img src="img/${QBALL[i][0]}.webp" alt="">`).join('')}</div></div>`)}
+  scr.insertAdjacentHTML('beforeend',`<div class="gblg${el>400?' still':''}"><button class="popx" onclick="S.lgPop=null;this.parentElement.remove()" aria-label="${ll('סגירה','Close')}">✕</button><p class="lgh">🏆 ${ll('ליגת הערב','THE EVENING LEAGUE')}</p><p class="gblgs">${pile?ll('נכנס לקייס שלך','Into your case'):ll('מה זכית עכשיו','What you just won')}</p><div class="gblgb">${b.map(i=>`<img src="img/${QBALL[i][0]}.webp" alt="">`).join('')}</div></div>`)}
 function leagueFlash(){if(!isScreen())return;setTimeout(()=>{if(!leagueAny())return;$('#lgflash')?.remove();document.body.insertAdjacentHTML('beforeend',`<div id="lgflash" class="lgflash"><button class="popx" onclick="popClose()" aria-label="${ll('סגירה','Close')}">✕</button>${leagueBox(true)}</div>`);setTimeout(()=>$('#lgflash')?.classList.add('out'),6500);setTimeout(()=>$('#lgflash')?.remove(),7300)},2500)}
 function leagueSet(game,scores){if(!S.db||!scores)return;const prev=S.league||{};S.league={...prev,[game]:scores};S.db.doc('stage/league').set({[game]:scores},{merge:true}).catch(()=>{})}
 function leagueTable(){const L=S.league||{},T={};gamePlayers().forEach(p=>T[p.id]={p,pts:0,by:{}});
@@ -12640,6 +12670,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 11/12 07:29';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 11/12 07:52';document.body.appendChild(t)}
 boot();
 </script>
