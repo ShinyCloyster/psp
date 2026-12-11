@@ -1149,6 +1149,15 @@ body:has(.rcbar) .col{padding-bottom:124px}
 .pqmid{width:66px;height:66px;flex:none;display:grid;place-items:center;font:400 60px var(--display);color:#F2C94C;image-rendering:pixelated;object-fit:contain;animation:pqar .5s ease-out}.pqmid.q{animation:none;opacity:.85}
 /* round 76: Pokémon-style character cards (cards.json, pkCard/pkFlip). Sized by the font: font-size = card width / 34, everything in em */
 .pkf{position:relative;flex:none;perspective:1800px;isolation:isolate}
+.pke{width:100%;height:100%;box-sizing:border-box;border-radius:1.4em;padding:.75em;background:linear-gradient(145deg,#ffe57a,#f3cf3b 40%,#c99a12);box-shadow:0 .5em 1.2em rgba(0,0,0,.45);direction:ltr}
+.pkei{position:relative;width:100%;height:100%;border-radius:.8em;overflow:hidden;background:radial-gradient(circle at 50% 44%,color-mix(in srgb,var(--tc) 35%,#fff) 0,var(--tc) 46%,color-mix(in srgb,var(--tc) 62%,#000) 100%);box-shadow:inset 0 0 0 .22em rgba(255,255,255,.55)}
+.pkei:before{content:'';position:absolute;inset:-30%;background:repeating-conic-gradient(from 0deg at 50% 44%,rgba(255,255,255,.16) 0 6deg,transparent 6deg 18deg)}
+.pkei:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 45%,transparent 60%)}
+.pketop{position:absolute;left:0;right:0;top:.55em;text-align:center;font:900 1.7em/1 'Rubik',Arial,sans-serif;letter-spacing:.14em;color:#fff;text-shadow:0 .08em 0 rgba(0,0,0,.35);z-index:2}
+.pkeic{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:15.5em;height:15.5em;border-radius:50%;background:#fff;box-shadow:0 0 0 .5em rgba(255,255,255,.4),0 .4em 1.2em rgba(0,0,0,.35);display:grid;place-items:center;z-index:2}
+.pkeic .qic{box-shadow:none!important}
+.en .pkenm{font-size:2.75em!important}
+.pkenm{position:absolute;left:8%;right:8%;bottom:1em;padding:.3em 0;border-radius:.6em;background:#FFFDF2;text-align:center;font:800 3.4em/1.1 'Secular One','Rubik',Arial,sans-serif;color:color-mix(in srgb,var(--tc) 70%,#1B1F33);box-shadow:0 .1em .4em rgba(0,0,0,.3);z-index:2;white-space:nowrap}
 .pkin{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.3,.75,.3,1)}
 .pkfr,.pkbk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .pkbk{transform:rotateY(180deg)}.pkbk img{display:block;width:100%;height:100%;filter:drop-shadow(0 .5em 1.2em rgba(0,0,0,.45))}
@@ -3185,7 +3194,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796950245';
+const BUILDV='1796952562';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -10471,8 +10480,11 @@ function pkCard(id,home){const c=CARDS.chars[id],w0=home?null:castWOf(id),w=w0&&
    ${c.ph?`<div class="pkpic ph">${pkIconArt(w)}<b>?</b></div>`:`<div class="pkpic"><img src="img/card/${id}.webp" alt="${esc(c.en)}"></div>`}<div class="pkstrip">${esc(p.en)} Character</div>
    <div class="pkatk"><div class="pkcost">${pkIcon(w,'pknrg').repeat(c.cost[0])}${'<i class="pknrg pkcl"></i>'.repeat(c.cost[1])}</div><div class="pkan" style="font-size:${fs}em">${esc(an)}</div><div class="pkdmg">${c.dmg}</div></div>
    <div class="pkrule"></div><div class="pkret"><span>RETREAT</span>${c.ret?'<i class="pknrg pkcl"></i>'.repeat(c.ret):'<span class="pknone">—</span>'}</div></div></div>`}
+// round 186 (draft): the type lesson's other side = 18 type energy cards instead of other characters
+function pkEnergy(t,w){const nm=EN?t[0].toUpperCase()+t.slice(1)+' Energy':'אנרגיית '+TYPE_HE[t];
+  return `<div class="pke" style="--tc:${TYPE_COL[t]}"><div class="pkei"><b class="pketop">${EN?'BASIC ENERGY':'אנרגיה בסיסית'}</b><span class="pkeic">${qIcon(t,Math.round(w*.4))}</span><b class="pkenm">${nm}</b></div></div>`}
 function pkFlip(id,o){o=o||{};const w=o.w||300,h=Math.round(w*1.1963),cls=o.fl?' fl':o.d!=null?' ft':'';
-  return `<div class="pkf${cls}" ${o.attrs||''} style="width:${w}px;height:${h}px;font-size:${(w/34).toFixed(3)}px;${o.d!=null?`--d:${Math.round(o.d)}ms;`:''}${o.st||''}"><div class="pkin"><div class="pkfr">${id==='_subj'?pkSubjCard():pkCard(id,o.home)}</div><div class="pkbk"><img src="img/card-back.webp" alt=""></div></div>${o.tc?`<i class="pkglow" ${o.glow||''} style="--tc:${o.tc}"></i>`:''}${o.extra||''}</div>`}
+  return `<div class="pkf${cls}" ${o.attrs||''} style="width:${w}px;height:${h}px;font-size:${(w/34).toFixed(3)}px;${o.d!=null?`--d:${Math.round(o.d)}ms;`:''}${o.st||''}"><div class="pkin"><div class="pkfr">${id==='_subj'?pkSubjCard():id.startsWith('e:')?pkEnergy(id.slice(2),w):pkCard(id,o.home)}</div><div class="pkbk"><img src="img/card-back.webp" alt=""></div></div>${o.tc?`<i class="pkglow" ${o.glow||''} style="--tc:${o.tc}"></i>`:''}${o.extra||''}</div>`}
 // q-<type>: swap the three characters (photo, name, the line of the row they were cast through) for the room's
 function castQ(h,t){const ids=castSeats()?.[t]?.slice().sort(castCmp(t));if(!ids||ids.filter(Boolean).length<3||!CAST_FR[t])return h;let i=0;
   return h.replace(/<div data-build-in="rise (\d)"([^>]*)>\s*<img src="img\/n-[a-z]+-[a-z]+\.webp"[^>]*>\s*<p([^>]*)>[^<]*<\/p>\s*<p([^>]*)>[^<]*<\/p>\s*<\/div>\s*<img data-build-in="fade 5" src="img\/c-[a-z]+-[a-z]+\.webp"[^>]*style="([^"]*)">/g,(m,k,a,p1,p2,st)=>{
@@ -11082,11 +11094,11 @@ function tlBoom(p,type,kind){const fx=$('#tlfx');if(!fx)return;fx.insertAdjacent
 const tlShake=(e,soft)=>e?.animate(soft?[{filter:'brightness(1)'},{filter:'brightness(1.6) drop-shadow(0 0 16px #8FD3FF)'},{filter:'brightness(1)'}]:[{translate:'0 0',filter:'brightness(1)'},{translate:'-14px 0',filter:'brightness(2.4)'},{translate:'12px 0'},{translate:'-6px 0'},{translate:'0 0',filter:'brightness(1)'}],{duration:soft?520:420});
 // the other side's cards for a line, all at once, in the order they are named
 function tlFoes(P){const L=S.tl,used=new Set(L.ids),out=[];
-  P.forEach(p=>{const id=tlCard(p.X,used);if(!id)return;used.add(id);out.push({p,id,j:L.fj=(L.fj||0)+1})});const n=out.length;if(!n)return [];
+  P.forEach(p=>{const id='e:'+p.X;out.push({p,id,j:L.fj=(L.fj||0)+1})});const n=out.length;if(!n)return [];
   const two=n>5,per=two?Math.ceil(n/2):n,Wd=two?Math.min(190,(840-(per-1)*22)/per):Math.min(250,(840-(n-1)*22)/n),Hd=Math.round(Wd*1.1963);
   out.forEach((o,j)=>{const r=two&&j>=per?1:0,cnt=two?(r?n-per:per):n,c0=r?j-per:j,cI=EN?c0:cnt-1-c0,rowW=cnt*Wd+(cnt-1)*22;
     o.x=1060+(840-rowW)/2+cI*(Wd+22);o.y=two?(r?44+Hd+40:44):70;o.w=Wd});
-  const lay=$('#tlop');lay.insertAdjacentHTML('beforeend',out.map(o=>`<div class="tlo" data-j="${o.j}" data-x="${o.p.X}" style="left:${o.x}px;top:${o.y}px;width:${o.w}px"><div class="tlw">${pkFlip(o.id,{w:o.w,fl:true,attrs:'data-b="show"'})}</div><span class="tlbadge">${qIcon(o.p.X,Math.round(o.w*.24))}</span></div>`).join(''));
+  const lay=$('#tlop');lay.insertAdjacentHTML('beforeend',out.map(o=>`<div class="tlo" data-j="${o.j}" data-x="${o.p.X}" style="left:${o.x}px;top:${o.y}px;width:${o.w}px"><div class="tlw">${pkFlip(o.id,{w:o.w,fl:true,attrs:'data-b="show"'})}</div></div>`).join(''));
   out.forEach((o,k)=>{o.el=lay.querySelector(`.tlo[data-j="${o.j}"]`);o.el.animate([{translate:'1000px 0',opacity:0},{translate:'0 0',opacity:1}],{duration:560,delay:k*70,easing:'cubic-bezier(.2,.8,.3,1.05)',fill:'backwards'})});
   sfx('sfx-flip',.4);return out}
 function tlSay(txt,p,cls){const fx=$('#tlfx');if(!fx)return;fx.insertAdjacentHTML('beforeend',`<b class="tlsay ${cls||''}" style="left:${p.x}px;top:${p.y}px">${txt}</b>`);const e=fx.lastElementChild;setTimeout(()=>e.remove(),cls?1400:2300)}
@@ -12289,6 +12301,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 185 · 11/12 02:51';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 186 · 11/12 03:29';document.body.appendChild(t)}
 boot();
 </script>
