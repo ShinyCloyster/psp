@@ -3196,7 +3196,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796953354';
+const BUILDV='1796954143';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -11012,23 +11012,26 @@ function tlCard(X,used){const q=SEQ.findIndex(x=>x.id==='q-'+X),ids=qbTypesIds(X
   return r?r[0]:null}
 // the type's Pokémon (the slide's right panel, 5 of them)
 function tlMons(it){const h=S.slides[it.i]?.html||'';return [...h.matchAll(/src="img\/s(\d+)\.webp"/g)].map(m=>+m[1]).slice(-5).map(d=>{const x=TL_SUB[d];return x==null?d:typeof x==='number'?x:x[it.id]}).filter(d=>TL_MI[d]!=null)}
-const TLF=()=>EN?{x0:430,x1:1320,y0:600,y1:735}:{x0:110,x1:990,y0:600,y1:735};  // the floor the Pokémon walk on (clear of Turo, who stands on the right in Hebrew, the left in English)
+// round 186d (Eyal): the type's Pokémon stand on the foe's platform (the upper-right ellipse, x 1090-1810, y ~500-608), in a row,
+// a step or two back and forth; in Hebrew Turo stands on its right end, so they keep to the part left of him
+const TLF=()=>EN?{x0:1150,x1:1760,y0:548,y1:580}:{x0:1125,x1:1665,y0:548,y1:580};
 const TL_PX=112;  // a 32 px walk-mons cell drawn 3.5x (the arena is closer than a town map)
 const tlPx=d=>TL_BIG.has(d)?TL_PX*2:TL_PX;  // a big one's frame holds its art at 1x (the others are doubled): twice the box = the same pixel size
 function tlMonHTML(d,k){const i=TL_MI[d],px=tlPx(d);return `<i class="tlmon${TL_BIG.has(d)?' big':''}" data-k="${k}" style="width:${px}px;height:${px}px;background-image:url(img/tl-mons.png?v=185);background-size:${px*2}px ${TL_MN*px*4}px;background-position:0 ${-(i*4+1)*px}px"></i>`}
 function tlMonsGo(T,inst){const TL_FLOOR=TLF();const L=T.querySelector('#tlmons');if(!L)return;const ds=T._mons,n=ds.length,w=(TL_FLOOR.x1-TL_FLOOR.x0)/Math.max(n,1);
-  T._mv=ds.map((d,k)=>({d,k,x:TL_FLOOR.x0+w*(k+.5)+(Math.random()-.5)*w*.4,y:TL_FLOOR.y0+((k*37)%(TL_FLOOR.y1-TL_FLOOR.y0)),dir:0,go:0,next:Date.now()+800+Math.random()*2200,f:0,ft:0}));
+  T._mv=ds.map((d,k)=>{const hx=TL_FLOOR.x0+w*(k+.5);return {d,k,hx,x:hx,y:k%2?TL_FLOOR.y1:TL_FLOOR.y0,dir:0,go:0,face:k<n/2?1:-1,next:Date.now()+800+Math.random()*2600,f:0,ft:0}});
   L.innerHTML=ds.map((d,k)=>tlMonHTML(d,k)).join('');tlMonPaint(T);
-  if(!inst)[...L.children].forEach((e,k)=>e.animate([{translate:'-1200px 0'},{translate:'0 0'}],{duration:1100,delay:k*120,easing:'cubic-bezier(.2,.7,.3,1)',fill:'backwards'}));
+  if(!inst)[...L.children].forEach((e,k)=>e.animate([{translate:'800px 0'},{translate:'0 0'}],{duration:1100,delay:k*120,easing:'cubic-bezier(.2,.7,.3,1)',fill:'backwards'}));
   clearInterval(S.tlMT);S.tlMT=setInterval(()=>{if(!T.isConnected){clearInterval(S.tlMT);return}tlMonStep(T)},120)}
 function tlMonPaint(T){T._mv.forEach(m=>{const px=tlPx(m.d);const e=T.querySelector(`.tlmon[data-k="${m.k}"]`);if(!e)return;e.style.left=m.x.toFixed(1)+'px';e.style.top=m.y.toFixed(1)+'px';e.style.zIndex=Math.round(m.y);
-  const i=TL_MI[m.d],r=m.go?2:1;e.style.backgroundPosition=`${-m.f*px}px ${-(i*4+r)*px}px`;e.style.transform=`translate(-50%,-90%)${m.go&&m.dir>0?' scaleX(-1)':''}`})}
+  const i=TL_MI[m.d],r=m.go?2:1;e.style.backgroundPosition=`${-m.f*px}px ${-(i*4+r)*px}px`;e.style.transform=`translate(-50%,-90%)${(m.go?m.dir:0)>0?' scaleX(-1)':''}`})}
 // slow walks with long stops facing the screen, now and then a few steps left or right
 function tlMonStep(T){const TL_FLOOR=TLF();const now=Date.now();T._mv.forEach(m=>{
-  if(m.go){const v=m.dir*5.5;m.x+=v;m.left-=Math.abs(v);if(now>m.ft){m.f^=1;m.ft=now+260}
-    if(m.left<=0||m.x<TL_FLOOR.x0||m.x>TL_FLOOR.x1){m.x=Math.max(TL_FLOOR.x0,Math.min(TL_FLOOR.x1,m.x));m.go=0;m.f=0;m.face=m.dir;m.next=now+2200+Math.random()*3800}}
+  const R=Math.min(34,(TL_FLOOR.x1-TL_FLOOR.x0)/T._mv.length*.3);  // how far one strays from its spot in the row
+  if(m.go){const v=m.dir*3.5;m.x+=v;m.left-=Math.abs(v);if(now>m.ft){m.f^=1;m.ft=now+260}
+    if(m.left<=0||Math.abs(m.x-m.hx)>R){m.x=Math.max(m.hx-R,Math.min(m.hx+R,m.x));m.go=0;m.f=0;m.next=now+1800+Math.random()*3400}}
   else{if(now>m.ft){m.f=m.f?0:(Math.random()<.25?1:0);m.ft=now+700}
-    if(now>m.next){m.dir=Math.random()<.5?-1:1;if(m.x<TL_FLOOR.x0+60)m.dir=1;if(m.x>TL_FLOOR.x1-60)m.dir=-1;m.left=40+Math.random()*120;m.go=1;m.ft=0}}});tlMonPaint(T)}
+    if(now>m.next){m.dir=m.x>m.hx+4?-1:m.x<m.hx-4?1:(Math.random()<.5?-1:1);m.left=14+Math.random()*R;m.go=1;m.ft=0}}});tlMonPaint(T)}
 // the arena as the quiz left it (cards, players, menu, the panel with "It's <type>!")
 function tlEnter(it,atEnd){const t=it.id.slice(2),ids=qbTypesIds(t),T0=TK[it.id],W=TK_WHO[T0.who],Q=quizState(),G=S.guesses||{},pl=Q.players||[],HH=Math.round(QB_T.HW*1.1963);
   clearInterval(S.tlT);clearInterval(S.tlMT);S.tlTok=(S.tlTok||0)+1;
@@ -11097,9 +11100,9 @@ const tlShake=(e,soft)=>e?.animate(soft?[{filter:'brightness(1)'},{filter:'brigh
 // the other side's cards for a line, all at once, in the order they are named
 function tlFoes(P){const L=S.tl,used=new Set(L.ids),out=[];
   P.forEach(p=>{const id='e:'+p.X;out.push({p,id,j:L.fj=(L.fj||0)+1})});const n=out.length;if(!n)return [];
-  const two=n>5,per=two?Math.ceil(n/2):n,Wd=two?Math.min(190,(840-(per-1)*22)/per):Math.min(250,(840-(n-1)*22)/n),Hd=Math.round(Wd*1.1963);
+  const two=n>5,per=two?Math.ceil(n/2):n,Wd=two?Math.min(160,(840-(per-1)*22)/per):Math.min(250,(840-(n-1)*22)/n),Hd=Math.round(Wd*1.1963);
   out.forEach((o,j)=>{const r=two&&j>=per?1:0,cnt=two?(r?n-per:per):n,c0=r?j-per:j,cI=EN?c0:cnt-1-c0,rowW=cnt*Wd+(cnt-1)*22;
-    o.x=1060+(840-rowW)/2+cI*(Wd+22);o.y=two?(r?44+Hd+40:44):70;o.w=Wd});
+    o.x=1060+(840-rowW)/2+cI*(Wd+22);o.y=two?(r?36+Hd+26:36):70;o.w=Wd});
   const lay=$('#tlop');lay.insertAdjacentHTML('beforeend',out.map(o=>`<div class="tlo" data-j="${o.j}" data-x="${o.p.X}" style="left:${o.x}px;top:${o.y}px;width:${o.w}px"><div class="tlw">${pkFlip(o.id,{w:o.w,fl:true,attrs:'data-b="show"'})}</div></div>`).join(''));
   out.forEach((o,k)=>{o.el=lay.querySelector(`.tlo[data-j="${o.j}"]`);o.el.animate([{translate:'1000px 0',opacity:0},{translate:'0 0',opacity:1}],{duration:560,delay:k*70,easing:'cubic-bezier(.2,.8,.3,1.05)',fill:'backwards'})});
   sfx('sfx-flip',.4);return out}
@@ -12304,6 +12307,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 186c · 11/12 03:42';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 186d · 11/12 03:55';document.body.appendChild(t)}
 boot();
 </script>
