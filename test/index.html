@@ -3246,7 +3246,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796966255';
+const BUILDV='1796966966';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -3362,7 +3362,7 @@ async function boot(){
   if(!ROOM.code){render();return}
   S.db.doc('state/main').onSnapshot(s=>{S.state=s.exists?clone(s.data()):null;S.stateLoaded=true;langSync();skipSync();speedSync();changed()},()=>{});
   S.db.doc('setup/main').onSnapshot(s=>{S.setup=s.exists?clone(s.data()):null;S.setupLoaded=true;changed()},()=>{});
-  S.db.collection('joined').onSnapshot(q=>{const was=S.joinedDev?.[S.me];S.joined=new Set(q.docs.filter(d=>(d.data()||{}).dev!=='free').map(d=>d.id));S.joinedLoaded=true;S.joinedG={};S.joinedDev={};S.joinedLab={};q.docs.forEach(d=>{const x=d.data()||{};if(x.gender)S.joinedG[d.id]=x.gender;if(x.lab!=null)S.joinedLab[d.id]=x.lab;if(x.dev)S.joinedDev[d.id]=x.dev});if(S.me&&!isScreen()&&was===DEV&&['free','bot'].includes(S.joinedDev[S.me])){nmLeave();toast(ll('המנחה שחרר את השם. בחרו את השם שלכם','The host freed this name. Pick your own name'))}changed()},()=>{});
+  S.db.collection('joined').onSnapshot(q=>{const was=S.joinedDev?.[S.me];S.joined=new Set(q.docs.filter(d=>(d.data()||{}).dev!=='free').map(d=>d.id));S.joinedLoaded=true;S.joinedG={};S.joinedDev={};S.joinedLab={};q.docs.forEach(d=>{const x=d.data()||{};if(x.gender)S.joinedG[d.id]=x.gender;if(x.lab!=null)S.joinedLab[d.id]=x.lab;if(x.hi!=null)(S.joinedHi=S.joinedHi||{})[d.id]=x.hi;if(x.dev)S.joinedDev[d.id]=x.dev});if(S.me&&!isScreen()&&was===DEV&&['free','bot'].includes(S.joinedDev[S.me])){nmLeave();toast(ll('המנחה שחרר את השם. בחרו את השם שלכם','The host freed this name. Pick your own name'))}changed()},()=>{});
   S.db.doc('stage/main').onSnapshot(sn=>{S.stage=sn.exists?clone(sn.data()):null;if(isScreen())stagePhoto();else render()},()=>{});
   // presenter remote: the phone sends next/back to stage/ctl, the screen publishes where it is to stage/deck
   S.db.doc('stage/ctl').onSnapshot(sn=>{if(!isScreen())return;const d=sn.exists?sn.data():null;if(S.ctlN==null){S.ctlN=d?.n||0;return}if(d&&d.n!==S.ctlN){S.ctlN=d.n;if(S.screenOn){if(d.cmd)ctlCmd(d);else go(d.d>0?1:-1)}}},()=>{});
@@ -4562,11 +4562,11 @@ function phoneView(){
   if(!me||!S.me)return pickView();
   if(S.joinedLoaded&&S.joinedDev?.[me.id]&&S.joinedDev[me.id]!==DEV&&!['bot','free'].includes(S.joinedDev[me.id])&&S.sameOk!==me.id)return `<p class="eyebrow">PSP · WHO'S THAT TRAINER?</p><h1>${ll(`${esc(me.name)} כבר ${genderOf(me)==='f'?'נכנסה':'נכנס'} מטלפון אחר`,`${esc(me.name)} already joined from another phone`)}</h1><p class="muted">${ll(`זה באמת ${esc(me.name)}, או שבחרת בטעות?`,`Is this really ${esc(me.name)}, or did you pick by mistake?`)}</p>
     <button class="btn" data-act="sameok">${ll(`כן, זה אני`,`Yes, it's me`)}</button><button class="btn ghost" data-act="switch">${ll(`לא, לבחור שם אחר`,`No, pick another name`)}</button>`;
-  if(!S.joinSent&&S.db&&(S.joinedLoaded||!twOn())){S.joinSent=true;S.db.doc('joined/'+me.id).set({at:new Date().toISOString(),...(S.joinedDev?.[me.id]&&!['bot','free'].includes(S.joinedDev[me.id])?{}:{dev:DEV}),...(labWant(me)&&S.joinedLab?.[me.id]==null&&!labHas(me.id)?{lab:1}:{})},{merge:true}).catch(()=>{S.joinSent=false})}
+  if(!S.joinSent&&S.db&&(S.joinedLoaded||!twOn())){S.joinSent=true;S.db.doc('joined/'+me.id).set({at:new Date().toISOString(),...(S.joinedDev?.[me.id]&&!['bot','free'].includes(S.joinedDev[me.id])?{}:{dev:DEV}),...(['bot','free'].includes(S.joinedDev?.[me.id])&&S.joinedG?.[me.id]&&me.role!=='self'?(S.hiPend=me.id,{hi:0}):{}),...(labWant(me)&&S.joinedLab?.[me.id]==null&&!labHas(me.id,1)?{lab:1}:{})},{merge:true}).catch(()=>{S.joinSent=false})}
   if(!S.setupLoaded)return `<p class="eyebrow">PSP · CONNECTING</p>${ll(`<h1>רגע…</h1>`,`<h1>One moment…</h1>`)}`;
   if(roomClosed()){const a=answersOf(me.id);return a&&Object.keys(a).length?cardView(me):`<p class="eyebrow">PSP · RESULTS</p><h1>${ll(`אין כאן תשובות של ${esc(me.name)}`,`No answers here from ${esc(me.name)}`)}</h1><p class="muted">${ll(`החדר כבר נסגר.`,`The room is already closed.`)}</p>${switchLink(me)}${deepBtn()}`}
   if(me.role==='self'&&(S.intro?.live||(!S.setup&&S.view!=='setup')))return introView();
-  if(me.role!=='self'&&(S.intro?.live||(S.joinedLoaded&&!S.joinedG?.[me.id])))return introView();
+  if(me.role!=='self'&&(S.intro?.live||(S.joinedLoaded&&(!S.joinedG?.[me.id]||S.joinedHi?.[me.id]===0||S.hiPend===me.id))))return introView();   // round 188b: hi 0 = took over a trial bot
   if(labRoute(me))return labView();   // round 188: Oak's Lab, right after the opening
   if(me.role==='self'&&(!S.setup||S.view==='setup'))return setupView();
   const trSeg=/^tr\d$/.test(S.deck?.seg||'')?S.deck.seg:null;
@@ -5096,8 +5096,8 @@ function introAdvance(){
   if(sc.ask==='done'&&sc.end&&!I.shrink&&document.querySelector('.gbp-me')){I.shrink=1;render();sfx('sfx-ball-poof',.5);setTimeout(introAdvance,950);return}   // round 157: the trainer shrinks into their character
   if(sc.ask==='done'){
     const g=I.g||'m';S.joinedG={...(S.joinedG||{}),[S.me]:g};S.joinSent=true;
-    S.db.doc('joined/'+S.me).set({at:new Date().toISOString(),gender:g},{merge:true}).catch(()=>{});
-    S.intro=null;S.view='';const me=person(S.me);if(me&&labWant(me)&&S.joinedLab?.[me.id]===1&&!labHas(me.id))S.lab=labNew(me);render();
+    S.hiPend=null;(S.joinedHi=S.joinedHi||{})[S.me]=1;S.db.doc('joined/'+S.me).set({at:new Date().toISOString(),gender:g,hi:1},{merge:true}).catch(()=>{});
+    S.intro=null;S.view='';const me=person(S.me);if(me&&labWant(me)&&S.joinedLab?.[me.id]===1&&!labHas(me.id,1))S.lab=labNew(me);render();
   }
 }
 function introNext(){const I=S.intro;I.step++;I.page=0;I.ci=0;I.typed='';render()}
@@ -5115,14 +5115,14 @@ const LAB_MAP=['################','################','################','#######
 const LAB_OAK=[10,6],LAB_ME=[9,6],LAB_DOOR=[[7,13],[8,13]],LAB_BALL=[[186,100],[199,100],[212,100]];
 const labFree=(x,y)=>LAB_MAP[y]?.[x]==='.';
 const labWant=me=>twOn()&&!!me&&!me.remote&&!isPresenter(me)&&!S.remoteMode&&!isScreen()&&!(S.state?.revealed&&S.state?.result);
-const labHas=pid=>Object.values(S.packs?.[pid]||{}).some(K=>K?.town==='lab');
+const labHas=(pid,real)=>Object.values(S.packs?.[pid]||{}).some(K=>K?.town==='lab'&&!(real&&K.bot));   // real: a trial bot's starter doesn't count for the phone that took over
 const labG=(m,f)=>S.lab?.g==='f'?f:m;
-function labGive(pid,m){if(!S.db)return;const t=Date.now(),k='lab'+t.toString(36),K={c:[],m,town:'lab',t,o:t};S.packs=S.packs||{};S.packs[pid]={...(S.packs[pid]||{}),[k]:K};
+function labGive(pid,m,bot){if(!S.db)return;const t=Date.now(),k=(!bot&&Object.keys(S.packs?.[pid]||{}).find(k=>S.packs[pid][k]?.town==='lab'&&S.packs[pid][k].bot))||'lab'+t.toString(36),K={c:[],m,town:'lab',t,o:t,bot:bot?1:0};S.packs=S.packs||{};S.packs[pid]={...(S.packs[pid]||{}),[k]:K};
   S.db.doc('stage/packs').set({[pid]:{[k]:K}},{merge:true}).catch(()=>{})}
 function labClear(){if(S.labCleared||!S.db||!S.me)return;S.labCleared=1;S.db.doc('joined/'+S.me).set({lab:0},{merge:true}).catch(()=>{S.labCleared=0})}
 // the phone's router asks this after Oak's opening: the lab (true) or on as before
-function labRoute(me){if(!labWant(me))return false;if(S.lab?.live)return true;if(!S.stageLoaded||!S.joinedLoaded||S.joinedLab?.[me.id]!==1)return false;
-  if(labHas(me.id)){labClear();return false}S.lab=labNew(me);return true}
+function labRoute(me){if(!labWant(me))return false;if(S.lab?.live)return true;if(S.labCleared)return false;if(!S.stageLoaded||!S.joinedLoaded||S.joinedLab?.[me.id]!==1)return false;
+  if(labHas(me.id,1)){labClear();return false}S.lab=labNew(me);return true}
 function labNew(me){const g=S.joinedG?.[me.id]||genderOf(me)||'m',L={live:1,g,name:me.name,ph:'in',P:{x:LAB_ME[0],y:LAB_ME[1],d:'r',k:1},oak:{x:LAB_OAK[0],y:LAB_OAK[1],d:'l',k:1,vis:1},mons:[],q:[],txt:'',shown:0,t0:performance.now()};
   // nine homes per ball: Grass on the carpet up top, Fire bottom left, Water bottom right (not next to Oak or the door)
   const busy=new Set([LAB_OAK,LAB_ME,[LAB_ME[0]-1,LAB_ME[1]],...LAB_DOOR].map(a=>a.join(','))),zones=[[],[],[]];
@@ -6253,6 +6253,7 @@ function twMarks(){const tw=S.tw,mk=$('#twmk');if(!mk)return;const T=TOWN[tw.tow
     :`<div class="twdoor" style="left:${x0*c}px;top:${(y0-.6)*c}px;width:${(x1-x0)*c}px;height:${(y1-y0+.6)*c}px"><i>▼</i></div>`}
 function twRun(){const tw=S.tw,run=S.twRun=(S.twRun||0)+1;let last=performance.now();
   const step=t=>{if(S.twRun!==run||S.tw!==tw||!$('#twon'))return;const dt=Math.min(.05,(t-last)/1000);last=t;const T=TOWN[tw.town],c=tw.c,on=$('#twon');
+    if(tw.town==='pallet'&&cur()?.id==='cover')for(const id in tw.pos)if(S.joinedLab?.[id]===1){delete tw.pos[id];$('#twp-'+id)?.remove();for(const k in tw.pf||{})if(k.startsWith(id+'-')){tw.pf[k].el?.remove();delete tw.pf[k]}}   // round 188b: in the lab
     twPpl().forEach(p=>{let P=tw.pos[p.id];if(!P)P=tw.pos[p.id]=twSpot(tw,p.id);let el=$('#twp-'+p.id);if(P.done)return;
       if(!el){on.insertAdjacentHTML('beforeend',`<div class="lkp twp" id="twp-${p.id}"><div class="lkq"><b>${esc(p.name)}</b><span class="lki"><i class="lks" data-s=""></i></span></div></div>`);el=$('#twp-'+p.id)}
       const m=S.mv?.[p.id],d=m&&m.s===tw.sid?m.d:null;
@@ -11933,7 +11934,7 @@ function botTick(){if(!isScreen()||!isRehearsal()||!S.screenOn)return;const it=c
   if(S.answersLoaded||S.answers)for(let k=0;k<(S.state?.open||0);k++)B.forEach(id=>once('ans'+k+id,(S.fastOn?800+Math.random()*5000:3000+Math.random()*30000),()=>botRound(id,k)));
   const m=S.state?.mew;if(m?.status==='ready'&&m.statements?.length&&(!mewLate()||m.go===1))B.forEach(id=>once('mew'+id,2000+Math.random()*8000,()=>{if(!S.answers?.[id]?.mew)S.db.doc('answers/'+id).set({mew:brnd(m.statements).id},{merge:true}).catch(()=>{})}));
   {const oi=SEQ.findIndex(x=>x.id==='o-friends');if(oi>=0&&POS<=oi)B.forEach(id=>{if(roster().find(p=>p.id===id)?.role==='self')return;once('intro'+id,1000+Math.random()*19000,()=>{if(S.intros?.[id])return;const r=botIntro();S.db.doc('stage/intro-'+id).set({...r,t:r.f+' · '+r.s,at:Date.now()}).catch(()=>{})})})}
-  if(twOn()&&S.packs)B.forEach(id=>once('lab'+id,800+Math.random()*12000,()=>{if(!labHas(id))labGive(id,LAB0+Math.floor(Math.random()*27))}));   // round 188: a starter from the lab
+  if(twOn()&&S.packs)B.forEach(id=>once('lab'+id,800+Math.random()*12000,()=>{if(!labHas(id))labGive(id,LAB0+Math.floor(Math.random()*27),1)}));   // round 188: a starter from the lab
   const put=(id,o)=>{S.gIn=S.gIn||{};S.gIn[id]={...(S.gIn[id]||{}),...o};gameIn()};
   // memory: the bot whose turn it is flips two cards, and half the time it remembers a pair it saw
   const M=S.mem;if(M&&it.id===M.key){M.seen=M.seen||{};(M.flips||[]).forEach(i=>M.seen[i]=1)}
@@ -12639,6 +12640,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 11/12 07:18';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 11/12 07:29';document.body.appendChild(t)}
 boot();
 </script>
