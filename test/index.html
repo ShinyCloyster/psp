@@ -3249,7 +3249,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796968331';
+const BUILDV='1796968955';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -4569,7 +4569,7 @@ function phoneView(){
   if(!S.setupLoaded)return `<p class="eyebrow">PSP · CONNECTING</p>${ll(`<h1>רגע…</h1>`,`<h1>One moment…</h1>`)}`;
   if(roomClosed()){const a=answersOf(me.id);return a&&Object.keys(a).length?cardView(me):`<p class="eyebrow">PSP · RESULTS</p><h1>${ll(`אין כאן תשובות של ${esc(me.name)}`,`No answers here from ${esc(me.name)}`)}</h1><p class="muted">${ll(`החדר כבר נסגר.`,`The room is already closed.`)}</p>${switchLink(me)}${deepBtn()}`}
   if(me.role==='self'&&(S.intro?.live||(!S.setup&&S.view!=='setup')))return introView();
-  if(me.role!=='self'&&(S.intro?.live||(S.joinedLoaded&&(!S.joinedG?.[me.id]||S.joinedHi?.[me.id]===0||S.hiPend===me.id))))return introView();   // round 188b: hi 0 = took over a trial bot
+  if(me.role!=='self'&&(S.intro?.live||(S.joinedLoaded&&(!S.joinedG?.[me.id]||S.joinedHi?.[me.id]===0||S.hiPend===me.id||(isRehearsal()&&S.stateLoaded!==false&&S.state&&!eveDone('hi'))))))return introView();   // round 188b: hi 0 = took over a trial bot
   if(labRoute(me))return labView();   // round 188: Oak's Lab, right after the opening
   if(me.role==='self'&&(!S.setup||S.view==='setup'))return setupView();
   const trSeg=/^tr\d$/.test(S.deck?.seg||'')?S.deck.seg:null;
@@ -4972,7 +4972,7 @@ function introScript(){const L=introScript0(),I=S.intro;if(!I||!I.gk)return L;
   return [{...L[1],say:[...L[0].say.slice(0,-1),...L[1].say.slice(1)]},...L.slice(2)]}
 function introScript0(){
   const I=S.intro,self=I.role==='self',nm=I.name||'',subj=subjectName(),H=roomHost(),hn=H?.name||'',gh=(m,f)=>H?.g==='f'?f:m,eyal=!!H&&[hn,...(H.aka||[])].map(x=>String(x).trim().toLowerCase()).includes(nm.trim().toLowerCase());
-  if(EN){const open=['Hello there! Welcome to the world of PSP!','My name is Oak. People call me the Pokémon Professor.','This world is inhabited by creatures called Pokémon. Some people live with them as pets, others fight alongside them.','Myself? I study Pokémon. And tonight I\'m studying one person in particular.','But first, tell me: are you a boy or a girl?'];
+  if(EN){const open=['Hello there! Welcome to the world of PSP!','My name is ⁣Oak⁣. People call me the Pokémon Professor.','This world is inhabited by creatures called Pokémon. Some people live with them as pets, others fight alongside them.','Myself? I study Pokémon. And tonight I\'m studying one person in particular.','But first, tell me: are you a boy or a girl?'];
     // round 157 (Eyal): no more handing the stage to the host (he no longer lectures part one): off to Pallet Town, and the trainer shrinks into their character
     const grandson=[...(eyal?[`Wait… ${nm}? Then you\'re my grandchild!`]:[]),`Go on, ${nm}, the world of Pokémon awaits!`,'We begin our journey where everything usually begins: in Pallet Town…'];
     if(self)return [{say:open,ask:'gender'},{say:[gx('Ah, a boy! Excellent.','Ah, a girl! Excellent.'),'And what is your name?'],ask:'name'},
@@ -4986,7 +4986,7 @@ function introScript0(){
       {say:[{t:`And how many years have you known each other?`,subj:1}],ask:'years'},
       {say:[{t:`Last one: if you had to describe ${subj} in one sentence?`,subj:1}],ask:'line'},
       {say:[I.lineLater?'No problem, you can write it later from the yellow card.':`Great! It goes up on the screen when it\'s your turn.`,'Your questionnaire answers are private: the screen only shows what the group thinks together.',...grandson],ask:'done',end:1}]}
-  const open=['שלום! ברוכים הבאים לעולם של PSP!','שמי אוק. אנשים קוראים לי פרופסור הפוקימונים.','העולם הזה מלא ביצורים שנקראים פוקימונים. יש אנשים שחיים איתם כחיות מחמד, ויש שנלחמים לצידם.','ואני? אני חוקר פוקימונים. והערב אני חוקר מישהו אחד במיוחד.','אבל קודם, ספרו לי: בן או בת?'];
+  const open=['שלום! ברוכים הבאים לעולם של PSP!','שמי ⁣אוק⁣. אנשים קוראים לי פרופסור הפוקימונים.','העולם הזה מלא ביצורים שנקראים פוקימונים. יש אנשים שחיים איתם כחיות מחמד, ויש שנלחמים לצידם.','ואני? אני חוקר פוקימונים. והערב אני חוקר מישהו אחד במיוחד.','אבל קודם, ספרו לי: בן או בת?'];
   const grandson=[...(eyal?[`רגע… ${nm}? אז ${gx('אתה','את')} ${gx('הנכד','הנכדה')} שלי!`]:[]),`קדימה ${nm}, עולם הפוקימון מחכה!`,'אנחנו מתחילים את המסע שלנו איפה שהכול בדרך כלל מתחיל: בעיר פאלט…'];
   if(self)return [
     {say:open,ask:'gender'},
@@ -5049,11 +5049,11 @@ function introView(){
   const sc=introScript()[I.step],last=I.page>=sc.say.length-1,key=I.step+':'+I.page,typed=I.typed===key,asking=last&&typed&&sc.ask!=='done',cur=sc.say[I.page];
   const who={...me,name:I.name||me.name};
   const sprite=g=>roomAv(who,'f')||(avKey(who)?`img/av-f-${avKey(who)}${g==='f'?'-g':''}.webp`:`img/ow-${g==='f'?'girl':'boy'}.png`);
-  let figs=`<img class="gbp-fig" src="img/tr-oak.webp" alt="${ll(`פרופסור אוק`,`Professor Oak`)}">`;
+  let figs=`<img class="gbp-fig" src="img/tr-oak.webp?oak" alt="${ll(`פרופסור ⁣אוק⁣`,`Professor ⁣Oak⁣`)}">`;
   if(sc.ask==='gender'&&last)figs=`<img class="gbp-fig${I.g==='m'?' pick':''}" src="img/ow-boy.png" ${ll(`alt="בן">`,`alt="Boy">`)}<img class="gbp-fig${I.g==='f'?' pick':''}" src="img/ow-girl.png" ${ll(`alt="בת">`,`alt="Girl">`)}`;
   else if(I.g&&(I.role==='self'?I.step+(I.gk?1:0)>=2:true)){
     figs+=`<img class="gbp-fig gbp-me${I.shrink?' shrink':''}" src="${sprite(I.g)}" alt="${esc(who.name)}">`;
-    if(cur&&cur.subj){const sp=subjP();figs=`<img class="gbp-fig" src="img/tr-oak.webp" alt="פרופסור אוק"><img class="gbp-fig gbp-subj" src="${roomAv(sp,'f')||(avKey(sp)?`img/av-f-${avKey(sp)}${avG(sp)}.webp`:'img/gb-'+(S.setup?.gender==='f'?'girl':'boy')+'.png')}" alt="${esc(sp.name)}">`}
+    if(cur&&cur.subj){const sp=subjP();figs=`<img class="gbp-fig" src="img/tr-oak.webp?oak" alt="פרופסור ⁣אוק⁣"><img class="gbp-fig gbp-subj" src="${roomAv(sp,'f')||(avKey(sp)?`img/av-f-${avKey(sp)}${avG(sp)}.webp`:'img/gb-'+(S.setup?.gender==='f'?'girl':'boy')+'.png')}" alt="${esc(sp.name)}">`}
   }
   let below='';
   if(asking&&sc.ask==='gender')below=`<div class="gbp-menu">${ll(`<button data-ig="m">בן</button><button data-ig="f">בת</button>`,`<button data-ig="m">Boy</button><button data-ig="f">Girl</button>`)}</div>`;
@@ -5099,8 +5099,8 @@ function introAdvance(){
   if(sc.ask==='done'&&sc.end&&!I.shrink&&document.querySelector('.gbp-me')){I.shrink=1;render();sfx('sfx-ball-poof',.5);setTimeout(introAdvance,950);return}   // round 157: the trainer shrinks into their character
   if(sc.ask==='done'){
     const g=I.g||'m';S.joinedG={...(S.joinedG||{}),[S.me]:g};S.joinSent=true;
-    S.hiPend=null;(S.joinedHi=S.joinedHi||{})[S.me]=1;S.db.doc('joined/'+S.me).set({at:new Date().toISOString(),gender:g,hi:1},{merge:true}).catch(()=>{});
-    S.intro=null;S.view='';const me=person(S.me);if(me&&labWant(me)&&S.joinedLab?.[me.id]===1&&!labHas(me.id,1))S.lab=labNew(me);render();
+    S.hiPend=null;eveSet('hi');(S.joinedHi=S.joinedHi||{})[S.me]=1;S.db.doc('joined/'+S.me).set({at:new Date().toISOString(),gender:g,hi:1},{merge:true}).catch(()=>{});
+    S.intro=null;S.view='';render();
   }
 }
 function introNext(){const I=S.intro;I.step++;I.page=0;I.ci=0;I.typed='';render()}
@@ -5122,9 +5122,11 @@ const labHas=(pid,real)=>Object.values(S.packs?.[pid]||{}).some(K=>K?.town==='la
 const labG=(m,f)=>S.lab?.g==='f'?f:m;
 function labGive(pid,m,bot){if(!S.db)return;const t=Date.now(),k=(!bot&&Object.keys(S.packs?.[pid]||{}).find(k=>S.packs[pid][k]?.town==='lab'&&S.packs[pid][k].bot))||'lab'+t.toString(36),K={c:[],m,town:'lab',t,o:t,bot:bot?1:0};S.packs=S.packs||{};S.packs[pid]={...(S.packs[pid]||{}),[k]:K};
   S.db.doc('stage/packs').set({[pid]:{[k]:K}},{merge:true}).catch(()=>{})}
-function labClear(){if(S.labCleared||!S.db||!S.me)return;S.labCleared=1;S.db.doc('joined/'+S.me).set({lab:0},{merge:true}).catch(()=>{S.labCleared=0})}
+function labClear(){if(S.labCleared||!S.db||!S.me)return;S.labCleared=1;eveSet('lab');S.db.doc('joined/'+S.me).set({lab:0},{merge:true}).catch(()=>{S.labCleared=0})}
 // the phone's router asks this after Oak's opening: the lab (true) or on as before
-function labRoute(me){if(!labWant(me))return false;if(S.lab?.live)return true;if(S.labCleared)return false;if(!S.stageLoaded||!S.joinedLoaded||S.joinedLab?.[me.id]!==1)return false;
+function labRoute(me){if(!labWant(me))return false;if(S.lab?.live)return true;if(S.labCleared)return false;
+  if(isRehearsal()){if(!S.stageLoaded||!S.joinedLoaded||eveDone('lab')||labHas(me.id,1))return false;S.lab=labNew(me);if(S.joinedLab?.[me.id]!==1)S.db?.doc('joined/'+me.id).set({lab:1},{merge:true}).catch(()=>{});return true}
+  if(!S.stageLoaded||!S.joinedLoaded||S.joinedLab?.[me.id]!==1)return false;
   if(labHas(me.id,1)){labClear();return false}S.lab=labNew(me);return true}
 function labNew(me){const g=S.joinedG?.[me.id]||genderOf(me)||'m',L={live:1,g,name:me.name,ph:'in',P:{x:LAB_ME[0],y:LAB_ME[1],d:'r',k:1},oak:{x:LAB_OAK[0],y:LAB_OAK[1],d:'l',k:1,vis:1},mons:[],q:[],txt:'',shown:0,t0:performance.now()};
   // nine homes per ball: Grass on the carpet up top, Fire bottom left, Water bottom right (not next to Oak or the door)
@@ -5134,7 +5136,7 @@ function labNew(me){const g=S.joinedG?.[me.id]||genderOf(me)||'m',L={live:1,g,na
   return L}
 // what the phone shows: the lab screen, Oak's text box (a tap = A), a yes/no menu when asked; the rest is drawn by labLoop
 function labView(){if(!S.lab.raf)S.lab.raf=requestAnimationFrame(labLoop);
-  return `<p class="eyebrow">${ll('המעבדה של פרופ׳ אוק','PROF. OAK\'S LAB')}</p><div class="lab"><div class="labscr" id="labw"></div>
+  return `<p class="eyebrow">${ll('המעבדה של פרופ׳ ⁣אוק⁣','PROF. ⁣OAK⁣\'S LAB')}</p><div class="lab"><div class="labscr" id="labw"></div>
     <button class="gbp-box labbox" onclick="labA(event)" aria-label="A"><span id="labtx"></span><i class="gbp-tri" id="labtri">▼</i></button><div class="labmenu" id="labmenu"></div></div>`+gbPad()}
 // Oak's lines: [he, en] by the player's gender, then what happens after each one
 function labLines(which){const L=S.lab,nm=L.name||'',mn=L.got!=null?wmName(L.got):'';
@@ -5183,7 +5185,7 @@ document.addEventListener('keyup',e=>{if(!S.lab?.live)return;const d={ArrowUp:'u
 // the world: built once per lab and re-attached whenever the phone redraws
 const labFeet=(x,y)=>[x*16+8,y*16+14];
 function labBuild(){const L=S.lab,me=person(S.me)||{id:S.me},n=twAv(me),root=document.createElement('div');root.className='labwld';
-  root.innerHTML=`<div class="lbch lbme" id="lbme"><i style="width:68px;height:68px;${owStyle(n)}"></i></div><div class="lbch lboak" id="lboak"><i style="${oakStyle()}"></i></div>`+
+  root.innerHTML=`<div class="lbch lbme" id="lbme"><i style="width:68px;height:68px;${owStyle(n)}"></i></div><div class="lbch lboak" id="lboak"><i style="width:72px;height:72px;background-image:url(img/ow-oak.png);background-size:216px 288px;background-position:0 0"></i></div>`+
     LAB_BALL.map(([x,y],k)=>`<img class="lbball" id="lbb${k}" src="img/it-poke-ball.webp" alt="" style="left:${x-5}px;top:${y-5}px">`).join('')+
     L.mons.map((m,j)=>`<div class="lbch lbmo" id="lbm${j}" hidden><i class="lbm${wmBigC(m.i)}" style="${wmBg(m.i,1,0,32)}"></i></div>`).join('')+`<div class="lbfade" id="lbfade"></div>`;
   L.n=n;L.root=root;return root}
@@ -5216,7 +5218,7 @@ function labLoop(t){const L=S.lab;if(!L?.live)return;L.raf=requestAnimationFrame
   const O=L.oak,oe=document.getElementById('lboak');if(O.path?.length&&!O.to){O.to=O.path.shift();O.from=[O.x,O.y];O.k=0;O.d=O.to[0]>O.x?'r':O.to[0]<O.x?'l':O.to[1]>O.y?'d':'u'}
   if(O.to){O.k+=dt*4.2;if(O.k>=1){O.x=O.to[0];O.y=O.to[1];O.to=null;if(!O.path.length&&O.vis){O.vis=0;sfx('sfx-door',.5)}}}
   if(oe){const ox=O.to?O.from[0]+(O.to[0]-O.from[0])*O.k:O.x,oy=O.to?O.from[1]+(O.to[1]-O.from[1])*O.k:O.y,[fx,fy]=labFeet(ox,oy);labPlace(oe,fx,fy);oe.classList.toggle('gone',!O.vis);
-    const d=L.ph==='talk'&&!O.path?(P.x<O.x?'l':P.x>O.x?'r':P.y<O.y?'u':'d'):O.d,fr=O.to?[1,0,2,0][Math.floor(t/140)%4]:0,key=d+fr;if(oe.dataset.k!==key){oe.dataset.k=key;oe.firstElementChild.style.backgroundPosition=oakPos(d,fr)}}
+    const d=L.ph==='talk'&&!O.path?(P.x<O.x?'l':P.x>O.x?'r':P.y<O.y?'u':'d'):O.d,fr=O.to?[1,0,2,0][Math.floor(t/140)%4]:0,key=d+fr;if(oe.dataset.k!==key){oe.dataset.k=key;oe.firstElementChild.style.backgroundPosition=`${-fr*72}px ${-'dlru'.indexOf(d)*72}px`}}
   // the Pokémon: wander a step around home now and then; the chosen one follows the player
   const now=performance.now();L.mons.forEach((m,j)=>{const el=document.getElementById('lbm'+j);if(!el||!m.out||m.fly)return;
     if(m.fol){if(m.to){m.s+=dt*5;if(m.s>=1){m.x=m.to[0];m.y=m.to[1];m.to=null}}m.d=m.to?(m.to[0]>m.from[0]?'r':m.to[0]<m.from[0]?'l':m.to[1]>m.from[1]?'d':'u'):m.d}
@@ -6449,7 +6451,7 @@ LAB_LINES.forEach((L,k)=>{WM.push([L[3],L[4]],[L[5],L[6]]);WM_DEX.push(L[0]+1,L[
 LAB_BIG.forEach(i=>WM_BIG.add(i));
 const LAB_KIND=i=>i<LAB0||i>=LAB0+27?-1:Math.floor((i-LAB0)/9);   // 0 grass, 1 fire, 2 water (the ball it comes out of)
 Object.assign(WM_MV,Object.fromEntries('Squirtle:TACKLE,TAIL WHIP,BUBBLE,WITHDRAW|Wartortle:BUBBLE,WITHDRAW,BITE,WATER GUN|Blastoise:WATER GUN,BITE,RAPID SPIN,HYDRO PUMP|Totodile:SCRATCH,LEER,RAGE,WATER GUN|Croconaw:RAGE,WATER GUN,BITE,SCARY FACE|Feraligatr:WATER GUN,BITE,SLASH,HYDRO PUMP|Treecko:POUND,LEER,ABSORB,QUICK ATTACK|Grovyle:ABSORB,QUICK ATTACK,FURY CUTTER,LEAF BLADE|Sceptile:QUICK ATTACK,LEAF BLADE,AGILITY,DETECT|Turtwig:TACKLE,WITHDRAW,ABSORB,RAZOR LEAF|Grotle:WITHDRAW,RAZOR LEAF,BITE,CURSE|Torterra:RAZOR LEAF,BITE,EARTHQUAKE,WOOD HAMMER|Snivy:TACKLE,LEER,VINE WHIP,WRAP|Servine:VINE WHIP,WRAP,GROWTH,LEAF TORNADO|Serperior:LEAF TORNADO,GLARE,COIL,LEAF STORM|Chespin:TACKLE,GROWL,VINE WHIP,ROLLOUT|Quilladin:VINE WHIP,ROLLOUT,BITE,NEEDLE ARM|Chesnaught:NEEDLE ARM,SPIKY SHIELD,HAMMER ARM,WOOD HAMMER|Rowlet:TACKLE,LEAFAGE,GROWL,PECK|Dartrix:LEAFAGE,PECK,ASTONISH,RAZOR LEAF|Decidueye:RAZOR LEAF,SPIRIT SHACKLE,LEAF BLADE,BRAVE BIRD|Grookey:SCRATCH,GROWL,BRANCH POKE,TAUNT|Thwackey:BRANCH POKE,RAZOR LEAF,KNOCK OFF,DOUBLE HIT|Rillaboom:DRUM BEATING,KNOCK OFF,SLAM,WOOD HAMMER|Sprigatito:SCRATCH,TAIL WHIP,LEAFAGE,BITE|Floragato:LEAFAGE,BITE,MAGICAL LEAF,QUICK ATTACK|Meowscarada:FLOWER TRICK,MAGICAL LEAF,NIGHT SLASH,PLAY ROUGH|Torchic:SCRATCH,GROWL,EMBER,PECK|Combusken:EMBER,PECK,DOUBLE KICK,FLAME CHARGE|Blaziken:DOUBLE KICK,BLAZE KICK,SKY UPPERCUT,FLARE BLITZ|Chimchar:SCRATCH,LEER,EMBER,TAUNT|Monferno:EMBER,MACH PUNCH,FURY SWIPES,FLAME WHEEL|Infernape:MACH PUNCH,FLAME WHEEL,CLOSE COMBAT,FLARE BLITZ|Tepig:TACKLE,TAIL WHIP,EMBER,ODOR SLEUTH|Pignite:EMBER,ARM THRUST,FLAME CHARGE,HEAT CRASH|Emboar:ARM THRUST,FLAME CHARGE,HEAT CRASH,FLARE BLITZ|Fennekin:SCRATCH,TAIL WHIP,EMBER,HOWL|Braixen:EMBER,HOWL,PSYBEAM,FIRE SPIN|Delphox:PSYBEAM,FIRE SPIN,MYSTICAL FIRE,PSYCHIC|Litten:SCRATCH,GROWL,EMBER,LICK|Torracat:EMBER,LICK,BITE,FIRE FANG|Incineroar:FIRE FANG,DARKEST LARIAT,THRASH,FLARE BLITZ|Scorbunny:TACKLE,GROWL,EMBER,QUICK ATTACK|Raboot:EMBER,QUICK ATTACK,DOUBLE KICK,FLAME CHARGE|Cinderace:PYRO BALL,DOUBLE KICK,BOUNCE,FLARE BLITZ|Fuecoco:TACKLE,LEER,EMBER,ROUND|Crocalor:EMBER,ROUND,BITE,INCINERATE|Skeledirge:TORCH SONG,SHADOW BALL,HYPER VOICE,OVERHEAT|Mudkip:TACKLE,GROWL,WATER GUN,MUD-SLAP|Marshtomp:WATER GUN,MUD SHOT,BIDE,MUDDY WATER|Swampert:MUD SHOT,MUDDY WATER,EARTHQUAKE,HAMMER ARM|Piplup:POUND,GROWL,BUBBLE,PECK|Prinplup:BUBBLE,PECK,METAL CLAW,BUBBLEBEAM|Empoleon:METAL CLAW,BUBBLEBEAM,DRILL PECK,HYDRO PUMP|Oshawott:TACKLE,TAIL WHIP,WATER GUN,FOCUS ENERGY|Dewott:WATER GUN,FURY CUTTER,RAZOR SHELL,REVENGE|Samurott:RAZOR SHELL,REVENGE,SLASH,HYDRO PUMP|Froakie:POUND,GROWL,BUBBLE,QUICK ATTACK|Frogadier:BUBBLE,QUICK ATTACK,WATER PULSE,SMOKESCREEN|Greninja:WATER SHURIKEN,NIGHT SLASH,EXTRASENSORY,HYDRO PUMP|Popplio:POUND,GROWL,WATER GUN,DISARMING VOICE|Brionne:WATER GUN,DISARMING VOICE,AQUA JET,BUBBLEBEAM|Primarina:SPARKLING ARIA,MOONBLAST,AQUA JET,HYDRO PUMP|Sobble:POUND,GROWL,WATER GUN,BIND|Drizzile:WATER GUN,BIND,WATER PULSE,U-TURN|Inteleon:SNIPE SHOT,WATER PULSE,SUCKER PUNCH,HYDRO PUMP|Quaxly:POUND,GROWL,WATER GUN,WING ATTACK|Quaxwell:WATER GUN,WING ATTACK,DOUBLE HIT,AQUA STEP|Quaquaval:AQUA STEP,CLOSE COMBAT,AERIAL ACE,BRAVE BIRD'.split('|').map(x=>{const[a,b]=x.split(':');return [a,b.split(',')]})));
-TW_NAME.lab=['מעבדת פרופ׳ אוק','PROF. OAK\'S LAB'];
+TW_NAME.lab=['מעבדת פרופ׳ ⁣אוק⁣','PROF. ⁣OAK⁣\'S LAB'];   // round 189b: always Oak (the cast's swap skips text between U+2063 marks)
 const monName=q=>q.nk||wmName(q.sp);
 // the party, newest first, except the lead the player picked on the phone's team page (`stage/team` {<pid>: {lead: pack key, nk: {<pack key>: nickname}}})
 function partyAll(pid){const T=S.team?.[pid]||{},L=Object.entries(S.packs?.[pid]||{}).filter(([,K])=>Number.isInteger(K?.m)&&WM[K.m]).sort((a,b)=>(b[1].t||0)-(a[1].t||0))
@@ -11906,6 +11908,8 @@ const BOT_SAY=[...SAY_POOL.g,...SAY_POOL.tr,...SAY_POOL.r,['איזה קטע','No
  ['רגע, אפשר לחזור שקף?','Wait, can we go back a slide?'],['אני ב-HP גבוה הערב','I\'m running on high HP tonight'],['זה סופר אפקטיבי!','It\'s super effective!'],['אני מתפתח עכשיו, אל תפריעו','I\'m evolving right now, don\'t interrupt'],
  ['קלאסי','Classic'],['מאה אחוז','A hundred percent'],['אני לא בוכה, יש לי משהו בעין','I\'m not crying, there\'s something in my eye'],['פרופסור אוק היה גאה','Professor Oak would be proud'],['מי עוד רעב?','Who else is hungry?'],['טוב, זה היה יפה','OK, that was beautiful'],['לא הבנתי כלום ואני מרוצה','Understood nothing and I\'m happy']];
 const isRehearsal=()=>!!S.state?.rehearsal;
+// round 189b: in a trial room this phone remembers per evening (a reset = a new evening) that it went through Oak's opening / the lab
+const eveK=k=>`psp-${k}-${ROOM.code}-${S.state?.eve||''}-${S.me}`,eveDone=k=>{try{return !!localStorage.getItem(eveK(k))}catch(e){return false}},eveSet=k=>{try{localStorage.setItem(eveK(k),'1')}catch(e){}};
 // a real phone can take a bot's place in a rehearsal: the bots keep playing only the people no phone has taken
 function botIds(){return isRehearsal()?roster().filter(p=>p.bot&&(S.joinedDev?.[p.id]||'bot')==='bot').map(p=>p.id):[]}
 const brnd=a=>a[Math.floor(Math.random()*a.length)];
@@ -12670,6 +12674,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 11/12 07:52';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 11/12 08:02';document.body.appendChild(t)}
 boot();
 </script>
