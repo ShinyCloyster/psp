@@ -3226,7 +3226,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796961200';
+const BUILDV='1796962100';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -4107,7 +4107,7 @@ function render(){
   try{lgPhonePaint()}catch(e){}
   if(!S.remoteMode&&S.game?.hand&&!S.game.g&&S.me&&person(S.me))app.querySelector('.col').insertAdjacentHTML('beforeend',`<button class="handbtn" onclick="twHand()">✋ ${ll('יש לי משהו להגיד','I have something to say')}</button>`);
   if(!S.remoteMode&&S.intro?.live&&S.me&&person(S.me))app.querySelector('.col').insertAdjacentHTML('beforeend',`<button class="btn ghost small" data-act="switch" style="margin-top:10px">${ll(`לא ${esc(person(S.me).name)}? החלפת שם`,`Not ${esc(person(S.me).name)}? Switch name`)}</button>`);
-  if(!S.remoteMode&&S.intro?.live&&isRehearsal()&&S.me&&person(S.me))app.querySelector('.col').insertAdjacentHTML('afterbegin',`<button class="btn ghost small" data-act="introskip" style="margin-bottom:10px;border-style:dashed">${ll(`⏩ ניסוי: לדלג על הפתיח של אוק`,`⏩ Rehearsal: skip Oak's opening`)}</button>`);
+  if(!S.remoteMode&&S.intro?.live&&isRehearsal()&&S.me&&person(S.me))app.querySelector('.col').insertAdjacentHTML('afterbegin',`<button class="btn ghost small" data-act="introskip" style="margin-bottom:10px;border-style:dashed">${EN?`⏩ Rehearsal: skip Oak's opening`:`⏩ ניסוי: לדלג על הפתיח של אוק`}</button>`);
   if(randLeft())app.querySelector('.col').insertAdjacentHTML('afterbegin',`<button class="btn ghost small" data-act="randfill" style="margin-bottom:10px;border-style:dashed">${ll(`🎲 ניסוי: לענות בשבילי באקראי (${randLeft()})`,`🎲 Rehearsal: answer for me at random (${randLeft()})`)}</button>`);
   if(!S.remoteMode&&S.state&&person(S.me)&&!person(S.me).remote&&!(S.intro?.live)&&/^(tr|b|r)\d$/.test(S.deck?.seg||''))app.insertAdjacentHTML('beforeend',`<button class="saybtn" data-act="say">💬</button>`);
   if(!S.remoteMode&&S.state&&S.deck?.t0&&!(S.intro?.live)&&!isPresenter(person(S.me))&&person(S.me)?.role==='self'&&/^tr\d$/.test(S.deck?.seg||'')&&!app.querySelector('.eritime'))app.insertAdjacentHTML('beforeend',`<div class="rcmini tonly"><span class="rmn"></span><span class="rml"></span><b class="rmt" style="font:400 15px var(--pixel)"></b></div>`);
@@ -4779,7 +4779,7 @@ function mirGot(m){if(S.mir&&m.t<S.mir.t&&S.mir.src!==m.src)return;const had=mir
 function mvSend(o){o={...o,at:Date.now()};if(mirRtOk()&&!ROOM.legacy)S.rt.ref('mv/'+ROOM.code+'/'+S.me).set(o).catch(()=>S.db.doc('stage/mv-'+S.me).set(o).catch(()=>{}));else S.db.doc('stage/mv-'+S.me).set(o).catch(()=>{})}
 // round 161 (Eyal): the phone is always a Game Boy. A page with no pad of its own (a question, a vote, a theory, a card) is put in the
 // Game Boy's lower half under the screen, and the screen shows the world (or the gym when the big screen has none)
-function gbWrap(app){const col=app.querySelector('.col');if(!col||ROOM.legacy||S.remoteMode||!S.state||!S.me)return;const me=person(S.me);if(!me||me.remote||isPresenter(me))return;
+function gbWrap(app){const col=app.querySelector('.col');if(!col||ROOM.legacy||S.remoteMode||!S.state||!S.me)return;const me=person(S.me);if(!me||me.remote||isPresenter(me)||S.intro?.live)return;
   if(col.querySelector('#mir:not(.mini)')||!(mirOk()||mmOk()))return;if(S.state.revealed&&S.state.result)return;
   col.querySelectorAll('.mir.mini').forEach(e=>e.remove());
   const scr=document.createElement('div');const mm=!mirOk();scr.className=mm?'gbscr gbsm gbmm':'gbscr mirm gbsm';
@@ -4961,7 +4961,7 @@ function introScript(){const L=introScript0(),I=S.intro;if(!I||!I.gk)return L;
   return [{...L[1],say:[...L[0].say.slice(0,-1),...L[1].say.slice(1)]},...L.slice(2)]}
 function introScript0(){
   const I=S.intro,self=I.role==='self',nm=I.name||'',subj=subjectName(),H=roomHost(),hn=H?.name||'',gh=(m,f)=>H?.g==='f'?f:m,eyal=!!H&&[hn,...(H.aka||[])].map(x=>String(x).trim().toLowerCase()).includes(nm.trim().toLowerCase());
-  if(EN){const open=['Hello there! Welcome to the world of PSP!','My name is Oak. People call me the Pokémon Professor.','This world is inhabited by creatures called Pokémon. Some people live with them as pets, others fight alongside them.','Myself? I study Pokémon. And tonight I\'m studying one person in particular.','But first, tell me: are you a boy or a girl?'];
+  if(EN){const open=['Hello there! Welcome to the world of Pokémon!','My name is Oak. People call me the Pokémon Professor.','This world is inhabited by creatures called Pokémon. Some people live with them as pets, others fight alongside them.','Myself? I study Pokémon. And tonight I\'m studying one person in particular.','But first, tell me: are you a boy or a girl?'];
     // round 157 (Eyal): no more handing the stage to the host (he no longer lectures part one): off to Pallet Town, and the trainer shrinks into their character
     const grandson=[...(eyal?[`Wait… ${nm}? Then you\'re my grandchild!`]:[]),`Go on, ${nm}, the world of Pokémon awaits!`,'We begin our journey where everything usually begins: in Pallet Town…'];
     if(self&&I.reh)return [{say:open,ask:'gender'},{say:[gx('Ah, a boy! Excellent.','Ah, a girl! Excellent.'),`So you\'re ${nm}!`,`Tonight your friends will help me study you, ${nm}.`,'45% of the picture is yours. The other 55% is split between them: whoever knows you better gets more.',
@@ -4977,7 +4977,7 @@ function introScript0(){
       {say:[{t:`And how many years have you known each other?`,subj:1}],ask:'years'},
       {say:[{t:`Last one: if you had to describe ${subj} in one sentence?`,subj:1}],ask:'line'},
       {say:[I.lineLater?'No problem, you can write it later from the yellow card.':`Great! It goes up on the screen when it\'s your turn.`,'Your questionnaire answers are private: the screen only shows what the group thinks together.',...grandson],ask:'done',end:1}]}
-  const open=['שלום! ברוכים הבאים לעולם של PSP!','שמי אוק. אנשים קוראים לי פרופסור הפוקימונים.','העולם הזה מלא ביצורים שנקראים פוקימונים. יש אנשים שחיים איתם כחיות מחמד, ויש שנלחמים לצידם.','ואני? אני חוקר פוקימונים. והערב אני חוקר מישהו אחד במיוחד.','אבל קודם, ספרו לי: בן או בת?'];
+  const open=[`שלום! ${gx('ברוך הבא','ברוכה הבאה')} לעולם של פוקימון!`,'שמי אוק. אנשים קוראים לי פרופסור הפוקימונים.','העולם הזה מלא ביצורים שנקראים פוקימונים. יש אנשים שחיים איתם כחיות מחמד, ויש שנלחמים לצידם.','ואני? אני חוקר פוקימונים. והערב אני חוקר מישהו אחד במיוחד.','אבל קודם, ספרו לי: בן או בת?'];
   const grandson=[...(eyal?[`רגע… ${nm}? אז ${gx('אתה','את')} ${gx('הנכד','הנכדה')} שלי!`]:[]),`קדימה ${nm}, עולם הפוקימון מחכה!`,'אנחנו מתחילים את המסע שלנו איפה שהכול בדרך כלל מתחיל: בעיר פאלט…'];
   if(self&&I.reh)return [{say:open,ask:'gender'},{say:[gx('אה, בן! מצוין.','אה, בת! מצוין.'),`אז ${gx('אתה','את')} ${nm}!`,`הערב החברים שלך יעזרו לי לחקור אותך, ${nm}.`,'45% מהתמונה שמורים לך. את 55% הנותרים מחלקים ביניהם: מי שמכיר אותך טוב יותר, מקבל יותר.',
     'המסע שלך בעולם של PSP עומד להתחיל!','עולם שלם של חלומות והרפתקאות עם פוקימונים מחכה לך.',...grandson],ask:'done',end:1}];
@@ -5038,11 +5038,11 @@ function introView(){
   const sc=introScript()[I.step],last=I.page>=sc.say.length-1,key=I.step+':'+I.page,typed=I.typed===key,asking=last&&typed&&sc.ask!=='done',cur=sc.say[I.page];
   const who={...me,name:I.name||me.name};
   const sprite=g=>roomAv(who,'f')||(avKey(who)?`img/av-f-${avKey(who)}${g==='f'?'-g':''}.webp`:`img/ow-${g==='f'?'girl':'boy'}.png`);
-  let figs=`<img class="gbp-fig" src="img/tr-oak.webp" alt="${ll(`פרופסור אוק`,`Professor Oak`)}">`;
+  let figs=`<img class="gbp-fig" src="img/tr-oak.webp?op" alt="${ll(`פרופסור אוק`,`Professor Oak`)}">`;
   if(sc.ask==='gender'&&last)figs=`<img class="gbp-fig${I.g==='m'?' pick':''}" src="img/ow-boy.png" ${ll(`alt="בן">`,`alt="Boy">`)}<img class="gbp-fig${I.g==='f'?' pick':''}" src="img/ow-girl.png" ${ll(`alt="בת">`,`alt="Girl">`)}`;
   else if(I.g&&(I.role==='self'?I.step+(I.gk?1:0)>=(I.reh?1:2):true)){
     figs+=`<img class="gbp-fig gbp-me${I.shrink?' shrink':''}" src="${sprite(I.g)}" alt="${esc(who.name)}">`;
-    if(cur&&cur.subj){const sp=subjP();figs=`<img class="gbp-fig" src="img/tr-oak.webp" alt="פרופסור אוק"><img class="gbp-fig gbp-subj" src="${roomAv(sp,'f')||(avKey(sp)?`img/av-f-${avKey(sp)}${avG(sp)}.webp`:'img/gb-'+(S.setup?.gender==='f'?'girl':'boy')+'.png')}" alt="${esc(sp.name)}">`}
+    if(cur&&cur.subj){const sp=subjP();figs=`<img class="gbp-fig" src="img/tr-oak.webp?op" alt="פרופסור אוק"><img class="gbp-fig gbp-subj" src="${roomAv(sp,'f')||(avKey(sp)?`img/av-f-${avKey(sp)}${avG(sp)}.webp`:'img/gb-'+(S.setup?.gender==='f'?'girl':'boy')+'.png')}" alt="${esc(sp.name)}">`}
   }
   let below='';
   if(asking&&sc.ask==='gender')below=`<div class="gbp-menu">${ll(`<button data-ig="m">בן</button><button data-ig="f">בת</button>`,`<button data-ig="m">Boy</button><button data-ig="f">Girl</button>`)}</div>`;
@@ -12461,6 +12461,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 188 · 11/12';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 188b · 11/12';document.body.appendChild(t)}
 boot();
 </script>
