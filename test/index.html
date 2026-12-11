@@ -3251,7 +3251,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796971866';
+const BUILDV='1796973883';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -3377,7 +3377,7 @@ async function boot(){
   S.db.doc('stage/deck').onSnapshot(sn=>{const d=sn.exists?sn.data():null;if(isScreen()){if(!S.deckLoaded){S.deck=d;S.deckLoaded=true}return}const had=!!S.deck?.t0,os=S.deck?.seg;S.deck=d;if((!had&&d?.t0)||os!==d?.seg)render();else deckLabels()},()=>{});
   S.db.doc('stage/worlds').onSnapshot(sn=>{S.wown=sn.exists?sn.data():null;if(!isScreen())try{rdFab()}catch(e){}},()=>{});
   S.db.doc('stage/league').onSnapshot(sn=>{const lg0=S.league;S.league=sn.exists?clone(sn.data()):{};if(!isScreen())lgPhoneDiff(lg0,S.league);if(isScreen()&&cur()?.kind==='league'&&!S.lgRun)$('#cv').innerHTML=leagueHTML()},()=>{});
-  S.db.doc('stage/game').onSnapshot(sn=>{if(isScreen())return;const was=S.game;S.game=sn.exists?sn.data():null;const G=S.game;
+  S.db.doc('stage/game').onSnapshot(sn=>{if(isScreen()){if(!sn.exists&&S.gameKey){S.gameKey=null;setTimeout(()=>{try{gamePub()}catch(e){}},300)}return}const was=S.game;S.game=sn.exists?sn.data():null;const G=S.game;
     if(G?.g==='bt'&&G.win&&!(was?.id===G.id&&was.win)&&(S.myG||{})['b'+G.id])sfx((S.myG||{})['b'+G.id]===G.win?'sfx-caught-mon':'sfx-ball-poof');
     if(G?.g==='mem'&&G.cur===S.me&&was?.tid!==G.tid&&!G.done)try{navigator.vibrate?.([30,60,30])}catch(e){}
     render()},()=>{});
@@ -4668,7 +4668,7 @@ function stagePhoto(){
 // The atoms go to the Realtime Database (mir/<code>, one field per atom, only what changed, at most every ~0.4 s); with no RTDB the whole
 // snapshot goes to Firestore stage/view, slower and only while the day's read meter allows. The phone draws it in the Game Boy screen.
 const MIR_ROOTS=['.lgp','#lkcam','.lsmap','.ofgym','#scmap','#scgym','#twgbox','#tw','.ctrp','.svgym','#twmini'],MIR_TXT='.qbang,.lsbub,.twbang,.lwbang';
-const MIR_OV=['#qbt','#mgbt.on','#cpop','#photoov.show'],MIR_SKIP='#segclock,#twskip,.scbox,.rcmini,.twhud,#qclock,.toast,#toast,.gear,.rkdu,#rkdu,.twmn,.twname';
+const MIR_OV=['#qbt','#mgbt.on','#cpop','#photoov.show'],MIR_SKIP='#segclock,#twskip,.scbox,.rcmini,.twhud,#qclock,.toast,#toast,.gear,.rkdu,#rkdu,.twmn,.twname,.twarr';   // round 189g: '<name> joined!' only on the big screen
 // round 162: pictures made in the page (a recast lecturer's frames are data: URLs) go once into D.U and the atoms point at them ('@id')
 const mirScrOn=id=>false; // round 161: the phone never shows a slide (Eyal); no world = the last gym (mmView)
 function mirVis(e){if(!e)return false;const r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.width>40&&r.height>40&&+cs.opacity>.05&&cs.visibility!=='hidden'&&cs.display!=='none'&&!e.classList.contains('off')&&!e.classList.contains('gone')}
@@ -12682,6 +12682,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 11/12 08:51';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 11/12 09:24';document.body.appendChild(t)}
 boot();
 </script>
