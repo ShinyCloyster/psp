@@ -1009,7 +1009,7 @@ body:has(.rcbar) .col{padding-bottom:124px}
 .labwld{position:absolute;left:0;top:0;width:256px;height:240px;transform-origin:0 0;background:url(img/lab-oak.png) 0 0/256px 240px;image-rendering:pixelated}
 .lbch{position:absolute;left:0;top:0;width:0;height:0}
 .lbch>i{position:absolute;display:block;image-rendering:pixelated;background-repeat:no-repeat}
-.lbme>i{left:-34px;top:-64px;scale:.5;transform-origin:50% 94%}
+.lbme>i{left:-34px;top:-64px;scale:.4;transform-origin:50% 94%}   /* Dec 11: the ow characters are ~25 px tall, Oak 20: same height as Oak */
 .lboak>i{left:-36px;top:-68px;scale:.3333;transform-origin:50% 94%}
 .lboak{transition:opacity .4s}.lboak.gone{opacity:0}
 .lbmo>i.lbm{left:-16px;top:-30px;width:32px;height:32px;transform-origin:50% 92%}
@@ -3251,7 +3251,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1796985997';
+const BUILDV='1796998892';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -4132,7 +4132,7 @@ function render(){
   try{lgPhonePaint()}catch(e){}
   if(!S.remoteMode&&S.game?.hand&&!S.game.g&&S.me&&person(S.me))app.querySelector('.col').insertAdjacentHTML('beforeend',`<button class="handbtn" onclick="twHand()">✋ ${ll('יש לי משהו להגיד','I have something to say')}</button>`);
   if(!S.remoteMode&&S.intro?.live&&S.me&&person(S.me))app.querySelector('.col').insertAdjacentHTML('beforeend',`<button class="btn ghost small" data-act="switch" style="margin-top:10px">${ll(`לא ${esc(person(S.me).name)}? החלפת שם`,`Not ${esc(person(S.me).name)}? Switch name`)}</button>`);
-  if(randLeft())app.querySelector('.col').insertAdjacentHTML('afterbegin',`<button class="btn ghost small" data-act="randfill" style="margin-bottom:10px;border-style:dashed">${ll(`🎲 ניסוי: לענות בשבילי באקראי (${randLeft()})`,`🎲 Rehearsal: answer for me at random (${randLeft()})`)}</button>`);
+  if(randLeft())app.querySelector('.col').insertAdjacentHTML('beforeend',`<button class="btn ghost small" data-act="randfill" style="margin:12px 0 10px;border-style:dashed">${ll(`🎲 ניסוי: לענות בשבילי באקראי (${randLeft()})`,`🎲 Rehearsal: answer for me at random (${randLeft()})`)}</button>`);
   if(!S.remoteMode&&S.state&&person(S.me)&&!person(S.me).remote&&!(S.intro?.live)&&/^(tr|b|r)\d$/.test(S.deck?.seg||''))app.insertAdjacentHTML('beforeend',`<button class="saybtn" data-act="say">💬</button>`);
   if(!S.remoteMode&&S.state&&S.deck?.t0&&!(S.intro?.live)&&!isPresenter(person(S.me))&&person(S.me)?.role==='self'&&/^tr\d$/.test(S.deck?.seg||'')&&!app.querySelector('.eritime'))app.insertAdjacentHTML('beforeend',`<div class="rcmini tonly"><span class="rmn"></span><span class="rml"></span><b class="rmt" style="font:400 15px var(--pixel)"></b></div>`);
   if(!S.remoteMode&&S.state&&!app.querySelector('.rcbig')&&isPresenter(person(S.me))&&!(S.intro?.live))app.insertAdjacentHTML('beforeend',`<div class="rcmini"><button data-act="ctlprev">▶</button><span class="rcl"></span><b class="rmt" style="font:400 13px var(--pixel)"></b><button data-act="ctlnext">◀</button></div>`);
@@ -4983,12 +4983,12 @@ function introScript0(){
       {say:[`${nm}!`,'Your very own PSP adventure is about to unfold!','A world of dreams and adventures with Pokémon awaits!',...grandson],ask:'done',end:1}];
     if(!introAsk())return [{say:open,ask:'gender'},{say:[gx('Ah, a boy! Excellent.','Ah, a girl! Excellent.'),`So you\'re ${nm}! I\'ve heard a lot about you.`,`Tonight ${subj} is looking for ${gs('his','her')} Pokémon, and you\'re here to help me find it.`,
       {t:`Here is ${subj}.`,subj:1},{t:`You know ${gs('him','her')} from an angle nobody else sees, and that\'s exactly what I need.`,subj:1},
-      {t:'Your answers are private: the screen only shows what the group thinks together.',subj:1},...grandson],ask:'done',end:1}];
+      ...grandson],ask:'done',end:1}];
     return [{say:open,ask:'gender'},{say:[gx('Ah, a boy! Excellent.','Ah, a girl! Excellent.'),`So you\'re ${nm}! I\'ve heard a lot about you.`,`Tonight ${subj} is looking for ${gs('his','her')} Pokémon, and you\'re here to help me find it.`,
       {t:`Here is ${subj}.`,subj:1},{t:`You know ${gs('him','her')} from an angle nobody else sees, and that\'s exactly what I need.`,subj:1},{t:`So where do you know ${subj} from?`,subj:1}],ask:'from'},
       {say:[{t:`And how many years have you known each other?`,subj:1}],ask:'years'},
       {say:[{t:`Last one: if you had to describe ${subj} in one sentence?`,subj:1}],ask:'line'},
-      {say:[I.lineLater?'No problem, you can write it later from the yellow card.':`Great! It goes up on the screen when it\'s your turn.`,'Your questionnaire answers are private: the screen only shows what the group thinks together.',...grandson],ask:'done',end:1}]}
+      {say:[I.lineLater?'No problem, you can write it later from the yellow card.':`Great! It goes up on the screen when it\'s your turn.`,...grandson],ask:'done',end:1}]}
   const open=['שלום! ברוכים הבאים לעולם של פוקימון!','שמי ⁣אוק⁣. אנשים קוראים לי פרופסור הפוקימונים.','העולם הזה מלא ביצורים שנקראים פוקימונים. יש אנשים שחיים איתם כחיות מחמד, ויש שנלחמים לצידם.','ואני? אני חוקר פוקימונים. והערב אני חוקר מישהו אחד במיוחד.','אבל קודם, ספרו לי: בן או בת?'];
   const grandson=[...(eyal?[`רגע… ${nm}? אז ${gx('אתה','את')} ${gx('הנכד','הנכדה')} שלי!`]:[]),`קדימה ${nm}, עולם הפוקימון מחכה!`,...(labDue()?[`אבל קודם, ${gx('בוא','בואי')} איתי למעבדה שלי. יש לי שם משהו ${gx('בשבילך','בשבילך')}…`]:['אנחנו מתחילים את המסע שלנו איפה שהכול בדרך כלל מתחיל: בעיר פאלט…'])];
   if(self)return [
@@ -4999,14 +4999,14 @@ function introScript0(){
   ];
   const meet=[gx('אה, בן! מצוין.','אה, בת! מצוין.'),`אז ${gx('אתה','את')} ${nm}! שמעתי עליך הרבה.`,`הערב ${subj} ${gs('מחפש','מחפשת')} את הפוקימון ${gs('שלו','שלה')}, ו${gx('אתה','את')} כאן כדי לעזור לי לגלות אותו.`,
       {t:`הנה ${subj}.`,subj:1},{t:`${gx('אתה מכיר','את מכירה')} ${gs('אותו','אותה')} מזווית שאף אחד אחר לא רואה, וזה בדיוק מה שאני צריך.`,subj:1}];
-  if(!introAsk())return [{say:open,ask:'gender'},{say:[...meet,{t:'התשובות שלך פרטיות: על המסך יופיע רק מה שהקבוצה חושבת ביחד.',subj:1},...grandson],ask:'done',end:1}];
+  if(!introAsk())return [{say:open,ask:'gender'},{say:[...meet,...grandson],ask:'done',end:1}];
   // round 157 (Eyal): the intro for the screen is asked here, inside Oak's opening (the yellow card stays, to change it later)
   return [
     {say:open,ask:'gender'},
     {say:[...meet,{t:`אז מאיפה ${gx('אתה מכיר','את מכירה')} את ${subj}?`,subj:1}],ask:'from'},
     {say:[{t:'וכמה שנים אתם מכירים?',subj:1}],ask:'years'},
     {say:[{t:`ושאלה אחרונה: אם ${gx('היית צריך','היית צריכה')} לתאר את ${subj} במשפט אחד?`,subj:1}],ask:'line'},
-    {say:[I.lineLater?`אין בעיה, ${gx('תוכל','תוכלי')} לכתוב אחר כך מהכרטיס הצהוב.`:'מעולה! זה יעלה על המסך כשיגיע תורך.','התשובות שלך לשאלון פרטיות: על המסך יופיע רק מה שהקבוצה חושבת ביחד.',...grandson],ask:'done',end:1},
+    {say:[I.lineLater?`אין בעיה, ${gx('תוכל','תוכלי')} לכתוב אחר כך מהכרטיס הצהוב.`:'מעולה! זה יעלה על המסך כשיגיע תורך.',...grandson],ask:'done',end:1},
   ];
 }
 
@@ -7753,13 +7753,13 @@ const RD_ROLES=[['mon','ep-2'],['cha','ep-2'],['pho','ep-2'],['ros','ep-2'],['jo
 // a file that doesn't load or isn't allowed to play leaves the beat silent, as before. M on the screen / 🎙️ on the host's remote mutes the narrator
 // (kept on that screen): everything goes back to the silent text. To add lines: put the mp3 in pub2/nr/ (ffmpeg loudnorm I=-16, mono 96k) + one entry.
 // NR_ROLES are characters only the narrator voices: never cast; with no recording (the Hat, English) Eyal reads them, as with an uncast role.
-const NARR={'ep-2':{xmon:['fq-mon',3.53,'next'],xcha:['fq-cha',3.91,'next'],xpho:['fq-pho',3.48,'next'],xrac:['fq-rac',2.78,'next']},
+const NARR={'ep-2':{xmon:['fq-mon',2.33,'next'],xcha:['fq-cha',3.08,'next'],xpho:['fq-pho',2.67,'next'],xrac:['fq-rac',1.98,'next']},
   // round 163: the six glasses on the Lake of Rage in the characters' own voices (Eyal's recordings through voice models of the Hebrew dub);
   // each goes on to the next by itself, Ash's waits for the click before Oak's 'def'
-  's-lpar':{jy:['lp-jenny',5.3,'next'],j:['lp-joy',5.36,'next'],m:['lp-misty',5.94,'next'],b:['lp-brock',5.46,'next'],g:['lp-gary',5.82,'next'],a:['lp-ash',4.68]},
+  's-lpar':{jy:['lp-jenny',3.83,'next'],j:['lp-joy',3.75,'next'],m:['lp-misty',4.58,'next'],b:['lp-brock',4.0,'next'],g:['lp-gary',3.46,'next'],a:['lp-ash',3.37]},
   // Dec 11: Team Rocket in their own voices (Eyal's recording through the dub's voice models: Jessie +12, James +3, Meowth +8, the chorus = all three);
   // 'chain' = goes on by itself only when the next beat that will really play is another recorded Rocket line, else waits for the click (Oak, the duels)
-  'rk-4':{a5:['rk-a5',1.62,'chain'],a6:['rk-a6',2.0,'chain'],a7:['rk-a7',1.42,'chain'],a8:['rk-a8',6.66,'chain'],g0:['rk-g0',5.38,'chain'],g1:['rk-g1',4.58,'chain'],g2:['rk-g2',3.3,'chain'],g3:['rk-g3',3.3,'chain'],gr1:['rk-gr1',3.96,'chain'],gr2:['rk-gr2',3.6,'chain'],gr3:['rk-gr3',3.28,'chain'],g4:['rk-g4',4.18,'chain'],g5:['rk-g5',5.1,'chain'],g7:['rk-g7',2.73,'chain'],b5:['rk-b5',2.67,'chain'],b6:['rk-b6',3.74,'chain'],c0:['rk-c0',5.86,'chain'],c2:['rk-c2',3.9,'chain'],c5:['rk-c5',6.62,'chain'],cr1:['rk-cr1',2.92,'chain'],cr2:['rk-cr2',3.08,'chain'],c8:['rk-c8',1.76,'chain'],c9:['rk-c9',2.69,'chain'],d5:['rk-d5',2.0,'chain'],m0:['rk-m0',6.14,'chain'],m0b:['rk-m0b',8.06,'chain'],m1:['rk-m1',3.34,'chain'],m2:['rk-m2',4.6,'chain'],m4:['rk-m4',7.3,'chain'],m6:['rk-m6',4.24,'chain'],m17:['rk-m17',3.16,'chain'],m23:['rk-m23',3.33,'chain']},
+  'rk-4':{a5:['rk-a5',1.37,'chain'],a6:['rk-a6',1.76,'chain'],a7:['rk-a7',1.4,'chain'],a8:['rk-a8',6.59,'chain'],g0:['rk-g0',5.26,'chain'],g1:['rk-g1',4.44,'chain'],g2:['rk-g2',2.72,'chain'],g3:['rk-g3',2.9,'chain'],gr1:['rk-gr1',3.56,'chain'],gr2:['rk-gr2',3.3,'chain'],gr3:['rk-gr3',2.99,'chain'],g4:['rk-g4',4.05,'chain'],g5:['rk-g5',4.97,'chain'],g7:['rk-g7',2.46,'chain'],b5:['rk-b5',2.45,'chain'],b6:['rk-b6',3.42,'chain'],c0:['rk-c0',5.86,'chain'],c2:['rk-c2',3.34,'chain'],c5:['rk-c5',6.42,'chain'],cr1:['rk-cr1',2.38,'chain'],cr2:['rk-cr2',2.9,'chain'],c8:['rk-c8',1.46,'chain'],c9:['rk-c9',2.3,'chain'],d5:['rk-d5',1.59,'chain'],m0:['rk-m0',6.13,'chain'],m0b:['rk-m0b',7.82,'chain'],m1:['rk-m1',2.92,'chain'],m2:['rk-m2',4.09,'chain'],m4:['rk-m4',7.26,'chain'],m6:['rk-m6',4.16,'chain'],m17:['rk-m17',2.83,'chain'],m23:['rk-m23',3.2,'chain']},
   },NR_EN={},NR_ROLES=['gio','hat','jenny','joy','misty','brock','gary','ash'];
 const NRS={a:null,k:'',t:0,to:0};
 const nrMuted=()=>{try{return localStorage.getItem('psp-nr-off')==='1'}catch(e){return false}};
@@ -7769,8 +7769,9 @@ function nrStop(){clearTimeout(NRS.t);clearTimeout(NRS.to);const a=NRS.a;NRS.a=n
 function nrBeat(sc,k,stepIn){nrStop();NRS.nx='';const e=nrOf(sc,k);if(!e||!stepIn||nrMuted())return false;const run=S.sc?.run,live=()=>S.sc?.id===sc&&S.sc?.run===run&&cur()?.id===sc;
   const a=audioNew('nr/'+e[0]+'.mp3?v='+BUILDV);a.volume=1;NRS.a=a;NRS.k=k;let ok=false;
   a.onplaying=()=>{ok=true};a.ontimeupdate=()=>{if(NRS.a===a&&!live())nrStop()};a.onerror=()=>{if(NRS.a===a)nrStop()};
-  a.onended=()=>{if(NRS.a!==a)return;nrStop();if((e[2]==='next'||(e[2]==='chain'&&nrChain(sc)))&&live()){NRS.nx=k;NRS.t=setTimeout(()=>{if(live())scGo(1)},500)}};
+  a.onended=()=>{if(NRS.a!==a)return;nrStop();if((e[2]==='next'||(e[2]==='chain'&&nrChain(sc)))&&live()){NRS.nx=k;NRS.t=setTimeout(()=>{if(live())scGo(1)},150)}};   // Dec 11: the next line right after (the files' silences are trimmed too)
   a.play().catch(()=>{if(NRS.a===a)nrStop()});
+  try{const n=scBeats(sc),nb=S.sc.b+1,nx=nb<n.length&&nrOf(sc,n[nb]?.st);if(nx&&(e[2]==='next'||e[2]==='chain')){const pa=new Audio();pa.preload='auto';pa.src='nr/'+nx[0]+'.mp3?v='+BUILDV;NRS.pre=pa}}catch(x){}   // the next line loads while this one plays
   NRS.to=setTimeout(()=>{if(NRS.a===a&&!ok)nrStop()},1500);
   return true}
 function nrChain(sc){const n=scBeats(sc).length;let nb=(S.sc?.b??-1)+1;if(sc==='rk-4')while(nb<n&&rkHide(nb))nb++;return nb<n&&!!nrOf(sc,scBeats(sc)[nb]?.st)}
@@ -11114,6 +11115,8 @@ function pqClock(){clearInterval(S.pqT);S.pqT=setInterval(()=>{const Q=S.pq;if(!
 function pqStep(){const Q=S.pq;if(Q.revealed||Q.done)return;pqReveal()}
 function pqReveal(){const Q=S.pq,it=pqItem(),id=Q.key+'-'+Q.i;Q.revealed=true;Q.revAt=Date.now();S.pqRev=S.pqRev||{};if(S.pqRev[Q.slide]){Q.got=S.pqRev[Q.slide];pqPaint();gamePub();return}S.pqRev[Q.slide]=Q.got;
   if(!(it.k==='none'&&pqNoNone(PQ[Q.key].set)))gamePlayers().forEach(p=>{const g=S.gIn?.[p.id]?.['p'+id];if(g&&g.v===it.k){const n=Q.at?.[p.id]||g.n||3;Q.scores[p.id]=(Q.scores[p.id]||0)+(4-n);Q.got.push([p.id,n]);const H=(S.pqHist=S.pqHist||{})[Q.key]||(S.pqHist[Q.key]={});(H[p.id]=H[p.id]||[]).push(n)}});
+  // Dec 11: without its summary slide (pq-stats is dropped in new rooms) the game's last round puts the points in the league (they never got there)
+  {const pre=Q.key==='pq-stats'?'pq-st-':'pq-ev-';if(SEQ.filter(x=>x.id.startsWith(pre)).pop()?.id===Q.slide&&!SEQ.some(x=>x.id===Q.key))leagueSet(Q.key,{...Q.scores})}
   albPq(it,id);sfx('sfx-dex-page-added');pqPaint();gamePub()}
 function pqNext(){const Q=S.pq;if(Q.i<Q.ord.length-1){Q.i++;pqRound();return}Q.done=true;clearInterval(S.pqT);leagueSet(Q.key,Q.scores);pqPaint();gamePub();music('mus-fr-win-wild',{loop:false,vol:.35})}
 function pqGo(d){const Q=S.pq;if(!Q||d<0||Q.slide!==cur()?.id)return false;if(Q.intro){Q.intro=false;pqRound();return true}if(Q.done||Q.revealed)return false;pqStep();return true}
@@ -12685,6 +12688,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 11/12 12:46';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 11/12 16:21';document.body.appendChild(t)}
 boot();
 </script>
