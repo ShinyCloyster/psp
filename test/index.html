@@ -2197,6 +2197,7 @@ body:has(.intronudge) #introfab{display:none}
 .rkz-d #lspan{background:#1C1A33;box-shadow:inset 0 0 0 6px #1C1A33,inset 0 0 0 10px #35365A,0 10px 0 rgba(0,0,0,.35)}.rkz-d #lspan>*:not(#rki),.rkz-d .rkthc:not(.pk){filter:brightness(.22)}.rkz-d .sclect{filter:brightness(.75) drop-shadow(0 0 14px #FFE14D) drop-shadow(0 0 30px #F7C600)}
 .rkthc.on.pk{--g:#B04DFF;--o:#D9A6FF;opacity:1!important;transition:none;background:#221640;border-color:var(--o);box-shadow:0 0 26px var(--g),inset 0 0 26px rgba(176,77,255,.45)}.rkthc.on.mw{--g:#FF5FB4;--o:#FFC2E2;background:#3A1730;box-shadow:0 0 26px var(--g),inset 0 0 26px rgba(255,95,180,.4)}
 .rkthc.pk>img{filter:drop-shadow(0 0 8px var(--g)) drop-shadow(0 0 18px var(--g))}.rkthc.pk b,.rkthc.pk p{color:#fff}.rkthc.pk small{color:var(--o)}
+.rkthc.pk p em{font-style:normal;font-weight:800;font-size:1.12em;line-height:1;color:color-mix(in srgb,var(--o) 45%,#fff);text-shadow:0 0 3px var(--g),0 0 8px var(--g),0 0 16px var(--g),0 0 30px var(--g)}
 .rkR{position:absolute;left:50%;top:44%;width:250px;z-index:38;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(0);filter:drop-shadow(0 0 18px rgba(255,40,40,.9))}
 .rkdark.on+.rkR.pop{animation:rkRpop .8s cubic-bezier(.3,1.4,.5,1) forwards,rkRp 1.4s .8s ease-in-out infinite}
 @keyframes rkRpop{0%{opacity:0;transform:translate(-50%,-50%) scale(0) rotate(-25deg)}60%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(4deg)}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}
@@ -3262,7 +3263,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1797080478';
+const BUILDV='1797081343';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -8472,18 +8473,22 @@ function rkStage(b,into,run){const key=rkKey(b),sec=key[0],K=RK_K,w=S.mn.world,l
 // round 191: Pikachu runs in from the door, everyone turns to him (their backs to the thinkers) and his lightning knocks the lights out: in the
 // dark Mewtwo (az2: Mewtwo and Mew, who turn to each other) stand where Marx (and Durkheim) stood, with a glowing outline, and their big pictures
 // take the thinkers' cards; the last bolt brings the thinkers back, he leaves, the next line follows by itself.
-// 191b: the bolts (`#rkzb`, redrawn every 55 ms, `rkBolt`) may crackle as fast as they like because they are thin; the whole screen's light changes
-// (flash / lit) stay at three in any second on purpose (photosensitivity): don't add more. The sound is one file cut to these times (thunder.py).
+// 191c (Eyal): two bursts, each as long as its sound from the games: ThunderPunch (1.27 s), a still dark where only they glow, then Thunder (1.84 s).
+// During a burst the lights stutter fast and unevenly (`strobe`) and the bolts (`#rkzb`, `rkBolt`) are redrawn every 45 ms.
 const RK_ZPK=[['marx','mewtwo','s150'],['durk','zmew','s151']];
+// the words that change on the two cards while they are Mewtwo / Mew: [he from, he to, en from, en to]
+const RK_ZPW=[[['בעלי הרכוש','המאמנים','owners','trainers'],['העובדים','הפוקימונים','workers','Pokémon']],[['ערכים משותפים','־DNA משותף','values','DNA']]];
 function rkZapOff(){(S.rkZT||[]).forEach(clearTimeout);S.rkZT=[];clearInterval(S.rkZI);['mewtwo','zmew','rkpika'].forEach(k=>mnPut(k,null));mnEl('rkpika')?.classList.remove('rkzap');
-  if($('#rkzb')){try{SFX['sfx-thunder']?.pause()}catch(e){}}['#rkzk','#rkzb','#rkzf'].forEach(q=>$(q)?.remove());rkZapCard(0);$('#scst')?.classList.remove('rkz-d','rkz-l','rkz-f','rkz-s')}
-function rkZapCard(n){document.querySelectorAll('#rki .rkthc').forEach((c,i)=>{const on=i<n,im=c.querySelector('img');c.classList.toggle('pk',on);c.classList.toggle('mw',on&&i===1);const u=on?`img/${RK_ZPK[i][2]}.webp`:`img/th-${['marx','durkheim'][i]}.webp`;if(!im.src.endsWith(u))im.src=u})}
+  if($('#rkzb')){['sfx-thunder','sfx-thunderpunch'].forEach(n=>{try{SFX[n]?.pause()}catch(e){}})}['#rkzk','#rkzb','#rkzf'].forEach(q=>$(q)?.remove());rkZapCard(0);$('#scst')?.classList.remove('rkz-d','rkz-l','rkz-f','rkz-s')}
+function rkZapCard(n){document.querySelectorAll('#rki .rkthc').forEach((c,i)=>{const on=i<n,im=c.querySelector('img');c.classList.toggle('pk',on);c.classList.toggle('mw',on&&i===1);const u=on?`img/${RK_ZPK[i][2]}.webp`:`img/th-${['marx','durkheim'][i]}.webp`;if(!im.src.endsWith(u))im.src=u;
+  const p=c.querySelector('p');p.dataset.o??=p.textContent;const h=on?RK_ZPW[i].reduce((t,w)=>t.replace(ll(w[0],w[2]),`<em>${ll(w[1],w[3])}</em>`),p.dataset.o):p.dataset.o;if(p.innerHTML!==h)p.innerHTML=h})}
 // a jagged bolt from a to b on a 6 px grid, with side branches: [points, width]
 function rkBolt(a,b,w,br){const n=Math.max(3,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/46)),out=[],P=[a],L=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=-(b[1]-a[1])/L,ny=(b[0]-a[0])/L;
   for(let i=1;i<n;i++){const t=i/n,o=(Math.random()-.5)*64;P.push([a[0]+(b[0]-a[0])*t+nx*o,a[1]+(b[1]-a[1])*t+ny*o])}P.push(b);out.push([P.map(p=>p.map(v=>Math.round(v/6)*6).join()).join(' '),w]);
   if(br)for(let i=1;i<P.length-1;i++)if(Math.random()<.34){const an=Math.atan2(b[1]-a[1],b[0]-a[0])+(Math.random()-.5)*1.9,l=70+Math.random()*170;out.push(...rkBolt(P[i],[P[i][0]+Math.cos(an)*l,P[i][1]+Math.sin(an)*l],Math.max(3,w*.5),0))}return out}
 function rkZap(b,run,pl){const C=S.sc,G=RK_G,both=b===RK_K.az2,who=RK_ZPK.slice(0,both?2:1),st=$('#scst'),live=()=>S.sc?.run===run&&cur()?.id==='rk-4',later=(ms,f)=>S.rkZT.push(setTimeout(()=>{if(live())f()},ms));C.fly=1;
   $('#mnin').insertAdjacentHTML('beforeend','<i class="rkzk" id="rkzk"></i>');st.insertAdjacentHTML('beforeend','<i class="rkzf" id="rkzf"></i><svg class="rkzb" id="rkzb" viewBox="0 0 1920 1080"></svg>');RK_ZPK.forEach(x=>{new Image().src=`img/${x[2]}.webp`});
+  ['sfx-thunderpunch','sfx-thunder'].forEach(n=>{if(!SFX[n]){const a=SFX[n]=audioNew(n+'.mp3?v='+BUILDV);a.preload='auto';a.load()}});   // ready before the strike
   const light=c=>{st.classList.remove('rkz-d','rkz-l','rkz-f');if(c)st.classList.add('rkz-'+c)},D0=mnFeet('gym',[6,20]),AT=mnFeet('gym',[6,18]),look=d=>pl.forEach(({p},i)=>later(i*50,()=>{const e=mnEl('p:'+p.id);if(e)e.querySelector('.lks').style.backgroundPosition=mnPos('p:'+p.id,d,0)}));
   const swap=(m,face)=>who.forEach(([t,k],i)=>{const at=G[t];mnAt(t,m?null:at,'d');mnAt(k,m?at:null,face?(i?'r':'l'):'d');mnEl(k)?.classList.toggle('rkgl0',!!m)});
   // where things are on the 1920 x 1080 canvas
@@ -8494,18 +8499,19 @@ function rkZap(b,run,pl){const C=S.sc,G=RK_G,both=b===RK_K.az2,who=RK_ZPK.slice(
     else if(mode==='charge'){for(let i=0;i<3;i++)arc(rnd(40,100),4)}
     else{if(Math.random()<.8)arc(rnd(60,150),5);if(Math.random()<.45){const x=Math.random()<.5?mp[0]+rnd(10,120):mp[0]+mp[2]-rnd(10,120);B.push(...rkBolt([x,mp[1]],[x+rnd(-40,40),mp[1]+rnd(220,600)],5,1))}}   // the dark: the current still runs down the walls, clear of the two who glow
     svg.innerHTML=B.map(([p,w])=>`<polyline points="${p}" stroke="#F7C600" stroke-opacity=".45" stroke-width="${w*2.6}"/><polyline points="${p}" stroke="#FFE14D" stroke-width="${w}"/><polyline points="${p}" stroke="#fff" stroke-width="${Math.max(2,w*.4)}"/>`).join('')};
-  clearInterval(S.rkZI);S.rkZI=setInterval(draw,55);
-  const shake=()=>{st.classList.remove('rkz-s');void st.offsetWidth;st.classList.add('rkz-s')},hit=(ms,d)=>{later(ms,()=>{light('f');mode='strike';draw();shake()});later(ms+80,()=>light('d'));later(ms+d,()=>{mode='run'})};
+  clearInterval(S.rkZI);S.rkZI=setInterval(draw,45);
+  const shake=()=>{st.classList.remove('rkz-s');void st.offsetWidth;st.classList.add('rkz-s')};
+  // the lamps during a burst: flash / dark / half lit, 35-95 ms each, ending in the dark; a new big strike (and a shake) every ~.4 s
+  const strobe=(at,len)=>{let x=0,k=0;const seq=['f','d','f','d','l','d'];while(x<len-60){const c=seq[k++%6];later(at+x,()=>light(c));x+=c==='f'?rnd(35,60):c==='l'?rnd(40,70):rnd(50,95)}later(at+len,()=>light('d'));
+    later(at,()=>{mode='strike';draw()});for(let y=0;y<len-250;y+=400)later(at+y,shake);later(at+len,()=>{mode='run'})};
   later(100,()=>{cmtCry(25,.7);mnWalk('rkpika',[D0,AT],'u',75)});later(400,()=>look('d'));
-  const t=1850;later(t-900,()=>{sfx('sfx-thunder',.75);mode='charge';mnEl('rkpika')?.classList.add('rkzap')});
-  hit(t,380);later(t+110,()=>{swap(1);rkZapCard(who.length)});     // strike 1: out go the lights, and there they are
-  later(t+430,()=>light('l'));later(t+510,()=>light('d'));          // the lamps try to come back
-  hit(t+780,300);                                                   // strike 2
-  later(t+1350,()=>{if(both)swap(1,1)});                            // the long dark: only they glow
-  hit(t+2300,420);later(t+2410,()=>{swap(0);rkZapCard(0)});        // strike 3: the thinkers are back
-  later(t+2660,()=>light('l'));later(t+2740,()=>light('d'));later(t+3020,()=>{light('');mode='';mnEl('rkpika')?.classList.remove('rkzap')});
-  later(t+3250,()=>mnWalk('rkpika',[AT,D0],'d',75,()=>mnPut('rkpika',null)));later(t+3550,()=>look('u'));
-  later(t+4050,()=>{C.fly=0;go(1)})}
+  const t=1500,t2=t+2500,e2=t2+1800;later(t-550,()=>{mode='charge';mnEl('rkpika')?.classList.add('rkzap')});
+  later(t,()=>sfx('sfx-thunderpunch',.9));strobe(t,1230);later(t+110,()=>{swap(1);rkZapCard(who.length)});   // out go the lights, and there they are
+  later(t+1350,()=>{if(both)swap(1,1)});                                                                   // the still dark: only they glow
+  later(t2,()=>sfx('sfx-thunder',.9));strobe(t2,1800);later(t2+1250,()=>{swap(0);rkZapCard(0)});            // the thinkers are back inside the second burst
+  later(e2+120,()=>{light('');mode='';mnEl('rkpika')?.classList.remove('rkzap')});
+  later(e2+400,()=>mnWalk('rkpika',[AT,D0],'d',75,()=>mnPut('rkpika',null)));later(e2+700,()=>look('u'));
+  later(e2+1200,()=>{C.fly=0;go(1)})}
 function rkBlast(run,delay){setTimeout(()=>{if(S.sc?.run!==run)return;const bl=$('#rkbal');if(bl){bl.classList.remove('shake');bl.classList.add('rkblast')}['jessie','james','meowth','umb'].forEach((k,i)=>{const e=mnEl(k);if(!e||e.style.display==='none')return;e.style.transition='none';e.classList.remove('rkblast');void e.offsetWidth;e.classList.add('rkblast');e.style.animationDelay=i*.06+'s'});sfx('sfx-faint-fall',.4);
   setTimeout(()=>{if(S.sc?.run!==run)return;const m=$('#lsmap');m.insertAdjacentHTML('beforeend','<i class="rkstar">✦</i>');sfx('sfx-tink',.7);setTimeout(()=>m.querySelector('.rkstar')?.remove(),1400)},1150)},delay)}
 // the green scene from the balloon: through Durkheim's mode the eight are one grey huddle; Jessie flips it to Marx's: black against white,
@@ -12743,6 +12749,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 191b · 12/12 15:01';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 191c · 12/12 15:15';document.body.appendChild(t)}
 boot();
 </script>
