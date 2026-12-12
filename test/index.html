@@ -917,6 +917,7 @@ body:has(.rcbar) .col{padding-bottom:124px}
 .mgbbox{position:absolute;left:60px;right:60px;bottom:40px;height:170px;background:#2A2E45;border:6px solid #E5E7EB;border-radius:16px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;box-shadow:inset 0 0 0 5px #4B5272}
 .mgbbox p{margin:0;font:700 46px var(--body);color:#fff}.mgst[dir=ltr] .mgbbox p{font:400 46px var(--pixel)}.mgbbox b{font:400 64px var(--pixel);color:#F2C94C}
 .mgtiny{position:absolute;top:170px;left:-80px;width:70px;image-rendering:pixelated;filter:drop-shadow(0 0 8px #F9A8D4);z-index:80;animation:mgtiny 1.8s ease-in-out forwards}@keyframes mgtiny{0%{transform:translate(0,0)}50%{transform:translate(1000px,-70px)}100%{transform:translate(2100px,10px)}}
+/* round 191: Mewtwo beside Mew, no word about it */.mgtiny.m2{top:205px;width:104px;filter:drop-shadow(0 0 8px #B79CF0);animation-delay:.13s;z-index:79}
 [dir=rtl] .mgtiny{left:auto;right:-80px;animation-name:mgtinyr}@keyframes mgtinyr{0%{transform:translate(0,0)}50%{transform:translate(-1000px,-70px)}100%{transform:translate(-2100px,10px)}}
 .mwbt{display:flex;align-items:center;gap:14px;background:linear-gradient(#FBF3DC,#CFE3A6);border:4px solid #3A3A48;border-radius:18px;padding:10px 16px;margin:4px 0 12px;color:#2A2E45}
 .mwbt img{width:96px;height:auto;image-rendering:pixelated;filter:drop-shadow(0 0 8px #F472B6);animation:mgbob 2.4s ease-in-out infinite}.mwbt small{display:block;font:700 14px var(--body);letter-spacing:.04em;opacity:.75}.mwbt b{font:800 22px var(--body)}
@@ -2186,6 +2187,7 @@ body:has(.intronudge) #introfab{display:none}
 /* round 107: course 4, second pass: the dark entrance and the R, the balloon and the dial, the slot machine and the formula */
 .rkdark{position:absolute;inset:0;z-index:37;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(circle at 50% 45%,rgba(40,0,10,.55),rgba(5,5,15,.9) 70%)}
 .rkdark.on{opacity:1}
+.rkzd{position:absolute;inset:0;z-index:36;pointer-events:none}.rkzd>i{position:absolute;inset:0;background:#05050f;opacity:0}.rkzd.dark>i{opacity:.96}.rkzd.dim>i{opacity:.3;background:#1b1440}.rkzd.bolt>i{background:#FFF6C4;opacity:.6}.rkzd svg{position:absolute;left:25%;top:0;width:50%;height:84%;opacity:0;fill:none;stroke:#FFE14D;stroke-width:9px;filter:drop-shadow(0 0 10px #fff)}.rkzd.bolt svg{opacity:1}.rkzd polyline{vector-effect:non-scaling-stroke;stroke-linejoin:bevel}
 .rkR{position:absolute;left:50%;top:44%;width:250px;z-index:38;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(0);filter:drop-shadow(0 0 18px rgba(255,40,40,.9))}
 .rkdark.on+.rkR.pop{animation:rkRpop .8s cubic-bezier(.3,1.4,.5,1) forwards,rkRp 1.4s .8s ease-in-out infinite}
 @keyframes rkRpop{0%{opacity:0;transform:translate(-50%,-50%) scale(0) rotate(-25deg)}60%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(4deg)}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}
@@ -3251,7 +3253,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1797064793';
+const BUILDV='1797079567';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -8176,7 +8178,8 @@ MN_GRID.gym={ox:0,oy:0,ts:16,g:['##.#######.##','##.#######.##','##.#######.##',
   '##.........##','##..#####..##','####.....####','#####...#####','#####...#####','#...#...#...#','#...#...#...#','#...........#','#...........#','#############']};
 MN_GRID.safari={ox:0,oy:0,ts:16,g:[]};MN_GRID.corner={ox:0,oy:0,ts:16,g:[]};
 MN_SPR.jessie=['img/ow-jessie.png',24,32,3,4,2,[1,0,2,0]];MN_SPR.james=['img/ow-james.png',24,32,3,4,2,[1,0,2,0]];MN_SPR.meowth=['img/ow-meowth.png',32,32,4,4,2,[1,2,3,0]];
-Object.assign(MN_SC,{jessie:1.3,james:1.3,meowth:.57,ev:2,durk:1.3,marx:1.3});
+MN_SPR.mewtwo=['img/rk-mewtwo.png',34,34,2,4,2,[0,1]];MN_SPR.zmew=['img/rk-mew.png',34,34,2,4,2,[0,1]];MN_SPR.rkpika=['img/ow-pika.png',32,32,4,4,2,[1,2,3,0]];  // round 191 (app/mewtwo_build.py)
+Object.assign(MN_SC,{mewtwo:1.35,zmew:1.15,rkpika:1.25,jessie:1.3,james:1.3,meowth:.57,ev:2,durk:1.3,marx:1.3});
 MN_SPR.umb=['img/ow-umbreon.png',24,24,2,4,2,[0,1,0,1]];MN_SC.umb=1.35;  // round 155: Umbreon, Team Rocket's fourth member if they win duel 1  // round 145: Meowth is half a grown-up everywhere (his 32 px = half of Jessie's 28 px x 1.3; the parade .5, the walk chrK t .5, his talking picture half height)
 const RK_EV=['vaporeon','flareon','jolteon','glaceon','espeon','leafeon','umbreon','sylveon'],RK_EVN={vaporeon:134,flareon:136,jolteon:135,glaceon:471,espeon:196,leafeon:470,umbreon:197,sylveon:700};
 const RK_EVT={vaporeon:'water',flareon:'fire',jolteon:'electric',glaceon:'ice',espeon:'psychic',leafeon:'grass',umbreon:'dark',sylveon:'fairy'};
@@ -8185,7 +8188,7 @@ const RK_COL=['#7AC74C','#6390F0','#F95587'],RK_PSP='#F2C94C',RK_GK=['g','b','p'
 const RK_WHO={oak:[['פרופ׳ אוק','Prof. Oak'],'img/tr-oak.webp'],jes:[['ג׳סי','Jessie'],'img/tr-jessie.webp'],jam:[['ג׳יימס','James'],'img/tr-james.webp'],meo:[['מיאות׳','Meowth'],'img/tr-meowth.webp'],
   gio:[['ג׳ובאני','Giovanni'],'img/tr-giovanni.webp'],jac:[['ז׳סינת','Jacinthe'],'img/tr-jacinthe.webp'],rkt:[['צוות רוקט','Team Rocket'],'img/tr-rocket.webp'],hat:[['מצנפת המיון','The Sorting Hat'],'img/rk-hat.png'],
   elsa:[['אלזה','Elsa'],'img/tr-elsa.webp','img/fem-elsa.gif'],kat:[['קטניס','Katniss'],'img/tr-katniss.webp','img/fem-katniss.gif'],bey:[['ביונסה','Beyoncé'],'img/tr-beyonce.webp','img/fem-bey.gif'],
-  mon:[['מוניקה','Monica'],'img/frf-monica.webp'],rac:[['רייצ׳ל','Rachel'],'img/frf-rachel.webp'],pho:[['פיבי','Phoebe'],'img/frf-phoebe.webp'],clef:[['קלפיירי','Clefairy'],'img/tr-clefairy.webp'],umb:[['אומבריאון','Umbreon'],'img/tr-umbreon.webp']};
+  mon:[['מוניקה','Monica'],'img/frf-monica.webp'],rac:[['רייצ׳ל','Rachel'],'img/frf-rachel.webp'],pho:[['פיבי','Phoebe'],'img/frf-phoebe.webp'],clef:[['קלפיירי','Clefairy'],'img/tr-clefairy.webp'],pika:[['פיקאצ׳ו','Pikachu'],'img/s25.webp'],umb:[['אומבריאון','Umbreon'],'img/tr-umbreon.webp']};
 // round 140: Monica, Rachel and Phoebe dress up (Holiday Armadillo) as Elsa, Katniss and Beyoncé from m9 on; the costume's name and picture
 // (for now the Elsa/Katniss/Beyoncé sprites stand in for the dressed-up Friends)
 const RK_COS={mon:[['מוניקה־אלזה','Monica-Elsa'],'img/tr-elsa.webp','elsa'],rac:[['רייצ׳ל־קטניס','Rachel-Katniss'],'img/tr-katniss.webp','kat'],pho:[['פיבי־ביונסה','Phoebe-Beyoncé'],'img/tr-beyonce.webp','bey']};
@@ -8198,10 +8201,15 @@ SC['rk-4']={rk:1,part:2,label:['למה דווקא פוקימון?','Why Pokémon
     ['f2','איך יודעים אילו יתארו אותך הכי טוב? בודקים שלושה דברים: האם הם מפורטים מספיק? מחושבים מספיק? משתנים כשהעולם משתנה?','How do you know which will describe you best? You check three things: Are they detailed enough? Calculated enough? Do they change when the world changes?','oak'],
     ['f4',`${n}, ${g('לך','לכי')} לשולחן ו${g('בחר','בחרי')} את המשקפיים שלדעתך יתארו אותך הכי טוב.`,`${n}, go to the table and pick the glasses you think will describe you best.`,'oak','pick'],
     ['a0','אה! בחרת להסתכל על עצמך דרך המשקפיים של אבות הסוציולוגיה!','Ah! You chose to look at yourself through the glasses of the fathers of sociology!','oak'],
-    ['a1','אמיל דורקהיים, צרפת, 1893: החברה היא כמו גוף אחד. כל אחד מאיתנו הוא איבר, וערכים משותפים מחזיקים את כולם יחד.','Émile Durkheim, France, 1893: society is like one body. Each of us is an organ, and shared values hold everyone together.','oak'],
-    ['a2','קרל מרקס, גרמניה, 1848: החברה היא שני מעמדות, בעלי הרכוש והעובדים, במאבק תמידי. יחד, הם ייסדו את הסוציולוגיה.','Karl Marx, Germany, 1848: society is two classes, the owners and the workers, in constant struggle. Together, they founded sociology.','oak'],
+    ['a1','קרל מרקס, גרמניה, 1848: החברה היא שני מעמדות, מי ששולט ומי שמשרת אותו. והוא הזהיר את השולטים: אתם יוצרים, במו ידיכם, את מי שיקום נגדכם.','Karl Marx, Germany, 1848: society is two classes, those who rule and those who serve them. And he warned the rulers: with your own hands, you are creating the ones who will rise against you.','oak'],
+    // round 191 (Eyal): the Mewtwo / Mew easter egg. Pikachu's lightning (rkZap) shows, for a blink, Mewtwo where Marx stands, then Mewtwo and Mew; nobody in the story notices
+    ['az1','פיקה... פיקה... צ׳ווו!','Pika... pika... chuuu!','pika','zap'],
+    ['a1b','זה הפיקאצ׳ו מקודם. הוא עוד לא סלח לנו על הכדורים. בכל אופן, זה היה מרקס. ומולו:','That\'s the Pikachu from before. He still hasn\'t forgiven us for the Poké Balls. Anyway, that was Marx. And facing him:','oak'],
+    ['a2','אמיל דורקהיים, צרפת, 1893: החברה היא גוף אחד. לכל אחד מאיתנו תפקיד אחר, אבל בכולנו חי משהו משותף, שהיה כאן הרבה לפנינו.','Émile Durkheim, France, 1893: society is one body. Each of us has a different role, but something shared lives in all of us, something that was here long before us.','oak'],
+    ['az2','פיקה... צ׳וווווו!','Pika... chuuuuuu!','pika','zap'],
+    ['a2b','שני הפכים. ויחד, הם ייסדו את הסוציולוגיה.','Two opposites. And together, they founded sociology.','oak'],
     ['a3',`${g('קח','קחי')} אותם, ונבדוק אם הם עומדים במבח—`,'Take them, and let\'s see if they pass the te—','oak','auto'],
-    ['a4','...מה זה?!','...what\'s that?!','oak','dark'],
+    ['a4','פיקאצ׳ו, די כב— ...רגע. זה לא פיקאצ׳ו.','Pikachu, that\'s enou— ...wait. That\'s not Pikachu.','oak','dark'],
     ['a5','היכונו לצרות!','Prepare for trouble!','jes'],
     ['a6','כפולות ומכופלות!','And make it double!','jam'],
     ['a7','מיאו, בדיוק!','Meowth, that\'s right!','meo'],
@@ -8283,7 +8291,7 @@ const rkKey=b=>RK_L()[b]?.[0]||'f0',rkOpt=b=>RK_L()[b]?.[4]||'';
 // the gym: Oak behind the table, the balls on it, everyone in the hall facing up, the subject at the foot of the stem
 const RK_BX=[72,104,136],RK_TY=11*16+8;
 // round 157 (Eyal): Jessie and James on one line (row 10), Meowth below James, Umbreon below Jessie (umb); the thinkers come down the side lanes (cols 2/10) from the top
-const RK_G={oak:[6,10],balls:[4,6,8],door:[6,18],row:11,me:[6,15],jes:[2,10],jam:[10,10],meo:[10,11],umb:[2,11],thTop:[[2,0],[10,0]],spots:[[5,16],[7,16],[3,17],[9,17],[2,16],[10,16],[6,17],[4,17],[8,17],[1,17],[11,17],[3,16],[9,16],[2,17],[10,17]]};
+const RK_G={oak:[6,10],balls:[4,6,8],door:[6,18],row:11,me:[6,15],jes:[2,10],jam:[10,10],meo:[10,11],umb:[2,11],thTop:[[2,0],[10,0]],durk:[3,10],marx:[9,10],spots:[[5,16],[7,16],[3,17],[9,17],[2,16],[10,16],[6,17],[4,17],[8,17],[1,17],[11,17],[3,16],[9,16],[2,17],[10,17]]};
 const RK_GCAM=[0,132,208,318];
 // the Safari Zone (map px): Team Rocket on the left of the sand, the Eeveelutions in two rows on the grass beside it
 // one (Durkheim): a huddle; two (Marx): black against white; Jolteon (ev2) wanders off to the right
@@ -8307,7 +8315,7 @@ const rkRound=k=>{const s=rkKey(k)[0];return {t:0,f:0,a:0,g:0,v:1,b:1,c:1,w:2,d:
 // a round's ball: what the subject picked, else the first one still on the table
 function rkBall(r){const M=S.rk,used=[];for(let i=0;i<r;i++)used.push(rkBall(i));const p=M.pick[r];return p!=null&&!used.includes(p)?p:[0,1,2].find(x=>!used.includes(x))}
 function rkWorldHTML(w){const[img,mw,mh]=MN_MAP[w],Z=MN_Z,pl=mnPpl();S.mnN={};pl.forEach(({p,n})=>S.mnN['p:'+p.id]=n);
-  const tr=['jessie','james','meowth','umb','durk','marx'].map(k=>rkActorHTML(k)).join('');let extra='';
+  const tr=['jessie','james','meowth','umb','durk','marx',...(w==='gym'?['mewtwo','zmew','rkpika']:[])].map(k=>rkActorHTML(k)).join('');let extra='';
   if(w==='gym'){const T=mnFeet('gym',[6,11]);extra=`<div class="rktable" style="left:${58*Z}px;top:${(11*16-6)*Z}px;width:${92*Z}px;height:${22*Z}px"></div>`+
       RK_BX.map((x,i)=>`<div class="rkball" data-i="${i}" style="left:${x*Z}px;top:${RK_TY*Z}px"><img src="img/it-poke-ball.webp" alt=""><i class="rkglw"></i></div>`).join('')+
       `<div class="rkfloat" id="rkfloat" style="left:${T[0]*Z}px;top:${(T[1]-30)*Z}px"></div>`+rkActorHTML('oak')+pl.map(({p})=>rkActorHTML('p:'+p.id,p.name)).join('')}
@@ -8325,8 +8333,8 @@ function rkEnter(it,atEnd){musPre('mus-rocket');const C=S.sc,n=scBeats(it.id).le
   rkBuild(it,!atEnd);rkApply(C.b,!atEnd);if(!atEnd)music(null)}
 function rkBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),bar=scSec(cf.bar)?.querySelector('div[style*="top:1022px"]')?.outerHTML||'',ml=EN?1920-60-MN_BW:60;
   const board=`<div class="rkbd" id="rkbd"><div class="rkr rkh"><span></span>${RK_TEST.map(t=>`<b>${ll(...t)}</b>`).join('')}</div>${[0,1,2,3].map(r=>`<div class="rkr" data-r="${r}">${rkGi(r)}<span>${r<3?ll(...RK_PAR[r]):ll('הפוקה־סושיאל פרדיגמה','The Poké-Social Paradigm')}</span>${[0,1,2].map(t=>`<i data-t="${t}"></i>`).join('')}</div>`).join('')}</div>`;
-  const th=[['durkheim',['אמיל דורקהיים','Émile Durkheim'],['צרפת · 1893','France · 1893'],['החברה היא גוף אחד, מחובר בערכים משותפים.','Society is one body, held together by shared values.'],'<i class="rkth1"></i>'],
-    ['marx',['קרל מרקס','Karl Marx'],['גרמניה · 1848','Germany · 1848'],['שני מעמדות במאבק: בעלי הרכוש והעובדים.','Two classes in struggle: owners and workers.'],'<i class="rkth2"><i></i><i></i></i>']]
+  const th=[['marx',['קרל מרקס','Karl Marx'],['גרמניה · 1848','Germany · 1848'],['שני מעמדות במאבק: בעלי הרכוש והעובדים.','Two classes in struggle: owners and workers.'],'<i class="rkth2"><i></i><i></i></i>'],
+    ['durkheim',['אמיל דורקהיים','Émile Durkheim'],['צרפת · 1893','France · 1893'],['החברה היא גוף אחד, מחובר בערכים משותפים.','Society is one body, held together by shared values.'],'<i class="rkth1"></i>']]
     .map(([t,n,w,d,ic],i)=>`<div class="rkthc" data-i="${i}"><img src="img/th-${t}.webp" alt=""><div><b>${ll(...n)}</b><small>${ll(...w)}</small><p>${ll(...d)}</p></div>${ic}</div>`).join('');
   const hp=[['gryffindor','אומץ','courage'],['slytherin','שאפתנות','ambition'],['ravenclaw','חוכמה','wisdom'],['hufflepuff','נאמנות','loyalty']].map(([h,he,en])=>`<figure><img src="img/hp-${h}.png" alt=""><small>${ll(he,en)}</small></figure>`).join('');
   const zd=URG_ZD.map(([k])=>`<img src="img/zd-${k}.png" alt="">`).join('');
@@ -8362,7 +8370,7 @@ function rkBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),bar=scSec(cf.bar)?.que
 function rkApply(b,anim){const C=S.sc,B=scBeats(C.id),L=RK_L();++C.run;clearInterval(S.scT);clearTimeout(S.rkAT);C.typing=C.fly=0;const st=$('#scst');if(!st)return;
   /* round 127: a click during the place change re-applies the beat without animation; the old timer then bailed out and left the black blink on (black stage, Jessie talking) */clearTimeout(S.rkSwT);$('#mnblink')?.classList.remove('on');
   const key=L[b][0],sec=key[0],opt=L[b][4]||'',who=L[b][3],stepIn=!!anim,run=C.run,M=S.rk;st.dataset.k=key;
-  {const w=(sec==='m'&&b>=RK_K.m9&&RK_COS[who])||RK_WHO[who],nm=st.querySelector('.scname'),lc=$('#sclect'),gf=$('#scgif');st.classList.toggle('mnsys',who==='sys');st.classList.toggle('rkclef',who==='clef'||who==='umb');st.classList.toggle('rkmeo',who==='meo');if(gf){const g=w?.[2]||'';st.classList.toggle('rkgifon',!!g);if(g&&!gf.src.endsWith(g))gf.src=g}if(w){if(nm)nm.textContent=ll(...w[0]);if(lc&&w[1]&&!lc.src.endsWith(w[1])){lc.src=w[1];lc.classList.remove('rise');void lc.offsetWidth;lc.classList.add('rise')}}}
+  {const w=(sec==='m'&&b>=RK_K.m9&&RK_COS[who])||RK_WHO[who],nm=st.querySelector('.scname'),lc=$('#sclect'),gf=$('#scgif');st.classList.toggle('mnsys',who==='sys');st.classList.toggle('rkclef',who==='clef'||who==='umb');st.classList.toggle('rkmeo',who==='meo'||who==='pika');if(gf){const g=w?.[2]||'';st.classList.toggle('rkgifon',!!g);if(g&&!gf.src.endsWith(g))gf.src=g}if(w){if(nm)nm.textContent=ll(...w[0]);if(lc&&w[1]&&!lc.src.endsWith(w[1])){lc.src=w[1];lc.classList.remove('rise');void lc.offsetWidth;lc.classList.add('rise')}}}
   // the world and its colour
   const w=RK_W[sec],map=$('#lsmap'),tint=RK_TINT[sec]||'',full=opt==='full'||opt==='ko'||(sec==='m'&&b>=RK_K.m15);
   const swap=stepIn&&S.mn.world&&S.mn.world!==w;
@@ -8433,9 +8441,10 @@ function rkStage(b,into,run){const key=rkKey(b),sec=key[0],K=RK_K,w=S.mn.world,l
     const tr={jessie:[[K.a5,K.a8],[K.b5,K.b6],[K.d4,K.d5]],james:[[K.a6,K.a8],[K.b5,K.b6],[K.d4,K.d5]],meowth:[[K.a7,K.a8],[K.b5,K.b6],[K.d4,K.d5]]},pos={jessie:G.jes,james:G.jam,meowth:G.meo,umb:G.umb};
     // round 155 (Eyal): Durkheim (a1) and Marx (a2) walk in from the door as Oak presents them, and stay while 'the fathers of sociology' (section a) lasts
     // round 157 (Eyal): they come down from the top of the screen and face us; when the lights go out for Team Rocket (a4) they run back up
-    [['durk',K.a1,[3,10],G.thTop[0]],['marx',K.a2,[9,10],G.thTop[1]]].forEach(([k,a,at,top])=>{if(b<a||sec!=='a'||b>K.a4||(b===K.a4&&into!==b)){mnPut(k,null);return}
+    rkZapOff();[['durk',K.a2,G.durk,G.thTop[0]],['marx',K.a1,G.marx,G.thTop[1]]].forEach(([k,a,at,top])=>{if(b<a||sec!=='a'||b>K.a4||(b===K.a4&&into!==b)){mnPut(k,null);return}
       if(b===K.a4){mnAt(k,at,'d');setTimeout(()=>{if(live())mnGo(k,at,top,'u',190,()=>{if(live())mnPut(k,null)})},250);return}
       if(into===b&&b===a){mnPut(k,null);setTimeout(()=>{if(live())mnGo(k,top,at,'d',140)},300);return}mnAt(k,at,'d')});
+    if(into===b&&rkOpt(b)==='zap')rkZap(b,run,pl);
     if(umbOn(b))tr.umb=[[-1,-1],[K.b5,K.b6],[K.d4,K.d5]];  // round 155: Umbreon walks in after the trio (the first range is a dummy so the round index lines up)
     Object.entries(tr).forEach(([k,R],ki)=>{const inR=R.some(([a,z],ri)=>b>=a&&b<=z&&!(b===z&&into!==b&&M.grabbed?.[ri])),arr=R.some(([a])=>a===b&&into===b);if(!inR){mnPut(k,null);return}const face=k==='jessie'||k==='umb'?'r':'l';
       if(!arr){mnAt(k,pos[k],face);return}
@@ -8451,6 +8460,24 @@ function rkStage(b,into,run){const key=rkKey(b),sec=key[0],K=RK_K,w=S.mn.world,l
   else if(w==='corner'){mnCam(RK_GC.cam,false);[['jessie',RK_GC.jes],['james',RK_GC.jam],['meowth',RK_GC.meo]].forEach(([k,p])=>mnPut(k,p,'r',0));if(umbOn(b))mnPut('umb',[74,204],'r',0);rkCorner(b,into,run)}
   // blasting off: up and away, a twinkle
   if([K.g7,K.c9,K.m23].includes(b)){if(into===b)rkBlast(run,key==='m23'?300:key==='g7'?1500:300);else{['jessie','james','meowth','umb'].forEach(k=>mnPut(k,null));$('#rkbal')?.classList.add('gone')}}}
+// round 191: Pikachu runs in from the door, everyone turns to him (their backs to the thinkers), the lightning: one ordinary flash, then the lights
+// blink and Mewtwo (az2: Mewtwo and Mew) stand where Marx (and Durkheim) stood; on the long blink of az2 they look at each other. The lights come
+// back, he leaves, the next line follows by itself. Under three flashes a second on purpose (photosensitivity): don't speed it up.
+function rkZapOff(){(S.rkZT||[]).forEach(clearTimeout);S.rkZT=[];['mewtwo','zmew','rkpika'].forEach(k=>mnPut(k,null));mnEl('rkpika')?.classList.remove('rkzap');$('#rkzd')?.remove()}
+function rkZap(b,run,pl){const C=S.sc,G=RK_G,both=b===RK_K.az2,live=()=>S.sc?.run===run&&cur()?.id==='rk-4',later=(ms,f)=>S.rkZT.push(setTimeout(()=>{if(live())f()},ms));C.fly=1;
+  $('#lsmap').insertAdjacentHTML('beforeend','<div class="rkzd" id="rkzd"><i></i><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="52,0 44,22 55,26 41,52 54,55 48,92"/><polyline points="44,22 30,38 35,42 22,60"/><polyline points="55,26 70,44 64,48 79,70"/></svg></div>');
+  const D=$('#rkzd'),light=c=>{D.className='rkzd'+(c?' '+c:'')},D0=mnFeet('gym',[6,20]),AT=mnFeet('gym',[6,18]),look=d=>pl.forEach(({p},i)=>later(i*60,()=>{const e=mnEl('p:'+p.id);if(e)e.querySelector('.lks').style.backgroundPosition=mnPos('p:'+p.id,d,0)}));
+  const swap=(m,face)=>{mnAt('marx',m?null:G.marx,'d');mnAt('mewtwo',m?G.marx:null,face?'l':'d');if(both){mnAt('durk',m?null:G.durk,'d');mnAt('zmew',m?G.durk:null,face?'r':'d')}};
+  later(150,()=>{cmtCry(25,.7);mnWalk('rkpika',[D0,AT],'u',60)});later(500,()=>look('d'));
+  const t=1900;later(t-450,()=>mnEl('rkpika')?.classList.add('rkzap'));
+  later(t,()=>{light('bolt');sfx('sfx-denied',.55);sfx('sfx-bump',.6)});       // the flash: still the thinkers
+  later(t+200,()=>light('dark'));later(t+450,()=>swap(1));
+  later(t+650,()=>light('dim'));later(t+1050,()=>light('dark'));               // a blink: the Pokémon
+  later(t+1250,()=>{if(both)swap(1,1)});
+  later(t+1450,()=>{light('dim');sfx('sfx-denied',.25)});later(t+2600,()=>light('dark'));   // the long one
+  later(t+2850,()=>swap(0));later(t+3050,()=>{light('');mnEl('rkpika')?.classList.remove('rkzap')});
+  later(t+3350,()=>{mnWalk('rkpika',[AT,D0],'d',75,()=>mnPut('rkpika',null))});later(t+3700,()=>look('u'));
+  later(t+4300,()=>{C.fly=0;go(1)})}
 function rkBlast(run,delay){setTimeout(()=>{if(S.sc?.run!==run)return;const bl=$('#rkbal');if(bl){bl.classList.remove('shake');bl.classList.add('rkblast')}['jessie','james','meowth','umb'].forEach((k,i)=>{const e=mnEl(k);if(!e||e.style.display==='none')return;e.style.transition='none';e.classList.remove('rkblast');void e.offsetWidth;e.classList.add('rkblast');e.style.animationDelay=i*.06+'s'});sfx('sfx-faint-fall',.4);
   setTimeout(()=>{if(S.sc?.run!==run)return;const m=$('#lsmap');m.insertAdjacentHTML('beforeend','<i class="rkstar">✦</i>');sfx('sfx-tink',.7);setTimeout(()=>m.querySelector('.rkstar')?.remove(),1400)},1150)},delay)}
 // the green scene from the balloon: through Durkheim's mode the eight are one grey huddle; Jessie flips it to Marx's: black against white,
@@ -9329,7 +9356,7 @@ function mgApply(b,anim){const C=S.sc,B=scBeats(C.id);++C.run;clearInterval(S.sc
   mgStage(b,anim?b:-1)}
 function mgStage(b,into){const K=MG_K,M=S.mg,run=M.run,live=()=>S.mg?.run===run&&cur()?.id==='mw-gate'&&S.sc?.b===b,st=$('#scst');
   (M.to||[]).forEach(clearTimeout);M.to=[];const later=(ms,f)=>M.to.push(setTimeout(()=>{if(live())f()},ms)),next=ms=>later(ms,()=>scGo(1));
-  document.querySelectorAll('#mnin .lsbub').forEach(e=>e.remove());document.querySelectorAll('#mnin .mggone').forEach(e=>e.classList.remove('mggone'));$('.mgtiny')?.remove();
+  document.querySelectorAll('#mnin .lsbub').forEach(e=>e.remove());document.querySelectorAll('#mnin .mggone').forEach(e=>e.classList.remove('mggone'));document.querySelectorAll('.mgtiny').forEach(e=>e.remove());
   const sl=mgSlots(),sj=subjId(),pl=twPpl(),CS=mgCastSlots(),hasSj=pl.some(p=>p.id===sj),gone=b===K.in;
   if(into===K.gate){const cam=$('#mgcam');mgCam(false);void cam.offsetWidth;requestAnimationFrame(()=>mgCam(true,true))}else mgCam(true,into===K.parade?2:false,b>=K.parade&&b<K.in);
   st.classList.toggle('glow',b>=K.sky&&(b<K.step||into===K.step));
@@ -9370,7 +9397,7 @@ function mgEnterAll(live,later){const sl=mgSlots(),sj=subjId(),pl=twPpl(),CS=mgC
   who.forEach(([k,t])=>mnPut(k,mgFeet(...t),'u'));
   who.forEach(([k,t],i)=>later(300+i*150,()=>mnWalk(k,[mgFeet(...t),mgFeet(t[0],Math.min(t[1],8.6)),mgFeet(t[0],8.6),mgFeet(...door)],'u',150,()=>{const e=mnEl(k);if(e)e.classList.add('mggone')})));
   const end=300+who.length*150+1700;later(end,()=>{sfx('sfx-door',.6);const cv=$('#cv');cv?.insertAdjacentHTML('beforeend','<i class="twblink twleague"></i>');setTimeout(()=>$('.twblink')?.remove(),1100)});
-  later(end+1500,()=>{cmtCry(151,.4);$('#scst')?.insertAdjacentHTML('beforeend','<img class="mgtiny" src="img/s151.webp" alt="">')});
+  later(end+1500,()=>{cmtCry(151,.4);$('#scst')?.insertAdjacentHTML('beforeend','<img class="mgtiny" src="img/s151.webp" alt=""><img class="mgtiny m2" src="img/s150.webp" alt="">')});
   later(end+3400,()=>{S.mg.done=1;go(1)})}
 // ---------- round 119: THE PIVOT STAGE (pv-3, replaces f-chart + f-influence in walking-world rooms; ERI1 keeps the slides) ----------
 // A live-studio-audience set: Turo (the director, in a beret) shoots Ross and Chandler stuck with a couch on the stairs (take 1),
@@ -12688,6 +12715,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 12/12 10:39';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 191 · 12/12 14:46';document.body.appendChild(t)}
 boot();
 </script>
