@@ -3263,7 +3263,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1797082658';
+const BUILDV='1797096294';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -3377,40 +3377,71 @@ async function boot(){
   render();
   S.db=roomDb(S.db);globalSubs();
   if(!ROOM.code){render();return}
-  S.db.doc('state/main').onSnapshot(s=>{S.state=s.exists?clone(s.data()):null;S.stateLoaded=true;langSync();skipSync();speedSync();changed()},()=>{});
-  S.db.doc('setup/main').onSnapshot(s=>{S.setup=s.exists?clone(s.data()):null;S.setupLoaded=true;changed()},()=>{});
-  S.db.collection('joined').onSnapshot(q=>{const was=S.joinedDev?.[S.me];S.joined=new Set(q.docs.filter(d=>(d.data()||{}).dev!=='free').map(d=>d.id));S.joinedLoaded=true;S.joinedG={};S.joinedDev={};S.joinedLab={};q.docs.forEach(d=>{const x=d.data()||{};if(x.gender)S.joinedG[d.id]=x.gender;if(x.lab!=null)S.joinedLab[d.id]=x.lab;if(x.hi!=null)(S.joinedHi=S.joinedHi||{})[d.id]=x.hi;if(x.dev)S.joinedDev[d.id]=x.dev});if(S.me&&!isScreen()&&was===DEV&&['free','bot'].includes(S.joinedDev[S.me])){nmLeave();toast(ll('המנחה שחרר את השם. בחרו את השם שלכם','The host freed this name. Pick your own name'))}changed()},()=>{});
-  S.db.doc('stage/main').onSnapshot(sn=>{S.stage=sn.exists?clone(sn.data()):null;if(isScreen())stagePhoto();else render()},()=>{});
+  S.db.doc('state/main').onSnapshot(s=>{mtDoc('state',s);S.state=s.exists?clone(s.data()):null;S.stateLoaded=true;if(isScreen())cardsNeed();langSync();skipSync();speedSync();changed()},()=>{});
+  S.db.doc('setup/main').onSnapshot(s=>{mtDoc('setup1',s);S.setup=s.exists?clone(s.data()):null;S.setupLoaded=true;if(isScreen())cardsNeed();changed()},()=>{});
+  S.db.collection('joined').onSnapshot(q=>{mtSnap('joined',q);const was=S.joinedDev?.[S.me];S.joined=new Set(q.docs.filter(d=>(d.data()||{}).dev!=='free').map(d=>d.id));S.joinedLoaded=true;S.joinedG={};S.joinedDev={};S.joinedLab={};q.docs.forEach(d=>{const x=d.data()||{};if(x.gender)S.joinedG[d.id]=x.gender;if(x.lab!=null)S.joinedLab[d.id]=x.lab;if(x.hi!=null)(S.joinedHi=S.joinedHi||{})[d.id]=x.hi;if(x.dev)S.joinedDev[d.id]=x.dev});if(S.me&&!isScreen()&&was===DEV&&['free','bot'].includes(S.joinedDev[S.me])){nmLeave();toast(ll('המנחה שחרר את השם. בחרו את השם שלכם','The host freed this name. Pick your own name'))}changed()},()=>{});
+  stOn('main',sn=>{S.stage=sn.exists?clone(sn.data()):null;if(isScreen())stagePhoto();else render()});
   // presenter remote: the phone sends next/back to stage/ctl, the screen publishes where it is to stage/deck
-  S.db.doc('stage/ctl').onSnapshot(sn=>{if(!isScreen())return;const d=sn.exists?sn.data():null;if(S.ctlN==null){S.ctlN=d?.n||0;return}if(d&&d.n!==S.ctlN){S.ctlN=d.n;if(S.screenOn){if(d.cmd)ctlCmd(d);else go(d.d>0?1:-1)}}},()=>{});
-  S.db.doc('stage/seq').onSnapshot(sn=>{if(isScreen())return;S.seqL=sn.exists?sn.data().l:null;S.seqI=sn.exists?sn.data().id||null:null;ctlJumpFill()},()=>{});
-  S.db.doc('stage/cast').onSnapshot(sn=>{if(isScreen())return;const was=S.cast;S.cast=sn.exists?sn.data():null;const me=person(S.me);if(rdOn(me)&&rdHit(S.cast?.now,me)&&was?.now?.k!==S.cast.now.k){try{navigator.vibrate?.([40,60,40])}catch(e){}sfx('sfx-excl',.5)}rdCueTick();rdHostFill()},()=>{});
-  S.db.doc('stage/note').onSnapshot(sn=>{if(isScreen())return;S.note=sn.exists?sn.data().t||'':'';noteFill()},()=>{});
-  S.db.doc('stage/deck').onSnapshot(sn=>{const d=sn.exists?sn.data():null;if(isScreen()){if(!S.deckLoaded){S.deck=d;S.deckLoaded=true}return}const had=!!S.deck?.t0,os=S.deck?.seg;S.deck=d;if((!had&&d?.t0)||os!==d?.seg)render();else deckLabels()},()=>{});
-  S.db.doc('stage/worlds').onSnapshot(sn=>{S.wown=sn.exists?sn.data():null;if(!isScreen())try{rdFab()}catch(e){}},()=>{});
-  S.db.doc('stage/league').onSnapshot(sn=>{const lg0=S.league;S.league=sn.exists?clone(sn.data()):{};if(!isScreen())lgPhoneDiff(lg0,S.league);if(isScreen()&&cur()?.kind==='league'&&!S.lgRun)$('#cv').innerHTML=leagueHTML()},()=>{});
-  S.db.doc('stage/game').onSnapshot(sn=>{if(isScreen()){if(!sn.exists&&S.gameKey){S.gameKey=null;setTimeout(()=>{try{gamePub()}catch(e){}},300)}return}const was=S.game;S.game=sn.exists?sn.data():null;const G=S.game;
+  stOn('ctl',sn=>{if(!isScreen())return;const d=sn.exists?sn.data():null;if(S.ctlN==null){S.ctlN=d?.n||0;return}if(d&&d.n!==S.ctlN){S.ctlN=d.n;ctlIn(d)}});
+  stOn('seq',sn=>{if(isScreen())return;S.seqL=sn.exists?sn.data().l:null;S.seqI=sn.exists?sn.data().id||null:null;ctlJumpFill()});
+  stOn('cast',sn=>{if(isScreen())return;const was=S.cast;S.cast=sn.exists?sn.data():null;const me=person(S.me);if(rdOn(me)&&rdHit(S.cast?.now,me)&&was?.now?.k!==S.cast.now.k){try{navigator.vibrate?.([40,60,40])}catch(e){}sfx('sfx-excl',.5)}rdCueTick();rdHostFill()});
+  stOn('note',sn=>{if(isScreen())return;S.note=sn.exists?sn.data().t||'':'';noteFill()});
+  stOn('deck',sn=>{const d=sn.exists?sn.data():null;if(isScreen()){if(!S.deckLoaded){S.deck=d;S.deckLoaded=true}return}const had=!!S.deck?.t0,os=S.deck?.seg;S.deck=d;if((!had&&d?.t0)||os!==d?.seg)render();else deckLabels()});
+  stOn('worlds',sn=>{S.wown=sn.exists?sn.data():null;if(!isScreen())try{rdFab()}catch(e){}});
+  stOn('league',sn=>{const lg0=S.league;S.league=sn.exists?clone(sn.data()):{};if(!isScreen())lgPhoneDiff(lg0,S.league);if(isScreen()&&cur()?.kind==='league'&&!S.lgRun)$('#cv').innerHTML=leagueHTML()});
+  stOn('game',sn=>{if(isScreen()){if(!sn.exists&&S.gameKey){S.gameKey=null;setTimeout(()=>{try{gamePub()}catch(e){}},300)}return}const was=S.game;S.game=sn.exists?sn.data():null;const G=S.game;
     if(G?.g==='bt'&&G.win&&!(was?.id===G.id&&was.win)&&(S.myG||{})['b'+G.id])sfx((S.myG||{})['b'+G.id]===G.win?'sfx-caught-mon':'sfx-ball-poof');
     if(G?.g==='mem'&&G.cur===S.me&&was?.tid!==G.tid&&!G.done)try{navigator.vibrate?.([30,60,30])}catch(e){}
-    render()},()=>{});
-  S.db.doc('stage/quiz').onSnapshot(sn=>{const was=S.quiz;S.quiz=sn.exists?sn.data():null;if(isScreen())return;const Q=S.quiz,m=Q?.type&&(S.myQ||{})[Q.type];
-    if(Q?.revealed&&m&&!(was?.type===Q.type&&was.revealed)&&person(S.me)&&!isPresenter(person(S.me)))sfx(m.g===Q.type?'sfx-caught-mon':'sfx-ball-poof');render()},()=>{});
+    render()});
+  stOn('quiz',sn=>{const was=S.quiz;S.quiz=sn.exists?sn.data():null;if(isScreen())return;const Q=S.quiz,m=Q?.type&&(S.myQ||{})[Q.type];
+    if(Q?.revealed&&m&&!(was?.type===Q.type&&was.revealed)&&person(S.me)&&!isPresenter(person(S.me)))sfx(m.g===Q.type?'sfx-caught-mon':'sfx-ball-poof');render()});
   rtInit();
-  S.db.collection('stage').onSnapshot(q=>{if(isScreen()){try{meterAdd(q.docChanges().length*(S.stageSeen?(S.joined?.size||0)+1:1))}catch(e){}}S.stageSeen=true;S.guesses={};S.album=null;S.trades={};S.packs=null;S.team=null;S.albx=null;q.docs.forEach(d=>{if(d.id==='album')S.album=clone(d.data());if(d.id==='packs')S.packs=clone(d.data());if(d.id==='team')S.team=clone(d.data());if(d.id==='albx')S.albx=clone(d.data());if(d.id==='view'&&!isScreen()){const x=d.data()||{};if(x.t&&x.t!==S.mirFsT){S.mirFsT=x.t;let D=null;try{D=JSON.parse(x.v||'null')}catch(e){}if(D&&D.v===2)mirGot({D,t:x.t,src:'fs'})}}if(d.id.startsWith('trade-'))S.trades[d.id.slice(6)]=clone(d.data());if(d.id.startsWith('q-'))S.guesses[d.id.slice(2)]=clone(d.data());if(d.id.startsWith('say-')&&isScreen())sayIn(d.id.slice(4),d.data());if(d.id.startsWith('g-')){const G=S.gIn||(S.gIn={}),k=d.id.slice(2);G[k]=isScreen()&&botIds().includes(k)?{...clone(d.data()),...(G[k]||{})}:clone(d.data())}if(d.id.startsWith('mv-')&&isScreen()){const M=S.mv||(S.mv={}),p=d.id.slice(3),x=clone(d.data()),L=S.mvFs||(S.mvFs={}),j=JSON.stringify(x);if(L[p]!==j){const first=L[p]==null;L[p]=j;if(!first||!M[p])M[p]=x}}if(d.id.startsWith('hand-')&&isScreen()){const at=+d.data().at||0;(S.hands||(S.hands={}))[d.id.slice(5)]=at;if(S.handHeard!=null&&at>S.handHeard&&Date.now()-at<8000)exclSfx();S.handHeard=Math.max(S.handHeard??Date.now(),at)}if(d.id.startsWith('intro-')){const x=d.data()||{};(S.intros||(S.intros={}))[d.id.slice(6)]={f:String(x.f||'').slice(0,90),s:String(x.s??x.t??'').slice(0,240),y:Number.isFinite(+x.y)&&x.y!==''&&x.y!=null?Math.max(0,Math.min(99,Math.round(+x.y))):null}}});if(isScreen()&&cur()?.id==='o-friends'&&S.ofr){const k=JSON.stringify(S.intros||{});if(k!==S.introK){S.introK=k;const y=document.querySelector('.ofsay');if(y&&!S.ofrHold)ofrPaint()}}if(isScreen())twHands();S.sayInit=true;gameIn();if(!isScreen()){const mg=S.gIn?.[S.me];if(mg&&JSON.stringify(mg)!==JSON.stringify(S.myG||{})){S.myG={...mg};if(S.game?.g)render()}}const was=S.stageLoaded;S.stageLoaded=true;if(!was&&!isScreen())render();if(isScreen()){quizBoardUpdate();qbSync()}else{const m=S.guesses[S.me];if(JSON.stringify(m||{})!==JSON.stringify(S.myQ||{})){S.myQ=m||{};render()}if(!isScreen()){albTick();try{evoTick()}catch(e){}}}if(isScreen()){albBotTrades();packBots()}else packFab()},()=>{});
-  S.db.collection('remote').onSnapshot(q=>{S.remote={};q.docs.forEach(d=>{S.remote[d.id]=clone(d.data())});if(S.remoteMode&&S.rid&&S.remote[S.rid]&&(!S.rdoc||!S.rdoc.started))S.rdoc={...clone(S.remote[S.rid]),started:true};changed()},()=>{});
-  S.db.collection('setup').onSnapshot(q=>{S.assets={};S.assetPeople={};q.docs.forEach(d=>{if(!d.id.startsWith('asset-'))return;const x=clone(d.data());S.assets[d.id.slice(6)]=x;if(x.person)(S.assetPeople[x.person]||(S.assetPeople[x.person]={}))[x.kind]=x.data});S.assetsLoaded=true;chrApply();if(!ROOM.legacy)castLoad().then(()=>{castApplyPQ();if(!isScreen())albTick()});changed()},()=>{});
-  S.db.collection('answers').onSnapshot(q=>{
+  S.db.collection('stage').onSnapshot(q=>{mtSnap('stage',q);S.stageSeen=true;stFire(q);S.guesses={};S.album=null;S.trades={};S.packs=null;S.team=null;S.albx=null;q.docs.forEach(d=>{if(d.id==='album')S.album=clone(d.data());if(d.id==='packs')S.packs=clone(d.data());if(d.id==='team')S.team=clone(d.data());if(d.id==='albx')S.albx=clone(d.data());if(d.id==='view'&&!isScreen()){const x=d.data()||{};if(x.t&&x.t!==S.mirFsT){S.mirFsT=x.t;let D=null;try{D=JSON.parse(x.v||'null')}catch(e){}if(D&&D.v===2)mirGot({D,t:x.t,src:'fs'})}}if(d.id.startsWith('trade-'))S.trades[d.id.slice(6)]=clone(d.data());if(d.id.startsWith('q-'))S.guesses[d.id.slice(2)]=clone(d.data());if(d.id.startsWith('say-')&&isScreen())sayIn(d.id.slice(4),d.data());if(d.id.startsWith('g-')){const G=S.gIn||(S.gIn={}),k=d.id.slice(2);G[k]=isScreen()&&botIds().includes(k)?{...clone(d.data()),...(G[k]||{})}:clone(d.data())}if(d.id.startsWith('mv-')&&isScreen()){const M=S.mv||(S.mv={}),p=d.id.slice(3),x=clone(d.data()),L=S.mvFs||(S.mvFs={}),j=JSON.stringify(x);if(L[p]!==j){const first=L[p]==null;L[p]=j;if(!first||!M[p])M[p]=x}}if(d.id.startsWith('hand-')&&isScreen()){const at=+d.data().at||0;(S.hands||(S.hands={}))[d.id.slice(5)]=at;if(S.handHeard!=null&&at>S.handHeard&&Date.now()-at<8000)exclSfx();S.handHeard=Math.max(S.handHeard??Date.now(),at)}if(d.id.startsWith('intro-')){const x=d.data()||{};(S.intros||(S.intros={}))[d.id.slice(6)]={f:String(x.f||'').slice(0,90),s:String(x.s??x.t??'').slice(0,240),y:Number.isFinite(+x.y)&&x.y!==''&&x.y!=null?Math.max(0,Math.min(99,Math.round(+x.y))):null}}});if(isScreen()&&cur()?.id==='o-friends'&&S.ofr){const k=JSON.stringify(S.intros||{});if(k!==S.introK){S.introK=k;const y=document.querySelector('.ofsay');if(y&&!S.ofrHold)ofrPaint()}}if(isScreen())twHands();S.sayInit=true;gameIn();if(!isScreen()){const mg=S.gIn?.[S.me];if(mg&&JSON.stringify(mg)!==JSON.stringify(S.myG||{})){S.myG={...mg};if(S.game?.g)render()}}const was=S.stageLoaded;S.stageLoaded=true;if(!was&&!isScreen())render();if(isScreen()){quizBoardUpdate();qbSync()}else{const m=S.guesses[S.me];if(JSON.stringify(m||{})!==JSON.stringify(S.myQ||{})){S.myQ=m||{};render()}if(!isScreen()){albTick();try{evoTick()}catch(e){}}}if(isScreen()){albBotTrades();packBots()}else packFab()},()=>{});
+  S.db.collection('remote').onSnapshot(q=>{mtSnap('remote',q);S.remote={};q.docs.forEach(d=>{S.remote[d.id]=clone(d.data())});if(S.remoteMode&&S.rid&&S.remote[S.rid]&&(!S.rdoc||!S.rdoc.started))S.rdoc={...clone(S.remote[S.rid]),started:true};changed()},()=>{});
+  S.db.collection('setup').onSnapshot(q=>{mtSnap('setup',q);S.assets={};S.assetPeople={};q.docs.forEach(d=>{if(!d.id.startsWith('asset-'))return;const x=clone(d.data());S.assets[d.id.slice(6)]=x;if(x.person)(S.assetPeople[x.person]||(S.assetPeople[x.person]={}))[x.kind]=x.data});S.assetsLoaded=true;chrApply();if(!ROOM.legacy)castLoad().then(()=>{castApplyPQ();if(!isScreen())albTick()});changed()},()=>{});
+  if(ansFull())ansAll();
+}
+// ----- round 192: FEWER READS. Every change costs one read per listener, so a device listens only to what it shows.
+// ANSWERS: the screen (and the admin, and ERI1) hears everyone. A phone hears only its own questionnaire (ansMine) until it shows results:
+// the personal summary, the Hall of Fame result, a closed room (ansAll). Who finished the round reaches phones in the mirror (D.pr).
+const ansFull=()=>isScreen()||ROOM.legacy||hashParts().mode==='admin';
+function ansAll(){if(S.ansOn)return S.ansOn===2;if(!S.db||!ROOM.code)return false;S.ansOn=1;
+  S.ansUn=S.db.collection('answers').onSnapshot(q=>{if(!S.ansOn)return;mtSnap('answers',q);
     q.docs.forEach(d=>{if(!(d.id===S.me&&S.saving))S.answers[d.id]=clone(d.data())});
     q.docChanges().forEach(c=>{if(c.type==='removed')delete S.answers[c.doc.id]});
-    changed();
-  },()=>{});
-}
+    S.ansOn=2;changed();
+  },()=>{S.ansOn=2;changed()});return false}
+// true once this phone's own saved answers are here: nothing may be answered (and saved over them) before that
+function ansMine(){const id=S.me;if(!id)return false;if(ansFull())return true;
+  if(S.mineId!==id){try{S.mineUn&&S.mineUn()}catch(e){}S.mineId=id;S.mineOk=false;let had=false;
+    S.mineUn=S.db.doc('answers/'+id).onSnapshot(d=>{if(S.mineId!==id)return;if(!d.exists&&d.metadata?.fromCache&&!S.mineOk)return;
+      if(d.exists){had=true;if(!S.saving)S.answers[id]=clone(d.data())}else if(had){had=false;delete S.answers[id]}
+      S.mineOk=true;changed()},()=>{if(S.mineId===id){S.mineOk=true;changed()}})}
+  return S.mineOk}
+// a new evening in the same room (a reset): the phone goes back to hearing only itself
+function ansDrop(){if(ansFull())return;try{S.ansUn&&S.ansUn();S.mineUn&&S.mineUn()}catch(e){}S.ansUn=S.mineUn=null;S.ansOn=0;S.mineId=null;S.mineOk=false;S.answers={}}
+async function ansWait(){for(let i=0;i<80&&!ansAll();i++)await new Promise(r=>setTimeout(r,100))}
+// STAGE DOCS: one listener on the room's stage collection hands each doc to its handler when it changed
+const ST_ON={},ST_LAST={};
+function stOn(id,f){ST_ON[id]=f}
+function stFire(q){const m={};q.docs.forEach(d=>{if(ST_ON[d.id])m[d.id]=d.data()});
+  for(const id in ST_ON){const ex=id in m,j=ex?JSON.stringify(m[id]):'';if(ST_LAST[id]===j)continue;ST_LAST[id]=j;try{ST_ON[id]({exists:ex,data:()=>m[id]})}catch(e){console.error('stage/'+id,e)}}}
 // rooms list (host) and saved personal cards (everyone): outside any one room
 function globalSubs(){
   const raw=S.db.raw,FP=firebase.firestore.FieldPath.documentId();
-  raw.collection('stage').orderBy(FP).startAt('card-').endAt('card-\uf8ff').onSnapshot(q=>{S.cardDocs={};q.docs.forEach(d=>{S.cardDocs[d.id.slice(5)]=clone(d.data())});const was=S.cardsLoaded;S.cardsLoaded=true;if(!isScreen()&&(!was||hashParts().mode==='card'))render();else if(isScreen())renderPanel()},()=>{});
+  if(hashParts().mode==='admin'||ROOM.legacy||(isScreen()&&!ROOM.code))cardsAllSub();
   if((isScreen()||hashParts().mode==='admin')&&!ROOM.code)raw.collection('state').onSnapshot(q=>{S.roomList=q.docs.filter(d=>d.id!=='rooms').map(d=>({code:d.id==='main'?LEGACY_ROOM:d.id,...clone(d.data())}));invReserve();render()},()=>{});
 }
+// SUMMARY CARDS of past evenings are loaded only where they are shown: all of them for the admin and the rooms list, this evening's for its
+// screen, a phone's own for its summary, and one by its code (#c=)
+function cardsGot(){S.cardsLoaded=true;if(isScreen())renderPanel();else render()}
+function cardsAllSub(){if(S.cardsAll)return;S.cardsAll=1;const raw=S.db.raw,FP=firebase.firestore.FieldPath.documentId();
+  raw.collection('stage').orderBy(FP).startAt('card-').endAt('card-\uf8ff').onSnapshot(q=>{mtSnap('cards',q,1);S.cardDocs={};q.docs.forEach(d=>{S.cardDocs[d.id.slice(5)]=clone(d.data())});const was=S.cardsLoaded;if(isScreen()||!was||hashParts().mode==='card')cardsGot()},()=>{})}
+function cardsNeed(pid){if(S.cardsAll||!S.db||!S.state||!S.setupLoaded)return;const k=eveKey(),key=k+'|'+(pid||'');if(S.cardsKey===key)return;S.cardsKey=key;S.cardsLoaded=false;
+  try{S.cardsUn&&S.cardsUn()}catch(e){}
+  let q=S.db.raw.collection('stage').where('eve','==',k);if(pid)q=q.where('pid','==',pid);
+  S.cardsUn=q.onSnapshot(q=>{if(S.cardsKey!==key)return;mtSnap('cards',q,1);S.cardDocs=S.cardDocs||{};q.docs.forEach(d=>{if(d.id.startsWith('card-'))S.cardDocs[d.id.slice(5)]=clone(d.data())});cardsGot()},e=>{console.warn('cards',e);cardsAllSub()})}
+function cardOne(c){if(S.cardsAll||S.cardOneId===c)return;S.cardOneId=c;S.cardsLoaded=false;rawOnce('stage/card-'+c).then(d=>{if(d)(S.cardDocs=S.cardDocs||{})[c]=clone(d);cardsGot()})}
 // a phone opened from the invitation (?n=<name>): that name is picked by itself, once
 function autoPickName(){const qn=(new URLSearchParams(location.search).get('n')||'').trim();if(!qn||S.me||S.qnDone)return '';const pp=inRoom().find(p=>String(p.name||'').trim()===qn&&(!S.joined?.has(p.id)||S.joinedDev?.[p.id]==='bot'));if(pp){S.qnDone=1;setTimeout(()=>{S.me=pp.id;store.set('psp-me',S.me);store.set('psp-eve',String(S.state?.eve||''));S.view='';S.joinSent=false;render()},0)}return ''}
 function joinView(){
@@ -3422,7 +3453,7 @@ function joinView(){
   ${pastCardsHTML()}<p class="center" style="margin:18px 0 4px"><a href="#screen" onclick="setTimeout(()=>location.reload(),50)" class="muted" style="font-size:13px;text-decoration:underline">${ll('מארח? כניסה למסך הגדול','Host? Open the big screen')}</a></p>`}
 const ADMIN_CODE='CLOY';
 function tryJoin(v){v=(v||'').trim().toUpperCase();if(v===ADMIN_CODE){location.hash='admin';location.reload();return}
-  if(/^[A-Z0-9]{6}$/.test(v)){const c=v.toLowerCase();if(S.cardsLoaded&&!S.cardDocs?.[c]){toast(ll('לא מצאתי סיכום עם הקוד הזה','No summary found with that code'));return}location.hash='c='+c;return}
+  if(/^[A-Z0-9]{6}$/.test(v)){const c=v.toLowerCase();rawOnce('stage/card-'+c).then(d=>{if(d===null)toast(ll('לא מצאתי סיכום עם הקוד הזה','No summary found with that code'));else location.hash='c='+c});return}
   if(!/^[A-Z0-9]{4}$/.test(v)){toast(ll('קוד חדר הוא 4 תווים, קוד סיכום אישי הוא 6','A room code is 4 characters, a personal summary code is 6'));return}
   const ref=S.db.raw.doc(v===LEGACY_ROOM?'state/main':'state/'+v);let done=false;
   const un=ref.onSnapshot(sn=>{if(done)return;done=true;try{un&&un()}catch(e){}if(sn.exists){RAWSTORE.set('psp-room',v);location.hash='r='+v;location.reload()}else toast(ll('לא מצאתי חדר עם הקוד הזה','No room found with that code'))},()=>toast(ll('לא הצלחתי לבדוק את הקוד','Couldn\'t check the code')))}
@@ -4156,7 +4187,18 @@ function render(){
 // ----- presenter remote -----
 function presenterName(){const v=S.state?.presenter;return v==null?(ROOM.legacy?'אייל':''):v}
 function isPresenter(me){return !!me&&!me.remote&&presenterName()!==''&&String(me.name||'').trim()===presenterName()}
-function sendCtl(d){try{navigator.vibrate?.(25)}catch(e){}S.db.doc('stage/ctl').set({n:Date.now(),d,by:S.me||''}).catch(()=>toast(ll('לא הצלחתי לשלוח למסך','Couldn\'t send to the screen')))}
+// round 192: the remote's presses go to the screen alone, on the fast channel (RTDB mv/<room>/_ctl). The screen answers with the press's
+// number (mir/<room>-ck); no answer in 1.5 s = the old way too (Firestore stage/ctl). The screen runs each number once.
+async function ctlPush(o){const m={n:Date.now(),d:0,...o,by:S.me||''};if(S.ctlT&&m.n<=S.ctlT)m.n=S.ctlT+1;S.ctlT=m.n;const fs=()=>S.db.doc('stage/ctl').set(m);
+  if(!mirRtOk()||ROOM.legacy)return fs();
+  if(!S.ckOn){S.ckOn=1;S.rt.ref('mir/'+ROOM.code+'-ck').on('value',s=>{S.ctlCk=Math.max(S.ctlCk||0,+s.val()||0)})}
+  S.rt.ref('mv/'+ROOM.code+'/_ctl').set({...m,at:m.n}).catch(()=>{});
+  for(let i=0;i<30;i++){await new Promise(r=>setTimeout(r,50));if((S.ctlCk||0)>=m.n)return}
+  return fs()}
+function ctlIn(d){const L=S.ctlDone||(S.ctlDone=[]);if(!d||L.includes(d.n))return;L.push(d.n);if(L.length>60)L.shift();if(!d.by)S.ctlFree=1;
+  if(S.screenOn){if(d.cmd)ctlCmd(d);else go(d.d>0?1:-1)}}
+function ctlRtIn(d){if(S.ctlR==null){S.ctlR=d?.n||0;return}if(!d||d.n===S.ctlR)return;S.ctlR=d.n;S.rt.ref('mir/'+ROOM.code+'-ck').set(d.n).catch(()=>{});ctlIn(d)}
+function sendCtl(d){try{navigator.vibrate?.(25)}catch(e){}ctlPush({d}).catch(()=>toast(ll('לא הצלחתי לשלוח למסך','Couldn\'t send to the screen')))}
 function remoteClock(){const I=schedInfo(S.deck,Date.now());
   document.querySelectorAll('.rctime').forEach(c=>{if(!I){c.querySelector('.rtn').textContent=ll('הלו״ז','Schedule');c.querySelector('.rtl').textContent='';c.querySelector('.rts').textContent=ll('השעון מתחיל כשעוברים מהשקף הראשון.','The clock starts when you move past the first slide.');return}
     c.querySelector('.rtn').textContent=I.name+' · '+I.len+ll(' דק׳',' min');const l=c.querySelector('.rtl');l.textContent=mmss(I.left);l.style.color=I.left<0?'#FF6B6B':I.left<1?'var(--gold)':'var(--ok)';
@@ -4279,7 +4321,7 @@ function ctlJumpFill(){const el=$('#rcjt');if(!el)return;if(el.contains(document
 function nowOne(){let shown=!!document.querySelector('.rcnow .glh');['rcrk','rcwk','rcey','rcmem','rcbt'].forEach(id=>{const el=document.getElementById(id);if(!el)return;if(el.hidden){el.style.display='';return}el.style.display=shown?'none':'';shown=true})}
 // a hint inside the memory/battles card when the evening runs late
 function lateHint(min){const I=schedInfo(S.deck,Date.now()),lt=I?Math.round(I.late):0;return lt>0?`<p style="margin:0 0 8px;font-size:14px;color:#FF8A80">${ll(`מאחרים ${lt} דק׳. דילוג יחזיר כ־${min} דק׳.`,`${lt} min behind. Skipping gives back about ${min} min.`)}</p>`:''}
-function sendCmd(o){try{navigator.vibrate?.(25)}catch(x){}S.db.doc('stage/ctl').set({n:Date.now(),d:0,...o,by:S.me||''}).then(()=>toast(ll('נשלח למסך','Sent to the screen'))).catch(()=>toast(ll('לא הצלחתי לשלוח למסך','Couldn\'t send to the screen')))}
+function sendCmd(o){try{navigator.vibrate?.(25)}catch(x){}ctlPush(o).then(()=>toast(ll('נשלח למסך','Sent to the screen'))).catch(()=>toast(ll('לא הצלחתי לשלוח למסך','Couldn\'t send to the screen')))}
 // ----- type-guessing game during the 18 types -----
 const QBALL=[null,['it-ultra-ball',ll('אולטרה בול','Ultra Ball'),3],['it-great-ball',ll('גרייט בול','Great Ball'),2],['it-poke-ball',ll('פוקה בול','Poké Ball'),1]];
 const qIcon=(t,sz)=>`<span class="qic" style="width:${sz}px;height:${sz}px;background:${TYPE_COL[t]}"><svg viewBox="0 0 512 512">${TICON[t]}</svg></span>`;
@@ -4312,7 +4354,7 @@ function cardCodeFor(pid){const e=eveKey();return Object.keys(S.cardDocs||{}).fi
 async function saveCard(p){let c=cardCodeFor(p.id);if(c)return c;const ctx=ctxFor(p);if(!ctx)return null;
   c=Array.from({length:6},()=>CODE_ABC[Math.floor(Math.random()*CODE_ABC.length)]).join('');
   const d={v:1,code:c,eve:eveKey(),at:new Date().toISOString(),...ctx};(S.cardDocs||(S.cardDocs={}))[c]=d;await S.db.doc('stage/card-'+c).set(d);return c}
-async function ensureCards(){if(!S.engine)return;for(const p of roster()){const a=answersOf(p.id);if(a&&Object.keys(a).length)await saveCard(p).catch(()=>{})}}
+async function ensureCards(){if(!S.engine)return;if(!S.cardsAll){cardsNeed();for(let i=0;i<50&&!S.cardsLoaded;i++)await new Promise(r=>setTimeout(r,100))}for(const p of roster()){const a=answersOf(p.id);if(a&&Object.keys(a).length)await saveCard(p).catch(()=>{})}}
 function myCards(){try{return JSON.parse(store.get('psp-cards')||'[]')}catch(e){return []}}
 function rememberCard(d){const L=myCards().filter(x=>x.code!==d.code);L.unshift({code:d.code,name:d.name,subject:d.subject,at:d.at});store.set('psp-cards',JSON.stringify(L.slice(0,20)))}
 // Eri's evening keeps the engine exactly as it was that night (no calibration)
@@ -4321,7 +4363,7 @@ function engFor(e){if(ROOM.legacy&&e){delete e.calib;const i=e.axes.evo.indexOf(
 function needEngine(){if(S.engine&&S.sprites)return true;if(!S.cardLoad){S.cardLoad=true;Promise.all([fetch('engine.json?v='+BUILDV).then(r=>r.json()),fetch('sprites.json?v='+BUILDV).then(r=>r.json())]).then(([e,sp])=>{S.engine=engFor(e);S.sprites=sp;render()}).catch(()=>{S.cardLoad=false})}return false}
 function cardImgHTML(fname){return S.cardImg&&S.cardImg!=='err'?`<img src="${S.cardImg}" ${ll(`alt="הכרטיס שלך"`,`alt="Your card"`)} style="width:100%;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.4)"><a class="btn" href="${S.cardImg}" download="PSP-${esc(fname)}.png" style="text-align:center;text-decoration:none">${ll(`⬇ הורדה</a>${selfShareBtn('PSP-'+fname+'.png')}<p class="muted center" style="font-size:13px">באייפון: לחיצה ארוכה על התמונה ← שמירה בתמונות</p>`,`⬇ Download</a>${selfShareBtn('PSP-'+fname+'.png')}<p class="muted center" style="font-size:13px">On iPhone: long-press the image → Add to Photos</p>`)}`:S.cardImg==='err'?ll('<p class="muted">לא הצלחתי ליצור את הכרטיס.</p>','<p class="muted">Couldn\'t create the card.</p>'):'<div class="card center"><div class="ball wobble" style="--s:90px"></div></div>'}
 function codeBox(c){return c?`<div class="card" style="text-align:center"><p class="muted" style="margin:0 0 6px">${ll(`הקוד האישי שלך, כדי לחזור לכרטיס גם אחרי שהערב מתאפס:`,`Your personal code, to get back to your card even after the evening resets:`)}</p><p style="font:400 22px var(--pixel);letter-spacing:4px;color:var(--gold);margin:0 0 8px;direction:ltr">${esc(c.toUpperCase())}</p><button class="btn ghost small" data-act="copylink" data-code="${esc(c)}">${ll(`העתקת הקישור האישי`,`Copy personal link`)}</button></div>`:''}
-function archCardView(code){
+function archCardView(code){if(S.db)cardOne(code);
   if(!S.db||!S.cardsLoaded||!needEngine())return `<p class="eyebrow">PSP · YOUR CARD</p>${ll(`<h1>מחפשים את הכרטיס…</h1>`,`<h1>Looking for the card…</h1>`)}`;
   const d=S.cardDocs?.[code];
   if(!d)return `<p class="eyebrow">PSP · YOUR CARD</p>${ll(`<h1>לא מצאנו כרטיס כזה</h1><p class="muted">בדקו שהקוד נכון (6 תווים).</p>`,`<h1>No such card</h1><p class="muted">Check the code is right (6 characters).</p>`)}<a class="btn ghost" href="#" ${ll(`style="text-align:center;text-decoration:none">חזרה</a>`,`style="text-align:center;text-decoration:none">Back</a>`)}`;
@@ -4355,7 +4397,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 function guideBtn(){prefetchImg(`img/guide-${EN?'en':'he'}.jpg?v=${BUILDV}`,'PSP-Pokedex.jpg');prefetchImg(`img/guide-${EN?'en':'he'}.jpg?v=${BUILDV}`,'PSP-Pokedex.jpg');return `<a class="btn ghost" href="img/guide-${EN?'en':'he'}.jpg?v=${BUILDV}" download="PSP-Pokedex.jpg" target="_blank" style="text-align:center;text-decoration:none">⬇ PSP Pokédex<small style="display:block;font-weight:400;font-size:12px;opacity:.8">${ll(`מה כל סוג, סטט והתפתחות אומרים`,`what every type, stat and evolution means`)}</small></a>`}
 async function makeDeep(){if(!needEngine()){toast(ll('רגע, טוען…','One moment, loading…'));return}if(S.deepBusy)return;S.deepBusy=true;toast(ll('מכין את עמוד העומק…','Preparing the in-depth page…'));
   try{const u=await drawDeep();S.deepImg=u;if(IOS)showImg(u,`PSP-${subjectName()}.jpg`);else{saveImg(u,`PSP-${subjectName()}.jpg`);const w=window.open();if(w){w.document.write(`<title>PSP</title><body style="margin:0;background:#161A2E"><img src="${u}" style="width:100%"></body>`)}}}catch(e){console.error(e);toast(ll('לא הצלחתי ליצור את העמוד','Couldn\'t create the page'))}S.deepBusy=false}
-async function drawDeep(me){
+async function drawDeep(me){await ansWait();
   await document.fonts?.ready;const E=S.engine,ax=E.axes,n=subjectName(),G=(m,f)=>(S.setup?.gender||S.state?.gender)==='f'?f:m;
   if(!S.oak)S.oak=await fetch(OAK_F+'?v='+BUILDV).then(r=>r.json()).catch(()=>({}));
   if(!S.xparts)S.xparts=await fetch('extra_parts.json?v='+BUILDV).then(r=>r.json()).catch(()=>({}));
@@ -4490,8 +4532,8 @@ async function drawDeep(me){
   y+=50;T("GOTTA UNDERSTAND 'EM ALL",W/2,y,'22px "Press Start 2P"',GOLD,'center');y+=60;
   const out=document.createElement('canvas');out.width=W;out.height=y;out.getContext('2d').drawImage(c,0,0);return out.toDataURL('image/jpeg',.9)}
 
-function cardView(me){
-  if(!needEngine())return `<p class="eyebrow">PSP · YOUR SUMMARY</p>${ll(`<h1>מכינים את הסיכום שלך…</h1>`,`<h1>Preparing your summary…</h1>`)}`;
+function cardView(me){cardsNeed(me.id);const all=ansAll();
+  if(!needEngine()||!all)return `<p class="eyebrow">PSP · YOUR SUMMARY</p>${ll(`<h1>מכינים את הסיכום שלך…</h1>`,`<h1>Preparing your summary…</h1>`)}`;
   if(!S.cardImg||S.cardFor!==me.id){S.cardFor=me.id;S.cardImg=null;drawDeep(me).then(u=>{S.cardImg=u;render()}).catch(e=>{console.error(e);S.cardImg='err';render()})}
   const code=cardCodeFor(me.id);if(code){const d=S.cardDocs[code];if(S.remembered!==code){S.remembered=code;rememberCard(d)}}else if(S.cardsLoaded&&!S.cardSaving){S.cardSaving=true;saveCard(me).then(()=>{S.cardSaving=false;render()}).catch(()=>{S.cardSaving=false})}
   const n=esc(subjectName());
@@ -4575,12 +4617,12 @@ function phoneView(){
   if(!S.state&&S.stateLoaded)return `<p class="eyebrow">PSP · ROOM</p><h1>${ll(`לא מצאתי את החדר ${esc(ROOM.code)}`,`Couldn't find room ${esc(ROOM.code)}`)}</h1><p class="muted">${ll(`אולי הקוד השתנה. אפשר להיכנס עם קוד אחר.`,`Maybe the code changed. You can enter a different one.`)}</p><button class="btn" data-act="leaveroom">${ll(`כניסה עם קוד אחר`,`Enter another code`)}</button>`;
   if(!S.state)return `<p class="eyebrow">PSP · WAITING</p><h1>${ll(`הערב עוד לא נפתח`,`The evening hasn't started yet`)}</h1><p class="muted">${ll(`העמוד יתעדכן לבד כשהמארח יפתח את הערב.`,`This page updates by itself when the host opens the evening.`)}</p>`;
   const subj=subjectName(),me=person(S.me);
-  const eve=String(S.state.eve||'');if(S.me&&eve&&store.get('psp-eve')!==eve){S.me=null;store.set('psp-me','');S.intro=null}
+  const eve=String(S.state.eve||'');if(S.me&&eve&&store.get('psp-eve')!==eve){ansDrop();S.me=null;store.set('psp-me','');S.intro=null}
   if(!me||!S.me)return pickView();
   if(S.joinedLoaded&&S.joinedDev?.[me.id]&&S.joinedDev[me.id]!==DEV&&!['bot','free'].includes(S.joinedDev[me.id])&&S.sameOk!==me.id)return `<p class="eyebrow">PSP · WHO'S THAT TRAINER?</p><h1>${ll(`${esc(me.name)} כבר ${genderOf(me)==='f'?'נכנסה':'נכנס'} מטלפון אחר`,`${esc(me.name)} already joined from another phone`)}</h1><p class="muted">${ll(`זה באמת ${esc(me.name)}, או שבחרת בטעות?`,`Is this really ${esc(me.name)}, or did you pick by mistake?`)}</p>
     <button class="btn" data-act="sameok">${ll(`כן, זה אני`,`Yes, it's me`)}</button><button class="btn ghost" data-act="switch">${ll(`לא, לבחור שם אחר`,`No, pick another name`)}</button>`;
   if(!S.joinSent&&S.db&&(S.joinedLoaded||!twOn())){S.joinSent=true;S.db.doc('joined/'+me.id).set({at:new Date().toISOString(),...(S.joinedDev?.[me.id]&&!['bot','free'].includes(S.joinedDev[me.id])?{}:{dev:DEV}),...(['bot','free'].includes(S.joinedDev?.[me.id])&&S.joinedG?.[me.id]&&me.role!=='self'?(S.hiPend=me.id,{hi:0}):{}),...(labWant(me)&&S.joinedLab?.[me.id]==null&&(!S.joinedG?.[me.id]||['bot','free'].includes(S.joinedDev?.[me.id]))&&!labHas(me.id,1)?{lab:1}:{})},{merge:true}).catch(()=>{S.joinSent=false})}
-  if(!S.setupLoaded)return `<p class="eyebrow">PSP · CONNECTING</p>${ll(`<h1>רגע…</h1>`,`<h1>One moment…</h1>`)}`;
+  if(!S.setupLoaded||!ansMine())return `<p class="eyebrow">PSP · CONNECTING</p>${ll(`<h1>רגע…</h1>`,`<h1>One moment…</h1>`)}`;
   if(roomClosed()){const a=answersOf(me.id);return a&&Object.keys(a).length?cardView(me):`<p class="eyebrow">PSP · RESULTS</p><h1>${ll(`אין כאן תשובות של ${esc(me.name)}`,`No answers here from ${esc(me.name)}`)}</h1><p class="muted">${ll(`החדר כבר נסגר.`,`The room is already closed.`)}</p>${switchLink(me)}${deepBtn()}`}
   if(me.role==='self'&&(S.intro?.live||(!S.setup&&S.view!=='setup')))return introView();
   if(me.role!=='self'&&(S.intro?.live||(S.joinedLoaded&&(!S.joinedG?.[me.id]||S.joinedHi?.[me.id]===0||S.hiPend===me.id||(isRehearsal()&&S.stateLoaded!==false&&S.state&&!eveDone('hi'))))))return introView();   // round 188b: hi 0 = took over a trial bot
@@ -4789,10 +4831,10 @@ function mirZooming(){const r=mirRoot();if(!r)return false;return document.getAn
 function mirPub(){if(!isScreen()||!S.db||ROOM.legacy||!twOn()||!S.screenOn)return;const now=Date.now();if(now-(S.mirAt||0)<380)return;
   if(mirZooming()){if(!S.mirZ)S.mirZ=now;if(now-S.mirZ<2500)return}else if(S.mirZ){S.mirZ=0;S.mirZc=(S.mirZc||0)+1}
   S.mirAt=now;
-  let D=null;try{D=mirSnap()}catch(e){console.error(e)}if(!D)D={v:2,a:{}};if(D.rd==null)D.rd=Math.round(meterGet()/500)*500;const rt=mirRtOk();
-  if(rt){const L=S.mirSent;if(!L||L.rt!==S.rtGen){const as={};for(const k in D.a)as[k]=JSON.stringify(D.a[k]);S.mirSent={rt:S.rtGen,as,f:{},us:{...(D.U||{})}};['w','sc','fm','nm','cap','K','rd','zc'].forEach(f=>S.mirSent.f[f]=JSON.stringify(D[f]??null));
+  let D=null;try{D=mirSnap()}catch(e){console.error(e)}if(!D)D={v:2,a:{}};if(D.rd==null)D.rd=Math.round(meterGet()/500)*500;const rt=mirRtOk();if(rt)try{D.pr=prSnap()}catch(e){}
+  if(rt){const L=S.mirSent;if(!L||L.rt!==S.rtGen){const as={};for(const k in D.a)as[k]=JSON.stringify(D.a[k]);S.mirSent={rt:S.rtGen,as,f:{},us:{...(D.U||{})}};['w','sc','fm','nm','cap','K','rd','zc','pr'].forEach(f=>S.mirSent.f[f]=JSON.stringify(D[f]??null));
       S.rt.ref('mir/'+ROOM.code).set({...D,t:now}).catch(e=>console.warn('mir set',e));S.mirN=(S.mirN||0)+1;return}
-    const up={};let n=0;for(const f of ['w','sc','fm','nm','cap','K','rd','zc']){const s=JSON.stringify(D[f]??null);if(s!==L.f[f]){up[f]=D[f]??null;L.f[f]=s;n++}}
+    const up={};let n=0;for(const f of ['w','sc','fm','nm','cap','K','rd','zc','pr']){const s=JSON.stringify(D[f]??null);if(s!==L.f[f]){up[f]=D[f]??null;L.f[f]=s;n++}}
     for(const h in (D.U||{}))if(!L.us[h]){up['U/'+h]=D.U[h];L.us[h]=1;n++}
     for(const k in D.a){const s=JSON.stringify(D.a[k]);if(s!==L.as[k]){up['a/'+k]=D.a[k];L.as[k]=s;n++}}for(const k in L.as)if(!(k in D.a)){up['a/'+k]=null;delete L.as[k];n++}
     if(!n)return;up.t=now;S.rt.ref('mir/'+ROOM.code).update(up).catch(e=>console.warn('mir up',e));S.mirN=(S.mirN||0)+1;return}
@@ -4800,17 +4842,29 @@ function mirPub(){if(!isScreen()||!S.db||ROOM.legacy||!twOn()||!S.screenOn)retur
   const v=JSON.stringify(D);if(v===S.mirLast)return;const rd=meterGet(),gap=rd>45000?Infinity:rd>30000?3000:1000;if(now-(S.mirFbAt||0)<gap||v.length>900000)return;
   S.mirLast=v;S.mirFbAt=now;S.mirSent=null;S.db.doc('stage/view').set({v,t:now}).catch(()=>{});S.mirN=(S.mirN||0)+1}
 setInterval(()=>{try{mirPub()}catch(e){}},200);
-// THE READ METER (screen): every stage doc change is read once per listener (phones + screen); counted per day on this screen
-function meterGet(){try{const o=JSON.parse(localStorage.getItem('psp-reads')||'{}');return o.d===new Date().toDateString()?o.n||0:0}catch(e){return 0}}
-function meterAdd(n){if(!n)return;try{const d=new Date().toDateString(),o=JSON.parse(localStorage.getItem('psp-reads')||'{}'),v=(o.d===d?o.n||0:0)+n;localStorage.setItem('psp-reads',JSON.stringify({d,n:v}))}catch(e){}}
+// THE READ METER (screen): an estimate of the whole room's reads. A change is read once by every device that listens to it: the screen's first
+// load counts once, a stage / setup / joined change once per device (screen + real phones + a separate remote), an answer twice (the screen and
+// its own phone; everybody once the results are up), and a phone that (re)loads the page reads the room again. Bots aren't phones. The day is
+// Google's: it starts at midnight in California (10:00 in Israel).
+const mtPhones=()=>Object.values(S.joinedDev||{}).filter(d=>d&&d!=='bot'&&d!=='free').length;
+const mtDevs=()=>1+mtPhones()+(S.ctlFree?1:0);
+const mtDay=()=>{try{return new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'})}catch(e){return new Date().toDateString()}};
+function mtDoc(k,sn){if(!isScreen())return;const Z=S.mt||(S.mt={n:{}}),D=Z.d||(Z.d={}),j=sn.exists?JSON.stringify(sn.data()):'';if(D[k]===j)return;D[k]=j;meterAdd(Z[k]?mtDevs():1);Z[k]=1}
+function mtSnap(k,q,own){if(!isScreen())return;try{const Z=S.mt||(S.mt={n:{}}),c=q.docChanges().filter(x=>x.type!=='removed').length,first=!Z[k];Z[k]=1;Z.n[k]=q.docs.length;if(first||own)return meterAdd(c||(first?q.docs.length:0));
+  const res=S.state?.revealed||S.deck?.seg==='end';meterAdd(c*(k==='answers'&&!res?2:mtDevs()));
+  // a joined doc's "at" is written on every load of a phone
+  if(k==='joined'){const A=Z.at||{},room=2+(Z.n.stage||0)+(Z.n.setup||0)+(Z.n.joined||0)+(Z.n.remote||0);q.docs.forEach(d=>{const x=d.data()||{};if(x.at&&x.at!==A[d.id]&&x.dev&&x.dev!=='bot'&&x.dev!=='free')meterAdd(room)})}
+  }catch(e){}finally{if(k==='joined')try{S.mt.at=Object.fromEntries(q.docs.map(d=>[d.id,(d.data()||{}).at]))}catch(e){}}}
+function meterGet(){try{const o=JSON.parse(localStorage.getItem('psp-reads')||'{}');return o.d===mtDay()?o.n||0:0}catch(e){return 0}}
+function meterAdd(n){if(!n)return;try{const d=mtDay(),o=JSON.parse(localStorage.getItem('psp-reads')||'{}'),v=(o.d===d?o.n||0:0)+n;localStorage.setItem('psp-reads',JSON.stringify({d,n:v}))}catch(e){}}
 function meterHTML(n0,rt0){const n=n0??meterGet(),rt=rt0??mirRtOk(),c=n>45000?'#E5484D':n>30000?'#F2C94C':'#6EE7A0';return `<span class="mtr" style="color:${c}">📖 ${ll('קריאות היום','Reads today')}: ${n.toLocaleString()} / 50,000 · ${rt?ll('ערוץ מהיר מחובר','fast channel on'):ll('בלי ערוץ מהיר','no fast channel')}</span>`}
 // RTDB: the mirror and the pad presses. Connected = .info/connected; a phone that isn't connected keeps using Firestore.
 function rtInit(){if(S.rt!==undefined)return;S.rt=null;try{if(window.firebase&&firebase.database&&(firebase.app?.().options?.databaseURL||window.__rtFake)){S.rt=firebase.database();S.rtGen=0;
     S.rt.ref('.info/connected').on('value',s=>{const on=!!s.val();if(on&&!S.rtOn){S.rtGen++;if(isScreen())S.mirSent=null}S.rtOn=on});
     if(!ROOM.code||ROOM.legacy)return;
-    if(isScreen())S.rt.ref('mv/'+ROOM.code).on('value',s=>{const v=s.val()||{};const M=S.mv||(S.mv={}),L=S.mvRt||(S.mvRt={});for(const p in v){const x=v[p],j=JSON.stringify(x);if(x&&L[p]!==j){L[p]=j;M[p]=x}}});
+    if(isScreen())S.rt.ref('mv/'+ROOM.code).on('value',s=>{const v=s.val()||{};const M=S.mv||(S.mv={}),L=S.mvRt||(S.mvRt={});ctlRtIn(v._ctl);for(const p in v){if(p==='_ctl')continue;const x=v[p],j=JSON.stringify(x);if(x&&L[p]!==j){L[p]=j;M[p]=x}}});
     else S.rt.ref('mir/'+ROOM.code).on('value',s=>{const v=s.val();if(!v){if(S.mir?.src==='rt'){S.mir=null;setTimeout(render,0)}return}mirGot({D:v,t:v.t||0,src:'rt'})})}}catch(e){console.warn('rt',e);S.rt=null}}
-function mirGot(m){if(S.mir&&m.t<S.mir.t&&S.mir.src!==m.src)return;const had=mirOk();S.mir=m;if(had!==mirOk()||!$('#mir'))setTimeout(render,0);else setTimeout(mirPaint,0)}
+function mirGot(m){if(S.mir&&m.t<S.mir.t&&S.mir.src!==m.src)return;const had=mirOk();const pr0=JSON.stringify(S.mir?.D?.pr||0);S.mir=m;if(pr0!==JSON.stringify(m.D.pr||0)&&(document.querySelector('.dialwrap')||document.querySelector('#app .rcbar')))setTimeout(render,0);if(had!==mirOk()||!$('#mir'))setTimeout(render,0);else setTimeout(mirPaint,0)}
 // a pad press: RTDB when connected (only the screen reads it), else the old Firestore doc
 function mvSend(o){o={...o,at:Date.now()};if(mirRtOk()&&!ROOM.legacy)S.rt.ref('mv/'+ROOM.code+'/'+S.me).set(o).catch(()=>S.db.doc('stage/mv-'+S.me).set(o).catch(()=>{}));else S.db.doc('stage/mv-'+S.me).set(o).catch(()=>{})}
 // round 161 (Eyal): the phone is always a Game Boy. A page with no pad of its own (a question, a vote, a theory, a card) is put in the
@@ -4915,6 +4969,7 @@ function pickView0(){
   if(!S.setup)return `<p class="eyebrow">PSP · WAITING FOR ${esc(subj)}</p><h1>${ll(`רגע, מחכים ל${esc(subj)}`,`One moment, waiting for ${esc(subj)}`)}</h1>
   <div class="card center"><div class="ball wobble" style="--s:90px"></div><p style="margin:16px 0 0">${ll(`${esc(subj)} ${gs('מגדיר','מגדירה')} עכשיו את המשתתפים והאחוזים.<br>ברגע ${gs('שהוא יסיים','שהיא תסיים')}, השם שלך יופיע כאן לבד ופרופסור אוק יתחיל.`,`${esc(subj)} is setting up the participants and weights right now.<br>As soon as that's done, your name will appear here and Professor Oak will begin.`)}</p></div>
   ${S.joined?.has('subj')?'':`<p class="muted center" style="margin-top:30px">${ll(`רק ${esc(subj)}:`,`Only ${esc(subj)}:`)}</p><div class="names"><button class="name" data-pick="subj">${ll(`אני ${esc(subj)}<small>${gs('הנבדק','הנבדקת')}</small>`,`I'm ${esc(subj)}<small>the subject</small>`)}</button></div>`}`;
+  if(roomClosed()&&!ansAll())return `<p class="eyebrow">PSP · CONNECTING</p>${ll(`<h1>רגע…</h1>`,`<h1>One moment…</h1>`)}`;
   if(roomClosed()&&!roster().some(p=>{const a=answersOf(p.id);return a&&Object.keys(a).length}))return `<p class="eyebrow">PSP · ROOM CLOSED</p>${ll('<h1>הערב הזה נסגר</h1>','<h1>This evening is closed</h1>')}<div class="card center"><p style="margin:0">${ll('אין כאן תשובות של אף אחד, אז אין מה להציג. אם זה ערב ניסיון, פותחים חדש במעבדה או לוחצים "פתיחה מחדש" בפאנל.','There are no answers here, so there is nothing to show. For a trial evening, open a new one in the Lab or press "Reopen" in the panel.')}</p></div>`;
   return `<p class="eyebrow">PSP · WHO'S THAT TRAINER?</p>${ll(`<h1>מי אתה?</h1>`,`<h1>Who are you?</h1>`)}<p class="muted">${roomClosed()?ll('הערב הזה נסגר. כאן רק מי שענה על השאלון, כדי לראות את התוצאות.','This evening is closed. Only people who answered are here, to see the results.'):ll(`בוחרים את השם שלך פעם אחת. הטלפון יזכור.`,`Pick your name once. The phone will remember.`)}</p>
   ${autoPickName()}<div class="names">${[...(roomClosed()?roster().filter(p=>{const a=answersOf(p.id);return a&&Object.keys(a).length}):inRoom())].sort((a,b)=>(S.joined?.has(a.id)?1:0)-(S.joined?.has(b.id)?1:0)).map(p=>{const bt=isRehearsal()&&S.joinedDev?.[p.id]==='bot',t=S.joined?.has(p.id)&&!bt;return `<button class="name${t?' taken':''}" data-pick="${esc(p.id)}">${esc(p.name)}<small>${bt?ll('בוט. לחיצה תיקח את מקומו','a bot. Tap to take over'):ll(`${t?'כבר נכנס':p.role==='self'?gs('הנבדק','הנבדקת'):esc(p.relation||ROLES[p.role]||'')}`,`${t?'already in':p.role==='self'?'the subject':esc(p.relation||ROLES[p.role]||'')}`)}</small></button>`}).join('')}</div>`;
@@ -5336,7 +5391,7 @@ function mewView(me){
   ${m.statements.map(s=>`<button class="opt ${S.mewPick===s.id?'on':''}" data-mew="${s.id}">${esc(s.text)}</button>`).join('')}</div>
   <button class="btn" ${ll(`data-act="mew" ${S.mewPick?'':'disabled'}>שליחה</button>`,`data-act="mew" ${S.mewPick?'':'disabled'}>Send</button>`)}`;
 }
-function resultCard(){
+function resultCard(){ansAll();
   const r=S.state.result;
   return `<p class="eyebrow">POKÉMON LEAGUE · HALL OF FAME</p>${ll(`<h1>הפוקימון של ${esc(subjectName())}</h1>`,`<h1>${esc(subjectName())}'s Pokémon</h1>`)}
   <div class="card center">${r.spriteData?`<img class="pix" src="data:image/png;base64,${r.spriteData}" alt="${esc(r.finalName)}" style="width:180px;height:180px">`:''}
@@ -5865,8 +5920,13 @@ function onEnterSlide(id){
 }
 async function setState(patch){try{await S.db.doc('state/main').update(patch)}catch(e){toast(ll('לא נשמר: ','Not saved: ')+(e.code||'error'))}}
 function screenData(){ if(!S.screenOn)return; screenOverlay(); renderPanel(); maybeMew(); const it=cur(); if(it&&it.kind==='live'&&!S.liveFrozen){$('#cv').innerHTML=liveHTML(it.k);segTimer()} }
-function stats(){
-  return inRoom().map(p=>{const P=planFor(p.id),a=S.answers[p.id]?.answers||{};return {p,rounds:P.rounds.map(u=>[answeredIn(u,a),countIds(u)]),all:answeredIn(P.rounds.flat(),a),mew:!!S.answers[p.id]?.mew}});
+// the screen's count of who answered what, for phones: "answered in round 1,2,3,4,chose in Mew's question" per person
+function prSnap(){const o={};stats().forEach(x=>o[x.p.id]=[...x.rounds.map(r=>r[0]),x.mew?1:0].join());return o}
+function stats(){const pr=!ansFull()&&S.ansOn!==2?S.mir?.src==='rt'&&S.mir.D?.pr:null;
+  if(pr||!(S.state?.open>0))S.prMiss=0;else if(!ansFull()&&S.ansOn!==2){S.prMiss=S.prMiss||Date.now();if(Date.now()-S.prMiss>15000)ansAll();else if(!S.prT)S.prT=setTimeout(()=>{S.prT=0;render()},15500)}   // a round is open and no fast channel for 15 s: ask for the answers themselves
+  return inRoom().map(p=>{const P=planFor(p.id),n=pr&&p.id!==S.me&&pr[p.id]!=null?String(pr[p.id]).split(',').map(Number):null;
+    if(n){const rounds=P.rounds.map((u,i)=>[n[i]||0,countIds(u)]);return {p,rounds,all:rounds.reduce((t,r)=>t+r[0],0),mew:!!n[P.rounds.length]}}
+    const a=S.answers[p.id]?.answers||{};return {p,rounds:P.rounds.map(u=>[answeredIn(u,a),countIds(u)]),all:answeredIn(P.rounds.flat(),a),mew:!!S.answers[p.id]?.mew}});
 }
 function renderLobby(){twArrivals();
   const box=$('#lobby');if(!box)return;S.lobbyShown=S.lobbyShown||new Set();
@@ -12754,6 +12814,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 191d · 12/12 15:37';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 12/12 19:24';document.body.appendChild(t)}
 boot();
 </script>
