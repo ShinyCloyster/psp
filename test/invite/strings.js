@@ -109,6 +109,7 @@ window.INV_TEXT = {
     routePlay: '▶ לעוף על כל המסלול',
     routeStopPlay: '■ לעצור',
     routeAgain: 'מההתחלה',
+    routeSkip: 'דלג לסוף',
     // the prep page
     prepTitle: 'מה צריך להכין',
     prepLead: { m: 'שלושה דברים. גע בכל אחד.', f: 'שלושה דברים. געי בכל אחד.' },
@@ -677,6 +678,7 @@ window.INV_TEXT = {
     routePlay: '▶ Fly the whole route',
     routeStopPlay: '■ Stop',
     routeAgain: 'From the start',
+    routeSkip: 'Skip to the end',
     prepTitle: 'What to prepare',
     prepLead: 'Three things. Tap each one.',
     f_prepLead: 'Almost nothing. Tap an item to read about it.',

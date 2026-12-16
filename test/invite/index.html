@@ -378,15 +378,15 @@ html[lang=he] .dexinfo span{font:500 14px/1.3 var(--body)}
 .bigm{background:#000}
 .bmo{position:absolute;left:0;top:0;will-change:transform}
 .bmo img{display:block;width:1687px;height:1637px;max-width:none}
-.tmap>img.bmc,.bmc{position:absolute;left:50%;top:50%;width:440px;height:330px;max-width:none;margin:-165px 0 0 -220px;opacity:0;transform:scale(.25);transition:opacity .25s,transform .25s;pointer-events:none}
-.tmap>img.bmc.in,.bmc.in{opacity:1;transform:scale(1);transition:opacity .5s ease-out,transform .7s cubic-bezier(.2,.8,.3,1)}
-.trint{position:absolute;inset:0;z-index:2;background:rgba(59,38,51,0);transition:background .45s;pointer-events:none;overflow:hidden}
+.tmap>img.bmc,.bmc{position:absolute;left:50%;top:50%;width:440px;height:330px;max-width:none;margin:-165px 0 0 -220px;opacity:0;transform:scale(.25);transition:opacity .12s,transform .15s;pointer-events:none}
+.tmap>img.bmc.in,.bmc.in{opacity:1;transform:scale(1);transition:opacity .2s ease-out,transform .32s cubic-bezier(.2,.8,.3,1)}
+.trint{position:absolute;inset:0;z-index:2;background:rgba(59,38,51,0);transition:background .2s;pointer-events:none;overflow:hidden}
 .trint.on{background:rgba(59,38,51,.74)}
-.trint img{position:absolute;bottom:14%;height:58%;left:-40%;opacity:0;filter:brightness(0) drop-shadow(0 0 5px rgba(150,180,255,.7));image-rendering:pixelated;animation:trx 2.8s ease-in-out forwards}
+.trint img{position:absolute;bottom:14%;height:58%;left:-40%;opacity:0;filter:brightness(0) drop-shadow(0 0 5px rgba(150,180,255,.7));image-rendering:pixelated;animation:trx 1.5s ease-in-out forwards}
 .trint img.fl{transform:scaleX(-1);animation-name:trxb}
 @keyframes trx{0%{left:-40%;opacity:0}18%{opacity:.95}35%{left:22%}65%{left:40%}82%{opacity:.95}100%{left:110%;opacity:0}}
 @keyframes trxb{0%{left:110%;opacity:0}18%{opacity:.95}35%{left:48%}65%{left:30%}82%{opacity:.95}100%{left:-40%;opacity:0}}
-.trint b{position:absolute;top:10px;left:10px;right:10px;text-align:center;font-size:15px;line-height:1.35;color:var(--ink);text-shadow:0 2px 0 #000;opacity:0;animation:trt 2.8s forwards}
+.trint b{position:absolute;top:10px;left:10px;right:10px;text-align:center;font-size:15px;line-height:1.35;color:var(--ink);text-shadow:0 2px 0 #000;opacity:0;animation:trt 1.5s forwards}
 @keyframes trt{0%{opacity:0;transform:translateY(-6px)}14%,86%{opacity:1;transform:none}100%{opacity:0}}
 .slist li.trrow .sb,.slist li.trrow button{opacity:.92}.slist .si.trs img{filter:brightness(0) drop-shadow(0 0 2px rgba(150,180,255,.8))!important;object-fit:contain}
 .bigm .dnic{left:50%;top:50%;z-index:3;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
@@ -633,6 +633,7 @@ img.ic{display:inline-block;vertical-align:middle;flex:none}
 #snd{display:grid;place-items:center;padding:4px!important;position:relative}#snd img{display:block;zoom:1}#snd[aria-pressed=false]::after{content:'';position:absolute;left:8px;right:8px;top:50%;height:4px;margin-top:-2px;background:#D63C35;transform:rotate(-38deg)}
 #skip{display:flex;align-items:center;gap:6px}.prevbtn,.pbtns .x,.tph button{display:inline-flex;align-items:center;justify-content:center;gap:8px}.simb h2 img.ic{margin-inline-end:6px;margin-top:-6px}#testbar img.ic{height:20px;width:auto;margin:-6px 6px -5px}
 .fakeb{background:#F4E6FA!important;border-color:#B58AD0}.fakeb p{color:var(--ink);font-size:16px}#testbar{background:#8A4F9E}.simb{background:#F4E6FA!important;border-color:#B58AD0}
+.tmap>.spd{position:absolute;inset:0;width:100%;height:100%;z-index:2;image-rendering:pixelated;pointer-events:none}.bigm .dngh{z-index:2;opacity:0;filter:none}#mapskip{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:4px}#mapskip.hide{display:none}
 </style>
 </head>
 <body>
@@ -895,36 +896,47 @@ const VW=()=>Math.min(352,Math.min(innerWidth,460)-36),VH=()=>Math.round(VW()*.7
 function pMap(){const SS=TXR('stops')||[];
   if(ROLE==='f')return `${ptitle('routeTitle')}<p class="psum">${H('routeSum')}</p><p class="plead">${H('f_routeHow')}</p><ol class="slist plain">${SS.map((x,i)=>`<li><div class="sb"><span class="si">${i>=1&&i<=8?`<img src="../img/badge-${i}.webp" alt="">`:ic(i?'crown':'bike')}</span><span class="st"><b>${esc(pickT(x.t))}</b><small>${esc(pickT(x.d))}</small></span></div></li>${TR_LEG[i]!=null?trRow(TR_LEG[i]):''}`).join('')}</ol>`;
   return `${ptitle('routeTitle')}<p class="psum">${H('routeSum')}</p><p class="plead">${H('routeHow')}</p>
-  <div class="tmap bigm" id="tmap" style="width:${VW()}px;height:${VH()}px"><div class="bmo" id="bmo"><img src="img/kanto-ov.webp" alt=""></div><img class="bmc px" id="bmc" alt=""><i class="dnic" id="dnic"></i></div>
+  <div class="tmap bigm" id="tmap" style="width:${VW()}px;height:${VH()}px"><div class="bmo" id="bmo"><img src="img/kanto-ov.webp" alt=""></div><img class="bmc px" id="bmc" alt=""><canvas class="spd px" id="spd"></canvas><i class="dnic" id="dnic"></i></div>
   <div class="gbp-box stopbox" id="stopbox"></div>
-  <div class="mapbtns"><button class="nextbtn" id="mapgo"></button><button class="ghostbtn" id="mapplay">${H('routePlay')}</button></div>
+  <div class="mapbtns"><button class="nextbtn" id="mapgo"></button><button class="ghostbtn" id="mapplay">${H('routePlay')}</button><button class="ghostbtn" id="mapskip">${H('routeSkip')}</button></div>
   <ol class="slist">${SS.map((x,i)=>`<li><button data-s="${i}"><span class="si">${i>=1&&i<=8?`<img src="../img/badge-${i}.webp" alt="">`:ic(i?'crown':'bike')}</span><span class="st"><b>${esc(pickT(x.t))}</b><small>${esc(pickT(x.c))}</small></span></button></li>`).join('')}</ol>`}
-function bindMap(){if(ROLE==='f'){if(!mem.routeDone){mem.routeDone=1;save()}navBar();return}stop=0;placeIc(STOPS[0]);city(0);stopInfo(0,true);
+function bindMap(){if(ROLE==='f'){if(!mem.routeDone){mem.routeDone=1;save()}navBar();return}stop=0;placeIc(STOPS[0]);city(0);stopInfo(0,true);STOPS.forEach((_,i)=>{new Image().src=`img/city-${i}.webp`});
+  $('#mapskip').onclick=()=>{stopPlay();flyStop();stop=STOPS.length-1;placeIc(STOPS[stop]);city(stop);stopInfo(stop)};
   $('#mapgo').onclick=()=>{if(flying)return;stopPlay();if(stop>=STOPS.length-1){if(AFTER())goPage(0);else goPage(page+1);return}fly(stop,stop+1)};
-  $('#mapplay').onclick=()=>{if(playing){stopPlay();return}playing=true;$('#mapplay').innerHTML=H('routeStopPlay');if(stop>=STOPS.length-1){stop=0;placeIc(STOPS[0]);city(0);stopInfo(0)}const next=()=>{if(!playing)return;if(stop>=STOPS.length-1){stopPlay();return}fly(stop,stop+1,()=>stop>=STOPS.length-1?stopPlay():setTimeout(next,RM?300:1100))};next()};
+  $('#mapplay').onclick=()=>{if(playing){stopPlay();return}if(flying)return;playing=true;const run=++playN;$('#mapplay').innerHTML=H('routeStopPlay');if(stop>=STOPS.length-1){stop=0;placeIc(STOPS[0]);city(0);stopInfo(0)}const next=()=>{if(!playing||run!==playN)return;if(stop>=STOPS.length-1){stopPlay();return}fly(stop,stop+1,()=>stop>=STOPS.length-1?stopPlay():setTimeout(next,RM?300:DWELL))};next()};
   document.querySelectorAll('.slist [data-s]').forEach(b=>b.onclick=()=>{if(flying)return;stopPlay();const i=+b.dataset.s;if(i===stop)return;fly(stop,i);$('#tmap').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})})}
+// round 198: a stop-to-stop flight takes about a second, with speed lines and after-images of Dragonite so the jump reads as speed
+const DWELL=750;let playN=0;
+function flyStop(){if(flying)cancelAnimationFrame(flying);flying=null;$('#dnic')?.classList.remove('fly');$('#tmap .trint')?.remove();speed(0)}
+let spdL=null;
+function speed(p,dx,dy){const c=$('#spd');if(!c)return;const W=Math.round(VW()/2),H=Math.round(VH()/2);if(c.width!==W||c.height!==H){c.width=W;c.height=H}const g=c.getContext('2d');g.clearRect(0,0,W,H);if(p<.08||RM){if(!p)spdL=null;return}
+  const R=Math.hypot(W,H)/2,nx=-dy,ny=dx,q=(a,b,w,col)=>{g.fillStyle=col;g.fillRect(Math.round(W/2+dx*a+nx*b),Math.round(H/2+dy*a+ny*b),w,w)};
+  if(!spdL)spdL=Array.from({length:30},(_,i)=>({a:(Math.random()*2-1)*R,b:((i+.5)/15-1)*R,l:16+Math.random()*34,v:9+Math.random()*9,w:Math.random()<.3?2:1}));
+  g.globalAlpha=Math.min(.85,p);spdL.forEach(o=>{o.a-=o.v*p;if(o.a<-R-o.l)o.a=R+Math.random()*20;if(Math.abs(o.b)<9)return;for(let k=0;k<o.l*p;k++)q(o.a+k,o.b,o.w,'#FFFAF0')});g.globalAlpha=1}
+function ghosts(p,dx,dy){const m=$('#tmap');if(!m)return;let G=m.querySelectorAll('.dngh');if(!G.length){for(let i=0;i<3;i++){const e=document.createElement('i');e.className='dnic dngh';m.insertBefore(e,$('#dnic'))}G=m.querySelectorAll('.dngh')}
+  const d=$('#dnic');G.forEach((e,i)=>{e.style.setProperty('--fx',d.style.getPropertyValue('--fx')||1);e.style.marginTop=d.style.marginTop;const k=(i+1)*17*p;e.style.left=`calc(50% - ${dx*k}px)`;e.style.top=`calc(50% - ${dy*k}px)`;e.style.opacity=p<.1?0:[.5,.3,.15][i]*p})}
 function stopPlay(){playing=false;const b=$('#mapplay');if(b)b.innerHTML=H(stop>=STOPS.length-1?'routeAgain':'routePlay')}
 function placeIc([x,y],flip,lift){const o=$('#bmo'),d=$('#dnic');if(!o||!d)return;o.style.transform=`translate(${Math.round(VW()/2-x)}px,${Math.round(VH()/2-y)}px)`;d.style.marginTop=`${-26-(lift||0)}px`;if(flip!=null)d.style.setProperty('--fx',flip?-1:1)}
 // arriving: the city, sharp and at its own size, zooms in over the overview; leaving: it fades out
 function city(i){const c=$('#bmc');if(!c)return;c.classList.remove('in');c.onload=()=>{void c.offsetWidth;c.classList.add('in')};c.src=`img/city-${i}.webp`}
 function cityOut(){const c=$('#bmc');if(c)c.classList.remove('in')}
 // on the way from stop 3 to 4, 5 to 6 and 7 to 8 (round 51: the trainers sit between a part's two courses): the map darkens and a trainer's silhouette crosses it (a different one each time)
-const TR_LEG={3:0,5:1,7:2},TR_SIL=['tr-red','tr-cynthia','tr-bruno'],TRD=2800;
+const TR_LEG={3:0,5:1,7:2},TR_SIL=['tr-red','tr-cynthia','tr-bruno'],TRD=1500;
 const trText=i=>{const o=trInfo(i+1);return !o?'':o.may?T('trMeetMay'):trOrdTxt('trMeet',o)};
 function trShow(i){const m=$('#tmap');if(!m)return;m.querySelector('.trint')?.remove();const o=document.createElement('div');o.className='trint';o.innerHTML=`<img class="${i===1?'fl':''}" src="../img/${TR_SIL[i]}.webp" alt=""><b>${esc(trText(i))}</b>`;m.appendChild(o);void o.offsetWidth;o.classList.add('on');sfx('page',.35);
-  setTimeout(()=>{o.classList.remove('on');setTimeout(()=>o.remove(),450)},TRD-350)}
-function fly(a,b,then){const A=STOPS[a],B=STOPS[b],dist=Math.hypot(B[0]-A[0],B[1]-A[1]),T0=RM?1:Math.min(2600,700+dist*1.6),d=$('#dnic');if(!d)return;sfx('toss',.35);d.classList.add('fly');cityOut();let t0=null;
+  setTimeout(()=>{o.classList.remove('on');setTimeout(()=>o.remove(),250)},TRD-200)}
+function fly(a,b,then){const A=STOPS[a],B=STOPS[b],dist=Math.hypot(B[0]-A[0],B[1]-A[1]),T0=RM?1:Math.min(950,560+dist*.3),ux=(B[0]-A[0])/(dist||1),uy=(B[1]-A[1])/(dist||1),d=$('#dnic');if(!d)return;sfx('toss',.35);d.classList.add('fly');cityOut();let t0=null;
   let tri=b===a+1?TR_LEG[a]:undefined;if(tri!=null&&!trInfo(tri+1))tri=undefined;let ps=null,held=0,done=false;
-  flying=requestAnimationFrame(function step(t){if(!$('#dnic')){flying=null;return}if(t0==null)t0=t+(RM?0:250);let k=(t-t0-held)/T0;if(tri!=null&&!done&&k>=.5){if(ps==null){ps=t;trShow(tri)}if(t-ps<TRD)k=.5;else{done=true;held=t-ps;k=(t-t0-held)/T0}}k=Math.max(0,Math.min(1,k));const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
-    placeIc([A[0]+(B[0]-A[0])*e,A[1]+(B[1]-A[1])*e],B[0]<A[0],Math.sin(Math.PI*e)*18);
-    if(k<1)flying=requestAnimationFrame(step);else{flying=null;d.classList.remove('fly');stop=b;city(b);stopInfo(b);then&&then()}})}
+  flying=requestAnimationFrame(function step(t){if(!$('#dnic')){flying=null;return}if(t0==null)t0=t+(RM?0:60);let k=(t-t0-held)/T0;if(tri!=null&&!done&&k>=.5){if(ps==null){ps=t;trShow(tri)}if(t-ps<TRD)k=.5;else{done=true;held=t-ps;k=(t-t0-held)/T0}}k=Math.max(0,Math.min(1,k));const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    placeIc([A[0]+(B[0]-A[0])*e,A[1]+(B[1]-A[1])*e],B[0]<A[0],Math.sin(Math.PI*e)*18);const sp=RM||(ps!=null&&!done)?0:Math.sin(Math.PI*k);speed(sp,ux,uy);ghosts(sp,ux,uy);
+    if(k<1)flying=requestAnimationFrame(step);else{flying=null;speed(0);d.classList.remove('fly');stop=b;city(b);stopInfo(b);then&&then()}})}
 function stopInfo(i,first){const S=(TXR('stops')||[])[i]||{},badge=i>=1&&i<=8,n=STOPS.length;
   document.querySelectorAll('.mk').forEach((m,k)=>{m.classList.toggle('seen',k<=i);m.classList.toggle('now',k===i)});
   document.querySelectorAll('.slist [data-s]').forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('seen',k<=i)});
-  if(badge&&(mem.badges||0)<i){mem.badges=i;save()}
+  const bg=Math.min(i,8);if((mem.badges||0)<bg){mem.badges=bg;save()}
   if(i===n-1&&!mem.routeDone){mem.routeDone=1;save();navBar()}
   $('#stopbox').innerHTML=`${badge?`<img class="sbadge" src="../img/badge-${i}.webp" alt="">`:''}<small class="sof">${esc(T('stopOf').replace('{i}',i+1).replace('{n}',n))} · ${esc(pickT(S.c))}</small><b class="stt">${esc(pickT(S.t))}</b>${esc(pickT(S.d))}`;
-  const end=i>=n-1,mg=$('#mapgo');mg.textContent=end?(AFTER()?`${AR_PREV} ${T('backMenu')}`:`${T('nextTo').replace('{x}',T('tab_decide'))} ${AR_NEXT}`):`${T('mapNext')} ${AR_NEXT}`;mg.classList.toggle('glow',end);
+  const end=i>=n-1,mg=$('#mapgo');mg.textContent=end?(AFTER()?`${AR_PREV} ${T('backMenu')}`:`${T('nextTo').replace('{x}',T('tab_decide'))} ${AR_NEXT}`):`${T('mapNext')} ${AR_NEXT}`;mg.classList.toggle('glow',end);$('#mapskip').classList.toggle('hide',end);
   if(!playing)$('#mapplay').innerHTML=H(end?'routeAgain':'routePlay');if(end&&!first)setTimeout(()=>$('.mapbtns')?.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'}),400);
   if(!first)sfx(badge?'tink':(i===n-1?'page':'a'),.6)}
 
