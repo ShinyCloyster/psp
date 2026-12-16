@@ -3262,7 +3262,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1797114437';
+const BUILDV='1797432704';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -3484,8 +3484,9 @@ async function invReserve(){if(S.rcBusy||!S.canEdit||!isScreen()||ROOM.code||!S.
 function invForm(){const N=S.ni;
   return `<div class="card"><div class="row"><h2 class="grow" style="margin:0">${N.test?'🧪 הזמנת ניסוי':'הזמנה חדשה'}</h2><button class="x" data-niclose="1" aria-label="סגירה">✕</button></div>
     <label class="lab-l" for="ni-n">מי הנבדק?</label><input type="text" id="ni-n" placeholder="שם" value="${esc(N.n)}" oninput="S.ni.n=this.value">
-    <div class="row" style="gap:6px;flex-wrap:wrap"><button class="np-o labo ${N.g==='m'?'on':''}" data-nig="m">בן ♂</button><button class="np-o labo ${N.g==='f'?'on':''}" data-nig="f">בת ♀</button><span class="grow"></span>
-      <button class="np-o labo ${N.lang==='he'?'on':''}" data-nil="he">עברית</button><button class="np-o labo ${N.lang==='en'?'on':''}" data-nil="en">English</button></div>
+    <div class="row" style="gap:6px;flex-wrap:wrap"><button class="np-o labo ${N.g==='m'?'on':''}" data-nig="m">בן ♂</button><button class="np-o labo ${N.g==='f'?'on':''}" data-nig="f">בת ♀</button></div>
+    <label class="lab-l">שפת ההודעה</label><p class="muted labsm">השפה של הודעת הוואטסאפ ושל הפתיחה. בתוך ההזמנה כל אחד יכול להחליף שפה בדגל הקטן.</p>
+    <div class="row" style="gap:6px;flex-wrap:wrap"><button class="np-o labo ${N.lang==='he'?'on':''}" data-nil="he">עברית</button><button class="np-o labo ${N.lang==='en'?'on':''}" data-nil="en">English</button></div>
     <label class="lab-l" for="ni-d">מועדים שאתה מאשר</label><p class="muted labsm">בוחרים יום, מסמנים שעה אחת או כמה, ולוחצים "הוסף". היום נשאר, אז אפשר להוסיף עוד שעות או לעבור ליום אחר. כל מוזמן יסמן מה מתאים לו.</p>
     <div class="row" style="gap:6px;flex-wrap:wrap;align-items:stretch"><input type="date" id="ni-d" class="labdate" value="${esc(N.day||'')}" onclick="try{this.showPicker()}catch(e){}" onchange="S.ni.day=this.value">
       <button class="btn small" data-niadd="1">+ הוסף</button><div class="labhrs">${INV_HOURS.map(h=>`<button type="button" class="labh${(N.times||['20:00']).includes(h)?' on':''}" data-nih="${h}">${h}</button>`).join('')}</div></div>
