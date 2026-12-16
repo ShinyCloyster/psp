@@ -620,11 +620,24 @@ img.ic{display:inline-block;vertical-align:middle;flex:none}
 .approved{width:max-content;white-space:nowrap}.evob .approved{top:100%}.tcard>.approved{bottom:-20px;inset-inline-end:24px;background:#FFFAF0}
 .pbtip b{top:33px;font-size:9px}.pbtip{filter:none}[data-scene=letter] #bar{padding-bottom:14px}#letter{padding-top:calc(env(safe-area-inset-top) + 82px)}
 .hubt .hi img.ic{zoom:2}
+/* round 197: no emoji and no font symbols: pixel glyphs (app/invite_sunset.py glyphs), in the text's own colour */
+.pg{display:inline-block;height:.82em;aspect-ratio:var(--r,1);background:currentColor;-webkit-mask:var(--g) 50% 50%/contain no-repeat;mask:var(--g) 50% 50%/contain no-repeat;vertical-align:-.04em;flex:none}
+.pg.up{transform:rotate(180deg)}.pg.l{transform:scaleX(-1)}.pg.b+.pg{margin-inline-start:1px}
+.pg.male{background:#2F6DB5}.pg.female{background:#C2364F}.pg.male,.pg.female{height:1em;vertical-align:-.12em}.pg.star{background:#D98A12;height:1em}.pg.check{height:.9em}
+.gr,.gbp-menu>button::before,.bagl button::before,.notes li::before,.more li::before,.bagd li::before,.conf-l li::before,.more summary::after,.ndet summary h2::after,.ckfold summary::after{content:''!important;background:currentColor;-webkit-mask:var(--g) 50% 50%/contain no-repeat;mask:var(--g) 50% 50%/contain no-repeat;flex:none}
+.gbp-menu>button::before,.bagl button::before{--g:url(img/gl-right.png);width:10px;height:18px}.bagl button::before{width:9px;height:15px}
+.notes li::before,.more li::before,.bagd li::before{--g:url(img/gl-right.png);width:8px;height:14px;top:.35em}
+[dir=rtl] :is(.gbp-menu>button,.bagl button,.notes li,.more li,.bagd li)::before{transform:scaleX(-1)}
+.conf-l li::before{--g:url(img/gl-check.png);width:16px;height:14px;top:.3em}
+.more summary::after,.ndet summary h2::after,.ckfold summary::after{--g:url(img/gl-down.png);width:18px;height:11px}
+#snd{display:grid;place-items:center;padding:4px!important;position:relative}#snd img{display:block;zoom:1}#snd[aria-pressed=false]::after{content:'';position:absolute;left:8px;right:8px;top:50%;height:4px;margin-top:-2px;background:#D63C35;transform:rotate(-38deg)}
+#skip{display:flex;align-items:center;gap:6px}.prevbtn,.pbtns .x,.tph button{display:inline-flex;align-items:center;justify-content:center;gap:8px}.simb h2 img.ic{margin-inline-end:6px;margin-top:-6px}#testbar img.ic{height:20px;width:auto;margin:-6px 6px -5px}
+.fakeb{background:#F4E6FA!important;border-color:#B58AD0}.fakeb p{color:var(--ink);font-size:16px}#testbar{background:#8A4F9E}.simb{background:#F4E6FA!important;border-color:#B58AD0}
 </style>
 </head>
 <body>
 <div id="sky"><i class="sb"></i><i class="sun"></i><i class="sh"></i></div>
-<div id="bar"><button id="snd" aria-pressed="true">♪</button><div id="pbar" class="hide"></div><button id="skip" class="hide"></button></div>
+<div id="bar"><button id="snd" aria-pressed="true"><img class="px" src="img/ic-flute.png" alt="♪"></button><div id="pbar" class="hide"></div><button id="skip" class="hide"></button></div>
 
 <section class="scene" id="start" role="button" tabindex="0">
   <div class="logo">PSP</div>
@@ -672,6 +685,16 @@ document.documentElement.lang=LANG;document.documentElement.dir=LANG==='he'?'rtl
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=s=>document.querySelector(s);
 const ic=(k,z)=>`<img class="px ic" src="img/ic-${k}.png" alt=""${z?` style="zoom:${z}"`:''}>`;   // item sprites (app/invite_sunset.py), shown at whole multiples
+// font symbols become pixel glyphs wherever they are written (the message previews and fields stay text)
+const GLY={'▶':['right',5/9],'◀':['right',5/9,'l'],'▼':['down',9/5],'▾':['down',9/5],'⬇':['down',9/5],'✓':['check',9/8],'★':['star',1],'♂':['male',1],'♀':['female',7/10],'✕':['x',1],'■':['stop',1],'♪':['note',8/9]};
+const GRE=/[▶◀▼▾⬇✓★♂♀✕■♪🧪]️?/u,GBASE=new URL('img/',location.href).href;
+function glyphs(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),L=[];if(root.nodeType===3)L.push(root);while(w.nextNode())L.push(w.currentNode);
+  L.forEach(n=>{if(!GRE.test(n.data)||!n.parentElement||n.parentElement.closest('.msgprev,textarea,script,style,title,option'))return;
+    const f=document.createDocumentFragment();n.data.split(/([▶◀▼▾⬇✓★♂♀✕■♪🧪]️?)/u).forEach(t=>{const g=GLY[t.replace('️','')];
+      if(g){const i=document.createElement('i');i.className='pg '+g[0]+(g[2]?' '+g[2]:'');i.style.cssText=`--g:url(${GBASE}gl-${g[0]}.png);--r:${g[1]}`;i.setAttribute('aria-hidden','true');f.append(i)}
+      else if(/^🧪/u.test(t)){const i=document.createElement('img');i.src='img/ic-potion.png';i.className='px ic';i.alt='';f.append(i)}
+      else if(t)f.append(t)});n.replaceWith(f)})}
+new MutationObserver(M=>M.forEach(m=>m.addedNodes.forEach(n=>{if(n.isConnected)glyphs(n)}))).observe(document.body,{childList:true,subtree:true});glyphs(document.body);
 const wait=ms=>new Promise(r=>setTimeout(r,RM?Math.min(ms,120):ms));
 
 // remembered per person and language: seen the intro, and the answer
@@ -1012,7 +1035,7 @@ function teamList(){const mine=party().map(f=>({...f,mine:1})),keys=new Set(mine
 function pParty(){const P=teamList(),pc=P.slice(6);
   return `${ptitle('partyTitle')}<p class="plead">${H('partyLead')}</p>
   <ol class="howto">${TL('partyHow').map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
-  ${TEST()?`<section class="blk fakeb"><p>${H('fakeLead')}</p><button class="ghostbtn wbtn" id="fakef">🎲 ${H('fakeAdd').replace('6',fakeSrc().length)}</button></section>`:''}
+  ${fakeBlock()}
   <section class="blk addf" id="addf">
     <label for="fname">${H('addNameL')}</label><input id="fname" type="text" maxlength="30" autocomplete="off" placeholder="${esc(T('addNamePh'))}">
     <label>${H('addGL')}</label><div class="gsel"><button data-g="m" class="${addG==='m'?'on':''}">${H('boy')}</button><button data-g="f" class="${addG==='f'?'on':''}">${H('girl')}</button></div>
@@ -1039,7 +1062,7 @@ function bindParty(){const rer=()=>{const y=$('#letter').scrollTop;$('#pg').inne
   document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const L=party(),i=L.findIndex(f=>f.k===b.dataset.rm),f=L[i];if(!f||!confirm(`${T('remove')}: ${f.n}?`))return;L.splice(i,1);save();dbRoster(f,'removed');sfx('a',.4);rer()});
   document.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>{const k=b.dataset.opt,f=teamList().find(x=>x.k===k)||{k};setOpt(k,!tOpt(f),rer)});
   if($('#swa'))$('#swa').addEventListener('click',()=>{mem.sentAll=1;save();toast(T('sentAll'))});
-  $('#gohub')?.addEventListener('click',()=>goPage(0));$('#fakef')?.addEventListener('click',()=>{fakeFriends();rer()});
+  $('#gohub')?.addEventListener('click',()=>goPage(0));bindFake(rer);
   if($('#sshare'))$('#sshare').onclick=()=>shareText(groupText(),()=>{mem.sentAll=1;save();toast(T('sentAll'))});
   if(!mem.iidMade)dbSubject()}
 
@@ -1076,8 +1099,8 @@ const watchTeam=()=>watchFile();
 async function watchFile(){const iid=ROLE==='s'?(mem.iidMade&&mem.iid):IID;const db=await dbReady;if(!db||!iid||teamUn)return;
   teamUn=db.doc('invites/'+iid).onSnapshot(d=>{const had=hasDates();FILE=d.exists?d.data():null;const t=(FILE&&FILE.team)||{},yes=Object.keys(t).filter(k=>t[k]&&t[k].ans==='yes');
     if(ROLE==='s'&&teamSeen&&yes.some(k=>!teamSeen.has(k))){sfx('caught',.7);const k=yes.find(k=>!teamSeen.has(k));toast(fill(pickG(TX.joined,t[k].g)).replace('{f}',t[k].n))}
-    teamSeen=new Set(yes);TEAM=t;restoreFromFile();if(scene!=='letter')return;const cur=PAGES()[page];if(had!==hasDates()&&$('#steps'))navBar();
-    testBar();watchEve();
+    teamSeen=new Set(yes);TEAM=t;restoreFromFile();testBar();if(TEST()&&mem.sentAll)fakeAnswerAll();if(scene!=='letter')return;const cur=PAGES()[page];if(had!==hasDates()&&$('#steps'))navBar();
+    watchEve();
     if(cur&&cur[0]==='hub'&&!$('.locp .locs')&&!(locMode&&$('.locp'))){const y=$('#letter').scrollTop;$('#pg').innerHTML=pHub();bindHub();$('#letter').scrollTop=y}
     if(cur&&cur[0]==='decide'&&$('.dearly')){$('.dearly').outerHTML=datesEarly();bindChips(()=>{$('.dearly').outerHTML=datesEarly();bindAnswer()})}
     if(cur&&cur[0]==='decide'&&!$('.dearly')&&hasDates()&&!REMOTE&&$('#menuwrap')){$('#menuwrap').parentElement.querySelector('.bwrap')?.insertAdjacentHTML('beforebegin',datesEarly());bindAnswer()}
@@ -1110,7 +1133,7 @@ function pDates(){if(!hasDates())return `${ptitle('datesTitle')}<p class="plead"
     ${P.map(x=>`<tr class="${x.me?'me':''}${x.none?' none':''}"><td>${esc(x.n)}</td>${D.map(d=>`<td class="${all(d)?'all':''}">${x.none?'—':x.d.includes(d)?'✓':'·'}</td>`).join('')}</tr>`).join('')}</table></div>${P.some(x=>x.none)?`<p class="muted dnone">${H('datesNone')}</p>`:''}
     ${D.some(all)?`<p class="dall">★ ${H('datesAll')} ${D.filter(all).map(d=>esc(fmtD(d))).join(' · ')}</p>`:''}</section>
   ${ROLE==='s'?`<section class="blk dsetb"><h2>${H(FILE.date?'dateSetDoneT':'dateSetT')}</h2><p class="muted">${H(FILE.date?'dateSetDone':'dateSetLead')}</p>
-    <div class="dsets">${D.map(d=>`<button class="dset${FILE.date===d?' on':''}${all(d)?' all':''}" data-set="${d}">${FILE.date===d?'✓ ':all(d)?'★ ':''}${esc(fmtD(d))}<small>${esc(T('dateCan').replace('{a}',cnt(d)).replace('{b}',R.length))} · ${esc(T('dateHere').replace('{n}',hereOn(d)))}</small></button>`).join('')}</div>
+    <div class="dsets">${D.map(d=>`<button class="dset${FILE.date===d?' on':''}${all(d)?' all':''}" data-set="${d}"><span>${FILE.date===d?'✓ ':all(d)?'★ ':''}${esc(fmtD(d))}</span><small>${esc(T('dateCan').replace('{a}',cnt(d)).replace('{b}',R.length))} · ${esc(T('dateHere').replace('{n}',hereOn(d)))}</small></button>`).join('')}</div>
     ${FILE.date?`<a class="wa wbtn" id="dwa" href="${wa(dateMsg(),'')}" target="_blank" rel="noopener">${H('dateTell')}</a>`:''}</section>`:''}`}
 const hereOn=d=>teamState().here.filter(f=>(((TEAM||{})[f.k]||{}).d||[]).includes(d)).length;
 function dateMsg(){return T('dateMsg').replace('{d}',fmtD(FILE.date,true)).replace('{p}',placeNow())+'\n'+groupLink()}
@@ -1203,7 +1226,7 @@ const mapsUrl=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURICom
 function evDate(){const d=FILE&&FILE.date;if(!d)return null;const [a,b]=String(d).split('T'),[y,m,dd]=a.split('-').map(Number),[h,mi]=(b||'20:00').split(':').map(Number);return new Date(y,m-1,dd,h,mi)}
 const utc=t=>t.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
 const calTitle=()=>T('calTitle').replace('{x}',ROLE==='s'?NAME:BY);
-function cdText(){const s=evDate();if(!s)return '';if(TEST()&&mem.simDay)return T('cdToday');const n=new Date();n.setHours(0,0,0,0);const t=new Date(s);t.setHours(0,0,0,0);const d=Math.round((t-n)/864e5);return d<0?'':d===0?T('cdToday'):d===1?T('cdTomorrow'):T('cdLeft').replace('{d}',d)}
+function cdText(){const s=evDate();if(!s)return '';if(PRACT()&&mem.simDay)return T('cdToday');const n=new Date();n.setHours(0,0,0,0);const t=new Date(s);t.setHours(0,0,0,0);const d=Math.round((t-n)/864e5);return d<0?'':d===0?T('cdToday'):d===1?T('cdTomorrow'):T('cdLeft').replace('{d}',d)}
 function wwBlock(){if(REMOTE)return '';const pl=placeNow(),s=evDate(),cd=cdText();
   const g=s?`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(calTitle())}&dates=${utc(s)}/${utc(new Date(s.getTime()+3*36e5))}&location=${encodeURIComponent(pl)}`:'';
   return `<section class="blk ww">${cd?`<div class="cd"><span class="ball wobble" style="--s:26px"></span><b>${esc(cd)}</b></div>`:''}
@@ -1244,22 +1267,33 @@ function bindLoc(){$('#locchg')?.addEventListener('click',()=>{locEdit=true;locM
 
 // ---------- a trial invitation (🧪, opened from Oak's Lab): made-up friends answer by themselves, and nothing is really sent ----------
 const TEST=()=>!!(FILE&&FILE.test);
+// round 197: on the test site every invitation can be practised (made-up answers, jumping to the day); only a real trial blocks the messages
+const PRACT=()=>TEST()||/\/test\//.test(location.pathname);
 const FAKE={he:[['רייצ׳ל','f'],['רוס','m'],['מוניקה','f'],['צ׳נדלר','m'],['ג׳ואי','m'],['פיבי','f']],en:[['Rachel','f'],['Ross','m'],['Monica','f'],['Chandler','m'],['Joey','m'],['Phoebe','f']]};
 const fakeBase=Math.floor(Math.random()*MINI_N);
 const fakeSrc=()=>Array.isArray(FILE&&FILE.fake)&&FILE.fake.length?(fakeSrc.c=fakeSrc.c||FILE.fake.map(x=>[String(x&&x.n||'').slice(0,40),x&&x.g==='f'?'f':'m']).filter(x=>x[0])):FAKE[LANG==='en'?'en':'he'];
 function fakeFriends(){const have=new Set(party().map(f=>f.n)),own=fakeSrc()!==FAKE.he&&fakeSrc()!==FAKE.en,add=fakeSrc().filter(([n])=>!have.has(n));
   add.forEach(([n,g],i)=>{const f={n,g:g==='f'?'f':'m',k:rid(8),...(i===4&&!own?{r:1}:{})};party().push(f);dbRoster(f,'inv')});save();toast(T('fakeAdded'));
-  add.forEach(([n],i)=>setTimeout(()=>fakeAnswer(n,i),4000+i*7000+Math.random()*4000))}
-async function fakeAnswer(n,i){const f=party().find(x=>x.n===n);if(!f)return;const db=await dbReady;if(!db||!mem.iid)return;const D=(FILE&&FILE.dates)||[],no=i===5&&!(Array.isArray(FILE&&FILE.fake)&&FILE.fake.length);
-  try{await db.doc('invites/'+mem.iid).set({team:{[f.k]:{n:f.n,g:f.g,ans:no?'no':'yes',r:f.r?1:0,av:no?null:(fakeBase+i*11)%MINI_N,d:f.r||no?[]:D.filter(()=>Math.random()<.7),at:now()}}},{merge:true})}catch(e){}}
-document.addEventListener('click',e=>{if(!TEST())return;const a=e.target.closest('a[href*="wa.me"],#sshare');if(!a)return;e.preventDefault();if(a.id==='sshare')e.stopPropagation();
-  if(a.id==='swa'||a.id==='sshare'){mem.sentAll=1;save()}toast(T('testNoSend'))},true);
+  fakeQ={};setTimeout(()=>fakeAnswerAll(),1500)}
+// every friend still waiting (typed by hand, from the Lab, or made up) answers by itself, one every few seconds. In a trial it starts once the
+// group message is 'sent', and goes on after the page was closed; a friend who answered from a real phone meanwhile is left alone
+const fakeWait=()=>{const t=(FILE&&FILE.team)||{};return Object.keys(t).filter(k=>t[k]&&t[k].ans==='inv')};
+let fakeQ={};
+function fakeAnswerAll(){if(!PRACT()||ROLE!=='s')return;fakeWait().filter(k=>!fakeQ[k]).forEach((k,i)=>{fakeQ[k]=1;setTimeout(()=>fakeAnswer(k),2500+i*3500+Math.random()*1500)})}
+async function fakeAnswer(k){const db=await dbReady,f=FILE&&FILE.team&&FILE.team[k];if(!db||!mem.iid||!f||f.ans!=='inv'){delete fakeQ[k];return}
+  const D=(FILE&&FILE.dates)||[],main=myDates()[0]||D[0],own=Array.isArray(FILE.fake)&&FILE.fake.length,no=!own&&f.n===FAKE[LANG==='en'?'en':'he'][5][0]&&Object.keys(FILE.team).length>5,i=Object.keys(FILE.team).sort().indexOf(k);
+  try{await db.doc('invites/'+mem.iid).set({team:{[k]:{n:f.n,g:f.g,ans:no?'no':'yes',r:f.r?1:0,av:no?null:(fakeBase+i*11)%MINI_N,d:f.r||no?[]:D.filter(d=>d===main||Math.random()<.6),at:now()}}},{merge:true})}catch(e){delete fakeQ[k]}}
+function fakeBlock(){if(!PRACT()||ROLE!=='s')return '';const n=fakeWait().length;if(!n&&party().length>=4)return '';
+  return `<section class="blk fakeb"><p>${H(n?(TEST()&&mem.sentAll?'fakeRun':'fakeWaitL'):'fakeLead')}</p>${n?`<button class="ghostbtn wbtn" id="fakego">${ic('ball')} ${esc(T('fakeGo').replace('{n}',n))}</button>`:party().length<4?`<button class="ghostbtn wbtn" id="fakef">${ic('ball')} ${H('fakeAdd').replace('6',fakeSrc().length)}</button>`:''}</section>`}
+function bindFake(rer){$('#fakef')?.addEventListener('click',()=>{fakeFriends();rer()});$('#fakego')?.addEventListener('click',()=>{fakeQ={};mem.sentAll=1;save();toast(T('fakeComing'));fakeAnswerAll();rer()})}
+document.addEventListener('click',e=>{if(!TEST())return;const a=e.target.closest('a[href*="wa.me"],#sshare');if(!a)return;e.preventDefault();if(/^s(wa|share)$/.test(a.id))e.stopPropagation();
+  const sent=/^(swa|sshare|remind)$/.test(a.id);if(sent){mem.sentAll=1;save();fakeAnswerAll()}toast(T(sent&&fakeWait().length?'testSent':'testNoSend'))},true);
 function testBar(){document.body.classList.toggle('testm',TEST());if(TEST()&&!$('#testbar')){const d=document.createElement('div');d.id='testbar';d.textContent=T('testBar');document.body.appendChild(d)}}
 
 // ---------- the evening itself: the same link leads into it, and afterwards shows the filled Pokédex entry ----------
 let EVE=null,eveUn=null;
 function watchEve(){if(eveUn||!FILE||!FILE.room)return;eveUn=1;dbReady.then(db=>{if(!db)return;eveUn=db.doc('state/'+FILE.room).onSnapshot(d=>{EVE=d.exists?d.data():null;const cur=PAGES()[page];if(scene==='letter'&&cur&&cur[0]==='hub'&&!$('.locp')){$('#pg').innerHTML=pHub();bindHub()}},()=>{})})}
-function simBlock(){if(ROLE!=='s'||!TEST()||!FILE||(EVE&&EVE.revealed))return '';const I=checklist(),full=I.every(x=>x.frac>=1);
+function simBlock(){if(ROLE!=='s'||!PRACT()||!FILE||(EVE&&EVE.revealed))return '';const I=checklist(),full=I.every(x=>x.frac>=1);
   if(!mem.simDay)return `<section class="blk simb"><h2>🧪 ${H('simT')}</h2><p>${H(full?'simReady':'simWait')}</p>${full?`<button class="nextbtn wbtn glow" id="simgo">${H('simBtn')}</button>`:''}</section>`;
   return FILE.room?'':`<section class="blk simb"><h2>🧪 ${H('simDayT')}</h2><p>${H('simNeedRoom')}</p></section>`}
 function eveBlock(){if(REMOTE&&FILE&&!(EVE&&EVE.revealed)){const u=qLink(FKEY,NAME,G);return u?`<section class="blk eveb"><h2>${H('eveRemoteT')}</h2><p>${H('eveRemote')}</p><a class="nextbtn wbtn glow" href="${esc(u)}">${H('eveRemoteBtn')}</a></section>`:''}
@@ -1323,7 +1357,7 @@ async function wSave(quiet){if(!WD||!WD.length)return;const team={};WD.forEach(x
   const db=await dbReady;if(!db||!mem.iid)return;try{await db.doc('invites/'+mem.iid).set({team},{merge:true});if(!quiet)toast(T('wSaved'));navBar()}catch(e){console.warn('weights',e)}}
 function pHub(){const link=wa(T('waYes'),''),S=ROLE==='s',n=S?nextTask().k:'';
   return `${ptitle(S?'ckTitle':'f_hubTitle')}${S?`<p class="plead hublead">${H('hubLeadPre')}</p>`:`<p class="savedtag">${H('saved')}</p>`}${simBlock()}${eveBlock()}${dexDone()}
-  ${S?nextBlock():''}${S&&SOON()?soonBlock():`<div class="hubg">${hubTiles()}</div>`}
+  ${S?nextBlock():''}${S&&fakeWait().length?fakeBlock():''}${S&&SOON()?soonBlock():`<div class="hubg">${hubTiles()}</div>`}
   ${n==='place'?'':wwBlock()}${S?'':crewRow()}
   ${S?`<details class="blk ckfold"><summary><b>${H('ckAll')}</b></summary>${checklistHTML()}</details>`:`<section class="blk"><ol class="todo">${(TXR('todo')||[]).filter(x=>!x.go).map((x,i)=>`<li><b>${esc(pickT(x.t))}</b><span>${esc(pickT(x.d))}</span>${i===0&&link?`<a class="wa" href="${link}" target="_blank" rel="noopener">${H('waYesBtn')}</a>`:''}</li>`).join('')}</ol></section>`}
   <div class="hubl">${S?`<button class="ghostbtn" data-go="route">${ic('map')} ${H('routeTitle')}</button>`:''}<button class="ghostbtn" data-go="letter">${ic('mail')} ${H('hubLetter')}</button></div>
@@ -1338,7 +1372,7 @@ function bindChg(){const rer=to=>{const y=$('#letter').scrollTop;$('#pg').innerH
     if(k==='keep'){chg=false;rer();return}if(k==='ask'){const u=wa(T('waMsg'));if(u&&!TEST())openUrl(u);else toast(T('testNoSend'));return}
     if(k==='remote'||k==='here'){REMOTE=k==='remote';if(mem.me)mem.me.r=REMOTE?1:0;chg=false;save();dbFriend();page=0;renderLetter();toast(T('chgSaved'));return}
     if(!confirm(T('noAsk')))return;chg=false;delete mem.ans;mem.declined=1;save();dbSync({ans:'no'});ans='ask';page=PAGES().length-1;renderLetter()})}
-function bindHub(){bindWW();bindInst();$('#simgo')?.addEventListener('click',()=>{mem.simDay=1;save();sfx('caught',.7);$('#pg').innerHTML=pHub();bindHub();$('#letter').scrollTop=0});document.querySelectorAll('#pg [data-go]').forEach(b=>b.onclick=()=>goPage(pageIdx(b.dataset.go)));
+function bindHub(){bindFake(()=>{$('#pg').innerHTML=pHub();bindHub()});bindWW();bindInst();$('#simgo')?.addEventListener('click',()=>{mem.simDay=1;save();sfx('caught',.7);$('#pg').innerHTML=pHub();bindHub();$('#letter').scrollTop=0});document.querySelectorAll('#pg [data-go]').forEach(b=>b.onclick=()=>goPage(pageIdx(b.dataset.go)));
   document.querySelector('#pg .tellbtn')?.addEventListener('click',()=>{mem.told=1;save();setTimeout(()=>{if(PAGES()[page][0]==='hub'){$('#pg').innerHTML=pHub();bindHub()}},800)});bindChg()}
 
 // ---------- 7. saving: "What? Your invitation is evolving!" ----------
