@@ -650,16 +650,25 @@ img.ic{display:inline-block;vertical-align:middle;flex:none}
 .fakeb{background:#F4E6FA!important;border-color:#B58AD0}.fakeb p{color:var(--ink);font-size:16px}#testbar{background:#8A4F9E}.simb{background:#F4E6FA!important;border-color:#B58AD0}
 .tmap>.spd{position:absolute;inset:0;width:100%;height:100%;z-index:2;image-rendering:pixelated;pointer-events:none}.bigm .dngh{z-index:2;opacity:0;filter:none}#mapskip{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:4px}#mapskip.hide{display:none}
 /* round 199: at dusk and at night whatever stands straight on the sky is cream; the cards stay as they are */
-body:is([data-tod=dusk],[data-tod=night]) :is(#pg>.ptitle,#pg>.sect,#pg>.plead,#pg>.maplead,#pg>.psum,#pg>.muted,#pg>.hint2,#pg>.howto li,#pg>.linkbtn,#locknote,.lockmsg,.restart,#mapskip,.tvb>p b,.tvb>p small){color:#FFFAF0;text-shadow:0 1px 0 #2A1B3C,0 0 6px #2A1B3C}
+body:is([data-tod=dusk],[data-tod=night]) :is(#pg>.ptitle,#pg>.sect,#pg>.plead,#pg>.maplead,#pg>.psum,#pg>.muted,#pg>.hint2,#pg>.howto li,#pg>.linkbtn,#pg>p:not(.savedtag),#locknote,.lockmsg,.restart,#mapskip,.tvb>p b,.tvb>p small){color:#FFFAF0;text-shadow:0 1px 0 #2A1B3C,0 0 6px #2A1B3C}
 body:is([data-tod=dusk],[data-tod=night]) #pg>.psum{color:#FFEFCB!important}
 body.testm:not([data-scene=letter]) #bar{top:calc(max(10px,env(safe-area-inset-top)) + 26px)}
 body:is([data-tod=dusk],[data-tod=night]) .howto li::before{text-shadow:none}
 :is(.ptitle,.plead,.psum,.restart,.linkbtn){transition:color 1.2s}
+/* round 200: the language flag */
+.barl{display:flex;align-items:center;gap:2px;flex:none}#bar #lng{background:none;border:0;padding:0;min-width:44px;min-height:44px;display:grid;place-items:center}#lng img{display:block;width:28px;height:20px;border:2px solid var(--ink);border-radius:4px;box-sizing:content-box;box-shadow:0 0 0 1px rgba(255,250,240,.7)}
+#who{justify-content:flex-start!important;padding-top:calc(env(safe-area-inset-top) + 72px)}#who>:first-child{margin-top:auto}#who>:last-child{margin-bottom:auto}#who>*{flex:none}#who:has(.addf) .gbp-menu{max-height:34vh}
+.pnm b{display:flex;flex-wrap:wrap;align-items:center;gap:2px 5px;white-space:normal;overflow-wrap:anywhere}.rtag{white-space:nowrap}
+.wts .wnm{flex-basis:42%}.wts .wnm b{white-space:normal;overflow-wrap:anywhere;font-size:15px;line-height:1.2}.wts input[type=range]{accent-color:var(--wine)}
+.msgprev{word-break:normal;overflow-wrap:anywhere}
+.hubg>*{min-width:0}
+.trplus{display:grid!important;place-items:center;line-height:1;padding:0}
+@media(max-width:350px){.wts .wnm{flex-basis:48%}.wts .wnm b{font-size:13px}.wts .wrow{gap:6px}.soon .hubg{gap:6px}.soon .hubt{padding-inline:2px}.soon .hubt b{font-size:14px}.soon .hubt small{font-size:12px}#locq{padding-inline:6px}}
 </style>
 </head>
 <body>
 <div id="sky" class="sky" data-tod="day"><i class="sb"></i><i class="sun"></i><i class="sh"></i></div>
-<div id="bar"><button id="snd" aria-pressed="true"><img class="px" src="img/ic-flute.png" alt="♪"></button><div id="pbar" class="hide"></div><button id="skip" class="hide"></button></div>
+<div id="bar"><div class="barl"><button id="snd" aria-pressed="true"><img class="px" src="img/ic-flute.png" alt="♪"></button><button id="lng"><img class="px" alt=""></button></div><div id="pbar" class="hide"></div><button id="skip" class="hide"></button></div>
 
 <section class="scene" id="start" role="button" tabindex="0">
   <div class="logo">PSP</div>
@@ -688,13 +697,21 @@ body:is([data-tod=dusk],[data-tod=night]) .howto li::before{text-shadow:none}
 <script>
 (()=>{
 const Q=new URLSearchParams(location.search);
-const LANG=Q.get('lang')==='en'?'en':'he';let G=Q.get('g')==='f'?'f':'m';
-const TX=(window.INV_TEXT||{})[LANG]||{}, CFG=window.INV_CFG||{};
 const ROLE=Q.get('r')==='f'?'f':'s', BY=(Q.get('by')||'').trim().slice(0,40), BG=Q.get('bg')==='f'?'f':'m';
+// remembered per person: seen the intro, the answer, and (round 200) the language they picked with the flag. It used to be kept per language: the old keys are read once and moved
+const GIID=(Q.get('i')||'').replace(/[^a-z0-9]/g,'').slice(0,24),GROUP=ROLE==='f'&&!Q.get('to')&&!!GIID;
+const keyOf=(L,nm)=>'psp-invite:'+L+(GROUP?'g:'+GIID:ROLE==='f'?'f:'+BY+':'+nm:nm+(GIID?':'+GIID:''));
+if(Q.get('reset')){try{Object.keys(localStorage).filter(k=>k.startsWith('psp-invite')).forEach(k=>localStorage.removeItem(k))}catch(e){}Q.delete('reset');history.replaceState(null,'',location.pathname+(Q.toString()?'?'+Q.toString():''))}
+const QL=Q.get('lang')==='en'?'en':'he',KEY=keyOf('~:',(Q.get('to')||'').trim().slice(0,40));
+const oldKeys=()=>[QL,QL==='en'?'he':'en'].map(L=>{const d=((window.INV_TEXT||{})[L]||{}).defaultName;return keyOf(L+':',(Q.get('to')||'').trim().slice(0,40)||(d&&typeof d==='object'?d[Q.get('g')==='f'?'f':'m']:d)||'')});
+const mem=(()=>{try{let v=localStorage.getItem(KEY);if(!v){const o=oldKeys().find(k=>localStorage.getItem(k));if(o){v=localStorage.getItem(o);localStorage.setItem(KEY,v)}oldKeys().forEach(k=>localStorage.removeItem(k))}return JSON.parse(v||'{}')||{}}catch(e){return {}}})();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){}};
+let LANG=mem.lang||QL;let G=Q.get('g')==='f'?'f':'m';
+let TX=(window.INV_TEXT||{})[LANG]||{};const CFG=window.INV_CFG||{};
 // a friend sees the f_ version of a text when there is one
 let REMOTE=false;
 const RK=k=>REMOTE&&TX['r_'+k]!==undefined?'r_'+k:ROLE==='f'&&TX['f_'+k]!==undefined?'f_'+k:k, TXR=k=>TX[RK(k)];
-const HOST=(CFG.host||{})[LANG]||'';
+let HOST=(CFG.host||{})[LANG]||'';
 const pick=v=>v&&typeof v==='object'&&!Array.isArray(v)?(v[G]??v.m??''):v;
 let NAME=(Q.get('to')||'').trim().slice(0,40);
 if(!NAME)NAME=pick(TX.defaultName)||'';
@@ -718,13 +735,6 @@ function glyphs(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEX
       else if(t)f.append(t)});n.replaceWith(f)})}
 new MutationObserver(M=>M.forEach(m=>m.addedNodes.forEach(n=>{if(n.isConnected)glyphs(n)}))).observe(document.body,{childList:true,subtree:true});glyphs(document.body);
 const wait=ms=>new Promise(r=>setTimeout(r,RM?Math.min(ms,120):ms));
-
-// remembered per person and language: seen the intro, and the answer
-const GIID=(Q.get('i')||'').replace(/[^a-z0-9]/g,'').slice(0,24),GROUP=ROLE==='f'&&!Q.get('to')&&!!GIID;
-const KEY=GROUP?'psp-invite:'+LANG+':g:'+GIID:ROLE==='f'?'psp-invite:'+LANG+':f:'+BY+':'+NAME:'psp-invite:'+LANG+':'+NAME+(GIID?':'+GIID:'');
-if(Q.get('reset')){try{Object.keys(localStorage).filter(k=>k.startsWith('psp-invite')).forEach(k=>localStorage.removeItem(k))}catch(e){}Q.delete('reset');history.replaceState(null,'',location.pathname+(Q.toString()?'?'+Q.toString():''))}
-const mem=(()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return {}}})();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){}};
 
 // pixel scale: whole numbers only
 function scale(){const z=Math.max(2,Math.min(4,Math.floor(Math.min(innerWidth-24,460)/102)));document.documentElement.style.setProperty('--z',z);$('#sky').style.setProperty('--k',Math.max(2,Math.ceil(innerHeight/422)));return z}
@@ -786,11 +796,12 @@ async function arrive(){show('arrive');skipBtn.classList.remove('hide');const of
   else{dn.classList.add('down');sfx('cry',.9)}
   $('#ground').classList.add('on');if(!RM)dust();
   await wait(500);if(off())return;dnSheet('img/dn-mail.webp');sfx('tink',.6);
-  const b=$('#arrbox');b.innerHTML=`${H('arrived')}<span class="hint">${H('tapEnvelope')}</span>`;b.classList.remove('hide');
+  arrText();$('#arrbox').classList.remove('hide');
   mem.seen=1;save()}
 function dust(){const w=$('#dn').parentElement;for(let i=0;i<6;i++){const p=document.createElement('i');p.className='dust';p.style.left=`calc(50% + ${(i-2.5)*Z*9}px)`;p.style.setProperty('--dx',(i-2.5)*Z*4+'px');w.appendChild(p);setTimeout(()=>p.remove(),700)}}
 let envOpen=false;
-function openEnv(){if(envOpen||$('#arrbox').classList.contains('hide'))return;envOpen=true;sfx('a',.6);$('#env').classList.remove('hide');$('#envbox').innerHTML=`<span class="hint" style="margin:0">${H('tapSeal')}</span>`;sizeEnv()}
+function openEnv(){if(envOpen||$('#arrbox').classList.contains('hide'))return;envOpen=true;sfx('a',.6);$('#env').classList.remove('hide');envText();sizeEnv()}
+const envText=()=>{$('#envbox').innerHTML=`<span class="hint" style="margin:0">${H('tapSeal')}</span>`},arrText=()=>{$('#arrbox').innerHTML=`${H('arrived')}<span class="hint">${H('tapEnvelope')}</span>`};
 $('#dnhit').addEventListener('click',e=>{e.stopPropagation();openEnv()});
 $('#arrbox').addEventListener('click',openEnv);
 
@@ -813,11 +824,11 @@ $('#holo').addEventListener('click',()=>{if(scene!=='holo')return;if(typing){cle
   sfx('a',.5);if(li<LINES.length-1)say(li+1);else toLetter(false)});
 
 // ---------- 5. the letter, in pages (like the pockets of the bag) ----------
-const DATE=(()=>{const d=Q.get('date')||'';if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return '';try{return new Date(d+'T12:00:00').toLocaleDateString(LANG==='he'?'he-IL':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}catch(e){return d}})();
+const DATE=()=>{const d=Q.get('date')||'';if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return '';try{return new Date(d+'T12:00:00').toLocaleDateString(LANG==='he'?'he-IL':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}catch(e){return d}};
 const DAYS=(()=>{const d=Q.get('date')||'';if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return null;const t=new Date(d+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);return Math.round((t-n)/864e5)})();
 const daysText=()=>DAYS==null||DAYS<0?'':DAYS===0?T('daysToday'):DAYS===1?T('daysTomorrow'):T('daysLeft').replace('{d}',DAYS);
 const PLACE=(Q.get('place')||'').trim().slice(0,80), PS=(Q.get('ps')||'').trim().slice(0,500);
-const RTL=LANG==='he', AR_NEXT=RTL?'◀':'▶', AR_PREV=RTL?'▶':'◀';
+let RTL=LANG==='he', AR_NEXT=RTL?'◀':'▶', AR_PREV=RTL?'▶':'◀';
 const wa=(text,num)=>{const n=num===undefined?CFG.wa:num;return n||num===''?`https://wa.me/${n?encodeURIComponent(n):''}?text=${encodeURIComponent(text)}`:''};
 let page=0,ans='ask',faqI=-1,taps=0;
 const pickT=v=>fill(pick(v));
@@ -835,8 +846,8 @@ const AFTER=()=>mem.ans==='yes';
 const pageIdx=k=>PAGES().findIndex(x=>x[0]===k);
 function renderLetter(){
   $('#lcol').innerHTML=`<nav class="steps" id="steps"></nav><div id="pg"></div><p class="locknote" id="locknote"></p><div class="pnav" id="pnav"></div><button class="restart" id="restart">${H('restart')}</button>`;
-  $('#restart').onclick=()=>{if(!confirm(T('restartAsk')))return;try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
-  $('#lcol').addEventListener('click',e=>{if(e.target.id==='notme'&&confirm(T('restartAsk'))){delete mem.me;save();location.reload()}});
+  $('#restart').onclick=()=>{if(!confirm(T('restartAsk')))return;try{localStorage.removeItem(KEY)}catch(e){}if(mem.lang)try{localStorage.setItem(KEY,JSON.stringify({lang:mem.lang}))}catch(e){}location.reload()};
+  $('#lcol').onclick=(e=>{if(e.target.id==='notme'&&confirm(T('restartAsk'))){delete mem.me;save();location.reload()}});
   // swipe: in Hebrew the next page comes from the left, in English from the right
   let x0=null,y0=0;const pg=$('#pg');
   // a swipe that starts inside something that scrolls sideways (the dates table) scrolls it, and never turns the page
@@ -1265,7 +1276,7 @@ function nextBlock(){const n=nextTask();if(n.k==='place')return `<section class=
   return `<section class="lkbox nxt"><small class="nxk">${H(/^(wait|ready)/.test(n.k)?'nxSoon':'nxNow')}</small><div class="nxr"><span class="nxi">${ic(NXIC[n.k])}</span><div><b>${H('nx_'+n.k)}</b><p>${esc(T('nx_'+n.k+'_d').replace('{n}',teamState().here.length))}</p></div></div>${n.k==='tell'?`<a class="wa wbtn tellbtn" href="${wa(T('waYes'))}" target="_blank" rel="noopener">${H('waYesBtn')}</a>`:b?`<button class="nextbtn wbtn" data-go="${n.go}">${esc(b)} ${AR_NEXT}</button>`:''}</section>`}
 
 // ---------- 12. the menu after yes: one screen to come back to; big tiles open each task ----------
-function placeNow(){return (typeof FILE!=='undefined'&&FILE&&FILE.loc&&FILE.loc.a)||PLACE||(typeof FILE!=='undefined'&&FILE&&FILE.place)||(CFG.place&&CFG.place[LANG])||''}
+function placeNow(){if(FILE&&FILE.loc&&FILE.loc.home&&CFG.place&&CFG.place[LANG])return CFG.place[LANG];return (typeof FILE!=='undefined'&&FILE&&FILE.loc&&FILE.loc.a)||PLACE||(typeof FILE!=='undefined'&&FILE&&FILE.place)||(CFG.place&&CFG.place[LANG])||''}
 const mapsUrl=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p);
 function evDate(){const d=FILE&&FILE.date;if(!d)return null;const [a,b]=String(d).split('T'),[y,m,dd]=a.split('-').map(Number),[h,mi]=(b||'20:00').split(':').map(Number);return new Date(y,m-1,dd,h,mi)}
 const utc=t=>t.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
@@ -1436,6 +1447,27 @@ function evolve(done){const o=$('#evo'),box=$('#evotxt'),stage=$('#evostage');o.
     await wait(2600);if(ev){const v0=ev.volume;for(let k=10;k>=0;k--){ev.volume=v0*k/10;await wait(60)}ev.pause()}
     o.classList.add('hide');done();mus(true)};
   go()}
+// ---------- the flag (round 200): one small button that shows the other language and changes everything in place ----------
+const lngBtn=$('#lng');
+function lngPaint(){const o=LANG==='he'?'en':'he';lngBtn.firstChild.src=`img/flag-${o}.png`;lngBtn.setAttribute('aria-label',o==='en'?'English':'עברית');lngBtn.title=o==='en'?'English':'עברית';lngBtn.lang=o}
+// what is open and typed on a page, so it can be put back after the page is written again in the other language
+function pageKeep(){const L=$('#letter'),pg=$('#pg'),top=$('#bar').getBoundingClientRect().bottom,all=[...pg.querySelectorAll('section,article,li,h1,h2,h3,p,label,button,input')],vis=all.map(e=>e.getClientRects().length?e.getBoundingClientRect():null),i0=vis.findIndex(q=>q&&q.top>top+4&&q.top<innerHeight*.7),i=i0>=0?i0:vis.findIndex(q=>q&&q.bottom>top+4);
+  return {n:all.length,i,off:i<0?0:all[i].getBoundingClientRect().top,y:L.scrollTop,f:L.scrollTop/Math.max(1,L.scrollHeight-L.clientHeight),
+    det:[...pg.querySelectorAll('details')].map(d=>d.open),inp:[...pg.querySelectorAll('input:not([type=file]),textarea,select')].map(e=>[e.id,/check|radio/.test(e.type)?e.checked:e.value,/check|radio/.test(e.type)]),res:$('#locres')?.innerHTML&&$('#locq')?.value}}
+function pagePut(k){const L=$('#letter'),pg=$('#pg');pg.querySelectorAll('details').forEach((d,i)=>{if(k.det[i]!=null)d.open=k.det[i]});
+  const I=[...pg.querySelectorAll('input:not([type=file]),textarea,select')];if(I.length===k.inp.length)I.forEach((e,i)=>{const [id,v,c]=k.inp[i];if(e.id!==id)return;if(c)e.checked=v;else e.value=v});
+  if(k.res&&$('#locres'))locSearch(k.res);
+  const all=[...pg.querySelectorAll('section,article,li,h1,h2,h3,p,label,button,input')];if(k.y<8)L.scrollTop=0;else if(all.length===k.n&&k.i>=0)L.scrollTop+=all[k.i].getBoundingClientRect().top-k.off;else L.scrollTop=k.f*(L.scrollHeight-L.clientHeight)}
+async function setLang(l){if(l===LANG)return;const keep=scene==='letter'&&$('#pg')?pageKeep():null,st=stop,wasDef=!Q.get('to')&&!(GROUP&&mem.me);
+  LANG=l;TX=(window.INV_TEXT||{})[l]||{};HOST=(CFG.host||{})[l]||'';RTL=l==='he';AR_NEXT=RTL?'◀':'▶';AR_PREV=RTL?'▶':'◀';if(wasDef)NAME=pick(TX.defaultName)||'';
+  mem.lang=l;save();try{const q=new URLSearchParams(location.search);q.set('lang',l);history.replaceState(null,'',location.pathname+'?'+q.toString().replace(/\+/g,'%20')+location.hash)}catch(e){}
+  langStatic();if(scene==='who'){const n=$('#pname')?.value,g=$('#who .gsel .on')?.dataset.g;await pickWho();if(n!=null){$('#whol [data-k=""]')?.click();if($('#pname'))$('#pname').value=n;$(`#who .gsel [data-g=${g||'m'}]`)?.click()}return}
+  if(scene==='arrive'){if(!$('#arrbox').classList.contains('hide'))arrText();if(!$('#env').classList.contains('hide'))envText();$('#cutt').textContent=T('enRoute')}
+  if(scene==='holo'&&LINES.length){LINES=TL('oak');li=Math.min(li,LINES.length-1);clearInterval(typing);typing=null;if(full){full=LINES[li]||'';$('#oaktxt').textContent=full;$('#oaktri').style.visibility=''}}
+  if(keep){stopPlay();flyStop();const L=$('#letter');renderLetter();if(PAGES()[page]?.[0]==='route'&&ROLE==='s'&&st){stop=st;placeIc(STOPS[st]);city(st);stopInfo(st,true)}pagePut(keep);const b=$('#pbar');if(b)b.title=T('ckOf').replace('{p}',b.dataset.p||0)}}
+// the words outside the pages
+function langStatic(){document.documentElement.lang=LANG;document.documentElement.dir=RTL?'rtl':'ltr';document.title=TX.title||document.title;sndBtn.title=T('sound');$('#startSub').textContent=T('startSub');$('#ps').textContent=T('pressStart');skipBtn.textContent=T('skip');const t=$('#testbar');if(t)t.textContent=T('testBar');document.querySelectorAll('.toast').forEach(x=>x.remove());lngPaint()}
+lngBtn.onclick=e=>{e.stopPropagation();unlock();sfx('a',.4);setLang(LANG==='he'?'en':'he')};lngPaint();['he','en'].forEach(l=>{new Image().src=`img/flag-${l}.png`});
 // returning visitors who already answered still start at PRESS START (the sound needs a tap), and can skip
 })();
 </script>
