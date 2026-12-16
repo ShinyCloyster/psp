@@ -537,15 +537,30 @@ html[lang=he] #start .sub{font-size:18px}html[lang=he] .lkbox .hint{font-size:15
 }
 
 /* ===== round 196: the sunset ===== */
-#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;--k:2}
-#sky i{position:absolute;left:0;right:0;bottom:0;image-rendering:pixelated;background:50% 100% repeat-x;background-size:calc(var(--k)*960px) calc(var(--k)*422px);height:calc(var(--k)*422px)}
-#sky .sb{top:0;height:auto;background-color:#5E4E8C;background-image:url(img/sky-back.webp)}
-#sky .sh{background-image:url(img/sky-hills.webp)}
-#sky .sun{left:auto;right:16%;width:calc(var(--k)*52px);height:calc(var(--k)*52px);background:url(img/sun.png) 0 0/100% 100%;bottom:calc(var(--k)*(150px - 62px*var(--sun,0)));transition:bottom 1.6s ease-in-out}
-[data-scene=letter] #sky .sb,[data-scene=who] #sky .sb{background-color:#F9D9BC;background-image:url(img/sky-soft.webp)}
-[data-scene=letter] #sky .sh,[data-scene=who] #sky .sh{background-image:url(img/hills-soft.webp)}
-[data-scene=letter] #sky .sun,[data-scene=who] #sky .sun{opacity:.75}
-[data-scene=letter] #sky::after{content:'';position:absolute;inset:0;background:linear-gradient(#E07A72,#F6A66C);opacity:calc(.22*var(--sun,0));transition:opacity 1.6s}
+/* round 199: four hours, one per ball (setTod): day (Poke), sunset (Great), dusk (Ultra), night (Master). --sp = how far into the hour, 0..1 */
+[data-tod=day]{--sb:url(img/day-back.webp);--sh:url(img/day-hills.webp);--st:#5FB4DC}
+[data-tod=sunset]{--sb:url(img/sky-back.webp);--sh:url(img/sky-hills.webp);--st:#5E4E8C}
+[data-tod=dusk]{--sb:url(img/dusk-back.webp);--sh:url(img/dusk-hills.webp);--st:#3F2C5C}
+[data-tod=night]{--sb:url(img/night-back.webp);--sh:url(img/night-hills.webp);--st:#20142F}
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;--k:2}
+.sky i{position:absolute;left:0;right:0;bottom:0;image-rendering:pixelated;background:50% 100% repeat-x;background-size:calc(var(--k)*960px) calc(var(--k)*422px);height:calc(var(--k)*422px)}
+.sky .sb{top:0;height:auto;background-color:var(--st);background-image:var(--sb)}
+.sky .sh{background-image:var(--sh)}
+.sky .sun{left:auto;right:16%;width:calc(var(--k)*52px);height:calc(var(--k)*52px);background:url(img/sun.png) 0 0/100% 100%;bottom:calc(var(--k)*(150px - 62px*var(--sp,0)));transition:bottom 1.6s ease-in-out}
+.sky[data-tod=day] .sun{bottom:calc(var(--k)*(285px - 100px*var(--sp,0)))}
+.sky[data-tod=dusk] .sun{opacity:0!important;bottom:calc(var(--k)*60px)}
+.sky[data-tod=night] .sun{background-image:url(img/moon.png);right:7%;bottom:calc(100% - max(170px,20vh))}
+body:is([data-scene=letter],[data-scene=who]) .sky[data-tod=day]{--sb:url(img/day-soft.webp);--sh:url(img/day-hsoft.webp);--st:#C4E3EE}
+body:is([data-scene=letter],[data-scene=who]) .sky[data-tod=sunset]{--sb:url(img/sky-soft.webp);--sh:url(img/hills-soft.webp);--st:#F9D9BC}
+body:is([data-scene=letter],[data-scene=who]) .sky[data-tod=dusk]{--sb:url(img/dusk-soft.webp);--sh:url(img/dusk-hsoft.webp);--st:#46315F}
+body:is([data-scene=letter],[data-scene=who]) .sky[data-tod=night]{--sb:url(img/night-soft.webp);--sh:url(img/night-hsoft.webp);--st:#2A1B3C}
+body:is([data-scene=letter],[data-scene=who]) .sky .sun{opacity:.75}
+body:is([data-scene=letter],[data-scene=who]) .sky[data-tod=night] .sun{opacity:.55;right:auto;left:auto;inset-inline-end:18px;width:72px;height:72px;bottom:calc(100% - 152px - env(safe-area-inset-top))}
+[data-scene=letter] .sky::after{content:'';position:absolute;inset:0;background:linear-gradient(#E07A72,#F6A66C);opacity:0;transition:opacity 1.6s}
+[data-scene=letter] .sky[data-tod=sunset]::after{opacity:calc(.22*var(--sp,0))}
+[data-scene=letter] .sky[data-tod=day]::after{background:linear-gradient(#FBCF86,#F9D9BC);opacity:calc(.4*var(--sp,0))}
+[data-scene=letter] .sky[data-tod=dusk]::after{background:#2A1B3C;opacity:calc(.4*var(--sp,0))}
+.sky.old{transition:opacity 2s ease-in-out}.sky.old.go{opacity:0}
 img.ic{display:inline-block;vertical-align:middle;flex:none}
 /* start */
 #start{justify-content:space-between;padding-top:17vh;padding-bottom:11vh;gap:0}
@@ -609,10 +624,10 @@ img.ic{display:inline-block;vertical-align:middle;flex:none}
 .kn{position:absolute;right:12px;top:22px;width:18px;height:18px;border-radius:50%;background:#FBE0B0;border:3px solid var(--ink);box-shadow:0 28px 0 -3px #FBE0B0,0 28px 0 0 var(--ink),0 62px 0 -5px var(--ink),0 74px 0 -5px var(--ink)}
 .tvb p{margin:8px 0 0;text-align:center}.tvb b{display:block;font:400 22px/1.2 var(--display)}.tvb small{font-size:15px;color:var(--soft)}
 /* the evolution */
-#evo{background:url(img/sky-hills.webp) 50% 100%/auto 844px repeat-x,#5E4E8C url(img/sky-back.webp) 50% 100%/auto 844px repeat-x;image-rendering:pixelated}@media(min-height:845px){#evo{background-size:auto 1266px}}
+#evo{background:var(--sh) 50% 100%/auto 844px repeat-x,var(--st) var(--sb) 50% 100%/auto 844px repeat-x;image-rendering:pixelated}@media(min-height:845px){#evo{background-size:auto 1266px}}
 .evob{position:relative}.evob .approved{opacity:0;bottom:auto;top:46%;left:50%;inset-inline-end:auto;font-size:22px;padding:12px 14px;transform:translate(-50%,-50%) rotate(-12deg) scale(2.6);border-width:5px;background:#FFFAF0;z-index:3}
 .evob.stamped .approved{opacity:1;transform:translate(-50%,-50%) rotate(-12deg) scale(1);transition:transform .22s cubic-bezier(.5,0,1,.6),opacity .1s}
-@media (prefers-reduced-motion:reduce){#sky .sun{transition:none}}
+@media (prefers-reduced-motion:reduce){.sky .sun{transition:none}}
 /* after the first look */
 @keyframes glow{50%{box-shadow:0 0 0 7px rgba(255,206,79,.75),0 4px 0 #B0651F}}.nextbtn.glow{animation:glow 1.1s ease-in-out infinite}
 .bagl button.nextup{animation:none}.bagl .bi:has(.friends){width:auto;min-width:62px}
@@ -634,10 +649,16 @@ img.ic{display:inline-block;vertical-align:middle;flex:none}
 #skip{display:flex;align-items:center;gap:6px}.prevbtn,.pbtns .x,.tph button{display:inline-flex;align-items:center;justify-content:center;gap:8px}.simb h2 img.ic{margin-inline-end:6px;margin-top:-6px}#testbar img.ic{height:20px;width:auto;margin:-6px 6px -5px}
 .fakeb{background:#F4E6FA!important;border-color:#B58AD0}.fakeb p{color:var(--ink);font-size:16px}#testbar{background:#8A4F9E}.simb{background:#F4E6FA!important;border-color:#B58AD0}
 .tmap>.spd{position:absolute;inset:0;width:100%;height:100%;z-index:2;image-rendering:pixelated;pointer-events:none}.bigm .dngh{z-index:2;opacity:0;filter:none}#mapskip{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:4px}#mapskip.hide{display:none}
+/* round 199: at dusk and at night whatever stands straight on the sky is cream; the cards stay as they are */
+body:is([data-tod=dusk],[data-tod=night]) :is(#pg>.ptitle,#pg>.sect,#pg>.plead,#pg>.maplead,#pg>.psum,#pg>.muted,#pg>.hint2,#pg>.howto li,#pg>.linkbtn,#locknote,.lockmsg,.restart,#mapskip,.tvb>p b,.tvb>p small){color:#FFFAF0;text-shadow:0 1px 0 #2A1B3C,0 0 6px #2A1B3C}
+body:is([data-tod=dusk],[data-tod=night]) #pg>.psum{color:#FFEFCB!important}
+body.testm:not([data-scene=letter]) #bar{top:calc(max(10px,env(safe-area-inset-top)) + 26px)}
+body:is([data-tod=dusk],[data-tod=night]) .howto li::before{text-shadow:none}
+:is(.ptitle,.plead,.psum,.restart,.linkbtn){transition:color 1.2s}
 </style>
 </head>
 <body>
-<div id="sky"><i class="sb"></i><i class="sun"></i><i class="sh"></i></div>
+<div id="sky" class="sky" data-tod="day"><i class="sb"></i><i class="sun"></i><i class="sh"></i></div>
 <div id="bar"><button id="snd" aria-pressed="true"><img class="px" src="img/ic-flute.png" alt="♪"></button><div id="pbar" class="hide"></div><button id="skip" class="hide"></button></div>
 
 <section class="scene" id="start" role="button" tabindex="0">
@@ -837,7 +858,17 @@ function pageLeft(k){const tr=(mem.trainers||[]).slice(0,NTR()).filter(x=>x&&x.t
 setInterval(()=>{try{if(AFTER()&&page>0&&$('#prevbtn')){const lf=String(pageLeft(PAGES()[page][0]));if(lf!==navBar.k)navBar()}}catch(e){}},800);
 // the progress bar: the ball you hold rides the line; stations light up at 40 / 70 / 100; each upgrade is celebrated, bigger each time
 const BALLS=[[100,'master'],[70,'ultra'],[40,'great'],[0,'poke']],TIERS=['poke','great','ultra','master'];
-function pbarPaint(){const b=$('#pbar');if(!b)return;document.body.style.setProperty('--sun',ROLE==='s'&&AFTER()?ckPct()/100:0);const on=scene==='letter'&&ROLE==='s'&&AFTER();b.classList.toggle('hide',!on);if(!on)return;
+// round 199: the hour of the day follows the ball you hold; a new ball brings a new hour, fading in during its celebration. A friend has no bar: always sunset
+const TODS=['day','sunset','dusk','night'],TODC=['#5FB4DC','#5E4E8C','#3F2C5C','#20142F'],TODF=TODS.includes(Q.get('sky'))&&/\/test\//.test(location.pathname)?Q.get('sky'):null;   // &sky=night on the test site: just to look
+const todOf=t=>TODF||(ROLE==='f'?'sunset':TODS[Math.max(0,TIERS.indexOf(t))]);
+const todImgs=t=>(t==='sunset'?['sky-back','sky-hills','sky-soft','hills-soft']:[t+'-back',t+'-hills',t+'-soft',t+'-hsoft']).map(n=>{const i=new Image();i.src=`img/${n}.webp`;return i.decode().catch(()=>{})});
+let tod=null;
+const leadKey=()=>tod==='night'?'hubLeadNight':tod==='dusk'?'hubLeadDusk':'hubLeadPre';
+function setTod(t,fade){if(t===tod)return;const K=$('#sky'),put=()=>{const h=$('.hublead');if(h)h.textContent=T(leadKey());K.dataset.tod=t;document.body.dataset.tod=t;document.querySelector('meta[name=theme-color]').content=TODC[TODS.indexOf(t)]};
+  if(fade&&!RM&&tod){tod=t;Promise.race([Promise.all(todImgs(t)),new Promise(r=>setTimeout(r,1500))]).then(()=>{if(tod!==t)return;document.querySelectorAll('.sky.old').forEach(x=>x.remove());const o=K.cloneNode(true);o.removeAttribute('id');o.classList.add('old');K.after(o);put();void o.offsetWidth;o.classList.add('go');setTimeout(()=>o.remove(),2200)})}
+  else{tod=t;put()}
+  const n=TODS[TODS.indexOf(t)+1];if(n)setTimeout(()=>todImgs(n),2500)}
+function pbarPaint(){const b=$('#pbar');if(!b)return;if(ROLE==='s'){const q=AFTER()?ckPct():0,[lo,hi]=q>=100?[0,100]:q>=70?[70,100]:q>=40?[40,70]:[0,40];document.body.style.setProperty('--sp',AFTER()?((q-lo)/(hi-lo)).toFixed(2):0)}const on=scene==='letter'&&ROLE==='s'&&AFTER();b.classList.toggle('hide',!on);if(!on)return;
   const p=ckPct(),t=BALLS.find(x=>p>=x[0])[1],lv=TIERS.indexOf(t);
   if(!b.firstChild)b.innerHTML=`<div class="pbt"><div class="pbf"></div>${BALLS.slice(0,3).map(([at,k])=>`<i class="pbs ${k}" data-k="${k}" style="inset-inline-start:${at}%"><img src="../img/it-${k}-ball.webp" alt=""></i>`).join('')}<span class="pbtip"><img alt=""><b></b></span></div>`;
   if(b.dataset.p===String(p))return;b.dataset.p=p;
@@ -845,8 +876,9 @@ function pbarPaint(){const b=$('#pbar');if(!b)return;document.body.style.setProp
   b.querySelectorAll('.pbs').forEach(s=>s.classList.toggle('on',TIERS.indexOf(s.dataset.k)<=lv));b.title=T('ckOf').replace('{p}',p);
   const was=mem.pbP,wasLv=TIERS.indexOf(mem.pbT||'poke');
   if(was!=null&&p>was){tip.classList.remove('bump');void tip.offsetWidth;tip.classList.add('bump');if(lv<=wasLv)sfx('tink',.5)}
-  if(lv>wasLv)setTimeout(()=>pbCelebrate(t,lv),was!=null&&p>was?500:900);
+  if(lv>wasLv)setTimeout(()=>{pbCelebrate(t,lv);setTod(todOf(t),true)},was!=null&&p>was?500:900);else setTod(todOf(t),true);
   mem.pbP=p;mem.pbT=t;save()}
+setTod(todOf(mem.pbT||'poke'));
 function pbCelebrate(t,lv){if(lv<1)return;const o=document.createElement('div');o.className='pbc lv'+lv;const n=[14,26,48][lv-1],K=['poke','great','ultra','master'];
   let sp='';for(let i=0;i<n;i++){const ball=i%3===0;sp+=`<i class="pbsp ${ball?'bl':'st'}" style="--a:${Math.round(i*360/n+Math.random()*20)}deg;--d:${Math.round((110+Math.random()*90)*(1+lv*.35))}px;--dl:${(.55+Math.random()*(.3+lv*.25)).toFixed(2)}s${ball?`;background-image:url(../img/it-${K[lv===3?i%4:Math.min(lv,i%2+lv-1)]}-ball.webp)`:''}"></i>`}
   o.innerHTML=`<div class="pbcf"></div>${sp}<img class="pbcb" src="../img/it-${t}-ball.webp" alt=""><b class="pbct">${esc(T('pbUp_'+t))}</b>`;document.body.appendChild(o);
@@ -1368,7 +1400,7 @@ function bindWeights(){let tm=null;
 async function wSave(quiet){if(!WD||!WD.length)return;const team={};WD.forEach(x=>{team[x.f.k]={w:x.w};if(TEAM&&TEAM[x.f.k])TEAM[x.f.k].w=x.w});
   const db=await dbReady;if(!db||!mem.iid)return;try{await db.doc('invites/'+mem.iid).set({team},{merge:true});if(!quiet)toast(T('wSaved'));navBar()}catch(e){console.warn('weights',e)}}
 function pHub(){const link=wa(T('waYes'),''),S=ROLE==='s',n=S?nextTask().k:'';
-  return `${ptitle(S?'ckTitle':'f_hubTitle')}${S?`<p class="plead hublead">${H('hubLeadPre')}</p>`:`<p class="savedtag">${H('saved')}</p>`}${simBlock()}${eveBlock()}${dexDone()}
+  return `${ptitle(S?'ckTitle':'f_hubTitle')}${S?`<p class="plead hublead">${H(leadKey())}</p>`:`<p class="savedtag">${H('saved')}</p>`}${simBlock()}${eveBlock()}${dexDone()}
   ${S?nextBlock():''}${S&&fakeWait().length?fakeBlock():''}${S&&SOON()?soonBlock():`<div class="hubg">${hubTiles()}</div>`}
   ${n==='place'?'':wwBlock()}${S?'':crewRow()}
   ${S?`<details class="blk ckfold"><summary><b>${H('ckAll')}</b></summary>${checklistHTML()}</details>`:`<section class="blk"><ol class="todo">${(TXR('todo')||[]).filter(x=>!x.go).map((x,i)=>`<li><b>${esc(pickT(x.t))}</b><span>${esc(pickT(x.d))}</span>${i===0&&link?`<a class="wa" href="${link}" target="_blank" rel="noopener">${H('waYesBtn')}</a>`:''}</li>`).join('')}</ol></section>`}
