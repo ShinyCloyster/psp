@@ -743,19 +743,22 @@ let Z=scale();addEventListener('resize',()=>{Z=scale();sizeEnv()});
 // sound: nothing plays before the first tap
 const SND={cry:'snd/dn-cry.mp3',a:'../sfx-a.mp3',tink:'../sfx-tink.mp3',poof:'../sfx-ball-poof.mp3',caught:'../sfx-caught-mon.mp3',denied:'../sfx-denied.mp3',page:'../sfx-dex-page-added.mp3',toss:'../sfx-ball-toss.mp3'};
 const A={};let soundOn=(()=>{try{return localStorage.getItem('psp-invite-snd')!=='0'}catch(e){return true}})(),music=null;
-let AC=null;const BUF={};
+let AC=null;const BUF={};let musOn=false;
+// the sounds are fetched while the start screen shows, so the first ones are ready at the tap. iPhone: without 'playback' the silent switch mutes everything but the music
+const RAW=Object.fromEntries(Object.entries(SND).map(([k,src])=>[k,fetch(src).then(r=>r.arrayBuffer()).catch(()=>null)]));
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 function unlock(){try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();const b=AC.createBuffer(1,1,22050),s0=AC.createBufferSource();s0.buffer=b;s0.connect(AC.destination);s0.start(0);
-    Object.entries(SND).forEach(([k,src])=>fetch(src).then(r=>r.arrayBuffer()).then(x=>new Promise((ok,no)=>AC.decodeAudioData(x,ok,no))).then(d=>{BUF[k]=d}).catch(()=>{}))}
-  if(AC.state==='suspended')AC.resume()}catch(e){}
-  if(!music){music=new Audio(musSrc());music.loop=true;music.volume=.3;music.muted=true;const p=music.play();if(p&&p.then)p.then(()=>{music.pause();music.muted=false}).catch(()=>{music.muted=false})}}
+    Object.entries(SND).forEach(([k,src])=>RAW[k].then(x=>x||fetch(src).then(r=>r.arrayBuffer())).then(x=>new Promise((ok,no)=>AC.decodeAudioData(x,ok,no))).then(d=>{BUF[k]=d}).catch(()=>{}))}
+  if(AC.state!=='running')AC.resume()}catch(e){}
+  if(!music){music=new Audio(musSrc());music.loop=true;music.volume=.3;music.muted=true;const p=music.play();if(p&&p.then)p.then(()=>{if(!musOn)music.pause();music.muted=false}).catch(()=>{music.muted=false})}}
 function sfx(k,vol){if(!soundOn||!AC||!BUF[k])return;try{if(AC.state==='suspended')AC.resume();const s1=AC.createBufferSource(),g=AC.createGain();g.gain.value=vol??.8;s1.buffer=BUF[k];s1.connect(g);g.connect(AC.destination);s1.start(0)}catch(e){}}
 // wait (briefly) for a sound that may still be loading, then play it
-async function sfxSoon(k,vol){for(let i=0;i<16&&!BUF[k];i++)await new Promise(r=>setTimeout(r,60));sfx(k,vol)}
+async function sfxSoon(k,vol){for(let i=0;i<40&&!BUF[k];i++)await new Promise(r=>setTimeout(r,60));sfx(k,vol)}
 // Cherrygrove City (HeartGold/SoulSilver) for the invitation; after yes, the menu plays Global Trade Station, the same as the evening's lobby
 function musSrc(){return mem.ans==='yes'?'../mus-gts.mp3':'../mus-cherrygrove.mp3'}
-function mus(on){if(!music)return;const want=musSrc();if(!music.src.endsWith(want.slice(2))){music.pause();music.src=want;music.loop=true}if(on&&soundOn){music.play().catch(()=>{})}else music.pause()}
+function mus(on){musOn=!!on&&soundOn;if(!music)return;music.volume=scene==='holo'||scene==='letter'?.3:.18;const want=musSrc();if(!music.src.endsWith(want.slice(2))){music.pause();music.src=want;music.loop=true}if(on&&soundOn){music.muted=false;music.play().catch(()=>{})}else music.pause()}
 const sndBtn=$('#snd');sndBtn.setAttribute('aria-pressed',soundOn);sndBtn.title=T('sound');
-sndBtn.onclick=e=>{e.stopPropagation();soundOn=!soundOn;sndBtn.setAttribute('aria-pressed',soundOn);try{localStorage.setItem('psp-invite-snd',soundOn?'1':'0')}catch(x){}if(!soundOn&&music)music.pause();else if(scene==='holo'||scene==='letter')mus(true)};
+sndBtn.onclick=e=>{e.stopPropagation();soundOn=!soundOn;sndBtn.setAttribute('aria-pressed',soundOn);try{localStorage.setItem('psp-invite-snd',soundOn?'1':'0')}catch(x){}if(!soundOn)mus(false);else if(scene!=='start'){unlock();mus(true)}};
 
 let scene='start';document.body.dataset.scene='start';
 function show(id){$('#who')?.classList.add('hide');['start','arrive','holo'].forEach(s=>$('#'+s).classList.toggle('hide',s!==id));$('#letter').classList.toggle('hide',id!=='letter');scene=id;document.body.dataset.scene=id}
@@ -769,7 +772,7 @@ function dnRun(){clearInterval(dnT);const tick=()=>{const k=dnK%DN.n;$('#dn').st
 $('#startSub').textContent=T('startSub');$('#ps').textContent=T('pressStart');
 const skipBtn=$('#skip');skipBtn.textContent=T('skip');
 skipBtn.onclick=e=>{e.stopPropagation();unlock();toLetter(true)};
-function begin(){if(scene!=='start')return;unlock();if(GROUP&&!mem.me){pickWho();return}arrive()}
+function begin(){if(scene!=='start')return;unlock();mus(true);sfxSoon('a',.5);if(GROUP&&!mem.me){pickWho();return}arrive()}
 // the group link: "who is opening the invitation?", names from the subject's list, or a name of your own
 async function pickWho(){scene='who';document.body.dataset.scene='who';['start','arrive','holo'].forEach(x=>$('#'+x).classList.add('hide'));const w=$('#who');w.classList.remove('hide');
   w.innerHTML=`<div class="gbp-box" style="min-height:0;padding-bottom:16px"><b class="q">${H('pickTitle')}</b>${H('pickLead')}</div><div class="gbp-menu" id="whol"><p class="muted" style="margin:10px 14px">${H('pickLoading')}</p></div>`;
@@ -927,7 +930,7 @@ function pLetter(){return `<article class="paper">
 
 // the trailer: a small TV under the letter; nothing is loaded before the tap, and the music steps aside
 function tvBlock(){return `<section class="tvb"><div class="tv"><i class="ant"></i><div class="tvs" id="tvs"><button id="tvgo" aria-label="${esc(T('tvT'))}"><img src="img/trailer.webp" alt=""><i class="play"></i></button></div><i class="kn"></i></div><p><b>${H('tvT')}</b><small>${H('tvSub')}</small></p></section>`}
-function bindLetter(){$('#tvgo')?.addEventListener('click',()=>{sfx('a',.4);mus(false);const b=$('#tvs');b.innerHTML='<video src="vid/trailer.mp4" poster="img/trailer.webp" controls playsinline autoplay></video>';const v=b.querySelector('video');v.play().catch(()=>{});
+function bindLetter(){$('#tvgo')?.addEventListener('click',()=>{sfx('a',.4);mus(false);const b=$('#tvs');b.innerHTML='<video src="vid/trailer.mp4?v=28" poster="img/trailer.webp" controls playsinline autoplay></video>';const v=b.querySelector('video');v.play().catch(()=>{});
   v.addEventListener('play',()=>mus(false));['pause','ended'].forEach(k=>v.addEventListener(k,()=>{if(v.isConnected&&!v.seeking&&(k==='ended'||v.paused))mus(true)}));v.addEventListener('error',()=>{toast(T('tvFail'));mus(true);b.closest('.tvb').outerHTML=tvBlock();bindLetter()})})}
 
 // ---- 2. the route: the evening is the badge route through Kanto; Dragonite flies you from stop to stop ----
