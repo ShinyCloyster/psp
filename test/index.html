@@ -646,8 +646,40 @@ body:has(.rcbar) .col{padding-bottom:124px}
 .qps .avf{max-width:none}.qpod{display:flex;align-items:flex-end;gap:60px;direction:ltr;margin-top:20px}.qps{display:flex;flex-direction:column;align-items:center;gap:6px}
 .qpn{font-family:var(--display);font-size:40px}.qps.first .qpn{font-size:56px;color:var(--gold)}.qpp{font:400 26px var(--pixel);color:var(--gold)}
 .qpb{display:flex;gap:12px;font:700 22px var(--body)}.qpb img{width:34px;height:34px;image-rendering:pixelated;vertical-align:middle}
+/* round 208: the League inside the Indigo Plateau (x-league) */
+.lgx{position:absolute;inset:0;overflow:hidden;background:#201019}
+.lgxa{top:20px;width:1040px;height:1040px;background:#000;transition:none}.lgxr{position:absolute;left:0;top:0;width:1040px;image-rendering:pixelated}
+.lgxk{position:absolute;inset:0;background:#000;opacity:0;z-index:90;transition:opacity .3s;pointer-events:none}.lgxk.on{opacity:1}
+.lgxt{position:absolute;z-index:20;width:0;height:0;transition:filter .4s}.lgxt .lks{position:absolute;left:-34px;top:-66px;transform:scale(2);transform-origin:50% 100%}
+.lgxt.off{filter:brightness(.5) saturate(.6)}.lgxt b{position:absolute;bottom:128px;left:0;transform:translateX(-50%);white-space:nowrap;background:rgba(32,16,25,.88);color:#fff;font:700 24px 'Rubik',Arial;padding:5px 14px;border-radius:10px;border:2px solid #826073}.lgxt.on b{border-color:#F2C94C;color:#F2C94C}
+.lgxm{position:absolute;width:0;height:0}.lgxs{position:absolute;left:calc(var(--px)/-2);bottom:-6px;width:var(--px);height:var(--px);background-repeat:no-repeat;image-rendering:pixelated;transform-origin:50% 100%;transition:opacity .35s,transform .35s;animation:lgxidle .7s steps(2) infinite}@keyframes lgxidle{to{background-position-x:calc(var(--px)*-2)}}
+.lgxm::before{content:'';position:absolute;left:0;top:-4px;width:calc(var(--px)*.6);height:calc(var(--px)*.16);transform:translate(-50%,-50%);border-radius:50%;background:rgba(0,0,0,.28)}
+.lgxm.pop .lgxs{animation:lgxpop .42s ease-out}@keyframes lgxpop{0%{transform:scale(0);filter:brightness(5)}70%{filter:brightness(2.5)}}
+.lgxm.atk .lgxs{animation:lgxatk .34s ease-in-out}@keyframes lgxatk{45%{transform:translateY(var(--ay,34px)) scale(1.08)}}
+.lgxm.hit .lgxs{animation:lgxhit .3s steps(2) 1}@keyframes lgxhit{0%,60%{filter:brightness(6)}30%{opacity:.2}}
+.lgxm.ko .lgxs{transform:translateY(22px);opacity:0}.lgxm.ko::before{opacity:0;transition:opacity .4s}
+.lgxfx{position:absolute;z-index:60;pointer-events:none;background-repeat:no-repeat;image-rendering:pixelated;animation:lgxfr .32s steps(4) infinite}@keyframes lgxfr{to{background-position-x:var(--w)}}
+.lgxu{position:absolute;width:0;height:0}.lgxu .lks{position:absolute;left:-34px;top:-6px;transform:scale(var(--k));transform-origin:50% 0;z-index:3}
+.lgxu>b{position:absolute;left:0;top:calc(66px*var(--k));transform:translateX(-50%);white-space:nowrap;max-width:var(--w);box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;background:rgba(32,16,25,.82);color:#fff;font:700 var(--f)/1.2 'Rubik',Arial;padding:2px 9px;border-radius:8px;z-index:4}
+.lgxu.out>.lks,.lgxu.out>b{filter:brightness(.6) saturate(.5)}
+.lgxu.win>b{background:#F2C94C;color:#2B1923}
+.lgxp{position:absolute;left:0;top:-70px;transform:translateX(-50%);z-index:40;font:400 34px var(--pixel);color:#fff;-webkit-text-stroke:8px #2B1923;paint-order:stroke fill;white-space:nowrap;animation:lgxpt 1.5s ease-out forwards;direction:ltr}.lgxp.g{color:#F2C94C;font-size:46px}@keyframes lgxpt{0%{opacity:0;margin-top:24px}15%{opacity:1}75%{opacity:1}100%{opacity:0;margin-top:-34px}}
+.lgxb{position:absolute;top:20px;width:800px;height:1040px;color:#fff;font-family:'Rubik',Arial}
+.lgxh{position:relative;height:210px;border-radius:18px;background:linear-gradient(#593148,#3F2032);border:4px solid #F2C94C;overflow:hidden;display:flex;align-items:center;gap:22px;padding:0 26px;box-sizing:border-box}
+.lgxh>img.big{height:196px;align-self:flex-end;image-rendering:pixelated}.lgxh>div{flex:1;min-width:0}.lgxh small{display:block;font:400 20px var(--pixel);color:#E3A27E;margin-bottom:10px}.lgxh h2{margin:0;font-family:var(--display);font-size:54px;line-height:1.05;font-weight:400}.lgxh p{margin:10px 0 0;font-size:30px;font-weight:700;color:#F2C94C;display:flex;align-items:center;gap:12px}.lgxh p img{height:46px}
+.lgxh.ch h2{font-size:46px;color:#F2C94C}
+.lgxg{position:absolute;left:0;right:0;top:226px;bottom:0;border-radius:18px;background:rgba(43,25,35,.94);border:3px solid #6A4359;box-sizing:border-box;overflow:hidden}
+.lgxl,.lgxw{display:grid;grid-template-columns:var(--gt);align-items:center;padding:0 14px;text-align:center}.lgxl{height:72px;border-bottom:2px solid #6A4359;font-size:18px;color:#E3A27E}.lgxl img{width:38px;height:38px;object-fit:contain;opacity:.28;transition:opacity .3s,transform .3s}.lgxl .on img{opacity:1}.lgxl .now img{opacity:1;transform:scale(1.2)}.lgxl i{font-style:normal;font-size:28px;opacity:.3}.lgxl .on i,.lgxl .now i{opacity:1}
+.lgxw{position:absolute;left:0;right:0;height:var(--rh);font-size:var(--fs);transition:top .55s cubic-bezier(.4,.1,.2,1),background .4s;border-bottom:1px solid rgba(255,255,255,.07);box-sizing:border-box}
+.lgxw.ld{background:rgba(242,201,76,.16)}.lgxw.up{background:rgba(74,222,128,.22);z-index:5}
+.lgxw .rk{font:400 calc(var(--fs)*.8) var(--pixel);color:#E3A27E}.lgxw.ld .rk{color:#F2C94C}
+.lgxw .av{position:relative;height:var(--rh);overflow:hidden}.lgxw .av .lks{position:absolute;left:50%;top:50%;margin:-36px 0 0 -34px;transform:scale(var(--ak))}
+.lgxw .nm{text-align:start;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-inline-start:8px}.lgxw .c{color:#C9CFE3}.lgxw .c.star{color:#F2C94C;font-weight:800}
+.lgxw .tt{font:400 calc(var(--fs)*1.05) var(--pixel);color:#F2C94C}.lgxw .tt.pop{animation:lgxtt .4s}@keyframes lgxtt{50%{transform:scale(1.5)}}
+.lgxpod{position:absolute;left:115px;right:115px;bottom:90px;height:640px;z-index:60}
+.lgx .lgpblk{height:calc(90px + var(--st)*1px);box-sizing:border-box}
 /* round 118: Mew at the League's gate (mw-gate) */
-.mgst{background:#000;overflow:hidden}.mgcam{position:absolute;inset:0;transform-origin:0 0;will-change:transform}.mgtw{overflow:hidden}
+.mgst{background:#000;overflow:hidden}.mgcam{position:absolute;inset:0;transform-origin:0 0;will-change:transform}.mgst .mgtw{overflow:hidden;border:none;border-radius:0;box-shadow:0 0 0 2400px #000}
 .mgin{z-index:995;transition:none!important}.mgmew{z-index:5000!important}
 .mgmew .lks{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 12px #F9A8D4) drop-shadow(0 0 24px #EC4899);animation:mgbob 2.4s ease-in-out infinite}@keyframes mgbob{50%{translate:0 -9px}}
 .mgfog{position:absolute;inset:0;pointer-events:none;z-index:994;background:radial-gradient(circle at 50% 12%,rgba(255,190,235,.5),rgba(255,190,235,0) 20%);opacity:0;transition:opacity 2s}.mgst.glow .mgfog{opacity:1}
@@ -3343,7 +3375,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1797502495';
+const BUILDV='1797513091';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -3399,13 +3431,13 @@ const AVSCALE={doron:1.18};
 const TR_NH={red:276,brock:204,lance:296,falkner:252,bugsy:268,morty:320,koga:264,ltsurge:320,blaine:320,pryce:300,bruno:272,ash:256,misty:288,erika:292,whitney:276,jasmine:312,karen:316,valerie:304,'mom-johto':300};
 const defH=src=>{const m=/tr-([\w-]+)\.webp/.exec(String(src||''));const h=m&&TR_NH[m[1]];return h?Math.min(1.07,h/300):1};
 // no avatar? give them a trainer from the sprite bank: by name when it is one of the characters, else a stable pick per person, never twice in a room
-const DEF_M=['red','brock','lance','falkner','bugsy','morty','koga','ltsurge','blaine','pryce','bruno','ash'],DEF_F=['misty','erika','whitney','jasmine','karen','valerie','mom-johto'];
+const DEF_M=['red','brock','lance','falkner','bugsy','morty','koga','ltsurge','blaine','pryce','bruno','ash'],DEF_F=['misty','erika','whitney','jasmine','karen','valerie','mom-johto'],DEF_LG=new Set(['red','lance','koga','bruno','karen']);
 const DEF_NAME={'אש':'ash','ash':'ash','ברוק':'brock','brock':'brock','מיסטי':'misty','misty':'misty','רד':'red','red':'red'};
 function defSprite(p){if(!p)return 'img/tr-red.webp';{const ch=p.chr||(p.id&&person(p.id)?.chr);if(ch&&chr(ch)?.b)return chr(ch).b}const nm=String(p.name||'').trim().toLowerCase();if(DEF_NAME[nm])return 'img/tr-'+DEF_NAME[nm]+'.webp';
   const key=JSON.stringify(roster().map(x=>x.id+(genderOf(x)||'')));if(S.defKey!==key){S.defKey=key;S.defMap={};const used=new Set(roster().map(x=>DEF_NAME[String(x.name||'').trim().toLowerCase()]).filter(Boolean));
-    const nx=(pool,seed)=>{const free=pool.filter(k=>!used.has(k));const k=(free.length?free:pool)[seed%(free.length||pool.length)];used.add(k);return k};
+    const nx=(pool,seed)=>{if(!ROOM.legacy)pool=pool.filter(k=>!DEF_LG.has(k));const free=pool.filter(k=>!used.has(k));const k=(free.length?free:pool)[seed%(free.length||pool.length)];used.add(k);return k};
     roster().forEach((x,i)=>{if(DEF_NAME[String(x.name||'').trim().toLowerCase()])return;let h=0;for(const c of String(x.id||x.name))h=(h*31+c.charCodeAt(0))>>>0;S.defMap[x.id]=nx(genderOf(x)==='f'?DEF_F:DEF_M,h)})}
-  let k=S.defMap[p.id];if(!k){const pool=genderOf(p)==='f'?DEF_F:DEF_M;let h=0;for(const c of String(p.id||p.name||''))h=(h*31+c.charCodeAt(0))>>>0;k=pool[h%pool.length]}return 'img/tr-'+k+'.webp'}
+  let k=S.defMap[p.id];if(!k){const pool=(genderOf(p)==='f'?DEF_F:DEF_M).filter(k=>ROOM.legacy||!DEF_LG.has(k));let h=0;for(const c of String(p.id||p.name||''))h=(h*31+c.charCodeAt(0))>>>0;k=pool[h%pool.length]}return 'img/tr-'+k+'.webp'}
 function avFull(p,h,g){const ra=roomAv(p,'f');if(ra)return `<img class="avf" src="${ra}" alt="${esc(p.name)}" style="height:${h}px">`;const k=avKey(p);if(k&&AVSCALE[k])h=Math.round(h*AVSCALE[k]);return k?`<img class="avf" src="img/av-f-${k}${avG(p,g)}.webp" alt="${esc(p.name)}" style="height:${h}px">`:`<img class="avf" src="${defSprite(p)}" alt="${esc(p?.name||'')}" style="height:${Math.round(h*.85*defH(defSprite(p)))}px">`}
 function subjP(){return roster().find(p=>p.role==='self')||{name:subjectName(),role:'self'}}
 
@@ -4387,7 +4419,7 @@ function admSec(key,title,sum,body,open0){if(!body)return '';const O=S.admO||{},
 function admTog(el){S.admO={...(S.admO||{}),[el.dataset.sec]:!el.open}}
 // --- the grouped slide list: opening, the 8 courses, the Hall of Fame; trainers, rounds, breaks and save points sit in the course before them,
 // a walk sits with what it leads into; a "who's that type / stat / evolution" round and its explanation fold into one row
-function jtGroups(ids){const ex=id=>{if(/^(x-finale|hof|awards|closing|w-indigo|mw-gate)$/.test(id))return 9;let m=id.match(/^(op|x-part)-(\d)$/);if(m)return 2*m[2]-1;m=id.match(/^(cd|ep|ap)-(\d)$/);if(m)return +m[2];const c=courseOf(id);return c||null};
+function jtGroups(ids){const ex=id=>{if(/^(x-finale|hof|awards|closing|w-indigo|x-league|mw-gate)$/.test(id))return 9;let m=id.match(/^(op|x-part)-(\d)$/);if(m)return 2*m[2]-1;m=id.match(/^(cd|ep|ap)-(\d)$/);if(m)return +m[2];const c=courseOf(id);return c||null};
   const G=[];let g=0;ids.forEach((id,i)=>{if(i===0){G.push(0);return}let e=ex(id);if(e==null&&/^w-/.test(id)){let j=i+1;while(j<ids.length&&/^w-/.test(ids[j]))j++;e=j<ids.length?ex(ids[j]):9}if(e!=null&&e>=g)g=e;G.push(g)});return G}
 function jtPair(a,b){if(!a||!b)return false;let m=a.match(/^q-([a-z]+)$/);if(m)return b==='t-'+m[1];m=a.match(/^pq-(st|ev)-([a-z]+)$/);return !!m&&(b===m[1]+'-'+m[2]||(m[2]==='none'&&b==='h-noevo'))}
 function jtName(g){if(g===0)return ll('פתיחה','Opening');if(g===9)return ll('היכל התהילה','Hall of Fame');return `${ll('קורס','Course')} ${g} · ${ll(...COURSE_NAMES[g-1])}`}
@@ -5890,7 +5922,7 @@ function friendsRunAround(){const cv=$('#cv');if(!cv||cv.querySelector('.frrun')
 // round 203: the painted backdrop of where the story is now (img/bg-<key>.webp, app/backdrops_build.py); the old room keeps its look
 const BG_TOWN={pallet:'pallet',pewter:'pewter',cerulean:'cerulean',vermilion:'vermilion',ssanne:'ship',celadon:'celadon',fuchsia:'fuchsia',lavender:'tower',tower:'tower',saffron:'saffron',cinnabar:'cinnabar',mansion:'mansion',viridian:'viridian',indigo:'viridian'};
 function bgKey(){const it=cur();if(!it||ROOM.legacy)return '';if(it.kind==='town')return BG_TOWN[S.tw?.town]||BG_TOWN[TW_LEGS[it.id]?.[0]?.town]||'pallet';
-  if(it.id==='cover')return 'pallet';if(it.kind==='hof'||it.kind==='awards'||it.id==='x-finale')return 'hall';if(it.id==='closing')return '';if(/^s-(lake|lsci|lth|lpar|pika)$/.test(it.id))return 'lake';
+  if(it.id==='cover')return 'pallet';if(it.kind==='hof'||it.kind==='awards'||/^(x-finale|x-league|mw-gate)$/.test(it.id))return 'hall';if(it.id==='closing')return '';if(/^s-(lake|lsci|lth|lpar|pika)$/.test(it.id))return 'lake';
   return BG_TOWN[SC[it.id]?.town]||BG_TOWN[scTownBack()]||'pallet'}
 function cvBg(){const cv=$('#cv'),k=isScreen()?bgKey():'';if(!cv)return;if(!k){delete cv.dataset.bg;return}if(cv.dataset.bg!==k){cv.dataset.bg=k;cv.style.setProperty('--bgi',`url(img/bg-${k}.webp)`)}}
 function show(fresh,atEnd){{const rb=$('#roombadge'),it=SEQ[POS];if(rb){rb.style.display=(it?.kind==='cmt'||it?.kind==='hof'||it?.kind==='awards'||it?.id==='closing'||/^x-round-/.test(it?.id||''))?'none':'';rb.classList.toggle('mini',!(it?.id==='cover'||it?.id==='agenda'||it?.kind==='lake'))}}
@@ -6258,13 +6290,13 @@ function lkPpl(){return gamePlayers()}
 const pChr=p=>{if(!p)return null;const id=p.chr||(p.id&&person(p.id)?.chr);return id&&chrFull(id)?id:null};
 // its mini as a little picture (the down frame, cropped like img/mini), drawn once; a clear pixel until it is ready
 const CHR_IMG={},chrImg=id=>{if(CHR_IMG[id])return CHR_IMG[id];if(!(id in CHR_IMG)){CHR_IMG[id]=null;chrFrameURL(id,'d',0).then(u=>{CHR_IMG[id]=u||'img/ow-boy.png';changed()})}return 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='};
-const LK_MINI=77,lkAv=p=>{const ch=pChr(p);if(ch)return chrImg(ch);const v=S.gIn?.[p.id]?.av;return v!=null&&v>=0&&v<LK_MINI?`img/mini/${v}.png`:null};
+/* round 208: the League's opponents (Will, Koga, Bruno, Karen, Lance, Blue, Red) can't be chosen in new rooms */ const LK_OUT=new Set([34,35,36,37,38,47,48]),lkFree=i=>ROOM.legacy||!LK_OUT.has(i),LK_MINI=77,lkAv=p=>{const ch=pChr(p);if(ch)return chrImg(ch);const v=S.gIn?.[p.id]?.av;return v!=null&&v>=0&&v<LK_MINI?`img/mini/${v}.png`:null};
 // a character's frame in img/ow-sheet.webp: 10 characters a row, each 3 frames (stand, step, step) x 4 rows (down, left, right, up), 34 px cells, shown at 2x
 const owChr=n=>typeof n==='string'&&!/^\d+$/.test(n)&&!!chrSheet(n),owRef=()=>chrRef('red',2)||{w:68,h:68,hv:50,ub:4};
 const OW={c:34,z:2,cols:10,rows:'drlu'},owPos=(n,d,f)=>{if(owChr(n))return chrPos(n,owRef(),d||'d',f||0);n=+n;const c=OW.c*OW.z;/* the sheet keeps step 1 of each side walk in the opposite side row (checked on all 77) */if(f===1&&(d==='l'||d==='r'))d=d==='l'?'r':'l';const r=OW.rows.indexOf(d);return `${-((n%OW.cols)*3+f)*c}px ${-(Math.floor(n/OW.cols)*4+r)*c}px`},owStyle=n=>owChr(n)?chrFit(n,owRef(),'d',0):`background-image:url(img/ow-sheet.webp);background-size:${OW.cols*3*OW.c*OW.z}px ${Math.ceil(LK_MINI/OW.cols)*4*OW.c*OW.z}px;background-position:${owPos(n,'d',0)}`;
 // the screen gives a character to anyone in the room who has none yet (the invitation's pick, else a free one), so the minis show everywhere
 function autoAv(){if(!isScreen()||!S.stageSeen||!S.db||!gamePlayers().length)return;if(gamePlayers().some(p=>!pChr(p)&&S.gIn?.[p.id]?.av==null))lakeAuto()}
-function lakeAuto(){const used=new Set([...lkPpl().map(p=>S.gIn?.[p.id]?.av).filter(v=>v!=null)]);lkPpl().forEach(p=>{if(pChr(p)||S.gIn?.[p.id]?.av!=null)return;const ia=S.state?.pre?.av?.[String(p.name||'').trim()];if(typeof ia==='number'&&!used.has(ia)){used.add(ia);S.gIn=S.gIn||{};S.gIn[p.id]={...(S.gIn[p.id]||{}),av:ia};S.db.doc('stage/g-'+p.id).set({av:ia},{merge:true}).catch(()=>{});return}const free=[...Array(LK_MINI).keys()].filter(i=>!used.has(i)),v=free.length?free[Math.floor(Math.random()*free.length)]:Math.floor(Math.random()*LK_MINI);used.add(v);S.gIn=S.gIn||{};S.gIn[p.id]={...(S.gIn[p.id]||{}),av:v};S.db.doc('stage/g-'+p.id).set({av:v},{merge:true}).catch(()=>{})})}
+function lakeAuto(){const used=new Set([...lkPpl().map(p=>S.gIn?.[p.id]?.av).filter(v=>v!=null)]);lkPpl().forEach(p=>{if(pChr(p)||S.gIn?.[p.id]?.av!=null)return;const ia=S.state?.pre?.av?.[String(p.name||'').trim()];if(typeof ia==='number'&&!used.has(ia)){used.add(ia);S.gIn=S.gIn||{};S.gIn[p.id]={...(S.gIn[p.id]||{}),av:ia};S.db.doc('stage/g-'+p.id).set({av:ia},{merge:true}).catch(()=>{});return}const free=[...Array(LK_MINI).keys()].filter(i=>!used.has(i)&&lkFree(i)),v=free.length?free[Math.floor(Math.random()*free.length)]:Math.floor(Math.random()*LK_MINI);used.add(v);S.gIn=S.gIn||{};S.gIn[p.id]={...(S.gIn[p.id]||{}),av:v};S.db.doc('stage/g-'+p.id).set({av:v},{merge:true}).catch(()=>{})})}
 function lkStartSpots(){const o=[];LK.m.forEach((r,y)=>r.forEach((c,x)=>{const d=LK.ds[y][x];if(c==='g'&&d>=0&&d<=6&&LK.dw[y][x]>=6)o.push(lkC(x,y))}));return o.length?o:[lkC(...LK.start)]}
 function lkPlace(L,id){const spots=lkStartSpots(),took=Object.values(L.pos);let q=spots[0],bd=-1;spots.forEach(c=>{const m=took.length?Math.min(...took.map(t=>Math.hypot(t.x-c[0],t.y-c[1]))):Math.random();if(m>bd){bd=m;q=c}});L.pos[id]={x:q[0],y:q[1],f:1,d:'u'}}
 function lakeEnter(){let L=S.lake;if(!L){L=S.lake={sid:(Date.now()%1e9)|0,phase:'land',seen:0,got:{},pos:{},gy:null,qEnd:0};lkPpl().forEach(p=>lkPlace(L,p.id))}
@@ -6774,7 +6806,7 @@ function twTick(){const tw=S.tw,hud=$('#twhud');if(!hud)return;if(tw.ending&&tw.
   if(tw.ph==='help'&&tw.leg?.end){const A=twPpl();if(A.length&&A.every(p=>tw.pos[p.id]?.done))twLegEnd()}
   if(tw.ph==='help'&&hud.dataset.k!=='help'){hud.dataset.k='help';hud.innerHTML=''}}   // Alakazam / Pidgeot just help, with no caption
 // the League's doors close behind everyone: the door sound, a white flash, then on to the Hall of Fame
-function twLeague(it){if(SEQ[POS+1]?.id==='mw-gate'){setTimeout(()=>{if(cur()===it)go(1)},700);return}const cv=$('#cv');sfx('sfx-door',.6);cv?.insertAdjacentHTML('beforeend','<i class="twblink twleague"></i>');setTimeout(()=>{if(cur()===it)go(1)},900)}
+function twLeague(it){if(/^(x-league|mw-gate)$/.test(SEQ[POS+1]?.id||'')){setTimeout(()=>{if(cur()===it)go(1)},700);return}const cv=$('#cv');sfx('sfx-door',.6);cv?.insertAdjacentHTML('beforeend','<i class="twblink twleague"></i>');setTimeout(()=>{if(cur()===it)go(1)},900)}
 function twNextName(){const it=cur(),legs=twLegsOf(it?.id)||[],L=legs[(S.tw.legI||0)+1];return L?ll(...TW_NAME[L.town]):''}
 // time's up: Alakazam (to the exit) or Pidgeot (to the door) picks up everyone still walking, one after the other
 // round 148 (Eyal): a small Skip button (top left, and on the host's phone): everyone still out goes in at once and the walk goes on
@@ -7336,7 +7368,7 @@ function scBeats(id){const cf=SC[id],nT=scRoute().filter(s=>s.t).length;
 // round 125: does professor 1 present his own trainer (the Lab's casting card or the admin plan, setup/<code>~asset-chars.eyTr; default no since round 154)
 const eyTrOn=()=>ROOM.legacy||S.assets?.chars?.eyTr===true; // round 154: default OUT; the admin screen's plan turns it on
 function scStage(B,b){for(let i=b;i>=0;i--)if(B[i].st)return {st:B[i].st,at:i};return {st:'gym',at:0}}
-function scEnter(it,atEnd){const n=scBeats(it.id).length;S.sc={id:it.id,b:atEnd?n-1:0,run:(S.sc?.run||0)+1};if(SC[it.id].ep){epEnter(it,atEnd);return}if(SC[it.id].rk){rkEnter(it,atEnd);return}if(SC[it.id].moon){mnEnter(it,atEnd);return}if(SC[it.id].ex){exEnter(it,atEnd);return}if(SC[it.id].xt){xtEnter(it,atEnd);return}if(SC[it.id].bs){bsEnter(it,atEnd);return}if(SC[it.id].mg){mgEnter(it,atEnd);return}if(SC[it.id].pv){pvEnter(it,atEnd);return}if(SC[it.id].ap){apEnter(it,atEnd);return}if(SC[it.id].lake){lsBuild(it,!atEnd);lsApply(S.sc.b,!atEnd);if(!atEnd&&SC[it.id].lake!=='par')music(SC[it.id].lake==='sci'?'mus-surfing':null,{vol:.16});gamePub();return}scBuild(it,!atEnd);scApply(S.sc.b,!atEnd,true);if(!atEnd&&!SC[it.id].mid&&!SC[it.id].rules)music('mus-badge',{loop:false,vol:.4});else if(!atEnd&&SC[it.id].mid)music(null)}
+function scEnter(it,atEnd){const n=scBeats(it.id).length;S.sc={id:it.id,b:atEnd?n-1:0,run:(S.sc?.run||0)+1};if(SC[it.id].lgx){lgxEnter(it,atEnd);return}if(SC[it.id].ep){epEnter(it,atEnd);return}if(SC[it.id].rk){rkEnter(it,atEnd);return}if(SC[it.id].moon){mnEnter(it,atEnd);return}if(SC[it.id].ex){exEnter(it,atEnd);return}if(SC[it.id].xt){xtEnter(it,atEnd);return}if(SC[it.id].bs){bsEnter(it,atEnd);return}if(SC[it.id].mg){mgEnter(it,atEnd);return}if(SC[it.id].pv){pvEnter(it,atEnd);return}if(SC[it.id].ap){apEnter(it,atEnd);return}if(SC[it.id].lake){lsBuild(it,!atEnd);lsApply(S.sc.b,!atEnd);if(!atEnd&&SC[it.id].lake!=='par')music(SC[it.id].lake==='sci'?'mus-surfing':null,{vol:.16});gamePub();return}scBuild(it,!atEnd);scApply(S.sc.b,!atEnd,true);if(!atEnd&&!SC[it.id].mid&&!SC[it.id].rules)music('mus-badge',{loop:false,vol:.4});else if(!atEnd&&SC[it.id].mid)music(null)}
 // the town of the last walk before here (a rules scene comes after a save point, where the mini map's own lookup stops)
 function scTownBack(){for(let i=POS;i>=0;i--)if(SEQ[i].kind==='town'){const L=TW_LEGS[SEQ[i].id]||[];return L[L.length-1]?.town||null}return null}
 function scBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),tb=cf.rules?scTownBack():null,G=tb?(TOWN[TOWN.gymOf?.[tb]]||TOWN.gym):twGymOf(),A=scParts(cf),R=scRoute(),M=SC_M;
@@ -7454,7 +7486,7 @@ setInterval(()=>{try{if(!isScreen())return;const el=document.getElementById('sct
 function scType(t,anim){t=prTx(t);S.scLine=String(t||'').replace(/⁣/g,'');S.scLineN=(S.scLineN||0)+1;if(isScreen())setTimeout(()=>{try{cpCastPub()}catch(e){}},0);const el=$('#sctx'),C=S.sc;clearInterval(S.scT);el.classList.remove('done');if(!anim){el.textContent=t;el.classList.add('done');try{el.classList.toggle('noar',scNoArrow())}catch(e){};$('#scst')?.classList.remove('talk');return}
   C.typing=1;let i=0;el.textContent='';sfx('sfx-a',.25);$('#scst')?.classList.add('talk');S.scT=setInterval(()=>{if(!el.isConnected){clearInterval(S.scT);return}i+=2;el.textContent=t.slice(0,i);if(i>=t.length){clearInterval(S.scT);el.classList.add('done');try{el.classList.toggle('noar',scNoArrow())}catch(e){};C.typing=0;$('#scst')?.classList.remove('talk')}},30)}
 // a click while the line is typing or Dragonite is flying finishes it at once; otherwise the next beat (or back)
-function scGo(d){const it=cur(),C=S.sc;if(!C||C.id!==it?.id)return false;
+function scGo(d){const it=cur(),C=S.sc;if(!C||C.id!==it?.id)return false;if(SC[C.id].lgx)return lgxGo(d);
   if(d>0&&(C.typing||C.fly)){const b=C.b;if(C.fly)scApply(b,false);else{clearInterval(S.scT);const el=$('#sctx');el.textContent=scBeats(C.id)[b].t;el.classList.add('done');C.typing=0;try{el.classList.toggle('noar',scNoArrow())}catch(e){}$('#scst')?.classList.remove('talk')}return true}
   if(d>0&&C.id==='s-lth'&&S.why?.ph==='run'&&lsK(C.b).k===1){whyGo(1);return true}
   if(SC[C.id].ep&&epGo(d))return true;
@@ -8019,7 +8051,7 @@ const RD_X={'pv-3':['ros','cha'],'x-trait':['pho','ros'],'rk-4':['mon','rac','ph
 // the role in every scene that borrows it (RD_X); the subject's own line at Mew's gate is fixed ('sj').
 const RD_ORDER=['ep-2','s-lpar','rk-4','pv-3','x-trait','op-4','ap-8','mw-gate'];
 const RD_HEAD={'ep-2':[2,['פרק ״חברים״','The Friends episode']],'s-lpar':[3,['פרדיגמה · ששת המשקפיים','Paradigm · the six glasses']],'rk-4':[4,['למה דווקא פוקימון? · צוות רוקט והר הירח','Why Pokémon? · Team Rocket and Mt. Moon']],
-  'pv-3':[5,['סצנת הפיבוט','The Pivot scene']],'x-trait':[6,['האפיון הנוסף · האמא של פיבי','The extra trait · Phoebe\'s mom']],'op-4':[7,['ג׳ואי בארון','Joey in the cabinet']],'ap-8':[8,['הדירה של מוניקה','Monica\'s apartment']],'mw-gate':[0,['מיו בשער הליגה','Mew at the League\'s gate']]};
+  'pv-3':[5,['סצנת הפיבוט','The Pivot scene']],'x-trait':[6,['האפיון הנוסף · האמא של פיבי','The extra trait · Phoebe\'s mom']],'op-4':[7,['ג׳ואי בארון','Joey in the cabinet']],'ap-8':[8,['הדירה של מוניקה','Monica\'s apartment']],'mw-gate':[0,['מיו בחדר האלוף','Mew in the Champion\'s room']]};
 const rdScs=()=>RD_ORDER.filter(sc=>SC[sc]);
 const rdHead=sc=>{const h=RD_HEAD[sc];return h?(h[0]?ll('קורס','Course')+' '+h[0]:ll('הגמר','Finale'))+' · '+ll(...h[1]):SC[sc]?seqLabel({kind:'scene',id:sc}):sc};
 const rdLect=w=>['oak','eyal','turo','bill','elm'].includes(w);
@@ -9261,7 +9293,7 @@ function twMiniHTML(){const G=twGymOf(),k=twMiniK(G),w=(G.view[2]-G.view[0]+1)*G
   return `<div class="twmini" id="twmini" style="width:${w}px;height:${h}px">${twGymInner(G,k,G.view)}<b class="twmn">${G.nm?ll(...G.nm):ll(...TW_NAME[twMiniTown()||S.tw?.town||'pewter'])+' · GYM'}</b></div>`}
 // where the gym mini map goes: tight boxes of what is really drawn (text lines, pictures, boxes with a background or border),
 // four corners then the edges' middles at full size, then 85%; never on a game (its own legend and players are there)
-const TW_NOMINI='.lgp,.cssec,.bzg,.ofgym,.mem,#qboard,.qrow2,.pqrow,.btgw,.btside,.cmarena,#lkcam,.ctrp,.bzw,.frw8,.lgrise';
+const TW_NOMINI='.lgx,.lgp,.cssec,.bzg,.ofgym,.mem,#qboard,.qrow2,.pqrow,.btgw,.btside,.cmarena,#lkcam,.ctrp,.bzw,.frw8,.lgrise';
 function twMiniBoxes(sec,R,z){const out=[],add=r=>{if(r.width>2&&r.height>2)out.push({x:(r.left-R.left)/z,y:(r.top-R.top)/z,w:r.width/z,h:r.height/z})};
   const big=1920*1080*.35;
   sec.querySelectorAll('*').forEach(e=>{if(e.closest('#twmini,#bbsign,#bbveil'))return;const cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden')return;
@@ -9380,27 +9412,28 @@ SC['x-trait']={xt:1,part:3,skip:6,before:'x-sum-3',bar:'t-steel',name:['פרופ
     ['cha','איזה סוג היא צ׳אנסי?','What type is Chansey?','turo'],
     ['fai','פיירי!','Fairy!','pho'],
     ['saw','גם את זה ראית בהתקפות?','Did you see that in the moves too?','turo'],
-    ['told','לא. סיפרו לי עליה.','No. Someone told me about her.','pho'],
-    ['who','מי סיפר לך?','Who told you?','turo','lol'],
-    ['dex','בוא נראה מה הפוקדקס מספר. ״עדינה וטובת לב, חולקת את הביצים שלה עם כל פצוע״… טוב לב, ריפוי, רכות. האפיון הנוסף שלה הוא באמת פיירי.','Let\'s see what the Pokédex says. "Gentle and kindhearted, it shares its eggs with the injured"… Kindness, healing, softness. Its extra trait really is Fairy.','turo'],
-    ['right',xtPF()?'היא אמרה שאת צודקת.':'הוא אמר שאת צודקת.',xtPF()?'She says you\'re right.':'He says you\'re right.','pho','lol'],
+    ['told','לא. ראיתי מה כתוב עליה בפוקדקס.','No. I saw what the Pokédex says about her.','pho'],
+    ['dex','בואי נבדוק. ״עדינה וטובת לב, חולקת את הביצים שלה עם כל פצוע״… טוב לב, ריפוי, רכות. האפיון הנוסף שלה הוא באמת פיירי.','Let\'s check. "Gentle and kindhearted, it shares its eggs with the injured"… Kindness, healing, softness. Its extra trait really is Fairy.','turo'],
     ['dec','דסיג׳ואיי: גראס וגוסט. שני סוגים! אין פה מקום לעוד אחד.','Decidueye: Grass and Ghost. Two types! There\'s no room here for another one.','turo'],
     ['fly','מעופף!','Flying!','pho'],
     ['where','איפה את רואה פה מעופף?','Where do you see Flying here?','turo'],
     ['past','לא עכשיו. לפני שהוא התפתח, בגלגול הקודם שלו, בתור דארטריקס ורולט.','Not now. Before it evolved, in its past life, as Dartrix and Rowlet.','pho'],
     ['ros','אין דבר כזה גלגול קודם! יש אבולוציה!','There\'s no such thing as a past life! There\'s evolution!','ros'],
     ['bel','אה, אבולוציה. לא, אני לא כל כך מאמינה בזה.','Oh, evolution. No, I don\'t really believe in that.','pho','lol'],
-    ['tiny','ואין אפילו סיכוי קטנטן, פצפון, שמשהו ממי שהיית פעם עדיין נמצא בך?','And there isn\'t even a teeny tiny chance that something of who you once were is still in you?','pho'],
-    ['may','ממ… אולי.','Hmm… maybe.','ros'],
-    ['wow','וואו. קודם רק לא הסכמתי איתך. עכשיו אני גם לא מעריכה אותך.','Wow. Before, I just didn\'t agree with you. Now I don\'t respect you either.','pho','lol'],
+    ['tiny','תגיד, אתה עד כדי כך שחצן, שאתה לא מוכן להודות שיש סיכוי קטנטן, פצפון, שמשהו ממי שהיית פעם עדיין נמצא בך?','Are you really so arrogant that you can\'t admit there\'s a teeny, tiny chance that something of who you once were is still in you?','pho'],
+    ['may','יכול להיות שיש… סיכוי… קטנטן… פצפון.','There might be… a teeny… tiny… chance.','ros'],
+    ['cave','אני לא מאמינה שנשברת.','I can\'t believe you caved.','pho','lol'],
+    ['what','מה?','What?','ros'],
+    ['sys','הרגע ויתרת על כל מה שאתה מאמין בו! קודם לא הסכמתי איתך, אבל לפחות הערכתי אותך.','You just gave up everything you believe in! Before, I didn\'t agree with you, but at least I respected you.','pho'],
+    ['how','איך תלך מחר לעבודה? איך תסתכל בעיניים לשאר אנשי המדע? איך תסתכל בעיניים לעצמך?','How will you go to work tomorrow? How will you face the other science guys? How will you face yourself?','pho','lol'],
     ['hush','…','…','ros'],
     ['hat','ערב טוב, גברת באפה.','Good evening, Mrs. Buffay.','ros','lol'],
     ['s1','פיבי קוראת לזה גלגול קודם, רוס קורא לזה אבולוציה. ושניהם ראו אותו דבר: המעופף נשאר בו.','Phoebe calls it a past life, Ross calls it evolution. And they both saw the same thing: the Flying stayed in it.','turo'],
     ['s2','אז האפיון הנוסף מסתתר בשלושה מקומות: במה שאתה עושה: ההתקפות. במה שמספרים עליך: הפוקדקס. ובמי שהיית: לפני ההתפתחות.','So the extra trait hides in three places: what you do: the moves. What others tell about you: the Pokédex. And who you were: before evolving.','turo'],
     ['s3',`גם ל${subjectName()} יש סוג כזה, והוא מתגלה מתוך התשובות שלכם.`,`${subjectName()} has a type like that too, and it comes out of your answers.`,'turo']]};
-const XT_L=()=>SC['x-trait'].lines(),XT_K=Object.fromEntries(['open','late','cat','mom','gol','psy','no','mov','do','cha','fai','saw','told','who','dex','right','dec','fly','where','past','ros','bel','tiny','may','wow','hush','hat','s1','s2','s3'].map((k,i)=>[k,i]));
+const XT_L=()=>SC['x-trait'].lines(),XT_K=Object.fromEntries(['open','late','cat','mom','gol','psy','no','mov','do','cha','fai','saw','told','dex','dec','fly','where','past','ros','bel','tiny','may','cave','what','sys','how','hush','hat','s1','s2','s3'].map((k,i)=>[k,i]));
 const XT_H=k=>{const K=XT_K,x=ll('האפיון הנוסף','Extra trait');return k<K.gol?ll('מה הסוג?','What\'s the type?'):k<K.no?ll('גולדאק: איזה סוג?','Golduck: which type?'):k===K.no?ll('גולדאק: מים','Golduck: Water'):k===K.mov?ll('16 התקפות, 4 מהן סייקיק','16 moves, 4 of them Psychic'):k===K.do?ll('מה שאתה עושה','What you do')
-  :k<K.saw?ll('צ׳אנסי: איזה סוג?','Chansey: which type?'):k<K.dex?ll('צ׳אנסי: נורמאל','Chansey: Normal'):k<=K.right?ll('מה שמספרים עליך','What others tell about you'):k<K.past?ll('דסיג׳ואיי: גראס וגוסט','Decidueye: Grass and Ghost'):k<K.s1?ll('לפני שהוא התפתח','Before it evolved'):k===K.s1?ll('מי שהיית','Who you were')
+  :k<K.saw?ll('צ׳אנסי: איזה סוג?','Chansey: which type?'):k<K.dex?ll('צ׳אנסי: נורמאל','Chansey: Normal'):k<=K.dex?ll('מה שמספרים עליך','What others tell about you'):k<K.past?ll('דסיג׳ואיי: גראס וגוסט','Decidueye: Grass and Ghost'):k<K.s1?ll('לפני שהוא התפתח','Before it evolved'):k===K.s1?ll('מי שהיית','Who you were')
   :k===K.s2?ll('האפיון הנוסף: שלושה מקומות','The extra trait: three places'):ll(`ומה עם ${subjectName()}?`,`And ${subjectName()}?`)};
 function xtActor(k){const s=mnSpr(k),p=/^p:/.test(k),sc=XT_SC[k]??(p?XT_SC.p:/^cp/.test(k)?XT_SC.cp:/^tx/.test(k)?XT_SC.tx:s.s);
   return `<div class="lsp mna" data-k="${k}"${p?` data-p="${k.slice(2)}"`:''} style="display:none"><i class="lks" style="${s.st};left:${-s.w/2}px;top:${-s.h+3}px;transform:scale(${sc});transform-origin:50% ${s.h-3}px"></i>${p?mnMonHTML(k.slice(2),s.w*sc):''}</div>`}
@@ -9458,9 +9491,9 @@ function xtStage(b,into,run){const K=XT_K,P=XT_P,L=XT_L(),C=S.sc,mi=$('#mnin');i
   mi.querySelectorAll('.mna').forEach(e=>{e.classList.remove('exfly','exwhite');e.style.visibility=''});
   S.xt.pl.forEach((id,i)=>mnPut('p:'+id,XT_AUD[i],'u',0));
   // Phoebe and Sprigatito (her mother), Ross
-  const ph=b>=K.late&&b<=K.wow,sp=b>=K.late&&b<=K.hush||b===K.hat&&an,ro=b>=K.ros&&b<=K.hush||b===K.hat&&an;
+  const ph=b>=K.late&&b<=K.how,sp=b>=K.late&&b<=K.hush||b===K.hat&&an,ro=b>=K.ros&&b<=K.hush||b===K.hat&&an;
   mnPut('turo',P.turo,who==='turo'?'d':'r',0);
-  mnPut('cppho',ph?P.pho:null,b===K.right?'r':who==='pho'?'d':b>=K.ros?'r':'l',0);
+  mnPut('cppho',ph?P.pho:null,who==='pho'?'d':b>=K.ros?'r':'l',0);
   mnPut('txsprig',sp?P.sprig:null,b===K.hush||b===K.hat?'r':'d',0);
   mnPut('cpros',ro?P.ros:null,b===K.hush?'l':b===K.hat?'d':who==='ros'?'d':'l',0);
   // the Pokémon of the question; in the summary the three stand together
@@ -9470,16 +9503,15 @@ function xtStage(b,into,run){const K=XT_K,P=XT_P,L=XT_L(),C=S.sc,mi=$('#mnin');i
   if(b===K.dex){let n=0;S.xtT=setInterval(()=>{if(!live()||n++>9){clearInterval(S.xtT);return}exSpark(P.mon,'♥','#FF7EB6',4)},520)}
   const ans=t=>S.xt.pl.forEach((id,i)=>{const f=()=>mnSay('p:'+id,`<img src="img/ic-${t}.webp" alt="">`,'xtic');an?later(typed+700+i*130,()=>{f();if(i<6)sfx('sfx-tink',.22)}):f()});
   if(b===K.gol)ans('water');if(b===K.cha)ans('normal');   // the room's answer
+  {const ty=b===K.psy?'psychic':b===K.fai?'fairy':b===K.fly?'flying':'';if(ty)mnSay('cppho',`<img src="img/ic-${ty}.webp" alt="">`,'xtic')}   // Phoebe's own answer, over her head until the next line
   if(!an){if(b===K.hush)mnSay('cpros','…','mk');return}
   const pop=(k,cry)=>{mnPut(k,null);later(150,()=>{sfx('sfx-ball-toss',.35)});later(520,()=>{mnPut(k,P.mon,'d',0);mnFlash(P.mon);sfx('sfx-ball-poof',.5);later(250,()=>cmtCry(cry,.4))})};
   if(b===K.late){mnPut('cppho',null);mnPut('txsprig',null);xtArrive('cppho',P.pho,'d',100);later(650,()=>xtArrive('txsprig',P.sprig,'d',100))}
   else if(b===K.cat){mnSay('turo','…','mk');later(1500,()=>mnSay('turo',''))}
   else if(b===K.gol)pop('txgolduck',55);
-  else if(b===K.psy||b===K.fai||b===K.fly){mnSay('cppho','!','bang');sfx('sfx-excl',.45);later(1400,()=>mnSay('cppho',''))}
+  else if(b===K.psy||b===K.fai||b===K.fly)sfx('sfx-excl',.45)
   else if(b===K.mov)sfx('sfx-tink',.4);
   else if(b===K.cha)pop('txchansey',113);
-  // Phoebe turns to her mother for the answer; Sprigatito doesn't react
-  else if(b===K.who){C.fly=1;later(typed+250,()=>mnPut('cppho',P.pho,'r',0));later(typed+900,()=>{C.fly=0})}
   else if(b===K.dex)sfx('sfx-dex-page-added',.45);
   else if(b===K.dec)pop('txdecid',724);
   else if(b===K.ros){mnPut('cpros',null);mnFlash(P.pad);sfx('sfx-door',.6);mnWalk('cpros',XT_IN(P.ros),'d',190,()=>{if(live())sfx('sfx-excl',.5)});['turo','cppho'].forEach((k,i)=>later(500+i*90,()=>mnSay(k,'!','bang')));later(1900,()=>mi.querySelectorAll('.lsbub').forEach(e=>e.remove()))}
@@ -9487,7 +9519,7 @@ function xtStage(b,into,run){const K=XT_K,P=XT_P,L=XT_L(),C=S.sc,mi=$('#mnin');i
   else if(b===K.tiny){C.fly=1;mi.classList.add('exmem');mnPut('txdecid',null);mnPut('txrowlet',P.mon,'d');mnEl('txrowlet').classList.add('exfly');mnFlash(P.mon);sfx('sfx-ball-poof',.4);later(200,()=>cmtCry(722,.35));
     later(1300,()=>xtEvolve('txrowlet','txdartrix',live,later,()=>{mnEl('txdartrix').classList.add('exfly');
       later(800,()=>{xtEvolve('txdartrix','txdecid',live,later,()=>{mi.classList.remove('exmem');C.fly=0});later(500,()=>{const f=document.querySelector('#exch .exfall');f?.classList.remove('go');void f?.offsetWidth;f?.classList.add('go')})})}))}
-  else if(b===K.may)mnPut('cpros',P.ros,'l',0);
+  else if(b===K.may||b===K.what)mnPut('cpros',P.ros,'l',0);
   else if(b===K.hush){C.fly=1;mnPut('cpros',P.ros,'l',0);mnPut('txsprig',P.sprig,'d',0);mnPut('cppho',P.pho,'r',0);xtLeave('cppho',P.pho,72,()=>{if(!live())return;later(500,()=>{mnPut('txsprig',P.sprig,'r',0);mnSay('cpros','…','mk')});later(1100,()=>{C.fly=0})})}
   // Mrs. Buffay leaves first, after her daughter; Ross after her
   else if(b===K.hat)later(typed+250,()=>{xtLeave('txsprig',P.sprig,95);later(700,()=>xtLeave('cpros',P.ros,85))});
@@ -9514,9 +9546,9 @@ const EX_A={bill:[172,148]},EX_CAMA=[4,62,220,224];
 MN_SPR.bill=['img/lw-bill.png',25,33,3,4,2,[1,0,2,0]];MN_SC.bill=.9;
 MN_MAP.vgym=['img/tw-gym4.webp',320,372];
 const EX_G=()=>TOWN[TOWN.gymOf?.viridian]||TOWN.gym4;
-SC['h-extra']={ex:1,part:4,drop:['f-extra'],bar:'f-extra',name:['ביל','BILL'],label:['ביל: חוזרים לג׳ים','Bill: back to the gym'],
+SC['h-extra']={ex:1,part:4,drop:['f-extra'],bar:'f-extra',name:['ביל','BILL'],label:['ביל: יוצאים לליגה','Bill: off to the League'],
   lines:()=>[['end','וזהו, זה היה השיעור האחרון לפני היכל התהילה.','And that\'s it: that was the last lesson before the Hall of Fame.','bill'],
-    ['go','קדימה, נחזור לג׳ים לליגת הערב!','Come on, back to the gym for tonight\'s league!','bill']]};
+    ['go','נשאר רק דבר אחד: ליגת הפוקימון. קדימה, לרמת אינדיגו!','Only one thing left: the Pokémon League. Come on, to the Indigo Plateau!','bill']]};
 SC_DROP['h-extra']=SC['h-extra'].drop;
 function exEnter(it,atEnd){const C=S.sc,n=scBeats(it.id).length;C.b=atEnd?n-1:0;S.mn=S.mn||{ph:'ask',sid:'',world:''};exBuild(it,!atEnd);exApply(C.b,!atEnd)}
 function exBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),bar=scSec(cf.bar)?.querySelector('div[style*="top:1022px"]')?.outerHTML||'',ml=EN?1920-60-MN_BW:60;
@@ -9689,6 +9721,110 @@ function jyApply(b,on,into,run){const jm=$('#lsmap');if(!jm)return 0;const B=scB
 function jyGo(d){const C=S.sc,b=C.b,B=scBeats('op-4');if(d<=0||B[b]?.o!=='lol'||S.jyLol?.[b]||C.typing)return false;(S.jyLol=S.jyLol||{})[b]=1;cpLaugh();
   const mi=$('#mnin');mi?.classList.remove('laugh');void mi?.offsetWidth;mi?.classList.add('laugh');if(B[b].st==='jwhat')mnSay('cpcha','…');
   const run=C.run;clearTimeout(S.jyGoT);S.jyGoT=setTimeout(()=>{if(S.sc?.run===run&&S.sc.b===b&&cur()?.id==='op-4')scGo(1)},1250);return true}
+// ---------- round 208: THE LEAGUE INSIDE THE INDIGO PLATEAU (`x-league`, walking-world rooms with w-indigo; ERI1 keeps its league slide) ----------
+// Eyal's design: one battle = one game of the evening, in the order it was played; the gym race is kept for Red. Two opponents stand together in a room and
+// battle one after the other (2 Pokémon each from the games); every player sends one of their six. The lowest score falls first, the last one standing is the
+// game's winner; the points land in the table as each falls, and whoever overtakes moves up. Last: Red's Pikachu against everyone's lead, falling by the TOTAL.
+// Ties fall together; a tie at the top wins together. Plays by itself; a click rushes the current battle to its end. A game nobody scored in = its opponent sits out.
+// round 208b (Eyal): the fighters are the walking MINIS (foes from tl-mons.png facing down, the players' party from walk-mons.png seen from behind), and every attack
+// is an effect of the attacker's own type flying at the one in front of it (`img/fx-types.png` + sfx-fx-*, app/fx_build.py)
+const LGX_F={lorelei:[131,87],will:[178,80],bruno:[68,95],koga:[169,89],agatha:[94,24],karen:[197,229],lance:[149,130],blue:[18,59],red:[6,143]};
+const LGX_T={131:'ice',87:'water',178:'psychic',80:'water',68:'fighting',95:'rock',169:'flying',89:'poison',94:'ghost',24:'poison',197:'dark',229:'fire',149:'dragon',130:'water',18:'flying',59:'fire',6:'fire',143:'normal',25:'electric'};
+const FX_ORD=['normal','fire','water','electric','grass','ice','fighting','poison','ground','flying','psychic','bug','rock','ghost','dragon','dark','steel','fairy'];
+const FX_SFX={fire:'fire',dragon:'fire',water:'water',poison:'water',ice:'ice',fairy:'ice',steel:'ice',flying:'wind',grass:'wind',bug:'wind',psychic:'psy',ghost:'psy',dark:'psy'};
+const fxSfx=(t,v)=>t==='electric'?sfx('sfx-thunderpunch',v*.8):sfx('sfx-fx-'+(FX_SFX[t]||'hit'),v);
+const fxHTML=(t,px)=>`<i class="lgxfx" style="width:${px}px;height:${px}px;background-image:url(img/fx-types.png);background-size:${px*4}px ${px*18}px;background-position:0 ${-FX_ORD.indexOf(t)*px}px;--w:${-px*4}px"></i>`;
+// the type a caught Pokémon attacks with = its town's gym (a lab starter: its own)
+const wmTy=q=>{const k=LAB_KIND(q.base);return k>=0?['grass','fire','water'][k]:(Object.values(WM_TOWN).find(w=>q.base>=w[1]&&q.base<w[2])||['normal'])[0]};
+const LGX_ROOM=[['lorelei',[['lorelei','quiz'],['will','lake']]],['bruno',[['bruno','mem'],['koga','rk']]],['agatha',[['agatha','types1'],['karen','types2']]],['lance',[['lance','stats'],['blue','evo']]],['champ',[['red','walk']]]];
+const LGX_X=[['bt',['קרבות','Battles'],'⚔️'],['guess',['הניחוש','The guess'],'🔮']];   // games without an opponent: counted with Red's Pikachu
+SC['x-league']={lgx:1,part:4,before:'x-finale',name:['',''],label:['ליגת הפוקימון: הקרבות','The Pokémon League: the battles'],lines:()=>[['run','','','sys']]};
+// the types' points split into the two seminars, from the guesses; without them (a trial that jumped here) half and half
+function lgxTypes(){const L=S.league?.types||{},G=S.guesses||{},o={types1:{},types2:{}};Object.entries(L).forEach(([id,v])=>{const tot=+v||0;let a=0,b=0;Object.entries(G[id]||{}).forEach(([t,g])=>{if(g&&g.g===t){const w=4-g.n;if(TYPES_B.includes(t))b+=w;else a+=w}});
+    if(a+b!==tot)a=a+b?Math.round(tot*a/(a+b)):Math.ceil(tot/2);o.types1[id]=a;o.types2[id]=tot-a});return o}
+// a trial that jumped straight here has no points: made-up ones, so the battles can be seen
+function lgxTrial(){const L=S.league||{};if(!isRehearsal()||Object.entries(L).some(([g,v])=>/^(quiz|lake|mem|rk|types|pq-stats|pq-evo)$/.test(g)&&Object.values(v||{}).some(x=>x>0)))return;
+  const P=gamePlayers(),mk=(m,st)=>Object.fromEntries(P.map((p,i)=>[p.id,Math.round(Math.max(0,Math.min(1,.45+.3*Math.sin(i*2.1+st*1.7)+(Math.random()-.5)*.5))*m)]));
+  [['quiz',15],['lake',6],['mem',6],['rk',9],['types',30],['pq-stats',12],['pq-evo',12],...(Object.values(L.walk||{}).some(x=>x>0)?[]:[['walk',8]])].forEach(([g,m],i)=>leagueSet(g,mk(m,i)))}
+function lgxData(){const L=S.league||{},T=lgxTypes(),src={quiz:L.quiz,lake:L.lake,mem:L.mem,rk:L.rk,types1:T.types1,types2:T.types2,stats:L['pq-stats'],evo:L['pq-evo'],walk:L.walk,bt:L.bt,guess:L.guess},P=gamePlayers(),sc={};
+  Object.entries(src).forEach(([g,v])=>{sc[g]={};P.forEach(p=>sc[g][p.id]=Math.max(0,+v?.[p.id]||0))});const on=g=>P.some(p=>sc[g][p.id]>0),G=Object.fromEntries(kqGames().map(x=>[x[0],x[1]]));
+  const C=LGX_ROOM.flatMap(r=>r[1]).filter(([,g])=>on(g)).map(([f,g])=>({f,g,nm:ll(...G[g]),img:`img/gm-${g}.webp`})).concat(LGX_X.filter(x=>on(x[0])).map(x=>({g:x[0],nm:ll(...x[1]),em:x[2],x:1})));
+  const tot=Object.fromEntries(P.map(p=>[p.id,C.reduce((a,c)=>a+sc[c.g][p.id],0)]));
+  return {P,C,sc,tot,rooms:LGX_ROOM.map(([k,F])=>[k,F.filter(([,g])=>on(g)||g==='walk')]).filter(([,F])=>F.length)}}
+function lgxEnter(it,atEnd){if(isRehearsal()){lgxTrial();igTrial()}const X=S.lgx={D:lgxData(),run:1,ph:'run',rev:{},ord:[],skip:false};X.ord=X.D.P.map(p=>p.id);lgxBuild();gamePub();
+  if(atEnd||!X.D.C.length){lgxEnd(false);return}lgxPlay().catch(e=>{if(e!=='gone')throw e})}
+function lgxGo(d){const X=S.lgx;if(!X)return false;if(d>0&&X.ph==='run'){X.skip=true;return true}return false}
+function lgxBuild(){const X=S.lgx,{P,C}=X.D,n=Math.max(1,P.length),rh=Math.min(76,Math.floor(734/n)),fs=Math.max(15,Math.min(28,Math.round(rh*.46))),cw=Math.min(62,Math.floor(440/Math.max(1,C.length))),aL=EN?'right:20px':'left:20px',bL=EN?'left:20px':'right:20px';
+  $('#cv').innerHTML=`<div class="st lgx" dir="${EN?'ltr':'rtl'}"><div class="lsmap lgxa" id="lgxa" dir="ltr" style="${aL}"><img class="lgxr" id="lgxr" alt=""><div id="lgxin"></div><i class="lgxk on" id="lgxk"></i></div>
+   <div class="lgxb" style="${bL};--gt:34px ${Math.round(Math.min(66,rh*.95))}px minmax(0,1fr) repeat(${C.length},${cw}px) 78px;--rh:${rh}px;--fs:${fs}px;--ak:${(Math.min(66,rh)/62).toFixed(2)}"><div class="lgxh" id="lgxh"></div>
+    <div class="lgxg" id="lgxg"><div class="lgxl"><span></span><span></span><span></span>${C.map((c,j)=>`<span data-j="${j}">${c.img?`<img src="${c.img}" alt="">`:`<i>${c.em}</i>`}</span>`).join('')}<span>${ll('סה״כ','Total')}</span></div>
+    ${P.map((p,i)=>`<div class="lgxw" data-p="${esc(p.id)}" style="top:${74+i*rh}px"><span class="rk"></span><span class="av"><i class="lks" style="${owStyle(twAv(p))};background-position:${owPos(twAv(p),'d',0)}"></i></span><span class="nm"><bdi>${esc(p.name)}</bdi></span>${C.map((c,j)=>`<span class="c" data-j="${j}"></span>`).join('')}<span class="tt">0</span></div>`).join('')}</div></div>
+   <div class="lgpconf" id="lgpconf"></div></div>`;X.rh=rh}
+const lgxRow=id=>document.querySelector(`.lgxw[data-p="${CSS.escape(id)}"]`),lgxU=id=>document.querySelector(`.lgxu[data-u="${CSS.escape(id)}"]`);
+// the table: the points shown so far; whoever passes someone moves up
+function lgxTable(anim){const X=S.lgx,{C,sc}=X.D,t=id=>C.reduce((a,c)=>a+(X.rev[c.g]?.[id]?sc[c.g][id]:0),0),old=X.ord,ord=[...old].sort((a,b)=>t(b)-t(a)||old.indexOf(a)-old.indexOf(b)),V=[...new Set(ord.map(t))];X.ord=ord;
+  ord.forEach((id,i)=>{const r=lgxRow(id);if(!r)return;const k=t(id)>0?V.indexOf(t(id))+1:0,e=r.querySelector('.tt');r.style.top=(74+i*X.rh)+'px';r.querySelector('.rk').textContent=k||'';r.classList.toggle('ld',k===1);
+    if(e.textContent!==String(t(id))){e.textContent=t(id);if(anim){e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}}
+    C.forEach((c,j)=>{const x=r.querySelector(`.c[data-j="${j}"]`),on=X.rev[c.g]?.[id],v=sc[c.g][id];x.textContent=on?v||'–':'';x.classList.toggle('star',!!on&&v>0&&v===Math.max(...Object.values(sc[c.g])))});
+    if(anim&&i<old.indexOf(id)){r.classList.add('up');clearTimeout(r._t);r._t=setTimeout(()=>r.classList.remove('up'),900)}})}
+function lgxNow(g){S.lgx.D.C.forEach((c,j)=>{const e=document.querySelector(`.lgxl [data-j="${j}"]`);if(!e)return;e.classList.toggle('now',c.g===g);e.classList.toggle('on',!!S.lgx.rev[c.g])})}
+function lgxHead(h,cls){const e=$('#lgxh');if(e){e.innerHTML=h;e.className='lgxh'+(cls?' '+cls:'')}}
+function lgxRoom(k,F){const r=$('#lgxr');if(r)r.src=`img/lg-${k}.webp`;const n=F?.length||0,y=k==='champ'?420:330;
+  $('#lgxin').innerHTML=(F||[]).map(([f],i)=>`<div class="lgxt" data-f="${f}" style="left:${n>1?[380,660][i]:520}px;top:${y}px"><i class="lks" style="${owStyle(f)};background-position:${owPos(f,'d',0)}"></i><b>${esc(chrName(f))}</b></div>`).join('')}
+// a player's Pokémon for battle i: one of their six (no Pokémon at all: a starter)
+const lgxMon=(p,i)=>{const L=partyOf(p.id),q=L[i%Math.max(1,L.length)]||(k=>({sp:LAB0+k,base:LAB0+k}))([...String(p.id)].reduce((a,c)=>a+c.charCodeAt(0),i)%LAB_N);return {sp:q.sp,ty:wmTy(q)}};
+const lgxMini=(bg,px,ty,cls,st)=>`<div class="lgxm ${cls||''}" data-ty="${ty}" style="--px:${px}px;${st||''}"><i class="lgxs" style="${bg}"></i></div>`;
+function lgxUnits(i,P){const n=P.length,two=n>8,per=two?Math.ceil(n/2):n,w=Math.min(170,Math.floor(two?1010/(per+.5):880/n)),px=two?96:n>6?112:128,k=two?.95:1.2,dy=$('#lgxr').src.includes('champ')?105:0;document.querySelectorAll('.lgxu').forEach(e=>e.remove());
+  $('#lgxin').insertAdjacentHTML('beforeend',P.map((p,j)=>{const r=two&&j>=per?1:0,c=r?j-per:j,m=r?n-per:per,x=Math.round(520+(c-(two?per-.5:m-1)/2+(r?.5:0))*w),y=dy+(two?(r?748:608):728),a=twAv(p),M=lgxMon(p,i),b=px*(WM_BIG.has(M.sp)?2:1);
+    return `<div class="lgxu" data-u="${esc(p.id)}" data-p="${esc(p.id)}" data-x="${x}" data-y="${y}" style="left:${x}px;top:${y}px;z-index:${30+r};--k:${k};--w:${w-6}px;--f:${n>10?16:20}px">${lgxMini(wmBg(M.sp,0,0,b),b,M.ty,'','--ay:-30px')}<i class="lks" style="${owStyle(a)};background-position:${owPos(a,'u',0)}"></i><b><bdi>${esc(p.name)}</bdi></b></div>`}).join(''))}
+function lgxFoes(D){document.querySelectorAll('.lgxf').forEach(e=>e.remove());const y=$('#lgxr').src.includes('champ')?545:S.lgx.D.P.length>8?465:490;
+  $('#lgxin').insertAdjacentHTML('beforeend',D.map((d,i)=>{const x=D.length>1?[400,640][i]:520,px=160;return lgxMini(`background-image:url(img/tl-mons.png?v=208);background-size:${px*2}px ${TL_MN*px*4}px;background-position:0 ${-(TL_MI[d]*4+1)*px}px`,px,LGX_T[d],'lgxf',`left:${x}px;top:${y}px;z-index:25`)}).join(''));
+  document.querySelectorAll('.lgxf').forEach((e,i)=>{e.dataset.x=D.length>1?[400,640][i]:520;e.dataset.y=y})}
+// one attack: three of the attacker's own type fly from it to the target, then burst on it
+function lgxShoot(m,to,o){const on=$('#lgxin'),X=S.lgx;if(!m||!to||!on||X.skip)return;const at=e=>{const b=e.dataset.x?e:e.closest('.lgxu');return [+b.dataset.x,+b.dataset.y-50]},[x0,y0]=at(m),[x1,y1]=at(to),ty=m.dataset.ty,big=!!o?.big,px=big?80:64;lgxFx(m,'atk',340);
+  for(let k=0;k<3;k++)setTimeout(()=>{if(S.lgx!==X||!on.isConnected||X.skip)return;on.insertAdjacentHTML('beforeend',fxHTML(ty,px));const e=on.lastElementChild,sw=(k-1)*22;e.style.left=x0-px/2+'px';e.style.top=y0-px/2+'px';
+    e.animate([{transform:'scale(.5)'},{transform:`translate(${(x1-x0)/2+sw}px,${(y1-y0)/2}px) scale(1)`,offset:.5},{transform:`translate(${x1-x0}px,${y1-y0}px) scale(1.1)`}],{duration:LGX_FLY,easing:'linear'}).onfinish=()=>{e.remove();if(k===1&&S.lgx===X&&on.isConnected)lgxBurst(x1,y1,ty,big)}},k*70)}
+const LGX_FLY=330;
+function lgxBurst(x,y,ty,big){const on=$('#lgxin'),n=big?8:6,px=big?56:40;for(let k=0;k<n;k++){on.insertAdjacentHTML('beforeend',fxHTML(ty,px));const e=on.lastElementChild,a=k/n*2*Math.PI,d=big?95:62;e.style.left=x-px/2+'px';e.style.top=y-px/2+'px';
+    e.animate([{transform:'scale(1.2)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d*.8}px) scale(.6)`,opacity:0}],{duration:420,easing:'ease-out'}).onfinish=()=>e.remove()}}
+const lgxFx=(e,c,ms)=>{if(!e)return;e.classList.remove(c);void e.offsetWidth;e.classList.add(c);if(ms)setTimeout(()=>e.classList.remove(c),ms)};
+async function lgxPlay(){const X=S.lgx,{P,C,sc,tot,rooms}=X.D,live=()=>S.lgx===X&&cur()?.id==='x-league'&&!!$('#lgxa'),T=C.filter(c=>!c.x).length;
+  const W=ms=>new Promise((ok,no)=>{const t0=Date.now(),iv=setInterval(()=>{if(!live()){clearInterval(iv);no('gone')}else if((X.skip&&!X.hold)||Date.now()-t0>=ms){clearInterval(iv);ok()}},30)});
+  const dark=async f=>{$('#lgxk').classList.add('on');sfx('sfx-door',.45);X.hold=1;await W(330);f();await W(160);X.hold=0;$('#lgxk').classList.remove('on');await W(380)};
+  // everyone falls by score, the lowest first; the last group wins
+  const fight=async(val,i,foe,step,onFall,word)=>{lgxUnits(i,P);lgxFoes(foe);document.querySelectorAll('.lgxm').forEach(m=>lgxFx(m,'pop',450));sfx('sfx-ball-poof',.5);cmtCry(foe[0],.4);await W(1100);
+    const V=[...new Set(P.map(p=>val(p)))].sort((a,b)=>a-b),top=V[V.length-1],F=[...document.querySelectorAll('.lgxf')],pop=(p,g)=>{const u=lgxU(p.id);u?.insertAdjacentHTML('beforeend',`<span class="lgxp${g?' g':''}">${word(val(p))}</span>`)};
+    const near=u=>{const x=+u.dataset.x;return [...F].sort((a,b)=>Math.abs(a.dataset.x-x)-Math.abs(b.dataset.x-x))[0]},mon=p=>lgxU(p.id)?.firstChild;
+    for(let j=0;j<V.length-1;j++){const grp=P.filter(p=>val(p)===V[j]),up=P.filter(p=>val(p)>V[j]),a=up[j%up.length],b=up.length>2?up[(j+Math.ceil(up.length/2))%up.length]:null;
+      // those still standing attack the opponent in front of them, and the opponents strike back at whoever falls now
+      [...new Set([a,b])].filter(Boolean).forEach(p=>{const u=lgxU(p.id),f=u&&near(u);if(!f)return;lgxShoot(u.firstChild,f);setTimeout(()=>{if(live()&&!X.skip)lgxFx(f,'hit',320)},LGX_FLY+70)});if(a&&!X.skip)fxSfx(mon(a)?.dataset.ty,.3);await W(300);
+      grp.forEach((p,k)=>lgxShoot(F[(j+k)%F.length],mon(p)));if(!X.skip)fxSfx(F[j%F.length].dataset.ty,.38);await W(LGX_FLY+70);grp.forEach(p=>lgxFx(mon(p),'hit',320));await W(220);if(!X.skip)sfx('sfx-faint-fall',.3);
+      grp.forEach(p=>{const u=lgxU(p.id);u?.firstChild.classList.add('ko');u?.classList.add('out');pop(p)});onFall(grp);await W(step(j,V.length))}
+    // the last one(s) standing: one big attack on both
+    const win=P.filter(p=>val(p)===top);win.forEach(p=>{lgxU(p.id)?.classList.add('win');F.forEach(f=>lgxShoot(mon(p),f,{big:1}))});if(win[0])fxSfx(mon(win[0])?.dataset.ty,.5);await W(LGX_FLY+90);F.forEach(f=>lgxFx(f,'hit',320));await W(300);F.forEach(f=>f.classList.add('ko'));sfx('sfx-faint-fall',.4);
+    win.forEach(p=>pop(p,1));onFall(win);sfx('sfx-caught-mon',.45);await W(1500);return win};
+  let i=0;const head=(f,g)=>{const c=C.find(c=>c.g===g);lgxHead(`<img class="big" src="${chr(f).b}" alt=""><div><small>${EN?`BATTLE ${i+1} OF ${T}`:`קרב ${i+1} מתוך ${T}`}</small><h2>${esc(chrName(f))}</h2><p>${c?.img?`<img src="${c.img}" alt="">`:''}${esc(c?.nm||'')}</p></div>`)};
+  music('mus-fr-gymbattle',{vol:.3});
+  for(const [k,F] of rooms){const first=F.find(([,g])=>C.some(c=>c.g===g));X.skip=false;if(k==='champ')music('mus-fr-final',{vol:.34});
+    await dark(()=>{lgxRoom(k,F);if(first)head(...first)});
+    for(const [f,g] of F){if(!C.some(c=>c.g===g))continue;X.skip=false;head(f,g);lgxNow(g);document.querySelectorAll('.lgxt').forEach(e=>{e.classList.toggle('on',e.dataset.f===f);e.classList.toggle('off',e.dataset.f!==f)});await W(350);sfx('sfx-ball-toss',.4);
+      await fight(p=>sc[g][p.id],i,LGX_F[f],(j,n)=>Math.max(300,Math.min(700,3400/n)),grp=>{const R=X.rev[g]||(X.rev[g]={});grp.forEach(p=>R[p.id]=1);lgxTable(!X.skip)},v=>v?'+'+v:'0');lgxNow('');i++}
+    if(k==='champ'){X.skip=false;const ex=C.filter(c=>c.x);ex.forEach(c=>X.rev[c.g]=Object.fromEntries(P.map(p=>[p.id,1])));if(ex.length){lgxTable(true);lgxNow('')}
+      document.querySelectorAll('.lgxt').forEach(e=>e.classList.add('on'));lgxHead(`<img class="big" src="${chr('red').b}" alt=""><div><small>${ll('הקרב האחרון','THE LAST BATTLE')}</small><h2>${ll('הפיקאצ׳ו של רד','Red\'s Pikachu')}</h2><p>${ll('כולם חוזרים, וכל הנקודות נספרות','Everyone is back, and every point counts')}</p></div>`);
+      await W(700);await fight(p=>tot[p.id],0,[25],(j,n)=>j>=n-3?1700:Math.max(650,Math.min(1100,6000/n)),()=>{},v=>v)}}
+  lgxEnd(true)}
+// the champion(s): a short podium in the Champion's room, and the final table
+function lgxEnd(anim){const X=S.lgx,{P,C,tot}=X.D;X.ph='done';X.skip=false;C.forEach(c=>X.rev[c.g]=Object.fromEntries(P.map(p=>[p.id,1])));lgxTable(anim);lgxNow('');$('#lgxk').classList.remove('on');
+  const V=[...new Set(P.map(p=>tot[p.id]).filter(v=>v>0))].sort((a,b)=>b-a).slice(0,3),R=V.map(v=>P.filter(p=>tot[p.id]===v));lgxRoom('champ',[]);
+  if(!R.length){lgxHead(`<div><h2>${ll('הערב אף אחד לא צבר נקודות','Nobody scored tonight')}</h2></div>`,'ch');return}
+  const nm=lgpNames(R[0].map(p=>({p})),!EN),f=R[0].every(p=>genderOf(p)==='f'),n=R[0].length>1;
+  const step=k=>{const r=R[k-1];if(!r)return '';const m=r.length,h=Math.round([0,250,205,180][k]/(m>3?2.1:m>2?1.7:m>1?1.35:1));
+    return `<div class="lgps s${k}" data-k="${k}"><div class="lgpav">${k===1?'<span class="lgpcr">👑</span>':''}${r.map(p=>avFull(p,h)).join('')}</div><div class="lgpblk" style="--st:${[0,120,70,35][k]}"><span class="lgpm">${['','🥇','🥈','🥉'][k]}</span><p class="lgpnm${m>1?' many':''}" dir="${EN?'ltr':'rtl'}">${lgpNames(r.map(p=>({p})),!EN)}</p><small dir="${EN?'ltr':'rtl'}">${V[k-1]} ${ll('נק׳','pts')}</small></div></div>`};
+  $('#lgxin').innerHTML=`<div class="lgxpod"><div class="lgpstage">${[2,1,3].map(step).join('')}</div></div>`;
+  const title=()=>lgxHead(`<div><small>${ll('ליגת הפוקימון','POKÉMON LEAGUE')}</small><h2>🏆 ${n?ll(`${f?'אלופות':'אלופי'} הליגה של הערב: ${nm}!`,`Tonight's league champions: ${nm}!`):ll(`${f?'אלופת':'אלוף'} הליגה של הערב: ${nm}!`,`Tonight's league champion: ${nm}!`)}</h2></div>`,'ch'),on=k=>document.querySelector(`.lgxpod .s${k}`)?.classList.add('on');
+  if(!anim){[1,2,3].forEach(on);title();return}
+  music(null);const live=()=>S.lgx===X&&cur()?.id==='x-league',at=(ms,g)=>setTimeout(()=>{if(live())g()},ms);lgxHead(`<div><h2>${ll('רד הפסיד! ויש לנו…','Red is beaten! And we have…')}</h2></div>`,'ch');
+  at(500,()=>{on(3);sfx('sfx-tink',.5)});at(1200,()=>{on(2);sfx('sfx-tink',.6)});at(2300,()=>{on(1);title();sfx('sfx-cheer',.8);sfx('sfx-caught-mon',.5);music('mus-champion',{loop:false,vol:.45,then:'mus-medal'});lgpConfetti()})}
 // ---------- round 118: MEW AT THE LEAGUE'S GATE (`mw-gate`, walking-world rooms; ERI1 keeps Mew after round 3) ----------
 // The Indigo race ends with everyone lined up in front of the League facing it (twArrive → twGone 'line' → mgLine: subject front centre).
 // Beats: gate (the camera rises to the League, Faraway Island, '?' bubbles) → sky (Mew comes down, glowing) → wild → q → battle (Mew's
@@ -9698,15 +9834,16 @@ function jyGo(d){const C=S.sc,b=C.b,B=scBeats('op-4');if(d<=0||B[b]?.o!=='lol'||
 // a tiny Mew crosses the sky, then the Hall of Fame). Actors are the Mt. Moon ones (mnPut/mnWalk/mnSay on #mnin, 22 units a tile).
 const mewLate=()=>!ROOM.legacy&&twOn();
 const mgOn=()=>SEQ.some(x=>x.id==='mw-gate');
-const MG_U=22,mgFeet=(x,y)=>[(x+.5)*MG_U,(y+TW_FEET)*MG_U],MG_MEW=[11,7.3];
+const MG_U=22,mgFeet=(x,y)=>[(x+.5)*MG_U,(y+TW_FEET)*MG_U],MG_MEW=[6,6.4];
+// round 208 (Eyal): the scene moved from the League's plaza to the Champion's room (app/league_build.py), after the last battle: its 16 px tiles, the door top middle, the bridge at the bottom
+const MG_T={img:'img/lg-champ.webp',w:208,h:320,t:16};
 // round 193 (Eyal): the plaza's statues stand one tile further out (town_build.py), so seven players fit in the front row; the rest at the professors' sides
-const MG_SLOT=[[11,10],[10,10],[12,10],[9,10],[13,10],[8,10],[14,10],[9,11],[13,11],[8,11],[14,11],[7,11],[15,11],[9,9],[13,9],[8,9],[14,9],[9,8],[13,8],[10,9],[12,8]];
-// round 193: each group of the parade has a row of its own (feet rows; nobody under the two arches over the stairs, `MG_ARCH`): the professors, the six Friends
-// (the ends of their row stand BEHIND the stairs' posts: `.mgfront` draws the posts' tops over them), the Pokémon six below the first arch, Team Rocket below the second, the two fathers last
-const MG_ROW=[(i,n)=>[11+i-(n-1)/2,11.25],(i,n)=>[11+i-(n-1)/2,12.5],i=>[10+i%3,i<3?15.1:16.5],(i,n)=>[[10,19],[12,19],[n>3?10.6:11,19.75],[11.5,19.75]][i],i=>[10+i*2,21.2]];
+const MG_SLOT=[[6,9],[5,9],[7,9],[4,9],[8,9],[3,9],[9,9],[5,10],[7,10],[4,10],[8,10],[3,10],[9,10],[6,10],[3,8],[9,8],[4,8],[8,8],[3,7],[9,7],[4,7]];
+// each group of the parade has a row of its own (feet rows): the professors and the six Friends on the floor, the Pokémon six, Team Rocket and the two fathers on the bridge
 // the arches' tops (map px of tw-indigo): drawn over every walker, like the game's top layer
 const MG_ARCH=[[159,210,209,227],[159,276,209,293]];
 function mgArchHTML(W,H,k){return MG_ARCH.map(([x0,y0,x1,y1])=>`<div class="mgarch" style="left:${x0*k}px;top:${y0*k}px;width:${(x1-x0)*k}px;height:${(y1-y0)*k}px;background-image:url(${TOWN.indigo.img});background-size:${W}px ${H}px;background-position:${-x0*k}px ${-y0*k}px"></div>`).join('')+(TOWN.indigo.top?`<img class="mgfront" src="${TOWN.indigo.top}" alt="" style="width:${W}px;height:${H}px;clip-path:inset(${9*16*k}px 0 0 0)">`:'')}
+const MG_ROW=[(i,n)=>[6+i-(n-1)/2,11.1],(i,n)=>[6+i-(n-1)/2,12.3],i=>[5+i%3,i<3?13.7:14.9],(i,n)=>[[5,16.1],[7,16.1],[n>3?5.6:6,16.8],[6.5,16.8]][i],i=>[5+i*2,18]];
 // round 148 (Eyal): no Elsa/Katniss/Beyoncé here (they were the Friends women in costume)
 const MG_CAST=[['eyal','turo','bill'],['cpmon','cprac','cpros','cppho','cpcha','cpjoe'],['ash','p:misty','brock','gary','joy','jenny'],['jessie','james','meowth'],['durk','marx']];  // round 193: the fathers come last
 Object.assign(MN_SPR,{turo:['img/lw-turo.png',21,32,3,4,2,[1,0,2,0]],ash:['img/ow-ash.png',34,34,3,4,2,[1,0,2,0]],brock:['img/ow-brock.png',34,34,3,4,2,[1,0,2,0]],gary:['img/ow-gary.png',34,34,3,4,2,[1,0,2,0]],
@@ -9717,8 +9854,10 @@ Object.keys(CP_FILE).forEach(k=>MG_SC['cp'+k]=1.375);  // round 145: the 32x32 G
 /* round 127b: 'oakx' = the END HOST (endHost: professor 1 when recast, else Prof. Oak; Oak's own sheet is the fallback); the other professors walk in the parade, the host's character never twice */
 MN_SPR.oakx=['img/ow-oak.png',24,24,3,4,3];MG_SC.oakx=1.05;
 const mgCast=()=>{const h=endHost(),seen=new Set([h]),pr=PROF_DEF.filter(r=>{const id=prId(r);if(seen.has(id))return false;seen.add(id);return true});const g=MG_CAST.slice(1).map(a=>a.slice());if(rkResW(1)==='r')g.find(a=>a[0]==='jessie').push('umb');return [pr,...g]};  // round 155: Umbreon with Team Rocket if they caught it
-SC['mw-gate']={mg:1,part:4,before:'x-finale',name:['',''],label:['מיו בשער הליגה','Mew at the League\'s gate'],
-  lines:s=>{s=s||subjectName();return [['gate','','','sys'],['sky','','','sys'],['wild','מיו פראי הופיע!','WILD MEW APPEARED!','sys'],['q','יש לו שאלה בשבילכם…','HE HAS A QUESTION FOR YOU…','sys'],['battle','','','sys'],['step','','','sys'],
+// the line that links the League to Mew
+function mgChamp(){const T=S.league&&leagueAny()?leagueTable():[],W=T.filter(r=>r.pts>0&&r.pts===T[0].pts),f=W.length&&W.every(r=>genderOf(r.p)==='f'),n=W.length>1;return [`יש לנו ${n?f?'אלופות':'אלופים':f?'אלופה':'אלוף'}! אבל היכל התהילה מחכה הלילה למישהו אחר…`,`We have ${n?'our champions':'a champion'}! But tonight the Hall of Fame is waiting for someone else…`]}
+SC['mw-gate']={mg:1,part:4,before:'x-finale',name:['',''],label:['מיו בחדר האלוף','Mew in the Champion\'s room'],
+  lines:s=>{s=s||subjectName();return [['gate',...mgChamp(),'sys'],['sky','','','sys'],['wild','מיו פראי הופיע!','WILD MEW APPEARED!','sys'],['q','יש לו שאלה בשבילכם…','HE HAS A QUESTION FOR YOU…','sys'],['battle','','','sys'],['step','','','sys'],
     ['thanks','תודה לכם, חברים שלי, שעברתם איתי את המסע הזה. מיו אמר לי שהפוקימון שלי נמצא ממש כאן בפנים. בואו ניכנס ונגלה ביחד מי הוא.','Thank you, my friends, for going on this journey with me. Mew told me my Pokémon is right in here. Let\'s go in and find out together who it is.','sj'],
     ['wait','רגע אחד!','Wait a moment!','oak'],
     ['oak1',gs('אל תשכח את כל שאר החברים שעברו איתך את המסע הזה!','אל תשכחי את כל שאר החברים שעברו איתך את המסע הזה!'),'Don\'t forget all the other friends who went on this journey with you!','oak'],
@@ -9743,15 +9882,15 @@ function mgEnter(it,atEnd){const C=S.sc,n=scBeats(it.id).length;C.b=atEnd?n-1:0;
   clearInterval(S.mgTick);S.mgTick=setInterval(()=>{if(cur()?.id!=='mw-gate'){clearInterval(S.mgTick);return}mgTickFn()},500);
   if(!atEnd&&!Object.values(S.answers||{}).some(a=>a?.mew)&&!S.mewBusy)buildMew();
   mgApply(C.b,!atEnd);gamePub()}
-function mgBuild(){const cv=$('#cv'),T=TOWN.indigo,k=Math.min(1920/T.w,1080/T.h),W=Math.round(T.w*k),H=Math.round(T.h*k),c=T.t*k,ox=Math.round((1920-W)/2),oy=Math.round((1080-H)/2);
+function mgBuild(){const cv=$('#cv'),T=MG_T,k=Math.min(1920/T.w,1080/T.h),W=Math.round(T.w*k),H=Math.round(T.h*k),c=T.t*k,ox=Math.round((1920-W)/2),oy=Math.round((1080-H)/2);
   (S.mg?.to||[]).forEach(clearTimeout);S.mg={c,ox,oy,run:0,to:[]};
-  cv.innerHTML=`<div class="st twst mgst" id="scst" dir="${EN?'ltr':'rtl'}"><div class="mgcam" id="mgcam"><div class="tw mgtw" id="tw" style="left:${ox}px;top:${oy}px;width:${W}px;height:${H}px"><img class="twimg" src="${T.img}" alt="" style="width:${W}px;height:${H}px">${T.top?`<img class="twtop" src="${T.top}" alt="" style="width:${W}px;height:${H}px">`:''}<div class="lsin mgin" id="mnin" style="transform:scale(${(c/(MG_U*MN_Z)).toFixed(4)})"></div>${mgArchHTML(W,H,k)}<i class="mgfog"></i></div></div>
+  cv.innerHTML=`<div class="st twst mgst" id="scst" dir="${EN?'ltr':'rtl'}"><div class="mgcam" id="mgcam"><div class="tw mgtw" id="tw" style="left:${ox}px;top:${oy}px;width:${W}px;height:${H}px"><img class="twimg" src="${T.img}" alt="" style="width:${W}px;height:${H}px">${T.top?`<img class="twtop" src="${T.top}" alt="" style="width:${W}px;height:${H}px">`:''}<div class="lsin mgin" id="mnin" style="transform:scale(${(c/(MG_U*MN_Z)).toFixed(4)})"></div><i class="mgfog"></i></div></div>
     <img class="sclect mglect" id="sclect" alt=""><div class="scbox mgbox off" id="mgbox"><b class="scname" id="mgname"></b><p class="sctx" id="sctx"></p></div>
     <div class="mgbt" id="mgbt"><div class="mgbg"></div><i class="mgplat foe"></i><img class="mgmon" src="img/s151.webp" alt=""><div class="mghp"><b>${ll('מיו','MEW')}</b><span>Lv.151</span><i><em></em></i></div>
       <i class="mgplat me"></i><div class="mgrow" id="mgrow"></div><div class="mgbbox"><p id="mgbq"></p><b id="mgbn" dir="ltr"></b></div></div></div>`;
   const L=$('#mnin'),pl=twPpl();S.mnN=S.mnN||{};pl.forEach(p=>S.mnN['p:'+p.id]=twAv(p));S.mnN['p:misty']=42;
   L.innerHTML=['oakx','mew','zmew','mewtwo',...mgCast().flat()].map(k=>mgActorHTML(k)).join('')+pl.map(p=>mgActorHTML('p:'+p.id,p.name)).join('')}
-function mgCam(on,anim,low,Z=2.3){const cam=$('#mgcam'),M=S.mg;if(!cam||!M)return;const px=M.ox+11.5*M.c,py=M.oy+(low===true?12.4:low||9.4)*M.c;
+function mgCam(on,anim,low,Z=1.3){const cam=$('#mgcam'),M=S.mg;if(!cam||!M)return;const px=M.ox+6.5*M.c,py=M.oy+(low===true?13:low||8.3)*M.c;
   cam.style.transition=anim?`transform ${anim===2?1.6:3.4}s cubic-bezier(.45,.05,.3,1)`:'none';cam.style.transform=on?`translate(${(960-Z*px).toFixed(1)}px,${(470-Z*py).toFixed(1)}px) scale(${Z})`:'none'}
 function mgMewGo(v){const m=S.state?.mew;if(v===1){if(m?.status==='ready'){if(m.go!==1)setState({mew:{...m,go:1}})}else if(m?.status!=='working'&&!S.mewBusy)buildMew()}
   else if(m?.status==='ready'&&m.go===1)setState({mew:{...m,go:2}})}
@@ -9779,9 +9918,9 @@ function mgStage(b,into){const K=MG_K,M=S.mg,run=M.run,live=()=>S.mg?.run===run&
   if(into===K.gate){const cam=$('#mgcam');mgCam(false);void cam.offsetWidth;requestAnimationFrame(()=>mgCam(true,true))}else mgCam(true,into===K.parade?2:false,b>=K.parade);
   st.classList.toggle('glow',b>=K.sky&&(b<K.step||into===K.step));
   const face=(id)=>id===sj?(b<K.thanks?'u':'d'):(b>=K.wait&&b<K.in?'d':'u');
-  const at=id=>{const t=MG_SLOT[sl[id]]||[11,12];return id===sj&&b>=K.step?[t[0],t[1]-1]:t};
+  const at=id=>{const t=MG_SLOT[sl[id]]||[6,11];return id===sj&&b>=K.step?[t[0],t[1]-1]:t};
   pl.forEach(p=>mnPut('p:'+p.id,gone?null:mgFeet(...at(p.id)),face(p.id)));
-  const oakAt=[12,9];mnPut('oakx',b>=K.wait&&!gone&&!(into===K.wait)?mgFeet(...oakAt):null,'d');
+  const oakAt=[7,8];mnPut('oakx',b>=K.wait&&!gone&&!(into===K.wait)?mgFeet(...oakAt):null,'d');
   mgCast().flat().forEach(k=>mnPut(k,b>=K.parade&&!gone&&into!==K.parade?mgFeet(...CS[k]):null,'u'));
   mnPut('mew',b>=K.sky&&(b<K.step||into===K.step)&&into!==K.sky?mgFeet(...MG_MEW):null,'d');
   // the battle screen
@@ -9790,48 +9929,48 @@ function mgStage(b,into){const K=MG_K,M=S.mg,run=M.run,live=()=>S.mg?.run===run&
   if(b===K.gate){later(250,()=>sfx('sfx-shooting-star',.5));music('mus-faraway',{vol:.32});
     const ask=pl.filter(p=>p.id!==sj).slice(0,4);ask.forEach((p,i)=>{const k='p:'+p.id,t0=1500+i*700;
       later(t0,()=>{mnPut(k,mgFeet(...at(p.id)),i%2?'r':'l');mnSay(k,'?','mk')});later(t0+600,()=>mnPut(k,mgFeet(...at(p.id)),i%2?'l':'r'));
-      later(t0+1300,()=>{mnPut(k,mgFeet(...at(p.id)),'u');mnSay(k,'')})});next(1500+ask.length*700+1400)}
-  else if(b===K.sky){sfx('sfx-teleport',.45);mnWalk('mew',[mgFeet(MG_MEW[0],-4),mgFeet(...MG_MEW)],'d',62,()=>{if(live())next(900)})}
+      later(t0+1300,()=>{mnPut(k,mgFeet(...at(p.id)),'u');mnSay(k,'')})});next(Math.max(1500+ask.length*700+1400,B_len(b)*45+1800))}
+  else if(b===K.sky){later(500,()=>{sfx('sfx-teleport',.45);mnFlash(mgFeet(...MG_MEW))});later(680,()=>mnPut('mew',mgFeet(...MG_MEW),'d'));next(2400)}
   else if(b===K.wild){const n=B_len(b);later(n*15+300,()=>cmtCry(151,.55));next(n*15+2600)}
   else if(b===K.q){next(B_len(b)*15+1900)}
   else if(b===K.battle){mgFlash(()=>{if(!live())return;bt.classList.add('on');mgMewGo(1);mgTickFn()})}
   else if(b===K.step){mgMewGo(2);if(hasSj){const t=MG_SLOT[sl[sj]];mnWalk('p:'+sj,[mgFeet(...t),mgFeet(t[0],t[1]-1)],'u',40)}
-    later(1100,()=>cmtCry(151,.55));later(2300,()=>{st.classList.remove('glow');sfx('sfx-teleport',.4);mnWalk('mew',[mgFeet(...MG_MEW),mgFeet(MG_MEW[0]+1,-6)],'d',170,()=>mnPut('mew',null))});next(4600)}
+    later(1100,()=>cmtCry(151,.55));later(2300,()=>{st.classList.remove('glow');sfx('sfx-teleport',.4);mnFlash(mgFeet(...MG_MEW));later(160,()=>mnPut('mew',null))});next(4600)}
   else if(b===K.wait){if(hasSj)mnSay('p:'+sj,'!','bang');sfx('sfx-excl',.6);
     pl.forEach((p,i)=>{if(p.id!==sj){mnPut('p:'+p.id,mgFeet(...at(p.id)),'u');later(500+i*90,()=>mnPut('p:'+p.id,mgFeet(...at(p.id)),'d'))}});
-    later(2300,()=>{if(hasSj)mnSay('p:'+sj,'');mnWalk('oakx',[mgFeet(12,21),mgFeet(12,9.6),mgFeet(...oakAt)],'d',105,()=>{if(live())next(700)})})}
+    later(2300,()=>{if(hasSj)mnSay('p:'+sj,'');mnWalk('oakx',[mgFeet(6,20.5),mgFeet(6,11.4),mgFeet(7,11.4),mgFeet(7,8.6),mgFeet(...oakAt)],'d',105,()=>{if(live())next(700)})})}
   else if(b===K.parade){let t=200;mgCast().forEach((g,gi)=>{later(t,()=>sfx(gi%2?'sfx-tink':'sfx-ball-poof',.4));
       // round 148 (Eyal): each group, once all of it has arrived, turns to us for a moment (faces seen), then back to the subject
       let got=0;const turn=()=>{if(++got<g.length)return;g.forEach(k=>mnPut(k,mgFeet(...CS[k]),'d'));later(0,()=>sfx('sfx-tink',.25));setTimeout(()=>{if(live())g.forEach(k=>mnPut(k,mgFeet(...CS[k]),'u'))},1300)};
-      g.forEach((k,i)=>{const to=CS[k],x0=Math.max(10,Math.min(12,to[0]));later(t+i*260,()=>mnWalk(k,[mgFeet(x0,24.5+i*.3),mgFeet(x0,to[1]),mgFeet(...to)],'u',150,turn))});t+=g.length*260+1300});
+      g.forEach((k,i)=>{const to=CS[k],x0=Math.max(5,Math.min(7,to[0]));later(t+i*260,()=>mnWalk(k,[mgFeet(x0,21+i*.3),mgFeet(x0,to[1]),mgFeet(...to)],'u',150,turn))});t+=g.length*260+1300});
     later(t+1600,()=>sfx('sfx-cheer',.35));next(t+2600)}
   else if(b===K.in){mgEnterAll(live,later)}}
 const B_len=b=>(scBeats('mw-gate')[b]?.t||'').length;
 // a battle-style flash (two white blinks + the black bars), without the wild-battle music
 function mgFlash(cb){document.getElementById('scsw')?.remove();const o=document.createElement('div');o.id='scsw';o.innerHTML='<i></i><i></i><i></i><i></i><i></i><i></i>';document.body.appendChild(o);sfx('sfx-excl',.4);setTimeout(cb,1250);setTimeout(()=>o.remove(),1900)}
 // everyone but the two fathers walks in through the door (front rows first), the door shuts, and the two are left alone (mgTwo); then the Hall of Fame
-const MG_TWO=[['durk','zmew',10],['marx','mewtwo',12]];
-function mgEnterAll(live,later){const sl=mgSlots(),sj=subjId(),pl=twPpl(),CS=mgCastSlots(),door=[11,7];
-  const who=[...pl.map(p=>['p:'+p.id,(()=>{const t=MG_SLOT[sl[p.id]]||[11,12];return p.id===sj?[t[0],t[1]-1]:t})()]),['oakx',[12,9]],...mgCast().flat().filter(k=>k!=='durk'&&k!=='marx').map(k=>[k,CS[k]])].sort((a,b)=>a[1][1]-b[1][1]||Math.abs(a[1][0]-11)-Math.abs(b[1][0]-11));
+const MG_TWO=[['durk','zmew',5],['marx','mewtwo',7]];
+function mgEnterAll(live,later){const sl=mgSlots(),sj=subjId(),pl=twPpl(),CS=mgCastSlots(),door=[6,2.7];
+  const who=[...pl.map(p=>['p:'+p.id,(()=>{const t=MG_SLOT[sl[p.id]]||[6,11];return p.id===sj?[t[0],t[1]-1]:t})()]),['oakx',[7,8]],...mgCast().flat().filter(k=>k!=='durk'&&k!=='marx').map(k=>[k,CS[k]])].sort((a,b)=>a[1][1]-b[1][1]||Math.abs(a[1][0]-6)-Math.abs(b[1][0]-6));
   who.forEach(([k,t])=>mnPut(k,mgFeet(...t),'u'));MG_TWO.forEach(([k])=>mnPut(k,mgFeet(...CS[k]),'u'));
-  who.forEach(([k,t],i)=>later(300+i*150,()=>{const x=Math.max(8,Math.min(14,t[0])),y=Math.min(t[1],8.6);mnWalk(k,[mgFeet(...t),mgFeet(x,t[1]),mgFeet(x,y),mgFeet(...door)],'u',150,()=>{const e=mnEl(k);if(e)e.classList.add('mggone')})}));
+  who.forEach(([k,t],i)=>later(300+i*150,()=>{const x=Math.max(4,Math.min(8,t[0])),y=Math.min(t[1],5.4);mnWalk(k,[mgFeet(...t),mgFeet(x,t[1]),mgFeet(x,y),mgFeet(6,y),mgFeet(...door)],'u',150,()=>{const e=mnEl(k);if(e)e.classList.add('mggone')})}));
   const end=300+who.length*150+2000;later(end,()=>{sfx('sfx-door',.6);music(null)});later(end+900,()=>mgTwo(live,later,CS))}
 // round 193 (Eyal): the end of the Marx = Mewtwo / Durkheim = Mew easter egg, without a word: the two walk up to where the players stood, turn to us,
-// change shape like a game evolution, look at each other, circle once and fly off over the League
-function mgTwo(live,later,CS){const M=S.mg,Y=10,at=x=>mgFeet(x,Y);mgCam(true,true,9.6,3.1);
+// change shape like a game evolution, look at each other, circle once and teleport away
+function mgTwo(live,later,CS){const M=S.mg,Y=8,at=x=>mgFeet(x,Y);mgCam(true,true,8,1.75);
   MG_TWO.forEach(([k,,x])=>mnWalk(k,[mgFeet(...CS[k]),at(x)],'u',84));const t0=Math.round((CS.durk[1]-Y)*MG_U/84*1000)+500;
   later(t0,()=>{MG_TWO.forEach(([k,,x])=>mnPut(k,at(x),'d'));sfx('sfx-tink',.3)});
   later(t0+1100,()=>{const T=[380,330,280,230,190,160,130,110,90,80,70,60,60,60];let i=0,on=0;sfx('sfx-shooting-star',.45);
     const E=MG_TWO.map(([a,b,x])=>{mnPut(b,at(x),'d');const A=mnEl(a),B=mnEl(b);A.classList.add('exwhite');B.classList.add('exwhite','mgfly');B.style.visibility='hidden';return[A,B]});
     const step=()=>{if(i>=T.length){E.forEach(([A,B],j)=>{A.style.display='none';A.style.visibility=B.style.visibility='';A.classList.remove('exwhite');B.classList.remove('exwhite');mnFlash(at(MG_TWO[j][2]))});
         sfx('sfx-tink',.6);cmtCry(150,.5);later(650,()=>cmtCry(151,.5));
-        later(1500,()=>{mnPut('zmew',at(10),'r');mnPut('mewtwo',at(12),'l')});later(2400,fly);return}
+        later(1500,()=>{mnPut('zmew',at(5),'r');mnPut('mewtwo',at(7),'l')});later(2400,fly);return}
       on=1-on;E.forEach(([A,B])=>{A.style.visibility=on?'hidden':'';B.style.visibility=on?'':'hidden'});later(T[i++],step)};later(450,step)});
-  const fly=()=>{const t1=Date.now(),D=1500,U=1500,last={};let up=0;clearInterval(M.iv);
+  const fly=()=>{const t1=Date.now(),D=1500,U=260,last={};let up=0;clearInterval(M.iv);
     M.iv=setInterval(()=>{if(!live()){clearInterval(M.iv);return}const t=Date.now()-t1,q=Math.min(1,t/D),v=Math.max(0,Math.min(1,(t-D)/U));
-      if(v>0&&!up){up=1;sfx('sfx-teleport',.4);mgCam(true,2,8.2,2.5)}
-      const a=(q*q*(3-2*q)*2+v*1.6)*Math.PI,y=Y-q*1.1-v*v*13,rx=1-.35*v,f=Math.floor(t/130)%2;
-      [['zmew',Math.PI],['mewtwo',0]].forEach(([k,o])=>{const x=11+Math.cos(a+o)*rx,d=v>0?'u':Math.abs(x-(last[k]??x))<.004?(x<11?'r':'l'):x>last[k]?'r':'l';last[k]=x;mnPut(k,mgFeet(x,y+Math.sin(a+o)*.5),d,f)});
+      if(v>0&&!up){up=1;sfx('sfx-teleport',.45);[5,7].forEach(x=>mnFlash(mgFeet(x,Y-1.1)))}
+      const a=q*q*(3-2*q)*2*Math.PI,y=Y-q*1.1,rx=1,f=Math.floor(t/130)%2;
+      [['zmew',Math.PI],['mewtwo',0]].forEach(([k,o])=>{const x=6+Math.cos(a+o)*rx,d=v>0?'d':Math.abs(x-(last[k]??x))<.004?(x<6?'r':'l'):x>last[k]?'r':'l';last[k]=x;mnPut(k,mgFeet(x,y+Math.sin(a+o)*.5),d,f)});
       if(v>=1){clearInterval(M.iv);mnPut('zmew',null);mnPut('mewtwo',null);later(450,()=>{M.done=1;go(1)})}},33)}}
 // ---------- round 119: THE PIVOT STAGE (pv-3, replaces f-chart + f-influence in walking-world rooms; ERI1 keeps the slides) ----------
 // A live-studio-audience set: Turo (the director, in a beret) shoots Ross and Chandler stuck with a couch on the stairs (take 1),
@@ -10371,7 +10510,7 @@ function lakeVote(v){const G=S.game;if(G?.g!=='lake'||G.ph!=='q')return;const k=
 function lakePhone(me,G){const head=`<p class="eyebrow">LAKE OF RAGE</p>`;if(G.ph==='done')return head+`<div class="card center"><p style="margin:0">${ll('מסתכלים על המסך.','Look at the screen.')}</p></div>`;
   if(G.ph==='q'){const k=(S.myG||{})['lkv'+G.sid];return head+`<h1 style="margin:0 0 10px;font-size:28px">${ll('כל הגיאראדוסים כחולים?','Are all Gyarados blue?')}</h1><div class="lkvotes"><button class="qt${k===1?' on':''}" onclick="lakeVote(1)" ${k?'disabled':''}>${ll('כן','Yes')}</button><button class="qt${k===2?' on':''}" onclick="lakeVote(2)" ${k?'disabled':''}>${ll('לא','No')}</button></div><p class="muted center"><span class="gend" data-end="${G.end}"></span></p>`}
   const B=(d,t)=>`<button class="lkb lk-${d}" data-d="${d}" onpointerdown="lakeDir('${d}',event)" onpointerup="lakeStop(event)" onpointercancel="lakeStop(event)" onpointerleave="lakeStop(event)" oncontextmenu="return false">${t}</button>`;
-  const my=(S.myG||{}).av,tk=new Set(Object.entries(S.gIn||{}).filter(([id,x])=>id!==S.me&&x?.av!=null).map(([,x])=>x.av)),pick=G.pick&&!pChr(person(S.me))?`<p style="margin:0 0 6px;font-weight:700">${my!=null?ll('הדמות שלך. אפשר להחליף:','Your character. You can still change it:'):ll('בחרו דמות:','Pick your character:')}</p><div class="lkav">${Array.from({length:LK_MINI},(_,i)=>`<button class="${my===i?'on':''}${tk.has(i)?' tk':''}" onclick="lakeAv(${i})"><img src="img/mini/${i}.png" alt=""></button>`).join('')}</div>`:'';
+  const my=(S.myG||{}).av,tk=new Set(Object.entries(S.gIn||{}).filter(([id,x])=>id!==S.me&&x?.av!=null).map(([,x])=>x.av)),pick=G.pick&&!pChr(person(S.me))?`<p style="margin:0 0 6px;font-weight:700">${my!=null?ll('הדמות שלך. אפשר להחליף:','Your character. You can still change it:'):ll('בחרו דמות:','Pick your character:')}</p><div class="lkav">${Array.from({length:LK_MINI},(_,i)=>!lkFree(i)&&my!==i?'':`<button class="${my===i?'on':''}${tk.has(i)?' tk':''}" onclick="lakeAv(${i})"><img src="img/mini/${i}.png" alt=""></button>`).join('')}</div>`:'';
   if(mirOk()&&!pick)return mirView(me,ll('תפסו את הגיאראדוס! מתקרבים, מסתובבים אליו ולוחצים A','Catch the Gyarados! Get close, face it, press A'))+gbPad();
   return head+pick+`<h1 style="margin:${G.pick?14:0}px 0 6px;font-size:26px">${ll('תפסו את הגיאראדוס!','Catch the Gyarados!')}</h1><p class="muted" style="margin:0 0 14px">${ll('מחזיקים חץ כדי ללכת. מתקרבים עד שתי משבצות, מסתובבים אליו, ולוחצים A כדי לזרוק פוקה בול.','Hold an arrow to walk. Get within two tiles, face it, and press A to throw a Poké Ball.')}</p>${gbPad()}`}
 
@@ -10755,7 +10894,7 @@ function pqShuffle(){S.pqPos={};const seed=String(ROOM.code||'')+String(S.state?
     if(key==='pq-stats'&&!ROOM.legacy)ord.sort((x,y)=>ST_ORD.indexOf(x.k)-ST_ORD.indexOf(y.k));
     const items=ord.flatMap(p=>[SEQ[p.a],SEQ[p.a+1]]);if(pairs.every(p=>p.a>=start&&p.a<start+pairs.length*2))SEQ.splice(start,items.length,...items);S.pqPos[key]=ord.map(p=>p.k)})}
 const pqPosOf=(key,k)=>{const o=S.pqPos?.[key];const i=o?o.indexOf(k):-1;return i>=0?i:PQ[key].items.findIndex(x=>x.k===k)};
-function leagueSpot(){const G=['s-memory','c-memory','d-battle','quizwin','pq-stats','pq-evo'];let last=null;for(let i=SEQ.length-1;i>=0;i--){if(!G.includes(SEQ[i].id))continue;if(last&&G.includes(SEQ[i+1]?.id))continue;if(!last&&/^pq-/.test(SEQ[i].id)){SEQ[i].final=true;last=SEQ[i];continue}if(last)continue;const it={kind:'league',id:'league',fin:true};last=it;SEQ.splice(i+1,0,it)}}
+function leagueSpot(){if(SEQ.some(x=>x.id==='x-league'))return;const G=['s-memory','c-memory','d-battle','quizwin','pq-stats','pq-evo'];let last=null;for(let i=SEQ.length-1;i>=0;i--){if(!G.includes(SEQ[i].id))continue;if(last&&G.includes(SEQ[i+1]?.id))continue;if(!last&&/^pq-/.test(SEQ[i].id)){SEQ[i].final=true;last=SEQ[i];continue}if(last)continue;const it={kind:'league',id:'league',fin:true};last=it;SEQ.splice(i+1,0,it)}}
 // round 51: in new rooms trainer n comes between course 2n+1 and course 2n+2 (not at the start of the part)
 function trMid(){if(ROOM.legacy)return;[1,2,3].forEach(n=>{const i=SEQ.findIndex(x=>x.id==='x-trainer-'+n);if(i<0)return;let j=-1;SEQ.forEach((x,k)=>{if(courseOf(x.id)===2*n+1)j=k});if(j<0)return;const it=SEQ.splice(i,1)[0];if(j>i)j--;SEQ.splice(j+1,0,it)})}
 function seqDrop(){if(!ROOM.legacy)SEQ=SEQ.filter(x=>x.id!=='pq-stats'&&x.id!=='quizwin'&&x.id!=='k-questionnaire'&&x.id!=='c-pop'&&x.id!=='d-thinker'&&x.id!=='d-battle');else SEQ=SEQ.filter(x=>x.id!=='ev-move'&&x.id!=='pq-ev-move')}
@@ -11725,7 +11864,7 @@ function qbSync(){const ids=qbOnTypes();if(!ids){if(S.qb?.k==='t')qbOff();return
 // A click mid-line finishes the line AND the clash; back steps lines; after the last line an outro turns the arena back into the
 // next type's opening frame (cards face down, neutral ground, players and menu back) and the deck moves on, so the cut never shows.
 // round 185: every Pokémon is a walking mini of one style, cut by app/tl_mons_build.py from Eyal's Mini Sprites (dex -> index in img/tl-mons.png)
-const TL_MI={3:0,6:1,9:2,12:3,15:4,18:5,22:6,26:7,34:8,36:9,51:10,59:11,65:12,68:13,76:14,89:15,94:16,97:17,105:18,106:19,107:20,110:21,115:22,122:23,123:24,128:25,130:26,131:27,134:28,135:29,139:30,143:31,144:32,145:33,149:34,154:35,157:36,169:37,181:38,184:39,185:40,196:41,197:42,200:43,208:44,210:45,214:46,227:47,229:48,232:49,242:50,248:51,254:52,257:53,277:54,282:55,289:56,297:57,303:58,306:59,330:60,350:61,354:62,359:63,362:64,373:65,376:66,377:67,384:68,389:69,392:70,398:71,416:72,429:73,430:74,445:75,448:76,450:77,452:78,461:79,462:80,466:81,468:82,470:83,471:84,473:85,478:86,959:87,1000:88,25:89,133:90,386:91,409:92,113:93,213:94,35:95,37:96,38:97,44:98,45:99,3861:100,440:101,3862:102,3863:103,202:104,292:105,50:106,129:107,150:108,349:109,378:110,10:111,13:112,291:113,101:114,446:115,438:116,1:117,2:118,4:119,5:120,7:121,8:122,11:123,64:124,67:125,93:126,75:127,95:128,172:129,173:130,174:131,39:132,42:133,290:134,236:135,458:136,226:137,190:138,424:139,193:140,469:141,221:142,108:143,463:144,114:145,465:146,117:147,230:148,798:149,6461:150,799:151,805:152,796:153,6462:154,894:155},TL_MN=156,TL_BIG=new Set([208,384,798,6461,6462,894]);
+const TL_MI={3:0,6:1,9:2,12:3,15:4,18:5,22:6,26:7,34:8,36:9,51:10,59:11,65:12,68:13,76:14,89:15,94:16,97:17,105:18,106:19,107:20,110:21,115:22,122:23,123:24,128:25,130:26,131:27,134:28,135:29,139:30,143:31,144:32,145:33,149:34,154:35,157:36,169:37,181:38,184:39,185:40,196:41,197:42,200:43,208:44,210:45,214:46,227:47,229:48,232:49,242:50,248:51,254:52,257:53,277:54,282:55,289:56,297:57,303:58,306:59,330:60,350:61,354:62,359:63,362:64,373:65,376:66,377:67,384:68,389:69,392:70,398:71,416:72,429:73,430:74,445:75,448:76,450:77,452:78,461:79,462:80,466:81,468:82,470:83,471:84,473:85,478:86,959:87,1000:88,25:89,133:90,386:91,409:92,113:93,213:94,35:95,37:96,38:97,44:98,45:99,3861:100,440:101,3862:102,3863:103,202:104,292:105,50:106,129:107,150:108,349:109,378:110,10:111,13:112,291:113,101:114,446:115,438:116,1:117,2:118,4:119,5:120,7:121,8:122,11:123,64:124,67:125,93:126,75:127,95:128,172:129,173:130,174:131,39:132,42:133,290:134,236:135,458:136,226:137,190:138,424:139,193:140,469:141,221:142,108:143,463:144,114:145,465:146,117:147,230:148,798:149,6461:150,799:151,805:152,796:153,6462:154,894:155,24:156,80:157,87:158,178:159},TL_MN=160,TL_BIG=new Set([208,384,798,6461,6462,894]);
 // Pokémon on the type slides with no walking mini (generations 5-8) -> one of the same type (Eyal approved the list)
 const TL_SUB={609:{'t-fire':6,'t-ghost':94},658:9,523:466,894:145,615:362,635:384,571:430,700:959,858:210,701:297,663:277,823:22,637:123,526:185,778:200,887:1000};
 const TL_FX={se:['זה סופר אפקטיבי!',"It's super effective!"],weak:['זה סופר אפקטיבי!',"It's super effective!"],res:['זה לא כל כך אפקטיבי…',"It's not very effective…"],imm:['זה לא משפיע!',"It had no effect!"]};
@@ -11748,7 +11887,7 @@ function tlMons(it){const h=S.slides[it.i]?.html||'';return [...h.matchAll(/src=
 const TLF=()=>EN?{x0:1150,x1:1760,y0:548,y1:580}:{x0:1125,x1:1665,y0:548,y1:580};
 const TL_PX=112;  // a 32 px walk-mons cell drawn 3.5x (the arena is closer than a town map)
 const tlPx=d=>TL_BIG.has(d)?TL_PX*2:TL_PX;  // a big one's frame holds its art at 1x (the others are doubled): twice the box = the same pixel size
-function tlMonHTML(d,k){const i=TL_MI[d],px=tlPx(d);return `<i class="tlmon${TL_BIG.has(d)?' big':''}" data-k="${k}" style="width:${px}px;height:${px}px;background-image:url(img/tl-mons.png?v=187f);background-size:${px*2}px ${TL_MN*px*4}px;background-position:0 ${-(i*4+1)*px}px"></i>`}
+function tlMonHTML(d,k){const i=TL_MI[d],px=tlPx(d);return `<i class="tlmon${TL_BIG.has(d)?' big':''}" data-k="${k}" style="width:${px}px;height:${px}px;background-image:url(img/tl-mons.png?v=208);background-size:${px*2}px ${TL_MN*px*4}px;background-position:0 ${-(i*4+1)*px}px"></i>`}
 function tlMonsGo(T,inst){const TL_FLOOR=TLF();const L=T.querySelector('#tlmons');if(!L)return;const ds=T._mons,n=ds.length,w=(TL_FLOOR.x1-TL_FLOOR.x0)/Math.max(n,1);
   T._mv=ds.map((d,k)=>{const hx=TL_FLOOR.x0+w*(k+.5);return {d,k,hx,x:hx,y:k%2?TL_FLOOR.y1:TL_FLOOR.y0,dir:0,go:0,face:k<n/2?1:-1,next:Date.now()+800+Math.random()*2600,f:0,ft:0}});
   L.innerHTML=ds.map((d,k)=>tlMonHTML(d,k)).join('');tlMonPaint(T);
@@ -13112,6 +13251,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 207 · 17/12 12:14';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 208 · 17/12 15:11';document.body.appendChild(t)}
 boot();
 </script>
