@@ -658,6 +658,10 @@ body:has(.rcbar) .col{padding-bottom:124px}
 .lgxm.atk .lgxs{animation:lgxatk .34s ease-in-out}@keyframes lgxatk{45%{transform:translateY(var(--ay,34px)) scale(1.08)}}
 .lgxm.hit .lgxs{animation:lgxhit .3s steps(2) 1}@keyframes lgxhit{0%,60%{filter:brightness(6)}30%{opacity:.2}}
 .lgxm.ko .lgxs{transform:translateY(22px);opacity:0}.lgxm.ko::before{opacity:0;transition:opacity .4s}
+.lgxhp{position:absolute;z-index:62;width:235px;box-sizing:border-box;background:#FFFDF2;border:5px solid #463C42;border-radius:16px 5px 16px 5px;padding:8px 14px 12px;box-shadow:5px 5px 0 rgba(0,0,0,.2);transition:opacity .4s}.lgxhp.bye{opacity:0}.lgxhp b{display:block;color:#342C31;font:700 25px/1.2 'Rubik',Arial;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lgxhp span{display:block;height:16px;margin-top:5px;border-radius:8px;background:#463C42;padding:3px;box-sizing:border-box}.lgxhp i{display:block;height:100%;width:100%;border-radius:5px;background:#3DBE6C;transition:width .8s ease-out,background .3s}.lgxhp.mid i{background:#EAB308}.lgxhp.low i{background:#E5484D}.lgxhp.low span{animation:lgxlow .35s steps(2) infinite}@keyframes lgxlow{50%{filter:brightness(1.7)}}
+.lgxhp.sm{width:120px;margin-left:-60px;padding:4px 7px 7px;border-width:4px;border-radius:10px}.lgxhp.sm span{margin-top:2px;height:13px}
+.lgxsh{animation:lgxsh .12s linear 5}@keyframes lgxsh{25%{translate:-7px 3px}75%{translate:7px -3px}}
 .lgxfx{position:absolute;z-index:60;pointer-events:none;background-repeat:no-repeat;image-rendering:pixelated;animation:lgxfr .32s steps(4) infinite}@keyframes lgxfr{to{background-position-x:var(--w)}}
 .lgxu{position:absolute;width:0;height:0}.lgxu .lks{position:absolute;left:-34px;top:-6px;transform:scale(var(--k));transform-origin:50% 0;z-index:3}
 .lgxu>b{position:absolute;left:0;top:calc(66px*var(--k));transform:translateX(-50%);white-space:nowrap;max-width:var(--w);box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;background:rgba(32,16,25,.82);color:#fff;font:700 var(--f)/1.2 'Rubik',Arial;padding:2px 9px;border-radius:8px;z-index:4}
@@ -673,7 +677,7 @@ body:has(.rcbar) .col{padding-bottom:124px}
 .lgxw{position:absolute;left:0;right:0;height:var(--rh);font-size:var(--fs);transition:top .55s cubic-bezier(.4,.1,.2,1),background .4s;border-bottom:1px solid rgba(255,255,255,.07);box-sizing:border-box}
 .lgxw.ld{background:rgba(242,201,76,.16)}.lgxw.up{background:rgba(74,222,128,.22);z-index:5}
 .lgxw .rk{font:400 calc(var(--fs)*.8) var(--pixel);color:#E3A27E}.lgxw.ld .rk{color:#F2C94C}
-.lgxw .av{position:relative;height:var(--rh);overflow:hidden}.lgxw .av .lks{position:absolute;left:50%;top:50%;margin:-36px 0 0 -34px;transform:scale(var(--ak))}
+.lgxw .av{position:relative;height:var(--rh);overflow:hidden}.lgxw .av .lks{position:absolute;left:calc(50% - 34px);top:calc(50% - 36px);transform:scale(var(--ak))}
 .lgxw .nm{text-align:start;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-inline-start:8px}.lgxw .c{color:#C9CFE3}.lgxw .c.star{color:#F2C94C;font-weight:800}
 .lgxw .tt{font:400 calc(var(--fs)*1.05) var(--pixel);color:#F2C94C}.lgxw .tt.pop{animation:lgxtt .4s}@keyframes lgxtt{50%{transform:scale(1.5)}}
 .lgxpod{position:absolute;left:115px;right:115px;bottom:90px;height:640px;z-index:60}
@@ -3375,7 +3379,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1797513489';
+const BUILDV='1797515793';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -4386,6 +4390,7 @@ function admClick(b){const a=b.dataset.act,o=admDo;
   if(a==='ctlopen')return o({cmd:'open',k:+b.dataset.k});
   if(a==='ctlclock'){if(confirm(ll('לאפס את שעון הערב? הספירה מתחילה מעכשיו.','Reset the evening clock? It starts counting from now.')))o({cmd:'clock'});return}
   if(a==='ctlmew')return o({cmd:'mew'});
+  if(a==='ctldemo'){o({cmd:'demo'});if(!isScreen())toast(ll('ממלא לכולם באקראי…','Filling in random answers…'));return}   // round 208c: was only inside 'before and after' on the screen's panel
   if(a==='ctlrk')return o({cmd:'rkmark',ok:+b.dataset.ok});
   if(a==='ctljt')return o({cmd:'jump',i:+b.dataset.i});
   if(a==='ctljtn'){const n=isScreen()?SEQ.length:(S.seqL?.length||0),v=Math.round(+(b.parentElement.querySelector('input')?.value||0));if(!v||v<1||v>n){toast(ll(`מספר בין 1 ל־${n}`,`A number from 1 to ${n}`));return}o({cmd:'jump',i:v-1});return}}
@@ -4410,7 +4415,7 @@ function planSum(){const P=planItems();return P.length?ll(`${P.filter(p=>p.on).l
 function roundSum(){const o=S.state?.open||0;if(!o)return ll('אין סבב פתוח','No round open');const all=o>NR;let p='';try{const st=stats(),d=st.filter(x=>{const r=all?[x.all,x.rounds.reduce((a,q)=>a+q[1],0)]:(x.rounds[o-1]||[0,1]);return r[0]>=r[1]}).length;p=ll(` · ${d}/${st.length} סיימו`,` · ${d}/${st.length} done`)}catch(e){}return (all?ll('כל הסבבים פתוחים','All rounds open'):ll(`סבב ${o} פתוח`,`Round ${o} open`))+p}
 function roundHTML(){const o=S.state?.open||0,m=S.state?.mew;
   return `<div class="row" style="flex-wrap:wrap;gap:6px">${ROUND_SIZE.map((_,i)=>`<button class="btn small${o===i+1?'':' ghost'}" data-act="ctlopen" data-k="${i+1}">${ll('פתיחת סבב','Open round')} ${i+1}</button>`).join('')}<button class="btn ghost small" data-act="ctlopen" data-k="0" ${o?'':'disabled'}>${ll('סגירת הסבב','Close the round')}</button></div>
-  <div class="row" style="margin-top:10px;gap:8px"><span class="muted grow" style="font-size:14px">${ll('שאלת מיו','Mew’s question')}: ${m?.status==='ready'?ll('מוכנה','ready'):m?.status==='working'?ll('בבנייה','being built'):ll('עוד לא','not yet')}</span><button class="btn ghost small" data-act="ctlmew">${m?.status==='ready'?ll('בנייה מחדש','Rebuild'):ll('בנייה עכשיו','Build now')}</button></div>`}
+  <div class="row" style="margin-top:10px;gap:8px"><span class="muted grow" style="font-size:14px">${ll('שאלת מיו','Mew’s question')}: ${m?.status==='ready'?ll('מוכנה','ready'):m?.status==='working'?ll('בבנייה','being built'):ll('עוד לא','not yet')}</span><button class="btn ghost small" data-act="ctlmew">${m?.status==='ready'?ll('בנייה מחדש','Rebuild'):ll('בנייה עכשיו','Build now')}</button></div>${isRehearsal()?`<div class="row" style="margin-top:10px;gap:8px"><span class="muted grow" style="font-size:14px">${mewLate()?ll('ניסיון: ממלא לכולם את כל השאלון','Trial: fills in everyone\'s whole questionnaire'):ll('ניסיון: ממלא לכולם את כל השאלון, כולל מיו','Trial: fills in everyone\'s whole questionnaire, Mew included')}</span><button class="btn ghost small" data-act="ctldemo">${ll('מילוי אקראי','Random answers')}</button></div>`:''}`}
 function peopleSum(){const L=inRoom().filter(p=>!isPresenter(p)),n=L.filter(p=>{const d=S.joinedDev?.[p.id];return S.joined?.has(p.id)&&d&&d!=='bot'}).length;return L.length?ll(`${n}/${L.length} מחוברים`,`${n}/${L.length} connected`):''}
 function rdSum(){const x=rdNowV()?.now;return x?ll('עכשיו: ','Now: ')+x.n+', '+rdVName(x.v):''}
 // a section: a <details> whose open state survives re-renders (S.admO, per place)
@@ -5666,6 +5671,7 @@ function ctlCmd(d){if(d.cmd==='jump'&&d.i>=0&&d.i<SEQ.length){POS=d.i;HOF=0;SUB=
   else if(d.cmd==='nrmute')nrToggle();
   else if(d.cmd==='nextslide')nextSlide();
   else if(d.cmd==='rkmark')rkDuMark(!!d.ok);
+  else if(d.cmd==='demo'){if(isRehearsal())demoFill()}
   else if(d.cmd==='mew'){setState({mew:{status:'none'}});S.mewBusy=false;buildMew()}
   renderPanel()}
 // the join QR, big in the top corner for 20 seconds (for someone who dropped out mid-evening)
@@ -9769,8 +9775,17 @@ function lgxTable(anim){const X=S.lgx,{C,sc}=X.D,t=id=>C.reduce((a,c)=>a+(X.rev[
     if(anim&&i<old.indexOf(id)){r.classList.add('up');clearTimeout(r._t);r._t=setTimeout(()=>r.classList.remove('up'),900)}})}
 function lgxNow(g){S.lgx.D.C.forEach((c,j)=>{const e=document.querySelector(`.lgxl [data-j="${j}"]`);if(!e)return;e.classList.toggle('now',c.g===g);e.classList.toggle('on',!!S.lgx.rev[c.g])})}
 function lgxHead(h,cls){const e=$('#lgxh');if(e){e.innerHTML=h;e.className='lgxh'+(cls?' '+cls:'')}}
-function lgxRoom(k,F){const r=$('#lgxr');if(r)r.src=`img/lg-${k}.webp`;const n=F?.length||0,y=k==='champ'?420:330;
-  $('#lgxin').innerHTML=(F||[]).map(([f],i)=>`<div class="lgxt" data-f="${f}" style="left:${n>1?[380,660][i]:520}px;top:${y}px"><i class="lks" style="${owStyle(f)};background-position:${owPos(f,'d',0)}"></i><b>${esc(chrName(f))}</b></div>`).join('')}
+const LGX_MID=[520,412];   // the top middle of the court, between the two Pokémon
+function lgxRoom(k,F){const r=$('#lgxr');if(r)r.src=`img/lg-${k}.webp`;const n=F?.length||0,ch=k==='champ';
+  $('#lgxin').innerHTML=(F||[]).map(([f],i)=>{const x=n>1?[310,730][i]:520,y=ch?235:330;return `<div class="lgxt off" data-f="${f}" data-hx="${x}" data-hy="${y}" style="left:${x}px;top:${y}px"><i class="lks" style="${owStyle(f)};background-position:${owPos(f,'d',0)}"></i><b>${esc(chrName(f))}</b></div>`}).join('')}
+// walks an element (a trainer or a player) along points, with its real step frames; a rushed battle lands it at once
+function lgxWalk(el,av,pts,end,v){if(!el)return 0;const X=S.lgx,P=[[parseFloat(el.style.left),parseFloat(el.style.top)],...pts],k=el.querySelector('.lks'),L=P.slice(1).map((p,i)=>Math.hypot(p[0]-P[i][0],p[1]-P[i][1])),D=L.reduce((a,b)=>a+b,0),V=v||.38,t0=Date.now();clearInterval(el._w);
+  const put=(x,y,d,f)=>{el.style.left=x+'px';el.style.top=y+'px';k.style.backgroundPosition=owPos(av,d,f)},fin=()=>{clearInterval(el._w);put(...P[P.length-1],end,0)};
+  el._w=setInterval(()=>{if(S.lgx!==X||!el.isConnected){clearInterval(el._w);return}let q=(Date.now()-t0)*V;if(X.skip||q>=D){fin();return}let i=0;while(i<L.length-1&&q>L[i]){q-=L[i];i++}
+    const a=P[i],b=P[i+1],u=L[i]?Math.min(1,q/L[i]):1,dx=b[0]-a[0],dy=b[1]-a[1];put(a[0]+dx*u,a[1]+dy*u,Math.abs(dx)>Math.abs(dy)?dx>0?'r':'l':dy>0?'d':'u',[1,0,2,0][Math.floor((Date.now()-t0)/110)%4])},30);return D/V}
+// `f` goes to the middle, whoever stood there goes back to their side
+function lgxTurn(f,ch){let ms=0;document.querySelectorAll('.lgxt').forEach(e=>{const me=e.dataset.f===f,hx=+e.dataset.hx,hy=+e.dataset.hy,mid=ch?[520,420]:LGX_MID;e.classList.toggle('on',me);e.classList.toggle('off',!me);
+    if(me)ms=lgxWalk(e,f,[[mid[0],hy],mid],'d');else if(Math.abs(parseFloat(e.style.left)-hx)>2)lgxWalk(e,e.dataset.f,[[parseFloat(e.style.left),hy],[hx,hy]],'d')});return ms}
 // a player's Pokémon for battle i: one of their six (no Pokémon at all: a starter)
 const lgxMon=(p,i)=>{const L=partyOf(p.id),q=L[i%Math.max(1,L.length)]||(k=>({sp:LAB0+k,base:LAB0+k}))([...String(p.id)].reduce((a,c)=>a+c.charCodeAt(0),i)%LAB_N);return {sp:q.sp,ty:wmTy(q)}};
 const lgxMini=(bg,px,ty,cls,st)=>`<div class="lgxm ${cls||''}" data-ty="${ty}" style="--px:${px}px;${st||''}"><i class="lgxs" style="${bg}"></i></div>`;
@@ -9802,17 +9817,34 @@ async function lgxPlay(){const X=S.lgx,{P,C,sc,tot,rooms}=X.D,live=()=>S.lgx===X
       grp.forEach(p=>{const u=lgxU(p.id);u?.firstChild.classList.add('ko');u?.classList.add('out');pop(p)});onFall(grp);await W(step(j,V.length))}
     // the last one(s) standing: one big attack on both
     const win=P.filter(p=>val(p)===top);win.forEach(p=>{lgxU(p.id)?.classList.add('win');F.forEach(f=>lgxShoot(mon(p),f,{big:1}))});if(win[0])fxSfx(mon(win[0])?.dataset.ty,.5);await W(LGX_FLY+90);F.forEach(f=>lgxFx(f,'hit',320));await W(300);F.forEach(f=>f.classList.add('ko'));sfx('sfx-faint-fall',.4);
-    win.forEach(p=>pop(p,1));onFall(win);sfx('sfx-caught-mon',.45);await W(1500);return win};
+    win.forEach(p=>pop(p,1));onFall(win);sfx('sfx-caught-mon',.45);await W(1300);return win};
   let i=0;const head=(f,g)=>{const c=C.find(c=>c.g===g);lgxHead(`<img class="big" src="${chr(f).b}" alt=""><div><small>${EN?`BATTLE ${i+1} OF ${T}`:`קרב ${i+1} מתוך ${T}`}</small><h2>${esc(chrName(f))}</h2><p>${c?.img?`<img src="${c.img}" alt="">`:''}${esc(c?.nm||'')}</p></div>`)};
   music('mus-fr-gymbattle',{vol:.3});
   for(const [k,F] of rooms){const first=F.find(([,g])=>C.some(c=>c.g===g));X.skip=false;if(k==='champ')music('mus-fr-final',{vol:.34});
     await dark(()=>{lgxRoom(k,F);if(first)head(...first)});
-    for(const [f,g] of F){if(!C.some(c=>c.g===g))continue;X.skip=false;head(f,g);lgxNow(g);document.querySelectorAll('.lgxt').forEach(e=>{e.classList.toggle('on',e.dataset.f===f);e.classList.toggle('off',e.dataset.f!==f)});await W(350);sfx('sfx-ball-toss',.4);
+    for(const [f,g] of F){if(!C.some(c=>c.g===g))continue;X.skip=false;head(f,g);lgxNow(g);await W(lgxTurn(f,k==='champ')+120);sfx('sfx-ball-toss',.4);
       await fight(p=>sc[g][p.id],i,LGX_F[f],(j,n)=>Math.max(300,Math.min(700,3400/n)),grp=>{const R=X.rev[g]||(X.rev[g]={});grp.forEach(p=>R[p.id]=1);lgxTable(!X.skip)},v=>v?'+'+v:'0');lgxNow('');i++}
-    if(k==='champ'){X.skip=false;const ex=C.filter(c=>c.x);ex.forEach(c=>X.rev[c.g]=Object.fromEntries(P.map(p=>[p.id,1])));if(ex.length){lgxTable(true);lgxNow('')}
-      document.querySelectorAll('.lgxt').forEach(e=>e.classList.add('on'));lgxHead(`<img class="big" src="${chr('red').b}" alt=""><div><small>${ll('הקרב האחרון','THE LAST BATTLE')}</small><h2>${ll('הפיקאצ׳ו של רד','Red\'s Pikachu')}</h2><p>${ll('כולם חוזרים, וכל הנקודות נספרות','Everyone is back, and every point counts')}</p></div>`);
-      await W(700);await fight(p=>tot[p.id],0,[25],(j,n)=>j>=n-3?1700:Math.max(650,Math.min(1100,6000/n)),()=>{},v=>v)}}
+    if(k==='champ'){X.skip=false;const ex=C.filter(c=>c.x);ex.forEach(c=>X.rev[c.g]=Object.fromEntries(P.map(p=>[p.id,1])));if(ex.length){lgxTable(true);lgxNow('');await W(1300)}await lgxLast(W)}}
   lgxEnd(true)}
+// round 208c (Eyal): Red has one Pokémon left, and only the leader (a tie at the top: all of them) walks up to it, sends out their lead and wins in three blows,
+// while the rest watch from the sides. The HP boxes are only here: they show how close it gets
+async function lgxLast(W){const X=S.lgx,{P,tot}=X.D,top=Math.max(...P.map(p=>tot[p.id])),win=P.filter(p=>tot[p.id]===top),oth=P.filter(p=>tot[p.id]!==top),n=win.length,f=n===1&&genderOf(win[0])==='f';
+  lgxHead(`<img class="big" src="${chr('red').b}" alt=""><div><small>${ll('הקרב האחרון','THE LAST BATTLE')}</small><h2>${ll('לרד נשאר פוקימון אחד','Red\'s last Pokémon')}</h2><p>${ll(n>1?'רק מי שבראש הטבלה עולים מולו':f?'רק מי שבראש הטבלה עולה מולו':'רק מי שבראש הטבלה עולה מולו','Only the top of the table goes up against it')}</p></div>`);
+  document.querySelectorAll('.lgxf,.lgxp').forEach(e=>e.remove());document.querySelectorAll('.lgxu').forEach(e=>{e.classList.remove('out','win');e.firstChild.style.display='none'});
+  // the others clear the floor: three down each side, whoever is left in a row at the back
+  const A=oth.map(p=>({p,x:+lgxU(p.id).dataset.x})).sort((a,b)=>a.x-b.x),nl=Math.min(3,Math.ceil(A.length/2)),nr=Math.min(3,A.length-nl),mid=A.length-nl-nr;
+  A.forEach((o,i)=>{const L=i<nl,R=i>=A.length-nr,m=L?nl:nr,k=L?i:A.length-1-i,u=lgxU(o.p.id),c=i-nl,x=L?150:R?890:520+(c-(mid-1)/2)*Math.min(105,440/Math.max(1,mid-1)),y=L||R?(m<2?660:560+k*(200/(m-1))):890;u.style.zIndex=30+Math.round(y/100);
+    lgxWalk(u,twAv(o.p),[[parseFloat(u.style.left),y],[x,y]],L?'r':R?'l':'u',.5)});
+  await W(1500);
+  const w=Math.min(190,520/n),Y=770;let ms=0;win.forEach((p,i)=>{const u=lgxU(p.id),x=520+(i-(n-1)/2)*w;u.classList.add('win');u.style.zIndex=44;u.dataset.x=x;u.dataset.y=Y;ms=Math.max(ms,lgxWalk(u,twAv(p),[[parseFloat(u.style.left),Y+60],[x,Y+60],[x,Y]],'u',.34))});sfx('sfx-tink',.5);await W(ms+350);
+  const hp=(x,y,nm,small)=>{$('#lgxin').insertAdjacentHTML('beforeend',`<div class="lgxhp${small?' sm':''}" style="left:${x}px;top:${y}px">${small?'':`<b>${esc(nm)}</b>`}<span><i></i></span></div>`);return $('#lgxin').lastElementChild},set=(e,v)=>{e.querySelector('i').style.width=v+'%';e.classList.toggle('mid',v<=50&&v>20);e.classList.toggle('low',v<=20)};
+  sfx('sfx-ball-toss',.4);await W(350);lgxFoes([25]);const pk=document.querySelector('.lgxf');lgxFx(pk,'pop',450);sfx('sfx-ball-poof',.5);cmtCry(25,.5);const ph=hp(612,455,ll('פיקאצ׳ו','Pikachu'));await W(1000);
+  sfx('sfx-ball-toss',.4);await W(350);const px=n>3?96:n>1?128:160,U=win.map(p=>{const u=lgxU(p.id),q=partyLead(p.id),M=lgxMon(p,0),b=px*(WM_BIG.has(M.sp)?2:1);u.firstChild.outerHTML=lgxMini(wmBg(M.sp,0,0,b),b,M.ty,'','--ay:-34px');lgxFx(u.firstChild,'pop',450);
+    const x=+u.dataset.x;return {m:u.firstChild,sp:M.sp,h:n>1?hp(x,Y-px-30,'',1):hp(612,Y-110,q?monName(q):wmName(M.sp))}});sfx('sfx-ball-poof',.5);cmtCry(WM_DEX[U[0].sp],.5);await W(1100);
+  const us=async v=>{U.forEach(o=>lgxShoot(o.m,pk,{big:1}));fxSfx(U[0].m.dataset.ty,.5);await W(LGX_FLY+90);lgxFx(pk,'hit',320);set(ph,v)};
+  await us(38);await W(1400);
+  U.forEach(o=>lgxShoot(pk,o.m,{big:1}));sfx('sfx-thunder',.5);$('#lgxa').classList.add('lgxsh');await W(LGX_FLY+90);U.forEach(o=>{lgxFx(o.m,'hit',320);set(o.h,7)});await W(350);$('#lgxa')?.classList.remove('lgxsh');sfx('sfx-excl',.4);await W(1500);
+  await us(0);await W(600);pk.classList.add('ko');ph.classList.add('bye');cmtCry(25,.35);sfx('sfx-faint-fall',.45);await W(1200)}
 // the champion(s): a short podium in the Champion's room, and the final table
 function lgxEnd(anim){const X=S.lgx,{P,C,tot}=X.D;X.ph='done';X.skip=false;C.forEach(c=>X.rev[c.g]=Object.fromEntries(P.map(p=>[p.id,1])));lgxTable(anim);lgxNow('');$('#lgxk').classList.remove('on');
   const V=[...new Set(P.map(p=>tot[p.id]).filter(v=>v>0))].sort((a,b)=>b-a).slice(0,3),R=V.map(v=>P.filter(p=>tot[p.id]===v));lgxRoom('champ',[]);
@@ -9823,7 +9855,7 @@ function lgxEnd(anim){const X=S.lgx,{P,C,tot}=X.D;X.ph='done';X.skip=false;C.for
   $('#lgxin').innerHTML=`<div class="lgxpod"><div class="lgpstage">${[2,1,3].map(step).join('')}</div></div>`;
   const title=()=>lgxHead(`<div><small>${ll('ליגת הפוקימון','POKÉMON LEAGUE')}</small><h2>🏆 ${n?ll(`${f?'אלופות':'אלופי'} הליגה של הערב: ${nm}!`,`Tonight's league champions: ${nm}!`):ll(`${f?'אלופת':'אלוף'} הליגה של הערב: ${nm}!`,`Tonight's league champion: ${nm}!`)}</h2></div>`,'ch'),on=k=>document.querySelector(`.lgxpod .s${k}`)?.classList.add('on');
   if(!anim){[1,2,3].forEach(on);title();return}
-  music(null);const live=()=>S.lgx===X&&cur()?.id==='x-league',at=(ms,g)=>setTimeout(()=>{if(live())g()},ms);lgxHead(`<div><h2>${ll('רד הפסיד! ויש לנו…','Red is beaten! And we have…')}</h2></div>`,'ch');
+  music(null);const live=()=>S.lgx===X&&cur()?.id==='x-league',at=(ms,g)=>setTimeout(()=>{if(live())g()},ms);lgxHead(`<div><h2>${ll('רד הפסיד!','Red is beaten!')}</h2></div>`,'ch');
   at(500,()=>{on(3);sfx('sfx-tink',.5)});at(1200,()=>{on(2);sfx('sfx-tink',.6)});at(2300,()=>{on(1);title();sfx('sfx-cheer',.8);sfx('sfx-caught-mon',.5);music('mus-champion',{loop:false,vol:.45,then:'mus-medal'});lgpConfetti()})}
 // ---------- round 118: MEW AT THE LEAGUE'S GATE (`mw-gate`, walking-world rooms; ERI1 keeps Mew after round 3) ----------
 // The Indigo race ends with everyone lined up in front of the League facing it (twArrive → twGone 'line' → mgLine: subject front centre).
@@ -9854,10 +9886,8 @@ Object.keys(CP_FILE).forEach(k=>MG_SC['cp'+k]=1.375);  // round 145: the 32x32 G
 /* round 127b: 'oakx' = the END HOST (endHost: professor 1 when recast, else Prof. Oak; Oak's own sheet is the fallback); the other professors walk in the parade, the host's character never twice */
 MN_SPR.oakx=['img/ow-oak.png',24,24,3,4,3];MG_SC.oakx=1.05;
 const mgCast=()=>{const h=endHost(),seen=new Set([h]),pr=PROF_DEF.filter(r=>{const id=prId(r);if(seen.has(id))return false;seen.add(id);return true});const g=MG_CAST.slice(1).map(a=>a.slice());if(rkResW(1)==='r')g.find(a=>a[0]==='jessie').push('umb');return [pr,...g]};  // round 155: Umbreon with Team Rocket if they caught it
-// the line that links the League to Mew
-function mgChamp(){const T=S.league&&leagueAny()?leagueTable():[],W=T.filter(r=>r.pts>0&&r.pts===T[0].pts),f=W.length&&W.every(r=>genderOf(r.p)==='f'),n=W.length>1;return [`יש לנו ${n?f?'אלופות':'אלופים':f?'אלופה':'אלוף'}! אבל היכל התהילה מחכה הלילה למישהו אחר…`,`We have ${n?'our champions':'a champion'}! But tonight the Hall of Fame is waiting for someone else…`]}
 SC['mw-gate']={mg:1,part:4,before:'x-finale',name:['',''],label:['מיו בחדר האלוף','Mew in the Champion\'s room'],
-  lines:s=>{s=s||subjectName();return [['gate',...mgChamp(),'sys'],['sky','','','sys'],['wild','מיו פראי הופיע!','WILD MEW APPEARED!','sys'],['q','יש לו שאלה בשבילכם…','HE HAS A QUESTION FOR YOU…','sys'],['battle','','','sys'],['step','','','sys'],
+  lines:s=>{s=s||subjectName();return [['gate','','','sys'],['sky','','','sys'],['wild','מיו פראי הופיע!','WILD MEW APPEARED!','sys'],['q','יש לו שאלה בשבילכם…','HE HAS A QUESTION FOR YOU…','sys'],['battle','','','sys'],['step','','','sys'],
     ['thanks','תודה לכם, חברים שלי, שעברתם איתי את המסע הזה. מיו אמר לי שהפוקימון שלי נמצא ממש כאן בפנים. בואו ניכנס ונגלה ביחד מי הוא.','Thank you, my friends, for going on this journey with me. Mew told me my Pokémon is right in here. Let\'s go in and find out together who it is.','sj'],
     ['wait','רגע אחד!','Wait a moment!','oak'],
     ['oak1',gs('אל תשכח את כל שאר החברים שעברו איתך את המסע הזה!','אל תשכחי את כל שאר החברים שעברו איתך את המסע הזה!'),'Don\'t forget all the other friends who went on this journey with you!','oak'],
@@ -13170,7 +13200,7 @@ function renderPanel(){
   const prep=`<div class="row"><label class="muted" for="subjname">${ll('שם הנבדק','The subject’s name')}</label><input type="text" id="subjname" value="${esc(subjectName())}" style="flex:1"><button class="btn ghost small" data-pa="subj">${ll('שמירה','Save')}</button></div>
    <p class="muted" style="font-size:13px">${ll('שאלון מרחוק','Remote questionnaire')}: ${Object.values(S.remote||{}).map(r=>{const v=Object.values(r.answers||{}),dk=v.filter(x=>+x===0).length;return esc(r.name)+' '+v.length+'/150'+(r.done?' ✓':'')+(dk?` (${dk} ${ll('לא יודע/ת','don’t know')})`:'')}).join(' · ')||ll('עוד אף אחד','nobody yet')}</p>
    <div class="row">${S.previewRemote?`<span class="grow" style="color:var(--gold)">${ll('מוצג עכשיו: רק המשיבים מרחוק','Showing now: remote answers only')}</span><button class="btn ghost small" data-pa="prevoff">${ll('חזרה לנתוני הערב','Back to tonight’s data')}</button>`:`<button class="btn ghost small" data-pa="prevremote" ${Object.keys(S.remote||{}).length?'':'disabled'}>${ll('היכל התהילה רק מהמשיבים מרחוק','Hall of Fame from remote answers only')}</button>`}</div>
-   <div class="admbtns"><button class="btn ghost small" data-pa="cards">${ll('קישורים אישיים','Personal links')}</button><button class="btn ghost small" data-pa="save">${ll('שמירת תוצאות','Save results')}</button><button class="btn ghost small" data-act="ctlclock">${ll('איפוס שעון הערב','Reset the evening clock')}</button>${isRehearsal()?`<button class="btn ghost small" data-pa="demo">${ll('🧪 מילוי אקראי לבדיקה','🧪 Random fill for testing')}</button>`:''}</div>
+   <div class="admbtns"><button class="btn ghost small" data-pa="cards">${ll('קישורים אישיים','Personal links')}</button><button class="btn ghost small" data-pa="save">${ll('שמירת תוצאות','Save results')}</button><button class="btn ghost small" data-act="ctlclock">${ll('איפוס שעון הערב','Reset the evening clock')}</button></div>
    ${S.showCards?`<div class="card" style="margin:8px 0"><div class="row"><b class="grow">${ll('קישורים אישיים לכרטיסים (נשמרים גם אחרי איפוס)','Personal card links (kept after a reset)')}</b><button class="btn ghost small" data-pa="copyall">${ll('העתקת הכול','Copy all')}</button></div>${roster().map(r=>{const c=cardCodeFor(r.id);return c?`<div class="row" style="font-size:14px"><span class="grow">${esc(r.name)}</span><code style="direction:ltr">${c.toUpperCase()}</code><a href="${cardLink(c)}" target="_blank" style="color:var(--gold)">${ll('פתיחה','Open')}</a></div>`:''}).join('')}</div>`:''}
    <details><summary class="muted" style="cursor:pointer">${ll('דוח זמנים: תכנון מול בפועל','Timing: planned vs actual')}${isRehearsal()?' · 🧪':''}</summary>${timingReport()}</details>`;
   const danger=`${roomClosed()?`<button class="btn ghost small" data-pa="reopen">${ll('פתיחת החדר מחדש','Reopen the room')}</button>`:`<button class="btn red small" data-pa="closeroom">${ll('סגירת החדר לתוצאות','Close the room for results')}</button>`}<button class="btn red small" data-pa="reset">${ll('איפוס הערב','Reset the evening')}</button>
@@ -13205,7 +13235,6 @@ function renderPanel(){
       await ensureCards().catch(()=>{});await setState({status:'closed'});toast(unf.length?ll(`נמחקו ${unf.length} תשובות חלקיות, החדר נסגר`,`${unf.length} partial answers deleted, the room is closed`):ll('החדר נסגר','The room is closed'));renderPanel()}
     if(a==='reopen'){await setState({status:'open'});renderPanel()}
     if(a==='subj'){await setState({subject:$('#subjname').value.trim()||'ערי'});toast(ll('נשמר','Saved'))}
-    if(a==='demo')demoFill();
     if(a==='save')saveResults();
     if(a==='cards'){await ensureCards();S.showCards=!S.showCards;renderPanel()}
     if(a==='copyall'){const t=roster().map(r=>{const c=cardCodeFor(r.id);return c?`${r.name}: ${cardLink(c)}`:null}).filter(Boolean).join('\n');(navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>toast(ll('הועתק','Copied'))).catch(()=>prompt(ll('הקישורים:','The links:'),t))}
@@ -13227,6 +13256,7 @@ async function demoFill(){
     BANK.items.forEach(it=>{if(it.kind==='bonus'||it.id in a)return;bias[it.dim]??=1+r()*4;a[it.id]=Math.max(1,Math.min(5,Math.round(bias[it.dim]+(r()-.5)*2)))});
     await S.db.doc('answers/'+p.id).set({answers:a,mew:'',demo:true,at:new Date().toISOString()});
   }
+  if(mewLate()){toast(ll('מולא לכולם באקראי','Filled in for everyone'));return}   // Mew asks only after the League, from these answers
   toast('מולא לבדיקה. בונה את שאלת מיו…');
   for(let k=0;k<60&&S.state?.mew?.status!=='ready';k++)await new Promise(r=>setTimeout(r,500));
   const ms=S.state?.mew?.statements;if(!ms){toast('שאלת מיו לא נבנתה');return}
@@ -13251,6 +13281,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 208 · 17/12 15:18';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 208c · 17/12 15:56';document.body.appendChild(t)}
 boot();
 </script>
