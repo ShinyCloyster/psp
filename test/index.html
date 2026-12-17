@@ -889,6 +889,9 @@ body:has(.rcbar) .col{padding-bottom:124px}
 .qbdlg .qbrv{display:flex;align-items:center;gap:16px;font:400 58px/1.1 'Secular One',Arial,sans-serif;color:#C0461A}
 .qbud{font-style:normal;font-weight:800}.qbud.up{color:#16A34A}.qbud.dn{color:#DC2626}
 .qbmenu{position:absolute;left:30px;right:30px;bottom:16px;height:86px;display:grid;gap:10px;z-index:8}
+.qbbns{display:flex;align-items:center;justify-content:center;gap:18px;border-radius:14px;background:linear-gradient(#FFE27A,#F7C53A);border:4px solid #463C42;box-shadow:0 4px 0 rgba(0,0,0,.18);color:#3B2633}.qbbns b{font:400 40px var(--display)}.en .qbbns b{font:800 36px 'Rubik',Arial}.qbbns span{font:600 24px 'Rubik',Arial}.qbbns img{height:58px;image-rendering:pixelated}
+.qbt.qbbon .qbbar em{background:#F2B63C!important}.qbt.qbbon .qbbar u{display:none}.qbpts.bns{background:none!important;box-shadow:none!important;border:0!important;padding:0!important}.qbpts.bns img{height:56px;image-rendering:pixelated}
+.bnsph img{width:64px;image-rendering:pixelated}.bnsph .qic+h2+img{margin-top:6px}
 .qbo{display:flex;align-items:center;justify-content:center;gap:10px;padding:4px 12px;border-radius:14px;background:#FFFDF2;border:4px solid #463C42;box-shadow:0 4px 0 rgba(0,0,0,.18);min-width:0;transition:opacity .3s,background .3s}
 .qbo>div{min-width:0}.qbo b{display:block;font:700 26px/1.12 'Rubik',Arial;color:#422D39;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qbo>div>span{display:block;font:500 16px/1.15 'Rubik',Arial;color:#705E68;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1603,6 +1606,16 @@ body.rdpad #app{padding-bottom:var(--rdpad)!important}
 .albs.off b{position:relative;font:700 15px var(--body);color:var(--mist);padding:0 6px;line-height:1.25}
 .albs.off.holo{border:2px dashed rgba(150,255,255,.55);background:rgba(150,255,255,.06)}.albs.off.holo b{font-size:30px;color:#9ff}
 .albs.off.holo small{position:relative;font-size:12px;color:#9ff;padding:4px 6px 0;line-height:1.2}
+/* round 209: cards won in a game fly in small, over the game, without blocking it */
+.albmini{position:fixed;left:0;right:0;top:96px;z-index:870;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:8px;animation:almin .3s cubic-bezier(.3,1.5,.5,1) both}
+.albmini p{margin:0;padding:4px 14px;border-radius:99px;background:rgba(43,25,35,.94);border:2px solid var(--gold);color:var(--gold);font:800 15px var(--body);transition:opacity .2s}.albmini.out p{opacity:0}
+.albmini>div{display:flex;gap:8px;justify-content:center}.albmini>div>span{display:block;transition:transform .55s cubic-bezier(.5,0,.75,0),opacity .55s;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+@keyframes almin{from{opacity:0;transform:translateY(40px)}}
+#albfab>button.glow{border-radius:9px!important;animation:albglow 1.3s ease-in-out infinite}#albfab>button.glow.bump{animation:albbump .5s cubic-bezier(.3,1.6,.5,1),albglow 1.3s .5s ease-in-out infinite}
+@keyframes albglow{0%,100%{box-shadow:0 0 0 2px #FFD64A,0 0 10px 2px rgba(255,214,74,.7);background:rgba(255,214,74,.3)}50%{box-shadow:0 0 0 3px #FFE88A,0 0 24px 9px rgba(255,214,74,1);background:rgba(255,214,74,.6)}}
+#albcel.alc-many{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 45%,#643750,#1A0D14 75%)}
+.almt{margin:0;font:800 30px var(--body);color:var(--gold);text-shadow:0 3px 12px rgba(0,0,0,.7);animation:alcti .6s .15s both;z-index:3}.almg{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;z-index:3}
+.almc{display:flex;flex-direction:column;align-items:center;gap:4px;animation:almin .5s both}.almc>b{font:700 14px var(--body);color:#fff;text-align:center}
 /* world completion shows */
 .hlg{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
 .hlc{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:4px;cursor:pointer;color:inherit;font:inherit}
@@ -1861,6 +1874,7 @@ html:not(.en) .ctrhint,html:not(.en) .facts,html:not(.en) .lgbreak{direction:rtl
 /* round 148: riding the surf Pokémon on the lake */
 .lkrm{position:absolute;left:0;top:0;transform:translate(-50%,-78%)}.lkrm i{display:block;width:64px;height:64px;background:url(img/surf-mons.png) 0 0/128px 4608px no-repeat;image-rendering:pixelated}
 .lkpm .lkrm i{animation:lwpop .3s cubic-bezier(.3,1.8,.5,1)}.lkp.rd .lkq{margin-top:-20px}.lkp.rd .lki{height:50px;overflow:hidden;margin-bottom:0}.lkp.sw .lkq::after{content:'';width:62px;height:14px;margin-top:-7px;border:3px solid rgba(255,255,255,.85);border-radius:50%}#lkg,.lkgy{position:absolute;left:0;top:0;image-rendering:pixelated;will-change:transform;z-index:1}
+.lkplus.mst{background:#4B2A6B;color:#fff;font-size:46px;padding:8px 18px;box-shadow:0 3px 0 rgba(0,0,0,.35),0 0 0 4px #F7B8E0}.lkplus.mst img{width:60px!important;height:60px!important}
 .lkplus{position:absolute;left:0;top:-150px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:#fff;color:#2B1923;border-radius:16px;padding:4px 12px;font:900 34px/1 Arial,sans-serif;font-style:normal;box-shadow:0 3px 0 rgba(0,0,0,.35);white-space:nowrap;animation:twin .35s cubic-bezier(.3,1.6,.5,1);z-index:50}.lkplus img{width:40px;height:40px;image-rendering:pixelated}.lkeb{position:absolute;right:128px;top:44px;margin:0;font:400 24px var(--pixel);color:#F2C94C}.en .lkeb{right:auto;left:128px}.lkti{position:absolute;right:128px;top:80px;margin:0;font-family:var(--display);font-size:72px;font-weight:400;color:#F6F1E7}.en .lkti{right:auto;left:128px}.lkc{position:absolute;left:128px;top:92px;margin:0;font:400 24px var(--pixel);color:#F6F1E7}.en .lkc{left:auto;right:128px}.lkbox{position:absolute;z-index:5;background:#FFFDF8;border:6px solid #2B1923;border-radius:14px;box-shadow:inset 0 0 0 5px #FFFDF8,inset 0 0 0 9px #E3A27E;padding:28px 40px;font:400 32px/1.5 var(--pixel);color:#2B1923;text-align:left;direction:ltr}.lkbox.he{font:400 36px/1.4 var(--body);text-align:center;direction:rtl}.en .lkbox.he{direction:ltr}.lkbox b{display:block;font-family:var(--display);font-weight:400;font-size:58px}.lkvo{display:block;font-size:40px;margin-top:6px}.lkvo em{font-style:normal;color:#E5484D}.lkdone{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(43,25,35,.86);color:#F6F1E7;text-align:center}.lkdone img{height:240px;width:auto;image-rendering:pixelated}.lkdone h3{margin:0;font-family:var(--display);font-weight:400;font-size:92px}.lkdone p{margin:0;font-size:44px;color:#E8D6CE}.lkpad{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,118px);gap:10px;max-width:400px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;margin:0 auto;touch-action:none;direction:ltr}.gb{position:relative;box-sizing:border-box;width:100%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px 4px;max-width:380px;margin:0 auto;padding:24px 14px 18px;background:#C8C4BC;border-radius:16px 16px 70px 16px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.14),0 8px 24px rgba(0,0,0,.35);touch-action:none;user-select:none;-webkit-user-select:none;direction:ltr}.gbpad{position:relative;width:162px;height:162px;justify-self:center}.gbd{position:absolute;width:54px;height:54px;padding:0;border:0;background:#2C2C31;border-radius:7px;touch-action:none}.gbd::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:9px solid transparent}.gb-u{left:54px;top:0}.gb-u::after{border-bottom-color:#56565E;margin-top:-5px}.gb-d{left:54px;bottom:0}.gb-d::after{border-top-color:#56565E;margin-top:5px}.gb-l{left:0;top:54px}.gb-l::after{border-right-color:#56565E;margin-left:-5px}.gb-r{right:0;top:54px}.gb-r::after{border-left-color:#56565E;margin-left:5px}.gbc{position:absolute;left:54px;top:54px;width:54px;height:54px;background:#2C2C31}.gbd.on{background:#4A4A52}.gbab{display:flex;gap:16px;justify-content:center;align-items:center;transform:rotate(-24deg)}.gbbtn{width:68px;height:68px;border-radius:50%;border:0;background:#9B2257;color:#2C2C31;font:400 0/0 var(--pixel);box-shadow:0 5px 0 #64103A;touch-action:none;position:relative}.gbbtn::after{content:attr(class);display:none}.gb-a{margin-top:-34px}.gbbtn.on{transform:translateY(4px);box-shadow:0 1px 0 #64103A}.gb-a::before,.gb-b::before{position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);font:400 16px var(--pixel);color:#693F57}.gb-a::before{content:'A'}.gb-b::before{content:'B'}.gbss{grid-column:1/3;display:flex;justify-content:center;gap:30px;margin-top:22px}.gbss span{display:flex;flex-direction:column;align-items:center;gap:6px;font:400 10px var(--pixel);color:#693F57;transform:rotate(-24deg)}.gbss i{width:44px;height:12px;border-radius:8px;background:#8A8680}.gbsel{cursor:pointer}.gbsel:active i{background:#5A5752}
 #selov{position:fixed;inset:0;z-index:2100;background:rgba(22,12,18,.85);display:flex;align-items:center;justify-content:center;padding:20px}#selov .card{width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px}#selov h2{margin:0}
 #testbadge{position:fixed;top:6px;left:6px;z-index:3000;background:#E8443A;color:#fff;font:700 12px/1 var(--pixel,monospace);padding:5px 8px;border-radius:6px;letter-spacing:1px;pointer-events:none;opacity:.9}.lkball{position:absolute;left:0;top:0;width:28px;height:28px;z-index:9;image-rendering:pixelated;pointer-events:none}.lkball.hit{animation:lkhit .9s}.lkball.poof{transition:opacity .4s;opacity:0}@keyframes lkhit{0%,100%{rotate:0deg}20%{rotate:-25deg}40%{rotate:25deg}60%{rotate:-18deg}80%{rotate:0deg;filter:brightness(1.8)}}.ctrp{position:absolute;left:0;top:0;width:896px;height:1080px;overflow:hidden;z-index:3;background:#2B1923}.en .ctrp{left:auto;right:0}.tw{position:absolute;z-index:3;border-radius:18px;overflow:hidden;box-shadow:0 0 0 6px #2B1923,0 0 0 10px #F2C94C}.twimg{display:block;image-rendering:pixelated}
@@ -2265,6 +2279,7 @@ body:has(.intronudge) #introfab{display:none}
 .rkev.on{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .rkev figure{margin:0;position:relative;background:#F6F1E7;border-radius:12px;height:96px;display:flex;align-items:center;justify-content:center}
 .rkev figure img:first-child{height:84px}
+.rkev .rkp9{grid-column:2/span 2;gap:10px;background:#FFE14D}.rkev .rkp9 b{font:800 34px 'Rubik',Arial;color:#2B1923}
 .rkev .rkty{position:absolute;bottom:4px;inset-inline-end:4px;width:34px}
 .rkhs.on{display:flex;gap:16px}
 .rki .rkhs{position:static;transform:none;background:none;color:inherit;padding:0;opacity:1;font:inherit}
@@ -3380,7 +3395,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1797519191';
+const BUILDV='1797521792';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -4445,10 +4460,15 @@ function nowOne(){let shown=!!document.querySelector('.rcnow .glh');['rcrk','rcw
 function lateHint(min){const I=schedInfo(S.deck,Date.now()),lt=I?Math.round(I.late):0;return lt>0?`<p style="margin:0 0 8px;font-size:14px;color:var(--red)">${ll(`מאחרים ${lt} דק׳. דילוג יחזיר כ־${min} דק׳.`,`${lt} min behind. Skipping gives back about ${min} min.`)}</p>`:''}
 function sendCmd(o){try{navigator.vibrate?.(25)}catch(x){}ctlPush(o).then(()=>toast(ll('נשלח למסך','Sent to the screen'))).catch(()=>toast(ll('לא הצלחתי לשלוח למסך','Couldn\'t send to the screen')))}
 // ----- type-guessing game during the 18 types -----
-const QBALL=[null,['it-ultra-ball',ll('אולטרה בול','Ultra Ball'),3],['it-great-ball',ll('גרייט בול','Great Ball'),2],['it-poke-ball',ll('פוקה בול','Poké Ball'),1]];
+const QBALL=[null,['it-ultra-ball',ll('אולטרה בול','Ultra Ball'),3],['it-great-ball',ll('גרייט בול','Great Ball'),2],['it-poke-ball',ll('פוקה בול','Poké Ball'),1],
+  // round 209 (Eyal): the Master Ball, worth 5: only whoever catches the red Gyarados gets one
+  ['it-master-ball',ll('מאסטר בול','Master Ball'),5]],qbVal=n=>QBALL[n]?.[2]||1;
 const qIcon=(t,sz)=>`<span class="qic" style="width:${sz}px;height:${sz}px;background:${TYPE_COL[t]}"><svg viewBox="0 0 512 512">${TICON[t]}</svg></span>`;
+// round 209: a bonus round on the phone: nothing to tap; at the reveal, the answer and "the cards are in your album"
+function bnsPhone(n,rev,ans){return `<div class="card center qres bnsph${rev?' ok':''}">${rev?ans:''}<img src="img/tw-card.png" alt=""><h2 style="margin:8px 0 4px">${rev?(n>1?ll('הקלפים באלבום שלך!','The cards are in your album!'):ll('הקלף באלבום שלך!','The card is in your album!')):bnsTx(n)}</h2>${rev?'':`<p class="muted" style="margin:0">${n>1?ll('מסתכלים על המסך. הקלפים ייכנסו לאלבום של כולם.','Look at the screen. The cards will go into everybody\'s album.'):ll('מסתכלים על המסך. הקלף ייכנס לאלבום של כולם.','Look at the screen. The card will go into everybody\'s album.')}</p>`}</div>`}
 function quizView(me){const Q=S.quiz,mine=(S.myQ||{})[Q.type],score=Q.scores?.[me.id]||0;
   const head=`<p class="eyebrow">WHO'S THAT TYPE? · ${esc(me.name)}</p><div class="row" style="justify-content:space-between;align-items:center">${ll(`<h1 style="margin:0">איזה סוג זה?</h1><b class="qsc">${score} נק׳</b>`,`<h1 style="margin:0">Which type is it?</h1><b class="qsc">${score} pts</b>`)}</div>`;
+  if(Q.bonus)return head+bnsPhone(3,Q.revealed,`${qIcon(Q.type,96)}<h2 style="margin:10px 0 4px">${TYPE_HE[Q.type]}</h2>`);
   if(Q.revealed){const ok=mine&&mine.g===Q.type,b=ok?QBALL[mine.n]:null;
     return head+`<div class="card center qres ${ok?'ok':'no'}">${qIcon(Q.type,96)}<h2 style="margin:10px 0 4px">${TYPE_HE[Q.type]}</h2>${ok?`<img src="img/${b[0]}.webp" alt="" style="width:72px;height:72px;image-rendering:pixelated"><p style="font-size:20px;margin:6px 0 0">${ll(`<b>צדקת! ${b[1]}, ${b[2]} נק׳</b>`,`<b>Correct! ${b[1]}, ${b[2]} pts</b>`)}</p>`:`<p class="muted" style="margin:6px 0 0">${ll(`${mine?`ניחשת ${TYPE_HE[mine.g]}. בפעם הבאה!`:'לא ניחשת הפעם.'}`,`${mine?`You guessed ${TYPE_HE[mine.g]}. Next time!`:'No guess this time.'}`)}</p>`}</div><p class="muted center">${ll(`הסוג הבא מגיע בשקף הבא.`,`The next type comes on the next slide.`)}</p>`}
   const b=QBALL[Q.n];
@@ -5847,7 +5867,7 @@ function slideMusic(id){
   if(id==='closing')return music('mus-ending',{vol:.35});
   music(null)}
 // characters come up by themselves: 12 s for the first, 10 for the second, 8 for the third; the host can also move on by hand
-const QD=[10,9,8],qDur=()=>{const d=QD[Math.max(0,Math.min(2,BUILD-1))];return S.qAuto?.all?Math.min(d,Math.max(Q_ALL,crdSecAt(BUILD)+.8)):d};
+const QD=[10,9,8],qDur=()=>{if(bnsQ(cur()?.id))return bnsSec(crdAll().find(x=>x.sid===cur().id&&x.k===BUILD));const d=QD[Math.max(0,Math.min(2,BUILD-1))];return S.qAuto?.all?Math.min(d,Math.max(Q_ALL,crdSecAt(BUILD)+.8)):d};
 // round 76: everyone answered -> 4 s for the running character and each one after it
 const Q_ALL=4;function qAllIn(){const it=cur();if(!S.qAuto||S.qAuto.all||!/^q-/.test(it?.id||''))return;const t=it.id.slice(2),pl=inRoom().filter(p=>!isPresenter(p)),G=S.guesses||{};
   if(!pl.length||!pl.every(p=>G[p.id]?.[t]))return;S.qAuto.all=1;const w=Math.max(Q_ALL,crdLeft());if(S.qAuto.next-Date.now()>w*1000){S.qAuto.next=Date.now()+w*1000;S.qAuto.len=w;quizSync()}}
@@ -5858,23 +5878,38 @@ function qPlaceClock(){const el=$('#qclock'),cv=$('#cv');if(!el||!cv)return;cons
   const cr=cv.getBoundingClientRect(),k=cr.width/1920||1,r=t.getBoundingClientRect();if(t.classList.contains('pkf')){el.style.left=Math.round((r.left-cr.left)/k-170)+'px';el.style.top=Math.round((r.top-cr.top)/k+60)+'px';return}el.style.left=Math.round((r.right-cr.left)/k-100)+'px';el.style.top=Math.round((r.top-cr.top)/k-55)+'px'}
 function qAdvance(){const n=buildOrders().length;if(!S.qAuto)return;
   if(BUILD<3){BUILD++;applyBuilds();if($('#cv .pkf.fl'))sfx('sfx-flip',.8);S.qAuto.next=Date.now()+qDur()*1000;S.qAuto.len=qDur();qPlaceClock();quizSync()}
-  else{BUILD=n;applyBuilds();qAutoStop();sfx('sfx-dex-page-added');quizSync()}}
-function qAutoStart(){qAutoStop();S.qAuto={pos:POS,next:Date.now()+QD[0]*1000,len:QD[0]};
+  else{BUILD=n;applyBuilds();qAutoStop();sfx('sfx-dex-page-added');quizSync();const id=cur()?.id;if(bnsQ(id))bnsNext(id)}}
+function qAutoStart(){qAutoStop();{const d=bnsQ(cur()?.id)?qDur():QD[0];S.qAuto={pos:POS,next:Date.now()+d*1000,len:d}}
   $('#cv').insertAdjacentHTML('beforeend','<div id="qclock" class="qclock"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="qcb"/><circle cx="50" cy="50" r="44" class="qcf" pathLength="100"/></svg><b></b><span></span></div>');
   qPlaceClock();
   S.qT=setInterval(()=>{const it=cur();if(!S.qAuto||POS!==S.qAuto.pos||!/^q-/.test(it?.id||'')){qAutoStop();return}
     qAllIn();const left=(S.qAuto.next-Date.now())/1000,el=$('#qclock');
     if(el){el.querySelector('b').textContent=Math.max(0,Math.ceil(left));el.querySelector('.qcf').style.strokeDashoffset=100-Math.max(0,left)/(S.qAuto.len||12)*100;el.querySelector('span').textContent=BUILD<3?ll('הדמות הבאה','next character'):ll('חשיפה','reveal')}
-    if(left<=0)qAdvance()},200)}
+    if(left<=0&&!(left>-8&&bnsQ(it.id)&&crdLeft()>.2))qAdvance()},200)}
+// round 209 (Eyal): THE LAST ONE IS A BONUS. By the last round of a guessing game only one answer is left, so nobody guesses: the cards turn
+// over and are read, everybody gets them into the album (no points), and on to the lesson. Types: the last of each seminar; stats: the last stat;
+// evolution: the last way before the Everstone (which keeps its guess: it is a surprise). ERI1 keeps all its guesses.
+function bnsQ(id){if(ROOM.legacy||!id||!SEQ.length)return false;let L=null;if(/^q-/.test(id))L=SEQ.filter(x=>/^q-/.test(x.id)&&courseOf(x.id)===courseOf(id));
+  else if(/^pq-st-/.test(id))L=SEQ.filter(x=>/^pq-st-/.test(x.id));else if(/^pq-ev-/.test(id))L=SEQ.filter(x=>/^pq-ev-/.test(x.id)&&x.id!=='pq-ev-none');return !!L&&L.length>1&&L[L.length-1].id===id}
+// how long a bonus card stays: its recording, or enough for somebody to read it aloud
+const bnsSec=e=>e&&crdRec(e)?Math.max(4.2,crdRec(e)+1.2):7;
+const bnsCards=id=>/^pq-ev/.test(id)?1:/^pq-st/.test(id)?2:3;
+const bnsTx=n=>n>1?ll('קלפי בונוס, בלי ניחוש','Bonus cards, no guessing'):ll('קלף בונוס, בלי ניחוש','A bonus card, no guessing');
+const bnsGot=n=>n>1?ll(`קלפי בונוס: ${n===2?'שני הקלפים':'שלושת הקלפים'} נכנסו לאלבום של כולם!`,`Bonus: ${n===2?'both':'all three'} cards went into everybody's album!`):ll('קלף בונוס: הקלף נכנס לאלבום של כולם!','Bonus: the card went into everybody\'s album!');
+const bnsMenu=id=>{const n=bnsCards(id);return `<div class="qbmenu qbbns" id="qbmenu"><img src="img/tw-card.png" alt=""><b>${bnsTx(n)}</b><span>${n>1?ll('הם נכנסים לאלבום של כולם','They go into everybody\'s album'):ll('הוא נכנס לאלבום של כולם','It goes into everybody\'s album')}</span></div>`};
+// after the reveal of a bonus: a moment, then the lesson by itself (a click goes on at once, as always)
+function bnsNext(id){const k=POS;setTimeout(()=>{if(isScreen()&&POS===k&&cur()?.id===id&&jtPair(id,SEQ[POS+1]?.id))go(1)},4200)}
+// everybody hops with a card over the head
+function bnsHop(){document.querySelectorAll('#qbt .qbp').forEach((e,i)=>setTimeout(()=>{e.classList.add('hop');e.insertAdjacentHTML('beforeend','<em class="qbpts bns"><img src="img/tw-card.png" alt=""></em>');setTimeout(()=>{e.classList.remove('hop');e.querySelector('.qbpts')?.remove()},1700)},i*70))}
 function quizTypes(){return SEQ.filter(x=>/^q-/.test(x.id)).map(x=>x.id.slice(2))}
 function quizState(){const it=cur(),T=quizTypes();if(!it)return null;const i=SEQ.findIndex(x=>x.id==='q-'+T[0]);
   const passed=t=>{const j=SEQ.findIndex(x=>x.id==='q-'+t);return j<POS||(j===POS&&BUILD>=buildOrders().length)};
   const rev=T.filter(passed),pl=inRoom().filter(p=>!isPresenter(p)),G=S.guesses||{};
-  const score={},balls={};pl.forEach(p=>{score[p.id]=0;balls[p.id]=[0,0,0,0];rev.forEach(t=>{const g=G[p.id]?.[t];if(g&&g.g===t){score[p.id]+=4-g.n;balls[p.id][g.n]++}})});
+  const score={},balls={};pl.forEach(p=>{score[p.id]=0;balls[p.id]=[0,0,0,0];rev.forEach(t=>{const g=bnsQ('q-'+t)?null:G[p.id]?.[t];if(g&&g.g===t){score[p.id]+=4-g.n;balls[p.id][g.n]++}})});
   const q=it.kind==='slide'&&/^q-/.test(it.id)?it.id.slice(2):null;
   return {type:q,n:q?Math.min(3,BUILD):0,revealed:q?passed(q):false,open:q?T.filter(t=>(ROOM.legacy||courseOf('q-'+t)===courseOf('q-'+q))&&(!rev.includes(t)||t===q)).sort((x,y)=>TYPE_HE[x].localeCompare(TYPE_HE[y],'he')):[],scores:score,balls,players:pl,rev}}
 function quizSync(){if(!S.db)return;const Q=quizState();if(!Q)return;if(isScreen())albTypes(Q);
-  const doc={type:Q.type,n:Q.n,revealed:Q.revealed,open:Q.open,scores:Q.scores,next:S.qAuto&&!Q.revealed?S.qAuto.next:null};const k=JSON.stringify(doc);
+  const doc={type:Q.type,n:Q.n,revealed:Q.revealed,open:Q.open,scores:Q.scores,next:S.qAuto&&!Q.revealed?S.qAuto.next:null,...(bnsQ('q-'+Q.type)?{bonus:true}:{})};const k=JSON.stringify(doc);
   if(k!==S.quizKey){S.quizKey=k;S.db.doc('stage/quiz').set(doc).catch(()=>{})}
   if(Q.type){if(!$('#qboard'))$('#cv').insertAdjacentHTML('beforeend','<div id="qboard" class="qrow2"></div>');quizBoardUpdate()}
   if(isScreen())qbSync()}
@@ -5889,11 +5924,11 @@ function qRowHTML(ctx,players,f){S.qSeen=S.qSeen||{};const seenC=S.qSeen[ctx]||(
 // the count: lowest first, each ball pops and adds its value (Ultra 3, Great 2, Poké 1) to the number over the head; the winners get a crown last.
 // instant=true fills the numbers at once (coming back to a slide that was already counted)
 const qCols=(n,mx)=>n<=mx?n:Math.ceil(n/Math.ceil(n/mx));
-async function qTally(el,alive,instant,noNum){if(!el)return;const slots=[...el.querySelectorAll('.qslot')],val=s=>[...s.querySelectorAll('.qball')].reduce((a,b)=>a+(4-(+b.dataset.n||3)),0);
+async function qTally(el,alive,instant,noNum){if(!el)return;const slots=[...el.querySelectorAll('.qslot')],val=s=>[...s.querySelectorAll('.qball')].reduce((a,b)=>a+qbVal(+b.dataset.n||3),0);
   slots.sort((a,b)=>val(a)-val(b));const wait=ms=>new Promise(r=>setTimeout(r,ms));let top=0;
   for(const s of slots){const c=s.querySelector('.qcnt'),bs=[...s.querySelectorAll('.qball')].reverse();let sum=0;c.textContent='0';if(!noNum)c.classList.add('on');
     if(!instant)await wait(250);
-    for(const b of bs){if(!instant){if(!alive())return;await wait(150)}sum+=4-(+b.dataset.n||3);b.classList.add('cnt');c.textContent=sum;if(!instant)sfx('sfx-tink')}
+    for(const b of bs){if(!instant){if(!alive())return;await wait(150)}sum+=qbVal(+b.dataset.n||3);b.classList.add('cnt');c.textContent=sum;if(!instant)sfx('sfx-tink')}
     c.classList.add('fin');top=Math.max(top,sum);if(!instant)await wait(420)}
   if(top>0)slots.filter(s=>val(s)===top).forEach(s=>s.classList.add('win'));if(!instant&&top>0)sfx('sfx-caught-mon')}
 function quizBoardUpdate(){const el=$('#qboard');if(!el)return;const Q=quizState();if(!Q?.type)return;const G=S.guesses||{};$('#cv section')?.classList.add('qup');
@@ -6279,7 +6314,7 @@ function lkBalls(L,dt){if(!L.balls?.length)return;L.balls=L.balls.filter(b=>{if(
     while(b.n<i){b.n++;const cx=b.tx+b.dx*b.n,cy=b.ty+b.dy*b.n;if(lkAt(cx,cy)==='#'){b.k=b.n-.4;b.end='poof';break}
     }
     const k=Math.min(b.k,b.end?b.n:2),x=b.x+b.dx*k*LK.t,y=b.y+b.dy*k*LK.t-Math.sin(Math.PI*(k%1))*18;
-    if(!b.end&&(L.phase==='chase'||L.phase==='rchase')&&Date.now()>=L.safeTo){const bx=b.x+b.dx*k*LK.t,by=b.y+b.dy*k*LK.t,H=(L.gys||[]).find(g=>!g.done&&Math.hypot(bx-g.x,by-g.y)<LK.t*1.05);if(H){b.end='hit';b.gy=H}}b.el.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px) translate(-50%,-50%)`;
+    if(!b.end&&(L.phase==='chase'||L.phase==='rchase')&&Date.now()>=L.safeTo&&!L.out?.[b.who]){const bx=b.x+b.dx*k*LK.t,by=b.y+b.dy*k*LK.t,H=(L.gys||[]).find(g=>!g.done&&Math.hypot(bx-g.x,by-g.y)<LK.t*1.05);if(H){b.end='hit';b.gy=H}}b.el.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px) translate(-50%,-50%)`;
     if(b.end==='hit'){b.done=true;b.el.classList.add('hit');setTimeout(()=>b.el.remove(),900);lkCatch(b.gy,b.who);return false}
     if(b.end==='poof'||b.k>=2){b.done=true;b.el.classList.add('poof');setTimeout(()=>b.el.remove(),400);return false}return true})}
 function lkPath(a,b){const C=LK.C,R=LK.R,prev={},k=(x,y)=>x+','+y,q=[a];prev[k(...a)]=null;for(let i=0;i<q.length;i++){const[x,y]=q[i];if(x===b[0]&&y===b[1])break;for(const[dx,dy]of[[0,-1],[1,0],[-1,0],[0,1]]){const nx=x+dx,ny=y+dy;if(!lkIn(nx,ny)||lkAt(nx,ny)==='#'||k(nx,ny)in prev)continue;prev[k(nx,ny)]=[x,y];q.push([nx,ny])}}
@@ -6339,7 +6374,7 @@ function lkSz(i){const k=1.6*LK.k;i.style.width=Math.round(i.naturalWidth*k)+'px
 function lakeBox(t,he){const b=$('#lkbox');if(!b)return;b.style.display=t?'':'none';b.className='lkbox'+(he?' he':'');b.innerHTML=t||''}
 function lkPhase(ph,box,he,ms,next){const L=S.lake;L.phase=ph;clearTimeout(L.to);lakeBox(box,he);if(ms)L.to=setTimeout(next,ms);gamePub()}
 function lkCount(){const L=S.lake,c=$('#lkc');if(c)c.textContent=L.seen?'GYARADOS SEEN: '+L.seen:''}
-function lkSpawn(red,n){const L=S.lake,W=lkCells('w'),on=document.querySelector('#lkcam .lkon');n=n||1;(L.gys||[]).forEach(g=>g.el?.remove());L.gys=[];
+function lkSpawn(red,n,add){const L=S.lake,W=lkCells('w'),on=document.querySelector('#lkcam .lkon');n=n||1;if(!add){(L.gys||[]).forEach(g=>g.el?.remove());L.gys=[]}
   for(let j=0;j<n;j++){let best=W[0],bd=-1;for(let i=0;i<W.length;i++){const q=W[i],m=Math.min(1e9,...lkPpl().filter(p=>L.pos[p.id]).map(p=>Math.hypot(q[0]-L.pos[p.id].x,q[1]-L.pos[p.id].y)),...L.gys.map(g=>Math.hypot(q[0]-g.x,q[1]-g.y)*.6));if(m>bd){bd=m;best=q}}
     const el=document.createElement('div');el.className='lkgy';el.style.cssText=`width:${LK.gd}px;height:${LK.gd}px;background-size:${LK.gd*4}px ${LK.gd*4}px;background-image:url(img/gy-${red?'red-':''}sheet.png)`;on?.appendChild(el);
     L.gys.push({x:best[0],y:best[1],dx:0,dy:1,red,t:performance.now(),el})}
@@ -6347,30 +6382,33 @@ function lkSpawn(red,n){const L=S.lake,W=lkCells('w'),on=document.querySelector(
 const lkEase=()=>Math.min(2,S.lake?.ease||0);
 function lakeAppear(){const L=S.lake;L.round=(L.round||0)+1;L.out={};L.rk=0;const n=ROOM.legacy?1:L.round;lkSpawn(false,n);lkPhase('appear',n>1?`${n} wild GYARADOS appeared!`:'Wild GYARADOS appeared!',0,1700,()=>{L.until=Date.now()+(lkSec()+lkEase()*(S.fastOn?2:5))*1000;lkPhase('chase','',0)})}
 function lkEnd(){lkRoundEnd()}
-function lkCatch(G,who){const L=S.lake;if(!G||G.done)return;G.done=true;G.el?.remove();L.got[who]=(L.got[who]||0)+1;lkSaveGot(who);sfx('sfx-caught-mon');L.rk=(L.rk||0)+1;L.lastBy=who;
-  if(!ROOM.legacy){(L.out=L.out||{})[who]=1;const pts=G.red?3:([3,2,1][L.rk-1]||1);L.pts=L.pts||{};L.pts[who]=(L.pts[who]||0)+pts;leagueSet('lake',{...L.pts});lkPlus(who,pts)}
+function lkCatch(G,who){const L=S.lake;if(!G||G.done)return;G.done=true;G.el?.remove();L.got[who]=(L.got[who]||0)+1;lkSaveGot(who);sfx('sfx-caught-mon');if(!G.red||ROOM.legacy)L.rk=(L.rk||0)+1;L.lastBy=who;
+  if(!ROOM.legacy){(L.out=L.out||{})[who]=1;const pts=G.red?5:([3,2,1][L.rk-1]||1);/* round 209: the red one = a Master Ball, the blue ones 3/2/1 by their own order */L.pts=L.pts||{};L.pts[who]=(L.pts[who]||0)+pts;leagueSet('lake',{...L.pts});lkPlus(who,pts);if(G.red){const b=$('#lkbox');if(b)lakeBox(`<span class="lkhe">${esc(person(who)?.name||'')}</span> caught the red GYARADOS!`)}}
   if(G.red){L.redBy=who;leagueSet('red',{[who]:1})}
-  if(!(L.gys||[]).some(g=>!g.done))lkRoundEnd();else gamePub()}
+  /* new rooms: one catch each, so a round also ends once everybody has caught one */
+  if(!(L.gys||[]).some(g=>!g.done)||(!ROOM.legacy&&lkPpl().filter(p=>lkAv(p)).every(p=>L.out[p.id])))lkRoundEnd();else gamePub()}
 // "+3" and the ball over whoever caught one
-function lkPlus(who,pts){const e=$('#lkp-'+who);if(!e)return;e.querySelector('.lkplus')?.remove();e.insertAdjacentHTML('beforeend',`<i class="lkplus"><img src="img/${QBALL[pts>=3?1:pts===2?2:3][0]}.webp" alt="">+${pts}</i>`);setTimeout(()=>e.querySelector('.lkplus')?.remove(),2600)}
-function lkRoundEnd(){const L=S.lake,G=L.gys||[],red=!!G[0]?.red,left=G.filter(g=>!g.done),got=G.length-left.length;left.forEach(g=>{g.done=true;g.el?.remove()});L.gy=null;$('#lkg')&&($('#lkg').style.display='none');
-  if(!red)L.ease=got?0:(L.ease||0)+1;if(left.length)sfx('sfx-too-bad',.6);L.out={};L.rk=0;gamePub();
+function lkPlus(who,pts){const e=$('#lkp-'+who);if(!e)return;e.querySelector('.lkplus')?.remove();e.insertAdjacentHTML('beforeend',`<i class="lkplus${pts>=5?' mst':''}"><img src="img/${QBALL[pts>=5?4:pts>=3?1:pts===2?2:3][0]}.webp" alt=""><bdi dir="ltr">+${pts}</bdi></i>`);setTimeout(()=>e.querySelector('.lkplus')?.remove(),pts>=5?4000:2600)}
+function lkRoundEnd(){const L=S.lake,G=L.gys||[],red=G.some(g=>g.red),left=G.filter(g=>!g.done),got=G.length-left.length;left.forEach(g=>{g.done=true;g.el?.remove()});L.gy=null;$('#lkg')&&($('#lkg').style.display='none');
+  if(!red)L.ease=got?0:(L.ease||0)+1;if(red?!L.redBy:left.length)sfx('sfx-too-bad',.6);L.out={};L.rk=0;gamePub();
   const nm=id=>`<span class="lkhe">${esc(person(id)?.name||'')}</span>`;
   if(red){lkPhase('rafter',L.redBy?`${nm(L.redBy)} caught the red GYARADOS!`:'The red GYARADOS fled!',0,3000,lakeFinish);return}
   lkPhase('after',G.length>1?`${got} / ${G.length} GYARADOS caught!`:got?`${nm(L.lastBy)} caught it!`:'GYARADOS fled!',0,S.fastOn?1500:4000,lakeNext)}
 function lakeNext(){const L=S.lake;if((ROOM.legacy?L.seen:(L.round||0))<3)lakeAppear();else lakeAsk()}
-function lakeAsk(){const L=S.lake;L.qEnd=Date.now()+PQ_T*1000;L.allQ=false;lkPhase('q','',1);lakeIn()}
+function lakeAsk(){const L=S.lake;L.seenQ=L.seen;L.qEnd=Date.now()+PQ_T*1000;L.allQ=false;lkPhase('q','',1);lakeIn()}
 const lkVotes=()=>{const L=S.lake,c={y:0,n:0};lkPpl().forEach(p=>{const v=S.gIn?.[p.id]?.['lkv'+L.sid];if(v===1)c.y++;else if(v===2)c.n++});return c};
 function lakeIn(){const L=S.lake;if(!L||L.phase!=='q')return;const c=lkVotes(),pl=lkPpl();lakeBox(`<div class="lkoakb"><img src="img/tr-oak.webp" alt=""><div><b>${ll('פרופסור אוק','Professor Oak')}</b><span class="lkoq">${ll('כל הגיאראדוסים כחולים?','Are all Gyarados blue?')}</span><span class="lkvo">${ll('כן','Yes')} · ${c.y} &nbsp;&nbsp; ${ll('לא','No')} · ${c.n} &nbsp;&nbsp; <em id="lkq"></em></span></div></div>`,1);
   if(pl.length&&c.y+c.n>=pl.length&&!L.allQ){L.allQ=true;const sid=L.sid;setTimeout(()=>{if(S.lake?.sid===sid&&S.lake.phase==='q'&&cur()?.kind==='lake')lakeRed()},1000)}}
-function lakeRed(){const L=S.lake;L.votes=lkVotes();music(null);$('#lkw')?.classList.add('dark');lkPhase('rwait','…',0,S.fastOn?900:2600,()=>{sfx('sfx-shooting-star');lkSpawn(true,1);music('mus-fr-legend',{vol:.26});$('#lkw')?.classList.remove('dark');lkPhase('rappear','A wild RED GYARADOS appeared!',0,2300,()=>{L.until=Date.now()+lkSec()*(ROOM.legacy?1:1.5)*1000;L.out={};L.rk=0;lkPhase('rchase','',0)})})}
+function lakeRed(){const L=S.lake;L.votes=lkVotes();music(null);$('#lkw')?.classList.add('dark');lkPhase('rwait','…',0,S.fastOn?900:2600,()=>{sfx('sfx-shooting-star');lkSpawn(true,1);music('mus-fr-legend',{vol:.26});$('#lkw')?.classList.remove('dark');const chase=()=>{L.until=Date.now()+lkSec()*(ROOM.legacy?1:1.5)*1000;L.out={};L.rk=0;lkPhase('rchase','',0)};
+    // round 209 (Eyal): the red one comes up alone; two seconds later three blue ones join it, so there is something for everybody to catch
+    lkPhase('rappear','A wild RED GYARADOS appeared!',0,2300,ROOM.legacy?chase:()=>{lkSpawn(false,3,1);lkPhase('rmore','3 wild GYARADOS joined in!',0,1800,chase)})})}
 // every Gyarados caught is kept in the league doc (not as points): if nobody caught the red one, the most catches win the Lake of Rage badge
 // gy = catches per person, gyT = when each reached their count (a tie goes to whoever got there first). Written straight, so no league pop-up
 function lkNear(L,P){if(!P)return null;let b=null,bd=1e12;(L.gys||[]).forEach(g=>{if(g.done)return;const d=Math.hypot(g.x-P.x,g.y-P.y);if(d<bd){bd=d;b=g}});return b}
 function lkSaveGot(who){if(!S.db)return;const L=S.lake,gy={...(S.league?.gy||{})},gyT={...(S.league?.gyT||{})};gy[who]=Math.max(gy[who]||0,L.got[who]);gyT[who]=Date.now();S.league={...(S.league||{}),gy,gyT};S.db.doc('stage/league').set({gy,gyT},{merge:true}).catch(()=>{})}
 function lakeFinish(){lkPhase('done','',0);music(null);lakeDone()}
-function lakeDone(){const L=S.lake,v=L.votes||{y:0,n:0},el=$('#lkdone');lakeBox('');S.lakeRes={seen:Math.max(0,L.seen-1),y:v.y,n:v.n};if(el){el.style.display='flex';el.innerHTML=`<img src="anim/shiny-130.gif" alt=""><h3>${ll('גיאראדוס אדום אחד הספיק.','One red Gyarados was enough.')}</h3><p>${ll(`ראיתם ${S.lakeRes.seen} כחולים. ${v.y} מכם אמרו שכולם כחולים, ${v.n} אמרו שלא.`,`You saw ${S.lakeRes.seen} blue ones. ${v.y} of you said all of them are blue, ${v.n} said not.`)}</p>`}}
-function lakeGo(d){const L=S.lake;if(!L||d<0)return false;switch(L.phase){case'land':lakeOak();return true;case'oak':lakeLead();return true;case'go':lakeAtLake();return true;case'free':lakeBox('');lakeAuto();lakeAppear();return true;case'appear':case'chase':lkEnd(null);return true;case'after':clearTimeout(L.to);lakeNext();return true;case'q':lakeRed();return true;case'rwait':case'rappear':return true;case'rchase':lkEnd(null);return true;case'rafter':clearTimeout(L.to);lakeFinish();return true;default:return false}}
+function lakeDone(){const L=S.lake,v=L.votes||{y:0,n:0},el=$('#lkdone');lakeBox('');S.lakeRes={seen:L.seenQ??Math.max(0,L.seen-1),y:v.y,n:v.n};if(el){el.style.display='flex';el.innerHTML=`<img src="anim/shiny-130.gif" alt=""><h3>${ll('גיאראדוס אדום אחד הספיק.','One red Gyarados was enough.')}</h3><p>${ll(`ראיתם ${S.lakeRes.seen} כחולים. ${v.y} מכם אמרו שכולם כחולים, ${v.n} אמרו שלא.`,`You saw ${S.lakeRes.seen} blue ones. ${v.y} of you said all of them are blue, ${v.n} said not.`)}</p>`}}
+function lakeGo(d){const L=S.lake;if(!L||d<0)return false;switch(L.phase){case'land':lakeOak();return true;case'oak':lakeLead();return true;case'go':lakeAtLake();return true;case'free':lakeBox('');lakeAuto();lakeAppear();return true;case'appear':case'chase':lkEnd(null);return true;case'after':clearTimeout(L.to);lakeNext();return true;case'q':lakeRed();return true;case'rwait':case'rappear':case'rmore':return true;case'rchase':lkEnd(null);return true;case'rafter':clearTimeout(L.to);lakeFinish();return true;default:return false}}
 function lakeRun(){const L=S.lake;let last=performance.now();const step=t=>{if(S.lake!==L||cur()?.kind!=='lake')return;const dt=Math.min(.05,(t-last)/1000);last=t;const still=L.phase==='q'||L.phase==='rwait'||L.phase==='done',D4=[[1,0],[-1,0],[0,1],[0,-1]];
   const walk=(X,sp)=>{if(!X.to)return;X.k+=sp*dt;const c=lkC(...X.to);if(X.k>=1){X.x=c[0];X.y=c[1];X.to=null}else{X.x=X.from[0]+(c[0]-X.from[0])*X.k;X.y=X.from[1]+(c[1]-X.from[1])*X.k}};
   lkPpl().forEach(p=>{if(!L.pos[p.id])lkPlace(L,p.id);const P=L.pos[p.id],src=lkAv(p),e0=$('#lkp-'+p.id);if(e0)e0.style.display=src?'':'none';if(!P||!src)return;const m=S.mv?.[p.id],d=m&&m.s===L.sid&&L.phase!=='go'?m.d:null;
@@ -8031,7 +8069,7 @@ const NARR={'ep-2':{xmon:['fq-mon',2.54,'next'],xcha:['fq-cha',3.14,'next'],xpho
   's-lpar':{jy:['lp-jenny',3.88,'next'],j:['lp-joy',3.8,'next'],m:['lp-misty',4.62,'next'],b:['lp-brock',4.18,'next'],g:['lp-gary',3.51,'next'],a:['lp-ash',3.42]},
   // Dec 11: Team Rocket in their own voices (Eyal's recording through the dub's voice models: Jessie +12, James +3, Meowth +8, the chorus = all three);
   // 'chain' = goes on by itself only when the next beat that will really play is another recorded Rocket line, else waits for the click (Oak, the duels)
-  'rk-4':{a5:['rk-a5',1.5,'chain'],a6:['rk-a6',1.76,'chain'],a7:['rk-a7',1.4,'chain'],a8:['rk-a8',6.61,'chain'],g0:['rk-g0',5.28,'chain'],g1:['rk-g1',4.57,'chain'],g2:['rk-g2',2.73,'chain'],g3:['rk-g3',3.07,'chain'],gr1:['rk-gr1',3.56,'chain'],gr2:['rk-gr2',3.3,'chain'],gr3:['rk-gr3',2.99,'chain'],g4:['rk-g4',4.05,'chain'],g5:['rk-g5',5.02,'chain'],g7:['rk-g7',2.56,'chain'],b5:['rk-b5',2.65,'chain'],b6:['rk-b6',3.42,'chain'],c0:['rk-c0',5.86,'chain'],c2:['rk-c2',3.51,'chain'],c5:['rk-c5',6.44,'chain'],cr1:['rk-cr1',2.38,'chain'],cr2:['rk-cr2',2.95,'chain'],c8:['rk-c8',1.52,'chain'],c9:['rk-c9',2.45,'chain'],d5:['rk-d5',1.6,'chain'],m0:['rk-m0',6.14,'chain'],m0b:['rk-m0b',7.99,'chain'],m1:['rk-m1',2.92,'chain'],m2:['rk-m2',4.09,'chain'],m4:['rk-m4',7.3,'chain'],m6:['rk-m6',4.24,'chain'],m17:['rk-m17',3.1,'chain'],m23:['rk-m23',3.33,'chain']},
+  'rk-4':{a5:['rk-a5',1.5,'chain'],a6:['rk-a6',1.76,'chain'],a7:['rk-a7',1.4,'chain'],a8:['rk-a8',6.61,'chain'],g0:['rk-g0',5.28,'chain'],g1:['rk-g1',4.57,'chain'],g2:['rk-g2',2.73,'chain'],g3:['rk-g3',3.07,'chain'],gr1:['rk-gr1',3.56,'chain'],gr2:['rk-gr2',3.3,'chain'],gr3:['rk-gr3',2.99,'chain'],g4:['rk-g4',4.05,'chain'],/* g5 (Meowth) waits for a new recording: the old rk-g5.mp3 says Jolteon (round 209) */g7:['rk-g7',2.56,'chain'],b5:['rk-b5',2.65,'chain'],b6:['rk-b6',3.42,'chain'],c0:['rk-c0',5.86,'chain'],c2:['rk-c2',3.51,'chain'],c5:['rk-c5',6.44,'chain'],cr1:['rk-cr1',2.38,'chain'],cr2:['rk-cr2',2.95,'chain'],c8:['rk-c8',1.52,'chain'],c9:['rk-c9',2.45,'chain'],d5:['rk-d5',1.6,'chain'],m0:['rk-m0',6.14,'chain'],m0b:['rk-m0b',7.99,'chain'],m1:['rk-m1',2.92,'chain'],m2:['rk-m2',4.09,'chain'],m4:['rk-m4',7.3,'chain'],m6:['rk-m6',4.24,'chain'],m17:['rk-m17',3.1,'chain'],m23:['rk-m23',3.33,'chain']},
   },NR_EN={};
 const NRS={a:null,k:'',t:0,to:0};
 const nrMuted=()=>{try{return localStorage.getItem('psp-nr-off')==='1'}catch(e){return false}};
@@ -8553,8 +8591,8 @@ MN_GRID.gym={ox:0,oy:0,ts:16,g:['##.#######.##','##.#######.##','##.#######.##',
   '##.........##','##..#####..##','####.....####','#####...#####','#####...#####','#...#...#...#','#...#...#...#','#...........#','#...........#','#############']};
 MN_GRID.safari={ox:0,oy:0,ts:16,g:[]};MN_GRID.corner={ox:0,oy:0,ts:16,g:[]};
 MN_SPR.jessie=['img/ow-jessie.png',24,32,3,4,2,[1,0,2,0]];MN_SPR.james=['img/ow-james.png',24,32,3,4,2,[1,0,2,0]];MN_SPR.meowth=['img/ow-meowth.png',32,32,4,4,2,[1,2,3,0]];
-MN_SPR.mewtwo=['img/rk-mewtwo.png',34,34,2,4,2,[0,1]];MN_SPR.zmew=['img/rk-mew.png',34,34,2,4,2,[0,1]];MN_SPR.rkpika=['img/ow-pika.png',32,32,4,4,2,[1,2,3,0]];  // round 191 (app/mewtwo_build.py)
-Object.assign(MN_SC,{mewtwo:1.35,zmew:1.15,rkpika:1.25,jessie:1.3,james:1.3,meowth:.57,ev:2,durk:1.3,marx:1.3});
+MN_SPR.mewtwo=['img/rk-mewtwo.png',34,34,2,4,2,[0,1]];MN_SPR.zmew=['img/rk-mew.png',34,34,2,4,2,[0,1]];MN_SPR.rkpika=['img/ow-pika.png',32,32,4,4,2,[1,2,3,0]];MN_SPR.evp=MN_SPR.rkpika;/* round 209: Pikachu among the Eeveelutions in the Safari */  // round 191 (app/mewtwo_build.py)
+Object.assign(MN_SC,{mewtwo:1.35,zmew:1.15,rkpika:1.25,evp:2,jessie:1.3,james:1.3,meowth:.57,ev:2,durk:1.3,marx:1.3});
 MN_SPR.umb=['img/ow-umbreon.png',24,24,2,4,2,[0,1,0,1]];MN_SC.umb=1.35;  // round 155: Umbreon, Team Rocket's fourth member if they win duel 1  // round 145: Meowth is half a grown-up everywhere (his 32 px = half of Jessie's 28 px x 1.3; the parade .5, the walk chrK t .5, his talking picture half height)
 const RK_EV=['vaporeon','flareon','jolteon','glaceon','espeon','leafeon','umbreon','sylveon'],RK_EVN={vaporeon:134,flareon:136,jolteon:135,glaceon:471,espeon:196,leafeon:470,umbreon:197,sylveon:700};
 const RK_EVT={vaporeon:'water',flareon:'fire',jolteon:'electric',glaceon:'ice',espeon:'psychic',leafeon:'grass',umbreon:'dark',sylveon:'fairy'};
@@ -8605,10 +8643,12 @@ SC['rk-4']={rk:1,part:2,label:['למה דווקא פוקימון?','Why Pokémon
     ['gr3','תפסנו אותו! אומבריאון מצטרף לצוות רוקט!','Got him! Umbreon joins Team Rocket!','jam','full','R'],
     ['gr4','אוּמְבְּרֶה!','Umbre!','umb','full','R'],
     ['g4','אחד מהם הלך הצידה! זאת ההזדמנות שלנו, ג׳סי, שחררי את הרשת!','One of them wandered off! That\'s our chance, Jessie, drop the net!','jam','','W'],
-    ['g5','רגע... זה לא סתם איווי, זה ג׳ולטאון! חשמלי! והרשת שלנו מחוברת לבלון...','Wait... that\'s not just any Eevee, that\'s Jolteon! Electric! And our net is tied to the balloon...','meo','full','W'],
+    ['g5','רגע... זה בכלל לא איווי, זה פיקאצ׳ו! חשמלי! והרשת שלנו מחוברת לבלון...','Wait... that\'s not an Eevee at all, that\'s Pikachu! Electric! And our net is tied to the balloon...','meo','full','W'],
     ['g7','צוות רוקט שוב מתעופף!','Team Rocket\'s blasting off again!','rkt','full','W'],
     ['v0','כדי להבין את המציאות, שתי קופסאות לא מספיקות. בפוקימון יש מעל אלף פוקימונים שונים לבחור מהם.','To understand reality, two boxes aren\'t enough. Pokémon has over a thousand different Pokémon to choose from.','oak'],
-    ['v1','ואם המשקפיים לא מבחינים אפילו בין איווי לג׳ולטאון, איך הם יבחינו בך? משקפי אבות הסוציולוגיה נכשלו במבחן הפירוט.','And if the glasses can\'t even tell an Eevee from a Jolteon, how will they tell who you are? The fathers of sociology\'s glasses failed the detail test.','oak'],
+    ['v1','ואם המשקפיים לא מבחינים אפילו בין איווי לפיקאצ׳ו, איך הם יבחינו בך? משקפי אבות הסוציולוגיה נכשלו במבחן הפירוט.','And if the glasses can\'t even tell an Eevee from a Pikachu, how will they tell who you are? The fathers of sociology\'s glasses failed the detail test.','oak','','W'],
+    // round 209: Team Rocket won duel 1, so nobody netted Pikachu: Oak's line is about Umbreon
+    ['v1r','את אומבריאון הם זיהו רק בלי המשקפיים. אז איך המשקפיים יבחינו בך? משקפי אבות הסוציולוגיה נכשלו במבחן הפירוט.','They only spotted Umbreon without the glasses. So how will the glasses tell who you are? The fathers of sociology\'s glasses failed the detail test.','oak','','R'],
     ['v2',`${n}, נשארו שני כדורים. ${g('בחר','בחרי')} את המשקפיים שלדעתך יתארו אותך הכי טוב.`,`${n}, two balls left. Pick the glasses you think will describe you best.`,'oak','pick'],
     ['b0','אה! בחרת להסתכל על עצמך דרך מצנפת המיון של הוגוורטס!','Ah! You chose to look at yourself through Hogwarts\' Sorting Hat!','oak'],
     ['b1','ארבעה בתים: אומץ, שאפתנות, חוכמה ונאמנות. המצנפת קוראת את הלב, ומחליטה.','Four houses: courage, ambition, wisdom and loyalty. The Hat reads your heart, and decides.','oak'],
@@ -8671,10 +8711,11 @@ const RK_BX=[72,104,136],RK_TY=11*16+8;
 const RK_G={oak:[6,10],balls:[4,6,8],door:[6,18],row:11,me:[6,15],jes:[2,10],jam:[10,10],meo:[10,11],umb:[2,11],thTop:[[2,0],[10,0]],durk:[3,10],marx:[9,10],spots:[[5,16],[7,16],[3,17],[9,17],[2,16],[10,16],[6,17],[4,17],[8,17],[1,17],[11,17],[3,16],[9,16],[2,17],[10,17]]};
 const RK_GCAM=[0,132,208,318];
 // the Safari Zone (map px): Team Rocket on the left of the sand, the Eeveelutions in two rows on the grass beside it
-// one (Durkheim): a huddle; two (Marx): black against white; Jolteon (ev2) wanders off to the right
+// one (Durkheim): a huddle; two (Marx): black against white. Round 209 (Eyal): Pikachu (evp) stands among the eight from the start and nobody
+// says a word about it (through the glasses he is one more blob, only his tail gives him away); he is the one who wanders off to the right
 const RK_SF={jes:[226,432],jam:[246,458],meo:[212,462],cam:[300,305,560,499],bal:[372,424],
   one:[[418,442],[448,438],[478,442],[508,438],[432,466],[462,462],[492,466],[522,462]],
-  two:[[388,440],[418,436],[402,464],[486,438],[432,462],[516,436],[500,462],[532,462]],white:[3,5,6,7],aside:[528,488]};
+  two:[[388,440],[418,436],[402,464],[486,438],[432,462],[516,436],[500,462],[532,462]],white:[3,5,6,7],aside:[528,488],pk1:[402,456],pk2:[446,448]};
 // the Game Corner: Team Rocket under the prize counter; the battle on a screen over the floor
 const RK_GC={jes:[34,178],jam:[62,178],meo:[48,202],cam:[0,0,288,240]};
 // Mt. Moon: Team Rocket hide behind the tree; Dragonite and Clefairy as in s-moon; Elsa, Katniss and Beyoncé come out of the cave (fem0)
@@ -8696,7 +8737,7 @@ function rkWorldHTML(w){const[img,mw,mh]=MN_MAP[w],Z=MN_Z,pl=mnPpl();S.mnN={};pl
   if(w==='gym'){const T=mnFeet('gym',[6,11]);extra=`<div class="rktable" style="left:${58*Z}px;top:${(11*16-6)*Z}px;width:${92*Z}px;height:${22*Z}px"></div>`+
       RK_BX.map((x,i)=>`<div class="rkball" data-i="${i}" style="left:${x*Z}px;top:${RK_TY*Z}px"><img src="img/it-poke-ball.webp" alt=""><i class="rkglw"></i></div>`).join('')+
       `<div class="rkfloat" id="rkfloat" style="left:${T[0]*Z}px;top:${(T[1]-30)*Z}px"></div>`+rkActorHTML('oak')+pl.map(({p})=>rkActorHTML('p:'+p.id,p.name)).join('')}
-  else if(w==='safari'){const B=RK_SF.bal,A=RK_SF.aside;extra=RK_EV.map((e,i)=>rkActorHTML('ev'+i)).join('')+
+  else if(w==='safari'){const B=RK_SF.bal,A=RK_SF.aside;extra=RK_EV.map((e,i)=>rkActorHTML('ev'+i)).join('')+rkActorHTML('evp')+
       `<svg class="rkrope" id="rkrope" viewBox="0 0 ${mw} ${mh}" style="width:${mw*Z}px;height:${mh*Z}px"><line x1="${B[0]}" y1="${B[1]}" x2="${A[0]}" y2="${A[1]-22}" pathLength="100"/></svg>`+
       `<svg class="rknet" id="rknet" viewBox="0 0 100 60" preserveAspectRatio="none" style="left:${(A[0]-18)*Z}px;top:${(A[1]-30)*Z}px;width:${36*Z}px;height:${30*Z}px">${[...Array(11)].map((_,i)=>`<line x1="${i*10}" y1="0" x2="${i*10}" y2="60"/>`).join('')}${[...Array(7)].map((_,i)=>`<line x1="0" y1="${i*10}" x2="100" y2="${i*10}"/>`).join('')}</svg>`+
       `<div class="rkbal" id="rkbal" style="left:${B[0]*Z}px;top:${B[1]*Z}px"><img src="img/rk-balloon.png" alt=""></div>`}
@@ -8716,7 +8757,7 @@ function rkBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),bar=scSec(cf.bar)?.que
   const hp=[['gryffindor','אומץ','courage'],['slytherin','שאפתנות','ambition'],['ravenclaw','חוכמה','wisdom'],['hufflepuff','נאמנות','loyalty']].map(([h,he,en])=>`<figure><img src="img/hp-${h}.png" alt=""><small>${ll(he,en)}</small></figure>`).join('');
   const zd=URG_ZD.map(([k])=>`<img src="img/zd-${k}.png" alt="">`).join('');
   const box=(n,l)=>`<div class="rkbx n${n}">${l.map(t=>`<i>${t}</i>`).join('')}</div>`;
-  const evs=RK_EV.map(e=>`<figure><img src="img/s${RK_EVN[e]}.webp" alt=""><img class="rkty" src="img/ic-${RK_EVT[e]}.webp" alt=""></figure>`).join('');
+  const evs=RK_EV.map(e=>`<figure><img src="img/s${RK_EVN[e]}.webp" alt=""><img class="rkty" src="img/ic-${RK_EVT[e]}.webp" alt=""></figure>`).join('')+`<figure class="rkp9"><img src="img/s25.webp" alt=""><b>?!</b><img class="rkty" src="img/ic-electric.webp" alt=""></figure>`;
   const qs=[['האם היא מפורטת מספיק?','Is it detailed enough?'],['האם היא מחושבת מספיק?','Is it calculated enough?'],['האם היא משתנה כשהעולם משתנה?','Does it change when the world changes?']].map((q,i)=>`<p style="--i:${i}"><b>${i+1}</b>${ll(...q)}</p>`).join('');
   const dial=`<div class="rkin rkdial" data-s="res" id="rkdial"><p>${ll('מצב המשקפיים','GLASSES MODE')}</p><div>${[['durkheim',ll('דורקהיים','Durkheim'),ll('חברה אחת','one society')],['marx',ll('מרקס','Marx'),ll('שני מעמדות','two classes')]].map(([t,n,s],i)=>`<figure data-i="${i}"><img src="img/th-${t}.webp" alt=""><b>${n}</b><small>${s}</small></figure>`).join('')}</div><i class="rkarrow">▼</i></div>`;
   const pan=`<p class="sceb" dir="ltr" id="rkeb"></p><h2 id="rkh2"></h2>${board}<div class="rki" id="rki"><div class="rkin rkqs" data-s="qs">${qs}</div><div class="rkin rkbl" data-s="bl">${[0,1,2].map(()=>'<figure><img src="img/it-poke-ball.webp" alt=""><b>?</b></figure>').join('')}</div>
@@ -8781,7 +8822,7 @@ function rkPanel(b,stepIn){const key=rkKey(b),sec=key[0],K=RK_K,r=rkRound(b);
     c:['קרב הערב','Tonight\'s battle'],w:['מבחן 2: מחושב','Test 2: calculated'],d:['אסטרולוגיה','Astrology'],m:['הר הירח','Mt. Moon'],x:['מבחן 3: מתעדכן','Test 3: updating'],e:['הזוג הרביעי','The fourth pair']}[sec];
   $('#rkeb').textContent=eb;$('#rkh2').textContent=ll(...h2);
   // the board: from the three tests on; each paradigm's row once its ball is open; ✗ where it failed, ✓✓✓ for the last row
-  const bd=$('#rkbd');bd.classList.toggle('on',b>=K.a0&&!RK_TINT[sec]);const open=[K.a0,K.b0,K.d0,K.e2],fail=[K.v1,K.w0,K.x2];
+  const bd=$('#rkbd');bd.classList.toggle('on',b>=K.a0&&!RK_TINT[sec]);const open=[K.a0,K.b0,K.d0,K.e2],fail=[rkHide(K.v1)?K.v1r:K.v1,K.w0,K.x2];
   bd.querySelectorAll('.rkr[data-r]').forEach(row=>{const i=+row.dataset.r,on=b>=open[i];row.classList.toggle('on',on);if(stepIn&&b===open[i]){row.classList.remove('in');void row.offsetWidth;row.classList.add('in')}
     row.querySelectorAll('i[data-t]').forEach(c=>{const t=+c.dataset.t,x=i<3&&t===i&&b>=fail[i],ok=i===3&&b>=K.e2;c.textContent=x?'✗':ok?'✓':'';c.className=x?'x':ok?'ok':'';if(stepIn&&((x&&b===fail[i])||(ok&&b===K.e2))){c.classList.add('in');sfx(x?'sfx-denied':'sfx-tink',.5)}})});
   // the info block
@@ -8885,31 +8926,36 @@ function rkZap(b,run,pl){const C=S.sc,G=RK_G,both=b===RK_K.az2,who=RK_ZPK.slice(
 function rkBlast(run,delay){setTimeout(()=>{if(S.sc?.run!==run)return;const bl=$('#rkbal');if(bl){bl.classList.remove('shake');bl.classList.add('rkblast')}['jessie','james','meowth','umb'].forEach((k,i)=>{const e=mnEl(k);if(!e||e.style.display==='none')return;e.style.transition='none';e.classList.remove('rkblast');void e.offsetWidth;e.classList.add('rkblast');e.style.animationDelay=i*.06+'s'});sfx('sfx-faint-fall',.4);
   setTimeout(()=>{if(S.sc?.run!==run)return;const m=$('#lsmap');m.insertAdjacentHTML('beforeend','<i class="rkstar">✦</i>');sfx('sfx-tink',.7);setTimeout(()=>m.querySelector('.rkstar')?.remove(),1400)},1150)},delay)}
 // the green scene from the balloon: through Durkheim's mode the eight are one grey huddle; Jessie flips it to Marx's: black against white,
-// a scuffle; Jolteon wanders off, the net drops on it (g4 -> g5), the colour comes back, the current runs up the rope and the balloon pops
+// a scuffle; Pikachu wanders off, the net drops on him (g4 -> g5), the colour comes back, the current runs up the rope and the balloon pops
 function rkSafari(b,into,run){const K=RK_K,F=RK_SF,live=()=>S.sc?.run===run,inn=$('#mnin'),mode=b<K.g2||(b===K.g2&&into===b)?0:1,caught=b>=K.g5,
     RB=b>=K.gr1&&b<=K.gr4,rFull=b>=K.gr2&&b<=K.gr4;  // round 155: Team Rocket won duel 1 (gr1-gr4): they spot Umbreon, net it and take it up
   const bal=$('#rkbal');bal.classList.remove('gone','rkblast','shake','in');bal.style.animationDelay='';if(into===K.g0){bal.classList.add('in')}
   inn.classList.toggle('rkdk',b<K.g5&&mode===0&&!rFull);inn.classList.toggle('rkmx',b>=K.g1&&b<K.g5&&mode===1&&!rFull);
   const dial=$('#rkdial');dial.classList.toggle('on',b>=K.g1&&b<=K.g4);dial.dataset.m=mode;
-  if(into===K.g2)setTimeout(()=>{if(!live())return;sfx('sfx-flip',.7);dial.dataset.m=1;inn.classList.remove('rkdk');inn.classList.add('rkmx');RK_EV.forEach((e,i)=>{if(i!==2||b<K.g4)mnGo2('ev'+i,F.one[i],F.two[i],330)})},900);
+  if(into===K.g2)setTimeout(()=>{if(!live())return;sfx('sfx-flip',.7);dial.dataset.m=1;inn.classList.remove('rkdk');inn.classList.add('rkmx');RK_EV.forEach((e,i)=>mnGo2('ev'+i,F.one[i],F.two[i],330));mnGo2('evp',F.pk1,F.pk2,330)},900);
   RK_EV.forEach((e,i)=>{const el=mnEl('ev'+i);el.classList.remove('rkhit','rkzap','rkw','rkfight');mnSay('ev'+i,'');
-    let at=b<K.g1||mode===0?F.one[i]:F.two[i];if(i===2&&b>=K.g4)at=F.aside;if(i===6&&RB)at=b>K.gr3||(b===K.gr3&&into!==b)?null:F.aside;
+    let at=b<K.g1||mode===0?F.one[i]:F.two[i];if(i===6&&RB)at=b>K.gr3||(b===K.gr3&&into!==b)?null:F.aside;
     mnPut('ev'+i,at,i<4?'r':'l',0);if(F.white.includes(i)&&!rFull)el.classList.add('rkw');if(b>=K.g2&&b<K.g5&&!(into===K.g2)&&!rFull)el.classList.add('rkfight');
     el.style.animationDelay=(i*.13)+'s'});
-  if(into===K.g2)setTimeout(()=>{if(live())RK_EV.forEach((e,i)=>mnEl('ev'+i).classList.add('rkfight'))},1300);
-  if(into===K.g4){mnPut('ev2',F.two[2],'r',0);setTimeout(()=>{if(live())mnGo2('ev2',F.two[2],F.aside,700)},500)}
+  {const el=mnEl('evp');el.classList.remove('rkhit','rkzap','rkfight','mnhop');mnSay('evp','');mnPut('evp',b>K.g7||(b===K.g7&&into!==b)?null:b>=K.g4?F.aside:mode===0?F.pk1:F.pk2,b>=K.g4?'d':'l',0);
+    if(b>=K.g2&&b<K.g5&&into!==K.g2&&!rFull)el.classList.add('rkfight');el.style.animationDelay='.6s'}
+  if(into===K.g2)setTimeout(()=>{if(live())[...RK_EV.keys(),'p'].forEach(i=>mnEl('ev'+i).classList.add('rkfight'))},1300);
+  if(into===K.g4){mnPut('evp',F.pk2,'r',0);setTimeout(()=>{if(live())mnGo2('evp',F.pk2,F.aside,900)},500)}
   if(into===K.gr1){mnPut('ev6',F.two[6],'l',0);setTimeout(()=>{if(live())mnGo2('ev6',F.two[6],F.aside,800)},400)}
   const rope=$('#rkrope'),net=$('#rknet');rope.classList.toggle('on',b>=K.g5||(b===K.gr3&&into===b));net.classList.remove('fly','zap');net.classList.toggle('on',b>=K.g5||(b===K.gr3&&into===b));
   if(b===K.gr3&&into===b){mnEl('ev6')?.classList.add('rkhit');cmtCry(197,.55);sfx('sfx-ball-toss',.5);
     setTimeout(()=>{if(!live())return;net.classList.remove('on');rope.classList.remove('on');mnGo2('ev6',F.aside,[F.bal[0],F.bal[1]-6],650);setTimeout(()=>{if(!live())return;mnPut('ev6',null);mnFlash([F.bal[0],F.bal[1]-30]);sfx('sfx-ball-poof',.6);bal.classList.add('shake');setTimeout(()=>bal.classList.remove('shake'),700)},700)},1300)}
-  if(caught){const j=mnEl('ev2');j.classList.add('rkhit')}
-  if(into===K.g5){net.classList.add('zap');sfx('sfx-denied',.4);cmtCry(135,.5)}
-  if(into===K.g5){setTimeout(()=>{if(!live())return;const A=F.aside,B=F.bal;mnEl('ev2')?.classList.add('rkzap');sfx('sfx-denied',.5);mnShot('rkz',[A[0],A[1]-22],[B[0],B[1]],700,()=>{if(!live())return;bal.classList.add('shake');sfx('sfx-bump',.6)})},1700)}
-  else if(b===K.g5)bal.classList.add('shake');   // round 157d: g6 (Meowth's moral) is gone, Jolteon zaps the balloon on g5
-  if(into===K.g7){bal.classList.add('shake');setTimeout(()=>{if(!live())return;mnFlash([F.bal[0],F.bal[1]-40]);sfx('sfx-ball-poof',.8);rope.classList.remove('on');net.classList.remove('on')},1200)}}
+  if(caught)mnEl('evp').classList.add('rkhit')
+  if(into===K.g5){net.classList.add('zap');sfx('sfx-denied',.4);cmtCry(25,.6)}
+  if(into===K.g5){setTimeout(()=>{if(!live())return;const A=F.aside,B=F.bal;mnEl('evp')?.classList.add('rkzap');sfx('sfx-denied',.5);mnShot('rkz',[A[0],A[1]-22],[B[0],B[1]],700,()=>{if(!live())return;bal.classList.add('shake');sfx('sfx-bump',.6)})},1700)}
+  else if(b===K.g5)bal.classList.add('shake');   // round 157d: g6 (Meowth's moral) is gone, Pikachu zaps the balloon on g5
+  if(into===K.g7){bal.classList.add('shake');setTimeout(()=>{if(!live())return;mnFlash([F.bal[0],F.bal[1]-40]);sfx('sfx-ball-poof',.8);rope.classList.remove('on');net.classList.remove('on')},1200);
+    // round 209: they're gone; he shakes the net off, says his one word and leaves, like after Marx and Durkheim
+    setTimeout(()=>{if(!live())return;const e=mnEl('evp');e.classList.remove('rkhit','rkzap');mnPut('evp',F.aside,'d',0);void e.offsetWidth;e.classList.add('mnhop');mnSay('evp',ll('פיקה!','Pika!'));cmtCry(25,.5)},2900);
+    setTimeout(()=>{if(!live())return;mnSay('evp','');mnWalk('evp',[F.aside,[590,496]],'r',75,()=>mnPut('evp',null))},4300)}}
 // a straight walk between two map points (the Eeveelutions have no floor grid here)
 function mnGo2(k,a,b,ms){const el=mnEl(k);if(!el)return;mnPut(k,a,b[0]<a[0]?'l':'r',0);const d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d<1)return;mnWalk(k,[a,b],b[0]<a[0]?'l':'r',d/ms*1000)}
-// the net (after g4's line): the rope runs down from the basket to Jolteon, the net closes on it; then g5
+// the net (after g4's line): the rope runs down from the basket to Pikachu, the net closes on it; then g5
 function rkNet(run,cb){const r=$('#rkrope'),n=$('#rknet');if(!n)return cb();r.classList.add('on');sfx('sfx-ball-toss',.6);setTimeout(()=>{if(S.sc?.run!==run)return;n.classList.add('fly','on');setTimeout(()=>{if(S.sc?.run!==run)return;cb()},500)},600)}
 // the blue scene: the whole Game Corner (c0-c1), then a close-up of one slot machine with the battle on its screen (c2-c5): the Hat over
 // Gyarados, then over Pikachu; the Thunderbolt and the damage formula building under it; back to the room for the call and the blast
@@ -9028,7 +9074,7 @@ function rkGo(d){const C=S.sc,b=C.b,K=RK_K;
     const D=S.rk?.duel;if(D&&D.b===b&&D.n){if(D.ph==='pre'){rkDuStart(D.n,b);sfx('sfx-tink',.6);rkDuPaint();return true}
       if(D.ph==='run'){if(Date.now()-(D.nx||0)<3000)rkDuEnd('');else{D.nx=Date.now();toast(ll('הדו־קרב עוד רץ. ״הבא״ שוב כדי לעצור אותו בלי מנצח.','The duel is still running. Next again stops it with no winner.'))}return true}
       if(D.ph==='guess'){toast(ll('קודם לסמן אם הם צדקו (בשלט, או ✓/✗ על המסך)','First mark whether they were right (on the remote, or ✓/✗ on the screen)'));return true}}
-    // the net drops on Next: onto Jolteon (g4) or, after Team Rocket's win, onto Umbreon (gr2)
+    // the net drops on Next: onto Pikachu (g4) or, after Team Rocket's win, onto Umbreon (gr2)
     if((b===K.g4||b===K.gr2)&&!C.net){C.net=1;C.fly=1;rkNet(C.run,()=>{C.fly=0;if(cur()?.id==='rk-4'&&S.sc.b===b)go(1)});return true}
     if(b!==K.g4&&b!==K.gr2)C.net=0}
   // the branch not taken is stepped over, both ways
@@ -9058,8 +9104,8 @@ const rkResW=n=>rkDuRes()[n]?.win||'';
 function rkDuScore(){const R=rkDuRes(),s={r:0,w:0};[1,2,3].forEach(n=>{const w=R[n]?.win;if(w==='r'||w==='w')s[w]++});return s}
 // Umbreon is with Team Rocket from the catch (gr3) on, if they won duel 1
 const umbOn=b=>rkResW(1)==='r'&&b>=RK_K.gr3;
-// a branch beat that doesn't play: R needs Team Rocket's win in the section's duel (g = 1, c = 2), W needs the opposite, U = Umbreon is theirs
-function rkHide(b){const l=RK_L()[b],br=l?.[5];if(!br)return false;const r=rkResW(br==='U'?1:{g:1,c:2}[l[0][0]])==='r';return br==='W'?r:!r}
+// a branch beat that doesn't play: R needs Team Rocket's win in the section's duel (g, v = 1, c = 2), W needs the opposite, U = Umbreon is theirs
+function rkHide(b){const l=RK_L()[b],br=l?.[5];if(!br)return false;const r=rkResW(br==='U'?1:{g:1,v:1,c:2}[l[0][0]])==='r';return br==='W'?r:!r}
 // the teams: Team Rocket = the readers of Jessie, James and Meowth (the host reading one isn't a player), everyone else the other team
 function rkTeams(){const R=rdRoles(),sj=subjId(),pl=gamePlayers().filter(p=>!p.remote),rk=new Set(['jes','jam','meo'].map(k=>R[k]).filter(id=>id&&id!==sj));
   return {r:pl.filter(p=>rk.has(p.id)).map(p=>p.id),w:pl.filter(p=>!rk.has(p.id)).map(p=>p.id)}}
@@ -10389,10 +10435,10 @@ const KQ=[
 const KQ_FR=[['פוקימון','Pokémon',288],['הלו קיטי','Hello Kitty',88.5],['פו הדב','Winnie the Pooh',76.7],['מיקי מאוס','Mickey Mouse',74],['מלחמת הכוכבים','Star Wars',73.7],['מריו','Mario',57.3],
  ['אנפנמן','Anpanman',56.5],['נסיכות דיסני','Disney Princess',46.3],['מארוול','Marvel (MCU)',45.1],['שונן ג׳אמפ','Shōnen Jump',40],['הארי פוטר','Harry Potter',37.7],['דרגון בול','Dragon Ball',31.6]];
 // the 8 games of the evening and the most one player can get in each (worked out from the games themselves)
-function kqGames(){const legs=Object.values(TW_LEGS).flat().filter(l=>l.balls).length,tb=TYPES_B.length,pqn=k=>(PQ[k]?.items||[]).filter(i=>i.k!=='none').length;
+function kqGames(){const legs=Object.values(TW_LEGS).flat().filter(l=>l.balls).length,tb=TYPES_B.length,pqn=k=>(PQ[k]?.items||[]).filter(i=>i.k!=='none').length-1;  // round 209: the last round of each is a bonus, no points
   // round 159 (Eyal): Team Rocket's duels are one of the 8 (after the memory game, in course 4); the gym race is the BONUS game (4th field)
-  return [['quiz',['חידון פוקימון','Poké quiz'],KQ.length*3],['lake',['אגם הזעם','Lake of Rage'],12],['mem',['משחק הזיכרון','Memory'],(MEM['s-memory']?.pairs.length||6)*(MEM['s-memory']?.n===2?2:1)],['rk',['צוות רוקט נגד העולם','Team Rocket vs. the world'],15],
-    ['types1',['הסוגים א׳','Types I'],(18-tb)*3],['types2',['הסוגים ב׳','Types II'],tb*3],['stats',['ששת הסטטים','The six stats'],pqn('pq-stats')*3],['evo',['דרכי ההתפתחות','Ways of evolving'],pqn('pq-evo')*3],['walk',['המירוץ לג׳ים','The gym race'],legs*3,1]]}
+  return [['quiz',['חידון פוקימון','Poké quiz'],KQ.length*3],['lake',['אגם הזעם','Lake of Rage'],14],['mem',['משחק הזיכרון','Memory'],(MEM['s-memory']?.pairs.length||6)*(MEM['s-memory']?.n===2?2:1)],['rk',['צוות רוקט נגד העולם','Team Rocket vs. the world'],15],
+    ['types1',['הסוגים א׳','Types I'],(17-tb)*3],['types2',['הסוגים ב׳','Types II'],(tb-1)*3],['stats',['ששת הסטטים','The six stats'],pqn('pq-stats')*3],['evo',['דרכי ההתפתחות','Ways of evolving'],pqn('pq-evo')*3],['walk',['המירוץ לג׳ים','The gym race'],legs*3,1]]}
 const KQ_T=()=>S.fastOn?8:20,KQ_PT=()=>S.fastOn?6:15;
 const kqPl=()=>gamePlayers().filter(p=>!isPresenter(p));
 function kqWorlds(){const s=castSeats();if(!s||!CAST)return [];const W=new Set(),sw=castSWOf(s,S.assets?.cast?.worlds);Object.entries(s).forEach(([d,L])=>d!=='none'&&(L||[]).forEach(id=>{const w=id&&sw[id];if(w)W.add(w)}));return CAST.worlds.map(w=>w[0]).filter(w=>W.has(w))}
@@ -11074,7 +11120,7 @@ function gamePub(){if(!S.db)return;cpCastPub();const it=cur();let d={g:null};
   else if(it?.kind==='hof'&&HOF_STEPS[HOF]==='ball'&&!S.opening)d={g:'ball',at:S.ballAt||0};
   else if(it?.id==='c-thinkers'&&S.cmt?.gm&&(S.cmt.ph==='pick'||Object.keys(S.cmt.gl).length)){const C=S.cmt,pl=lkPpl();d={g:'cmt',gm:1,th:1,ph:C.ph==='pick'?'pick':'held',r:0,end:0,gl:C.gl,np:pl.filter(p=>C.gl[p.id]).length,nn:pl.length,now:C.ph==='pick'?'':glThK(),scores:{}}}
   else if(S.cmt&&it?.kind==='cmt'){const C=S.cmt;d={g:'cmt',ph:C.ph,r:C.r,end:C.end||0,ord:C.ord[C.r],scores:C.scores};if(C.gm){const sp=C.sp[C.r],pl=lkPpl();d.gm=1;d.gl=C.gl;d.np=pl.filter(p=>C.gl[p.id]).length;d.nn=pl.length;d.sp=sp&&(C.ph==='ask'||C.ph==='guess'||C.ph==='reveal')?{id:sp.id,k:sp.k,n:pl.find(p=>p.id===sp.id)?.name||''}:null;if(C.ph==='reveal')d.res=C.right[C.r]||null}}
-  else if(S.pq&&it?.id===S.pq.slide){const Q=S.pq;d={g:'pq',intro:!!Q.intro,key:Q.key,i:Q.i,pos:pqPosOf(Q.key,pqItem().k),n:Q.ord.length,item:Q.ord[Q.i],stage:Q.stage,revealed:Q.revealed,ans:Q.revealed?pqItem().k:null,open:pqOpen(),end:Q.end,scores:Q.scores,done:Q.done}}
+  else if(S.pq&&it?.id===S.pq.slide){const Q=S.pq;d={g:'pq',intro:!!Q.intro,key:Q.key,i:Q.i,pos:pqPosOf(Q.key,pqItem().k),n:Q.ord.length,item:Q.ord[Q.i],stage:Q.stage,revealed:Q.revealed,ans:Q.revealed?pqItem().k:null,open:pqOpen(),end:Q.end,scores:Q.scores,done:Q.done,...(Q.bonus||bnsQ(Q.slide)?{bonus:true}:{})}}
   else if(S.btg&&it?.id==='d-battle'&&S.btg.phase==='intro')d={g:'bt',phase:'intro',scores:S.btg.scores};
   else if(S.btg&&it?.id==='d-battle'&&S.bt){const G=S.btg;d={g:'bt',id:G.id,n:G.n,set:G.set,kind:S.bt.kind,phase:G.phase,end:G.end,A:btgSide(S.bt.A),B:btgSide(S.bt.B),win:G.phase==='result'||G.phase==='table'?S.bt.win:null,scores:G.scores,right:G.right||[]}}
   if(d.g===null&&twMiniOn())d={g:null,hand:1};
@@ -11478,8 +11524,10 @@ function albGive(m){if(!albOn()||!S.db)return;const t=Date.now(),doc={},X={};Obj
   Object.entries(X).forEach(([p,o])=>{S.albx=S.albx||{};S.albx[p]={...(S.albx[p]||{}),...o}});
   if(Object.keys(doc).length)S.db.doc('stage/album').set(doc,{merge:true}).catch(()=>{});if(Object.keys(X).length)S.db.doc('stage/albx').set(X,{merge:true}).catch(()=>{})}
 function albTypes(Q){if(!albOn()||!Q?.rev)return;S.albT=S.albT||{};const m={};
-  Q.rev.forEach(t=>{if(S.albT[t])return;S.albT[t]=1;const ids=albTypeIds(t);(Q.players||[]).forEach(p=>{const g=S.guesses?.[p.id]?.[t];if(g&&g.g===t&&ids.length)(m[p.id]=m[p.id]||[]).push(...ids)})});albGive(m)}
-function albPq(it,gid){if(!albOn()||it.k==='none')return;const st=PQ[S.pq.key].set==='stats',cards=(st?(it.pair?it.pair.map(x=>x[0]):[it.cid]):[it.cid&&pqCardId(it)]).filter(i=>i&&pkOK(i)),m={};
+  Q.rev.forEach(t=>{if(S.albT[t])return;S.albT[t]=1;const ids=albTypeIds(t);if(bnsQ('q-'+t)){if(cur()?.id==='q-'+t||cur()?.id==='t-'+t)Object.assign(m,bnsGive(ids,m));return}(Q.players||[]).forEach(p=>{const g=S.guesses?.[p.id]?.[t];if(g&&g.g===t&&ids.length)(m[p.id]=m[p.id]||[]).push(...ids)})});albGive(m)}
+// a bonus round's cards go to everybody in the room but the host; a card somebody already had (or traded away) is left alone
+function bnsGive(ids,m0){const m={};inRoom().filter(p=>!isPresenter(p)).forEach(p=>{const L=ids.filter(i=>S.album?.[p.id]?.[i]===undefined);if(L.length)m[p.id]=[...(m0?.[p.id]||[]),...L]});return m}
+function albPq(it,gid){if(!albOn()||it.k==='none')return;const st=PQ[S.pq.key].set==='stats',cards=(st?(it.pair?it.pair.map(x=>x[0]):[it.cid]):[it.cid&&pqCardId(it)]).filter(i=>i&&pkOK(i)),m={};if(S.pq.bonus||bnsQ(S.pq.slide)){albGive(bnsGive(cards));return}
   gamePlayers().forEach(p=>{const g=S.gIn?.[p.id]?.['p'+gid];if(g&&(g.v===it.k||(it.k==='none'&&g.v==='other')))m[p.id]=cards});albGive(m)}
 function albSubjGive(){if(!albOn()||!S.db||S.albSubj)return;S.albSubj=1;S.db.doc('stage/album').set({_subj:Date.now()},{merge:true}).catch(()=>{S.albSubj=0})}
 // ---- the subject's card: the big sprite of the Hall of Fame beside their Pokémon ----
@@ -11578,15 +11626,15 @@ function albFab(A){S.albA=A||null;meFab()}
 const itHas=k=>!S.lab?.live||!!S.lab.gift?.[k];
 function meFab(){let b=document.getElementById('albfab');const me=S.me&&person(S.me),A=S.albA;
   if(!me||S.remoteMode||isPresenter(me)||S.intro?.live||!S.setupLoaded||isScreen()||!['dex','alb','case'].some(itHas)){b?.remove();if(!me||S.intro?.live||isScreen())document.getElementById('meov')?.remove();return}
-  if(!b){b=document.createElement('div');b.id='albfab';b.onclick=e=>{const k=e.target.closest('[data-f]')?.dataset.f;if(k==='dex')meMenu();else if(k==='alb')albOpen();else if(k==='case')caseOpen()};document.body.appendChild(b)}
-  const pend=S.itPend||'',f=(k,inner,lab)=>itHas(k)?`<button data-f="${k}" class="${pend===k?'pend':''}" aria-label="${lab}">${inner}</button>`:'';
+  if(!b){b=document.createElement('div');b.id='albfab';b.onclick=e=>{const k=e.target.closest('[data-f]')?.dataset.f;if(k==='dex')meMenu();else if(k==='alb'){if(S.albW?.length)albWorlds(true);else albOpen()}else if(k==='case')caseOpen()};document.body.appendChild(b)}
+  const pend=S.itPend||'',f=(k,inner,lab)=>itHas(k)?`<button data-f="${k}" class="${pend===k?'pend':''}${k==='alb'&&S.albW?.length?' glow':''}" aria-label="${lab}">${inner}</button>`:'';
   const h=f('dex',`<img src="img/it-dex.png" alt="">${S.rdN?'<span class="mfd"></span>':''}`,ll('פוקדקס','Pokédex'))+(A?f('alb',`<img src="img/card-back.webp" alt=""><b>${A.n}</b>${A.holos?`<i>✦${A.holos}</i>`:''}`,ll('אלבום הקלפים','Card album')):'')+f('case',`<img src="img/it-case.png" alt="">`,ll('קייס הפוקבולים','Poké Ball case'));
   if(b.innerHTML!==h)b.innerHTML=h}
 // the ball case: every league ball you won, best first, no points
 function caseOpen(){const me=S.me&&person(S.me);if(!me)return;document.getElementById('meov')?.remove();const ov=document.createElement('div');ov.id='meov';ov.className='caseov';ov.dir=EN?'ltr':'rtl';
-  const B=leagueBalls(me.id).slice().sort((a,b)=>a-b);
+  const B=leagueBalls(me.id).slice().sort((a,b)=>qbVal(b)-qbVal(a));
   ov.innerHTML=`<div class="card"><p class="eyebrow">${ll('קייס הפוקבולים','POKé BALL CASE')}</p><div class="casebox"><img class="caseic" src="img/it-case.png" alt="">${B.length?`<div class="caseb">${B.map(n=>`<img src="img/${QBALL[n][0]}.webp" alt="${QBALL[n][1]}">`).join('')}</div>`:`<p class="muted">${ll('עוד אין כאן כדורים. מרוויחים אותם במשחקים לאורך הערב.','No balls here yet. You win them in the games through the evening.')}</p>`}</div>
-    <p class="muted caselg">${[1,2,3].map(n=>`<span><img src="img/${QBALL[n][0]}.webp" alt="">${QBALL[n][1]}</span>`).join('')}</p><p class="muted" style="font-size:13px">${ll('סופרים רק בסוף הערב.','We count only at the end of the evening.')}</p><button class="btn ghost" data-me="x">${ll('סגירה','Close')}</button></div>`;
+    <p class="muted caselg">${lgKinds().map(n=>`<span><img src="img/${QBALL[n][0]}.webp" alt="">${QBALL[n][1]}</span>`).join('')}</p><p class="muted" style="font-size:13px">${ll('סופרים רק בסוף הערב.','We count only at the end of the evening.')}</p><button class="btn ghost" data-me="x">${ll('סגירה','Close')}</button></div>`;
   ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-me]'))ov.remove()};document.body.appendChild(ov)}
 function itBump(k){const el=document.querySelector(`#albfab [data-f="${k}"]`);if(!el)return;el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}
 function meMenu(){const me=S.me&&person(S.me);if(!me)return;document.getElementById('meov')?.remove();const A=S.albA,ov=document.createElement('div');ov.id='meov';ov.dir=EN?'ltr':'rtl';
@@ -11615,18 +11663,46 @@ function teamOpen(open){const me=S.me&&person(S.me);if(!me)return;const A=partyA
     if(k==='lead'){save({lead:b.dataset.k});sfx('sfx-caught-mon',.5);toast(ll('★ המוביל החדש','★ The new lead'));teamOpen(b.dataset.k);return}
     if(k==='nk'){const v=String(ov.querySelector('#tmnk')?.value||'').replace(/\s+/g,' ').trim().slice(0,12);save({nk:{[b.dataset.k]:v}});toast(ll('נשמר ✓','Saved ✓'));teamOpen(b.dataset.k)}};
   document.body.appendChild(ov)}
-function albTick(){if(!albWho()){albFab(null);return}if(S.albEve!==S.state?.eve){S.albEve=S.state?.eve;S.albQ=[]}try{albTrades()}catch(e){console.error(e)}const A=albMine();albFab(A);if(!A||!S.stageLoaded)return;
+function albTick(){if(!albWho()){albFab(null);return}if(S.albEve!==S.state?.eve){S.albEve=S.state?.eve;S.albQ=[];S.albW=null}try{albTrades()}catch(e){console.error(e)}const A=albMine();if(A&&S.stageLoaded)albWLoad(A);albFab(A);if(!A||!S.stageLoaded)return;albWTick();
   const k='psp-alb-'+ROOM.code+'-'+(S.state?.eve||'')+'-'+S.me,raw=RAWSTORE.get(k),cards=[...A.have].filter(i=>A.M.worlds.some(x=>albAll(x).includes(i)));
   const cur=[...cards,...A.done.map(w=>'C:'+w),...(A.subj?['_subj']:[])];
   if(raw==null){RAWSTORE.set(k,JSON.stringify(cur));return}   // a new device: what is already there isn't "new"
   let seen;try{seen=new Set(JSON.parse(raw))}catch(e){seen=new Set()}
   const nw=cur.filter(i=>!seen.has(i));if(!nw.length)return;nw.forEach(i=>seen.add(i));RAWSTORE.set(k,JSON.stringify([...seen]));
-  const rk=i=>i==='_subj'?2:i.startsWith('C:')?1:0;S.albQ=(S.albQ||[]).concat(nw.sort((a,b)=>rk(a)-rk(b)));albRun()}
-function albRun(){if(S.albBusy||!S.albQ?.length)return;if(document.getElementById('packov')){clearTimeout(S.albRunT);S.albRunT=setTimeout(albRun,900);return}const i=S.albQ.shift(),fin=()=>{S.albBusy=false;albRun()};S.albBusy=true;
-  const cardsLeft=S.albQ.filter(x=>!x.startsWith('C:')&&x!=='_subj').length;
-  if(i.startsWith('C:')){albCelebrate(i.slice(2),fin);return}
-  if(i==='_subj'){albFly('_subj',{big:true,title:ll(`הקלף של ${esc(subjectName())}!`,`${esc(subjectName())}'s card!`),hold:2800},fin);return}
-  albFly(i,{fast:cardsLeft>0,title:ll('קלף חדש לאלבום!','A new card for your album!')},fin)}
+  const w=nw.filter(i=>i.startsWith('C:')).map(i=>i.slice(2));if(w.length){S.albW=[...new Set([...(S.albW||[]),...w])];albWSave();albFab(A);albWTick()}
+  S.albQ=(S.albQ||[]).concat(nw.filter(i=>!i.startsWith('C:')).sort((a,b)=>(a==='_subj')-(b==='_subj')));albRun()}
+// round 209 (Eyal): A FINISHED WORLD NEVER INTERRUPTS A GAME. It waits (kept on the phone, so a refresh doesn't lose it): the album button
+// glows and a tap plays it; else it plays by itself in a break or at the end of the evening (after the subject's card). In the questionnaire
+// rounds it only glows. Up to two play one after the other; three or more share one screen.
+const albWKey=()=>'psp-alw-'+ROOM.code+'-'+(S.state?.eve||'')+'-'+S.me;
+const albWSave=()=>RAWSTORE.set(albWKey(),JSON.stringify(S.albW||[]));
+function albWLoad(A){const k=albWKey();if(!S.albW||S.albWK!==k){S.albWK=k;try{S.albW=JSON.parse(RAWSTORE.get(k)||'[]')}catch(e){S.albW=[]}}
+  const L=S.albW.filter(w=>A.done.includes(w));if(L.length!==S.albW.length){S.albW=L;albWSave()}}   // a card traded away: no longer finished
+const albWAuto=()=>/^b\d$/.test(S.deck?.seg||'')||((S.deck?.seg==='end'||roomClosed())&&(!S.state?.result||!!S.albA?.subj));
+const albWBusy=()=>S.albBusy||S.evoBusy||S.evoQ?.length||S.albQ?.length||['packov','evoov','albov','albtr','meov','albcel'].some(i=>document.getElementById(i))||document.querySelector('.albnew')||/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName||'')||(S.game?.g==='town'&&S.deck?.seg!=='end'&&!roomClosed());
+function albWTick(){if(!S.albW?.length||!albWAuto()||S.albWT)return;S.albWT=setTimeout(()=>{S.albWT=0;if(!S.albW?.length||!albWAuto())return;if(albWBusy()){albWTick();return}albWorlds(false)},1800)}
+function albWorlds(tap){if(S.albBusy||document.getElementById('albcel'))return;const L=S.albW.slice();if(!L.length)return;S.albBusy=true;
+  const done=w=>{S.albW=S.albW.filter(x=>!w.includes(x));albWSave();albFab(albMine())},fin=()=>{S.albBusy=false;albRun()};
+  if(L.length>2){albMany(L,()=>{done(L);fin()});return}
+  const one=i=>{if(i>=L.length||(i&&!tap&&!albWAuto())){fin();return}albCelebrate(L[i],()=>{done([L[i]]);one(i+1)})};one(0)}
+// three worlds or more at once: one screen with all their holo cards; a tap (or 9 s) sends them into the album
+function albMany(L,cb){const ov=document.createElement('div');ov.id='albcel';ov.className='alc-many';ov.dir=EN?'ltr':'rtl';const n=L.length,cols=n<=4?2:3,W=Math.min(innerWidth,560),rows=Math.ceil(n/cols),w=Math.floor(Math.min((W-32-(cols-1)*12)/cols,(innerHeight*.72/rows-34)/1.1963,170));
+  ov.innerHTML=albParts(26,'✨',()=>({x:(Math.random()*94).toFixed(1)+'%',y:(Math.random()*90).toFixed(1)+'%',a:'alpop',dl:(Math.random()*2).toFixed(2)+'s',t:'1.3s',s:'22px'}))+`<p class="almt">${ll(`${n} עולמות הושלמו!`,`${n} worlds complete!`)}</p><div class="almg" style="max-width:${cols*(w+12)}px">${L.map((x,i)=>{const h=CARDS?.worlds?.[x]?.holo;return `<div class="almc" style="width:${w}px;animation-delay:${(.3+i*.16).toFixed(2)}s">${h?pkFlip(h,{w,d:500+i*160}):pkIcon(x)}<b>${esc(LL(CAST.worlds.find(y=>y[0]===x)?.slice(1)||['','']))}</b></div>`}).join('')}</div>`;
+  document.body.appendChild(ov);try{sfx('sfx-dex-page-added');navigator.vibrate?.([40,60,40,60,80])}catch(e){}
+  let gone=false;const end=()=>{if(gone)return;gone=true;const b=document.querySelector('#albfab [data-f=alb]')?.getBoundingClientRect();
+    if(b)ov.querySelectorAll('.almc').forEach((c,i)=>{const a=c.getBoundingClientRect();c.style.animation='none';c.style.transition=`transform .55s ${i*50}ms cubic-bezier(.5,0,.75,0),opacity .55s ${i*50}ms`;void c.offsetWidth;c.style.transform=`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top-a.height/2}px) scale(.1)`;c.style.opacity='.2'});
+    setTimeout(()=>ov.classList.add('out'),350);setTimeout(()=>{ov.remove();itBump('alb');try{sfx('sfx-tink',.6)}catch(e){}cb&&cb()},650+L.length*50)};
+  setTimeout(()=>{ov.onclick=end},900);setTimeout(end,9000+n*400)}
+// cards won in a game: small, all of them together, no dimming, and taps go through to the game
+function albMini(L,cb){const n=Math.min(L.length,5),w=n===1?116:n<4?92:66,ov=document.createElement('div');ov.className='albmini';ov.dir=EN?'ltr':'rtl';
+  ov.innerHTML=`<p>${L.length>1?ll(`${L.length} קלפים חדשים לאלבום`,`${L.length} new cards for your album`):ll('קלף חדש לאלבום','A new card for your album')}</p><div>${L.slice(0,n).map((i,j)=>`<span style="--i:${j}">${pkFlip(i,{w,d:160+j*140})}</span>`).join('')}</div>`;
+  document.body.appendChild(ov);try{sfx('sfx-flip',.6);navigator.vibrate?.(25)}catch(e){}
+  setTimeout(()=>{const f=document.querySelector('#albfab [data-f=alb]')||document.getElementById('albfab'),b=f?.getBoundingClientRect();ov.classList.add('out');
+    ov.querySelectorAll(':scope>div>span').forEach((c,j)=>{const a=c.getBoundingClientRect();if(b)c.style.transform=`translate(${b.left+b.width/2-(a.left+a.width/2)}px,${b.top+b.height/2-(a.top+a.height/2)}px) scale(${Math.max(.1,b.height/a.height).toFixed(2)})`;c.style.transitionDelay=j*90+'ms';c.style.opacity='.25'});
+    setTimeout(()=>{ov.remove();itBump('alb');try{sfx('sfx-tink',.5)}catch(e){}cb&&cb()},640+n*90)},1500+n*200)}
+function albRun(){if(S.albBusy||!S.albQ?.length)return;if(document.getElementById('packov')){clearTimeout(S.albRunT);S.albRunT=setTimeout(albRun,900);return}const L=S.albQ.filter(x=>x!=='_subj'),fin=()=>{S.albBusy=false;albRun()};S.albBusy=true;
+  if(L.length){S.albQ=S.albQ.filter(x=>x==='_subj');albMini(L,fin);return}S.albQ.shift();
+  albFly('_subj',{big:true,title:ll(`הקלף של ${esc(subjectName())}!`,`${esc(subjectName())}'s card!`),hold:2800},fin)}
 // a card flips over in the middle of the screen, then flies into the album button (a tap sends it at once)
 function albFly(id,o,cb){o=o||{};const w=Math.min(innerWidth-80,o.big?300:250),ov=document.createElement('div');ov.className='albnew'+(o.dim===false?' clear':'');
   ov.innerHTML=`${o.title?`<p class="albt">${o.title}</p>`:''}<div class="albfw">${pkFlip(id,{w,d:o.fast?120:350})}</div>`;document.body.appendChild(ov);
@@ -11735,20 +11811,20 @@ function pqOpen(){const Q=S.pq,P=PQ[Q.key];return PQ_OPT[P.set].map(o=>o[0])}
 // one 15-second window with all the text showing: the first third is an Ultra Ball, the next a Great Ball, the last a Poké Ball
 let PQ_T=15;const pqBall=Q=>{const e=(Date.now()-Q.t0)/1000;return e<PQ_T/3?1:e<PQ_T*2/3?2:3};
 function pqRound(){const Q=S.pq;Q.stage=1;Q.revealed=false;Q.cutAt=0;Q.got=[];const it=pqItem(),cards=it.cid&&pkOK(pqCardId(it));Q.flipAt=Date.now()+(cards?1000:0);
-  Q.t0=Date.now()+(cards?(it.pair?1700:1250):0);Q.end=Q.t0+PQ_T*1000;Q.at={};pqPaint();gamePub();pqClock();if(cards){const k=Q.i;[0,it.pair?500:-1].forEach(t=>t>=0&&setTimeout(()=>{if(S.pq===Q&&Q.i===k&&!Q.revealed)sfx('sfx-flip',.8)},1000+t))}}
+  Q.t0=Date.now()+(cards?(it.pair?1700:1250):0);Q.len=PQ_T;Q.bonus=bnsQ(Q.slide);if(Q.bonus)Q.len=Math.max(Q.key==='pq-evo'?6.5:0,crdAll().filter(e=>e.sid===Q.slide).reduce((a,e)=>a+bnsSec(e),0)||7);Q.end=Q.t0+Q.len*1000;Q.at={};pqPaint();gamePub();pqClock();if(cards){const k=Q.i;[0,it.pair?500:-1].forEach(t=>t>=0&&setTimeout(()=>{if(S.pq===Q&&Q.i===k&&!Q.revealed)sfx('sfx-flip',.8)},1000+t))}}
 // the card a stats/evolution item shows (evolution with a before/after pair: the after card, the before in its corner circle)
 function pqCardId(it){const ev=CAST?.chars[it.cid]?.ev;return ev&&pkOK(ev[1])?ev[1]:it.cid}
 function pqClock(){clearInterval(S.pqT);S.pqT=setInterval(()=>{const Q=S.pq;if(!Q||cur()?.id!==Q.slide){clearInterval(S.pqT);return}
-  if(!Q.revealed&&!Q.done){const n=pqBall(Q);if(n!==Q.stage){Q.stage=n;sfx('sfx-tink');gamePub()}
+  if(!Q.revealed&&!Q.done){const n=pqBall(Q);if(n!==Q.stage&&!Q.bonus){Q.stage=n;sfx('sfx-tink');gamePub()}
     const el=$('#pqclock');if(el){const l=Math.min(PQ_T,Math.max(0,(Q.end-Date.now())/1000));el.querySelector('b').textContent=Math.ceil(l);el.querySelector('.qcf').style.strokeDashoffset=100-l/PQ_T*100;el.querySelector('span').innerHTML=`<img src="img/${QBALL[n][0]}.webp" alt="" style="width:30px;height:30px;image-rendering:pixelated;vertical-align:middle"> ${QBALL[n][2]}`}
-    if(Date.now()>Q.end)pqReveal();else{const ps=gamePlayers();if(ps.length&&ps.every(p=>S.gIn?.[p.id]?.['p'+Q.key+'-'+Q.i])&&!Q.cutAt){Q.cutAt=1;const w=Math.max(Q_ALL,crdLeft())*1000;if(Q.end-Date.now()>w){Q.end=Date.now()+w;gamePub()}}}}},200)}
+    if(Q.bonus){if(Date.now()>Q.end&&!(crdLeft()>.2&&Date.now()<Q.end+8000))pqReveal()}else if(Date.now()>Q.end)pqReveal();else{const ps=gamePlayers();if(ps.length&&ps.every(p=>S.gIn?.[p.id]?.['p'+Q.key+'-'+Q.i])&&!Q.cutAt){Q.cutAt=1;const w=Math.max(Q_ALL,crdLeft())*1000;if(Q.end-Date.now()>w){Q.end=Date.now()+w;gamePub()}}}}},200)}
 // round 85: once everyone has answered a stats/evolution round, the clock drops to 4 s (like the types quiz), so the last hint can still be read
 function pqStep(){const Q=S.pq;if(Q.revealed||Q.done)return;pqReveal()}
 function pqReveal(){const Q=S.pq,it=pqItem(),id=Q.key+'-'+Q.i;Q.revealed=true;Q.revAt=Date.now();S.pqRev=S.pqRev||{};if(S.pqRev[Q.slide]){Q.got=S.pqRev[Q.slide];pqPaint();gamePub();return}S.pqRev[Q.slide]=Q.got;
-  if(!(it.k==='none'&&pqNoNone(PQ[Q.key].set)))gamePlayers().forEach(p=>{const g=S.gIn?.[p.id]?.['p'+id];if(g&&g.v===it.k){const n=Q.at?.[p.id]||g.n||3;Q.scores[p.id]=(Q.scores[p.id]||0)+(4-n);Q.got.push([p.id,n]);const H=(S.pqHist=S.pqHist||{})[Q.key]||(S.pqHist[Q.key]={});(H[p.id]=H[p.id]||[]).push(n)}});
+  if(!Q.bonus&&!(it.k==='none'&&pqNoNone(PQ[Q.key].set)))gamePlayers().forEach(p=>{const g=S.gIn?.[p.id]?.['p'+id];if(g&&g.v===it.k){const n=Q.at?.[p.id]||g.n||3;Q.scores[p.id]=(Q.scores[p.id]||0)+(4-n);Q.got.push([p.id,n]);const H=(S.pqHist=S.pqHist||{})[Q.key]||(S.pqHist[Q.key]={});(H[p.id]=H[p.id]||[]).push(n)}});
   // Dec 11: without its summary slide (pq-stats is dropped in new rooms) the game's last round puts the points in the league (they never got there)
   {const pre=Q.key==='pq-stats'?'pq-st-':'pq-ev-';if(SEQ.filter(x=>x.id.startsWith(pre)).pop()?.id===Q.slide&&!SEQ.some(x=>x.id===Q.key))leagueSet(Q.key,{...Q.scores})}
-  albPq(it,id);sfx('sfx-dex-page-added');pqPaint();gamePub()}
+  albPq(it,id);sfx('sfx-dex-page-added');pqPaint();gamePub();if(Q.bonus){bnsHop();bnsNext(Q.slide)}}
 function pqNext(){const Q=S.pq;if(Q.i<Q.ord.length-1){Q.i++;pqRound();return}Q.done=true;clearInterval(S.pqT);leagueSet(Q.key,Q.scores);pqPaint();gamePub();music('mus-fr-win-wild',{loop:false,vol:.35})}
 function pqGo(d){const Q=S.pq;if(!Q||d<0||Q.slide!==cur()?.id)return false;if(Q.intro){Q.intro=false;pqRound();return true}if(Q.done||Q.revealed)return false;pqStep();return true}
 function pqPaint(){const Q=S.pq,P=PQ[Q.key],it=pqItem(),cv=$('#cv');
@@ -11818,7 +11894,7 @@ function qbTick(){const B=S.qb;if(!B)return;
   if(B.k==='t'){const n=buildOrders().length,b=Math.min(3,BUILD);if(BUILD>=n){qbHp(0,3);return}if(!b){qbHp(1,1);return}
     const A=S.qAuto,l=A&&A.pos===POS?Math.max(0,(A.next-Date.now())/1000)/(A.len||10):1;qbHp((3-b+Math.min(1,l))/3,b);return}
   const Q=S.pq;if(!Q||Q.slide!==cur()?.id)return;if(Q.revealed){qbHp(0,3);return}if(!Q.t0||Date.now()<Q.t0){qbHp(1,1);return}
-  const f=Math.max(0,Q.end-Date.now())/(PQ_T*1000);qbHp(f,pqBall(Q))}
+  const f=Math.max(0,Q.end-Date.now())/((Q.len||PQ_T)*1000);qbHp(f,Q.bonus?1:pqBall(Q))}
 // a guess: the player's ball flies to its slot, hits the foe, drops and wobbles (instant = already there)
 function qbThrow(pid,n,instant){const B=S.qb,i=B.pl.findIndex(p=>p.id===pid);if(i<0||B.thrown[pid])return;B.thrown[pid]=n;const L=$('#qbbl'),pe=document.querySelector(`.qbp[data-p="${CSS.escape(pid)}"]`);if(!L)return;
   const s=qbSlot(i,B.pl.length),src='img/'+QBALL[n][0]+'.webp',b=document.createElement('img');b.className='qbball';b.dataset.p=pid;b.src=src;b.style.left=s.x+'px';b.style.top=s.y+'px';b.style.setProperty('--wd',(-(i*0.37)%2.6).toFixed(2)+'s');L.appendChild(b);
@@ -11865,23 +11941,23 @@ function qbTypesPlace(b,rev,inst){const B=S.qb,X=qbTX(),h=rev?-1:Math.max(0,b-1)
   document.querySelectorAll('#qbt .qbph').forEach(e=>e.classList.toggle('on',+e.dataset.i===h));
   document.querySelectorAll('#qbt .qbcap').forEach(e=>{const i=+e.dataset.i;e.classList.toggle('on',i!==h&&(rev||i<h))});
   document.querySelectorAll('#qbt .qbnum').forEach(e=>{const i=+e.dataset.i;e.classList.toggle('on',i!==h&&!(rev||i<h))})}
-function qbTypesDlg(t,id){if(!id)return `<p>${ll('שלוש דמויות, סוג אחד. הקלף הראשון מתהפך…','Three characters, one type. The first card turns over…')}</p>`;const w=qbWhy(id,t);return `<p${qbFs(w)}>${esc(w)}</p>`}
-function qbTypesRev(t,ok,pl){const nm=pl.filter(p=>ok[p.id]).map(p=>esc(p.name)),l=nm.length?ll('תפסו: ','Caught by: ')+nm.join(', '):ll('הפעם אף אחד לא תפס','Nobody caught it this time');
+function qbTypesDlg(t,id){if(!id&&bnsQ('q-'+t))return `<p>${ll('שלוש דמויות, סוג אחד. הקלף הראשון מתהפך…','Three characters, one type. The first card turns over…')}</p>`;if(!id)return `<p>${ll('שלוש דמויות, סוג אחד. הקלף הראשון מתהפך…','Three characters, one type. The first card turns over…')}</p>`;const w=qbWhy(id,t);return `<p${qbFs(w)}>${esc(w)}</p>`}
+function qbTypesRev(t,ok,pl){const nm=pl.filter(p=>ok[p.id]).map(p=>esc(p.name)),l=bnsQ('q-'+t)?bnsGot(3):nm.length?ll('תפסו: ','Caught by: ')+nm.join(', '):ll('הפעם אף אחד לא תפס','Nobody caught it this time');
   return `<b class="qbrv">${qIcon(t,64)} ${ll(`זה סוג ${TYPE_HE[t]}!`,`It's ${t[0].toUpperCase()+t.slice(1)} type!`)}</b><p class="${l.length>70?'sm2':'sm'}">${l}</p>`}
 function qbSync(){const ids=qbOnTypes();if(!ids){if(S.qb?.k==='t')qbOff();return}
   const it=cur(),t=it.id.slice(2),Q=quizState(),G=S.guesses||{},n=buildOrders().length,b=Math.min(3,BUILD),rev=BUILD>=n,key='t:'+POS+':'+t;
   let B=S.qb;if(B&&(B.key!==key||!$('#qbt')||b<B.b||(B.rev&&!rev)))B=null;
   if(!B){qbFaceLoad();$('#qbt')?.remove();const pl=Q.players,fresh=BUILD===0,HH=Math.round(QB_T.HW*1.1963);S.qb=B={key,k:'t',t,ids,b:-1,h:-1,thrown:{},rev:false,pl,foe:{bx:QB_T.HX,by:QB_T.top+HH+38,hy:QB_T.top+Math.round(HH*.6)}};
     const all=qbTypesCourse(t),ti=all.indexOf(t),opts=all.map(x=>({k:x,ic:qIcon(x,44),b:esc(TYPE_HE[x])}));
-    $('#cv').insertAdjacentHTML('beforeend',qbShell({foe:B.foe,pfw:720,pl,rd:qbReaders(),panel:{top:QB_T.top+HH+92,name:'',cnt:`${ti+1}/${all.length}`,dots:'<i></i><i></i><i></i>'},top:qbTypesTop(ids,t),foeHTML:qbTypesCards(ids),dlg:'',menu:qbMenuHTML(opts)}));
+    $('#cv').insertAdjacentHTML('beforeend',qbShell({foe:B.foe,pfw:720,pl,rd:qbReaders(),panel:{top:QB_T.top+HH+92,name:'',cnt:`${ti+1}/${all.length}`,dots:'<i></i><i></i><i></i>'},top:qbTypesTop(ids,t),foeHTML:qbTypesCards(ids),dlg:'',menu:bnsQ(it.id)?bnsMenu(it.id):qbMenuHTML(opts)}).replace('class="qbt"',bnsQ(it.id)?'class="qbt qbbon"':'class="qbt"'));
     qbMenuMark(null,all.slice(0,ti).filter(x=>!Q.open?.includes(x)));if(fresh&&S.qbNoFlash!==it.id)qbFlash();S.qbNoFlash=null;qbTimer();B.instant=!fresh}
   const inst=B.instant,T=$('#qbt');
   if(b!==B.b){B.b=b;if(inst)T.classList.add('nt');qbTypesPlace(b,rev,inst);
-    $('#qbhn').textContent=b?LL(CAST.chars[ids[b-1]].n):ll('מי הסוג?','Who\'s that type?');document.querySelectorAll('#qbdots i').forEach((d,j)=>{d.className=j<b-1||rev?'done':j===b-1?'on':''});
+    $('#qbhn').textContent=b?LL(CAST.chars[ids[b-1]].n):bnsQ(it.id)?bnsTx(3):ll('מי הסוג?','Who\'s that type?');document.querySelectorAll('#qbdots i').forEach((d,j)=>{d.className=j<b-1||rev?'done':j===b-1?'on':''});
     $('#qbdlg').innerHTML=qbTypesDlg(t,b?ids[b-1]:null)}
-  Q.players.forEach(p=>{const g=G[p.id]?.[t];if(g&&!B.thrown[p.id])qbThrow(p.id,Math.min(3,Math.max(1,g.n||3)),inst)});
+  if(!bnsQ(it.id))Q.players.forEach(p=>{const g=G[p.id]?.[t];if(g&&!B.thrown[p.id])qbThrow(p.id,Math.min(3,Math.max(1,g.n||3)),inst)});
   if(rev&&!B.rev){if(inst)T.classList.add('nt');qbTypesPlace(b,true,inst);qbTerrain(t,inst);
-    const ok={};Q.players.forEach(p=>{const g=G[p.id]?.[t];if(g&&g.g===t)ok[p.id]=Math.min(3,Math.max(1,g.n||3))});
+    const ok={};if(bnsQ(it.id)){if(!inst)bnsHop()}else Q.players.forEach(p=>{const g=G[p.id]?.[t];if(g&&g.g===t)ok[p.id]=Math.min(3,Math.max(1,g.n||3))});
     document.querySelectorAll('#qbdots i').forEach(d=>d.className='done');$('#qbdlg').innerHTML=qbTypesRev(t,ok,Q.players);qbMenuMark(t,qbTypesCourse(t).filter(x=>!Q.open?.includes(x)));qbReveal(ok,inst)}
   if(T.classList.contains('nt'))setTimeout(()=>T.classList.remove('nt'),60);
   qbReadMark();qbTick();B.instant=false}
@@ -11946,7 +12022,7 @@ function tlEnter(it,atEnd){const t=it.id.slice(2),ids=qbTypesIds(t),T0=TK[it.id]
     ${qbTypesTop(ids,t)}<div class="qbfoe" id="tlfoe">${ids.map((id,i)=>`<div class="qbk" data-i="${i}"><div class="tlw">${pkFlip(id,{w:QB_T.HW,fl:true})}<span class="tlbadge tlme">${qIcon(t,Math.round(QB_T.HW*.24))}</span></div></div>`).join('')}</div>
     <div class="tlmons" id="tlmons"></div><div class="tlop" id="tlop"></div><div class="tlfx" id="tlfx"></div>
     <div class="qbpl" id="tlpl">${qbPlHTML(pl,[])}</div>
-    ${qbPanelHTML({top:QB_T.top+HH+92,name:esc(LL(CAST.chars[ids[2]].n)),cnt:`${ti+1}/${all.length}`,dots:'<i class="done"></i><i class="done"></i><i class="done"></i>',dlg:qbTypesRev(t,ok,pl)})}${qbMenuHTML(opts)}
+    ${qbPanelHTML({top:QB_T.top+HH+92,name:esc(LL(CAST.chars[ids[2]].n)),cnt:`${ti+1}/${all.length}`,dots:'<i class="done"></i><i class="done"></i><i class="done"></i>',dlg:qbTypesRev(t,ok,pl)})}${bnsQ('q-'+t)?bnsMenu('q-'+t):qbMenuHTML(opts)}
     <img class="sclect tlhide" id="tllect" src="${W[1]}" alt=""><div class="scbox tlhide" id="tlbox"><b class="scname">${ll(...W[0])}</b><p class="sctx" id="tlx"></p></div></div>`);
   const T=$('#tlt');T._mons=tlMons(it);T.querySelectorAll('#qbhp').forEach(e=>e.id='tlhp');
   qbMenuMark(t,all.slice(0,ti));
@@ -12046,9 +12122,9 @@ function tlOutro(){const L=S.tl,T=$('#tlt'),nx=SEQ[POS+1],nt=/^q-/.test(nx?.id||
     const hk=T.querySelector('#tlfoe .qbk[data-i="0"]');hk.classList.add('hero');hk.style.transform=`translate(${QB_T.HX-QB_T.HW/2}px,${QB_T.top}px)`;
     T.querySelector('.qbph[data-i="0"]')?.classList.add('on');T.querySelectorAll('.qbnum[data-i="1"],.qbnum[data-i="2"]').forEach(e=>e.classList.add('on'));
     [...T.querySelectorAll('#tlpl .qbp')].forEach((e,i)=>{const nm=T.querySelectorAll('#tlpl .qbnm')[i];[e,nm].forEach(x=>{x?.getAnimations().forEach(a=>a.cancel());x?.animate([{translate:'-1500px 0'},{translate:'0 0'}],{duration:600,delay:i*45,easing:'cubic-bezier(.2,.7,.3,1)',fill:'backwards'})})});
-    const m=T.querySelector('#qbmenu');m?.getAnimations().forEach(a=>a.cancel());m?.animate([{translate:'0 180px'},{translate:'0 0'}],{duration:450,easing:'ease-out'});
+    if(bnsQ(nx.id)&&T.querySelector('#qbmenu')){T.querySelector('#qbmenu').outerHTML=bnsMenu(nx.id);T.classList.add('qbbon')}const m=T.querySelector('#qbmenu');m?.getAnimations().forEach(a=>a.cancel());m?.animate([{translate:'0 180px'},{translate:'0 0'}],{duration:450,easing:'ease-out'});
     const all=qbTypesCourse(nt);qbMenuMark(null,all.slice(0,all.indexOf(nt)));
-    const hp=T.querySelector('#tlhp');if(hp){hp.querySelector('#qbhn').textContent=ll('מי הסוג?','Who\'s that type?');hp.querySelector('#qbhc').textContent=`${all.indexOf(nt)+1}/${all.length}`;hp.querySelectorAll('#qbdots i').forEach(d=>d.className='');hp.querySelector('#qbdlg').innerHTML=qbTypesDlg(nt,null);hp.querySelector('#qbhb').style.width='100%';hp.dataset.b='1';
+    const hp=T.querySelector('#tlhp');if(hp){hp.querySelector('#qbhn').textContent=bnsQ(nx.id)?bnsTx(3):ll('מי הסוג?','Who\'s that type?');hp.querySelector('#qbhc').textContent=`${all.indexOf(nt)+1}/${all.length}`;hp.querySelectorAll('#qbdots i').forEach(d=>d.className='');hp.querySelector('#qbdlg').innerHTML=qbTypesDlg(nt,null);hp.querySelector('#qbhb').style.width='100%';hp.dataset.b='1';
       hp.getAnimations().forEach(a=>a.cancel());hp.animate([{translate:'0 420px',opacity:0},{translate:'0 0',opacity:1}],{duration:450,easing:'ease-out'})}},380);
   setTimeout(()=>{if(S.tl===L)go(1)},1250)}
 function tlGo(d){const L=S.tl;if(!L||L.id!==cur()?.id)return false;if(L.out)return d>0?false:true;
@@ -12091,7 +12167,7 @@ const plCen=e=>{const r=e.getBoundingClientRect(),p=$('#plt').getBoundingClientR
 function plEnter(it,atEnd){const R=plRound(it.id),P=PQ[R.key],T0=TK[it.id],W=TK_WHO[T0.who],D=PL_DRAFT[it.id],st=P.set==='stats';
   clearInterval(S.tlT);clearInterval(S.tlMT);S.tl=null;
   const old=S.pq&&S.pq.slide===R.slide?S.pq:null,Q={key:R.key,slide:R.slide,ord:old?.ord||P.items.map((_,i)=>i),i:R.i,revealed:true,got:old?.got||[],t0:0,flipAt:0};
-  $('#cv').innerHTML=qbPqHTML(Q,P,R.it).replace('id="qbt"','id="plt"').replace('class="qbt qbpq"','class="qbt qbpq tlt plt"');
+  $('#cv').innerHTML=qbPqHTML(Q,P,R.it).replace('id="qbt"','id="plt"').replace('class="qbt qbpq','class="qbt qbpq tlt plt');
   const T=$('#plt');S.pl={id:it.id,st,b:atEnd?T0.lines.length-1:0,typing:0,tok:0,busy:false,out:0,D};const L=S.pl;
   T.insertAdjacentHTML('beforeend',`<div class="tlmons" id="plmons"></div><div class="plfx" id="plfx"></div><img class="sclect tlhide" id="pllect" src="${W[1]}" alt=""><div class="scbox tlhide" id="plbox"><b class="scname">${ll(...W[0])}</b><p class="sctx" id="plx"></p></div>`);
   T.querySelectorAll('.pkf').forEach(f=>{f.classList.remove('ft');f.style.removeProperty('--d')});T.querySelectorAll('.pqaft').forEach(e=>e.classList.add('done'));
@@ -12180,10 +12256,10 @@ function qbPqHTML(Q,P,it){const rev=Q.revealed,F=qbPqFoe(it,Q,rev),pl=gamePlayer
   const set=P.set,opts=pqScreenOpts(set).map(x=>({k:x[0],ic:`<img src="img/${x[3]}.webp" alt="">`,b:pqLab(x),s:esc(LL(x[2]))}));
   let dlg='';if(it.pair){const R=F.cards;dlg=R.map(c=>`<p class="two"><b>${esc(LL(CAST.chars[c.id].n))}</b> · ${esc(LL(c.w))}${rev?` <i class="qbud ${c.up?'up':'dn'}">${c.up?'▲':'▼'}</i>`:''}</p>`).join('')}
   else{const w=it.k==='none'&&!rev?'':LL(it.h?.[0]||['','']);dlg=w?`<p${qbFs(w)}>${esc(w)}</p>`:''}
-  if(rev){const o=pqOpt(set,it.k);dlg=`<b class="qbrv"><img src="img/${o[3]}.webp" alt="" style="width:64px;height:64px;image-rendering:pixelated"> ${ll('התשובה:','The answer:')} ${pqLab(o)}</b><p class="sm">${esc(LL(o[2]))}</p>`}
+  if(rev){const o=pqOpt(set,it.k);dlg=`<b class="qbrv"><img src="img/${o[3]}.webp" alt="" style="width:64px;height:64px;image-rendering:pixelated"> ${ll('התשובה:','The answer:')} ${pqLab(o)}</b><p class="sm">${bnsQ(Q.slide)?bnsGot(bnsCards(Q.slide)):esc(LL(o[2]))}</p>`}
   const pos=pqPosOf(Q.key,it.k)+1;
-  const ti=`<div class="qbti"><small><bdi dir="ltr">${P.eb}</bdi></small><b>${esc(LL(it.pair?PQ_PAIR_TI:P.ti))}</b></div>`;
-  return qbShell({foe:S.qb.foe,pfw:two?820:640,pl,rd:qbReaders(),panel:{top:618,name:esc(F.name),cnt:`${pos}/${Q.ord.length}`},top:ti,foeHTML:cards+link,dlg,menu:qbMenuHTML(opts)}).replace('class="qbt"','class="qbt qbpq"')}
+  const ti=`<div class="qbti"><small><bdi dir="ltr">${P.eb}</bdi></small><b>${bnsQ(Q.slide)?bnsTx(bnsCards(Q.slide)):esc(LL(it.pair?PQ_PAIR_TI:P.ti))}</b></div>`;
+  return qbShell({foe:S.qb.foe,pfw:two?820:640,pl,rd:qbReaders(),panel:{top:618,name:esc(F.name),cnt:`${pos}/${Q.ord.length}`},top:ti,foeHTML:cards+link,dlg,menu:bnsQ(Q.slide)?bnsMenu(Q.slide):qbMenuHTML(opts)}).replace('class="qbt"',`class="qbt qbpq${bnsQ(Q.slide)?' qbbon':''}"`)}
 // round 151: the round's opening (before the first character) is the arena itself: a Poké Ball waits in the foe's spot, the options along the bottom
 // round 155 (Eyal): the opening shows two face-down cards (as the other guessing games open), not a Poké Ball
 function qbPqBacks(){const id=Object.keys(CAST?.chars||{})[0]||'_subj';return [1330,1670].map(x=>`<div class="qbcard" style="left:${x-160}px;top:76px">${pkFlip(id,{w:320,fl:true})}</div>`).join('')}
@@ -12196,13 +12272,14 @@ function qbPqIntro(Q,P){qbFaceLoad();const pl=gamePlayers(),key='pi:'+Q.slide;S.
 function qbPqPaint(Q,P,it){const cv=$('#cv'),fresh=!S.qb||S.qb.key!=='p:'+Q.slide+':'+Q.i;qbFaceLoad();cv.innerHTML=qbPqHTML(Q,P,it);const B=S.qb;
   if(Q.revealed)qbMenuMark(it.k,[]);if(fresh&&!Q.revealed)qbFlash();qbTimer();
   qbPqThrows(true);if(Q.revealed){const ok={};(Q.got||[]).forEach(([p,n])=>ok[p]=n);qbReveal(ok,B.wasRev)}qbReadMark();qbTick()}
-function qbPqThrows(first){const Q=S.pq,B=S.qb;if(!Q||!B||B.k!=='p'||!$('#qbt.qbpq'))return;const at=Q.at||{};
+function qbPqThrows(first){const Q=S.pq,B=S.qb;if(!Q||!B||B.k!=='p'||Q.bonus||!$('#qbt.qbpq'))return;const at=Q.at||{};
   B.pl.forEach(p=>{const g=S.gIn?.[p.id]?.['p'+Q.key+'-'+Q.i];if(!g||B.thrown[p.id])return;const n=Math.min(3,Math.max(1,at[p.id]||g.n||3));qbThrow(p.id,n,!!(first&&B.prev[p.id])||Q.revealed&&first)})}
 function pqPhone(me,G){const P=PQ[G.key];if(!P)return '';const it=P.items[G.item],id=G.key+'-'+G.i,mine=(S.myG||{})['p'+id],my=G.scores?.[me.id]||0;
   const head=`<p class="eyebrow">${P.eb} · ${(G.pos??G.i)+1}/${G.n}</p><div class="row" style="justify-content:space-between;align-items:center"><h1 style="margin:0;font-size:26px">${esc(LL(it?.pair?PQ_PAIR_TI:P.ti))}</h1><b class="qsc">${my} ${ll('נק׳','pts')}</b></div>`;
   if(G.done){const E=Object.entries(G.scores||{}),mx=Math.max(0,...E.map(x=>x[1])),tops=E.filter(x=>x[1]===mx&&mx>0).map(x=>esc(person(x[0])?.name||''));return head+`<div class="card center"><h2 style="margin:0">🏆 ${tops.join(' · ')||'—'}</h2><p class="muted" style="margin:6px 0 0">${ll(`צברת ${my} נקודות`,`You scored ${my} points`)}</p></div>`}
   const b=QBALL[G.stage];
   if(G.intro)return head+`<div class="card center"><p style="margin:0">${ll('מסתכלים על האפשרויות במסך: תכף מתחילים.','Look at the options on the screen: starting in a moment.')}</p></div>`;
+  if(G.bonus){const o=G.revealed&&pqOpt(P.set,G.ans);return head+bnsPhone(it.pair?2:1,G.revealed,o?`<p style="margin:0 0 4px;font-weight:700">${it.pair?it.pair.map(([id,w,up])=>`${up?'▲':'▼'} ${esc(LL(CAST.chars[id].n))}`).join(' · '):esc(LL(it.n))}</p><h2 style="margin:4px 0">${pqLab(o)}</h2>`:'')}
   if(G.revealed&&G.ans==='none'&&pqNoNone(P.set)){const o=pqOpt(P.set,'none');return head+`<div class="card center qres"><p style="margin:0 0 4px;font-weight:700">${esc(LL(it.n))}</p><h2 style="margin:4px 0">${pqLab(o)}</h2><p class="muted" style="margin:0 0 6px;font-size:14px">${esc(LL(o[2]))}</p><p style="margin:6px 0 0">${mine?.v==='other'?ll('ניחשת שזה משהו אחר: בדיוק!','You guessed it was something else: exactly!'):ll('הפתעה! בסבב הזה אין ניקוד.','Surprise! No points this round.')}</p></div>`}
   if(G.revealed){const ok=mine&&mine.v===G.ans,o=pqOpt(P.set,G.ans);return head+`<div class="card center qres ${ok?'ok':'no'}"><p style="margin:0 0 4px;font-weight:700">${it.pair?it.pair.map(([id,w,up])=>`${up?'▲':'▼'} ${esc(LL(CAST.chars[id].n))}`).join(' · '):esc(LL(it.n))}</p><h2 style="margin:4px 0">${pqLab(o)}</h2><p class="muted" style="margin:0 0 6px;font-size:14px">${esc(LL(o[2]))}</p>${ok?`<img src="img/${QBALL[mine.n][0]}.webp" alt="" style="width:64px;height:64px;image-rendering:pixelated"><p style="margin:4px 0 0"><b>${ll(`צדקת! ${4-mine.n} נק׳`,`Correct! ${4-mine.n} pts`)}</b></p>`:`<p class="muted" style="margin:6px 0 0">${mine?ll('לא הפעם.','Not this time.'):ll('לא ניחשת הפעם.','No guess this time.')}</p>`}</div>`}
   return head+`<div class="card qnow"><img src="img/${b[0]}.webp" alt="" style="width:46px;height:46px;image-rendering:pixelated"><span><b>${esc(LL(it.n))}</b><br>${ll(`ניחוש נכון עכשיו: <b>${b[1]} · ${b[2]} נק׳</b>. מהר יותר = כדור טוב יותר.`,`A correct guess now: <b>${b[1]} · ${b[2]} pts</b>. Faster = a better ball.`)}<br><span class="gend" data-end="${G.end}"></span></span></div>
@@ -12234,10 +12311,12 @@ function leagueTable(){const L=S.league||{},T={};gamePlayers().forEach(p=>T[p.id
   Object.entries(L.guess||{}).forEach(([id,v])=>{if(T[id]&&v>0){T[id].pts+=v;T[id].by.guess=v}});
   return Object.values(T).sort((a,b)=>b.pts-a.pts||a.p.name.localeCompare(b.p.name))}
 const leagueAny=()=>Object.keys(S.league||{}).some(k=>Object.values(S.league[k]||{}).some(v=>v>0));
-// a player's league balls: memory, battles and the red Gyarados give Poké Balls (1 each); the quizzes' points are shown as Ultra/Great/Poké Balls
+// a player's league balls: memory and battles give Poké Balls (1 each), the red Gyarados a Master Ball (5, round 209); the quizzes' points are shown as Ultra/Great/Poké Balls
 function leagueBalls(id,L0){const L=L0||S.league||{},o=[];(ROOM.legacy?['mem','bt','red']:['bt']).forEach(g=>{for(let i=0;i<(+L[g]?.[id]||0);i++)o.push(3)});
   if(!ROOM.legacy){for(let i=0;i<Math.floor((+L.mem?.[id]||0)/2);i++)o.push(2)}
-  [...(ROOM.legacy?[]:['lake','rk']),'quiz','types','guess','pq-stats','pq-evo','walk'].forEach(g=>{let v=+L[g]?.[id]||0;while(v>=3){o.push(1);v-=3}if(v===2)o.push(2);if(v===1)o.push(3)});return o}
+  [...(ROOM.legacy?[]:['lake','rk']),'quiz','types','guess','pq-stats','pq-evo','walk'].forEach(g=>{let v=+L[g]?.[id]||0;if(g==='lake'&&v>=5&&S.league?.red?.[id]){o.push(4);v-=5}while(v>=3){o.push(1);v-=3}if(v===2)o.push(2);if(v===1)o.push(3)});return o}
+// the legend names the Master Ball only once somebody has it (a surprise until then)
+const lgKinds=()=>!ROOM.legacy&&Object.values(S.league?.red||{}).some(v=>v>0)?[4,1,2,3]:[1,2,3];
 function leagueRow(ctx){return qRowHTML(ctx,gamePlayers(),p=>({bang:'',balls:leagueBalls(p.id)}))}
 function leagueBox(compact){return `<div class="lgbox ${compact?'cmp':''}"><p class="lgh">🏆 ${ll('ליגת הערב','THE EVENING LEAGUE')}</p><div class="mrow qsm" style="--cols:${qCols(gamePlayers().length,4)}">${leagueRow('lgbox')}</div></div>`}
 function leagueBoxOld(compact){const T=leagueTable();let rank=0,prev=null;
@@ -12286,7 +12365,7 @@ function lgpPack(list,pw,d,seed){const r=rng('lgp|'+seed),B=list.map(x=>typeof x
   const q=2,nb=Math.max(4,Math.ceil(pw/q)),w=Math.max(1,Math.round(d/q)),H=new Array(nb).fill(0),out=[];let cum=0;
   B.forEach(o=>{const n=o.n;let best=null;for(let c=Math.floor(w/2);c<=nb-Math.ceil(w/2);c++){let y=0;for(let k=c-Math.floor(w/2);k<c-Math.floor(w/2)+w;k++)y=Math.max(y,H[k]);const sc=y+Math.abs(c-nb/2)*q*.5+r()*2;if(!best||sc<best.sc)best={c,y,sc}}
     const c0=best.c-Math.floor(w/2);for(let k=c0;k<c0+w;k++){const u=(k-best.c+.5)/(w/2);H[k]=Math.max(H[k],best.y+d*(.42+.38*Math.sqrt(Math.max(0,1-u*u))))}
-    out.push({n,g:o.g,v:4-n,x:best.c*q-pw/2,y:best.y+d/2,at:cum});cum+=4-n});
+    out.push({n,g:o.g,v:qbVal(n),x:best.c*q-pw/2,y:best.y+d/2,at:cum});cum+=qbVal(n)});
   return {balls:out,h:Math.max(0,...H)}}
 function lgpBfs(grid,a,b){const R=grid.length,C=grid[0].length,ok=(x,y)=>x>=0&&y>=0&&x<C&&y<R&&grid[y][x]!=='#',key=(x,y)=>y*C+x,prev=new Map([[key(...a),null]]),q=[a];
   while(q.length){const[x,y]=q.shift();if(x===b[0]&&y===b[1])break;for(const[dx,dy]of[[0,1],[1,0],[-1,0],[0,-1]]){const nx=x+dx,ny=y+dy;if(ok(nx,ny)&&!prev.has(key(nx,ny))){prev.set(key(nx,ny),[x,y]);q.push([nx,ny])}}}
@@ -12308,7 +12387,7 @@ function lgpHTML(key){const L=lgpLayout(),{G,kb,W,gx,P,sc,d}=L,st=S.lgp?.key===k
   const piles=P.map((p,i)=>`<div class="lgpp" data-i="${i}" style="left:${p.x}px;top:${p.base}px;z-index:${Math.round(p.base)}">${p.balls.map((b,j)=>`<img class="lgpb" data-j="${j}" src="img/${QBALL[b.n][0]}.webp" alt="" style="width:${d.toFixed(1)}px;left:${(b.x-d/2).toFixed(1)}px;top:${(-b.y-d/2).toFixed(1)}px">`).join('')}<em class="lgpn" style="bottom:${done?p.h+6:6}px">${done?p.r.pts:0}</em></div>`).join('');
   const walkers=P.map((p,i)=>{const n=twAv(p.r.p),[x,y]=done?[p.wx,p.wy]:[p.sx,p.sy];return `<div class="lgpw${p.seated||done?'':' late'}" data-i="${i}" data-n="${n}" style="left:${x}px;top:${y}px;z-index:${Math.round(y)+1};--sc:${sc}"><i class="lks" style="${owStyle(n)};background-position:${owPos(n,done?'d':'u',0)}"></i>${gymMonHTML(p.r.p.id,kb,G.cs,G.t*kb)}<b>${esc(p.r.p.name)}</b></div>`}).join('');
   const outs=L.O.map(o=>{const n=twAv(o.r.p);return `<div class="lgpw lgpo" data-n="${n}" style="left:${o.pos[0]}px;top:${o.pos[1]}px;z-index:${Math.round(o.pos[1])+1};--sc:${sc}"><i class="lks" style="${owStyle(n)};background-position:${owPos(n,'u',0)}"></i>${gymMonHTML(o.r.p.id,kb,G.cs,G.t*kb)}<b>${esc(o.r.p.name)}</b></div>`}).join('');
-  const W0=lgpWho(),side=1920-W,lg=[1,2,3].map(n=>`<span><img src="img/${QBALL[n][0]}.webp" alt="">${QBALL[n][1]} <b>${QBALL[n][2]}</b></span>`).join('');
+  const W0=lgpWho(),side=1920-W,lg=lgKinds().map(n=>`<span><img src="img/${QBALL[n][0]}.webp" alt="">${QBALL[n][1]} <b>${QBALL[n][2]}</b></span>`).join('');
   return `<div class="st lgp${done?' grown':''}" id="lgp" dir="${EN?'ltr':'rtl'}">
     <div class="lgpgym" id="lgpgym" style="left:${gx}px;width:${W}px"><div class="lgpgin" id="lgpgin" style="width:${W}px;height:1080px">${twGymInner(G,kb,null)}</div><i class="lgpdim"></i></div>
     <div class="lgplay" id="lgplay">${piles}${walkers}${outs}</div><div class="lgpfly" id="lgpfly"></div>
@@ -12626,7 +12705,7 @@ function botTick(){if(!isScreen()||!isRehearsal()||!S.screenOn)return;const it=c
   // battles: a gut guess, sometimes late
   const G=S.btg;if(G&&it.id==='d-battle'&&G.phase==='guess')B.forEach(id=>once('bt'+G.id+id,1000+Math.random()*BT_T*800,()=>put(id,{['b'+G.id]:Math.random()<.6?S.bt.win:brnd(['a','b'])})));
   // stats / evolution: guess at a random stage, right more often on the later hints
-  const Q=S.pq;if(Q&&it.id===Q.slide&&!Q.revealed&&!Q.done&&!Q.intro)B.forEach(id=>{if(S.gIn?.[id]?.['p'+Q.key+'-'+Q.i])return;if(Math.random()<.22+.08*Q.stage){const right=Math.random()<.35+.15*Q.stage;put(id,{['p'+Q.key+'-'+Q.i]:{v:pqItem().k==='none'&&pqNoNone(PQ[Q.key].set)?(right?'other':brnd(pqScreenOpts('evo').map(o=>o[0]))):right?pqItem().k:brnd(pqOpen()),n:Q.stage}})}});
+  const Q=S.pq;if(Q&&it.id===Q.slide&&!Q.bonus&&!Q.revealed&&!Q.done&&!Q.intro)B.forEach(id=>{if(S.gIn?.[id]?.['p'+Q.key+'-'+Q.i])return;if(Math.random()<.22+.08*Q.stage){const right=Math.random()<.35+.15*Q.stage;put(id,{['p'+Q.key+'-'+Q.i]:{v:pqItem().k==='none'&&pqNoNone(PQ[Q.key].set)?(right?'other':brnd(pqScreenOpts('evo').map(o=>o[0]))):right?pqItem().k:brnd(pqOpen()),n:Q.stage}})}});
   // the lake: swim around, answer the question, offer a theory
   if(S.ctr&&it.id===S.ctr.id){const mv=S.mv||(S.mv={});B.forEach(id=>{const o=mv[id]||{};if(Math.random()<.25)mv[id]={d:Math.random()<.35?'':brnd(['u','d','l','r']),s:S.ctr.sid,t:Math.random()<.08?Date.now():(o.t||0)}})}
   if(S.tw&&(it.id==='cover'||it.kind==='town'))twBots(B);
@@ -12650,7 +12729,7 @@ function botTick(){if(!isScreen()||!isRehearsal()||!S.screenOn)return;const it=c
   else if(CM&&it.kind==='cmt'&&CM.ph==='guess'){const r=CM.r,o=CM.ord[r];B.forEach(id=>once('cm'+r+id,1500+Math.random()*8000,()=>{const a=['d','m','w'];for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}put(id,{['cm'+r]:(Math.random()<.55?o:a).join('')})}))}
   if(S.why&&(it.kind==='why'||(it.id==='s-lth'&&S.why.ph==='run')))B.forEach(id=>once('th'+id,1200+Math.random()*7000,()=>put(id,{th:brnd(WHY_BOTS())})));
   // who's that type: guesses go through the real docs, like phones
-  if(/^q-/.test(it.id)){const t=it.id.slice(2),n=Math.min(3,BUILD);if(n>0)B.forEach(id=>{if(S.guesses?.[id]?.[t])return;if(Math.random()<.15*n){const g=Math.random()<.2+.25*n?t:brnd(Object.keys(TYPE_HE));S.db.doc('stage/q-'+id).set({[t]:{g,n,at:now}},{merge:true}).catch(()=>{})}})}
+  if(/^q-/.test(it.id)&&!bnsQ(it.id)){const t=it.id.slice(2),n=Math.min(3,BUILD);if(n>0)B.forEach(id=>{if(S.guesses?.[id]?.[t])return;if(Math.random()<.15*n){const g=Math.random()<.2+.25*n?t:brnd(Object.keys(TYPE_HE));S.db.doc('stage/q-'+id).set({[t]:{g,n,at:now}},{merge:true}).catch(()=>{})}})}
   if(it.id==='x-guess')B.forEach(id=>{if(roster().find(p=>p.id===id)?.role==='self')return;once('cg'+id,1500+Math.random()*9000,()=>{const T=Object.keys(TYPE_HE);put(id,{cg:{t:[brnd(T),brnd(T)].filter((x,i,a)=>a.indexOf(x)===i),s:brnd(CG_ST),e:brnd(CG_EV)}})})});
   // chatter on trainer talks, rounds and breaks
   if(/^(tr|b|r)\d$/.test(segAt(POS))&&Math.random()<.09){const id=brnd(B),l=brnd(BOT_SAY);S.db.doc('stage/say-'+id).set({t:LL(l),at:now}).catch(()=>{})}}
@@ -13284,6 +13363,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 208d · 17/12 16:53';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 209 · 17/12 17:36';document.body.appendChild(t)}
 boot();
 </script>
