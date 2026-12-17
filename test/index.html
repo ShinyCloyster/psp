@@ -3396,7 +3396,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1797531267';
+const BUILDV='1797550880';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -5633,7 +5633,8 @@ function bindPhone(){
 // SCREEN: deck + live snapshots + Hall of Fame
 // =====================================================================
 let SEQ=[],POS=+(store.get('psp-pos')||0),BUILD=0,SUB=0,HOF=0;
-const HOF_STEPS=['intro','board','ball','reveal','oak','gaps','legend','map'];
+// round 209e (Eyal): new rooms open the Hall straight on the board; its opening sentence moved into x-finale (finaleMerge)
+const HOF_STEPS=(ROOM.legacy?['intro']:[]).concat(['board','ball','reveal','oak','gaps','legend','map']);
 const OAK_STEPS=['oak','gaps','legend','map'];
 async function startScreen(){
   const app=$('#app');
@@ -5982,7 +5983,7 @@ function show(fresh,atEnd){{const rb=$('#roombadge'),it=SEQ[POS];if(rb){rb.style
   cvBg();
   const cv=$('#cv');cv.classList.remove('ctron','twcover');document.body.classList.remove('twcov');
   if(trMeetOn(it))trMeet(it);else if(svOn(it))svEnter(it);else if(emOn(it))emEnter(it);else if(csOn(it))csEnter(it);else if(it.kind==='slide'){
-    cv.innerHTML=slideHTML(S.slides[it.i].html);cv.firstElementChild?.classList.add('fadein');if(/^(cover|x-finale|x-trainer-\d|o-friends)$/.test(it.id))cv.firstElementChild?.classList.add('bgsec');
+    cv.innerHTML=slideHTML(S.slides[it.i].html);cv.firstElementChild?.classList.add('fadein');if(/^(cover|x-finale|x-trainer-\d|o-friends)$/.test(it.id))cv.firstElementChild?.classList.add('bgsec');if(it.id==='x-finale')finaleMerge(cv);
     if(it.id==='cover'){const red=cv.querySelector('img[alt="tr-red"]');if(red){red.parentElement.style.visibility='hidden';cv.firstElementChild.insertAdjacentHTML('beforeend','<div id="lobby"></div>');S.lobbyShown=new Set()}}
     const qr=cv.querySelector('img[alt="QR"]');if(qr)qr.parentElement.outerHTML='<div id="dialbox" style="width:800px;height:800px;margin-inline-start:-40px;flex:none;position:relative;display:flex;align-items:center;justify-content:center"></div>';
     const n=buildOrders().length;BUILD=atEnd?n:0;applyBuilds();
@@ -12815,6 +12816,8 @@ function hofStep(d){
     return false;
   }
 }
+function finaleMerge(cv){if(ROOM.legacy)return;const p=[...cv.querySelectorAll('#x-finale p')].find(e=>/600/.test(e.textContent));if(!p)return;const n=subjectName();
+  p.textContent=ll(`כל התשובות נאספו. לפני שפותחים את הפוקבול: נראה איך התשובות שלכם, אחת אחרי השנייה, בונות את הפוקימון של ${n}.`,`All the answers are in. Before we open the Poké Ball: let's see how your answers, one after another, build ${n}'s Pokémon.`)}
 function hofShell(eb,title,sub,inner){return `<div class="st">${eb?`<div class="eb">${eb}</div>`:''}${title?`<div class="ttl">${title}</div>`:''}${sub?`<div class="sub">${sub}</div>`:''}${inner}</div>`}
 function renderHof(){
   const cv=$('#cv'),R=S.R,n=esc(subjectName()),step=HOF_STEPS[HOF],ax=S.engine.axes;
@@ -13373,6 +13376,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 209c · 17/12 20:14';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 209e · 18/12 01:41';document.body.appendChild(t)}
 boot();
 </script>
