@@ -666,6 +666,7 @@ body:has(.rcbar) .col{padding-bottom:124px}
 .lgxu{position:absolute;width:0;height:0}.lgxu .lks{position:absolute;left:-34px;top:-6px;transform:scale(var(--k));transform-origin:50% 0;z-index:3}
 .lgxu>b{position:absolute;left:0;top:calc(66px*var(--k));transform:translateX(-50%);white-space:nowrap;max-width:var(--w);box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;background:rgba(32,16,25,.82);color:#fff;font:700 var(--f)/1.2 'Rubik',Arial;padding:2px 9px;border-radius:8px;z-index:4}
 .lgxu.out>.lks,.lgxu.out>b{filter:brightness(.6) saturate(.5)}
+.lgxu.joy .lgxp{top:-158px}.lgxu.joy>.lks{animation:lgxhop .34s 3 ease-out}.lgxu.joy .lgxs{animation:lgxidle .7s steps(2) infinite,lgxhop .34s .08s 3 ease-out}@keyframes lgxhop{45%{translate:0 -20px}}
 .lgxu.win>b{background:#F2C94C;color:#2B1923}
 .lgxp{position:absolute;left:0;top:-70px;transform:translateX(-50%);z-index:40;font:400 34px var(--pixel);color:#fff;-webkit-text-stroke:8px #2B1923;paint-order:stroke fill;white-space:nowrap;animation:lgxpt 1.5s ease-out forwards;direction:ltr}.lgxp.g{color:#F2C94C;font-size:46px}@keyframes lgxpt{0%{opacity:0;margin-top:24px}15%{opacity:1}75%{opacity:1}100%{opacity:0;margin-top:-34px}}
 .lgxb{position:absolute;top:20px;width:800px;height:1040px;color:#fff;font-family:'Rubik',Arial}
@@ -3379,7 +3380,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1797515793';
+const BUILDV='1797519191';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -9792,6 +9793,8 @@ const lgxMini=(bg,px,ty,cls,st)=>`<div class="lgxm ${cls||''}" data-ty="${ty}" s
 function lgxUnits(i,P){const n=P.length,two=n>8,per=two?Math.ceil(n/2):n,w=Math.min(170,Math.floor(two?1010/(per+.5):880/n)),px=two?96:n>6?112:128,k=two?.95:1.2,dy=$('#lgxr').src.includes('champ')?105:0;document.querySelectorAll('.lgxu').forEach(e=>e.remove());
   $('#lgxin').insertAdjacentHTML('beforeend',P.map((p,j)=>{const r=two&&j>=per?1:0,c=r?j-per:j,m=r?n-per:per,x=Math.round(520+(c-(two?per-.5:m-1)/2+(r?.5:0))*w),y=dy+(two?(r?748:608):728),a=twAv(p),M=lgxMon(p,i),b=px*(WM_BIG.has(M.sp)?2:1);
     return `<div class="lgxu" data-u="${esc(p.id)}" data-p="${esc(p.id)}" data-x="${x}" data-y="${y}" style="left:${x}px;top:${y}px;z-index:${30+r};--k:${k};--w:${w-6}px;--f:${n>10?16:20}px">${lgxMini(wmBg(M.sp,0,0,b),b,M.ty,'','--ay:-30px')}<i class="lks" style="${owStyle(a)};background-position:${owPos(a,'u',0)}"></i><b><bdi>${esc(p.name)}</bdi></b></div>`}).join(''))}
+// the winner and their Pokémon turn to us and hop while the points land
+function lgxJoy(p){const u=lgxU(p.id),m=u?.querySelector('.lgxm'),i=m?.firstChild;if(!u||u.classList.contains('joy'))return;u.querySelector('.lks').style.backgroundPosition=owPos(twAv(p),'d',0);if(i)i.style.backgroundPositionY=parseFloat(i.style.backgroundPositionY)-parseFloat(m.style.getPropertyValue('--px'))+'px';u.classList.add('joy')}
 function lgxFoes(D){document.querySelectorAll('.lgxf').forEach(e=>e.remove());const y=$('#lgxr').src.includes('champ')?545:S.lgx.D.P.length>8?465:490;
   $('#lgxin').insertAdjacentHTML('beforeend',D.map((d,i)=>{const x=D.length>1?[400,640][i]:520,px=160;return lgxMini(`background-image:url(img/tl-mons.png?v=208);background-size:${px*2}px ${TL_MN*px*4}px;background-position:0 ${-(TL_MI[d]*4+1)*px}px`,px,LGX_T[d],'lgxf',`left:${x}px;top:${y}px;z-index:25`)}).join(''));
   document.querySelectorAll('.lgxf').forEach((e,i)=>{e.dataset.x=D.length>1?[400,640][i]:520;e.dataset.y=y})}
@@ -9817,7 +9820,7 @@ async function lgxPlay(){const X=S.lgx,{P,C,sc,tot,rooms}=X.D,live=()=>S.lgx===X
       grp.forEach(p=>{const u=lgxU(p.id);u?.firstChild.classList.add('ko');u?.classList.add('out');pop(p)});onFall(grp);await W(step(j,V.length))}
     // the last one(s) standing: one big attack on both
     const win=P.filter(p=>val(p)===top);win.forEach(p=>{lgxU(p.id)?.classList.add('win');F.forEach(f=>lgxShoot(mon(p),f,{big:1}))});if(win[0])fxSfx(mon(win[0])?.dataset.ty,.5);await W(LGX_FLY+90);F.forEach(f=>lgxFx(f,'hit',320));await W(300);F.forEach(f=>f.classList.add('ko'));sfx('sfx-faint-fall',.4);
-    win.forEach(p=>pop(p,1));onFall(win);sfx('sfx-caught-mon',.45);await W(1300);return win};
+    win.forEach(p=>{pop(p,1);lgxJoy(p)});onFall(win);sfx('sfx-caught-mon',.45);await W(1300);return win};
   let i=0;const head=(f,g)=>{const c=C.find(c=>c.g===g);lgxHead(`<img class="big" src="${chr(f).b}" alt=""><div><small>${EN?`BATTLE ${i+1} OF ${T}`:`קרב ${i+1} מתוך ${T}`}</small><h2>${esc(chrName(f))}</h2><p>${c?.img?`<img src="${c.img}" alt="">`:''}${esc(c?.nm||'')}</p></div>`)};
   music('mus-fr-gymbattle',{vol:.3});
   for(const [k,F] of rooms){const first=F.find(([,g])=>C.some(c=>c.g===g));X.skip=false;if(k==='champ')music('mus-fr-final',{vol:.34});
@@ -9844,7 +9847,7 @@ async function lgxLast(W){const X=S.lgx,{P,tot}=X.D,top=Math.max(...P.map(p=>tot
   const us=async v=>{U.forEach(o=>lgxShoot(o.m,pk,{big:1}));fxSfx(U[0].m.dataset.ty,.5);await W(LGX_FLY+90);lgxFx(pk,'hit',320);set(ph,v)};
   await us(38);await W(1400);
   U.forEach(o=>lgxShoot(pk,o.m,{big:1}));sfx('sfx-thunder',.5);$('#lgxa').classList.add('lgxsh');await W(LGX_FLY+90);U.forEach(o=>{lgxFx(o.m,'hit',320);set(o.h,7)});await W(350);$('#lgxa')?.classList.remove('lgxsh');sfx('sfx-excl',.4);await W(1500);
-  await us(0);await W(600);pk.classList.add('ko');ph.classList.add('bye');cmtCry(25,.35);sfx('sfx-faint-fall',.45);await W(1200)}
+  await us(0);await W(600);pk.classList.add('ko');ph.classList.add('bye');cmtCry(25,.35);sfx('sfx-faint-fall',.45);win.forEach(lgxJoy);await W(1200)}
 // the champion(s): a short podium in the Champion's room, and the final table
 function lgxEnd(anim){const X=S.lgx,{P,C,tot}=X.D;X.ph='done';X.skip=false;C.forEach(c=>X.rev[c.g]=Object.fromEntries(P.map(p=>[p.id,1])));lgxTable(anim);lgxNow('');$('#lgxk').classList.remove('on');
   const V=[...new Set(P.map(p=>tot[p.id]).filter(v=>v>0))].sort((a,b)=>b-a).slice(0,3),R=V.map(v=>P.filter(p=>tot[p.id]===v));lgxRoom('champ',[]);
@@ -13281,6 +13284,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 208c · 17/12 15:56';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 208d · 17/12 16:53';document.body.appendChild(t)}
 boot();
 </script>
