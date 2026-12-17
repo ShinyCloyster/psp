@@ -3395,7 +3395,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1797521792';
+const BUILDV='1797528805';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -10976,7 +10976,7 @@ const pqPosOf=(key,k)=>{const o=S.pqPos?.[key];const i=o?o.indexOf(k):-1;return 
 function leagueSpot(){if(SEQ.some(x=>x.id==='x-league'))return;const G=['s-memory','c-memory','d-battle','quizwin','pq-stats','pq-evo'];let last=null;for(let i=SEQ.length-1;i>=0;i--){if(!G.includes(SEQ[i].id))continue;if(last&&G.includes(SEQ[i+1]?.id))continue;if(!last&&/^pq-/.test(SEQ[i].id)){SEQ[i].final=true;last=SEQ[i];continue}if(last)continue;const it={kind:'league',id:'league',fin:true};last=it;SEQ.splice(i+1,0,it)}}
 // round 51: in new rooms trainer n comes between course 2n+1 and course 2n+2 (not at the start of the part)
 function trMid(){if(ROOM.legacy)return;[1,2,3].forEach(n=>{const i=SEQ.findIndex(x=>x.id==='x-trainer-'+n);if(i<0)return;let j=-1;SEQ.forEach((x,k)=>{if(courseOf(x.id)===2*n+1)j=k});if(j<0)return;const it=SEQ.splice(i,1)[0];if(j>i)j--;SEQ.splice(j+1,0,it)})}
-function seqDrop(){if(!ROOM.legacy)SEQ=SEQ.filter(x=>x.id!=='pq-stats'&&x.id!=='quizwin'&&x.id!=='k-questionnaire'&&x.id!=='c-pop'&&x.id!=='d-thinker'&&x.id!=='d-battle');else SEQ=SEQ.filter(x=>x.id!=='ev-move'&&x.id!=='pq-ev-move')}
+function seqDrop(){if(!ROOM.legacy)SEQ=SEQ.filter(x=>x.id!=='pq-stats'&&!(x.id==='pq-evo'&&twOn())&&x.id!=='quizwin'&&x.id!=='k-questionnaire'&&x.id!=='c-pop'&&x.id!=='d-thinker'&&x.id!=='d-battle');else SEQ=SEQ.filter(x=>x.id!=='ev-move'&&x.id!=='pq-ev-move')}
 function buildSeq(){const sk=skipSet();S.skipKey=JSON.stringify([...sk].sort());SEQ=[];S.slides.forEach((s,i)=>{if(!slideOn(s.id,sk))return;if(s.id==='closing')SEQ.push({kind:'awards',id:'awards'});if(s.id==='s-science')SEQ.push({kind:'lake',id:'s-lake'});if(s.id==='s-paradigm')SEQ.push({kind:'pika',id:'s-pika'});if(s.id==='s-buzz'&&!ROOM.legacy)SEQ.push({kind:'kq',id:'o-quiz'});else SEQ.push({kind:'slide',i,id:s.id});if(s.id==='c-thinkers')SEQ.push({kind:'cmt',id:'c-cmt'});if(s.id==='s-science')SEQ.push({kind:'why',id:'s-why'});if(s.id==='x-finale')SEQ.push({kind:'hof',id:'hof'});if(s.id==='t-steel')SEQ.push({kind:'quizwin',id:'quizwin'})});seqDrop();trMid();if(twOn()){const c=SEQ.findIndex(x=>x.id==='cover');if(c>=0)SEQ.splice(c+1,0,{kind:'town',id:'w-pewter'});TW_AT.forEach(([id,w])=>{const k=w.course?SEQ.findIndex(x=>x.kind==='slide'&&courseOf(x.id)===w.course):SEQ.findIndex(x=>x.id===w.before);if(k>0)SEQ.splice(k,0,{kind:'town',id})});Object.entries(SC_DROP).forEach(([id,L])=>{const a=SEQ.findIndex(x=>x.id===L[0]);if(a<0)return;const pre=SEQ.slice(0,a).filter(x=>L.includes(x.id)).length;SEQ=SEQ.filter(x=>!L.includes(x.id));SEQ.splice(a-pre,0,{kind:'scene',id})});Object.entries(SC).forEach(([id,c])=>{if(!c.before||(c.skip&&sk.has('c'+c.skip)))return;const a=SEQ.findIndex(x=>x.id===c.before);if(a>=0)SEQ.splice(a,0,{kind:'scene',id})})}pqShuffle();leagueSpot()}
 function skipSync(){if(!isScreen()||!S.slides||!SEQ.length)return;const k=JSON.stringify([...skipSet()].sort());if(k===S.skipKey)return;const id=cur()?.id,old=SEQ.slice(0,POS+1).map(x=>x.id);buildSeq();
   let p=SEQ.findIndex(x=>x.id===id);if(p<0){p=0;old.forEach(o=>{const j=SEQ.findIndex(x=>x.id===o);if(j>=0)p=j})}POS=p;HOF=0;SUB=0;show(true)}
@@ -13363,6 +13363,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 209 · 17/12 17:36';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 209b · 17/12 19:33';document.body.appendChild(t)}
 boot();
 </script>
