@@ -716,6 +716,17 @@ body:has(.rcbar) .col{padding-bottom:124px}
 @keyframes pvnod{50%{translate:0 5px}}
 .pvin .mna.pvev:not(.pvfaint):not(.pvhit):not(.pvnod) .lks{animation:pvbob 1.1s steps(2) infinite}
 @keyframes pvbob{50%{translate:0 -2px}}
+.xtin .mna[data-k^="tx"] .lsbub{top:-58px}.xtin .mna[data-k^="cp"] .lsbub{top:-66px}
+.xtst .lspan h2{font-size:38px}
+#lspan[data-sec="cha"] .exsec.cha{display:flex}
+.xtst .exmon.flat .exq{display:none;font:400 26px var(--pixel);color:#8A93B8;padding:6px 14px}.xtst .exmon.flat.hid .xtty{display:none}.xtst .exmon.flat.hid .exq{display:block}
+.xtst .exmon.flat img{height:64px;width:76px}
+.xtst .lsmap .lsname{left:14px;right:auto}
+.xtin .lsbub.bang{scale:.6;transform-origin:0 0}
+.xtin .lsbub.xtic{top:-56px;padding:3px;border-radius:9px;line-height:0}.xtin .lsbub.xtic img{width:20px;height:20px;display:block}.xtin .lsbub.xtic::after{bottom:-6px;border-width:5px;border-top-width:7px}
+.exlab.all small{font-size:17px;font-weight:700;color:#2B1923}
+.exlab.all .exl{animation:expulse 1.3s ease-in-out 3}
+.xtin .mna[data-k^="tx"] .lks{image-rendering:pixelated}
 .pvin.laugh .mna[data-p] .lks{animation:pvhop .3s 4 ease-in-out}
 /* round 129: Joey's entertainment unit in op-4 */
 .jymap{transition:opacity .5s}.jymap.off{opacity:0;pointer-events:none}
@@ -3325,7 +3336,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1797493876';
+const BUILDV='1797501714';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -5669,8 +5680,8 @@ const PLAN_OLD=[['open',ll('פתיחה','Opening'),7,'cover'],['c1',ll('חלק 1
 //   a trainer's walk sits in the course before it (c2 / c3 / c4), a skipped trainer's segment is never logged, so it never counts as late
 const PLAN=ROOM.legacy?PLAN_OLD:[['open',ll('פתיחה','Opening'),5,'cover'],['c1',ll('חלק 1','Part 1'),13,'x-part-1'],['r1',ll('סבב 1','Round 1'),7,'x-round-1'],['b1',ll('הפסקה 1','Break 1'),5,'x-break-1'],
  ['c2',ll('חלק 2','Part 2'),15,'x-part-2'],['tr1',ll('המאמן הראשון','Trainer 1'),5,'x-trainer-1'],['c2b',ll('חלק 2 · המשך','Part 2 · continued'),12,'c-divider'],['r2',ll('סבב 2','Round 2'),7,'x-round-2'],['b2',ll('הפסקה 2','Break 2'),5,'x-break-2'],
- ['c3',ll('חלק 3','Part 3'),15,'x-part-3'],['tr2',ll('המאמן השני','Trainer 2'),5,'x-trainer-2'],['c3b',ll('חלק 3 · המשך','Part 3 · continued'),11,'f-divider-2'],['r3',ll('סבב 3 ומיו','Round 3 and Mew'),7,'x-round-3'],['b3',ll('הפסקה 3','Break 3'),5,'x-break-3'],
- ['c4',ll('חלק 4','Part 4'),10,'x-part-4'],['tr3',ll('המאמן השלישי','Trainer 3'),5,'x-trainer-3'],['c4b',ll('חלק 4 · המשך','Part 4 · continued'),17,'h-divider'],['hof',ll('היכל התהילה','Hall of Fame'),19,'x-finale'],['end',ll('סיום','End'),1,'closing']];
+ ['c3',ll('חלק 3','Part 3'),15,'x-part-3'],['tr2',ll('המאמן השני','Trainer 2'),5,'x-trainer-2'],['c3b',ll('חלק 3 · המשך','Part 3 · continued'),14,'f-divider-2'],['r3',ll('סבב 3 ומיו','Round 3 and Mew'),7,'x-round-3'],['b3',ll('הפסקה 3','Break 3'),5,'x-break-3'],
+ ['c4',ll('חלק 4','Part 4'),10,'x-part-4'],['tr3',ll('המאמן השלישי','Trainer 3'),5,'x-trainer-3'],['c4b',ll('חלק 4 · המשך','Part 4 · continued'),15,'h-divider'],['hof',ll('היכל התהילה','Hall of Fame'),19,'x-finale'],['end',ll('סיום','End'),1,'closing']];
 const PLAN_START={};{let t=0;PLAN.forEach(p=>{PLAN_START[p[0]]=t;t+=p[2]})}
 // a dialogue scene stands where its part's opening slide was
 const planId=it=>it?.kind==='scene'?SC[it.id].drop?.[0]:it?.id;
@@ -7251,7 +7262,7 @@ function scBeats(id){const cf=SC[id],nT=scRoute().filter(s=>s.t).length;
 // round 125: does professor 1 present his own trainer (the Lab's casting card or the admin plan, setup/<code>~asset-chars.eyTr; default no since round 154)
 const eyTrOn=()=>ROOM.legacy||S.assets?.chars?.eyTr===true; // round 154: default OUT; the admin screen's plan turns it on
 function scStage(B,b){for(let i=b;i>=0;i--)if(B[i].st)return {st:B[i].st,at:i};return {st:'gym',at:0}}
-function scEnter(it,atEnd){const n=scBeats(it.id).length;S.sc={id:it.id,b:atEnd?n-1:0,run:(S.sc?.run||0)+1};if(SC[it.id].ep){epEnter(it,atEnd);return}if(SC[it.id].rk){rkEnter(it,atEnd);return}if(SC[it.id].moon){mnEnter(it,atEnd);return}if(SC[it.id].ex){exEnter(it,atEnd);return}if(SC[it.id].bs){bsEnter(it,atEnd);return}if(SC[it.id].mg){mgEnter(it,atEnd);return}if(SC[it.id].pv){pvEnter(it,atEnd);return}if(SC[it.id].ap){apEnter(it,atEnd);return}if(SC[it.id].lake){lsBuild(it,!atEnd);lsApply(S.sc.b,!atEnd);if(!atEnd&&SC[it.id].lake!=='par')music(SC[it.id].lake==='sci'?'mus-surfing':null,{vol:.16});gamePub();return}scBuild(it,!atEnd);scApply(S.sc.b,!atEnd,true);if(!atEnd&&!SC[it.id].mid&&!SC[it.id].rules)music('mus-badge',{loop:false,vol:.4});else if(!atEnd&&SC[it.id].mid)music(null)}
+function scEnter(it,atEnd){const n=scBeats(it.id).length;S.sc={id:it.id,b:atEnd?n-1:0,run:(S.sc?.run||0)+1};if(SC[it.id].ep){epEnter(it,atEnd);return}if(SC[it.id].rk){rkEnter(it,atEnd);return}if(SC[it.id].moon){mnEnter(it,atEnd);return}if(SC[it.id].ex){exEnter(it,atEnd);return}if(SC[it.id].xt){xtEnter(it,atEnd);return}if(SC[it.id].bs){bsEnter(it,atEnd);return}if(SC[it.id].mg){mgEnter(it,atEnd);return}if(SC[it.id].pv){pvEnter(it,atEnd);return}if(SC[it.id].ap){apEnter(it,atEnd);return}if(SC[it.id].lake){lsBuild(it,!atEnd);lsApply(S.sc.b,!atEnd);if(!atEnd&&SC[it.id].lake!=='par')music(SC[it.id].lake==='sci'?'mus-surfing':null,{vol:.16});gamePub();return}scBuild(it,!atEnd);scApply(S.sc.b,!atEnd,true);if(!atEnd&&!SC[it.id].mid&&!SC[it.id].rules)music('mus-badge',{loop:false,vol:.4});else if(!atEnd&&SC[it.id].mid)music(null)}
 // the town of the last walk before here (a rules scene comes after a save point, where the mini map's own lookup stops)
 function scTownBack(){for(let i=POS;i>=0;i--)if(SEQ[i].kind==='town'){const L=TW_LEGS[SEQ[i].id]||[];return L[L.length-1]?.town||null}return null}
 function scBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),tb=cf.rules?scTownBack():null,G=tb?(TOWN[TOWN.gymOf?.[tb]]||TOWN.gym):twGymOf(),A=scParts(cf),R=scRoute(),M=SC_M;
@@ -7301,7 +7312,7 @@ function scWild(cb){document.getElementById('scsw')?.remove();const o=document.c
   music('mus-wild',{vol:.25});BGM.holdTo=Date.now()+4250;setTimeout(cb,1250);setTimeout(()=>o.remove(),1900)}
 // round 134: every beat of every scene goes through here, so the narrator (NR) hears about each one
 function scApply(b,anim,first){const r=scApply0(b,anim,first);try{nrBeat(S.sc.id,scBeats(S.sc.id)[b]?.st,anim)}catch(e){}return r}
-function scApply0(b,anim,first){if(SC[S.sc.id].ep)return epApply(b,anim);if(SC[S.sc.id].rk)return rkApply(b,anim);if(SC[S.sc.id].moon)return mnApply(b,anim);if(SC[S.sc.id].ex)return exApply(b,anim);if(SC[S.sc.id].bs)return bsApply(b,anim);if(SC[S.sc.id].mg)return mgApply(b,anim);if(SC[S.sc.id].pv)return pvApply(b,anim);if(SC[S.sc.id].ap)return apApply(b,anim);if(SC[S.sc.id].lake)return lsApply(b,anim);if(SC[S.sc.id].rules)return scApplyRules(b,anim);if(SC[S.sc.id].mid)return scApplyMid(b,anim);const C=S.sc,cf=SC[C.id],B=scBeats(C.id),run=++C.run,M=SC_M,R=scRoute();clearTimeout(C.flyT);clearInterval(S.scT);C.typing=C.fly=0;
+function scApply0(b,anim,first){if(SC[S.sc.id].ep)return epApply(b,anim);if(SC[S.sc.id].rk)return rkApply(b,anim);if(SC[S.sc.id].moon)return mnApply(b,anim);if(SC[S.sc.id].ex)return exApply(b,anim);if(SC[S.sc.id].xt)return xtApply(b,anim);if(SC[S.sc.id].bs)return bsApply(b,anim);if(SC[S.sc.id].mg)return mgApply(b,anim);if(SC[S.sc.id].pv)return pvApply(b,anim);if(SC[S.sc.id].ap)return apApply(b,anim);if(SC[S.sc.id].lake)return lsApply(b,anim);if(SC[S.sc.id].rules)return scApplyRules(b,anim);if(SC[S.sc.id].mid)return scApplyMid(b,anim);const C=S.sc,cf=SC[C.id],B=scBeats(C.id),run=++C.run,M=SC_M,R=scRoute();clearTimeout(C.flyT);clearInterval(S.scT);C.typing=C.fly=0;
   const g=$('#scgym'),map=$('#scmap'),inner=$('#scmapin'),mini=$('#twmini'),tl=$('#sctiles'),dn=$('#scdn');if(!g)return;
   const {st,at}=scStage(B,b),stepIn=anim&&at===b,pk=st==='tr'?1:0,lv=pk?0:cf.jy&&JY_ST.includes(st)?4:st==='tile'?4:0;   // round 203 (Eyal): no Kanto map; the lecturer talks in the gym until the sign comes
   // round 148 (Eyal): once the course title has flown into its badge, the scene is back in the gym (op-4: Joey's room), never the map again
@@ -7356,7 +7367,7 @@ function scFlyTile(t,run){const C=S.sc,vis=$('#scvis');if(!$('#scbar0')||!t)retu
 function scNoArrow(){const C=S.sc,id=C?.id;if(!C||cur()?.id!==id||!SC[id])return false;if(C.fly)return true;
   const B=scBeats(id),b=C.b,k=B[b]?.st,cf=SC[id];if(!B[b])return false;
   {const e=nrOf(id,k);if(e&&(e[2]==='next'||(e[2]==='chain'&&nrChain(id)))&&!nrMuted()&&((NRS.a&&NRS.k===k)||NRS.nx===k))return true}   // only while the narrator really plays it
-  if((cf.ex||cf.bs)&&b<B.length-1)return true;                       // Bill's pull, Mew in the gym: play by themselves to the last line
+  if(cf.bs&&b<B.length-1)return true;                                // Mew in the gym: plays by itself to the last line
   if(cf.mg&&['wild','q','wait'].includes(k))return true;             // Mew at the gate
   if(cf.rules&&cf.wild&&k==='wild')return true;                      // "Wild questions appeared!" goes into the round by itself
   if(id==='s-moon'){if(k==='rage')return true;if(k==='when'&&S.mn?.ph==='run')return true}
@@ -7375,6 +7386,7 @@ function scGo(d){const it=cur(),C=S.sc;if(!C||C.id!==it?.id)return false;
   if(SC[C.id].ep&&epGo(d))return true;
   if(SC[C.id].rk&&rkGo(d))return true;
   if(SC[C.id].pv&&pvGo(d))return true;
+  if(SC[C.id].xt&&xtGo(d))return true;
   if(SC[C.id].ap&&apGo(d))return true;
   if(SC[C.id].jy&&jyGo(d))return true;
   {const nb=C.b+d;if(d>0&&nb>=scBeats(C.id).length&&SC[C.id].tele&&!C.tele){C.tele=1;lkTeleport();setTimeout(()=>{if(cur()?.id===C.id)go(1)},1150);return true}}
@@ -7734,7 +7746,7 @@ SC['ep-2']={ep:1,part:1,label:['הפרק שבו כולם מחפשים את הפ�
     ['w3','לא! אחת עד חמש. בלי חצאים. אלה החוקים. והחוקים עוזרים לשלוט בכיף!','No! One to five. No halves. Those are the rules. And rules help control the fun!','mon','lol'],
     ['e0','המשך יבוא…','To be continued…','sys'],
     ['m0',`${n} כבר ${sgF('חילק','חילקה')} את העוגה ${sgF('שלו','שלה')} לפני הערב.`,`${n} already split ${sgF('his','her')} pie before tonight.`,'eyal'],
-    ['m1','אז מה בודקות 151 השאלות? חמש שכבות. סוגים: הכוח שאתה מביא לעולם. סטטים: איפה אתה חזק ואיפה פגיע. אבולוציה: מה צריך לקרות כדי שתשתנה, ואיתה האפיון הנוסף.','What do the 151 questions check? Five layers. Types: the power you bring. Stats: where you\'re strong or vulnerable. Evolution: what it takes to change, plus the extra trait.','eyal'],
+    ['m1','אז מה בודקות 151 השאלות? חמש שכבות. סוגים: הכוח שאתה מביא לעולם, ואיתם האפיון הנוסף. סטטים: איפה אתה חזק ואיפה פגיע. אבולוציה: מה צריך לקרות כדי שתשתנה.','What do the 151 questions check? Five layers. Types: the power you bring, plus the extra trait. Stats: where you\'re strong or vulnerable. Evolution: what it takes to change.','eyal'],
     ['m5','ובסוף, שאלת הבונוס של מיו. וכל השכבות ייפגשו בהיכל התהילה.','And at the end, Mew\'s bonus question. All the layers meet in the Hall of Fame.','eyal']]};
 {const c=SC['ep-2'];c.name=SC['op-1'].name;SC_DROP['ep-2']=c.drop}
 const CP_L=()=>SC['ep-2'].lines(subjectName()),CP_K=Object.fromEntries(CP_L().map((l,i)=>[l[0],i]));
@@ -7761,7 +7773,7 @@ function epBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),bar=scSec(cf.bar)?.que
   const op=`<div class="cpop" id="cpop"><div class="cpopst"><img class="cpbg" src="img/cp-open.webp" alt=""><i class="cplamp" id="cplamp"></i><div class="cprun" id="cprun">${runners}</div><i class="cpdark"></i></div>
     <div class="cpttl"><i class="cpny"></i><img src="img/fr8-logo.webp" alt=""><h1>${ll('הפרק שבו כולם מחפשים את הפוקימון של מוניקה','The One Where Everyone Looks for Monica\'s Pokémon')}</h1></div></div>`;
   const model=[['ty','#EE8130',ll('סוגים','Types'),'40%',[5,6],ll('94 שאלות','94 questions')],['st','#6390F0',ll('סטטים','Stats'),'30%',[7],ll('36 שאלות','36 questions')],
-    ['ev','#7AC74C',ll('אבולוציה','Evolution'),'18%',[8],ll('20 שאלות','20 questions')],['ex','#A98FF3',ll('אפיון נוסף','Extra trait'),'7%',[8],''],['mw','#F95587',ll('שאלת מיו','Mew\'s question'),'5%','hof',ll('שאלה אחת','1 question')]]
+    ['ev','#7AC74C',ll('אבולוציה','Evolution'),'18%',[8],ll('20 שאלות','20 questions')],['ex','#A98FF3',ll('אפיון נוסף','Extra trait'),'7%',[6],''],['mw','#F95587',ll('שאלת מיו','Mew\'s question'),'5%','hof',ll('שאלה אחת','1 question')]]
     .map(([k,c,t,p,at,q])=>`<div class="cpml" data-k="${k}" style="--c:${c}"><b>${p}</b><span>${t}<small>${q}</small></span><em>${at==='hof'?`<img src="img/it-poke-ball.webp" alt="">${ll('היכל התהילה','Hall of Fame')}`:at.map(x=>`<img src="img/badge-${x}.webp" alt="">`).join('')+ll(at.length>1?` קורסים ${at.join('–')}`:` קורס ${at[0]}`,at.length>1?` courses ${at.join('–')}`:` course ${at[0]}`)}</em></div>`).join('');
   const pan=`<p class="sceb" dir="ltr" id="cpeb"></p><h2 id="cph2"></h2>
     <div class="cpin cpgoal" data-s="goal"><img src="img/badge-2.webp" alt=""><div><b>${ll(`הפוקימון של ${esc(n)}`,`${esc(n)}'s Pokémon`)}</b><span><img src="img/it-poke-ball.webp" alt=""> ?</span></div></div>
@@ -7927,13 +7939,13 @@ function nrToggle(){const off=!nrMuted();try{localStorage.setItem('psp-nr-off',o
 // the questionnaire's narrated sentence: the speaker is the questionnaire itself (a pixel microphone), not the friend
 const NR_MIC='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 26" shape-rendering="crispEdges"><rect x="5" y="1" width="6" height="11" fill="#422D39"/><rect x="6" y="2" width="4" height="9" fill="#8A93B8"/><rect x="6" y="3" width="1" height="1" fill="#E8ECF8"/><rect x="6" y="5" width="4" height="1" fill="#826073"/><rect x="6" y="7" width="4" height="1" fill="#826073"/><rect x="6" y="9" width="4" height="1" fill="#826073"/><rect x="3" y="8" width="1" height="5" fill="#422D39"/><rect x="12" y="8" width="1" height="5" fill="#422D39"/><rect x="4" y="13" width="8" height="1" fill="#422D39"/><rect x="7" y="14" width="2" height="6" fill="#422D39"/><rect x="4" y="20" width="8" height="2" fill="#422D39"/><rect x="5" y="20" width="6" height="1" fill="#E5484D"/></svg>');
 const RD_KEYS=RD_ROLES.map(r=>r[0]),RD_CHORUS={rkt:['jes','jam','meo']},rdScOf=k=>(RD_ROLES.find(r=>r[0]===k)||[])[1];
-const RD_X={'pv-3':['ros','cha'],'rk-4':['mon','rac','pho']},rdScIs=(k,sc)=>rdScOf(k)===sc||(RD_X[sc]||[]).includes(k)||(RD_GL.includes(k)&&sc==='s-lpar')||(RD_PR.includes(k)&&!!SC[sc]&&rdSlot(sc)===k)||(k==='fq'&&sc==='ep-2');
+const RD_X={'pv-3':['ros','cha'],'x-trait':['pho','ros'],'rk-4':['mon','rac','pho']},rdScIs=(k,sc)=>rdScOf(k)===sc||(RD_X[sc]||[]).includes(k)||(RD_GL.includes(k)&&sc==='s-lpar')||(RD_PR.includes(k)&&!!SC[sc]&&rdSlot(sc)===k)||(k==='fq'&&sc==='ep-2');
 // round 152: EVERY scene a participant reads in, in the evening's order. The Lab, the host's remote, 🎭 My script and the phones all use it,
 // so a new scene can't fall out of one of them again (sim/t152.py fails if a scene with a cast speaker isn't here). A Friend's reader keeps
 // the role in every scene that borrows it (RD_X); the subject's own line at Mew's gate is fixed ('sj').
-const RD_ORDER=['ep-2','s-lpar','rk-4','pv-3','op-4','ap-8','mw-gate'];
+const RD_ORDER=['ep-2','s-lpar','rk-4','pv-3','x-trait','op-4','ap-8','mw-gate'];
 const RD_HEAD={'ep-2':[2,['פרק ״חברים״','The Friends episode']],'s-lpar':[3,['פרדיגמה · ששת המשקפיים','Paradigm · the six glasses']],'rk-4':[4,['למה דווקא פוקימון? · צוות רוקט והר הירח','Why Pokémon? · Team Rocket and Mt. Moon']],
-  'pv-3':[5,['סצנת הפיבוט','The Pivot scene']],'op-4':[7,['ג׳ואי בארון','Joey in the cabinet']],'ap-8':[8,['הדירה של מוניקה','Monica\'s apartment']],'mw-gate':[0,['מיו בשער הליגה','Mew at the League\'s gate']]};
+  'pv-3':[5,['סצנת הפיבוט','The Pivot scene']],'x-trait':[6,['האפיון הנוסף · האמא של פיבי','The extra trait · Phoebe\'s mom']],'op-4':[7,['ג׳ואי בארון','Joey in the cabinet']],'ap-8':[8,['הדירה של מוניקה','Monica\'s apartment']],'mw-gate':[0,['מיו בשער הליגה','Mew at the League\'s gate']]};
 const rdScs=()=>RD_ORDER.filter(sc=>SC[sc]);
 const rdHead=sc=>{const h=RD_HEAD[sc];return h?(h[0]?ll('קורס','Course')+' '+h[0]:ll('הגמר','Finale'))+' · '+ll(...h[1]):SC[sc]?seqLabel({kind:'scene',id:sc}):sc};
 const rdLect=w=>['oak','eyal','turo','bill','elm'].includes(w);
@@ -8065,7 +8077,7 @@ function rdOpen(){const me=person(S.me);if(!me)return;document.getElementById('r
 // roles.jes/jam/meo stay the DUEL TEAM (rkTeams), whoever voices them. 'rec' without a recording (English) falls back to the host, a world to nobody.
 // nrPlays decides every recorded line; recorded card definitions: nr/d.json {"id|dim":sec} + nr/d/<id>-<dim>.mp3 (recording/finish_v3.py).
 const RD_PR=['eyal','oak','turo','bill'],RD_RK=['jes','jam','meo'],RD_GL=['jenny','joy','misty','brock','gary','ash'],RD_FR=['mon','rac','pho','cha','ros','joe'],RD_VK=[...RD_PR,...RD_RK,...RD_GL,...RD_FR,'fq'];
-const RD_ALL=['op-1','ep-2','rd-1','op-2','s-lsci','s-lth','s-lpar','sm-psp','cd-4','cu-4','rk-4','rd-2','op-3','pv-3','rl-3','cd-6','rd-3','op-4','g-mew','cd-8','ap-8','h-extra','mw-gate'];
+const RD_ALL=['op-1','ep-2','rd-1','op-2','s-lsci','s-lth','s-lpar','sm-psp','cd-4','cu-4','rk-4','rd-2','op-3','pv-3','rl-3','cd-6','x-trait','rd-3','op-4','g-mew','cd-8','ap-8','h-extra','mw-gate'];
 let RDX=null;  // the Lab works on another room's casting: {ppl,sj,roles,cast}
 const rdA=()=>RDX||S.assets?.roles,rdPpl=()=>RDX?RDX.ppl:rdPeople(),rdSj=()=>RDX?RDX.sj:subjId(),rdPer=id=>!id?null:RDX?RDX.ppl.find(p=>p.id===id):person(id);
 const rdProfId=k=>RDX?(S.cs?.ch?.prof?.[RD_PR.indexOf(k)]||PROF_DEFAULT[RD_PR.indexOf(k)]):prId(k);
@@ -9154,7 +9166,7 @@ function twBots(B){const tw=S.tw;if(!tw)return;const mv=S.mv||(S.mv={});
 // the gym room in a corner during the lectures: everyone seated, the lecturer in front; a raised hand shows "!"
 function twMiniOn(){if(!twOn()||!S.slides)return false;const it=cur();return (it?.kind==='slide'||it?.kind==='buzz'||it?.kind==='kq'||it?.kind==='scene')&&!!twMiniTown()}
 const twGymOf=()=>{if(apWin())return apMini();const t=twMiniTown()||S.tw?.town;return TOWN[TOWN.gymOf?.[t]]||TOWN.gym};
-// round 128 (Eyal): from Monica's apartment (ap-8) until the extra trait (h-extra) we stay there: the mini map is her living room, the friends
+// round 128 (Eyal): from Monica's apartment (ap-8) until Bill leads everyone back (h-extra) we stay there: the mini map is her living room, the friends
 // gone, everyone facing Bill, who stands in front of the TV (tiles of the 16 px picture; AP_LR / AP_TV are feet in its px)
 function apWin(){if(!twOn()||!SEQ?.length)return false;const a=SEQ.findIndex(x=>x.id==='ap-8'),h=SEQ.findIndex(x=>x.id==='h-extra');return a>=0&&h>a&&POS>a&&POS<h}
 const apT16=([x,y])=>[x/16-.5,y/16-.95];
@@ -9262,117 +9274,186 @@ function townPhone(me,G){const nm=ll(...(TW_NAME[G.town]||TW_NAME.pallet));
   return `<p class="eyebrow">${nm}</p><h1 style="margin:0 0 6px;font-size:26px">${txt}</h1>${ml?`<p class="twmph${near?' hot':''}${got?' got':''}">${ml}</p>`:''}${introNudge()}${near?gbPad().replace('gbbtn gb-a','gbbtn gb-a hot'):gbPad()}`}
 function twHand(){if(!S.db||!S.me)return;if(Date.now()-(S.handAt||0)<6000){toast(ll('היד כבר מורמת','Your hand is already up'));return}S.handAt=Date.now();try{navigator.vibrate?.(20)}catch(e){}
   S.db.doc('stage/hand-'+S.me).set({at:Date.now()}).catch(()=>{});toast(ll('✋ הרמת יד','✋ Hand raised'))}
-// ---------- round 102: THE EXTRA TRAIT (h-extra replaces the f-extra slide in walking-world rooms; ERI1 keeps the slide). Bill in Viridian's
-// gym, the heart = who you were doesn't vanish when you change. Decidueye walks in (Grass/Ghost), a flashback (sepia) to Rowlet and Dartrix
-// (Grass/Flying, flying), Flying leaves the card, Brave Bird at level 58: who you were (the type lost on the way). Golduck, pure Water, four
-// Psychic moves: what you do (the movepool). Blissey, pure Normal, the Pokédex says she heals: what's told about you (the Pokédex), and the
-// friends wrote the subject's Pokédex tonight. Then the subject: the types strong in the friends' answers that didn't make the card (the
-// engine's user extra_types); the engine looks for a Pokémon whose card AND pull fit; the Hall of Fame shows it. Reuses the Mt. Moon actors
-// (mnActorHTML/mnPut/mnWalk/mnCam on #mnin, world 'vgym'); paths on the league finale's grid of the same gym (LGP_GRID, lgpBfs).
-// Sprites: python app/extra_build.py (ex-rowlet/dartrix/decid/golduck/blissey.png, s722/s723.webp).
-const EX_IMG='img/tw-gym4.webp',EX_CAM=[0,24,196,148];
-MN_MAP.vgym=[EX_IMG,320,372];
-Object.assign(MN_SPR,{rowlet:['img/ex-rowlet.png',17,17,4,4,2,[0,1,2,3]],dartrix:['img/ex-dartrix.png',21,23,4,4,2,[0,1,2,3]],decid:['img/ex-decid.png',40,56,4,4,2,[0,1,2,3]],
-  golduck:['img/ex-golduck.png',29,33,3,5,2,[0,1,2,1]],blissey:['img/ex-blissey.png',28,32,3,5,2,[0,1,2,1]],bill:['img/lw-bill.png',25,33,3,4,2,[1,0,2,0]]});
-// one height: a person is ~25 px of this map; Rowlet small, Dartrix bigger, Decidueye/Golduck a little taller than a person
-Object.assign(MN_SC,{rowlet:1,dartrix:1,decid:.56,golduck:1,blissey:1,bill:.9});
-// tiles of the gym (20 x 23, 16 px): Bill on the leader's pad, the Pokémon come in from the right along row 3 and each stands on a spot of its
-// own, three tiles apart (Eyal: they stood too close together)
-const EX_P={bill:[2,2],in:[14,3],dec:[4,6],gol:[7,6],bli:[10,7]};
-// round 128 (Eyal): the scene is in Monica's living room (the friends gone): Bill in front of the TV, everyone where the mini map had them,
-// the three Pokémon come in by Rachel's door (under the kitchen) and stand side by side below the couch (map px, feet)
-const EX_A={bill:[172,148],in:[21,207],dec:[104,201],gol:[128,205],bli:[152,205]},EX_CAMA=[4,62,220,224];
-const exIn=to=>[EX_A.in,[62,206],[90,205],to];
-const EX_G=()=>TOWN[TOWN.gymOf?.viridian]||TOWN.gym4;
-const exFeet=t=>[t[0]*16+8,t[1]*16+14];
-const exPath=(a,b)=>lgpBfs(LGP_GRID[EX_IMG],a,b).map(exFeet);
+// ---------- round 206: THE EXTRA TRAIT WITH PHOEBE (x-trait, the end of course 6, before x-sum-3; walking-world rooms only, ERI1 keeps the
+// f-extra slide). It used to be Bill's last lesson of course 8 (h-extra, rounds 102-158). The middle room of Saffron's gym: Turo asks the type
+// of a Pokémon, the room answers aloud, and Phoebe (with her late mother's spirit in a Sprigatito) shouts another type and turns out to be
+// right: Golduck by its moves (what you do), Chansey by its Pokédex entry (what others tell), Decidueye by who it used to be. Ross storms in
+// ("there's no such thing as a past life, there's evolution!"). Everyone comes and goes by the gym's warp pad. Phoebe and Ross are read by
+// participants (RD_X / RD_ORDER); a 'lol' line = the host's click plays the laugh, the next beat follows 1.25 s later.
+// Reuses the Mt. Moon actors (mnPut/mnWalk/mnCam on #mnin, world 'xtg') and the .ex* panel. Minis: python app/trait_build.py (img/tx-*.png).
+MN_MAP.xtg=['img/tw-gym3.webp',464,388];MN_GRID.xtg={ox:0,oy:0,ts:16,g:[]};
+const XT_MON=['golduck','chansey','rowlet','dartrix','decid','sprig'],XT_CAM=[146,128,318,256];
+XT_MON.forEach(n=>{MN_SPR['tx'+n]=['img/tx-'+n+'.png',32,32,2,4,2,[0,1]]});
+// feet, map px (16 px tiles); pad = the warp pad in the room's lower right corner, the way in and out
+// everyone stands in the middle of a tile: the speakers on row 11, the way in along row 12, the audience on rows 14-15 (row 13 is free for their bubbles)
+const XT_T=(x,y)=>[x*16+8,y*16+12];
+const XT_P={turo:XT_T(11,11),mon:XT_T(13,11),pho:XT_T(15,11),sprig:XT_T(16,11),ros:XT_T(17,11),pad:XT_T(18,15),a:XT_T(12,11),b:XT_T(14,11),c:XT_T(16,11)};
+const XT_IN=to=>[XT_P.pad,XT_T(18,12),[to[0],XT_T(0,12)[1]],to],XT_OUT=at=>[...XT_IN(at)].reverse();
+const XT_AUD=[14,15].flatMap(y=>[14,13,15,12,16,11,17,10].map(x=>XT_T(x,y))),XT_SC={p:1,turo:.84,cp:.86,tx:.9,txsprig:.85,txrowlet:.8};
 const EX_MOVES=[[1,'Aqua Jet','water'],[1,'Scratch','normal'],[1,'Tail Whip','normal'],[1,'Water Gun','water'],[1,'Confusion','psychic'],[9,'Fury Swipes','normal'],[12,'Water Pulse','water'],[15,'Disable','normal'],
   [18,'Zen Headbutt','psychic'],[21,'Screech','normal'],[24,'Aqua Tail','water'],[27,'Soak','water'],[30,'Psych Up','normal'],[36,'Amnesia','psychic'],[40,'Hydro Pump','water'],[45,'Wonder Room','psychic']];
-SC['h-extra']={ex:1,part:4,drop:['f-extra'],bar:'f-extra',name:['ביל','BILL'],label:['אפיון נוסף: המשיכה','Extra trait: the pull'],
-  lines:s=>[['open','שיעור אחרון לפני היכל התהילה. לכל פוקימון יש סוג רשמי, אחד או שניים. אבל לפעמים עוד סוג מושך אותו: זו המשיכה, האפיון הנוסף.','One last lesson before the Hall of Fame. Every Pokémon has an official type, one or two. But sometimes another type pulls it too: that\'s the pull, the extra trait.'],
-    ['dec','תכירו את דסיג׳ואיי. הסוגים הרשמיים שלו: גראס וגוסט. אבל הוא לא תמיד היה כזה.','Meet Decidueye. Its official types: Grass and Ghost. But it wasn\'t always like this.'],
-    ['past','פעם הוא היה רולט, ואחר כך דארטריקס: גראס ומעופף.','Once it was Rowlet, then Dartrix: Grass and Flying.'],
-    ['evo','ובשלב האחרון, מעופף כבר לא היה אחד הסוגים הרשמיים שלו.','And at the last stage, Flying was no longer one of its official types.'],
-    ['brave','אבל ברמה 58 הוא לומד את Brave Bird, המתקפה המעופפת הכי חזקה שלו.','But at level 58 it learns Brave Bird, its strongest Flying move.'],
-    ['was','מי שהיית לא נעלם כשהשתנית. מעופף נשאר בו: זו המשיכה של דסיג׳ואיי.','Who you were doesn\'t vanish when you change. Flying stayed in it: that\'s Decidueye\'s pull.'],
-    ['gol','גולדאק: הסוג הרשמי שלו מים, ורק מים. אבל תראו אילו מתקפות הוא לומד בדרך.','Golduck: its official type is Water, only Water. But look at the moves it learns along the way.'],
-    ['moves','Confusion כבר ברמה 1, ואחר כך Zen Headbutt,‏ Amnesia ו־Wonder Room: ארבע מתקפות סייקיק.','Confusion at level 1, then Zen Headbutt, Amnesia and Wonder Room: four Psychic moves.'],
-    ['do','רשמית הוא מים. אבל מה שהוא עושה מגלה שהוא נמשך לסייקיק: זו המשיכה של גולדאק.','Officially it\'s Water. But what it does shows it\'s drawn to Psychic: that\'s Golduck\'s pull.'],
-    ['bli','ובליסי: הסוג הרשמי שלה נורמאל. בואו נראה מה הפוקדקס מספר עליה.','And Blissey: her official type is Normal. Let\'s see what the Pokédex says about her.'],
-    ['dex','היא מטפלת בכל חולה עד שהוא מבריא. זה כבר לא נשמע כל כך נורמאל.','She cares for anyone sick until they recover. That doesn\'t sound so Normal anymore.'],
-    ['fairy','טוב לב, ריפוי ורכות: זה פיירי. זו המשיכה של בליסי, גם אם זה לא הסוג הרשמי שלה.','Kindness, healing, gentleness: that\'s Fairy. That\'s Blissey\'s pull, even if it isn\'t her official type.'],
-    ['subj',`וזה בדיוק מה שאתם עשיתם הערב: כתבתם את הפוקדקס של ${s}. וגם ל${s} יש סוג ש${sgF('מושך אותו','מושך אותה')}, ועליו כבר עניתם בשאלות הסוגים.`,`And that's exactly what you did tonight: you wrote ${s}'s Pokédex. ${s} also has a type that pulls ${sgF('him','her')}, and you already answered that in the type questions.`],
-    ['match',`המנוע מחפש פוקימון שגם הסוגים הרשמיים שלו מתאימים, וגם המשיכה. בהיכל התהילה, למטה משמאל, תראו גם את המשיכה של ${s}.`,`The engine looks for a Pokémon whose official types fit, and whose pull fits too. In the Hall of Fame, at the bottom, you'll see ${s}'s pull too.`],
-    ['go','קדימה, נחזור לג׳ים לליגת הערב!','Come on, back to the gym for tonight\'s league!']]};
+const xtPF=()=>{try{return chr(prId('turo'))?.x==='f'}catch(e){return false}};   // part 3's professor may be cast as a woman
+SC['x-trait']={xt:1,part:3,skip:6,before:'x-sum-3',bar:'t-steel',name:['פרופ׳ טורו','PROF. TURO'],label:['האפיון הנוסף: פיבי, רוס וספריגטיטו','The extra trait: Phoebe, Ross and Sprigatito'],
+  lines:()=>[['open','לפני שאנחנו נפרדים מהסוגים, מבחן קטן. אני מראה פוקימון, ואתם אומרים בקול מה הסוג שלו.','Before we leave the types, a little test. I show you a Pokémon, and you say its type out loud.','turo'],
+    ['late','סליחה על האיחור. תכירו, זאת אמא שלי.','Sorry I\'m late. Everyone, this is my mother.','pho'],
+    ['cat','זאת… ספריגטיטו.','That\'s… a Sprigatito.','turo'],
+    ['mom','כן, הרוח של אימי המנוחה נמצאת בתוך ספריגטיטו.','Yes, my late mother\'s spirit is inside Sprigatito.','pho','lol'],
+    ['gol','איזה סוג הוא גולדאק?','What type is Golduck?','turo'],
+    ['psy','סייקיק!','Psychic!','pho'],
+    ['no','לא… הוא מים.','No… it\'s Water.','turo'],
+    ['mov',xtPF()?'אבל תסתכלי על ההתקפות שלו!':'אבל תסתכל על ההתקפות שלו!','But look at its moves!','pho'],
+    ['do','בעצם… נכון. הסוג הרשמי שלו מים, אבל האפיון הנוסף שלו הוא סייקיק. רואים את זה בהתקפות שלו, במה שהוא עושה.','Actually… you\'re right. Its official type is Water, but its extra trait is Psychic. You can see it in its moves, in what it does.','turo'],
+    ['cha','איזה סוג היא צ׳אנסי?','What type is Chansey?','turo'],
+    ['fai','פיירי!','Fairy!','pho'],
+    ['saw','גם את זה ראית בהתקפות?','Did you see that in the moves too?','turo'],
+    ['told','לא. סיפרו לי עליה.','No. Someone told me about her.','pho'],
+    ['who','מי סיפר לך?','Who told you?','turo','lol'],
+    ['dex','בוא נראה מה הפוקדקס מספר. ״עדינה וטובת לב, חולקת את הביצים שלה עם כל פצוע״… טוב לב, ריפוי, רכות. האפיון הנוסף שלה הוא באמת פיירי.','Let\'s see what the Pokédex says. "Gentle and kindhearted, it shares its eggs with the injured"… Kindness, healing, softness. Its extra trait really is Fairy.','turo'],
+    ['right',xtPF()?'היא אמרה שאת צודקת.':'הוא אמר שאת צודקת.',xtPF()?'She says you\'re right.':'He says you\'re right.','pho','lol'],
+    ['dec','דסיג׳ואיי: גראס וגוסט. שני סוגים! אין פה מקום לעוד אחד.','Decidueye: Grass and Ghost. Two types! There\'s no room here for another one.','turo'],
+    ['fly','מעופף!','Flying!','pho'],
+    ['where','איפה את רואה פה מעופף?','Where do you see Flying here?','turo'],
+    ['past','לא עכשיו. לפני שהוא התפתח, בגלגול הקודם שלו, בתור דארטריקס ורולט.','Not now. Before it evolved, in its past life, as Dartrix and Rowlet.','pho'],
+    ['ros','אין דבר כזה גלגול קודם! יש אבולוציה!','There\'s no such thing as a past life! There\'s evolution!','ros'],
+    ['bel','אה, אבולוציה. לא, אני לא כל כך מאמינה בזה.','Oh, evolution. No, I don\'t really believe in that.','pho','lol'],
+    ['tiny','ואין אפילו סיכוי קטנטן, פצפון, שמשהו ממי שהיית פעם עדיין נמצא בך?','And there isn\'t even a teeny tiny chance that something of who you once were is still in you?','pho'],
+    ['may','ממ… אולי.','Hmm… maybe.','ros'],
+    ['wow','וואו. קודם רק לא הסכמתי איתך. עכשיו אני גם לא מעריכה אותך.','Wow. Before, I just didn\'t agree with you. Now I don\'t respect you either.','pho','lol'],
+    ['hush','…','…','ros'],
+    ['hat','ערב טוב, גברת באפה.','Good evening, Mrs. Buffay.','ros','lol'],
+    ['s1','פיבי קוראת לזה גלגול קודם, רוס קורא לזה אבולוציה. ושניהם ראו אותו דבר: המעופף נשאר בו.','Phoebe calls it a past life, Ross calls it evolution. And they both saw the same thing: the Flying stayed in it.','turo'],
+    ['s2','אז האפיון הנוסף מסתתר בשלושה מקומות: במה שאתה עושה: ההתקפות. במה שמספרים עליך: הפוקדקס. ובמי שהיית: לפני ההתפתחות.','So the extra trait hides in three places: what you do: the moves. What others tell about you: the Pokédex. And who you were: before evolving.','turo'],
+    ['s3',`גם ל${subjectName()} יש סוג כזה, והוא מתגלה מתוך התשובות שלכם.`,`${subjectName()} has a type like that too, and it comes out of your answers.`,'turo']]};
+const XT_L=()=>SC['x-trait'].lines(),XT_K=Object.fromEntries(['open','late','cat','mom','gol','psy','no','mov','do','cha','fai','saw','told','who','dex','right','dec','fly','where','past','ros','bel','tiny','may','wow','hush','hat','s1','s2','s3'].map((k,i)=>[k,i]));
+const XT_H=k=>{const K=XT_K,x=ll('האפיון הנוסף','Extra trait');return k<K.gol?ll('מה הסוג?','What\'s the type?'):k<K.no?ll('גולדאק: איזה סוג?','Golduck: which type?'):k===K.no?ll('גולדאק: מים','Golduck: Water'):k===K.mov?ll('16 התקפות, 4 מהן סייקיק','16 moves, 4 of them Psychic'):k===K.do?ll('מה שאתה עושה','What you do')
+  :k<K.saw?ll('צ׳אנסי: איזה סוג?','Chansey: which type?'):k<K.dex?ll('צ׳אנסי: נורמאל','Chansey: Normal'):k<=K.right?ll('מה שמספרים עליך','What others tell about you'):k<K.past?ll('דסיג׳ואיי: גראס וגוסט','Decidueye: Grass and Ghost'):k<K.s1?ll('לפני שהוא התפתח','Before it evolved'):k===K.s1?ll('מי שהיית','Who you were')
+  :k===K.s2?ll('האפיון הנוסף: שלושה מקומות','The extra trait: three places'):ll(`ומה עם ${subjectName()}?`,`And ${subjectName()}?`)};
+function xtActor(k){const s=mnSpr(k),p=/^p:/.test(k),sc=XT_SC[k]??(p?XT_SC.p:/^cp/.test(k)?XT_SC.cp:/^tx/.test(k)?XT_SC.tx:s.s);
+  return `<div class="lsp mna" data-k="${k}"${p?` data-p="${k.slice(2)}"`:''} style="display:none"><i class="lks" style="${s.st};left:${-s.w/2}px;top:${-s.h+3}px;transform:scale(${sc});transform-origin:50% ${s.h-3}px"></i>${p?mnMonHTML(k.slice(2),s.w*sc):''}</div>`}
+function xtEnter(it,atEnd){const C=S.sc,n=scBeats(it.id).length;C.b=atEnd?n-1:0;S.mn=S.mn||{};S.mn.world='xtg';S.xt={to:[],lol:atEnd?Object.fromEntries(XT_L().map((l,i)=>[i,1])):{}};
+  xtBuild(it,!atEnd);xtCentre();mnCam(XT_CAM,false);xtApply(C.b,!atEnd);if(!atEnd)music(null)}
+const exPill=(t,cls)=>`<i class="expl ${cls||''}" style="--c:${TYPE_COL[t]}">${EN?t.toUpperCase():TYPE_HE[t]}</i>`;
+function xtBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),bar=scSec(cf.bar)?.querySelector('div[style*="top:1022px"]')?.outerHTML||'',ml=EN?1920-60-MN_BW:60,Z=MN_Z;
+  const pl=mnPpl().slice(0,XT_AUD.length);S.mnN={};pl.forEach(({p,n})=>S.mnN['p:'+p.id]=n);S.xt.pl=pl.map(({p})=>p.id);
+  const mon=(i,img,he,en,ts,cls,x)=>`<div class="exmon ${cls||''}" data-i="${i}"><img src="img/${img}.webp" alt=""><b>${ll(he,en)}</b><span class="xtty">${ts.map(t=>exPill(t)).join('')}${x||''}</span>${cls==='flat'?'<span class="exq">?</span>':''}</div>`,ar=`<i class="exar">${ll('←','→')}</i>`;
+  const lab=[['s55','מה שאתה עושה','What you do','ההתקפות','The moves'],['s113','מה שמספרים עליך','What others tell','הפוקדקס','The Pokédex'],['s724','מי שהיית','Who you were','לפני ההתפתחות','Before evolving']];
+  const tag=(i,t)=>`<p class="expull" id="expu${i}">${ll('האפיון הנוסף:','The extra trait:')} ${exPill(t)}</p>`;
+  const bars=[[100,'c',ll('סוג רשמי','Official')],[84,'c',ll('סוג רשמי','Official')],[66,'pl',ll('אפיון נוסף','Extra trait')],[44,''],[32,''],[22,'']];
+  const pan=`<p class="sceb" dir="ltr">PSP·06 · EXTRA · 7%</p><h2 id="exh2"></h2>
+    <div class="exsec gol">${mon(0,'s55','גולדאק','Golduck',['water'],'flat')}<div class="exmoves" id="exmoves">${EX_MOVES.map(([lv,n,t])=>`<i class="exmp${t==='psychic'?' psy':''}" style="--c:${TYPE_COL[t]}"><small>${lv}</small>${n}</i>`).join('')}</div>${tag(0,'psychic')}</div>
+    <div class="exsec cha">${mon(1,'s113','צ׳אנסי','Chansey',['normal'],'flat')}<div class="exdex" id="exdex"><b>POKéDEX</b><p>${ll('פוקימון עדינה וטובת לב. כשהיא רואה פוקימון פצוע, היא חולקת איתו את הביצים המזינות שלה.','A gentle and kindhearted Pokémon that shares its nutritious eggs if it sees an injured Pokémon.')}</p></div>${tag(1,'fairy')}</div>
+    <div class="exsec dec"><div class="exchain" id="exch">${mon(2,'s722','רולט','Rowlet',['grass','flying'])}${ar}${mon(3,'s723','דארטריקס','Dartrix',['grass','flying'])}${ar}${mon(4,'s724','דסיג׳ואיי','Decidueye',['grass','ghost'],'',exPill('flying','exfall'))}</div>${tag(2,'flying')}</div>
+    <div class="exsec me"><p class="excap">${ll('הסוגים בתשובות שלכם (בלי לגלות כלום)','The types in your answers (giving nothing away)')}</p><div class="exme" id="exme">${bars.map(([h,c,t])=>`<i class="exbar ${c}" style="height:${h}%">${t?`<b>${t}</b>`:''}</i>`).join('')}</div></div>
+    <div class="exlab" id="exlab">${lab.map(([im,h,he,t,te],i)=>`<div class="exl" data-i="${i}"><img src="img/${im}.webp" alt=""><div><b>${ll(h,he)}</b><small>${ll(t,te)}</small></div></div>`).join('')}</div>`;
+  const [gi,gw,gh]=MN_MAP.xtg;
+  const world=`<div class="lsin pvin exin xtin" id="mnin" style="width:${gw*Z}px;height:${gh*Z}px"><img class="lsimg" src="${gi}" alt="" style="width:${gw*Z}px;height:${gh*Z}px">${['turo','cppho','cpros',...XT_MON.map(n=>'tx'+n)].map(xtActor).join('')}${pl.map(({p})=>xtActor('p:'+p.id)).join('')}<i class="exaura" id="exaura"></i></div>`;
+  cv.innerHTML=`<div class="st scst lsst mnst exst xtst" id="scst" dir="${EN?'ltr':'rtl'}">
+    <div class="lsmap mnmap" id="lsmap" style="left:${ml}px;top:44px;width:${MN_BW}px;height:${MN_BH}px;background:#2B1923"><div id="mnw">${world}</div><div class="lsname">${ll('הג׳ים של סאפרון','SAFFRON GYM')}</div></div>
+    <div class="lspan" id="lspan">${pan}</div><div class="scbar0" id="scbar0">${bar}</div>
+    <img class="sclect${fresh?' rise':''}" id="sclect" src="img/tr-turo.webp" alt="">
+    <div class="scbox${fresh?' rise':''}"><b class="scname"></b><p class="sctx" id="sctx"></p><div class="scmini off" id="twmini"></div></div></div>`}
+// some characters are drawn off the middle of their sheet cell: measure the lower half of the standing back view and shift it onto the tile's middle
+async function xtCentre(){for(const el of document.querySelectorAll('#mnin .mna[data-p]')){const sp=el.querySelector('.lks'),cs=getComputedStyle(sp),u=cs.backgroundImage.match(/url\("?(.*?)"?\)/)?.[1];if(!u)continue;
+  try{const im=new Image();im.src=u;await im.decode();const w=sp.offsetWidth,h=sp.offsetHeight,[px,py]=mnPos(el.dataset.k,'u',0).split(' ').map(parseFloat),bw=parseFloat(cs.backgroundSize)||im.width,z=bw/im.width,c=document.createElement('canvas');c.width=w;c.height=h;
+    const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingEnabled=false;g.drawImage(im,px,py,im.width*z,im.height*z);const d=g.getImageData(0,0,w,h).data;let a=w,b=-1;
+    for(let y=h>>1;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>99){if(x<a)a=x;if(x>b)b=x}
+    if(b>=0)sp.style.marginLeft=Math.round((w-a-b-1)/2)+'px'}catch(e){}}}
+// a click on a punchline: the laugh (the audience hops), the next beat 1.25 s later
+function xtGo(d){const C=S.sc,L=XT_L(),b=C.b;if(d<=0||L[b]?.[4]!=='lol'||S.xt.lol[b])return false;S.xt.lol[b]=1;cpLaugh();
+  const mi=$('#mnin');mi?.classList.remove('laugh');void mi?.offsetWidth;mi?.classList.add('laugh');
+  const run=C.run;C.fly=1;S.xtGoT=setTimeout(()=>{if(S.sc?.run!==run||cur()?.id!=='x-trait')return;C.fly=0;scGo(1)},1250);return true}
+function xtApply(b,anim){const C=S.sc,B=scBeats(C.id),L=XT_L();++C.run;clearInterval(S.scT);(S.xt.to||[]).forEach(clearTimeout);S.xt.to=[];clearTimeout(S.xtGoT);C.typing=C.fly=0;const st=$('#scst');if(!st)return;
+  const who=L[b][3];st.dataset.k=L[b][0];if(anim)delete S.xt.lol[b];
+  {const nm=st.querySelector('.scname'),lc=$('#sclect'),w=PV_WHO[who]||CP_WHO[who];if(nm)nm.textContent=w?ll(...w[0]):'';
+    const src=w?.[1];if(lc&&src&&!lc.src.endsWith(src)){lc.src=src;lc.classList.remove('rise');void lc.offsetWidth;lc.classList.add('rise')}}
+  xtPanel(b,anim?b:-1,C.run);xtStage(b,anim?b:-1,C.run);scType(B[b].t,anim)}
+function exSpark(at,ch,col,n){const inn=$('#mnin');if(!inn)return;n=n||6;for(let i=0;i<n;i++){const s=document.createElement('i');s.className='exspk';s.textContent=ch;s.style.color=col;s.style.left=at[0]*MN_Z+'px';s.style.top=(at[1]-16)*MN_Z+'px';
+  const a=i/n*Math.PI*2+Math.random()*.5;s.style.setProperty('--dx',Math.cos(a)*38+'px');s.style.setProperty('--dy',Math.sin(a)*28-12+'px');inn.appendChild(s);setTimeout(()=>s.remove(),900)}}
+// in and out by the warp pad: a flash and the teleport sound
+function xtArrive(k,to,face,v,cb){mnFlash(XT_P.pad);sfx('sfx-teleport',.3);mnWalk(k,XT_IN(to),face,v||85,cb)}
+function xtLeave(k,at,v,cb){mnWalk(k,XT_OUT(at),'d',v||85,()=>{mnFlash(XT_P.pad);sfx('sfx-teleport',.3);mnPut(k,null);cb&&cb()})}
+// an evolution like the games: both forms as white silhouettes, swapping faster and faster, then the new form and a flash
+function xtEvolve(a,b,live,later,cb){const at=XT_P.mon,A=mnEl(a),B=mnEl(b);if(!A||!B)return;mnPut(a,at,'d');mnPut(b,at,'d');A.classList.remove('exfly');A.classList.add('exwhite');B.classList.add('exwhite');B.style.visibility='hidden';
+  const T=[300,250,210,170,140,110,90,70,60,60];let i=0,on=0;sfx('sfx-shooting-star',.35);
+  const step=()=>{if(i>=T.length){mnPut(a,null);A.style.visibility='';A.classList.remove('exwhite');B.style.visibility='';B.classList.remove('exwhite');mnFlash(at);sfx('sfx-tink',.6);cb&&cb();return}
+    on=1-on;A.style.visibility=on?'hidden':'';B.style.visibility=on?'':'hidden';later(T[i++],step)};later(260,step)}
+// the stage at beat b: everyone placed as the beat ends; `into` = the beat being stepped into (its walks and effects play)
+function xtStage(b,into,run){const K=XT_K,P=XT_P,L=XT_L(),C=S.sc,mi=$('#mnin');if(!mi)return;const an=into===b,who=L[b][3],typed=(scBeats('x-trait')[b]?.t||'').length*15+250,
+    live=()=>S.sc?.run===run&&cur()?.id==='x-trait',later=(ms,f)=>S.xt.to.push(setTimeout(()=>{if(live())f()},ms));
+  clearInterval(S.xtT);mi.classList.remove('laugh','exmem');mi.querySelectorAll('.lsbub,.exspk,.mnpoof').forEach(e=>e.remove());
+  mi.querySelectorAll('.mna').forEach(e=>{e.classList.remove('exfly','exwhite');e.style.visibility=''});
+  S.xt.pl.forEach((id,i)=>mnPut('p:'+id,XT_AUD[i],'u',0));
+  // Phoebe and Sprigatito (her mother), Ross
+  const ph=b>=K.late&&b<=K.wow,sp=b>=K.late&&b<=K.hush||b===K.hat&&an,ro=b>=K.ros&&b<=K.hush||b===K.hat&&an;
+  mnPut('turo',P.turo,who==='turo'?'d':'r',0);
+  mnPut('cppho',ph?P.pho:null,b===K.right?'r':who==='pho'?'d':b>=K.ros?'r':'l',0);
+  mnPut('txsprig',sp?P.sprig:null,b===K.hush||b===K.hat?'r':'d',0);
+  mnPut('cpros',ro?P.ros:null,b===K.hush?'l':b===K.hat?'d':who==='ros'?'d':'l',0);
+  // the Pokémon of the question; in the summary the three stand together
+  const sum=b>=K.s1,cr=b<K.gol?null:b<K.cha?'txgolduck':b<K.dec?'txchansey':'txdecid';
+  ['txgolduck','txchansey','txdecid'].forEach((k,i)=>mnPut(k,sum?[P.a,P.b,P.c][i]:k===cr?P.mon:null,'d',0));mnPut('txrowlet',null);mnPut('txdartrix',null);
+  const au=$('#exaura');au.style.left=P.mon[0]*MN_Z+'px';au.style.top=P.mon[1]*MN_Z+'px';au.classList.toggle('on',b===K.mov||b===K.do);
+  if(b===K.dex){let n=0;S.xtT=setInterval(()=>{if(!live()||n++>9){clearInterval(S.xtT);return}exSpark(P.mon,'♥','#FF7EB6',4)},520)}
+  const ans=t=>S.xt.pl.forEach((id,i)=>{const f=()=>mnSay('p:'+id,`<img src="img/ic-${t}.webp" alt="">`,'xtic');an?later(typed+700+i*130,()=>{f();if(i<6)sfx('sfx-tink',.22)}):f()});
+  if(b===K.gol)ans('water');if(b===K.cha)ans('normal');   // the room's answer
+  if(!an){if(b===K.hush)mnSay('cpros','…','mk');return}
+  const pop=(k,cry)=>{mnPut(k,null);later(150,()=>{sfx('sfx-ball-toss',.35)});later(520,()=>{mnPut(k,P.mon,'d',0);mnFlash(P.mon);sfx('sfx-ball-poof',.5);later(250,()=>cmtCry(cry,.4))})};
+  if(b===K.late){mnPut('cppho',null);mnPut('txsprig',null);xtArrive('cppho',P.pho,'d',100);later(650,()=>xtArrive('txsprig',P.sprig,'d',100))}
+  else if(b===K.cat){mnSay('turo','…','mk');later(1500,()=>mnSay('turo',''))}
+  else if(b===K.gol)pop('txgolduck',55);
+  else if(b===K.psy||b===K.fai||b===K.fly){mnSay('cppho','!','bang');sfx('sfx-excl',.45);later(1400,()=>mnSay('cppho',''))}
+  else if(b===K.mov)sfx('sfx-tink',.4);
+  else if(b===K.cha)pop('txchansey',113);
+  // Phoebe turns to her mother for the answer; Sprigatito doesn't react
+  else if(b===K.who){C.fly=1;later(typed+250,()=>mnPut('cppho',P.pho,'r',0));later(typed+900,()=>{C.fly=0})}
+  else if(b===K.dex)sfx('sfx-dex-page-added',.45);
+  else if(b===K.dec)pop('txdecid',724);
+  else if(b===K.ros){mnPut('cpros',null);mnFlash(P.pad);sfx('sfx-door',.6);mnWalk('cpros',XT_IN(P.ros),'d',190,()=>{if(live())sfx('sfx-excl',.5)});['turo','cppho'].forEach((k,i)=>later(500+i*90,()=>mnSay(k,'!','bang')));later(1900,()=>mi.querySelectorAll('.lsbub').forEach(e=>e.remove()))}
+  // her question, and the answer on the stage: Rowlet, Dartrix, Decidueye again (the Flying pill falls off in the panel)
+  else if(b===K.tiny){C.fly=1;mi.classList.add('exmem');mnPut('txdecid',null);mnPut('txrowlet',P.mon,'d');mnEl('txrowlet').classList.add('exfly');mnFlash(P.mon);sfx('sfx-ball-poof',.4);later(200,()=>cmtCry(722,.35));
+    later(1300,()=>xtEvolve('txrowlet','txdartrix',live,later,()=>{mnEl('txdartrix').classList.add('exfly');
+      later(800,()=>{xtEvolve('txdartrix','txdecid',live,later,()=>{mi.classList.remove('exmem');C.fly=0});later(500,()=>{const f=document.querySelector('#exch .exfall');f?.classList.remove('go');void f?.offsetWidth;f?.classList.add('go')})})}))}
+  else if(b===K.may)mnPut('cpros',P.ros,'l',0);
+  else if(b===K.hush){C.fly=1;mnPut('cpros',P.ros,'l',0);mnPut('txsprig',P.sprig,'d',0);mnPut('cppho',P.pho,'r',0);xtLeave('cppho',P.pho,72,()=>{if(!live())return;later(500,()=>{mnPut('txsprig',P.sprig,'r',0);mnSay('cpros','…','mk')});later(1100,()=>{C.fly=0})})}
+  // Mrs. Buffay leaves first, after her daughter; Ross after her
+  else if(b===K.hat)later(typed+250,()=>{xtLeave('txsprig',P.sprig,95);later(700,()=>xtLeave('cpros',P.ros,85))});
+  else if(b===K.s1){['txgolduck','txchansey'].forEach((k,i)=>{mnPut(k,null);later(250+i*260,()=>{const at=[P.a,P.b][i];mnPut(k,at,'d',0);mnFlash(at);sfx('sfx-ball-poof',.35)})})}
+  else if(b===K.s2)['txgolduck','txchansey','txdecid'].forEach((k,i)=>later(typed*(.5+i*.2),()=>{mnSay(k,['💪','💬','🥚'][i],'mk');sfx('sfx-tink',.35)}))}
+// the panel: the card with its "?", the moves / the Pokédex / the line, the gold tag, and the three places collected at the bottom
+function xtPanel(b,into,run){const K=XT_K,pan=$('#lspan');$('#exh2').textContent=XT_H(b);
+  pan.dataset.sec=b<K.gol?'open':b<K.cha?'gol':b<K.dec?'cha':b<K.s3?'dec':'me';
+  const pop=(e,on,at)=>{e.classList.toggle('on',on);e.classList.remove('in');if(on&&into===at){void e.offsetWidth;e.classList.add('in')}};
+  const card=i=>pan.querySelector(`.exmon[data-i="${i}"]`),show=(i,at)=>{card(i).classList.toggle('hid',b<at)};show(0,K.no);show(1,K.saw);
+  const mv=$('#exmoves');mv.classList.toggle('on',b>=K.mov);mv.classList.remove('lit');
+  mv.querySelectorAll('.exmp').forEach((e,i)=>{e.classList.remove('in');e.style.animationDelay='';if(into===K.mov){e.style.animationDelay=i*.07+'s';void e.offsetWidth;e.classList.add('in')}});
+  if(b>=K.mov){if(into===K.mov)S.xt.to.push(setTimeout(()=>{if(S.sc?.run===run)mv.classList.add('lit')},EX_MOVES.length*70+450));else mv.classList.add('lit')}
+  pop($('#exdex'),b>=K.dex,K.dex);
+  const ch=$('#exch'),cell=i=>ch.querySelector(`.exmon[data-i="${i}"]`);ch.classList.toggle('full',b>=K.past);ch.classList.toggle('mem',b>=K.past&&b<K.s1);
+  pop(cell(2),b>=K.past,K.past);pop(cell(3),b>=K.past,K.past);pop(cell(4),b>=K.dec,K.dec);ch.querySelector('.exfall').classList.remove('go');
+  [K.do,K.dex,K.s1].forEach((at,i)=>pop($('#expu'+i),b>=at,at));
+  const lb=$('#exlab');lb.classList.toggle('on',b>=K.do);lb.classList.toggle('all',b===K.s2);[K.do,K.dex,K.s1].forEach((at,i)=>pop(lb.querySelector(`.exl[data-i="${i}"]`),b>=at,at));
+  if(into===K.do||into===K.s1)sfx('sfx-dex-page-added',.45)}
+// ---------- rounds 102-206: THE END OF COURSE 8 (h-extra; replaces the f-extra slide in walking-world rooms, ERI1 keeps it). The extra trait
+// itself moved to x-trait (round 206). In Monica's living room (the friends gone) Bill closes the last lesson and leads everyone back to the
+// gym through the closet they came out of.
+const EX_A={bill:[172,148]},EX_CAMA=[4,62,220,224];
+MN_SPR.bill=['img/lw-bill.png',25,33,3,4,2,[1,0,2,0]];MN_SC.bill=.9;
+MN_MAP.vgym=['img/tw-gym4.webp',320,372];
+const EX_G=()=>TOWN[TOWN.gymOf?.viridian]||TOWN.gym4;
+SC['h-extra']={ex:1,part:4,drop:['f-extra'],bar:'f-extra',name:['ביל','BILL'],label:['ביל: חוזרים לג׳ים','Bill: back to the gym'],
+  lines:()=>[['end','וזהו, זה היה השיעור האחרון לפני היכל התהילה.','And that\'s it: that was the last lesson before the Hall of Fame.','bill'],
+    ['go','קדימה, נחזור לג׳ים לליגת הערב!','Come on, back to the gym for tonight\'s league!','bill']]};
 SC_DROP['h-extra']=SC['h-extra'].drop;
-const EX_K=Object.fromEntries(SC['h-extra'].lines('').map((l,i)=>[l[0],i]));
-const EX_H=k=>{const K=EX_K,s=subjectName();return k<K.dec?ll('סוג רשמי, וגם משיכה','An official type, and a pull'):k===K.dec?ll('דסיג׳ואיי: גראס וגוסט','Decidueye: Grass and Ghost'):k===K.past?ll('פעם: רולט ודארטריקס','Once: Rowlet and Dartrix')
-  :k===K.evo?ll('מעופף כבר לא רשמי','Flying is no longer official'):k===K.brave?ll('אבל לא מהמתקפות','But not from its moves'):k===K.was?ll('המשיכה של דסיג׳ואיי: מעופף','Decidueye\'s pull: Flying')
-  :k===K.gol?ll('גולדאק: רשמית מים','Golduck: officially Water'):k===K.moves?ll('16 מתקפות, 4 מהן סייקיק','16 moves, 4 of them Psychic'):k===K.do?ll('המשיכה של גולדאק: סייקיק','Golduck\'s pull: Psychic')
-  :k===K.bli?ll('בליסי: רשמית נורמאל','Blissey: officially Normal'):k===K.dex?ll('מה מספר הפוקדקס?','What does the Pokédex say?'):k===K.fairy?ll('המשיכה של בליסי: פיירי','Blissey\'s pull: Fairy')
-  :k===K.subj?ll(`ומה עם ${s}?`,`And ${s}?`):k===K.match?ll('המנוע מחפש התאמה כפולה','The engine looks for a double match'):ll(`המשיכה של ${s}`,`${s}'s pull`)};
-// after the first click the scene plays by itself (Eyal): each beat waits for its line to be read and its animation to end, then the next one
-function exAuto(run,b){const K=EX_K,B=scBeats('h-extra');if(b>=B.length-1)return;const n=B[b].t.length;
-  // round 157b (Eyal): a bit faster (was n*70+1800 ms and minimums 4-7.5 s)
-  const min={[K.dec]:3400,[K.past]:5800,[K.evo]:5000,[K.brave]:3000,[K.gol]:3400,[K.moves]:3800,[K.bli]:3400,[K.dex]:3400}[b]||0;
-  clearTimeout(S.exAuto);S.exAuto=setTimeout(()=>{if(S.sc?.run===run&&S.sc.b===b&&cur()?.id==='h-extra')scGo(1)},Math.max(min,n*15+n*40+1200))}
 function exEnter(it,atEnd){const C=S.sc,n=scBeats(it.id).length;C.b=atEnd?n-1:0;S.mn=S.mn||{ph:'ask',sid:'',world:''};exBuild(it,!atEnd);exApply(C.b,!atEnd)}
 function exBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),bar=scSec(cf.bar)?.querySelector('div[style*="top:1022px"]')?.outerHTML||'',ml=EN?1920-60-MN_BW:60;
-  const pill=(t,cls)=>`<i class="expl ${cls||''}" style="--c:${TYPE_COL[t]}">${EN?t.toUpperCase():TYPE_HE[t]}</i>`;
-  const mon=(i,img,he,en,ts,cls,extra)=>`<div class="exmon ${cls||''}" data-i="${i}"><img src="img/${img}.webp" alt=""><b>${ll(he,en)}</b><span>${ts.map(t=>pill(t)).join('')}${extra||''}</span></div>`,ar=`<i class="exar">${ll('←','→')}</i>`;
-  const lab=[['s724','מי שהיית','Who you were','הסוג שנעלם בשרשרת','The lost type'],['s55','מה שאתה עושה','What you do','המתקפות','The moves'],['s242','מה שמספרים עליך','What others tell','הפוקדקס','The Pokédex']];
-  const bars=[[100,'c',ll('רשמי','Official')],[84,'c',ll('רשמי','Official')],[66,'pl',ll('משיכה','Pull')],[44,''],[32,''],[22,'']];
-  const pull=(i,t)=>`<p class="expull" id="expu${i}">${ll('המשיכה:','The pull:')} ${pill(t)}</p>`;
-  const pan=`<p class="sceb" dir="ltr">PSP·08 · EXTRA · 7%</p><h2 id="exh2"></h2>
-    <div class="exsec dec"><div class="exchain" id="exch">${mon(0,'s722','רולט','Rowlet',['grass','flying'])}${ar}${mon(1,'s723','דארטריקס','Dartrix',['grass','flying'])}${ar}${mon(2,'s724','דסיג׳ואיי','Decidueye',['grass','ghost'],'',pill('flying','exfall'))}</div>
-      <div class="exrow"><p class="exmv" id="exmv"><small>LV. 58</small>Brave Bird${pill('flying')}</p>${pull(0,'flying')}</div></div>
-    <div class="exsec gol">${mon(3,'s55','גולדאק','Golduck',['water'],'flat')}<div class="exmoves" id="exmoves">${EX_MOVES.map(([lv,n,t])=>`<i class="exmp${t==='psychic'?' psy':''}" style="--c:${TYPE_COL[t]}"><small>${lv}</small>${n}</i>`).join('')}</div>
-      <div class="exrow"><p class="excnt" id="excnt">${ll('4 מתוך 16 מתקפות: סייקיק','4 of 16 moves: Psychic')}</p>${pull(1,'psychic')}</div></div>
-    <div class="exsec bli">${mon(4,'s242','בליסי','Blissey',['normal'],'flat')}<div class="exdex" id="exdex"><b>POKéDEX</b><p>${ll('פוקימון טוב לב שמטפל בכל אדם או פוקימון חולה עד שהבריאות שלו משתפרת.','A kindhearted Pokémon that will care for any sick person or Pokémon until their health improves.')}</p></div>${pull(2,'fairy')}</div>
-    <div class="exsec me"><p class="excap">${ll('הסוגים בתשובות שלכם (בלי לגלות כלום)','The types in your answers (giving nothing away)')}</p><div class="exme" id="exme">${bars.map(([h,c,t])=>`<i class="exbar ${c}" style="height:${h}%">${t?`<b>${t}</b>`:''}</i>`).join('')}</div>
-      <div class="exmt" id="exmt"><p>✓ ${ll('הסוגים הרשמיים מתאימים','The official types fit')}</p><p>✓ ${ll('המשיכה מתאימה','The pull fits')}</p></div></div>
-    <div class="exlab" id="exlab">${lab.map(([im,h,he,t,te],i)=>`<div class="exl" data-i="${i}"><img src="img/${im}.webp" alt=""><div><b>${ll(h,he)}</b><small>${ll(t,te)}</small></div></div>`).join('')}</div>`;
-  cv.innerHTML=`<div class="st scst lsst mnst exst" id="scst" dir="${EN?'ltr':'rtl'}">
-    <div class="lsmap mnmap" id="lsmap" style="left:${ml}px;top:44px;width:${MN_BW}px;height:${MN_BH}px;background:#2B1923"><div id="mnw"></div><div class="lsname">${ll('הדירה של מוניקה','MONICA\'S APARTMENT')}</div></div>
-    <div class="lspan" id="lspan">${pan}</div><div class="scbar0" id="scbar0">${bar}</div>
+  cv.innerHTML=`<div class="st scst lsst mnst apst apbig" id="scst" dir="${EN?'ltr':'rtl'}">
+    <div class="lsmap mnmap apmap" id="lsmap" style="left:${ml}px;top:44px;width:${MN_BW}px;height:${MN_BH}px"><div id="mnw"></div><div class="lsname">${ll('הדירה של מוניקה','MONICA\'S APARTMENT')}</div></div>
+    <div class="scbar0" id="scbar0">${bar}</div>
     <img class="sclect${fresh?' rise':''}" id="sclect" src="img/tr-bill.webp" alt="">
     <div class="scbox${fresh?' rise':''}"><b class="scname">${ll(...cf.name)}</b><p class="sctx" id="sctx"></p><div class="scmini off" id="twmini"></div></div></div>`;
   S.mn.world=''}
 function exWorldHTML(){const pl=mnPpl().slice(0,AP_LR.length),Z=MN_Z,[img,mw,mh]=MN_MAP.apt;S.mnN={};pl.forEach(({p,n})=>S.mnN['p:'+p.id]=n);
-  return `<div class="lsin exin apin" id="mnin" style="width:${mw*Z}px;height:${mh*Z}px"><img class="lsimg" src="${img}" alt="" style="width:${mw*Z}px;height:${mh*Z}px"><img class="apcls" id="apcls" src="img/ap-closet.png" alt="" style="left:${AP_A.cls[0]*Z}px;top:${AP_A.cls[1]*Z}px">${apActor('bill')}${['rowlet','dartrix','decid','golduck','blissey'].map(k=>mnActorHTML(k)).join('')}${pl.map(({p})=>apActor('p:'+p.id,p.name)).join('')}<i class="exaura" id="exaura"></i></div>`}
-function exPose(k,row,f){const el=mnEl(k);if(!el)return;const[,cw,ch,,,z]=MN_SPR[k];el.querySelector('.lks').style.backgroundPosition=`${-f*cw*z}px ${-row*ch*z}px`}
-function exSpark(at,ch,col,n){const inn=$('#mnin');if(!inn)return;n=n||6;for(let i=0;i<n;i++){const s=document.createElement('i');s.className='exspk';s.textContent=ch;s.style.color=col;s.style.left=at[0]*MN_Z+'px';s.style.top=(at[1]-16)*MN_Z+'px';
-  const a=i/n*Math.PI*2+Math.random()*.5;s.style.setProperty('--dx',Math.cos(a)*38+'px');s.style.setProperty('--dy',Math.sin(a)*28-12+'px');inn.appendChild(s);setTimeout(()=>s.remove(),900)}}
-// an evolution like the games: both forms as white silhouettes, swapping faster and faster, then the new form and a flash
-function exEvolve(a,b,run,cb){const live=()=>S.sc?.run===run&&cur()?.id==='h-extra',at=EX_A.dec,A=mnEl(a),B=mnEl(b);if(!A||!B)return;
-  mnPut(a,at,'d');mnPut(b,at,'d');A.classList.remove('exfly');A.classList.add('exwhite');B.classList.add('exwhite');B.style.visibility='hidden';
-  const T=[420,380,330,280,240,200,170,140,120,100,90,80,70,60,60,60];let i=0,on=0;sfx('sfx-shooting-star',.35);
-  const step=()=>{if(!live())return;if(i>=T.length){mnPut(a,null);A.style.visibility='';A.classList.remove('exwhite');B.style.visibility='';B.classList.remove('exwhite');mnFlash(at);sfx('sfx-tink',.6);cb&&cb();return}
-    on=1-on;A.style.visibility=on?'hidden':'';B.style.visibility=on?'':'hidden';S.exTo=setTimeout(step,T[i++])};S.exTo=setTimeout(step,500)}
-// the stage in the state of beat k; into = k when stepping into it (the walks, the flashback, the evolution, Brave Bird)
-function exStage(k,into,run){const K=EX_K,P=EX_A,live=()=>S.sc?.run===run&&cur()?.id==='h-extra',inn=$('#mnin');if(!inn)return;
-  clearInterval(S.exT);clearTimeout(S.exTo);inn.querySelectorAll('.mna').forEach(e=>{e.classList.remove('exfly','exwhite','exbb');e.style.visibility=''});inn.querySelectorAll('.exspk,.mnpoof').forEach(e=>e.remove());
-  mnCam(EX_CAMA,false);$('#apcls')?.classList.remove('open');const gone=k===K.go;mnPut('bill',gone?null:P.bill,'l');
-  const look=k>=K.dec&&k<=K.fairy?'d':'r';mnPpl().slice(0,AP_LR.length).forEach(({p},i)=>mnPut('p:'+p.id,gone?null:AP_LR[i],look));
-  const form=k<K.dec?null:k===K.past?'dartrix':'decid',at=P.dec,ga=P.gol;
-  ['rowlet','dartrix','decid'].forEach(f=>{if(f!==form)mnPut(f,null)});inn.classList.toggle('exmem',k===K.past);
-  if(form){mnPut(form,at,'d');if(form==='dartrix')mnEl('dartrix').classList.add('exfly')}
-  mnPut('golduck',k>=K.gol?ga:null,'d');if(k===K.moves)exPose('golduck',4,0);
-  mnPut('blissey',k>=K.bli?P.bli:null,'d');
-  const au=$('#exaura');au.style.left=ga[0]*MN_Z+'px';au.style.top=ga[1]*MN_Z+'px';au.classList.toggle('on',k===K.moves);
-  if(k===K.dex||k===K.fairy){let f=0;exPose('blissey',4,0);S.exT=setInterval(()=>{if(!live()){clearInterval(S.exT);return}exPose('blissey',4,f=1-f);if(f)exSpark(ga,'♥','#FF7EB6',4)},480)}
-  if(into!==k)return;
-  if(k===K.dec)mnWalk('decid',exIn(P.dec),'d',55);
-  else if(k===K.past){mnPut('dartrix',null);mnPut('rowlet',at,'d');mnEl('rowlet').classList.add('exfly');mnFlash(at);sfx('sfx-ball-poof',.4);
-    S.exTo=setTimeout(()=>{if(live())exEvolve('rowlet','dartrix',run,()=>mnEl('dartrix')?.classList.add('exfly'))},1700)}
-  else if(k===K.evo){inn.classList.add('exmem');mnPut('decid',null);mnPut('dartrix',at,'d');exEvolve('dartrix','decid',run,()=>inn.classList.remove('exmem'))}
-  else if(k===K.brave){const a=P.dec,b=[a[0]+44,a[1]],D=mnEl('decid');D.classList.add('exbb');sfx('sfx-ball-toss',.5);
-    mnWalk('decid',[a,b],'r',240,()=>{if(!live())return;exSpark(b,'✦','#BFD8FF',10);mnFlash(b);sfx('sfx-bump',.6);
-      S.exTo=setTimeout(()=>{if(live())mnWalk('decid',[b,a],'d',110,()=>D.classList.remove('exbb'))},380)})}
-  else if(k===K.gol)mnWalk('golduck',exIn(P.gol),'d',60);
-  else if(k===K.moves)sfx('sfx-teleport',.3);
-  else if(k===K.bli)mnWalk('blissey',exIn(P.bli),'d',55);
-  else if(k===K.go)exGo(run,live)}
+  return `<div class="lsin exin apin" id="mnin" style="width:${mw*Z}px;height:${mh*Z}px"><img class="lsimg" src="${img}" alt="" style="width:${mw*Z}px;height:${mh*Z}px"><img class="apcls" id="apcls" src="img/ap-closet.png" alt="" style="left:${AP_A.cls[0]*Z}px;top:${AP_A.cls[1]*Z}px">${apActor('bill')}${pl.map(({p})=>apActor('p:'+p.id,p.name)).join('')}</div>`}
 // back to the gym: Bill leads everyone up past the window and the hallway into Monica's closet (the way we came), and the closet shuts
 function exGo(run,live){S.folPop=true;   // round 153: back in the gym, the party pops out of its balls
   const C=S.sc,cl=$('#apcls'),A=AP_A,ks=[['bill',EX_A.bill],...mnPpl().slice(0,AP_LR.length).map(({p},i)=>['p:'+p.id,AP_LR[i]])],V=110;C.fly=1;mnCam(A.cam,true);
@@ -9381,29 +9462,12 @@ function exGo(run,live){S.folPop=true;   // round 153: back in the gym, the part
     setTimeout(()=>{if(!live())return;if(i===0){cl?.classList.add('open');sfx('sfx-door',.4)}mnWalk(k,pts,'u',V,()=>{if(live())mnPut(k,null)})},t0)});
   clearTimeout(S.exGoT);S.exGoT=setTimeout(()=>{if(!live())return;cl?.classList.remove('open');sfx('sfx-door',.4);C.fly=0},last+250)}
 function exApply(b,anim){const C=S.sc,B=scBeats(C.id);++C.run;clearInterval(S.scT);C.typing=C.fly=0;const st=$('#scst');if(!st)return;
-  const run=C.run,K=EX_K,k=b,into=anim?k:-1,pan=$('#lspan');st.dataset.k=k;
+  const run=C.run,live=()=>S.sc?.run===run&&cur()?.id==='h-extra',gone=b===B.length-1;st.dataset.k=B[b].st;
   if(S.mn.world!=='apt'||!$('#mnin')?.classList.contains('exin')){S.mn.world='apt';$('#mnw').innerHTML=exWorldHTML()}
-  exStage(k,into,run);
-  pan.dataset.sec=k<K.dec?'open':k<K.gol?'dec':k<K.bli?'gol':k<K.subj?'bli':'me';$('#exh2').textContent=EX_H(k);
-  const pop=(e,on,at)=>{e.classList.toggle('on',on);e.classList.remove('in');if(on&&into===at){void e.offsetWidth;e.classList.add('in')}};
-  // Decidueye's line: the card, the flashback (Rowlet, Dartrix in sepia), Flying falls off the last card, Brave Bird
-  const ch=$('#exch'),cell=i=>ch.querySelector(`.exmon[data-i="${i}"]`);ch.classList.toggle('mem',k===K.past);ch.classList.toggle('full',k>=K.past);
-  pop(cell(0),k>=K.past,K.past);pop(cell(1),k>=K.past,K.past);pop(cell(2),k===K.dec||k>=K.past,k===K.dec?K.dec:K.evo);cell(2).classList.toggle('past',k===K.past);
-  const fl=cell(2).querySelector('.exfall');fl.classList.remove('go');if(into===K.evo){void fl.offsetWidth;setTimeout(()=>{if(S.sc?.run===run)fl.classList.add('go')},2600)}
-  pop($('#exmv'),k>=K.brave,K.brave);
-  // Golduck: the movepool by level, then the four Psychic moves light up
-  const mv=$('#exmoves');mv.classList.toggle('on',k>=K.moves);mv.classList.remove('lit');
-  mv.querySelectorAll('.exmp').forEach((e,i)=>{e.classList.remove('in');e.style.animationDelay='';if(into===K.moves){e.style.animationDelay=i*.11+'s';void e.offsetWidth;e.classList.add('in')}});
-  if(k>=K.moves){if(into===K.moves)setTimeout(()=>{if(S.sc?.run===run)mv.classList.add('lit')},EX_MOVES.length*110+500);else mv.classList.add('lit')}
-  $('#excnt').classList.toggle('on',k>=K.moves);
-  pop($('#exdex'),k>=K.dex,K.dex);
-  [K.was,K.do,K.fairy].forEach((at,i)=>pop($('#expu'+i),k>=at,at));
-  // the subject: bars without names (no spoilers), the double match
-  pop($('#exmt'),k>=K.match,K.match);
-  // the three sources, collected as they are named
-  const lb=$('#exlab');lb.classList.toggle('on',k>=K.was);[K.was,K.do,K.dex].forEach((at,i)=>pop(lb.querySelector(`.exl[data-i="${i}"]`),k>=at,at));
-  if(anim&&[K.was,K.do,K.dex,K.fairy,K.match].includes(k))sfx('sfx-dex-page-added',.45);
-  scType(B[b].t,anim);clearTimeout(S.exAuto);if(anim)exAuto(run,b)}
+  mnCam(EX_CAMA,false);$('#apcls')?.classList.remove('open');mnPut('bill',gone?null:EX_A.bill,'l');
+  mnPpl().slice(0,AP_LR.length).forEach(({p},i)=>mnPut('p:'+p.id,gone?null:AP_LR[i],'r'));
+  if(gone&&anim)exGo(run,live);
+  scType(B[b].t,anim)}
 // ---------- round 113: MEW IN THE GYM (g-mew replaces the g-bst slide in walking-world rooms; ERI1 keeps the slide). Bill in Cinnabar's gym
 // after the six stats: the last trainer waits next door in the Pokémon Mansion, where Mew was first written about. Mew floats in, all six
 // stats 100 (a perfect hexagon on the web chart), then turns into Ditto (48 each): same shape, other size. The PSP glasses (Bill wears them,
@@ -9428,7 +9492,7 @@ SC['g-mew']={bs:1,part:4,drop:['g-bst'],bar:'g-bst',name:['ביל','BILL'],label
     ['equal','מיו מיוחד מאוד: כל ששת הסטטים שלו שווים. 100 בכל אחד, 600 ביחד. משושה מושלם.','Mew is very special: all six of its stats are equal. 100 each, 600 in all. A perfect hexagon.'],
     ['ditto','…רגע. זה לא מיו. זה דיטו! הוא רק התחפש. 48 בכל סטט, 288 ביחד.','…Hold on. That\'s not Mew. It\'s Ditto! It was only transformed. 48 in each stat, 288 in all.'],
     ['glasses','בואו נרכיב את המשקפיים: דרכם רואים כמה כל סטט תופס מתוך הכול. ותראו: אותה צורה בדיוק. הסכום מספר כמה, הצורה מספרת מי.','Let\'s put on the glasses: through them you see how much of the whole each stat takes. And look: exactly the same shape. The total tells how much, the shape tells who.'],
-    ['types','וכשלשני פוקימונים יש אותה צורה, המנוע בודק מה עוד שונה: הסוג, כאן נורמאל מול סייקיק, ואחר כך דרך ההתפתחות והאפיון הנוסף, שעליהם נעבור בקורס האחרון.','And when two Pokémon have the same shape, the engine checks what else differs: the type, here Normal against Psychic, and then the evolution way and the extra trait, which we\'ll cover in the last course.'],
+    ['types','וכשלשני פוקימונים יש אותה צורה, המנוע בודק מה עוד שונה: הסוג, כאן נורמאל מול סייקיק, ואחר כך האפיון הנוסף, שכבר פגשנו בג׳ים של סאפרון, ודרך ההתפתחות, שעליה נדבר בקורס האחרון.','And when two Pokémon have the same shape, the engine checks what else differs: the type, here Normal against Psychic, and then the extra trait, which we already met in Saffron\'s gym, and the evolution way, which we\'ll cover in the last course.'],
     trOn(3)?['exit',`לכו לאחוזה, המאמן של ${s} מחכה לכם שם. ואני אחכה לכם בווירידיאן!`,`Off to the Mansion, ${s}'s trainer is waiting for you there. And I'll wait for you in Viridian!`]
       :['exit','ועכשיו בואו איתי למים: שטים צפונה, לווירידיאן!',"And now come with me to the water: we're sailing north, to Viridian!"]]};
 SC_DROP['g-mew']=SC['g-mew'].drop;
@@ -9455,7 +9519,7 @@ function bsBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),bar=scSec(cf.bar)?.que
   const grid=[.25,.5,.75,1].map(f=>`<polygon class="bsgr" points="${bsPts([f,f,f,f,f,f])}"/>`).join('')+[0,1,2,3,4,5].map(i=>{const[x,y]=bsPt(i,1);return `<line class="bsgr" x1="${BS_C[0]}" y1="${BS_C[1]}" x2="${x}" y2="${y}"/>`}).join('');
   const axl=BS_AXN.map((n,i)=>{const[x,y]=bsPt(i,1.17);return `<text class="bsax" x="${x}" y="${y+6}" text-anchor="middle">${ll(...n)}</text>`}).join('');
   const nums=[0,1,2,3,4,5].map(i=>`<text class="bsnum" id="bsn${i}" text-anchor="middle"></text>`).join('');
-  const nx=[['דרך ההתפתחות','The evolution way'],['האפיון הנוסף','The extra trait']].map(t=>`<i>🔒 ${ll(...t)}</i>`).join('');
+  const nx=[['✓','האפיון הנוסף','The extra trait'],['🔒','דרך ההתפתחות','The evolution way']].map(([i,...t])=>`<i>${i} ${ll(...t)}</i>`).join('');
   const pan=`<p class="sceb" dir="ltr">BASE STAT TOTAL · SHAPE</p><h2 id="bsh2"></h2>
     <div class="bsjr" id="bsjr"><b>${ll('יומן · אחוזת הפוקימונים','JOURNAL · POKéMON MANSION')}</b><p>${ll('5 ביולי. התגלה פוקימון חדש, עמוק בג׳ונגל. קראנו לו <i>מיו</i>.','July 5. A new Pokémon was found deep in the jungle. We named it <i>Mew</i>.')}</p></div>
     <div class="bsch" id="bsch"><svg viewBox="0 0 460 420" class="bssvg">${grid}<polygon class="bspa" id="bspa" points=""/><polygon class="bspb" id="bspb" points=""/>${axl}${nums}</svg>
@@ -10596,7 +10660,7 @@ function friendsRun(){const cv=$('#cv'),sec=cv.querySelector('section'),box0=sec
 
 // ---------- room plan: which of the 8 courses and 4 trainers this room includes (state.skip: 'c1'..'c8', 't1'..'t4') ----------
 const PARTS={1:[1,2],2:[3,4],3:[5,6],4:[7,8]},PART_TR={1:[],2:[1],3:[2],4:[3]};
-const COURSE_NAMES=[['היכרות: מי אנחנו ומה אנחנו עושים כאן','Introductions: who we are and what we are doing here'],['השאלון: הרבה זוגות עיניים','The questionnaire: many pairs of eyes'],['מדע, תיאוריה ופרדיגמה','Science, theory and paradigm'],['למה דווקא פוקימון?','Why Pokémon?'],['18 הסוגים · חלק א׳','The 18 types · part 1'],['18 הסוגים · חלק ב׳','The 18 types · part 2'],['6 הסטטים','The 6 stats'],['אבולוציה ומקרים מיוחדים','Evolution and special cases']];
+const COURSE_NAMES=[['היכרות: מי אנחנו ומה אנחנו עושים כאן','Introductions: who we are and what we are doing here'],['השאלון: הרבה זוגות עיניים','The questionnaire: many pairs of eyes'],['מדע, תיאוריה ופרדיגמה','Science, theory and paradigm'],['למה דווקא פוקימון?','Why Pokémon?'],['18 הסוגים · חלק א׳','The 18 types · part 1'],['18 הסוגים · חלק ב׳','The 18 types · part 2'],['6 הסטטים','The 6 stats'],['אבולוציה','Evolution']];
 const TYPES_B=['normal','fighting','poison','ground','flying','bug','rock','ghost','steel'];
 function courseOf(id){if(id==='agenda'||id==='s-buzz'||/^o-/.test(id))return 1;if(id==='e-layers'||/^k-/.test(id))return 2;if(id==='f-extra'||id==='e-line')return 8;if(id==='d-battle'||id==='f-divider-2')return 6;{const m=id.match(/^[qt]-([a-z]+)$/);if(m)return TYPES_B.includes(m[1])?6:5}if(/^f-/.test(id))return 5;if(id==='pq-stats'||/^pq-st-/.test(id))return 7;if(id==='pq-evo'||/^pq-ev-/.test(id))return 8;if(id==='quizwin')return 6;const m=id.match(/^(s|c|d|g|st|h|ev|j)-/);return m?{s:3,c:4,d:4,g:7,st:7,h:8,ev:8,j:8}[m[1]]:0}
 const skipSet=()=>new Set(S.state?.skip||[]);
@@ -10621,7 +10685,7 @@ function leagueSpot(){const G=['s-memory','c-memory','d-battle','quizwin','pq-st
 // round 51: in new rooms trainer n comes between course 2n+1 and course 2n+2 (not at the start of the part)
 function trMid(){if(ROOM.legacy)return;[1,2,3].forEach(n=>{const i=SEQ.findIndex(x=>x.id==='x-trainer-'+n);if(i<0)return;let j=-1;SEQ.forEach((x,k)=>{if(courseOf(x.id)===2*n+1)j=k});if(j<0)return;const it=SEQ.splice(i,1)[0];if(j>i)j--;SEQ.splice(j+1,0,it)})}
 function seqDrop(){if(!ROOM.legacy)SEQ=SEQ.filter(x=>x.id!=='pq-stats'&&x.id!=='quizwin'&&x.id!=='k-questionnaire'&&x.id!=='c-pop'&&x.id!=='d-thinker'&&x.id!=='d-battle');else SEQ=SEQ.filter(x=>x.id!=='ev-move'&&x.id!=='pq-ev-move')}
-function buildSeq(){const sk=skipSet();S.skipKey=JSON.stringify([...sk].sort());SEQ=[];S.slides.forEach((s,i)=>{if(!slideOn(s.id,sk))return;if(s.id==='closing')SEQ.push({kind:'awards',id:'awards'});if(s.id==='s-science')SEQ.push({kind:'lake',id:'s-lake'});if(s.id==='s-paradigm')SEQ.push({kind:'pika',id:'s-pika'});if(s.id==='s-buzz'&&!ROOM.legacy)SEQ.push({kind:'kq',id:'o-quiz'});else SEQ.push({kind:'slide',i,id:s.id});if(s.id==='c-thinkers')SEQ.push({kind:'cmt',id:'c-cmt'});if(s.id==='s-science')SEQ.push({kind:'why',id:'s-why'});if(s.id==='x-finale')SEQ.push({kind:'hof',id:'hof'});if(s.id==='t-steel')SEQ.push({kind:'quizwin',id:'quizwin'})});seqDrop();trMid();if(twOn()){const c=SEQ.findIndex(x=>x.id==='cover');if(c>=0)SEQ.splice(c+1,0,{kind:'town',id:'w-pewter'});TW_AT.forEach(([id,w])=>{const k=w.course?SEQ.findIndex(x=>x.kind==='slide'&&courseOf(x.id)===w.course):SEQ.findIndex(x=>x.id===w.before);if(k>0)SEQ.splice(k,0,{kind:'town',id})});Object.entries(SC_DROP).forEach(([id,L])=>{const a=SEQ.findIndex(x=>x.id===L[0]);if(a<0)return;const pre=SEQ.slice(0,a).filter(x=>L.includes(x.id)).length;SEQ=SEQ.filter(x=>!L.includes(x.id));SEQ.splice(a-pre,0,{kind:'scene',id})});Object.entries(SC).forEach(([id,c])=>{if(!c.before)return;const a=SEQ.findIndex(x=>x.id===c.before);if(a>=0)SEQ.splice(a,0,{kind:'scene',id})})}pqShuffle();leagueSpot()}
+function buildSeq(){const sk=skipSet();S.skipKey=JSON.stringify([...sk].sort());SEQ=[];S.slides.forEach((s,i)=>{if(!slideOn(s.id,sk))return;if(s.id==='closing')SEQ.push({kind:'awards',id:'awards'});if(s.id==='s-science')SEQ.push({kind:'lake',id:'s-lake'});if(s.id==='s-paradigm')SEQ.push({kind:'pika',id:'s-pika'});if(s.id==='s-buzz'&&!ROOM.legacy)SEQ.push({kind:'kq',id:'o-quiz'});else SEQ.push({kind:'slide',i,id:s.id});if(s.id==='c-thinkers')SEQ.push({kind:'cmt',id:'c-cmt'});if(s.id==='s-science')SEQ.push({kind:'why',id:'s-why'});if(s.id==='x-finale')SEQ.push({kind:'hof',id:'hof'});if(s.id==='t-steel')SEQ.push({kind:'quizwin',id:'quizwin'})});seqDrop();trMid();if(twOn()){const c=SEQ.findIndex(x=>x.id==='cover');if(c>=0)SEQ.splice(c+1,0,{kind:'town',id:'w-pewter'});TW_AT.forEach(([id,w])=>{const k=w.course?SEQ.findIndex(x=>x.kind==='slide'&&courseOf(x.id)===w.course):SEQ.findIndex(x=>x.id===w.before);if(k>0)SEQ.splice(k,0,{kind:'town',id})});Object.entries(SC_DROP).forEach(([id,L])=>{const a=SEQ.findIndex(x=>x.id===L[0]);if(a<0)return;const pre=SEQ.slice(0,a).filter(x=>L.includes(x.id)).length;SEQ=SEQ.filter(x=>!L.includes(x.id));SEQ.splice(a-pre,0,{kind:'scene',id})});Object.entries(SC).forEach(([id,c])=>{if(!c.before||(c.skip&&sk.has('c'+c.skip)))return;const a=SEQ.findIndex(x=>x.id===c.before);if(a>=0)SEQ.splice(a,0,{kind:'scene',id})})}pqShuffle();leagueSpot()}
 function skipSync(){if(!isScreen()||!S.slides||!SEQ.length)return;const k=JSON.stringify([...skipSet()].sort());if(k===S.skipKey)return;const id=cur()?.id,old=SEQ.slice(0,POS+1).map(x=>x.id);buildSeq();
   let p=SEQ.findIndex(x=>x.id===id);if(p<0){p=0;old.forEach(o=>{const j=SEQ.findIndex(x=>x.id===o);if(j>=0)p=j})}POS=p;HOF=0;SUB=0;show(true)}
 function sumApply(id){const sk=skipSet();if(!sk.size)return;const cv=$('#cv');
