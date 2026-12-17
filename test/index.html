@@ -723,6 +723,8 @@ body:has(.rcbar) .col{padding-bottom:124px}
 .xtst .exmon.flat img{height:64px;width:76px}
 .xtst .lsmap .lsname{left:14px;right:auto}
 .xtin .lsbub.bang{scale:.6;transform-origin:0 0}
+.xtin .lsbub.xtic{top:-56px;padding:3px;border-radius:9px;line-height:0}.xtin .lsbub.xtic img{width:20px;height:20px;display:block}.xtin .lsbub.xtic::after{bottom:-6px;border-width:5px;border-top-width:7px}
+.exlab.all small{font-size:17px;font-weight:700;color:#2B1923}
 .exlab.all .exl{animation:expulse 1.3s ease-in-out 3}
 .xtin .mna[data-k^="tx"] .lks{image-rendering:pixelated}
 .pvin.laugh .mna[data-p] .lks{animation:pvhop .3s 4 ease-in-out}
@@ -3334,7 +3336,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1797497865';
+const BUILDV='1797501344';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -9283,9 +9285,11 @@ MN_MAP.xtg=['img/tw-gym3.webp',464,388];MN_GRID.xtg={ox:0,oy:0,ts:16,g:[]};
 const XT_MON=['golduck','chansey','rowlet','dartrix','decid','sprig'],XT_CAM=[146,128,318,256];
 XT_MON.forEach(n=>{MN_SPR['tx'+n]=['img/tx-'+n+'.png',32,32,2,4,2,[0,1]]});
 // feet, map px (16 px tiles); pad = the warp pad in the room's lower right corner, the way in and out
-const XT_P={turo:[182,186],mon:[216,192],pho:[250,186],sprig:[270,192],ros:[290,184],pad:[296,251],a:[206,192],b:[234,192],c:[262,192]};
-const XT_IN=to=>[XT_P.pad,[296,199],[to[0],199],to],XT_OUT=at=>[at,[at[0],199],[296,199],XT_P.pad];
-const XT_AUD=TOWN.gym3.seats.map(([x,y])=>[x*16+8,y*16+12]),XT_SC={p:1,turo:.84,cp:.86,tx:.9,txsprig:.85,txrowlet:.8};
+// everyone stands in the middle of a tile: the speakers on row 11, the way in along row 12, the audience on rows 14-15 (row 13 is free for their bubbles)
+const XT_T=(x,y)=>[x*16+8,y*16+12];
+const XT_P={turo:XT_T(11,11),mon:XT_T(13,11),pho:XT_T(15,11),sprig:XT_T(16,11),ros:XT_T(17,11),pad:XT_T(18,15),a:XT_T(12,11),b:XT_T(14,11),c:XT_T(16,11)};
+const XT_IN=to=>[XT_P.pad,XT_T(18,12),[to[0],XT_T(0,12)[1]],to],XT_OUT=at=>[...XT_IN(at)].reverse();
+const XT_AUD=[14,15].flatMap(y=>[14,13,15,12,16,11,17,10].map(x=>XT_T(x,y))),XT_SC={p:1,turo:.84,cp:.86,tx:.9,txsprig:.85,txrowlet:.8};
 const EX_MOVES=[[1,'Aqua Jet','water'],[1,'Scratch','normal'],[1,'Tail Whip','normal'],[1,'Water Gun','water'],[1,'Confusion','psychic'],[9,'Fury Swipes','normal'],[12,'Water Pulse','water'],[15,'Disable','normal'],
   [18,'Zen Headbutt','psychic'],[21,'Screech','normal'],[24,'Aqua Tail','water'],[27,'Soak','water'],[30,'Psych Up','normal'],[36,'Amnesia','psychic'],[40,'Hydro Pump','water'],[45,'Wonder Room','psychic']];
 const xtPF=()=>{try{return chr(prId('turo'))?.x==='f'}catch(e){return false}};   // part 3's professor may be cast as a woman
@@ -9318,7 +9322,7 @@ SC['x-trait']={xt:1,part:3,skip:6,before:'x-sum-3',bar:'t-steel',name:['פרופ
     ['hush','…','…','ros'],
     ['hat','ערב טוב, גברת באפה.','Good evening, Mrs. Buffay.','ros','lol'],
     ['s1','פיבי קוראת לזה גלגול קודם, רוס קורא לזה אבולוציה. ושניהם ראו אותו דבר: המעופף נשאר בו.','Phoebe calls it a past life, Ross calls it evolution. And they both saw the same thing: the Flying stayed in it.','turo'],
-    ['s2','אז האפיון הנוסף מסתתר בשלושה מקומות: במה שאתה עושה, במה שמספרים עליך, ובמי שהיית.','So the extra trait hides in three places: in what you do, in what others tell about you, and in who you were.','turo'],
+    ['s2','אז האפיון הנוסף מסתתר בשלושה מקומות: במה שאתה עושה: ההתקפות. במה שמספרים עליך: הפוקדקס. ובמי שהיית: לפני ההתפתחות.','So the extra trait hides in three places: what you do: the moves. What others tell about you: the Pokédex. And who you were: before evolving.','turo'],
     ['s3',`גם ל${subjectName()} יש סוג כזה, והוא מתגלה מתוך התשובות שלכם.`,`${subjectName()} has a type like that too, and it comes out of your answers.`,'turo']]};
 const XT_L=()=>SC['x-trait'].lines(),XT_K=Object.fromEntries(['open','late','cat','mom','gol','psy','no','mov','do','cha','fai','saw','told','who','dex','right','dec','fly','where','past','ros','bel','tiny','may','wow','hush','hat','s1','s2','s3'].map((k,i)=>[k,i]));
 const XT_H=k=>{const K=XT_K,x=ll('האפיון הנוסף','Extra trait');return k<K.gol?ll('מה הסוג?','What\'s the type?'):k<K.no?ll('גולדאק: איזה סוג?','Golduck: which type?'):k===K.no?ll('גולדאק: מים','Golduck: Water'):k===K.mov?ll('16 התקפות, 4 מהן סייקיק','16 moves, 4 of them Psychic'):k===K.do?ll('מה שאתה עושה','What you do')
@@ -9327,12 +9331,12 @@ const XT_H=k=>{const K=XT_K,x=ll('האפיון הנוסף','Extra trait');return
 function xtActor(k){const s=mnSpr(k),p=/^p:/.test(k),sc=XT_SC[k]??(p?XT_SC.p:/^cp/.test(k)?XT_SC.cp:/^tx/.test(k)?XT_SC.tx:s.s);
   return `<div class="lsp mna" data-k="${k}"${p?` data-p="${k.slice(2)}"`:''} style="display:none"><i class="lks" style="${s.st};left:${-s.w/2}px;top:${-s.h+3}px;transform:scale(${sc});transform-origin:50% ${s.h-3}px"></i>${p?mnMonHTML(k.slice(2),s.w*sc):''}</div>`}
 function xtEnter(it,atEnd){const C=S.sc,n=scBeats(it.id).length;C.b=atEnd?n-1:0;S.mn=S.mn||{};S.mn.world='xtg';S.xt={to:[],lol:atEnd?Object.fromEntries(XT_L().map((l,i)=>[i,1])):{}};
-  xtBuild(it,!atEnd);mnCam(XT_CAM,false);xtApply(C.b,!atEnd);if(!atEnd)music(null)}
+  xtBuild(it,!atEnd);xtCentre();mnCam(XT_CAM,false);xtApply(C.b,!atEnd);if(!atEnd)music(null)}
 const exPill=(t,cls)=>`<i class="expl ${cls||''}" style="--c:${TYPE_COL[t]}">${EN?t.toUpperCase():TYPE_HE[t]}</i>`;
 function xtBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),bar=scSec(cf.bar)?.querySelector('div[style*="top:1022px"]')?.outerHTML||'',ml=EN?1920-60-MN_BW:60,Z=MN_Z;
   const pl=mnPpl().slice(0,XT_AUD.length);S.mnN={};pl.forEach(({p,n})=>S.mnN['p:'+p.id]=n);S.xt.pl=pl.map(({p})=>p.id);
   const mon=(i,img,he,en,ts,cls,x)=>`<div class="exmon ${cls||''}" data-i="${i}"><img src="img/${img}.webp" alt=""><b>${ll(he,en)}</b><span class="xtty">${ts.map(t=>exPill(t)).join('')}${x||''}</span>${cls==='flat'?'<span class="exq">?</span>':''}</div>`,ar=`<i class="exar">${ll('←','→')}</i>`;
-  const lab=[['s55','מה שאתה עושה','What you do','ההתקפות','The moves'],['s113','מה שמספרים עליך','What others tell','הפוקדקס','The Pokédex'],['s724','מי שהיית','Who you were','לפני האבולוציה','Before evolving']];
+  const lab=[['s55','מה שאתה עושה','What you do','ההתקפות','The moves'],['s113','מה שמספרים עליך','What others tell','הפוקדקס','The Pokédex'],['s724','מי שהיית','Who you were','לפני ההתפתחות','Before evolving']];
   const tag=(i,t)=>`<p class="expull" id="expu${i}">${ll('האפיון הנוסף:','The extra trait:')} ${exPill(t)}</p>`;
   const bars=[[100,'c',ll('סוג רשמי','Official')],[84,'c',ll('סוג רשמי','Official')],[66,'pl',ll('אפיון נוסף','Extra trait')],[44,''],[32,''],[22,'']];
   const pan=`<p class="sceb" dir="ltr">PSP·06 · EXTRA · 7%</p><h2 id="exh2"></h2>
@@ -9348,6 +9352,12 @@ function xtBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),bar=scSec(cf.bar)?.que
     <div class="lspan" id="lspan">${pan}</div><div class="scbar0" id="scbar0">${bar}</div>
     <img class="sclect${fresh?' rise':''}" id="sclect" src="img/tr-turo.webp" alt="">
     <div class="scbox${fresh?' rise':''}"><b class="scname"></b><p class="sctx" id="sctx"></p><div class="scmini off" id="twmini"></div></div></div>`}
+// some characters are drawn off the middle of their sheet cell: measure the lower half of the standing back view and shift it onto the tile's middle
+async function xtCentre(){for(const el of document.querySelectorAll('#mnin .mna[data-p]')){const sp=el.querySelector('.lks'),cs=getComputedStyle(sp),u=cs.backgroundImage.match(/url\("?(.*?)"?\)/)?.[1];if(!u)continue;
+  try{const im=new Image();im.src=u;await im.decode();const w=sp.offsetWidth,h=sp.offsetHeight,[px,py]=mnPos(el.dataset.k,'u',0).split(' ').map(parseFloat),bw=parseFloat(cs.backgroundSize)||im.width,z=bw/im.width,c=document.createElement('canvas');c.width=w;c.height=h;
+    const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingEnabled=false;g.drawImage(im,px,py,im.width*z,im.height*z);const d=g.getImageData(0,0,w,h).data;let a=w,b=-1;
+    for(let y=h>>1;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>99){if(x<a)a=x;if(x>b)b=x}
+    if(b>=0)sp.style.marginLeft=Math.round((w-a-b-1)/2)+'px'}catch(e){}}}
 // a click on a punchline: the laugh (the audience hops), the next beat 1.25 s later
 function xtGo(d){const C=S.sc,L=XT_L(),b=C.b;if(d<=0||L[b]?.[4]!=='lol'||S.xt.lol[b])return false;S.xt.lol[b]=1;cpLaugh();
   const mi=$('#mnin');mi?.classList.remove('laugh');void mi?.offsetWidth;mi?.classList.add('laugh');
@@ -9377,26 +9387,28 @@ function xtStage(b,into,run){const K=XT_K,P=XT_P,L=XT_L(),C=S.sc,mi=$('#mnin');i
   const ph=b>=K.late&&b<=K.wow,sp=b>=K.late&&b<=K.hush||b===K.hat&&an,ro=b>=K.ros&&b<=K.hush||b===K.hat&&an;
   mnPut('turo',P.turo,who==='turo'?'d':'r',0);
   mnPut('cppho',ph?P.pho:null,b===K.right?'r':who==='pho'?'d':b>=K.ros?'r':'l',0);
-  mnPut('txsprig',sp?P.sprig:null,b===K.hush||b===K.hat?'r':b===K.right||b===K.who?'l':'d',0);
+  mnPut('txsprig',sp?P.sprig:null,b===K.hush||b===K.hat?'r':'d',0);
   mnPut('cpros',ro?P.ros:null,b===K.hush?'l':b===K.hat?'d':who==='ros'?'d':'l',0);
   // the Pokémon of the question; in the summary the three stand together
   const sum=b>=K.s1,cr=b<K.gol?null:b<K.cha?'txgolduck':b<K.dec?'txchansey':'txdecid';
   ['txgolduck','txchansey','txdecid'].forEach((k,i)=>mnPut(k,sum?[P.a,P.b,P.c][i]:k===cr?P.mon:null,'d',0));mnPut('txrowlet',null);mnPut('txdartrix',null);
   const au=$('#exaura');au.style.left=P.mon[0]*MN_Z+'px';au.style.top=P.mon[1]*MN_Z+'px';au.classList.toggle('on',b===K.mov||b===K.do);
   if(b===K.dex){let n=0;S.xtT=setInterval(()=>{if(!live()||n++>9){clearInterval(S.xtT);return}exSpark(P.mon,'♥','#FF7EB6',4)},520)}
-  if(!an){if(b===K.who)mnSay('txsprig',ll('מיאו','Meow'),'mk');if(b===K.hush)mnSay('cpros','…','mk');return}
+  const ans=t=>S.xt.pl.forEach((id,i)=>{const f=()=>mnSay('p:'+id,`<img src="img/ic-${t}.webp" alt="">`,'xtic');an?later(typed+700+i*130,()=>{f();if(i<6)sfx('sfx-tink',.22)}):f()});
+  if(b===K.gol)ans('water');if(b===K.cha)ans('normal');   // the room's answer
+  if(!an){if(b===K.hush)mnSay('cpros','…','mk');return}
   const pop=(k,cry)=>{mnPut(k,null);later(150,()=>{sfx('sfx-ball-toss',.35)});later(520,()=>{mnPut(k,P.mon,'d',0);mnFlash(P.mon);sfx('sfx-ball-poof',.5);later(250,()=>cmtCry(cry,.4))})};
-  if(b===K.late){mnPut('cppho',null);mnPut('txsprig',null);xtArrive('cppho',P.pho,'d',100);later(650,()=>xtArrive('txsprig',P.sprig,'d',100,()=>{if(live())cmtCry(906,.4)}))}
+  if(b===K.late){mnPut('cppho',null);mnPut('txsprig',null);xtArrive('cppho',P.pho,'d',100);later(650,()=>xtArrive('txsprig',P.sprig,'d',100))}
   else if(b===K.cat){mnSay('turo','…','mk');later(1500,()=>mnSay('turo',''))}
   else if(b===K.gol)pop('txgolduck',55);
   else if(b===K.psy||b===K.fai||b===K.fly){mnSay('cppho','!','bang');sfx('sfx-excl',.45);later(1400,()=>mnSay('cppho',''))}
   else if(b===K.mov)sfx('sfx-tink',.4);
   else if(b===K.cha)pop('txchansey',113);
-  // Phoebe turns to her mother for the answer; Sprigatito meows
-  else if(b===K.who){C.fly=1;mnPut('txsprig',P.sprig,'d',0);later(typed+250,()=>{mnPut('cppho',P.pho,'r',0);mnPut('txsprig',P.sprig,'l',0)});later(typed+1150,()=>{mnSay('txsprig',ll('מיאו','Meow'),'mk');cmtCry(906,.6);C.fly=0})}
+  // Phoebe turns to her mother for the answer; Sprigatito doesn't react
+  else if(b===K.who){C.fly=1;later(typed+250,()=>mnPut('cppho',P.pho,'r',0));later(typed+900,()=>{C.fly=0})}
   else if(b===K.dex)sfx('sfx-dex-page-added',.45);
   else if(b===K.dec)pop('txdecid',724);
-  else if(b===K.ros){mnPut('cpros',null);mnFlash(P.pad);sfx('sfx-door',.6);mnWalk('cpros',XT_IN(P.ros),'d',190,()=>{if(live())sfx('sfx-excl',.5)});['turo','cppho','txsprig'].forEach((k,i)=>later(500+i*90,()=>mnSay(k,'!','bang')));later(1900,()=>mi.querySelectorAll('.lsbub').forEach(e=>e.remove()))}
+  else if(b===K.ros){mnPut('cpros',null);mnFlash(P.pad);sfx('sfx-door',.6);mnWalk('cpros',XT_IN(P.ros),'d',190,()=>{if(live())sfx('sfx-excl',.5)});['turo','cppho'].forEach((k,i)=>later(500+i*90,()=>mnSay(k,'!','bang')));later(1900,()=>mi.querySelectorAll('.lsbub').forEach(e=>e.remove()))}
   // her question, and the answer on the stage: Rowlet, Dartrix, Decidueye again (the Flying pill falls off in the panel)
   else if(b===K.tiny){C.fly=1;mi.classList.add('exmem');mnPut('txdecid',null);mnPut('txrowlet',P.mon,'d');mnEl('txrowlet').classList.add('exfly');mnFlash(P.mon);sfx('sfx-ball-poof',.4);later(200,()=>cmtCry(722,.35));
     later(1300,()=>xtEvolve('txrowlet','txdartrix',live,later,()=>{mnEl('txdartrix').classList.add('exfly');
@@ -13026,6 +13038,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 206 · 17/12 10:57';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 206b · 17/12 11:55';document.body.appendChild(t)}
 boot();
 </script>
