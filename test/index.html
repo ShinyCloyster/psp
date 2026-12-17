@@ -1987,6 +1987,22 @@ img.mira{max-width:none}
 .kqg1.bonus{position:relative;grid-column:5;grid-row:1 / span 2;justify-content:center;border:3px dashed #D99A00;border-radius:18px;padding:8px 4px}.kqbn{position:absolute;top:-16px;background:#D99A00;color:#fff;font:800 18px/1 'Rubik',Arial;font-style:normal;padding:5px 12px;border-radius:10px;letter-spacing:.04em}.kqg1{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}.kqg1 img{width:136px;height:136px;image-rendering:pixelated}.kqg1 b{font-size:25px;line-height:1.15}.kqg1 span{font-size:24px;font-weight:800;color:#E5484D}
 .kqrace{display:flex;gap:56px;justify-content:center;margin:24px 0}.kqrace div{display:flex;flex-direction:column;align-items:center;gap:8px}.kqrace img{width:150px;height:150px;image-rendering:pixelated}.kqrace b{font:400 40px 'Press Start 2P',monospace}.kqrace span{font-size:28px}
 .kqrace.sm img{width:90px;height:90px}.kqrace.sm b{font-size:26px}
+/* round 211: the game card before every game (gcard), one design everywhere; .side = inside a side panel, .ov = over the game, .mini = a Team Rocket duel */
+.gcard{background:#F6F1E7;color:#2B1923;border-radius:28px;padding:30px 40px 28px;box-shadow:0 8px 0 rgba(0,0,0,.35);display:flex;flex-direction:column;gap:16px;text-align:start;width:980px;max-width:100%;box-sizing:border-box}
+.gchd{display:flex;align-items:center;gap:26px;border-bottom:5px solid #2B1923;padding-bottom:14px}.gchd img{width:150px;height:150px;image-rendering:pixelated;flex:none}
+.gcn{margin:0 0 6px;font:800 26px/1 'Rubik',Arial,sans-serif;letter-spacing:.06em;color:#E5484D}.gchd h2{margin:0;font:400 60px/1.05 var(--display)}
+.gcard ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}.gcard li{font-size:32px;line-height:1.35;padding-inline-start:34px;position:relative}.gcard li::before{content:'▸';position:absolute;inset-inline-start:0;color:#E5484D}
+.gcard li.gcop{font-weight:700;color:#5B4A1E}.gcard li.gcop::before{content:'!';color:#fff;background:#8A6D3B;border-radius:8px;width:24px;height:30px;top:4px;display:flex;align-items:center;justify-content:center;font:900 22px/1 'Rubik',Arial,sans-serif}
+.gcb{display:flex;gap:30px;justify-content:center;flex-wrap:wrap}.gcb span{display:flex;align-items:center;gap:10px;font-size:26px}.gcb img{width:64px;height:64px;image-rendering:pixelated}.gcb b{font:400 30px 'Press Start 2P',monospace}.gcb small{font-size:24px;color:#624E59}
+.gcbn{margin:0;align-self:center;background:#D99A00;color:#fff;font-weight:800;font-size:26px;padding:8px 22px;border-radius:14px}
+.gcgo{margin:0;font:800 22px 'Rubik',Arial,sans-serif;letter-spacing:.04em;color:#B0861A;text-align:center;animation:blink 1.2s infinite}
+.gcard.side{width:100%;box-shadow:none;background:transparent;padding:0;gap:14px}.gcard.side .gchd img{width:120px;height:120px}.gcard.side .gchd h2{font-size:50px}.gcard.side li{font-size:28px}
+.mem .gcard.side,.gcard.dk{background:#F6F1E7;padding:22px 24px;border-radius:22px}
+.gcov{position:absolute;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;background:rgba(22,12,18,.55);animation:fadein .35s}.gcov.hi{align-items:flex-start;padding-top:60px}
+.gcard.mini{width:100%;background:transparent;box-shadow:none;padding:6px 10px;gap:12px;color:inherit}.gcard.mini li{font-size:30px}.gcard.mini li::before{color:#F2C94C}
+.rkgm{width:110px;height:110px;image-rendering:pixelated;display:block;margin:0 auto 6px}
+.twgm,.twclock em img.twgm{width:54px;height:54px;image-rendering:pixelated;vertical-align:middle;margin-inline-end:8px}
+.gcph{display:flex;align-items:center;gap:14px;margin:0 0 10px}.gcph img{width:76px;height:76px;image-rendering:pixelated;flex:none}.gcph h1{margin:2px 0 0;font-size:26px}.gcph .eyebrow{margin:0}
 .kqalb{display:flex;justify-content:center;margin:20px 0 26px}.kqalb .pkf{margin:0 -16px}
 .kqwl{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 8px;width:100%}.kqwl div{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;border-radius:14px;padding:4px 2px;transition:all .4s}.kqwl img{width:106px;height:106px}.kqwl b{font-size:21px;line-height:1.15}
 .kqwl.dr img{width:86px;height:86px}.kqwl.dr b{font-size:19px}.kqwl .took{background:#E8DFCC}.kqwl .took img{opacity:.5}.kqwl .eyal{opacity:.6}
@@ -3396,7 +3412,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1797550880';
+const BUILDV='1797551176';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -4473,8 +4489,10 @@ function quizView(me){const Q=S.quiz,mine=(S.myQ||{})[Q.type],score=Q.scores?.[m
   if(Q.bonus)return head+bnsPhone(3,Q.revealed,`${qIcon(Q.type,96)}<h2 style="margin:10px 0 4px">${TYPE_HE[Q.type]}</h2>`);
   if(Q.revealed){const ok=mine&&mine.g===Q.type,b=ok?QBALL[mine.n]:null;
     return head+`<div class="card center qres ${ok?'ok':'no'}">${qIcon(Q.type,96)}<h2 style="margin:10px 0 4px">${TYPE_HE[Q.type]}</h2>${ok?`<img src="img/${b[0]}.webp" alt="" style="width:72px;height:72px;image-rendering:pixelated"><p style="font-size:20px;margin:6px 0 0">${ll(`<b>צדקת! ${b[1]}, ${b[2]} נק׳</b>`,`<b>Correct! ${b[1]}, ${b[2]} pts</b>`)}</p>`:`<p class="muted" style="margin:6px 0 0">${ll(`${mine?`ניחשת ${TYPE_HE[mine.g]}. בפעם הבאה!`:'לא ניחשת הפעם.'}`,`${mine?`You guessed ${TYPE_HE[mine.g]}. Next time!`:'No guess this time.'}`)}</p>`}</div><p class="muted center">${ll(`הסוג הבא מגיע בשקף הבא.`,`The next type comes on the next slide.`)}</p>`}
+  // round 211: before the first card of Types II, its game card
+  if(!Q.n&&(SEQ.length?qT2First('q-'+Q.type):!ROOM.legacy&&Q.type===TYPES_B[0]))return gcPh('types2',ll('אותם כללים: 3 דמויות לכל סוג, ניחוש אחד, מוקדם יותר = יותר נקודות. הסוג האחרון: בונוס.','The same rules: 3 characters per type, one guess, earlier = more points. The last type: a bonus.')+'<br>'+GC_OP())+`<p class="muted">👀 ${ll('תסתכלו על המסך','Look at the screen')}</p>`;
   const b=QBALL[Q.n];
-  return head+`<div class="card qnow">${Q.n?`<img src="img/${b[0]}.webp" alt="" style="width:46px;height:46px;image-rendering:pixelated"><span>${ll(`על המסך ${Q.n===1?'דמות אחת':Q.n+' דמויות'}. ניחוש נכון עכשיו: <b>${b[1]} · ${b[2]} נק׳</b>`,`${Q.n===1?'One character':Q.n+' characters'} on screen. A correct guess now: <b>${b[1]} · ${b[2]} pts</b>`)}${Q.next?`<br><span class="qnext" data-next="${Q.next}"></span>`:''}</span>`:'${ll(`<span>מחכים לדמות הראשונה…</span>`,`<span>Waiting for the first character…</span>`)}'}</div>
+  return head+`<div class="card qnow">${Q.n?`<img src="img/${b[0]}.webp" alt="" style="width:46px;height:46px;image-rendering:pixelated"><span>${ll(`על המסך ${Q.n===1?'דמות אחת':Q.n+' דמויות'}. ניחוש נכון עכשיו: <b>${b[1]} · ${b[2]} נק׳</b>`,`${Q.n===1?'One character':Q.n+' characters'} on screen. A correct guess now: <b>${b[1]} · ${b[2]} pts</b>`)}${Q.next?`<br><span class="qnext" data-next="${Q.next}"></span>`:''}</span>`:ll(`<span>מחכים לדמות הראשונה…</span>`,`<span>Waiting for the first character…</span>`)}</div>
   <div class="qgrid">${[...Q.open].sort((x,y)=>TYPE_HE[x].localeCompare(TYPE_HE[y],'he')).map(t=>`<button class="qt${mine?.g===t?' on':''}" data-qt="${t}" ${Q.n&&!mine?'':'disabled'}>${qIcon(t,40)}<span>${TYPE_HE[t]}</span></button>`).join('')}</div>
   ${mine?`<p class="muted center" style="font-size:14px">${ll(`הכדור נזרק: <b style="color:var(--cream)">${TYPE_HE[mine.g]}</b> ב${QBALL[mine.n][1]}. מחכים לחשיפה…`,`Ball thrown: <b style="color:var(--cream)">${TYPE_HE[mine.g]}</b> with a ${QBALL[mine.n][1]}. Waiting for the reveal…`)}</p>`:''}`}
 const SAYMAX=70;
@@ -5876,7 +5894,9 @@ const QD=[10,9,8],qDur=()=>{if(bnsQ(cur()?.id))return bnsSec(crdAll().find(x=>x.
 const Q_ALL=4;function qAllIn(){const it=cur();if(!S.qAuto||S.qAuto.all||!/^q-/.test(it?.id||''))return;const t=it.id.slice(2),pl=inRoom().filter(p=>!isPresenter(p)),G=S.guesses||{};
   if(!pl.length||!pl.every(p=>G[p.id]?.[t]))return;S.qAuto.all=1;const w=Math.max(Q_ALL,crdLeft());if(S.qAuto.next-Date.now()>w*1000){S.qAuto.next=Date.now()+w*1000;S.qAuto.len=w;quizSync()}}
 // the slide opens on three face-down cards; a second later the first one flips by itself and its clock starts
-function qCardsGo(){const k0=POS,it=cur();if(!/^q-/.test(it?.id||'')||!$('#cv .pkf.fl'))return;setTimeout(()=>{if(POS!==k0||BUILD!==0||cur()!==it)return;BUILD=1;applyBuilds();sfx('sfx-flip',.8);qAutoStart();quizSync()},1000)}
+// round 211: the first type of Types II waits under its game card for the host's click
+const qT2First=id=>!ROOM.legacy&&/^q-/.test(id||'')&&TYPES_B.includes(id.slice(2))&&qbTypesCourse(id.slice(2))[0]===id.slice(2);
+function qCardsGo(){const k0=POS,it=cur();if(!/^q-/.test(it?.id||'')||!$('#cv .pkf.fl')||qT2First(it.id))return;setTimeout(()=>{if(POS!==k0||BUILD!==0||cur()!==it)return;BUILD=1;applyBuilds();sfx('sfx-flip',.8);qAutoStart();quizSync()},1000)}
 function qAutoStop(){clearInterval(S.qT);S.qAuto=null;$('#qclock')?.remove()}
 function qPlaceClock(){const el=$('#qclock'),cv=$('#cv');if(!el||!cv)return;const t=[...cv.querySelectorAll('div[data-build-in]')].find(e=>(e.getAttribute('data-build-in')||'').split(' ')[1]===String(BUILD));if(!t)return;
   const cr=cv.getBoundingClientRect(),k=cr.width/1920||1,r=t.getBoundingClientRect();if(t.classList.contains('pkf')){el.style.left=Math.round((r.left-cr.left)/k-170)+'px';el.style.top=Math.round((r.top-cr.top)/k+60)+'px';return}el.style.left=Math.round((r.right-cr.left)/k-100)+'px';el.style.top=Math.round((r.top-cr.top)/k-55)+'px'}
@@ -6347,7 +6367,7 @@ function lakeAuto(){const used=new Set([...lkPpl().map(p=>S.gIn?.[p.id]?.av).fil
 function lkStartSpots(){const o=[];LK.m.forEach((r,y)=>r.forEach((c,x)=>{const d=LK.ds[y][x];if(c==='g'&&d>=0&&d<=6&&LK.dw[y][x]>=6)o.push(lkC(x,y))}));return o.length?o:[lkC(...LK.start)]}
 function lkPlace(L,id){const spots=lkStartSpots(),took=Object.values(L.pos);let q=spots[0],bd=-1;spots.forEach(c=>{const m=took.length?Math.min(...took.map(t=>Math.hypot(t.x-c[0],t.y-c[1]))):Math.random();if(m>bd){bd=m;q=c}});L.pos[id]={x:q[0],y:q[1],f:1,d:'u'}}
 function lakeEnter(){let L=S.lake;if(!L){L=S.lake={sid:(Date.now()%1e9)|0,phase:'land',seen:0,got:{},pos:{},gy:null,qEnd:0};lkPpl().forEach(p=>lkPlace(L,p.id))}
-  $('#cv').innerHTML=lakeHTML();const g=lkCamGoal(L);L.cam={z:g.z,c:lkCamClamp(g.c,g.z)};if(L.phase==='done'){lakeDone();gamePub();return}
+  $('#cv').innerHTML=lakeHTML();const g=lkCamGoal(L);L.cam={z:g.z,c:lkCamClamp(g.c,g.z)};if(L.phase==='free'&&!ROOM.legacy)lkCard();if(L.phase==='done'){lakeDone();gamePub();return}
   if(L.phase==='land'){music('mus-surfing',{vol:.22});setTimeout(()=>{if(S.lake===L&&L.phase==='land'&&cur()?.kind==='lake')lakeOak()},1200);if(!S.lkAla){S.lkAla=1;lkTeleport();cmtCry(65,.5);const c=$('#cv');c?.insertAdjacentHTML('beforeend','<div class="twhelp ala lkala"></div>');setTimeout(()=>$('.lkala')?.classList.add('out'),2200);setTimeout(()=>$('.lkala')?.remove(),2700)}}
   lakeRun();gamePub()}
 // Professor Oak walks in, says why we're here, and leads everyone to the water
@@ -6372,7 +6392,9 @@ function lkRelease(L,p,P,i,now){const on=document.querySelector('#lkcam .lkon'),
     setTimeout(()=>{if(S.lake!==L)return;P.to=g.w;P.from=[P.x,P.y];P.k=0;P.ride=m;P.mon=null;P.rel=2;sfx('sfx-jump',.35);// then a few strokes out, every other one further, so the names don't pile up
       const[dx,dy]=g.d==='u'?[0,-1]:g.d==='d'?[0,1]:g.d==='l'?[-1,0]:[1,0];P.path=[];for(let k=1,n=4+(i%2)*2;k<=n;k++){const c=[g.w[0]+dx*k,g.w[1]+dy*k];if(lkAt(...c)!=='w')break;P.path.push(c)}P.wait=0},900)},450)}
 function lkRideAll(L){lkPpl().forEach(p=>{const P=L.pos[p.id];if(!P||P.ride!=null||!lkAv(p))return;P.path=null;P.mon=null;const g=P.goal;if(g){const c=lkC(...g.w);P.to=null;P.x=c[0];P.y=c[1];P.d=g.d}P.ride=lkSurfM(p.id);P.rel=2})}
-function lakeAtLake(){const L=S.lake;lkRideAll(L);lkPhase('free','',1);lkOakBox(1)}
+function lakeAtLake(){const L=S.lake;lkRideAll(L);lkPhase('free','',1);if(ROOM.legacy)lkOakBox(1);else lkCard()}
+// round 211: on the water, the game card instead of Oak's second box (the red one's 5 stays a surprise)
+const lkCard=()=>gcOv(gcard('lake',[ll('כשגיאראדוס מופיע: מתקרבים, מסתובבים אליו ולוחצים A כדי לזרוק פוקה בול.','When a Gyarados shows up: get close, face it and press A to throw a Poké Ball.'),ll('כל אחד תופס אחד בכל סיבוב. מי שתופס ראשון מקבל הכי הרבה.','One catch each per round. Whoever catches first gets the most.')],{balls:[[1,ll('ראשון','1st')],[2,ll('שני','2nd')],[3,ll('שלישי','3rd')]]}));
 function lakeHTML(){const pp=lkPpl().map(p=>`<div class="lkp" id="lkp-${p.id}"><div class="lkq"><b>${esc(p.name)}</b><span class="lki"><i class="lks" data-s=""></i></span></div></div>`).join('');
   return `<div class="st lake lk2"><div class="lkcam" id="lkcam" style="width:${LK.W}px;height:${LK.H}px"><div class="lkw" id="lkw"><img src="img/lake2.webp?v=195" alt="" style="width:${LK.W}px;height:${LK.H}px"></div><div class="lkon"><div id="lkg" style="display:none;width:${LK.gd}px;height:${LK.gd}px;background-size:${LK.gd*4}px ${LK.gd*4}px"></div><div class="lkp lkoak" id="lkoak" style="display:none"><div class="lkq"><b>${ll('פרופסור אוק','Prof. Oak')}</b><span class="lki"><i class="lks" style="${oakStyle()}"></i></span></div></div>${pp}</div></div><div class="lktop"></div><div id="lkoffs"></div><p class="lkeb" dir="ltr">LAKE OF RAGE</p><h2 class="lkti">${ll('אגם הזעם','The Lake of Rage')}</h2><p class="lkc" id="lkc" dir="ltr"></p><div class="lkbox" id="lkbox"></div><div class="lkdone" id="lkdone"></div>${trioHTML(0)}</div>`}
 function lkSz(i){const k=1.6*LK.k;i.style.width=Math.round(i.naturalWidth*k)+'px';i.style.height=Math.round(i.naturalHeight*k)+'px'}
@@ -6413,7 +6435,7 @@ function lkNear(L,P){if(!P)return null;let b=null,bd=1e12;(L.gys||[]).forEach(g=
 function lkSaveGot(who){if(!S.db)return;const L=S.lake,gy={...(S.league?.gy||{})},gyT={...(S.league?.gyT||{})};gy[who]=Math.max(gy[who]||0,L.got[who]);gyT[who]=Date.now();S.league={...(S.league||{}),gy,gyT};S.db.doc('stage/league').set({gy,gyT},{merge:true}).catch(()=>{})}
 function lakeFinish(){lkPhase('done','',0);music(null);lakeDone()}
 function lakeDone(){const L=S.lake,v=L.votes||{y:0,n:0},el=$('#lkdone');lakeBox('');S.lakeRes={seen:L.seenQ??Math.max(0,L.seen-1),y:v.y,n:v.n};if(el){el.style.display='flex';el.innerHTML=`<img src="anim/shiny-130.gif" alt=""><h3>${ll('גיאראדוס אדום אחד הספיק.','One red Gyarados was enough.')}</h3><p>${ll(`ראיתם ${S.lakeRes.seen} כחולים. ${v.y} מכם אמרו שכולם כחולים, ${v.n} אמרו שלא.`,`You saw ${S.lakeRes.seen} blue ones. ${v.y} of you said all of them are blue, ${v.n} said not.`)}</p>`}}
-function lakeGo(d){const L=S.lake;if(!L||d<0)return false;switch(L.phase){case'land':lakeOak();return true;case'oak':lakeLead();return true;case'go':lakeAtLake();return true;case'free':lakeBox('');lakeAuto();lakeAppear();return true;case'appear':case'chase':lkEnd(null);return true;case'after':clearTimeout(L.to);lakeNext();return true;case'q':lakeRed();return true;case'rwait':case'rappear':case'rmore':return true;case'rchase':lkEnd(null);return true;case'rafter':clearTimeout(L.to);lakeFinish();return true;default:return false}}
+function lakeGo(d){const L=S.lake;if(!L||d<0)return false;switch(L.phase){case'land':lakeOak();return true;case'oak':lakeLead();return true;case'go':lakeAtLake();return true;case'free':lakeBox('');gcOv('');lakeAuto();lakeAppear();return true;case'appear':case'chase':lkEnd(null);return true;case'after':clearTimeout(L.to);lakeNext();return true;case'q':lakeRed();return true;case'rwait':case'rappear':case'rmore':return true;case'rchase':lkEnd(null);return true;case'rafter':clearTimeout(L.to);lakeFinish();return true;default:return false}}
 function lakeRun(){const L=S.lake;let last=performance.now();const step=t=>{if(S.lake!==L||cur()?.kind!=='lake')return;const dt=Math.min(.05,(t-last)/1000);last=t;const still=L.phase==='q'||L.phase==='rwait'||L.phase==='done',D4=[[1,0],[-1,0],[0,1],[0,-1]];
   const walk=(X,sp)=>{if(!X.to)return;X.k+=sp*dt;const c=lkC(...X.to);if(X.k>=1){X.x=c[0];X.y=c[1];X.to=null}else{X.x=X.from[0]+(c[0]-X.from[0])*X.k;X.y=X.from[1]+(c[1]-X.from[1])*X.k}};
   lkPpl().forEach(p=>{if(!L.pos[p.id])lkPlace(L,p.id);const P=L.pos[p.id],src=lkAv(p),e0=$('#lkp-'+p.id);if(e0)e0.style.display=src?'':'none';if(!P||!src)return;const m=S.mv?.[p.id],d=m&&m.s===L.sid&&L.phase!=='go'?m.d:null;
@@ -6851,7 +6873,7 @@ function twTick(){const tw=S.tw,hud=$('#twhud');if(!hud)return;if(tw.ending&&tw.
   if(tw.ph==='free'){if(hud.dataset.k!=='free'){hud.dataset.k='free';hud.innerHTML=''}return}
   if(tw.ph==='go'){const left=Math.max(0,Math.ceil((tw.end-Date.now())/1000)),k='go'+left+(tw.leg?.end?igHud():'');
     if(hud.dataset.k!==k){hud.dataset.k=k;const dest=tw.to==='exit'?ll(`כולם אל החץ! בדרך ל${twNextName()}`,`Everyone to the arrow! On to ${twNextName()}`):tw.leg?.place?ll('כולם לנקודת המפגש! שם מחכה המאמן','Everyone to the meeting point! The trainer is waiting there'):(tw.leg?.end?igHud():ll('כולם לג׳ים! הדלת המסומנת','Everyone into the gym! The marked door'));
-      hud.innerHTML=`<div class="twclock${left<=5&&!tw.leg?.free?' low':''}">${tw.leg?.free?'':`<b>${left}</b>`}<span>${dest}</span>${tw.mons&&tw.town==='pewter'?`<em class="twmhint">${ll('פוקימון בר! מתקרבים, מסתכלים עליו ולוחצים A','Wild Pokémon! Get close, face it and press A')}</em>`:''}${tw.leg?.balls?`<em>${ll('הראשונים מקבלים','The first ones get')} <img src="img/${QBALL[1][0]}.webp" alt=""><img src="img/${QBALL[2][0]}.webp" alt=""><img src="img/${QBALL[3][0]}.webp" alt=""></em>`:''}</div>`}
+      hud.innerHTML=`<div class="twclock${left<=5&&!tw.leg?.free?' low':''}">${tw.leg?.free?'':`<b>${left}</b>`}<span>${dest}</span>${tw.mons&&tw.town==='pewter'?`<em class="twmhint">${ll('פוקימון בר! מתקרבים, מסתכלים עליו ולוחצים A','Wild Pokémon! Get close, face it and press A')}</em>`:''}${tw.leg?.balls?`<em><img class="twgm" src="img/gm-walk.webp" alt="">${ll('הראשונים מקבלים','The first ones get')} <img src="img/${QBALL[1][0]}.webp" alt=""><img src="img/${QBALL[2][0]}.webp" alt=""><img src="img/${QBALL[3][0]}.webp" alt=""></em>`:''}</div>`}
     const ppl=twPpl();if(ppl.length&&ppl.every(p=>tw.pos[p.id]?.done))twLegEnd();else if(tw.leg?.end&&S.tw.ig?.cur)return;else if(Date.now()>=tw.end)twHelp();return}
   if(tw.ph==='help'&&tw.leg?.end){const A=twPpl();if(A.length&&A.every(p=>tw.pos[p.id]?.done))twLegEnd()}
   if(tw.ph==='help'&&hud.dataset.k!=='help'){hud.dataset.k='help';hud.innerHTML=''}}   // Alakazam / Pidgeot just help, with no caption
@@ -7362,11 +7384,19 @@ const SC={
 // the rules (new rooms): the part's lecturer explains in the box and every rule comes up on a board above it.
 // rl-3 replaces the "Who's that type?" rules slide; rd-k comes before the round's live screen (x-round-k) and ends in a wild-battle transition into it
 const scBalls=()=>`<i class="scballs">${[['ultra',1,3],['great',2,2],['poke',3,1]].map(([b,c,pt])=>`<span><img src="img/it-${b}-ball.webp" alt="">${ll(`דמות ${c} · ${pt} נק׳`,`character ${c} · ${pt} pt${pt>1?'s':''}`)}</span>`).join('')}</i>`;
-SC['rl-3']={rules:1,part:3,drop:['f-disclaimer'],src:'f-disclaimer',bar:'f-divider',
-  items:()=>[['01',ll('לכל סוג: 3 דמויות, אחת אחרי השנייה','Each type: 3 characters, one after another')],['02',ll('ניחוש אחד בטלפון · אין חרטות','One guess on your phone · no take-backs')],
+SC['rl-3']={rules:1,part:3,drop:['f-disclaimer'],src:'f-disclaimer',bar:'f-divider',gc:'types1',
+  // round 211 (Eyal): Turo in short (about 17 s instead of 27): no champion at the end any more, the last type is a bonus, and the opinion
+  // line now also says to go by the description (whoever doesn't know the character can guess from it). ERI1 keeps the old rules.
+  items:()=>!ROOM.legacy?[['01',ll('לכל סוג: 3 דמויות, אחת אחרי השנייה','Each type: 3 characters, one after another')],['02',ll('ניחוש אחד בטלפון · מוקדם יותר = יותר נקודות','One guess on your phone · earlier = more points'),scBalls()],
+    ['03',ll('סוג שנחשף יורד מהרשימה · הסוג האחרון: בונוס, בלי ניחוש','A revealed type drops off the list · the last type: a bonus, no guessing')],
+    ['!',ll('התיאור קובע, לא ההיכרות','The description counts, not how well you know them'),`<small>${ll('השיוך הוא דעה אישית, אז מותר לא להסכים. הדמויות מהמציאות ומיצירות: שר הטבעות, הארי פוטר, דיסני ועוד','The match is a personal opinion, so feel free to disagree. Characters from real life and from culture: The Lord of the Rings, Harry Potter, Disney and more')}</small>`,'dis']]:[['01',ll('לכל סוג: 3 דמויות, אחת אחרי השנייה','Each type: 3 characters, one after another')],['02',ll('ניחוש אחד בטלפון · אין חרטות','One guess on your phone · no take-backs')],
     ['03',ll('מוקדם יותר = יותר נקודות','Earlier = more points'),scBalls()],['04',ll('סוג שנחשף יורד מהרשימה · בסוף: אלוף המשחק','A revealed type drops off the list · at the end: the champion')],
     ['!',ll('דעה אישית, לא קביעה','A personal opinion, not a ruling'),`<small>${ll('דמויות מהמציאות ומיצירות: שר הטבעות, משחקי הכס, הארי פוטר, דיסני, מלחמת הכוכבים ועוד','Characters from real life and from culture: The Lord of the Rings, Game of Thrones, Harry Potter, Disney, Star Wars and more')}</small>`,'dis']],
-  lines:()=>[['i1','משחק: מי הסוג? לכל סוג יופיעו שלוש דמויות, אחת אחרי השנייה.',"Game: Who's that type? For each type, three characters appear, one after another."],
+  lines:()=>!ROOM.legacy?[['i1','משחק: מי הסוג? לכל סוג, שלוש דמויות אחת אחרי השנייה.',"Game: Who's that type? For each type, three characters, one after another."],
+    ['i2','ניחוש אחד בטלפון. ככל שמנחשים מוקדם יותר, מרוויחים יותר.','One guess on your phone. The earlier you guess, the more you earn.'],
+    ['i3','סוג שנחשף יורד מהרשימה, והאחרון הוא בונוס, בלי ניחוש.',"A revealed type drops off the list, and the last one is a bonus, no guessing."],
+    ['i4','ועוד דבר: התיאור קובע, לא ההיכרות. השיוך הוא דעה אישית שלי, אז מותר לא להסכים!','One more thing: the description counts, not how well you know them. The match is my personal opinion, so feel free to disagree!']]
+   :[['i1','משחק: מי הסוג? לכל סוג יופיעו שלוש דמויות, אחת אחרי השנייה.',"Game: Who's that type? For each type, three characters appear, one after another."],
     ['i2','בטלפון בוחרים איזה סוג זה. ניחוש אחד, ואין חרטות.','On your phone, pick which type it is. One guess, and no take-backs.'],
     ['i4','ככל שמנחשים מוקדם יותר, מרוויחים יותר. סוג שכבר נחשף יורד מהרשימה, ובסוף: אלוף המשחק.',"The earlier you guess, the more you earn. A type that's been revealed drops off the list, and at the end: the game's champion."],
     ['i5','ועוד דבר: כל שיוך של דמות לסוג הוא דעה אישית שלי. כל אדם, וכל דמות טובה, הם הרבה יותר מסוג אחד.','One more thing: matching a character to a type is my personal opinion. Every person, and every good character, is much more than one type.'],
@@ -7404,7 +7434,7 @@ function scParts(cf){const P=scSec('x-part-'+cf.part),D=scSec(cf.div),bar=s=>s?.
   if(cf.rules){const R=scSec(cf.src),eb=(R?.querySelector('p')?.textContent||'').replace(/\u202b/g,'').trim(),ti=cf.title||(R?.querySelector('h1,h2')?.textContent||'').replace(/\u202b/g,'').trim();
     const balls=cf.round?R?.querySelector('.rtrack')?.outerHTML||'':'';
     return {rules:1,bar0:bar(scSec(cf.bar)),bar1:'',lect:P?.querySelector('img[alt^="tr-"],img[alt^="av-"]')?.getAttribute('src')||'img/tr-oak.webp',
-      board:`<div class="scboard off" id="scboard"><p class="sceb" dir="ltr">${esc(eb)}</p><h2>${esc(ti)}</h2>${balls?`<div class="scrb">${balls}</div>`:''}<div class="scrl">${cf.items().map(([k,t,x,c],i)=>`<div class="scri${c?' '+c:''}" data-i="${i}"><b>${esc(k)}</b><span>${esc(t)}${x||''}</span></div>`).join('')}</div></div>`}}
+      board:`<div class="scboard off" id="scboard">${cf.gc&&!ROOM.legacy?gcHead(cf.gc):`<p class="sceb" dir="ltr">${esc(eb)}</p><h2>${esc(ti)}</h2>`}${balls?`<div class="scrb">${balls}</div>`:''}<div class="scrl">${cf.items().map(([k,t,x,c],i)=>`<div class="scri${c?' '+c:''}" data-i="${i}"><b>${esc(k)}</b><span>${esc(t)}${x||''}</span></div>`).join('')}</div></div>`}}
   if(cf.mid){const v=cf.vis?.(D),b=D?.querySelector('img[src*="badge-"]');return {mid:1,eb:`PSP·0${cf.course} · ${(b?.getAttribute('alt')||'').toUpperCase()}`,ti:(D?.querySelector('h1')?.textContent||'').replace(/\u202b/g,'').trim(),
     bar0:bar(scSec(cf.prev)),bar1:bar(D),vis:v?[].concat(v).filter(Boolean).map(e=>e.outerHTML).join(''):'',lect:P?.querySelector('img[alt^="tr-"],img[alt^="av-"]')?.getAttribute('src')||'img/tr-oak.webp'}}
   const sk=skipSet(),tiles=[];for(let e=P?.querySelector('[data-course]');e;e=e.nextElementSibling){const c=e.dataset?.course,t=e.dataset?.tr||e.querySelector?.('[data-tr]')?.dataset.tr;if((c&&sk.has('c'+c))||(t&&sk.has('t'+t)))continue;tiles.push(e.outerHTML)}const v=cf.vis?.(D);
@@ -9103,6 +9133,11 @@ const RK_DU={1:{ti:['מצאו את האיבי החסר','Find the missing Eevee'
       ['דיסני הוציאה את ״לשבור את הקרח״','Disney released “Frozen”'],['ביונסה הכניסה לשיר שלה נאום בשם ״כולנו צריכים להיות פמיניסטים״','Beyoncé put a speech called “We Should All Be Feminists” into her song']],
     note:['״אמיצה״ יצא ב־2012','“Brave” came out in 2012']}};
 const RK_TN=t=>t==='r'?ll('צוות רוקט','Team Rocket'):ll('כל השאר','Everyone else');
+// round 211: the short card before a duel's clock (duel 2 keeps its formula and gets the rule in its footer)
+const RK_WRONG=()=>ll('צדקתם: הקבוצה שלכם מנצחת. טעיתם: הקבוצה השנייה.','Right: your team wins. Wrong: the other team does.');
+const RK_PRE={1:()=>[ll('בטלפון: אותה תמונה, אבל חסר בה איבי אחד.','On your phone: the same picture, but one Eevee is missing.'),ll('מוצאים? לוחצים ״מצאתי!״ ואומרים בקול איפה.','Found it? Press “Found it!” and say out loud where.'),RK_WRONG()],
+  3:()=>[ll('ארבעה דברים. רק אחד מהם לא קרה ב־2013.','Four things. Only one of them did not happen in 2013.'),ll('הלחיצה הראשונה, מכל קבוצה שהיא, קובעת.','The first press, from either team, decides.'),RK_WRONG()]};
+const RK_PREFT=()=>`🏆 ${ll('5 פוקהבולים לכל אחד בקבוצה המנצחת','5 Poké Balls to everyone on the winning team')} · ${ll('״הבא״: השעון מתחיל','Next: the clock starts')}`;
 const rkDuEve=()=>String(S.state?.eve||'');
 function rkDuRes(){const M=S.rk;if(M?.res&&M.res.eve===rkDuEve())return M.res;const d=S.state?.rkd;return d&&d.eve===rkDuEve()?d:{eve:rkDuEve()}}
 const rkResW=n=>rkDuRes()[n]?.win||'';
@@ -9120,7 +9155,7 @@ function rkDuSet(b){const M=S.rk;if(!M)return;const m=/^duel(\d)$/.exec(rkOpt(b)
   const T=rkTeams(),x=rkDuRes()[n];
   if(n===0)M.duel={n,b,ph:'show',sid:'t'+rkDuEve(),r:T.r,w:T.w};
   else if(x)M.duel={n,b,ph:'done',cz:1,sid:x.sid||'x',r:x.rt||T.r,w:x.wt||T.w,win:x.win||'',by:x.by||'',pick:x.pick??null};
-  else if(n===2)M.duel={n,b,ph:'pre',sid:'p'+Date.now()%1e8,r:T.r,w:T.w,win:'',by:'',pick:null};
+  else if(n===2||!ROOM.legacy)M.duel={n,b,ph:'pre',sid:'p'+Date.now()%1e8,r:T.r,w:T.w,win:'',by:'',pick:null};
   else rkDuStart(n,b,T);
   rkDuPaint()}
 function rkDuStart(n,b,T){const M=S.rk;T=T||rkTeams();const sec=S.fastOn?Math.min(12,RK_DU_T[n]):RK_DU_T[n];
@@ -9155,10 +9190,11 @@ function rkDuPaint(){const st=$('#scst');if(!st)return;let el=$('#rkdu');const D
 function rkDuHTML(D){const sc=rkDuScore(),done=D.ph==='done';
   const side=t=>{const ids=t==='r'?D.r:D.w;return `<div class="rkdus ${t}${done&&D.win===t?' win':''}${D.ph==='guess'&&D.by===t?' buzz':''}"><div class="rkdut"><b>${t==='r'?'🚀':'🌍'} ${RK_TN(t)}</b><em>${sc[t]}</em></div><div class="rkduf">${ids.map(id=>{const p=person(id);return p?`<figure>${avHead(p,50)}<figcaption>${esc(p.name)}</figcaption></figure>`:''}).join('')||`<small>${ll('אין משתתפים','nobody')}</small>`}</div></div>`};
   const mid=D.n?`<div class="rkdum"><p>${ll(`דו־קרב ${D.n} מתוך 3`,`DUEL ${D.n} OF 3`)}</p><h2>${ll(...RK_DU[D.n].ti)}</h2><div class="rkduk"><i id="rkdub"></i><span id="rkduc"></span></div></div>`
-    :`<div class="rkdum"><p>TEAM ROCKET VS EVERYONE</p><h2>${ll('שלושה דו־קרבים','Three duels')}</h2></div>`;
+    :`<div class="rkdum">${ROOM.legacy?'':`<img class="rkgm" src="img/gm-rk.webp" alt=""><p class="gcn" style="color:#F2C94C">${ll('משחק 4 מתוך 8','GAME 4 OF 8')}</p>`}<p>TEAM ROCKET VS EVERYONE</p><h2>${ll('שלושה דו־קרבים','Three duels')}</h2></div>`;
   let body='',ft='';
   if(D.n===0){body=`<div class="rkdu0">${[['🔍',['מצאו את ההבדלים','Spot the difference'],['איזה איבי חסר בתמונה שבטלפון?','Which Eevee is missing from the picture on your phone?']],['🎰',['ההימור','The bet'],['מי ינצח בקרב בקזינו? אפשר לחשב, אפשר להמר','Who wins the battle in the Game Corner? Calculate it, or just bet']],['📅',['2013','2013'],['מה מכל הדברים לא קרה באותה שנה?','Which of these did not happen that year?']]].map(([ic,t,d],i)=>`<div><i>${i+1}</i><span>${ic}</span><b>${ll(...t)}</b><small>${ll(...d)}</small></div>`).join('')}</div>`;
     ft=`🏆 ${ll('כל דו־קרב: 5 פוקהבולים לכל חבר בקבוצה המנצחת','Each duel: 5 Poké Balls to every member of the winning team')}<br><span>🚀 ${ll('אם צוות רוקט ינצחו, המזימה שלהם תצליח!','If Team Rocket win, their scheme succeeds!')}</span>`}
+  else if(D.ph==='pre'&&RK_PRE[D.n]){body=gcard('rk',RK_PRE[D.n](),{cls:'mini',noHead:1,go:0});ft=RK_PREFT()}
   else if(D.n===1){body=`<div class="rkdfi"><img src="img/rk-dfa.webp" alt="">${done?`<i class="rkdfc" style="left:${RK_DF[0]*100}%;top:${RK_DF[1]*100}%;width:${RK_DF[2]*100}%"></i>`:''}</div>`;
     ft=D.ph==='run'?ll('בטלפון: אותה תמונה, חסר בה איבי אחד. מי שמוצא לוחץ ״מצאתי!״','On your phone: the same picture with one Eevee missing. Found it? Press “Found it!”'):D.ph==='guess'?`🚨 ${ll(`${RK_TN(D.by)} לחצו ראשונים! איפה האיבי החסר?`,`${RK_TN(D.by)} pressed first! Where is the missing Eevee?`)}`:''}
   else if(D.n===2){
@@ -9175,7 +9211,7 @@ function rkDuHTML(D){const sc=rkDuScore(),done=D.ph==='done';
       const fr=(n,hp,cap,r)=>`<div class="rkfr"><div class="nu">${n}</div><div class="de">${C('H',hp)}</div>${done?`<b class="rs">= ${r}</b>`:''}<small>${cap}</small></div>`;
       body=`${mons}<div class="rkeq" dir="ltr">${fr(num(50,130,177,111,1.5,1),184,ll('הנזק של פיירור ÷ החיים של אובסטגון','Pyroar’s damage ÷ Obstagoon’s HP'),'0.76')}<div class="rksg${done?' ok':''}">${done?'&lt;':'?'}</div>${fr(num(55,120,170,92,1,2),161,ll('הנזק של אובסטגון ÷ החיים של פיירור','Obstagoon’s damage ÷ Pyroar’s HP'),'1.34')}</div>
         <p class="rkq2h">${ll('מי שמוריד יותר מהחיים של היריב מנצח','Whoever takes more of the other’s HP wins')}</p><div class="rkdo n3">${rkDuOpts(D)}</div>`}
-    ft=D.ph==='pre'?ll('״הבא״: מציבים את הרמה, S ו־T, והשעון מתחיל','Next: Lv, S and T go in, and the clock starts'):D.ph==='run'?ll('הלחיצה הראשונה, של כל קבוצה שהיא, קובעת!','The first press, from either team, decides!'):''}
+    ft=D.ph==='pre'?(ROOM.legacy?'':ll('הלחיצה הראשונה קובעת. שגוי = הקבוצה השנייה מנצחת','The first press decides. Wrong = the other team wins')+'<br>')+ll('״הבא״: מציבים את הרמה, S ו־T, והשעון מתחיל','Next: Lv, S and T go in, and the clock starts'):D.ph==='run'?ll('הלחיצה הראשונה, של כל קבוצה שהיא, קובעת!','The first press, from either team, decides!'):''}
   else{body=`<div class="rkdo n4">${rkDuOpts(D)}</div>`;ft=D.ph==='run'?ll('הלחיצה הראשונה, של כל קבוצה שהיא, קובעת!','The first press, from either team, decides!'):''}
   if(done&&D.n){const pk=D.n>1&&D.by?`${RK_TN(D.by)} ${ll('בחרו','chose')}: <b>${esc(ll(...RK_DU[D.n].o[D.pick]))}</b> ${D.pick===RK_DU[D.n].ans?'✓':'✗'} · `:'';
     ft=D.win?`${pk}🏆 ${ll(`${RK_TN(D.win)} ניצחו! 5 פוקהבולים לכל אחד`,`${RK_TN(D.win)} win! 5 Poké Balls each`)}`:`${pk}⌛ ${ll('הזמן נגמר. אף אחד לא ניצח','Time’s up. Nobody won')}`}
@@ -9192,7 +9228,7 @@ function rkDuPhone(me,G){const t=(G.r||[]).includes(me.id)?'r':(G.w||[]).include
   const X=RK_DU[G.n],mine=S.myG?.['rd'+G.sid]||S.gIn?.[me.id]?.['rd'+G.sid];
   if(G.ph==='done'){const w=G.win;return head+`<h1 style="font-size:30px;margin:14px 0 8px">${!w?ll('⌛ הזמן נגמר','⌛ Time’s up'):w===t?ll('🎉 ניצחתם!','🎉 You won!'):ll(`${RK_TN(w)} ניצחו`,`${RK_TN(w)} won`)}</h1><p style="font-size:20px">${!w?ll('אף אחד לא ניצח הפעם','Nobody won this time'):w===t?ll('5 פוקהבולים לכל אחד בקבוצה','5 Poké Balls for everyone on the team'):ll('בפעם הבאה!','Next time!')}</p>${G.n>1?`<p class="muted">${ll('התשובה','The answer')}: ${esc(ll(...X.o[X.ans]))}${X.note?' · '+esc(ll(...X.note)):''}</p>`:''}`}
   if(G.ph==='guess')return head+`<h1 style="font-size:28px;margin:14px 0 8px">${G.by===t?ll('🎙️ לחצתם ראשונים!','🎙️ You pressed first!'):ll(`🚨 ${RK_TN(G.by)} לחצו ראשונים`,`🚨 ${RK_TN(G.by)} pressed first`)}</h1><p style="font-size:20px">${G.by===t?ll('אמרו בקול: איפה האיבי החסר?','Say it out loud: where is the missing Eevee?'):ll('מקשיבים... אייל יגיד אם הם צדקו','Listen... Eyal will say if they got it')}</p>`;
-  if(G.ph==='pre')return head+`<h1 style="font-size:26px">${ll('👀 תסתכלו על המסך','👀 Look at the screen')}</h1><p class="muted">${ll('עוד רגע מתחילים: מי ינצח בקרב?','Starting in a moment: who wins the battle?')}</p>`;
+  if(G.ph==='pre')return head+`<h1 style="font-size:26px">${ll(...X.ti)}</h1><p class="muted">👀 ${ll('תסתכלו על המסך. עוד רגע מתחילים.','Look at the screen. Starting in a moment.')}</p><p style="font-size:17px">${G.n===1?ll('מוצאים את האיבי החסר? לוחצים ״מצאתי!״ ואומרים בקול איפה.','Found the missing Eevee? Press “Found it!” and say where out loud.'):ll('הלחיצה הראשונה, מכל קבוצה, קובעת.','The first press, from either team, decides.')} ${RK_WRONG()}</p>`;
   if(G.ph!=='run')return head;
   if(mine)return head+`<h1 style="font-size:26px">${ll('✓ נשלח','✓ Sent')}</h1><p class="muted">${ll('תסתכלו על המסך','Look at the screen')}</p>`;
   if(G.n===1)return head+`<div class="rdimg${S.rdZ?' z':''}" onclick="S.rdZ=!S.rdZ;this.classList.toggle('z',S.rdZ)"><img src="img/rk-dfb.webp" alt=""></div><p class="muted" style="margin:4px 0 10px;font-size:14px">${ll('הקישו על התמונה כדי להגדיל · איזה איבי חסר כאן?','Tap the picture to zoom · which Eevee is missing here?')}</p><button class="rdgo ${t}" data-rdu="f">${ll('מצאתי!','Found it!')}</button>`;
@@ -10450,6 +10486,19 @@ function kqGames(){const legs=Object.values(TW_LEGS).flat().filter(l=>l.balls).l
   // round 159 (Eyal): Team Rocket's duels are one of the 8 (after the memory game, in course 4); the gym race is the BONUS game (4th field)
   return [['quiz',['חידון פוקימון','Poké quiz'],KQ.length*3],['lake',['אגם הזעם','Lake of Rage'],14],['mem',['משחק הזיכרון','Memory'],(MEM['s-memory']?.pairs.length||6)*(MEM['s-memory']?.n===2?2:1)],['rk',['צוות רוקט נגד העולם','Team Rocket vs. the world'],15],
     ['types1',['הסוגים א׳','Types I'],(17-tb)*3],['types2',['הסוגים ב׳','Types II'],(tb-1)*3],['stats',['ששת הסטטים','The six stats'],pqn('pq-stats')*3],['evo',['דרכי ההתפתחות','Ways of evolving'],pqn('pq-evo')*3],['walk',['המירוץ לג׳ים','The gym race'],legs*3,1]]}
+// round 211 (Eyal): ONE GAME CARD before each of the 8 games (and a small one before each Team Rocket duel): the icon of the games board,
+// "game N of 8", the name, up to three short lines, the balls it pays. It replaces what each game had before and goes on the host's click.
+// Phones show the same icon and name with one line. ERI1 (legacy) keeps its old screens.
+const GC_ORD=['quiz','lake','mem','rk','types1','types2','stats','evo'];
+const GC_OP=()=>ll('התיאור קובע, לא ההיכרות. השיוך הוא דעה אישית, אז מותר לא להסכים.','The description counts, not how well you know them. The match is a personal opinion, so feel free to disagree.');
+function gcHead(g,ti){const G=kqGames().find(x=>x[0]===g),i=GC_ORD.indexOf(g);return `<div class="gchd"><img src="img/gm-${g}.webp" alt=""><div>${i>=0?`<p class="gcn">${ll(`משחק ${i+1} מתוך 8`,`GAME ${i+1} OF 8`)}</p>`:''}<h2>${esc(ti||(G?LL(G[1]):''))}</h2></div></div>`}
+// L: lines (HTML; a line starting with '!' is the opinion line); o.balls: [[QBALL index, caption]]; o.bonus: the gold line; o.go: the click hint; o.cls: side / mini / dk
+function gcard(g,L,o={}){return `<div class="gcard${o.cls?' '+o.cls:''}">${o.noHead?'':gcHead(g,o.ti)}<ul>${L.filter(Boolean).map(l=>l[0]==='!'?`<li class="gcop">${l.slice(1)}</li>`:`<li>${l}</li>`).join('')}</ul>${o.balls?`<div class="gcb">${o.balls.map(([b,t])=>`<span><img src="img/${QBALL[b][0]}.webp" alt=""><b>${QBALL[b][2]}</b>${t?`<small>${t}</small>`:''}</span>`).join('')}</div>`:''}${o.bonus?`<p class="gcbn">⭐ ${o.bonus}</p>`:''}${o.go===0?'':`<p class="gcgo">${o.go||ll('לחיצה, ומתחילים','CLICK TO START')}</p>`}</div>`}
+// the card over a game's screen (o.hi = high up, so a menu at the bottom stays visible); '' takes it away
+function gcOv(h,hi){const cv=$('#cv');if(!cv)return;let e=$('#gcov');if(!h){e?.remove();return}if(!e){cv.insertAdjacentHTML('beforeend','<div class="gcov" id="gcov"></div>');e=$('#gcov')}e.classList.toggle('hi',!!hi);if(e.dataset.k!==h){e.dataset.k=h;e.innerHTML=h}}
+// the phone: the same icon and name, one line
+function gcPh(g,line){const G=kqGames().find(x=>x[0]===g),i=GC_ORD.indexOf(g);return `<div class="gcph"><img src="img/gm-${g}.webp" alt=""><div><p class="eyebrow">${i>=0?ll(`משחק ${i+1} מתוך 8`,`GAME ${i+1} OF 8`):''}</p><h1>${esc(G?LL(G[1]):'')}</h1></div></div>${line?`<p class="muted" style="margin:0 0 12px">${line}</p>`:''}`}
+const gcBalls3=()=>[[1,ll('דמות ראשונה','1st character')],[2,ll('שנייה','2nd')],[3,ll('שלישית','3rd')]];
 const KQ_T=()=>S.fastOn?8:20,KQ_PT=()=>S.fastOn?6:15;
 const kqPl=()=>gamePlayers().filter(p=>!isPresenter(p));
 function kqWorlds(){const s=castSeats();if(!s||!CAST)return [];const W=new Set(),sw=castSWOf(s,S.assets?.cast?.worlds);Object.entries(s).forEach(([d,L])=>d!=='none'&&(L||[]).forEach(id=>{const w=id&&sw[id];if(w)W.add(w)}));return CAST.worlds.map(w=>w[0]).filter(w=>W.has(w))}
@@ -10499,7 +10548,7 @@ function kqChart(){const m=KQ_FR[0][2];return `<div class="kqch">${KQ_FR.map((r,
 function kqStopHTML(k){
   if(k==='games')return `<h2 class="kqst">${ll('8 תגים, 8 משחקונים, ליגה אחת','8 badges, 8 games, one league')}</h2><div class="kqgm">${kqGames().map(([g,n,mx,bn])=>`<div class="kqg1${bn?' bonus':''}">${bn?`<em class="kqbn">${ll('בונוס','BONUS')}</em>`:''}<img src="img/gm-${g}.webp" alt=""><b>${esc(LL(n))}</b></div>`).join('')}</div>
     <p class="kqsub">${ll('כל הנקודות נספרות בליגת הערב, רגע לפני היכל התהילה.','Every point counts in the evening league, just before the Hall of Fame.')}</p>`;
-  if(k==='race')return `<h2 class="kqst">${ll('המירוץ לג׳ים','The gym race')}</h2><div class="kqrace">${[1,2,3].map(i=>`<div><img src="img/${QBALL[i][0]}.webp" alt=""><b>${QBALL[i][2]}</b><span>${ll(['','ראשון','שני','שלישי'][i],['','First','Second','Third'][i])}</span></div>`).join('')}</div>
+  if(k==='race')return `<h2 class="kqst"><img class="twgm" src="img/gm-walk.webp" alt="" style="width:96px;height:96px">${ll('המירוץ לג׳ים','The gym race')}</h2><div class="kqrace">${[1,2,3].map(i=>`<div><img src="img/${QBALL[i][0]}.webp" alt=""><b>${QBALL[i][2]}</b><span>${ll(['','ראשון','שני','שלישי'][i],['','First','Second','Third'][i])}</span></div>`).join('')}</div>
     <p class="kqsub">${ll('בכל עיר חדשה: מי שמגיע ראשון לדלת הג׳ים. פיוטר הייתה חימום, מהעיר הבאה זה נספר.','In every new town: whoever reaches the gym door first. Pewter was a warm-up; from the next town it counts.')}</p>`;
   if(k==='album'){const ids=Object.values(castSeats()||{}).flat().filter(id=>id&&pkOK(id)),pick=[ids[3],ids[11],ids[22]].filter(Boolean);
     return `<h2 class="kqst">${ll('📖 אלבום הקלפים','📖 The card album')}</h2><div class="kqalb">${pick.map((id,i)=>pkFlip(id,{w:230,st:`transform:rotate(${(i-1)*8}deg) translateY(${i===1?-18:0}px)`})).join('')}</div>
@@ -10514,7 +10563,8 @@ function kqDraftHTML(){const K=S.kq,D=K.dr,i=D.picks.length,cp=person(D.ord[i]),
    <div class="kqwl dr">${D.W.map(w=>{const p=by[w]&&person(by[w]);return `<div class="${p?'took':done?'eyal':''}"><img src="img/wl-${w}.webp" alt=""><b>${esc(kqWName(w))}</b>${p?`<span class="kqby">${avHead(p,30)}${esc(p.name)}</span>`:done?`<span class="kqby">${ll('אייל','Eyal')}</span>`:''}</div>`}).join('')}</div>`}
 function kqPaint(){const K=S.kq,cv=$('#cv');if(!K||cur()?.kind!=='kq'||!cv)return;const Q=KQ[K.q];let h='';
   const head=t=>`<div class="kqhead"><b>POKÉ QUIZ</b><span>${t}</span></div>`;
-  if(K.ph==='intro')h=head('')+`<div class="kqmid"><p class="kqbig">${ll('חידון פוקימון! 8 שאלות','A Pokémon quiz! 8 questions')}</p><p class="kqsub">${ll('עונים בטלפון. תשובה נכונה = פוקה בול, הכי מהיר שצדק = אולטרה בול.','Answer on your phone. A right answer = a Poké Ball, the fastest right answer = an Ultra Ball.')}</p><div class="kqrace sm">${[3,1].map(i=>`<div><img src="img/${QBALL[i][0]}.webp" alt=""><b>${QBALL[i][2]}</b></div>`).join('')}</div></div>`;
+  if(K.ph==='intro')h=gcard('quiz',[ll(`${KQ.length} שאלות, עונים בטלפון.`,`${KQ.length} questions, answered on your phone.`),ll('תשובה נכונה = פוקה בול. הכי מהיר שצדק = אולטרה בול.','A right answer = a Poké Ball. The fastest right answer = an Ultra Ball.')],{cls:'side',balls:[[3,ll('נכון','right')],[1,ll('הכי מהיר','fastest')]]});
+  else if(K.ph==='intro0')h=head('')+`<div class="kqmid"><p class="kqbig">${ll('חידון פוקימון! 8 שאלות','A Pokémon quiz! 8 questions')}</p><p class="kqsub">${ll('עונים בטלפון. תשובה נכונה = פוקה בול, הכי מהיר שצדק = אולטרה בול.','Answer on your phone. A right answer = a Poké Ball, the fastest right answer = an Ultra Ball.')}</p><div class="kqrace sm">${[3,1].map(i=>`<div><img src="img/${QBALL[i][0]}.webp" alt=""><b>${QBALL[i][2]}</b></div>`).join('')}</div></div>`;
   else if(K.ph==='q'||K.ph==='rev'){const rev=K.ph==='rev',n=Object.keys(K.seen[K.q]||{}).length,f=rev&&person(K.fast[K.q]);
     h=head(ll(`שאלה ${K.q+1} מתוך ${KQ.length}`,`Question ${K.q+1} of ${KQ.length}`))+`<h2 class="kqq">${esc(LL(Q.q))}</h2>${Q.img?`<img class="kqimg${rev?'':' sil'}" src="img/${Q.img}.webp" alt="">`:''}
       ${rev&&Q.chart?kqChart():kqOpts(Q,K,rev)}${rev&&Q.rimg?`<img class="kqrimg" src="img/${Q.rimg}.webp" alt="">`:''}${rev&&Q.note?`<p class="kqnote">${esc(LL(Q.note))}</p>`:''}
@@ -10531,7 +10581,8 @@ function kqPaint(){const K=S.kq,cv=$('#cv');if(!K||cur()?.kind!=='kq'||!cv)retur
     if(t)el.insertAdjacentHTML('beforeend',`<i class="bzb${c}">${t}</i>`)})}
 // ----- the phone -----
 function kqPhone(me,G){const mine=v=>S.myG?.[v]??S.gIn?.[me.id]?.[v],eb=`<p class="eyebrow">POKÉ QUIZ${G.ph==='q'||G.ph==='rev'?` · ${G.q+1}/${KQ.length}`:''}</p>`,Q=KQ[G.q]||KQ[0],sc=G.sc?.[me.id]||0;
-  if(G.ph==='intro')return eb+`<h1>${ll('חידון פוקימון!','A Pokémon quiz!')}</h1><p class="muted">${ll('8 שאלות. תשובה נכונה = פוקה בול, הכי מהיר שצדק = אולטרה בול. השאלה תופיע כאן.','8 questions. A right answer = a Poké Ball, the fastest right answer = an Ultra Ball. The question shows up here.')}</p>`;
+  if(G.ph==='intro')return gcPh('quiz',ll(`${KQ.length} שאלות. תשובה נכונה = פוקה בול, הכי מהיר שצדק = אולטרה בול. השאלה תופיע כאן.`,`${KQ.length} questions. A right answer = a Poké Ball, the fastest right answer = an Ultra Ball. The question shows up here.`));
+  if(G.ph==='intro0')return eb+`<h1>${ll('חידון פוקימון!','A Pokémon quiz!')}</h1><p class="muted">${ll('8 שאלות. תשובה נכונה = פוקה בול, הכי מהיר שצדק = אולטרה בול. השאלה תופיע כאן.','8 questions. A right answer = a Poké Ball, the fastest right answer = an Ultra Ball. The question shows up here.')}</p>`;
   if(G.ph==='q'){const v=mine('kq'+G.q);if(v>=0&&v<4)return eb+`<h1 style="font-size:24px">${esc(LL(Q.q))}</h1><div class="kqpick" style="--c:${KQ_COL[v][0]}"><i>${KQ_COL[v][1]}</i>${esc(LL(Q.o[v]))}</div><p class="muted">${ll('נעול. מחכים לכולם…','Locked in. Waiting for everyone…')}</p>`;
     return eb+`<h1 style="font-size:24px">${esc(LL(Q.q))}</h1><div class="kqpb">${Q.o.map((o,i)=>`<button style="--c:${KQ_COL[i][0]}" onclick="kqAns(${G.q},${i})"><i>${KQ_COL[i][1]}</i>${esc(LL(o))}</button>`).join('')}</div>`}
   if(G.ph==='rev'){const v=mine('kq'+G.q),ok=v===Q.a,fast=G.fast===me.id;
@@ -10601,8 +10652,9 @@ function lakePhone(me,G){const head=`<p class="eyebrow">LAKE OF RAGE</p>`;if(G.p
   if(G.ph==='q'){const k=(S.myG||{})['lkv'+G.sid];return head+`<h1 style="margin:0 0 10px;font-size:28px">${ll('כל הגיאראדוסים כחולים?','Are all Gyarados blue?')}</h1><div class="lkvotes"><button class="qt${k===1?' on':''}" onclick="lakeVote(1)" ${k?'disabled':''}>${ll('כן','Yes')}</button><button class="qt${k===2?' on':''}" onclick="lakeVote(2)" ${k?'disabled':''}>${ll('לא','No')}</button></div><p class="muted center"><span class="gend" data-end="${G.end}"></span></p>`}
   const B=(d,t)=>`<button class="lkb lk-${d}" data-d="${d}" onpointerdown="lakeDir('${d}',event)" onpointerup="lakeStop(event)" onpointercancel="lakeStop(event)" onpointerleave="lakeStop(event)" oncontextmenu="return false">${t}</button>`;
   const my=(S.myG||{}).av,tk=new Set(Object.entries(S.gIn||{}).filter(([id,x])=>id!==S.me&&x?.av!=null).map(([,x])=>x.av)),pick=G.pick&&!pChr(person(S.me))?`<p style="margin:0 0 6px;font-weight:700">${my!=null?ll('הדמות שלך. אפשר להחליף:','Your character. You can still change it:'):ll('בחרו דמות:','Pick your character:')}</p><div class="lkav">${Array.from({length:LK_MINI},(_,i)=>!lkFree(i)&&my!==i?'':`<button class="${my===i?'on':''}${tk.has(i)?' tk':''}" onclick="lakeAv(${i})"><img src="img/mini/${i}.png" alt=""></button>`).join('')}</div>`:'';
-  if(mirOk()&&!pick)return mirView(me,ll('תפסו את הגיאראדוס! מתקרבים, מסתובבים אליו ולוחצים A','Catch the Gyarados! Get close, face it, press A'))+gbPad();
-  return head+pick+`<h1 style="margin:${G.pick?14:0}px 0 6px;font-size:26px">${ll('תפסו את הגיאראדוס!','Catch the Gyarados!')}</h1><p class="muted" style="margin:0 0 14px">${ll('מחזיקים חץ כדי ללכת. מתקרבים עד שתי משבצות, מסתובבים אליו, ולוחצים A כדי לזרוק פוקה בול.','Hold an arrow to walk. Get within two tiles, face it, and press A to throw a Poké Ball.')}</p>${gbPad()}`}
+  const gc=G.card?gcPh('lake',ll('אחד לכל אחד בכל סיבוב: הראשון 3, השני 2, השלישי 1.','One catch each per round: the first gets 3, the second 2, the third 1.')):'';
+  if(mirOk()&&!pick)return gc+mirView(me,ll('תפסו את הגיאראדוס! מתקרבים, מסתובבים אליו ולוחצים A','Catch the Gyarados! Get close, face it, press A'))+gbPad();
+  return (gc||head)+pick+`<h1 style="margin:${G.pick?14:0}px 0 6px;font-size:26px">${ll('תפסו את הגיאראדוס!','Catch the Gyarados!')}</h1><p class="muted" style="margin:0 0 14px">${ll('מחזיקים חץ כדי ללכת. מתקרבים עד שתי משבצות, מסתובבים אליו, ולוחצים A כדי לזרוק פוקה בול.','Hold an arrow to walk. Get within two tiles, face it, and press A to throw a Poké Ball.')}</p>${gbPad()}`}
 
 // ---------- why so many Gyarados? the audience offers theories, the clues come in, and only then Team Rocket ----------
 const WHY_CLUES=[['עד לפני שבוע האגם היה מלא מג\'יקארפים. עכשיו אין כאן אף אחד.','A week ago the lake was full of Magikarp. Now there isn\'t a single one.'],['בכל האזור קולטים אות רדיו מוזר, בתדר שלא שייך לאף תחנה.','All over the area, radios pick up a strange signal on a frequency that belongs to no station.']];
@@ -11044,6 +11096,8 @@ function memPaint(){const M=S.mem;if(!M)return;const cv=$('#cv');if(!cv.querySel
     const o=el.querySelector('.mown'),p=person(M.matched[i]);o.innerHTML=p?avHead(p,44):''});
   const side=$('#mside'),cp=person(memCur()),rows=M.order.map(id=>({p:person(id),s:M.scores[id]||0})).filter(r=>r.p).sort((a,b)=>b.s-a.s);
   const board=`<div class="mrow qsm" id="mrow" style="--cols:${qCols(rows.length,4)}">${qRowHTML('mem-'+M.key,rows.map(r=>r.p),p=>({bang:'',balls:(MEM[M.key].n||3)===2?Array(Math.floor((M.scores[p.id]||0)/2)).fill(2):Array(M.scores[p.id]||0).fill(3)}))}</div>`;
+  if(!M.started&&!ROOM.legacy){const two=(MEM[M.key].n||3)===2;side.innerHTML=gcard('mem',two?[ll('בכל תור הופכים <b>שני קלפים</b> מהטלפון.','Each turn, flip <b>two cards</b> from your phone.'),ll('משקפיים + השאלה שלהם = <b>זוג</b>.','The glasses + their question = <b>a pair</b>.'),ll(`${MEM_T} שניות לתור.`,`${MEM_T} seconds per turn.`)]
+      :[ll('בכל תור הופכים <b>שלושה קלפים</b> מהטלפון.','Each turn, flip <b>three cards</b> from your phone.'),ll('משקפיים + השאלה שלהם + מה שהם עושים = <b>שלישייה</b>.','The glasses + their question + what they do = <b>a set</b>.'),ll(`${MEM_T} שניות לתור.`,`${MEM_T} seconds per turn.`)],{cls:'side',balls:[[two?2:3,two?ll('זוג','a pair'):ll('שלישייה','a set')]]});memKey();return}
   if(!M.started){side.innerHTML=`<p class="msh">${ll('איך משחקים','HOW TO PLAY')}</p><div class="mrules">${(MEM[M.key].n||3)===2?ll(`<p>בכל תור הופכים <b>שני קלפים</b> מהטלפון.</p><p>משקפיים והשאלה שלהם? <b>זוג וגרייט בול</b>.</p><p>${MEM_T} שניות לתור.</p>`,`<p>Each turn, flip <b>two cards</b> from your phone.</p><p>The glasses and their question? <b>A pair and a Great Ball</b>.</p><p>${MEM_T} seconds per turn.</p>`):ll(`<p>בכל תור הופכים <b>שלושה קלפים</b> מהטלפון.</p><p>משקפיים, השאלה שלהם ומה שהם עושים? <b>שלישייה ונקודה</b>.</p><p>${MEM_T} שניות לתור.</p>`,`<p>Each turn, flip <b>three cards</b> from your phone.</p><p>The glasses, their question and what they do? <b>A set and a point</b>.</p><p>${MEM_T} seconds per turn.</p>`)}</div><p class="mgo">${ll('לחיצה, ומתחילים','Click to start')}</p>`;memKey();return}
   memKey();if(M.done){side.innerHTML=`<p class="msh">${ll('סוף המשחק: סופרים','GAME OVER: COUNTING')}</p>${board}`;const was=M.tallied;M.tallied=true;qTally($('#mrow'),()=>S.mem===M&&!!$('#mrow'),was,true);return}
   side.innerHTML=`<p class="msh">${M.bonus?ll('תור נוסף!','BONUS TURN!'):ll('התור של','NOW PLAYING')}</p><div class="mturn">${cp?avHead(cp,84):''}<b>${cp?esc(cp.name):ll('מי שליד המסך','Whoever is at the screen')}</b></div>
@@ -11118,13 +11172,14 @@ function gamePub(){if(!S.db)return;cpCastPub();const it=cur();let d={g:null};
   if(S.mem&&it?.id===S.mem.key){const M=S.mem,faces={};M.layout.forEach((id,i)=>{if(M.flips.includes(i)||M.matched[i]!=null)faces[i]=id});
     d={g:'mem',key:M.key,n:M.layout.length,cur:memCur(),end:M.end,tid:M.tid,flips:M.flips,matched:M.matched,faces,scores:M.scores,started:M.started,done:M.done,bonus:M.bonus}}
   else if(it?.id==='x-guess')d={g:'cg'};
-  else if(S.lake&&it?.kind==='lake'){const L=S.lake;d={g:'lake',sid:L.sid,ph:L.phase==='q'?'q':L.phase==='done'?'done':'play',pick:false,end:L.phase==='q'?L.qEnd:0,out:Object.keys(L.out||{}),pts:L.pts||{}}}
+  else if(S.lake&&it?.kind==='lake'){const L=S.lake;d={g:'lake',sid:L.sid,ph:L.phase==='q'?'q':L.phase==='done'?'done':'play',pick:false,...(L.phase==='free'&&!ROOM.legacy?{card:1}:{}),end:L.phase==='q'?L.qEnd:0,out:Object.keys(L.out||{}),pts:L.pts||{}}}
   else if(S.why&&(it?.kind==='why'||it?.id==='s-lth'))d={g:'why',ph:S.why.ph};
   else if(S.bz&&it?.kind==='buzz')d={g:'buzz',ph:S.bz.ph,q:S.bz.q,plant:S.bz.plant};
   else if(S.kq&&it?.kind==='kq'){const K=S.kq,D=K.dr;d={g:'kq',ph:K.ph,q:K.q,end:K.end,fast:K.ph==='rev'?K.fast[K.q]:null,sc:K.sc,dr:D&&(K.ph==='draft'||K.ph==='done')?{cur:D.ord[D.picks.length]||null,i:D.picks.length,taken:Object.fromEntries(D.picks.map(([p,w])=>[w,p])),ord:D.ord,W:D.W,end:D.end}:null}}
   else if(S.ctr&&it?.id===S.ctr.id)d={g:'center',sid:S.ctr.sid};
   else if(S.pika&&it?.kind==='pika')d={g:'pika',ph:S.pika.ph,end:S.pika.end||0};
   else if(it?.id==='cu-4')d={g:'urge',q:urgeQ()};
+  else if(it?.id==='rl-3'&&!ROOM.legacy)d={g:'gcard',k:'types1'};
   else if(it?.id==='ap-8'&&S.sc?.id==='ap-8'&&S.sc.b===AP_K.cut)d={g:'apcut'};
   else if(it?.id==='rk-4'&&rkGame())d=rkGame();
   else if(it?.id==='s-moon'&&S.mn&&['run','closed','rev'].includes(S.mn.ph))d={g:'moonw',ph:S.mn.ph,sid:S.mn.sid,end:S.mn.end};
@@ -11142,13 +11197,14 @@ function gameIn(){if(!isScreen())return;pqIn();if(cur()?.id==='rk-4')rkDuIn();if
 // ----- phone side -----
 function gameView(me){const h=gameView0(me),g=S.game?.g;if(g!=='town'&&g!=='center'&&h&&mirOk()&&!/<(input|textarea)/.test(h)&&!h.includes('id="mir"')&&MIR_WAIT().some(t=>h.includes(t)))return mirMini()+h;return h}
 const MIR_WAIT=()=>[ll('על המסך','on the screen'),ll('על המסך','On screen'),ll('על המסך','Watch the screen'),ll('על המסך','Look at the screen'),ll('מחכים','Waiting'),ll('מחכים','waiting')];
-function gameView0(me){const G=S.game;if(G.g==='urge')return urgePhone(me);if(G.g==='apcut')return apPhone(me,G);if(G.g==='rkpick')return rkPickPhone(me,G);if(G.g==='rkbet')return rkBetPhone(me,G);if(G.g==='rkduel')return rkDuPhone(me,G);if(G.g==='moonw')return moonPhone(me,G);if(G.g==='town')return townPhone(me,G);if(G.g==='buzz')return buzzPhone(me,G);if(G.g==='kq')return kqPhone(me,G);if(G.g==='center')return centerPhone(me,G);if(G.g==='pq')return pqPhone(me,G);if(G.g==='scn')return scnPhone(me,G);if(G.g==='cg')return cgPhone(me);if(G.g==='mem')return memPhone(me,G);if(G.g==='bt')return btPhone(me,G);if(G.g==='lake')return lakePhone(me,G);if(G.g==='why')return whyPhone(me,G);if(G.g==='pika')return pikaPhone(me,G);if(G.g==='cmt')return cmtPhone(me,G);if(G.g==='ball')return ballPhone(me,G);return ''}
+function gameView0(me){const G=S.game;if(G.g==='gcard')return gcPh(G.k,G.k==='types1'?ll('לכל סוג שלוש דמויות. ניחוש אחד, ומוקדם יותר = יותר נקודות. הסוג האחרון: בונוס.','Three characters per type. One guess, and earlier = more points. The last type: a bonus.')+'<br>'+GC_OP():'')+`<p class="muted">👀 ${ll('תסתכלו על המסך','Look at the screen')}</p>`;if(G.g==='urge')return urgePhone(me);if(G.g==='apcut')return apPhone(me,G);if(G.g==='rkpick')return rkPickPhone(me,G);if(G.g==='rkbet')return rkBetPhone(me,G);if(G.g==='rkduel')return rkDuPhone(me,G);if(G.g==='moonw')return moonPhone(me,G);if(G.g==='town')return townPhone(me,G);if(G.g==='buzz')return buzzPhone(me,G);if(G.g==='kq')return kqPhone(me,G);if(G.g==='center')return centerPhone(me,G);if(G.g==='pq')return pqPhone(me,G);if(G.g==='scn')return scnPhone(me,G);if(G.g==='cg')return cgPhone(me);if(G.g==='mem')return memPhone(me,G);if(G.g==='bt')return btPhone(me,G);if(G.g==='lake')return lakePhone(me,G);if(G.g==='why')return whyPhone(me,G);if(G.g==='pika')return pikaPhone(me,G);if(G.g==='cmt')return cmtPhone(me,G);if(G.g==='ball')return ballPhone(me,G);return ''}
 function memPhone(me,G){const set=MEM[G.key];if(!set)return '';const my=G.scores?.[me.id]||0,mine=G.cur===me.id,cp=person(G.cur);
   const picks=(S.mpick&&S.mpick.tid===G.tid)?S.mpick.picks:[];
   const head=`<p class="eyebrow">${set.eb}</p><div class="row" style="justify-content:space-between;align-items:center"><h1 style="margin:0;font-size:26px">${ll('משחק זיכרון','Memory')}</h1><b class="qsc">${set.n===2?my/2:my} ${set.n===2?ll('זוגות','pairs'):ll('שלישיות','sets')}</b></div>`;
   const grid=`<div class="mpg" style="grid-template-columns:repeat(${set.n===2?4:3},1fr);direction:rtl">${Array.from({length:G.n},(_,i)=>{const f=G.faces?.[i],m=G.matched?.[i]!=null,pk=picks.includes(i);let inner=`<img class="mpb" src="img/it-poke-ball.webp" alt="">`;
      if(f){const c=memCard(G.key,f);inner=c.kind==='a'?`<span class="mpl">${esc(LL(c.p.a))}</span>${c.p.s?`<small>${esc(LL(c.p.s))}</small>`:''}`:`<small>${esc(LL(c.kind==='r'?c.p.r:c.p.q))}</small>`}
      return `<button class="mpc${f?' up':''}${m?' got':''}${pk&&!f?' pk':''}" data-mp="${i}" ${mine&&!m&&!f&&!G.done?'':'disabled'}>${inner}</button>`}).join('')}</div>`;
+  if(!G.started&&!ROOM.legacy)return gcPh('mem',set.n===2?ll('בתור שלך הופכים כאן שני קלפים. זוג = גרייט בול.','On your turn, flip two cards here. A pair = a Great Ball.'):ll('בתור שלך הופכים כאן שלושה קלפים. שלישייה = נקודה.','On your turn, flip three cards here. A set = a point.'))+grid;
   if(!G.started)return head+`<div class="card center"><p style="margin:0">${ll('מסתכלים על המסך: עוד רגע מתחילים.','Watch the screen: starting in a moment.')}</p></div>`+grid;
   if(G.done){const E=Object.entries(G.scores||{}),mx=Math.max(0,...E.map(x=>x[1])),tops=E.filter(x=>x[1]===mx&&mx>0).map(x=>esc(person(x[0])?.name||''));return head+`<div class="card center"><h2 style="margin:0">🏆 ${tops.join(' · ')}</h2><p class="muted" style="margin:6px 0 0">${set.n===2?ll(`מצאת ${my/2} זוגות`,`You found ${my/2} pairs`):ll(`מצאת ${my} שלישיות`,`You found ${my} sets`)}</p></div>`+grid}
   return head+(mine?`<div class="card qnow mine"><b style="font-size:20px">${G.bonus?ll('תור נוסף! ','Bonus turn! '):''}${set.n===2?ll('התור שלך: בוחרים שני קלפים','Your turn: pick two cards'):ll('התור שלך: בוחרים שלושה קלפים','Your turn: pick three cards')}</b><br><span class="gend" data-end="${G.end}"></span></div>`
@@ -11835,7 +11891,7 @@ function pqReveal(){const Q=S.pq,it=pqItem(),id=Q.key+'-'+Q.i;Q.revealed=true;Q.
   {const pre=Q.key==='pq-stats'?'pq-st-':'pq-ev-';if(SEQ.filter(x=>x.id.startsWith(pre)).pop()?.id===Q.slide&&!SEQ.some(x=>x.id===Q.key))leagueSet(Q.key,{...Q.scores})}
   albPq(it,id);sfx('sfx-dex-page-added');pqPaint();gamePub();if(Q.bonus){bnsHop();bnsNext(Q.slide)}}
 function pqNext(){const Q=S.pq;if(Q.i<Q.ord.length-1){Q.i++;pqRound();return}Q.done=true;clearInterval(S.pqT);leagueSet(Q.key,Q.scores);pqPaint();gamePub();music('mus-fr-win-wild',{loop:false,vol:.35})}
-function pqGo(d){const Q=S.pq;if(!Q||d<0||Q.slide!==cur()?.id)return false;if(Q.intro){Q.intro=false;pqRound();return true}if(Q.done||Q.revealed)return false;pqStep();return true}
+function pqGo(d){const Q=S.pq;if(!Q||d<0||Q.slide!==cur()?.id)return false;if(Q.intro){Q.intro=false;gcOv('');pqRound();return true}if(Q.done||Q.revealed)return false;pqStep();return true}
 function pqPaint(){const Q=S.pq,P=PQ[Q.key],it=pqItem(),cv=$('#cv');
   const rows=gamePlayers().map(p=>({p,s:Q.scores[p.id]||0,g:S.gIn?.[p.id]?.['p'+Q.key+'-'+Q.i]})).sort((a,b)=>b.s-a.s);
   const board=`<div class="qrow2 pqrow">${pqRowIn(Q)}</div>`;
@@ -11964,6 +12020,7 @@ function qbSync(){const ids=qbOnTypes();if(!ids){if(S.qb?.k==='t')qbOff();return
   if(b!==B.b){B.b=b;if(inst)T.classList.add('nt');qbTypesPlace(b,rev,inst);
     $('#qbhn').textContent=b?LL(CAST.chars[ids[b-1]].n):bnsQ(it.id)?bnsTx(3):ll('מי הסוג?','Who\'s that type?');document.querySelectorAll('#qbdots i').forEach((d,j)=>{d.className=j<b-1||rev?'done':j===b-1?'on':''});
     $('#qbdlg').innerHTML=qbTypesDlg(t,b?ids[b-1]:null)}
+  {const all=qbTypesCourse(t);gcOv(b===0&&!rev&&qT2First(it.id)?gcard('types2',[ll(`עוד ${all.length} סוגים, אותם כללים: 3 דמויות לכל סוג, ניחוש אחד.`,`${all.length} more types, the same rules: 3 characters per type, one guess.`),ll('מוקדם יותר = יותר נקודות. סוג שנחשף יורד מהרשימה.','Earlier = more points. A revealed type drops off the list.'),'!'+GC_OP()],{balls:gcBalls3(),bonus:ll('הסוג האחרון: בונוס, בלי ניחוש','The last type: a bonus, no guessing')}):'')}
   if(!bnsQ(it.id))Q.players.forEach(p=>{const g=G[p.id]?.[t];if(g&&!B.thrown[p.id])qbThrow(p.id,Math.min(3,Math.max(1,g.n||3)),inst)});
   if(rev&&!B.rev){if(inst)T.classList.add('nt');qbTypesPlace(b,true,inst);qbTerrain(t,inst);
     const ok={};if(bnsQ(it.id)){if(!inst)bnsHop()}else Q.players.forEach(p=>{const g=G[p.id]?.[t];if(g&&g.g===t)ok[p.id]=Math.min(3,Math.max(1,g.n||3))});
@@ -12277,9 +12334,12 @@ function qbPqBacks(){const id=Object.keys(CAST?.chars||{})[0]||'_subj';return [1
 function qbPqIntro(Q,P){qbFaceLoad();const pl=gamePlayers(),key='pi:'+Q.slide;S.qb={key,k:'p',pl,thrown:{},prev:{},rev:false,b:0,foe:{bx:1500,by:560,hy:300}};
   const opts=pqScreenOpts(P.set).map(x=>({k:x[0],ic:`<img src="img/${x[3]}.webp" alt="">`,b:pqLab(x),s:esc(LL(x[2]))}));
   const ti=`<div class="qbti"><small><bdi dir="ltr">${P.eb}</bdi></small><b>${esc(LL(P.ti))}</b></div>`;
-  const dlg=`<p>${P.set==='stats'?ll('תכף תופיע דמות. איזה סטט בולט אצלה?','A character is about to appear. Which stat stands out?'):ll('תכף תופיע דמות. איך היא התפתחה?','A character is about to appear. How did they evolve?')}</p><p class="sm">${ll(`${PQ_T} שניות לכל דמות. הכי מהר = הכי הרבה נקודות.`,`${PQ_T} seconds per character. Fastest = most points.`)}</p>`;
+  const dlg=!ROOM.legacy?`<p>${P.set==='stats'&&P.items.some(x=>x.pair)?ll('תכף יופיעו שתי דמויות…','Two characters are about to appear…'):ll('תכף תופיע דמות…','A character is about to appear…')}</p>`:`<p>${P.set==='stats'?ll('תכף תופיע דמות. איזה סטט בולט אצלה?','A character is about to appear. Which stat stands out?'):ll('תכף תופיע דמות. איך היא התפתחה?','A character is about to appear. How did they evolve?')}</p><p class="sm">${ll(`${PQ_T} שניות לכל דמות. הכי מהר = הכי הרבה נקודות.`,`${PQ_T} seconds per character. Fastest = most points.`)}</p>`;
   $('#cv').innerHTML=qbShell({foe:S.qb.foe,pfw:640,pl,rd:qbReaders(),panel:{top:618,name:esc(ll('דמות פראית מתקרבת…','A wild character approaches…')),cnt:`0/${Q.ord.length}`},top:ti,foeHTML:qbPqBacks(),dlg,menu:qbMenuHTML(opts)}).replace('class="qbt"','class="qbt qbpq"');
-  qbFlash();qbTimer();qbReadMark();qbTick()}
+  qbFlash();qbTimer();qbReadMark();qbTick();gcOv(pqCard(P),1)}
+function pqCard(P){const st=P.set==='stats',pair=st&&P.items.some(x=>x.pair);
+  return gcard(st?'stats':'evo',[st?(pair?ll('בכל סיבוב שתי דמויות: לאחת יש הרבה מסטט אחד, לשנייה מעט. איזה סטט?','Each round, two characters: one has a lot of one stat, the other little. Which stat?'):ll('בכל סיבוב דמות. איזה סטט בולט אצלה?','Each round, a character. Which stat stands out?')):ll('בכל סיבוב דמות. איך היא התפתחה?','Each round, a character. How did they evolve?'),
+    ll(`${PQ_T} שניות לסיבוב. מהר יותר = כדור טוב יותר.`,`${PQ_T} seconds a round. Faster = a better ball.`),'!'+GC_OP()],{balls:[[1,ll('מהר','fast')],[2,''],[3,ll('לאט','slow')]],bonus:st?ll('הסטט האחרון: בונוס, בלי ניחוש','The last stat: a bonus, no guessing'):ll('הסיבוב האחרון: בונוס, בלי ניחוש','The last round: a bonus, no guessing')})}
 function qbPqPaint(Q,P,it){const cv=$('#cv'),fresh=!S.qb||S.qb.key!=='p:'+Q.slide+':'+Q.i;qbFaceLoad();cv.innerHTML=qbPqHTML(Q,P,it);const B=S.qb;
   if(Q.revealed)qbMenuMark(it.k,[]);if(fresh&&!Q.revealed)qbFlash();qbTimer();
   qbPqThrows(true);if(Q.revealed){const ok={};(Q.got||[]).forEach(([p,n])=>ok[p]=n);qbReveal(ok,B.wasRev)}qbReadMark();qbTick()}
@@ -12289,6 +12349,7 @@ function pqPhone(me,G){const P=PQ[G.key];if(!P)return '';const it=P.items[G.item
   const head=`<p class="eyebrow">${P.eb} · ${(G.pos??G.i)+1}/${G.n}</p><div class="row" style="justify-content:space-between;align-items:center"><h1 style="margin:0;font-size:26px">${esc(LL(it?.pair?PQ_PAIR_TI:P.ti))}</h1><b class="qsc">${my} ${ll('נק׳','pts')}</b></div>`;
   if(G.done){const E=Object.entries(G.scores||{}),mx=Math.max(0,...E.map(x=>x[1])),tops=E.filter(x=>x[1]===mx&&mx>0).map(x=>esc(person(x[0])?.name||''));return head+`<div class="card center"><h2 style="margin:0">🏆 ${tops.join(' · ')||'—'}</h2><p class="muted" style="margin:6px 0 0">${ll(`צברת ${my} נקודות`,`You scored ${my} points`)}</p></div>`}
   const b=QBALL[G.stage];
+  if(G.intro&&!ROOM.legacy)return gcPh(P.set==='stats'?'stats':'evo',(P.set==='stats'?(P.items.some(x=>x.pair)?ll('שתי דמויות בכל סיבוב. איזה סטט אצל אחת גבוה ואצל השנייה נמוך?','Two characters a round. Which stat is high for one and low for the other?'):ll('איזה סטט בולט אצל הדמות?','Which stat stands out?')):ll('איך הדמות התפתחה?','How did the character evolve?'))+' '+ll('מהר יותר = כדור טוב יותר.','Faster = a better ball.')+'<br>'+GC_OP());
   if(G.intro)return head+`<div class="card center"><p style="margin:0">${ll('מסתכלים על האפשרויות במסך: תכף מתחילים.','Look at the options on the screen: starting in a moment.')}</p></div>`;
   if(G.bonus){const o=G.revealed&&pqOpt(P.set,G.ans);return head+bnsPhone(it.k==='none'?0:it.pair?2:1,G.revealed,o?`<p style="margin:0 0 4px;font-weight:700">${it.pair?it.pair.map(([id,w,up])=>`${up?'▲':'▼'} ${esc(LL(CAST.chars[id].n))}`).join(' · '):esc(LL(it.n))}</p><h2 style="margin:4px 0">${pqLab(o)}</h2>`:'')}
   if(G.revealed){const ok=mine&&mine.v===G.ans,o=pqOpt(P.set,G.ans);return head+`<div class="card center qres ${ok?'ok':'no'}"><p style="margin:0 0 4px;font-weight:700">${it.pair?it.pair.map(([id,w,up])=>`${up?'▲':'▼'} ${esc(LL(CAST.chars[id].n))}`).join(' · '):esc(LL(it.n))}</p><h2 style="margin:4px 0">${pqLab(o)}</h2><p class="muted" style="margin:0 0 6px;font-size:14px">${esc(LL(o[2]))}</p>${ok?`<img src="img/${QBALL[mine.n][0]}.webp" alt="" style="width:64px;height:64px;image-rendering:pixelated"><p style="margin:4px 0 0"><b>${ll(`צדקת! ${4-mine.n} נק׳`,`Correct! ${4-mine.n} pts`)}</b></p>`:`<p class="muted" style="margin:6px 0 0">${mine?ll('לא הפעם.','Not this time.'):ll('לא ניחשת הפעם.','No guess this time.')}</p>`}</div>`}
@@ -13376,6 +13437,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 209e · 18/12 01:41';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 211 · 18/12 01:46';document.body.appendChild(t)}
 boot();
 </script>
