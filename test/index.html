@@ -3343,7 +3343,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1797502220';
+const BUILDV='1797502495';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -6704,7 +6704,11 @@ function igStart(tw){tw.ig={q:[],cur:null,ph:{},evo:evoIndigo()};const on=$('#tw
   on?.insertAdjacentHTML('beforeend',`<i class="igcam" id="igcam" style="left:${(IG.cam[0]+.5)*c-w/2}px;top:${(IG.cam[1]+TW_FEET)*c-w*30/32}px;width:${w}px;height:${w}px;background-size:${w*4}px ${w*4}px;z-index:${IG.cam[1]*10+5}"></i>`);igCam('d');document.querySelector('#tw .twname')?.remove();
   $('.twst')?.insertAdjacentHTML('beforeend',`<div class="igwall" id="igwall"></div><p class="igcr">Photographer sprite: PurpleZaffre</p>`)}
 function igCam(d){const e=$('#igcam');if(!e)return;const w=e.offsetWidth;e.style.backgroundPosition=`0 ${-'dlru'.indexOf(d)*w}px`}
-function evoIndigo(){const out={};if(!isScreen()||!S.packs)return out;const ew=TOWN_ORD.length,up={};let n=0;
+// a trial that jumped straight here: whoever has at most the starter gets a Pokémon from each of a few towns, so the photo has company (trials only)
+function igTrial(){if(!isScreen()||!isRehearsal()||!S.db)return;const up={},t0=Date.now()-1e6;S.packs=S.packs||{};
+  gamePlayers().forEach((p,i)=>{if(partyAll(p.id).length>1)return;TOWN_ORD.slice(0,3+i*2%4).forEach((town,j)=>{const[,a,b]=WM_TOWN[town],k='trial'+j,K={c:[],m:a+(i*2+j)%(b-a),town,t:t0+j*1000+i,o:t0};(S.packs[p.id]=S.packs[p.id]||{})[k]=K;(up[p.id]=up[p.id]||{})[k]=K})});
+  if(Object.keys(up).length)S.db.doc('stage/packs').set(up,{merge:true}).catch(()=>{})}
+function evoIndigo(){const out={};igTrial();if(!isScreen()||!S.packs)return out;const ew=TOWN_ORD.length,up={};let n=0;
   gamePlayers().forEach((p,i)=>partyOf(p.id).forEach((q,j)=>{const K=S.packs[p.id]?.[q.k];if(!K||WM_EVO[q.sp]==null||K.ew===ew)return;K.e=q.e+1;K.ew=ew;(up[p.id]=up[p.id]||{})[q.k]={e:K.e,ew};
     (out[p.id]=out[p.id]||{})[q.k]={sp:q.sp,at:1600+j*900+(i*370)%900};n++}));
   if(n)S.db?.doc('stage/packs').set(up,{merge:true}).catch(()=>{});return out}
@@ -13108,6 +13112,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 207 · 17/12 12:10';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 207 · 17/12 12:14';document.body.appendChild(t)}
 boot();
 </script>
