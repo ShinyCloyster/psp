@@ -1065,8 +1065,8 @@ function pCard(){const id=String(Math.abs([...NAME].reduce((h,c)=>(h*31+c.charCo
   <div id="colwrap">${colBlock()}</div><div id="mkwrap">${mkBlock()}</div>`}
 function bindCard(){custBox();colBind();mkBind()}
 
-// ---- round 216: MY COLOUR. Everyone (the subject too, not the host, not remote friends) has one of KIT.COLORS, nobody shares. The first six come first;
-// the similar ones open when those are all taken. A friend's sits in team.<key> as c + ct (when it was chosen), the subject's in team._h (the subject may
+// ---- round 216: MY COLOUR. Everyone (the subject too, not the host, not remote friends) has one of KIT.COLORS, nobody shares. Five players = the first five;
+// every player more (the subject + the friends who said yes and come in person) opens the next one (KIT.open). A friend's sits in team.<key> as c + ct (when it was chosen), the subject's in team._h (the subject may
 // write only the team). Two who chose at the same moment: the earlier ct keeps it, the other phone is told and picks again.
 const colOn=()=>!REMOTE&&!!window.KIT&&!!KIT.COLORS;
 const myCol=()=>colOn()&&Number.isInteger(mem.c)&&KIT.COLORS[mem.c]?mem.c:null;
@@ -1077,20 +1077,24 @@ const subCol=()=>{const h=((FILE&&FILE.team)||TEAM||{})._h;return h&&Number.isIn
 // who holds which colour, without me: {colour: {n, ct, k}}
 function colTaken(){const t=(FILE&&FILE.team)||TEAM||{},out={},put=(c,n,ct,k,g)=>{if(!Number.isInteger(c))return;const o=out[c];if(!o||ct<o.ct||(ct===o.ct&&k<o.k))out[c]={n,ct:ct||0,k,g}};
   Object.entries(t).forEach(([k,x])=>{if(k==='_h'){if(ROLE==='f')put(x&&x.c,(FILE&&FILE.subject)||BY,+(x&&x.ct)||0,k,BG);return}if(!x||!x.n||x.ans!=='yes'||x.r||(ROLE==='f'&&k===FKEY))return;put(x.c,x.n,+x.ct||0,k,x.g)});return out}
-function colOpen(t){const mine=myCol(),n=KIT.BASIC;return (mine!=null&&mine>=n)||Array.from({length:n},(_,i)=>i).every(i=>t[i]||mine===i)}
-function colBlock(){if(!colOn())return '';const mine=myCol(),t=colTaken(),open=colOpen(t),lock=mkLocked();if(lock&&mine==null)return '';
+// how many colours are open now
+function colOpen(){const t=(FILE&&FILE.team)||TEAM||{};return KIT.open(1+Object.entries(t).filter(([k,x])=>k!=='_h'&&x&&x.n&&!x.r&&(x.ans==='yes'||(ROLE==='f'&&k===FKEY))).length+(ROLE==='f'&&!t[FKEY]?1:0))}
+function colBlock(){if(!colOn())return '';const mine=myCol(),t=colTaken(),open=colOpen(),lock=mkLocked();if(lock&&mine==null)return '';
   return `<section class="blk colr" id="colr"><h2>${H('colT')}</h2><p class="muted">${H(lock?'colLocked':mine==null?'colLead':'colMine')}</p>
-   <div class="colg">${KIT.COLORS.map((c,i)=>{const tk=t[i]&&mine!==i,lk=!tk&&i>=KIT.BASIC&&!open&&mine!==i;if(lock&&mine!==i)return '';
+   <div class="colg">${KIT.COLORS.map((c,i)=>{const tk=t[i]&&mine!==i,lk=!tk&&i>=open&&mine!==i;if(lock&&mine!==i)return '';
      return `<button class="colb${mine===i?' on':''}${tk?' tk':''}${lk?' lk':''}" data-col="${i}" ${tk||lk||lock?'disabled':''} aria-label="${esc(colN(i))}"><i style="background:${c.hex};color:${KIT.ink(c.hex)}">${mine===i?'✓':''}</i><span>${esc(tk?t[i].n:colN(i))}</span></button>`}).join('')}</div>
-   ${open||lock?'':`<p class="muted" style="margin:10px 0 0">${H('colMore')}</p>`}</section>`}
+   ${open>=KIT.COLORS.length||lock?'':`<p class="muted" style="margin:10px 0 0">${H('colMore')}</p>`}</section>`}
 function colBind(){document.querySelectorAll('[data-col]').forEach(b=>b.onclick=()=>colSet(+b.dataset.col))}
 function colSave(){const c=mem.c??null,ct=mem.ct||0;save();dbSync({...(mem.av!=null?{av:mem.av}:{}),'team._h.c':c,'team._h.ct':ct})}
-function colSet(c){if(mkLocked()||mem.c===c||colTaken()[c])return;mem.c=c;mem.ct=Date.now();
+function colSet(c){if(mkLocked()||mem.c===c||c>=colOpen()||colTaken()[c])return;mem.c=c;mem.ct=Date.now();
   if(isKit(mem.av))mem.av=KIT.recolor(mem.av,c);if(isKit(mem.mk))mem.mk=KIT.recolor(mem.mk,c);if(MK)MK=KIT.parse(KIT.recolor(KIT.make(MK),c));colSave();sfx('caught',.5);colPaint()}
 function colPaint(){const w=$('#colwrap');if(!w)return;w.innerHTML=colBlock();colBind();const tc=$('.tcard'),c=myCol();if(tc){tc.classList.toggle('mycol',c!=null);tc.style.setProperty('--mc',c!=null?KIT.COLORS[c].hex:'');tc.style.setProperty('--mi',c!=null?KIT.ink(KIT.COLORS[c].hex):'')}
   const f=$('#tcfig');if(f)f.innerHTML=cardFig();if($('#mkpane'))mkRefresh();else{const m=$('#mkwrap');if(m){m.innerHTML=mkBlock();mkBind()}}}
 // the file changed: someone took my colour a moment before me?
-function colCheck(){const c=myCol();if(c==null)return;const o=colTaken()[c];if(!o)return;const me=ROLE==='s'?'_h':FKEY,mt=mem.ct||0;if(o.ct>mt||(o.ct===mt&&o.k>me))return;
+function colCheck(){const c=myCol();if(c==null||mkLocked())return;
+  // someone dropped out, and my colour is past the ones that are open now
+  if(FILE&&FILE.team&&c>=colOpen()){delete mem.c;delete mem.ct;colSave();toast(T('colShut').replace('{c}',colN(c)));return}
+  const o=colTaken()[c];if(!o)return;const me=ROLE==='s'?'_h':FKEY,mt=mem.ct||0;if(o.ct>mt||(o.ct===mt&&o.k>me))return;
   delete mem.c;delete mem.ct;colSave();toast(pickG(TX.colLost,o.g).replace('{f}',o.n).replace('{c}',colN(c)))}
 
 // ---- round 214: THE MINI MAKER. Build your own character from parts (KIT), or take a ready-made one (the 77, the second tab).

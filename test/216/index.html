@@ -877,6 +877,11 @@ body:not(.en) section[id^="x-round-"]>div:first-child{padding-bottom:140px}   /*
 .qbp{position:absolute;transform:translate(-50%,-100%);transition:transform .35s}
 .qbp .qbpi{display:block;image-rendering:pixelated;filter:drop-shadow(0 6px 0 rgba(0,0,0,.12))}.qbp .qbpi.flip{transform:scaleX(-1)}
 .qbnm{position:absolute;transform:translateX(-50%);display:flex;align-items:center;gap:4px;background:rgba(66,45,57,.9);color:#fff;font:700 19px/1.25 'Rubik',Arial;padding:1px 10px;border-radius:10px;white-space:nowrap;z-index:20}
+/* round 216: the player's colour (--pc from colCss): a halo round the ball, the name under the player, the score table */
+.qbball{border-radius:50%;box-shadow:0 0 0 5px var(--pc,transparent),0 0 16px 8px var(--pc,transparent)}.qbball.out{box-shadow:none}
+.qbnm,.qbnm.x{background:var(--pc,rgba(66,45,57,.9));color:var(--pi,#fff)}
+.qslot>b{background:var(--pc,none);color:var(--pi,#F6F1E7)!important;border-radius:8px;padding:0 7px;position:relative;z-index:3}.qslot[data-p]>b{text-shadow:none}
+.qfig::after{content:'';position:absolute;left:50%;bottom:-5px;width:74px;height:20px;transform:translateX(-50%);border-radius:50%;background:var(--pc,transparent);z-index:0}
 .qbnm span{max-width:150px;overflow:hidden;text-overflow:ellipsis}
 .qbpb{display:none;width:24px;height:24px;image-rendering:pixelated}.qbpb.on{display:block;animation:twin .35s cubic-bezier(.3,1.6,.5,1)}
 .qbp.thr{transform:translate(calc(-50% + 18px),-100%)}
@@ -2794,6 +2799,9 @@ body:has(.intronudge) #introfab{display:none}
 .scbox.rise{animation:scrise .6s cubic-bezier(.2,.8,.3,1)}
 .scname{position:absolute;top:-30px;inset-inline-start:30px;background:#E5484D;color:#fff;font:400 28px/1 var(--display);padding:9px 20px 7px;border-radius:12px;box-shadow:0 4px 0 rgba(0,0,0,.3)}
 [dir=ltr] .scname{font:400 18px/1 var(--pixel);padding:11px 18px}
+/* round 216: read by a participant: the frame and the name in their colour (--rc), the dark line stays outside and in */
+.scbox.rdc{box-shadow:inset 0 0 0 11px var(--rc),inset 0 0 0 13px rgba(59,38,51,.45),0 8px 0 rgba(0,0,0,.35)}.scbox.rdc .scname{background:var(--rc);color:var(--ri);box-shadow:0 0 0 3px #3B2633,0 6px 0 rgba(0,0,0,.3)}
+.qbhp.rdc{box-shadow:inset 0 0 0 9px var(--rc),8px 8px 0 rgba(0,0,0,.18)}
 .sctx{flex:1;margin:0;font:500 44px/1.38 'Rubik',Arial,sans-serif;color:#2B1923;text-align:start;min-height:2.76em;display:flex;align-items:center}
 .sctx.done:empty::after,.sctx.done.noar::after{content:none}
 .sctx.done::after{content:'▼';font-size:26px;color:#E5484D;margin-inline-start:14px;align-self:flex-end;animation:svblink .8s steps(2) infinite}
@@ -3505,7 +3513,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1797600869';
+const BUILDV='1797621184';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -4199,7 +4207,7 @@ function roomsView(){
     if(b.dataset.act==='newroom'&&S.nrr){b.disabled=true;await rehearseCreate(($('#nr-name')?.value||'').trim(),S.nrl==='en'?'en':'he',S.nrs||[],S.nrf,invFrom());return}
     if(b.dataset.act==='newroom'){const nm=($('#nr-name')?.value||'').trim();if(!nm){toast('מה השם?');return}
       const taken=new Set((S.roomList||[]).map(r=>r.code));let c=invFrom()?.rc||'';if(!c)do{c=Array.from({length:4},()=>ROOM_ABC[Math.floor(Math.random()*ROOM_ABC.length)]).join('')}while(taken.has(c)||c===LEGACY_ROOM);
-      b.disabled=true;await S.db.raw.doc('state/'+c).set({subject:nm,gender:S.nrg==='f'?'f':'m',open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now(),status:'open',lang:S.nrl==='en'?'en':'he',skip:S.nrs||[],host:(S.nrh||'').trim()?{name:S.nrh.trim(),g:S.nrhg==='f'?'f':'m'}:null,hostQ:S.nrhq||'ask',pre:(()=>{const names=(S.nrnames||'').split(/[,،\n]+/).map(x=>x.trim()).filter(Boolean).slice(0,14),iv=invFrom();return {n:Math.max(S.nrc||5,names.length),names,...(iv&&iv.hw?{hw:iv.hw}:{}),...(iv?{inv:iv.id,av:iv.av,g:iv.g,...(Object.keys(iv.col).length?{col:iv.col}:{}),...(Object.keys(iv.w).length?{w:iv.w}:{}),...(Object.keys(iv.rw).length?{rw:iv.rw}:{})}:{})}})()});
+      b.disabled=true;await S.db.raw.doc('state/'+c).set({subject:nm,gender:S.nrg==='f'?'f':'m',open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now(),status:'open',lang:S.nrl==='en'?'en':'he',skip:S.nrs||[],host:(S.nrh||'').trim()?{name:S.nrh.trim(),g:S.nrhg==='f'?'f':'m'}:null,hostQ:S.nrhq||'ask',pre:(()=>{const names=(S.nrnames||'').split(/[,،\n]+/).map(x=>x.trim()).filter(Boolean).slice(0,14),iv=invFrom();return {n:Math.max(S.nrc||5,names.length),names,...(iv&&iv.hw?{hw:iv.hw}:{}),...(iv?{inv:iv.id,av:iv.av,g:iv.g,...(Object.keys(iv.col).length?{col:iv.col}:{}),cn:iv.cn,...(Object.keys(iv.w).length?{w:iv.w}:{}),...(Object.keys(iv.rw).length?{rw:iv.rw}:{})}:{})}})()});
       if(S.nrInv){await S.db.raw.doc('invites/'+S.nrInv).update({room:c}).catch(()=>{});await invCopyPhotos(c)}
       for(const [i,t] of (S.nrt||[]).entries()){const v=String(t||'').trim();if(v)await S.db.raw.doc('setup/'+c+'~asset-tr-'+(i+1)).set({label:v}).catch(()=>{})}
       RAWSTORE.set('psp-lang:'+c,S.nrl==='en'?'en':'he');location.hash='screen='+c;location.reload()}}}
@@ -5118,7 +5126,7 @@ function mirSnap(){const cv=$('#cv');if(!cv)return null;const CR=cv.getBoundingC
   const D={v:2,a:out,rd:Math.round(meterGet()/500)*500};if(Object.keys(usedK).length)D.K=usedK;if(Object.keys(U).length)D.U=U;if(S.mirZc)D.zc=S.mirZc;
   if(scr||full){D.sc=1}else if(root){const rr=root.getBoundingClientRect();D.w=[mirR((rr.left-X)/k),mirR((rr.top-Y)/k),mirR(rr.width/k),mirR(rr.height/k)];if(root.matches('#tw,.ctrp,#lkcam,.lsmap,#scmap'))D.fm=1}
   const nm=(root?.querySelector('.twmn,.twname')?.textContent||'').trim();if(nm)D.nm=nm.slice(0,40);
-  const sb=document.querySelector('.scbox');if(sb&&S.scLine&&mirVis(sb)&&!sb.closest('.trmode')){D.cap={n:(sb.querySelector('.scname')?.textContent||'').trim().slice(0,40),x:S.scLine.slice(0,400),i:S.scLineN||0}}
+  const sb=document.querySelector('.scbox');if(sb&&S.scLine&&mirVis(sb)&&!sb.closest('.trmode')){D.cap={n:(sb.querySelector('.scname')?.textContent||'').trim().slice(0,40),x:S.scLine.slice(0,400),i:S.scLineN||0,...(sb.dataset.rc?{c:sb.dataset.rc}:{})}}
   return D}
 // the channel: Realtime Database when it is connected (counted by GB, not by reads), else Firestore at a slower pace
 function mirRtOk(){return !!(S.rt&&S.rtOn)}
@@ -5243,7 +5251,7 @@ function mirPaint(){const box=$('#mir'),w=$('#mirw');if(!box||!w||!mirOk())retur
 function p0(t){return !!t&&t!=='none'}
 // the spoken line, typed like the screen's box; my own reading strip takes its place
 function mirCapPaint(){const b=$('#mircap');if(!b)return;const c=S.mir?.D?.cap,mine=!!document.querySelector('#rdcue:not([hidden]),#rdlive:not([hidden])');
-  if(!c||!c.x||mine||$('#mir')?.classList.contains('mini')){b.hidden=true;return}b.hidden=false;b.querySelector('b').textContent=c.n||'';const p=b.querySelector('p'),id=c.i+':'+c.x;
+  if(!c||!c.x||mine||$('#mir')?.classList.contains('mini')){b.hidden=true;return}b.hidden=false;{const h=/^#[0-9A-F]{6}$/i.test(c.c||'')?c.c:'',t=b.querySelector('b');t.textContent=c.n||'';b.style.borderColor=h;t.style.cssText=h?`display:inline-block;padding:0 7px;border-radius:5px;background:${h};color:${KIT.ink(h)}`:''}const p=b.querySelector('p'),id=c.i+':'+c.x;
   if(b.dataset.id===id)return;b.dataset.id=id;clearInterval(S.mirCapT);let i=0;p.textContent='';S.mirCapT=setInterval(()=>{if(!p.isConnected){clearInterval(S.mirCapT);return}i+=2;p.textContent=c.x.slice(0,i);if(i>=c.x.length)clearInterval(S.mirCapT)},30)}
 // round 96: the phone's default screen is the frame story: the gym inside the Game Boy, everyone seated, you marked
 function mmOk(){const m=S.deck?.mm;return !ROOM.legacy&&!!m&&!!TOWN[TOWN.gymOf?.[m.t]]}
@@ -6496,7 +6504,7 @@ const TRIO={'s-lake':0,'s-science':0,'s-lsci':0,'s-lth':1,'s-lpar':2,'s-why':1,'
 function trioHTML(i){return `<div class="trio">${[['מדע','Science'],['תיאוריה','Theory'],['פרדיגמה','Paradigm']].map((t,j)=>`<span class="${j===i?'on':j<i?'done':''}"><b>${j+1}</b>${LL(t)}</span>`).join('<i></i>')}</div>`}
 function lkPpl(){return gamePlayers()}
 // ---- round 216: EVERYONE'S COLOUR (new rooms; not the host, not remote). KIT.COLORS (app/kit/kit_src.js); chosen in the invitation, else the first free one
-// when the player comes in (the basic six first); kept as `col` in stage/g-<pid>. On the world it is the clothes of a built character (KIT.recolor) and a ring
+// when the player comes in. Five players = the first five colours, each player more opens the next (colN); kept as `col` in stage/g-<pid>. On the world it is the clothes of a built character (KIT.recolor) and a ring
 // under the feet, painted INTO the walking sheet (ringId), so every world, every seat and the phones' mirror have it.
 const pCol=p=>{if(!p||ROOM.legacy||!window.KIT||!KIT.COLORS)return null;const c=S.gIn?.[p.id]?.col;return Number.isInteger(c)&&KIT.COLORS[c]?c:null};
 const pHex=p=>{const c=pCol(p);return c==null?'':KIT.COLORS[c].hex};
@@ -6504,12 +6512,16 @@ const pHex=p=>{const c=pCol(p);return c==null?'':KIT.COLORS[c].hex};
 function invCols(v){const L=[],h=v?.hs||v?.team?._h;if(v?.subject&&h&&Number.isInteger(h.c))L.push([String(v.subject).trim(),h.c,+h.ct||0,'_h']);
   Object.entries(v?.team||{}).forEach(([k,x])=>{if(k!=='_h'&&x&&x.n&&x.ans==='yes'&&!x.r&&Number.isInteger(x.c))L.push([String(x.n).trim(),x.c,+x.ct||0,k])});
   const o={},u=new Set();L.sort((a,b)=>a[2]-b[2]||(a[3]<b[3]?-1:1)).forEach(([n,c])=>{if(!u.has(c)){u.add(c);o[n]=c}});return o}
+// how many play in person by the invitation (the subject + everyone who said yes), and so how many colours are open tonight
+const invCnt=v=>1+Object.entries(v?.team||{}).filter(([k,x])=>k!=='_h'&&x&&x.n&&x.ans==='yes'&&!x.r).length;
+const colOpenN=()=>KIT.open(Math.max(lkPpl().length,S.invCN||0,S.state?.pre?.cn||0));
 function colNeed(){return !ROOM.legacy&&!!window.KIT&&KIT.loaded&&lkPpl().filter(p=>pCol(p)!=null).length<Math.min(KIT.COLORS.length,lkPpl().length)}
-function colAuto(){if(!colNeed())return;const inv={...(S.state?.pre?.col||{}),...(S.invCol||{})},nm=p=>String(p.name||'').trim(),used=new Set(lkPpl().map(pCol).filter(c=>c!=null)),N=KIT.COLORS.length;
+function colAuto(){if(!colNeed())return;const inv={...(S.state?.pre?.col||{}),...(S.invCol||{})},nm=p=>String(p.name||'').trim(),used=new Set(lkPpl().map(pCol).filter(c=>c!=null)),N=colOpenN();
   const set=(p,c)=>{used.add(c);S.gIn=S.gIn||{};S.gIn[p.id]={...(S.gIn[p.id]||{}),col:c};S.db.doc('stage/g-'+p.id).set({col:c},{merge:true}).catch(()=>{})};
   lkPpl().forEach(p=>{const c=inv[nm(p)];if(pCol(p)==null&&Number.isInteger(c)&&c<N&&!used.has(c))set(p,c)});
   const kept=new Set(Object.values(inv));lkPpl().forEach(p=>{if(pCol(p)!=null)return;const own=KIT.colorOf(S.gIn?.[p.id]?.av??S.invAv?.[nm(p)]??S.state?.pre?.av?.[nm(p)]),fr=[...Array(N).keys()].filter(c=>!used.has(c)),f2=fr.filter(c=>!kept.has(c));
     const c=own!=null&&f2.includes(own)?own:f2[0]??fr[0];if(c!=null)set(p,c)})}
+
 // a character's sheet with the ring drawn under every frame: '<id>~<colour>'; the plain one until it is ready
 const RINGW={};
 function ringId(n,c){if(c==null||n==null||n==='')return n;const id=n+'~'+c;if(CHRC[id])return id;if(RINGW[id])return n;const num=/^\d+$/.test(String(n)),b=num?null:chr(n),s=num?{src:'img/ow-sheet.webp',cw:34,ch:34,ow:+n}:chrSheet(n);if(!s||s.one)return n;RINGW[id]=1;
@@ -6522,9 +6534,16 @@ function ringId(n,c){if(c==null||n==null||n==='')return n;const id=n+'~'+c;if(CH
     for(let r=0;r<rows;r++)for(let f=0;f<cols;f++){g.drawImage(rc,f*cw,r*ch);g.drawImage(im,...src(r,f),cw,ch,f*cw,r*ch,cw,ch)}
     CHRC[id]={n:b?.n||['',''],g:'ring',x:b?.x,t:b?.t,s:[cv.toDataURL('image/png'),cw,ch,cols,rows,2,ow?'drlu':s.o],m:num?[7,2]:(b.m||[0,0])};changed()}catch(e){console.warn('ring',e)}};im.src=s.src;return n}
 // the name over a walker wears the colour too (one small style sheet, by player id)
-function colCss(){if(!isScreen()||ROOM.legacy||!S.roster&&!S.state)return;let t='';try{lkPpl().forEach(p=>{const h=pHex(p);if(!h)return;twAv(p);const i=CSS.escape(p.id);t+=`:is(#twp-${i}:not(.hl),#lkp-${i},#ctp-${i}) .lkq b{background:${h};color:${KIT.ink(h)};text-shadow:none;border-radius:7px;padding:0 6px;box-shadow:0 0 0 2px rgba(59,38,51,.55)}`})}catch(e){return}
+function colCss(){if(!isScreen()||ROOM.legacy||!S.roster&&!S.state)return;let t='';try{lkPpl().forEach(p=>{const h=pHex(p);if(!h)return;twAv(p);const i=CSS.escape(p.id);t+=`[data-p="${i}"]{--pc:${h};--pi:${KIT.ink(h)}}`+`:is(#twp-${i}:not(.hl),#lkp-${i},#ctp-${i}) .lkq b{background:${h};color:${KIT.ink(h)};text-shadow:none;border-radius:7px;padding:0 6px;box-shadow:0 0 0 2px rgba(59,38,51,.55)}`})}catch(e){return}
   if(S.colCss===t)return;S.colCss=t;let e=document.getElementById('colcss');if(!e){e=document.createElement('style');e.id='colcss';document.head.appendChild(e)}e.textContent=t}
 // the phone's Game Boy is in my colour all evening
+// round 216 (stage 2): the line's reader. A line read by ONE participant puts the text box in their colour (the frame and the name tag; the letters stay dark).
+// The cards' text in the guessing games likewise. --rc / --ri on the box; nothing = the ordinary box (the host, a recording, a chorus).
+function rdTint(){if(!isScreen()||ROOM.legacy)return;let h='';
+  try{const N=rdNowL(),x=N?.L?.[N.b],ids=x&&x.said?[...new Set((x.r||[]).map(k=>k==='sj'?subjId():rdPid(k)))]:[];if(ids.length===1&&ids[0])h=pHex(person(ids[0]))}catch(e){}
+  const put=(el,h)=>{if(!el||(el.dataset.rc||'')===h)return;el.dataset.rc=h;el.classList.toggle('rdc',!!h);if(h){el.style.setProperty('--rc',h);el.style.setProperty('--ri',KIT.ink(h))}else{el.style.removeProperty('--rc');el.style.removeProperty('--ri')}};
+  document.querySelectorAll('#cv .scbox').forEach(el=>put(el,h));
+  const q=$('#qbt #qbhp');if(q){const r=[...new Set(qbReaders())];put(q,r.length===1?pHex(person(r[0])):'')}}
 function gbTint(){const b=document.body.style,h=S.me?pHex(person(S.me)):'';if(S.gbHex===h)return;S.gbHex=h;if(!h){['--gbc','--gbi','--gbs'].forEach(k=>b.removeProperty(k));return}
   const k=KIT.ink(h);b.setProperty('--gbc',h);b.setProperty('--gbi',k);b.setProperty('--gbs',k==='#FFFFFF'?'rgba(255,255,255,.55)':'rgba(59,38,51,.5)')}
 // each player picks a character from img/mini (cut from Eyal's sprite sheet); until then, the plain boy or girl
@@ -6539,7 +6558,7 @@ const OW={c:34,z:2,cols:10,rows:'drlu'},owPos=(n,d,f)=>{if(owChr(n))return chrPo
 // the screen gives a character to anyone in the room who has none yet (the invitation's pick, else a free one), so the minis show everywhere
 // round 214: the screen reads the invitation file itself, so a character changed in the invitation after the room was opened still counts
 function invLive(){const id=S.state?.pre?.inv;if(!id||S.invLiveId===id||!S.db?.raw||!isScreen())return;S.invLiveId=id;S.invLiveAt=Date.now();try{S.db.raw.doc('invites/'+id).onSnapshot(d=>{const v=d.exists?d.data():null;if(!v)return;const a={};
-  if(v.subject&&(typeof v.av==='number'||isKitCode(v.av)))a[String(v.subject).trim()]=v.av;Object.values(v.team||{}).forEach(x=>{if(x&&x.n&&x.ans==='yes'&&(typeof x.av==='number'||isKitCode(x.av)))a[String(x.n).trim()]=x.av});S.invAv=a;S.invCol=invCols(v)},()=>{})}catch(e){}}
+  if(v.subject&&(typeof v.av==='number'||isKitCode(v.av)))a[String(v.subject).trim()]=v.av;Object.values(v.team||{}).forEach(x=>{if(x&&x.n&&x.ans==='yes'&&(typeof x.av==='number'||isKitCode(x.av)))a[String(x.n).trim()]=x.av});S.invAv=a;S.invCol=invCols(v);S.invCN=invCnt(v)},()=>{})}catch(e){}}
 function autoAv(){if(!isScreen()||!S.stageSeen||!S.db||!gamePlayers().length)return;if(colNeed()||gamePlayers().some(p=>!pChr(p)&&S.gIn?.[p.id]?.av==null))lakeAuto()}
 function lakeAuto(){invLive();if(S.state?.pre?.inv&&!S.invAv&&Date.now()-(S.invLiveAt||0)<6000)return;/* wait a moment for the invitation file */colAuto();const inC=(p,v)=>{const c=pCol(p);return c!=null&&isKitCode(v)?KIT.recolor(v,c):v};lkPpl().forEach(p=>{const v=S.gIn?.[p.id]?.av,w=inC(p,v);if(w!==v){S.gIn[p.id].av=w;S.db.doc('stage/g-'+p.id).set({av:w},{merge:true}).catch(()=>{})}});const used=new Set([...lkPpl().map(p=>S.gIn?.[p.id]?.av).filter(v=>v!=null)]);lkPpl().forEach(p=>{if(pChr(p)||S.gIn?.[p.id]?.av!=null)return;const nm=String(p.name||'').trim(),ia=inC(p,S.invAv?.[nm]??S.state?.pre?.av?.[nm]);if((typeof ia==='number'||isKitCode(ia))&&!used.has(ia)){used.add(ia);S.gIn=S.gIn||{};S.gIn[p.id]={...(S.gIn[p.id]||{}),av:ia};S.db.doc('stage/g-'+p.id).set({av:ia},{merge:true}).catch(()=>{});return}if(!ROOM.legacy&&window.KIT&&KIT.loaded){const gg=genderOf(p)||S.state?.pre?.g?.[String(p.name||'').trim()],g=gg==='f'?'f':gg==='m'?'m':Math.random()<.5?'m':'f',v=KIT.random(g,[...used],pCol(p));used.add(v);S.gIn=S.gIn||{};S.gIn[p.id]={...(S.gIn[p.id]||{}),av:v};S.db.doc('stage/g-'+p.id).set({av:v},{merge:true}).catch(()=>{});return}
   const free=[...Array(LK_MINI).keys()].filter(i=>!used.has(i)&&lkFree(i)),v=free.length?free[Math.floor(Math.random()*free.length)]:Math.floor(Math.random()*LK_MINI);used.add(v);S.gIn=S.gIn||{};S.gIn[p.id]={...(S.gIn[p.id]||{}),av:v};S.db.doc('stage/g-'+p.id).set({av:v},{merge:true}).catch(()=>{})})}
@@ -7426,7 +7445,7 @@ function tkEnter(it,atEnd){const cv=$('#cv'),sec=cv.querySelector('section');if(
   if(G)twHands();tkApply(S.tk.b,!atEnd)}
 function tkApply(b,anim){const C=S.tk,L=TK[C.id].lines[b],tin=$('#tkin');if(!tin)return;const cs=(L[0]||'').split('+').filter(Boolean),on=cs.some(c=>tin.querySelector(`.tkrow[data-tk="${c}"]`));
   tin.classList.toggle('dim',on);tin.querySelectorAll('.tkrow').forEach(e=>e.classList.toggle('hl',on&&cs.includes(e.dataset.tk)));
-  const t=ll(L[1],L[2]),el=$('#sctx');clearInterval(S.scT);el.classList.remove('done');
+  const t=ll(L[1],L[2]),el=$('#sctx');rdTint();clearInterval(S.scT);el.classList.remove('done');
   if(!anim){el.textContent=t;el.classList.add('done');C.typing=0;return}
   C.typing=1;let i=0;el.textContent='';sfx('sfx-a',.25);S.scT=setInterval(()=>{if(!el.isConnected){clearInterval(S.scT);return}i+=2;el.textContent=t.slice(0,i);if(i>=t.length){clearInterval(S.scT);el.classList.add('done');C.typing=0}},30)}
 // a click while typing finishes the line; otherwise the next line (or back); past the ends the deck moves on
@@ -8356,7 +8375,7 @@ function rdOn(me){return !!me&&!ROOM.legacy&&!isScreen()&&!S.remoteMode&&!me.rem
 function rdNowL(){const it=cur(),sc=it?.id;if(!it||ROOM.legacy)return null;if(it.kind==='scene'&&SC[sc]?.lines&&S.sc?.id===sc)return {sc,L:rdRaw(sc),b:S.sc.b};
   if(it.kind==='slide'&&tkOn(it)){const C=[S.tl,S.pl,S.tk].find(x=>x?.id===sc),w=TK[sc].who;return {sc,tk:1,b:C?.b??0,L:TK[sc].lines.map((l,b)=>({sc,b,k:'l'+b,w,he:l[1],en:l[2],said:true,r:rdPid(w)?[w]:[],c:0}))}}
   return null}
-function cpCastPub(){if(!S.db||!isScreen())return;let d={sid:''};const N=rdNowL();
+function cpCastPub(){rdTint();if(!S.db||!isScreen())return;let d={sid:''};const N=rdNowL();
   if(N){const {sc,L,b}=N,rs=!!(RD_SC[sc]||RD_X[sc])||sc==='mw-gate';if(rs||L.some(x=>x.r.length)){const by={},add=(p,k)=>{if(p)(by[p]||(by[p]=[])).push(k)};
     if(N.tk)add(rdPid(L[0].w),L[0].w);else RD_VK.forEach(k=>{if(rdScIs(k,sc))add(rdPid(k),k)});if(sc==='mw-gate')add(subjId(),'sj');
     const rest=L.slice(b+1).filter(x=>x.said&&rkLineOn(x)),pu=x=>({r:x.r,w:x.w,he:x.he,en:x.en,k:x.k,c:x.c||0}),pk=x=>x&&x.r.length?pu(x):null,pv=x=>x&&x.said&&x.w!=='sys'&&x.w!=='all'?{w:x.w,c:x.c||0,v:rdLineV(x),he:x.he,en:x.en}:null;
@@ -12294,7 +12313,7 @@ function qbReveal(ok,instant,line){const B=S.qb;if(!B||B.rev)return;B.rev=true;c
 function qbMenuMark(hit,past){document.querySelectorAll('#qbmenu .qbo').forEach(o=>{o.classList.toggle('hit',o.dataset.o===hit);o.classList.toggle('past',!!past?.includes(o.dataset.o)&&o.dataset.o!==hit)})}
 // who reads the card(s) on the screen now (the world owners, round 116): they step forward
 function qbReaders(){try{return crdOn()?crdPub().card.now.map(x=>x.pid).filter(Boolean):[]}catch(e){return []}}
-function qbReadMark(){const r=qbReaders();document.querySelectorAll('.qbp').forEach(e=>e.classList.toggle('rd',r.includes(e.dataset.p)))}
+function qbReadMark(){rdTint();const r=qbReaders();document.querySelectorAll('.qbp').forEach(e=>e.classList.toggle('rd',r.includes(e.dataset.p)))}
 function qbOff(){clearInterval(S.qbT);$('#qbt')?.remove();S.qb=null}
 
 // ---- the types game ----
@@ -12436,7 +12455,7 @@ function tlPlan(L,b){const Ln=TK[L.id].lines[b],txt=ll(Ln[1],Ln[2]),marks=tlMark
   cues.forEach(c=>tlList(L.t,c).filter(X=>!seen[c]?.has(X)).forEach(X=>{last+=450;P.push({cue:c,X,at:Math.max(900,last),k:null})}));
   return {txt,marks,P}}
 // one of Turo's lines: type it, and play its clashes word by word
-function tlLine(b,anim){const L=S.tl,el=$('#tlx');if(!el)return;clearInterval(S.tlT);el.classList.remove('done');const pl=tlPlan(L,b);L.hit=new Set();
+function tlLine(b,anim){const L=S.tl,el=$('#tlx');if(!el)return;rdTint();clearInterval(S.tlT);el.classList.remove('done');const pl=tlPlan(L,b);L.hit=new Set();
   if(!anim){el.innerHTML='<span>'+tlHTML(pl.txt,pl.marks,1e9)+'</span>';el.classList.add('done');L.typing=0;return}
   L.typing=1;let i=0;el.innerHTML='';sfx('sfx-a',.25);
   S.tlT=setInterval(()=>{if(!el.isConnected){clearInterval(S.tlT);return}i+=2;el.innerHTML='<span>'+tlHTML(pl.txt,pl.marks,i,L.hit)+'</span>';if(i>=pl.txt.length){clearInterval(S.tlT);el.classList.add('done');L.typing=0}},30);
@@ -12573,7 +12592,7 @@ function plMonPut(m){const e=m.el;if(!e)return;const px=tlPx(m.d),i=TL_MI[m.d];e
 function plMarks(id,b,txt){const ms=TKM[id]?.[b]||[],out=[];let p=0;const lt=/[א-תA-Za-z]/;
   ms.forEach((m,k)=>{const w=m[EN?3:2],i=txt.indexOf(w,p);if(i<0)return;let a=i,e=i+w.length;while(a>p&&lt.test(txt[a-1]))a--;while(e<txt.length&&lt.test(txt[e]))e++;p=e;out.push({k,cue:m[0],col:PL_COL[m[1]]||'#422D39',s:a,e})});return out}
 function plHTML(txt,marks,n,hit){let h='',p=0;n=Math.min(n,txt.length);for(const m of marks){if(m.s>=n)break;h+=esc(txt.slice(p,m.s))+`<span class="tlwd${hit?.has(m.k)?' hit':''}" style="--tc:${m.col}">${esc(txt.slice(m.s,Math.min(m.e,n)))}</span>`;p=Math.min(m.e,n)}return h+esc(txt.slice(p,n))}
-function plLine(b,anim){const L=S.pl,el=$('#plx');if(!el)return;clearInterval(S.plT);el.classList.remove('done');const Ln=TK[L.id].lines[b],txt=ll(Ln[1],Ln[2]),marks=plMarks(L.id,b,txt);L.hit=new Set();
+function plLine(b,anim){const L=S.pl,el=$('#plx');if(!el)return;rdTint();clearInterval(S.plT);el.classList.remove('done');const Ln=TK[L.id].lines[b],txt=ll(Ln[1],Ln[2]),marks=plMarks(L.id,b,txt);L.hit=new Set();
   if(!anim){el.innerHTML='<span>'+plHTML(txt,marks,1e9)+'</span>';el.classList.add('done');L.typing=0;return}
   L.typing=1;let i=0;el.innerHTML='';sfx('sfx-a',.25);
   S.plT=setInterval(()=>{if(!el.isConnected){clearInterval(S.plT);return}i+=2;el.innerHTML='<span>'+plHTML(txt,marks,i,L.hit)+'</span>';if(i>=txt.length){clearInterval(S.plT);el.classList.add('done');L.typing=0}},30);
@@ -13025,7 +13044,7 @@ async function invCopyPhotos(c){const v=S.nrInv&&(S.invites||[]).find(x=>x.id===
 // the invitation this evening comes from: its id and the characters picked (by name), so the evening carries them
 const invFromV=()=>S.nrInv&&(S.invites||[]).find(x=>x.id===S.nrInv)||null;
 function invFrom(){const v=S.nrInv&&(S.invites||[]).find(x=>x.id===S.nrInv);if(!v)return null;const av={},team=[],g={},w={},rw={},okAv=a=>typeof a==='number'||isKitCode(a);if(okAv(v.av))av[v.subject]=v.av;
-  Object.entries(v.team||{}).forEach(([k,x])=>{if(!x||x.ans==='removed'||x.ans==='no')return;if(x.r){if(typeof x.w==='number')rw['r'+k]=x.w;return}if(x.ans==='yes'){team.push({n:x.n,g:x.g});if(x.g==='m'||x.g==='f')g[x.n]=x.g;if(typeof x.w==='number')w[x.n]=x.w;if(okAv(x.av))av[x.n]=x.av}});return {id:v.id,av,col:invCols(v),team,g,w,rw,rc:v.rc||'',hw:invHq(v)==='yes'&&typeof v.hs?.w==='number'?v.hs.w:0}}
+  Object.entries(v.team||{}).forEach(([k,x])=>{if(!x||x.ans==='removed'||x.ans==='no')return;if(x.r){if(typeof x.w==='number')rw['r'+k]=x.w;return}if(x.ans==='yes'){team.push({n:x.n,g:x.g});if(x.g==='m'||x.g==='f')g[x.n]=x.g;if(typeof x.w==='number')w[x.n]=x.w;if(okAv(x.av))av[x.n]=x.av}});return {id:v.id,av,col:invCols(v),cn:invCnt(v),team,g,w,rw,rc:v.rc||'',hw:invHq(v)==='yes'&&typeof v.hs?.w==='number'?v.hs.w:0}}
 // round 158 (Eyal): the bots' characters. Only named people with a full mini AND a big sprite: anime and game trainers; not the professors (a 'Prof.' name reads oddly), the
 // trainer classes ('Youngster'), the lecturers, Eri's, Friends' or the pop-culture guests (they have parts of their own tonight), nor a second
 // costume of the same person ('Ash (Kalos)'), nor the team grunts. A typed name that IS a character takes it; any other name gets a random one, never twice.
@@ -13781,6 +13800,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 216 · 18/12 15:34';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 216 · 18/12 21:13';document.body.appendChild(t)}
 boot();
 </script>
