@@ -3503,7 +3503,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1797569349';
+const BUILDV='1797570033';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -11779,8 +11779,8 @@ function pkSubjCard(){const r=S.state?.result||{},sp=subjP(),ty=r.types||[],c1=T
 // it works out the evening's people cards (`bnBuild`) and writes `stage/bonus` {eve,t,cards:[{k,p:[pids]}]} + one last pack for every
 // album holder (`stage/packs` <pid>.fin {c:[the bonus cards…,'_subj'], town:'bonus', fin:1}); the phones open it by themselves
 // (`bnAuto`). Nothing on the big screen. Five core cards go to whoever is truly top (one person may win several); then everyone still
-// without a card is checked against four extras (collector, Pokédex, voice of the group, Mew's vision): an extra is added only if its
-// true top includes someone with no card yet. A tie shares one card (up to 3 names, more = no card); the collector and Pokédex ties go to
+// the extras fill the world to EXACTLY SIX (collector, Pokédex, voice of the group, Mew's vision, in that order): first an extra whose true
+// top includes someone with no card yet, then, if still short, the next extras whoever won them. A tie shares one card (up to 3 names, more = no card); the collector and Pokédex ties go to
 // whoever got there first. The subject's card is the world's holo and comes last in the pack. Never traded (not in M.worlds).
 const BN_DEF={heart:['הלב הרחב','The Big Heart','#EF70EF','♥'],expert:['המומחה','The Expert','#6390F0','◎'],sharp:['העין החדה','The Sharp Eye','#5060E1','◉'],
   champ:['אלוף הליגה','League Champion','#E8B923','♛'],honest:['בלי הנחות','No Discounts','#60A1B8','✎'],collector:['האספן','The Collector','#A97AE0','❖'],
@@ -11811,8 +11811,10 @@ function bnBuild(){const R=S.R,sid=subjId(),ppl=albPeople().filter(p=>p.id!==sid
     if(TB[k]&&w.length>1)w=[w.sort((a,b)=>(TB[k][a]||0)-(TB[k][b]||0))[0]];return w};
   const out=[],has=new Set(),add=(k,w)=>{out.push({k,p:w});w.forEach(i=>has.add(i))};
   BN_CORE.forEach(k=>{const w=top(k);if(w.length&&w.length<=3)add(k,w)});
-  BN_EXTRA.forEach(k=>{let w=top(k);if(k==='vision')w=w.filter(i=>!has.has(i));if(!w.length||w.length>3||w.every(i=>has.has(i)))return;add(k,w)});
-  return out}
+  // exactly six (round 213c): the core cards, then extras in order: first those whose top holds someone still without a card, then any
+  BN_EXTRA.forEach(k=>{if(out.length>=6)return;let w=top(k);if(k==='vision')w=w.filter(i=>!has.has(i));if(!w.length||w.length>3||w.every(i=>has.has(i)))return;add(k,w)});
+  BN_EXTRA.forEach(k=>{if(out.length>=6||out.some(x=>x.k===k))return;const w=top(k).slice(0,k==='vision'?3:9);if(!w.length||w.length>3)return;add(k,w)});
+  return out.slice(0,6)}
 function bnSend(){if(ROOM.legacy||!albOn()||!S.db||!S.state?.result)return;const eve=S.state?.eve||'';if((S.bonus?.eve===eve&&S.bonus?.cards)||S.bnSent===eve)return;S.bnSent=eve;
   let cards=[];try{cards=bnBuild()}catch(e){console.error(e)}const t=Date.now(),doc={eve,t,cards},c=[...cards.map(x=>'_b_'+x.k),'_subj'],P={};
   S.bonus=doc;S.albM=null;albPeople().forEach(p=>{P[p.id]={fin:{c,m:null,town:'bonus',t,fin:1}}});
@@ -12075,7 +12077,7 @@ function albCelebrate(w,cb,lab){const M=lab?null:albModel(),x=lab?{holo:CARDS?.w
 function albOpen(){const A=albMine();if(!A)return;document.getElementById('albov')?.remove();
   const cw=Math.floor((Math.min(innerWidth,560)-40-16-16)/3),slot=id=>{const n=albDup(S.me,id);return `<button class="albs" data-albz="${id}">${pkFlip(id,{w:cw,extra:n?`<i class="pakbadge dup">×${n+1}</i>`:''})}</button>`},
     empty=(t,sm)=>`<div class="albs off${sm?' walk':''}" style="width:${cw}px"><img src="img/card-back.webp" alt=""><b>${t||'?'}</b>${sm?`<small>${sm}</small>`:''}</div>`,M=A.M;
-  const B=M.bonus,bc=A.done.includes('bonus'),sp=B?`<div class="albw bnw${bc?' done':''}"><div class="albh"><i class="bnic">★</i><b>${ll('עולם הבונוס','Bonus world')}</b><span>${B.ids.filter(i=>A.have.has(i)).length+(A.subj?1:0)}/${B.ids.length+1}${bc?' ✓':''}</span></div><div class="albg">
+  const B=M.bonus,bc=A.done.includes('bonus'),sp=B?`<div class="albw bnw${bc?' done':''}"><div class="albh"><i class="bnic">★</i><b>${ll('עולם הבונוס','Bonus world')}</b><span>${B.ids.filter(i=>A.have.has(i)).length}/${B.ids.length}${bc?' ✓':''}</span></div><div class="albg">
     ${B.ids.map(i=>A.have.has(i)?slot(i):empty()).join('')}${A.subj?slot('_subj'):`<div class="albs off holo" style="width:${cw}px"><b>✦</b><small>${ll('הקלף של הנבדק','The subject\'s card')}</small></div>`}</div></div>`
    :`<div class="albw sp"><div class="albh"><b>${ll('קלפים מיוחדים','Special cards')}</b><span>${A.subj?1:0}/1</span></div><div class="albg">
     ${A.subj?slot('_subj'):empty(ll('בסוף הערב','At the end of the evening'))}</div></div>`;
@@ -13732,6 +13734,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 213 · 18/12 06:49';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 213c · 18/12 07:01';document.body.appendChild(t)}
 boot();
 </script>
