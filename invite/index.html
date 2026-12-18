@@ -28,6 +28,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
 <script src="config.js"></script>
 <script src="strings.js"></script>
+<script src="../kit.js"></script>
 <style>
 /* round 196, the sunset: ink on peach paper; navy is gone. The sky itself is at the end of the sheet */
 :root{--night:#3B2633;--ink:#3B2633;--soft:#5E4250;--wine:#8A2F3C;--cream:#FFFAF0;--frame:#E8A37C;--rule:#E6CDB4;--sand:#FBEBD6;--gold:#FFCE4F;--red:#D63C35;--sky:#6FC3E8;--ok:#4DB27A;--line:#E8A37C;--mist:#5E4250;
@@ -236,6 +237,24 @@ html[lang=en] .tcbl{direction:ltr}
 .pgrid button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:62px;background:var(--sand);border:2px solid transparent;border-radius:10px;padding:3px 0}
 .pgrid button.on{border-color:var(--gold);background:#FFF4CC}
 .pgrid img{zoom:2}
+/* round 214: the mini maker */
+.mktabs{display:flex;gap:6px;margin-bottom:10px}.mktabs button{flex:1;padding:9px 6px;border-radius:10px;border:2px solid var(--sand);background:#fff;font:700 15px/1.2 var(--body);color:var(--ink)}
+.mktabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.mkstage{display:flex;align-items:center;justify-content:center;gap:14px;margin:2px 0 8px}
+.mkstage canvas{width:128px;height:128px;image-rendering:pixelated;background:radial-gradient(ellipse 22% 7% at 50% 86%,rgba(0,0,0,.18) 98%,transparent),#DCEBC8;border-radius:16px;border:3px solid var(--sand);touch-action:manipulation}
+.mkrnd{padding:10px 12px;border-radius:12px;border:2px solid var(--gold);background:#FFF4CC;font:700 15px/1.25 var(--body);color:var(--ink);max-width:130px}
+.mkrow{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px dashed rgba(59,38,51,.15)}
+.mkrow>b{flex:0 0 84px;font:700 14px/1.2 var(--body);color:var(--ink)}
+.mkrow .mkv{flex:1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}
+.mkstep{display:flex;align-items:center;gap:8px}.mkstep button{width:42px;height:36px;border-radius:10px;border:2px solid var(--sand);background:#fff;font:700 16px/1 var(--body);color:var(--ink)}
+.mkstep span{min-width:54px;text-align:center;font:400 14px/1 var(--pixel);color:var(--ink)}
+.mksw{width:28px;height:28px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);padding:0}
+.mksw.on{box-shadow:0 0 0 3px var(--gold);transform:scale(1.1)}
+.mkpill{padding:7px 14px;border-radius:999px;border:2px solid var(--sand);background:#fff;font:700 14px/1 var(--body);color:var(--ink)}.mkpill.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.mknote{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#FFF4CC;color:var(--ink);font-size:14px;line-height:1.45}
+.mknote.bad{background:#FBE1DC;color:#8A2418}
+.mkok{display:flex!important;width:100%;margin-top:12px}
+.pgrid button.tk{opacity:.3;pointer-events:none}
 .pgrid .custt{grid-column:1/-1;min-height:46px;background:var(--ink);color:#fff;flex-direction:row;align-items:center;gap:10px;justify-content:center}.pgrid .custt.on{background:var(--wine)}
 .pgrid .custt span{font:400 16px/1 var(--pixel)}
 .pgrid .custt i{font:600 16px/1 var(--body);font-style:normal}
@@ -1015,7 +1034,11 @@ function goYes(){mus(false);sfx('a',.6);evolve(()=>{mem.ans='yes';mem.hub=1;dele
 
 // ---- 5. (after yes) your card, and your character ----
 const MINI_N=77,MINI_OUT=new Set([34,35,36,37,38,47,48]);  // round 208: the League's opponents aren't for choosing
-function cardFig(){if(mem.av==='custom')return '<span class="cust">?</span>';const src=typeof mem.av==='number'?`../img/mini/${mem.av}.png`:(G==='f'?'../img/ow-girl.png':'../img/ow-boy.png');return `<img class="px" src="${src}" alt="">`}
+// round 214: a saved choice is a number (a ready-made mini) or a built character's code (KIT, ../kit.js)
+const isKit=v=>typeof v==='string'&&!!window.KIT&&KIT.isKit(v);
+const avSrc=(av,g)=>isKit(av)?(KIT.mini(av)||`../img/ow-${g==='f'?'girl':'boy'}.png`):typeof av==='number'?`../img/mini/${av}.png`:`../img/ow-${g==='f'?'girl':'boy'}.png`;
+const avImg=(av,g,cls)=>isKit(av)?KIT.img(av,cls||'px'):`<img class="${cls||'px'}" src="${avSrc(av,g)}" alt="">`;
+function cardFig(){if(mem.av==='custom')return '<span class="cust">?</span>';return avImg(mem.av,G)}
 function pCard(){const id=String(Math.abs([...NAME].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7))%100000).padStart(5,'0'),lit=mem.badges||0;
   return `${ptitle('cardTitle')}<p class="plead">${H('cardLead')}</p>
   <section class="tcard ok">
@@ -1030,9 +1053,63 @@ function pCard(){const id=String(Math.abs([...NAME].reduce((h,c)=>(h*31+c.charCo
     <div class="tcbadges">${[1,2,3,4,5,6,7,8].map(n=>`<img src="../img/badge-${n}.webp" alt="" class="${lit>=n?'on':''}">`).join('')}</div>
     <b class="approved">APPROVED</b>
   </section>
-  <div class="blk"><div class="pgrid">${Array.from({length:MINI_N},(_,i)=>MINI_OUT.has(i)&&mem.av!==i?'':`<button data-av="${i}" class="${mem.av===i?'on':''}"><img class="px" src="../img/mini/${i}.png" alt=""></button>`).join('')}</div><div id="custbox"></div></div>`}
-function bindCard(){custBox();document.querySelectorAll('[data-av]').forEach(bt=>bt.onclick=()=>{const v=bt.dataset.av;mem.av=v==='custom'?'custom':+v;save();dbSync({av:mem.av});sfx('tink',.6);
-    document.querySelectorAll('[data-av]').forEach(x=>x.classList.toggle('on',x===bt));$('#tcfig').innerHTML=cardFig();custBox();if(v!=='custom')$('.tcard').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})})}
+  ${mkBlock()}`}
+function bindCard(){custBox();mkBind()}
+
+// ---- round 214: THE MINI MAKER. Build your own character from parts (KIT), or take a ready-made one (the 77, the second tab).
+// One person per character: an exact copy of someone else's is 'taken'. It can be changed from this link until an hour before the evening.
+function mkOthers(){const out=[],t=(FILE&&FILE.team)||TEAM||{};Object.entries(t).forEach(([k,x])=>{if(!x||!x.n||x.ans==='removed'||x.ans==='no')return;if(ROLE==='f'&&k===FKEY)return;if(x.av!=null)out.push(x.av)});
+  if(ROLE==='f'&&FILE&&FILE.av!=null)out.push(FILE.av);return out}
+const mkTaken=v=>v!=null&&mkOthers().includes(v);
+// the evening starts at the file's date (YYYY-MM-DD, or with THH:MM; 20:00 when there is no hour): the lock is an hour before
+function mkLockAt(){const d=String((FILE&&FILE.date)||'');if(!/^\d{4}-\d\d-\d\d/.test(d))return null;const [day,tm]=d.split('T'),[y,mo,da]=day.split('-').map(Number),[h,mi]=(tm||'20:00').split(':').map(Number);return new Date(y,mo-1,da,h||0,mi||0).getTime()-3600e3}
+const mkLocked=()=>{const t=mkLockAt();return !!t&&Date.now()>=t};
+let MK=null,mkSaveT=0,mkTimer=0;
+function mkInit(){if(MK)return;const c=isKit(mem.av)?mem.av:isKit(mem.mk)?mem.mk:null;MK=c?KIT.parse(c):KIT.parse(KIT.random(G,mkOthers()));if(MK)MK.gl=0}  // Eyal: glasses don't read at this size, so no glasses
+const mkCur=()=>KIT.make(MK);
+const mkTab=()=>mem.mkTab||(typeof mem.av==='number'?'r':'b');
+function mkBlock(){if(!window.KIT)return '';const lead=`<p class="mknote">${H(mkLocked()?'mkLocked':'mkLock')}</p>`;
+  if(mkLocked())return `<section class="blk mkr">${lead}</section>`;
+  return `<section class="blk mkr"><div class="mktabs"><button data-mkt="b" class="${mkTab()==='b'?'on':''}">${H('mkTabB')}</button><button data-mkt="r" class="${mkTab()==='r'?'on':''}">${H('mkTabR')}</button></div>
+    <div id="mkpane">${mkPaneHTML()}</div>${lead}<div id="custbox"></div></section>`}
+const mkPaneHTML=()=>mkTab()==='b'?mkBuildHTML():mkReadyHTML();
+function mkReadyHTML(){return `<div class="pgrid">${Array.from({length:MINI_N},(_,i)=>MINI_OUT.has(i)&&mem.av!==i?'':`<button data-av="${i}" class="${mem.av===i?'on':''}${mkTaken(i)?' tk':''}"><img class="px" src="../img/mini/${i}.png" alt=""></button>`).join('')}</div>`}
+function mkBuildHTML(){if(!KIT.loaded)return `<p class="muted" style="text-align:center">…</p>`;mkInit();const M=KIT.META,P=M[MK.g],hd=P.heads[MK.h];
+  const sw=(k,list,cur,tone)=>list.map((c,i)=>`<button class="mksw${cur===i?' on':''}" data-mkc="${k}" data-v="${i}" style="background:#${c[Math.min(tone,c.length-1)]}" aria-label="${i+1}"></button>`).join('');
+  const step=(k,i,n)=>`<div class="mkstep" dir="ltr"><button data-mks="${k}" data-d="-1">◀</button><span>${i+1}/${n}</span><button data-mks="${k}" data-d="1">▶</button></div>`;
+  const row=(lb,v)=>`<div class="mkrow"><b>${H(lb)}</b><div class="mkv">${v}</div></div>`,cur=mkCur();
+  return `<div class="mkstage"><canvas id="mkcv" width="128" height="128"></canvas><button class="mkrnd" id="mkrnd">${H('mkRnd')}</button></div>
+   ${row('mkBody',`<button class="mkpill${MK.g==='m'?' on':''}" data-mkg="m">${H('mkBoy')}</button><button class="mkpill${MK.g==='f'?' on':''}" data-mkg="f">${H('mkGirl')}</button>`)}
+   ${row('mkHead',step('h',MK.h,P.heads.length))}
+   ${row('mkHairC',sw('hc',M.hair.map(x=>x[1]),MK.hc,1))}
+   ${hd.k==='hat'?row('mkHatC',sw('tc',M.cloth.map(x=>x[1]),MK.tc,1)):''}
+   ${row('mkOutfit',step('o',MK.o,P.outfits.length))}
+   ${row('mkTop',sw('uc',M.cloth.map(x=>x[1]),MK.uc,1))}
+   ${P.outfits[MK.o].r.p?row('mkBot',sw('pc',M.cloth.map(x=>x[1]),MK.pc,1)):''}
+   ${row('mkSkin',sw('s',M.skin,MK.s,0))}
+   ${mkTaken(cur)?`<p class="mknote bad">${H('mkTaken')}</p>`:mem.av===cur?'':`<button class="nextbtn mkok" id="mkok">${H('mkSave')}</button>`}`}
+// every change is saved at once (unless that exact character is someone else's)
+function mkSet(){const c=mkCur();mem.mk=c;if(!mkTaken(c)){mem.av=c;clearTimeout(mkSaveT);mkSaveT=setTimeout(()=>dbSync({av:mem.av}),500);const f=$('#tcfig');if(f)f.innerHTML=cardFig()}save();mkRefresh()}
+function mkRefresh(){const p=$('#mkpane');if(!p)return;const L=$('#letter'),y=L?L.scrollTop:0;p.innerHTML=mkPaneHTML();mkBindPane();if(L)L.scrollTop=y}
+function mkBind(){document.querySelectorAll('[data-mkt]').forEach(b=>b.onclick=()=>{mem.mkTab=b.dataset.mkt;save();sfx('tink',.4);document.querySelectorAll('[data-mkt]').forEach(x=>x.classList.toggle('on',x===b));mkRefresh()});
+  if(window.KIT&&!KIT.loaded)KIT.ready(mkRefresh);mkBindPane()}
+function mkBindPane(){const P=()=>KIT.META[MK.g];
+  document.querySelectorAll('[data-av]').forEach(bt=>bt.onclick=()=>{const v=+bt.dataset.av;if(mkLocked()||mkTaken(v))return;mem.av=v;save();dbSync({av:mem.av});sfx('tink',.6);
+    document.querySelectorAll('[data-av]').forEach(x=>x.classList.toggle('on',x===bt));$('#tcfig').innerHTML=cardFig();$('.tcard').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})});
+  if(!MK)return;
+  document.querySelectorAll('[data-mkg]').forEach(b=>b.onclick=()=>{if(MK.g===b.dataset.mkg)return;MK.g=b.dataset.mkg;MK.h=Math.min(MK.h,P().heads.length-1);MK.o=Math.min(MK.o,P().outfits.length-1);sfx('tink',.5);mkSet()});
+  document.querySelectorAll('[data-mks]').forEach(b=>b.onclick=()=>{const k=b.dataset.mks,n=k==='h'?P().heads.length:P().outfits.length;MK[k]=(MK[k]+ +b.dataset.d+n)%n;sfx('tink',.4);mkSet()});
+  document.querySelectorAll('[data-mkc]').forEach(b=>b.onclick=()=>{MK[b.dataset.mkc]=+b.dataset.v;sfx('tink',.4);mkSet()});
+  document.querySelectorAll('[data-mkl]').forEach(b=>b.onclick=()=>{MK.gl=+b.dataset.mkl;sfx('tink',.4);mkSet()});
+  const r=$('#mkrnd');if(r)r.onclick=()=>{MK=KIT.parse(KIT.random(MK.g,mkOthers()));sfx('caught',.5);mkSet()};
+  const ok=$('#mkok');if(ok)ok.onclick=()=>{sfx('tink',.6);mkSet();$('.tcard')?.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})};
+  const cv=$('#mkcv');if(cv){cv.onclick=()=>{mkDir=(mkDir+1)%4;mkHold=Date.now()+2500;mkDraw()};mkAnim()}}
+// the preview walks and turns by itself (down, left, up, right); a tap turns it
+let mkDir=0,mkHold=0,mkT=0,mkImgCode='',mkImg=null;
+function mkDraw(){const cv=$('#mkcv');if(!cv||!MK)return false;const code=mkCur();
+  if(code!==mkImgCode){const s=KIT.sheet(code);if(!s)return true;mkImgCode=code;mkImg=new Image();mkImg.onload=mkDraw;mkImg.src=s}if(!mkImg.complete)return true;
+  const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,128,128);x.drawImage(mkImg,(mkT%4)*32,'dlru'.indexOf('dlur'[mkDir])*32,32,32,0,-8,128,128);return true}
+function mkAnim(){clearInterval(mkTimer);mkDraw();mkTimer=setInterval(()=>{mkT++;if(mkT%16===0&&Date.now()>mkHold)mkDir=(mkDir+1)%4;if(!mkDraw())clearInterval(mkTimer)},170)}
 function custBox(){const c=$('#custbox');if(!c)return;if(mem.av!=='custom'){c.innerHTML='';return}const l=wa(T('customWaMsg'));
   c.innerHTML=`<div class="gbp-box" style="min-height:0;padding-bottom:16px;margin-top:10px">${H('customText')}${l?`<br><a class="wa" href="${l}" target="_blank" rel="noopener">${H('customWa')}</a>`:''}</div>`}
 
@@ -1085,7 +1162,7 @@ function shareText(text,done){
 const tAns=f=>{const r=TEAM&&f.k&&TEAM[f.k];return r?r.ans:'inv'},tOpt=f=>!!(f.o||(TEAM&&f.k&&TEAM[f.k]&&TEAM[f.k].o)),tRem=f=>!!(f.r||(TEAM&&f.k&&TEAM[f.k]&&TEAM[f.k].r));
 function teamState(){const L=teamList(),here=L.filter(f=>tAns(f)==='yes'&&!tRem(f)),wait=L.filter(f=>!tOpt(f)&&tAns(f)!=='yes'&&tAns(f)!=='no');return {here,wait,ok:here.length>=4&&!wait.length}}
 function slot(f,i){if(!f)return `<div class="pslot empty"><span>${H('partyEmpty')}</span></div>`;
-  const r=TEAM&&f.k&&TEAM[f.k],yes=r&&r.ans==='yes',av=r&&r.av,pic=av==='custom'?'<span class="cust sm">?</span>':`<img class="px" src="${typeof av==='number'?`../img/mini/${av}.png`:`../img/ow-${f.g==='f'?'girl':'boy'}.png`}" alt="">`;
+  const r=TEAM&&f.k&&TEAM[f.k],yes=r&&r.ans==='yes',av=r&&r.av,pic=av==='custom'?'<span class="cust sm">?</span>':avImg(av,f.g);
   const stt=yes?esc(pickG(TX.stYes,f.g)):r&&r.ans==='no'?esc(pickG(TX.stNo,f.g)):H('stInList');
   return `<div class="pslot${yes?' yes':''}"><span class="pic">${pic}</span><div class="pnm"><b>${esc(f.n)} <i class="gs">${f.g==='f'?'♀':'♂'}</i>${f.r||(r&&r.r)?` <em class="rtag">${H('remoteTag')}</em>`:''}${tOpt(f)?` <em class="rtag otag">${H('optTag')}</em>`:''}</b><small class="${yes?'yes':''}">${stt}</small>${ROLE==='s'&&!yes&&!(r&&r.ans==='no')?`<button class="optb" data-opt="${esc(f.k)}">${H(tOpt(f)?'optOff':'optOn')}</button>`:''}${ROLE==='s'&&tRem(f)&&qLink(f.k,f.n,f.g)?`<a class="optb qlb" href="${wa(T('qMsg').replace('{f}',f.n)+'\n'+qLink(f.k,f.n,f.g),'')}" target="_blank" rel="noopener">${H('qBtn')}</a>`:''}</div>${f.mine?`<div class="pbtns"><button data-rm="${esc(f.k)}" class="x" aria-label="${esc(T('remove'))}">✕</button></div>`:''}</div>`}
 // the team on screen: everyone on my list, plus anyone who joined from the group link with a name of their own
@@ -1163,6 +1240,7 @@ async function watchFile(){const iid=ROLE==='s'?(mem.iidMade&&mem.iid):IID;const
     if(cur&&cur[0]==='hub'&&!$('.locp .locs')&&!(locMode&&$('.locp'))){const y=$('#letter').scrollTop;$('#pg').innerHTML=pHub();bindHub();$('#letter').scrollTop=y}
     if(cur&&cur[0]==='decide'&&$('.dearly')){$('.dearly').outerHTML=datesEarly();bindChips(()=>{$('.dearly').outerHTML=datesEarly();bindAnswer()})}
     if(cur&&cur[0]==='decide'&&!$('.dearly')&&hasDates()&&!REMOTE&&$('#menuwrap')){$('#menuwrap').parentElement.querySelector('.bwrap')?.insertAdjacentHTML('beforebegin',datesEarly());bindAnswer()}
+    if(cur&&cur[0]==='card'&&$('#mkpane'))mkRefresh();   // round 214: someone else's choice can make yours 'taken'
     if(cur&&(cur[0]==='team'||cur[0]==='dates')){const y=$('#letter').scrollTop;$('#pg').innerHTML=cur[1]();cur[2]();$('#letter').scrollTop=y}},e=>console.warn('file',e))}
 
 let restored=false;
@@ -1297,7 +1375,7 @@ function bindWW(){$('#ics')?.addEventListener('click',()=>{const s=evDate();if(!
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='psp.ics';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),500)});
   bindLoc()}
 function crewRow(){const t=TEAM||{},Y=Object.values(t).filter(x=>x&&x.n&&x.ans==='yes');if(!FILE)return '';
-  const fig=(av,g)=>av==='custom'?'<span class="cust sm">🎨</span>':`<img class="px" src="${typeof av==='number'?`../img/mini/${av}.png`:`../img/ow-${g==='f'?'girl':'boy'}.png`}" alt="">`;
+  const fig=(av,g)=>av==='custom'?'<span class="cust sm">🎨</span>':avImg(av,g);
   return `<section class="blk crew"><h2>${H('crewT')}</h2><div class="crw"><span class="cm star">${fig(FILE.av,BG)}<small>★ ${esc(BY)}</small></span>${Y.map(x=>`<span class="cm">${fig(x.av,x.g)}<small>${esc(x.n)}</small></span>`).join('')}</div></section>`}
 
 // where: Eyal's home, or another place that must be in Tel Aviv (the search only shows Tel Aviv addresses), with a big TV and room for everyone
@@ -1409,9 +1487,9 @@ function wFit(d,keep,total){const idx=d.map((x,j)=>j).filter(j=>j!==keep);if(!id
   g=0;while(left<0&&g<500){const k=fl.indexOf(Math.max(...fl));if(fl[k]<=1)break;fl[k]--;left++;g++}idx.forEach((j,k)=>d[j].w=fl[k])}
 function wDone(){const L=wPeople();return L.length>0&&L.every(f=>wOf(f)!=null)&&Math.round(L.reduce((a,f)=>a+wOf(f),0))===55}
 let WD=null;
-function pWeights(){WD=wDraft();const me=`<div class="wrow me"><span class="wnm"><img class="px" src="${typeof mem.av==='number'?`../img/mini/${mem.av}.png`:`../img/ow-${G==='f'?'girl':'boy'}.png`}" alt=""><b>${esc(NAME)}</b></span><b class="wv">45%</b></div>`;
+function pWeights(){WD=wDraft();const me=`<div class="wrow me"><span class="wnm">${avImg(mem.av,G)}<b>${esc(NAME)}</b></span><b class="wv">45%</b></div>`;
   return `${ptitle('wTitle')}<p class="plead">${H('wLead')}</p><section class="blk wts">${me}${WD.length?WD.map((x,i)=>{const r=TEAM&&TEAM[x.f.k],av=r&&r.av;
-    return `<div class="wrow"><span class="wnm"><img class="px" src="${x.f.h?'../img/lect-eyal.png':typeof av==='number'?`../img/mini/${av}.png`:`../img/ow-${x.f.g==='f'?'girl':'boy'}.png`}" alt=""><span class="wnt"><b>${esc(x.f.n)}</b>${tRem(x.f)?`<em class="rtag">${H('remoteTag')}</em>`:''}${x.f.h?`<em class="rtag">${H('hqTag')}</em>`:''}</span></span><input type="range" min="1" max="55" step="1" value="${x.w}" data-w="${i}"><b class="wv" id="wv${i}">${x.w}%</b></div>`}).join(''):`<p class="muted">${H('wNone')}</p>`}
+    return `<div class="wrow"><span class="wnm">${x.f.h?'<img class="px" src="../img/lect-eyal.png" alt="">':avImg(av,x.f.g)}<span class="wnt"><b>${esc(x.f.n)}</b>${tRem(x.f)?`<em class="rtag">${H('remoteTag')}</em>`:''}${x.f.h?`<em class="rtag">${H('hqTag')}</em>`:''}</span></span><input type="range" min="1" max="55" step="1" value="${x.w}" data-w="${i}"><b class="wv" id="wv${i}">${x.w}%</b></div>`}).join(''):`<p class="muted">${H('wNone')}</p>`}
     <p class="wtot">${H('wTot')}: <b>100%</b></p></section>${hqBlock()}<p class="muted">${H('wNote')}</p>`}
 function bindWeights(){let tm=null;
   document.querySelectorAll('[data-hq]').forEach(b=>b.onclick=async()=>{const a=b.dataset.hq;TEAM=TEAM||{};TEAM._h={...(TEAM._h||{}),h:1,ans:a};if(a==='no')delete TEAM._h.w;sfx&&sfx('caught',.5);
@@ -1445,7 +1523,7 @@ function bindHub(){bindFake(()=>{$('#pg').innerHTML=pHub();bindHub()});bindWW();
 
 // ---------- 7. saving: "What? Your invitation is evolving!" ----------
 function evolve(done){const o=$('#evo'),box=$('#evotxt'),stage=$('#evostage');o.classList.remove('hide');
-  const fsrc=typeof mem.av==='number'?`../img/mini/${mem.av}.png`:(G==='f'?'../img/ow-girl.png':'../img/ow-boy.png');
+  const fsrc=avSrc(mem.av,G);
   stage.innerHTML=`<img class="px evoa" src="img/envelope.png" alt=""><img class="px evoc" src="${fsrc}" alt=""><div class="evob tcard mini"><div class="tchead"><span>${esc(T('cardHead'))}</span></div><div class="tcbody"><b class="nm">${esc(NAME)}</b>${cardFig()}</div><b class="approved">APPROVED</b></div>`;
   const ea=stage.querySelector('.evoa'),eb=stage.querySelector('.evob'),ec=stage.querySelector('.evoc');eb.style.display='none';ec.style.display='none';
   let ev=null;const say=t=>{box.textContent=t};

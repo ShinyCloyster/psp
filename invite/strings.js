@@ -118,8 +118,17 @@ window.INV_TEXT = {
     decideTitle: 'מה התשובה שלך?',
     // the card page (after yes)
     cardTitle: 'התעודה שלך',
-    cardLead: { m: 'בחר דמות. היא תייצג אותך בערב, על המסך ובטלפון.', f: 'בחרי דמות. היא תייצג אותך בערב, על המסך ובטלפון.' },
-    goCard: 'לבחירת דמות',
+    cardLead: { m: 'בנה לעצמך דמות. היא תייצג אותך בערב, על המסך ובטלפון.', f: 'בני לעצמך דמות. היא תייצג אותך בערב, על המסך ובטלפון.' },
+    // round 214: the mini maker
+    mkTabB: '🎨 בונים דמות', mkTabR: 'דמויות מוכנות',
+    mkBody: 'גוף', mkBoy: 'בן', mkGirl: 'בת', mkHead: 'שיער / כובע', mkHairC: 'צבע שיער', mkHatC: 'צבע כובע',
+    mkOutfit: 'בגדים', mkTop: 'צבע הבגד', mkBot: 'צבע מכנסיים', mkSkin: 'גוון עור', mkGl: 'משקפיים', mkNo: 'בלי', mkYes: 'עם',
+    mkRnd: { m: '🎲 תפתיע אותי', f: '🎲 תפתיעי אותי' },
+    mkSave: '✓ זאת הדמות שלי',
+    mkTaken: { m: 'בדיוק הדמות הזאת כבר תפוסה אצל מישהו אחר. שנה פרט אחד, וזה שלך.', f: 'בדיוק הדמות הזאת כבר תפוסה אצל מישהו אחר. שני פרט אחד, וזה שלך.' },
+    mkLock: 'הדמות הזאת תשמש אותך בכל המשחקים של הערב. אפשר לחזור ללינק הזה ולשנות אותה עד שעה לפני הערב.',
+    mkLocked: 'הערב מתחיל בקרוב, אז הדמות שלך כבר נעולה. נתראה במשחקים!',
+    goCard: 'לבניית הדמות',
     goTeam: 'להזמנת החברים',
     // the team page: how to add a friend, step by step
     partyHow: [
@@ -692,8 +701,16 @@ window.INV_TEXT = {
     f_prepLead: 'Almost nothing. Tap an item to read about it.',
     decideTitle: 'What’s your answer?',
     cardTitle: 'Your card',
-    cardLead: 'Choose a character. It will stand for you on the evening, on the screen and on your phone.',
-    goCard: 'Choose a character',
+    cardLead: 'Build your character. It will stand for you on the evening, on the screen and on your phone.',
+    mkTabB: '🎨 Build one', mkTabR: 'Ready-made',
+    mkBody: 'Body', mkBoy: 'Boy', mkGirl: 'Girl', mkHead: 'Hair / hat', mkHairC: 'Hair colour', mkHatC: 'Hat colour',
+    mkOutfit: 'Clothes', mkTop: 'Clothes colour', mkBot: 'Trousers colour', mkSkin: 'Skin tone', mkGl: 'Glasses', mkNo: 'No', mkYes: 'Yes',
+    mkRnd: '🎲 Surprise me',
+    mkSave: '✓ That’s me',
+    mkTaken: 'Someone else already has exactly this character. Change one detail and it’s yours.',
+    mkLock: 'This character will be you in every game of the evening. You can come back to this link and change it until an hour before the evening.',
+    mkLocked: 'The evening starts soon, so your character is locked. See you in the games!',
+    goCard: 'Build your character',
     goTeam: 'Invite friends',
     partyHow: [
       'Write down your whole team: a name, and he or she.',
