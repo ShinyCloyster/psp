@@ -42,7 +42,7 @@
   // a random character for body g, never one of `taken` (codes)
   function random(g,taken){const P=META[g],tk=new Set(taken||[]);const pick=a=>a[Math.floor(Math.random()*a.length)];
     const nice=[0,1,2,3,4,5],cl=[...META.cloth.keys()];
-    for(let i=0;i<50;i++){const h=Math.floor(Math.random()*P.heads.length);const c=make({g,h,hc:pick([0,1,2,2,3,4,5]),tc:pick(cl),o:Math.floor(Math.random()*P.outfits.length),uc:pick(cl),pc:pick([6,6,11,10,12,pick(cl)]),s:pick([0,0,1,1,2,3]),gl:Math.random()<.15?1:0});if(!tk.has(c))return c}
+    for(let i=0;i<50;i++){const h=Math.floor(Math.random()*P.heads.length);const c=make({g,h,hc:pick([0,1,2,2,3,4,5]),tc:pick(cl),o:Math.floor(Math.random()*P.outfits.length),uc:pick(cl),pc:pick([6,6,11,10,12,pick(cl)]),s:pick([0,0,1,1,2,3]),gl:0});if(!tk.has(c))return c}
     return make({g,h:0,hc:1,tc:0,o:0,uc:5,pc:6,s:0,gl:0})}
   // any <img data-kit="code"> on the page gets its figure (pages draw these as plain HTML)
   function paint(root){if(!ready)return;(root||document).querySelectorAll('img[data-kit]').forEach(im=>{const u=mini(im.dataset.kit);if(u&&im.getAttribute('src')!==u)im.src=u})}

@@ -1065,7 +1065,7 @@ const mkTaken=v=>v!=null&&mkOthers().includes(v);
 function mkLockAt(){const d=String((FILE&&FILE.date)||'');if(!/^\d{4}-\d\d-\d\d/.test(d))return null;const [day,tm]=d.split('T'),[y,mo,da]=day.split('-').map(Number),[h,mi]=(tm||'20:00').split(':').map(Number);return new Date(y,mo-1,da,h||0,mi||0).getTime()-3600e3}
 const mkLocked=()=>{const t=mkLockAt();return !!t&&Date.now()>=t};
 let MK=null,mkSaveT=0,mkTimer=0;
-function mkInit(){if(MK)return;const c=isKit(mem.av)?mem.av:isKit(mem.mk)?mem.mk:null;MK=c?KIT.parse(c):KIT.parse(KIT.random(G,mkOthers()))}
+function mkInit(){if(MK)return;const c=isKit(mem.av)?mem.av:isKit(mem.mk)?mem.mk:null;MK=c?KIT.parse(c):KIT.parse(KIT.random(G,mkOthers()));if(MK)MK.gl=0}  // Eyal: glasses don't read at this size, so no glasses
 const mkCur=()=>KIT.make(MK);
 const mkTab=()=>mem.mkTab||(typeof mem.av==='number'?'r':'b');
 function mkBlock(){if(!window.KIT)return '';const lead=`<p class="mknote">${H(mkLocked()?'mkLocked':'mkLock')}</p>`;
@@ -1087,7 +1087,6 @@ function mkBuildHTML(){if(!KIT.loaded)return `<p class="muted" style="text-align
    ${row('mkTop',sw('uc',M.cloth.map(x=>x[1]),MK.uc,1))}
    ${P.outfits[MK.o].r.p?row('mkBot',sw('pc',M.cloth.map(x=>x[1]),MK.pc,1)):''}
    ${row('mkSkin',sw('s',M.skin,MK.s,0))}
-   ${row('mkGl',`<button class="mkpill${MK.gl?'':' on'}" data-mkl="0">${H('mkNo')}</button><button class="mkpill${MK.gl?' on':''}" data-mkl="1">${H('mkYes')}</button>`)}
    ${mkTaken(cur)?`<p class="mknote bad">${H('mkTaken')}</p>`:mem.av===cur?'':`<button class="nextbtn mkok" id="mkok">${H('mkSave')}</button>`}`}
 // every change is saved at once (unless that exact character is someone else's)
 function mkSet(){const c=mkCur();mem.mk=c;if(!mkTaken(c)){mem.av=c;clearTimeout(mkSaveT);mkSaveT=setTimeout(()=>dbSync({av:mem.av}),500);const f=$('#tcfig');if(f)f.innerHTML=cardFig()}save();mkRefresh()}
