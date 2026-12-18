@@ -877,6 +877,19 @@ body:not(.en) section[id^="x-round-"]>div:first-child{padding-bottom:140px}   /*
 .qbp{position:absolute;transform:translate(-50%,-100%);transition:transform .35s}
 .qbp .qbpi{display:block;image-rendering:pixelated;filter:drop-shadow(0 6px 0 rgba(0,0,0,.12))}.qbp .qbpi.flip{transform:scaleX(-1)}
 .qbnm{position:absolute;transform:translateX(-50%);display:flex;align-items:center;gap:4px;background:rgba(66,45,57,.9);color:#fff;font:700 19px/1.25 'Rubik',Arial;padding:1px 10px;border-radius:10px;white-space:nowrap;z-index:20}
+/* round 216, stage 3: the league, the memory turn, the '!' */
+.qbang{border-color:var(--pc,#2B1923)}.qbang::after{border-top-color:var(--pc,#2B1923)}
+#lgp .lgpw b{background:var(--pc,rgba(43,25,35,.82));color:var(--pi,#F6F1E7)}#lgp .lgpw.win b{background:var(--pc,#F2C94C);color:var(--pi,#2B1923);box-shadow:0 0 0 3px #F2C94C}
+#lgp .lgpp .lgpn{background:var(--pc,#F6F1E7);color:var(--pi,#2B1923)}#lgp .lgpp.win .lgpn{border-color:#F2C94C;box-shadow:0 0 0 3px #F2C94C,0 4px 0 rgba(0,0,0,.35)}
+.lgbr .lgbn>span{background:var(--pc,none);color:var(--pi,inherit);border-radius:7px;padding:0 8px}.lgbr{box-shadow:inset 0 0 0 2px var(--pc,transparent)}
+.lgpa{position:relative;display:flex;align-items:flex-end}.lgpa::before{content:'';position:absolute;left:6%;right:6%;bottom:-8px;height:26px;border-radius:50%;background:var(--pc,transparent);z-index:-1}.lgpav{z-index:1}
+.lgpc{display:inline-block;background:var(--pc,none);color:var(--pi,#2B1923);border-radius:9px;padding:2px 12px;margin:1px}.lgpnm.many .lgpc{padding:1px 7px}
+.lgc>b{background:var(--pc,none);color:var(--pi,inherit);border-radius:8px;padding:0 8px}
+.lgxw .nm bdi{background:var(--pc,none);color:var(--pi,inherit);border-radius:8px;padding:1px 9px}
+.lgxu>b,.lgxu.win>b{background:var(--pc,rgba(32,16,25,.82));color:var(--pi,#fff)}.lgxu.win>b{box-shadow:0 0 0 4px #F2C94C}
+/* a box nobody among the players reads (the host, a recording): all dark, so a colour always means a participant */
+.scbox:not(.rdc) .scname{background:#422D39;color:#FFFDF8}
+.mturn .pcn{background:var(--pc);color:var(--pi);border-radius:14px;padding:2px 18px}
 /* round 216: the player's colour (--pc from colCss): a halo round the ball, the name under the player, the score table */
 .qbball{border-radius:50%;box-shadow:0 0 0 5px var(--pc,transparent),0 0 16px 8px var(--pc,transparent)}.qbball.out{box-shadow:none}
 .qbnm,.qbnm.x{background:var(--pc,rgba(66,45,57,.9));color:var(--pi,#fff)}
@@ -1487,7 +1500,7 @@ body:has(#bbsign) #twmini{visibility:hidden!important}
 .pkc.bn .bnppl{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:2%;padding:0 4%}
 .pkc.bn .bnppl img{height:94%;max-width:62%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 .3em .4em rgba(0,0,0,.35))}
 .pkc.bn .bnppl.n2 img{height:82%;max-width:48%}.pkc.bn .bnppl.n3 img{height:70%;max-width:33%}
-.pkc.bn .bnsym{font-size:1.9em;line-height:1;color:var(--hpc)}
+.pkc.bn .bnatk{background:rgba(255,253,248,.82);border-radius:.4em}.pkc.bn .bnsym{width:1.45em;height:1.45em;display:grid;place-items:center;background:#FFFDF8;border-radius:50%;box-shadow:0 0 0 .07em currentColor;text-shadow:none;font-size:1.9em;line-height:1;color:var(--hpc)}
 .pkc.bn .bnatk{justify-content:center;padding:0 .4em}
 .pkc.bn .bnwhy{font:700 .94em/1.2 'Rubik',sans-serif;text-align:center;color:var(--ink);white-space:normal}
 .albw.bnw{background:linear-gradient(170deg,#6B5418,#35212C);box-shadow:inset 0 0 0 2px #E8B923}
@@ -3513,7 +3526,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1797621184';
+const BUILDV='1797623020';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -6508,6 +6521,7 @@ function lkPpl(){return gamePlayers()}
 // under the feet, painted INTO the walking sheet (ringId), so every world, every seat and the phones' mirror have it.
 const pCol=p=>{if(!p||ROOM.legacy||!window.KIT||!KIT.COLORS)return null;const c=S.gIn?.[p.id]?.col;return Number.isInteger(c)&&KIT.COLORS[c]?c:null};
 const pHex=p=>{const c=pCol(p);return c==null?'':KIT.COLORS[c].hex};
+const pSty=p=>{const h=pHex(p);return h?`--pc:${h};--pi:${KIT.ink(h)};`:''};
 // {name: colour} of an invitation; the same colour twice = whoever chose first
 function invCols(v){const L=[],h=v?.hs||v?.team?._h;if(v?.subject&&h&&Number.isInteger(h.c))L.push([String(v.subject).trim(),h.c,+h.ct||0,'_h']);
   Object.entries(v?.team||{}).forEach(([k,x])=>{if(k!=='_h'&&x&&x.n&&x.ans==='yes'&&!x.r&&Number.isInteger(x.c))L.push([String(x.n).trim(),x.c,+x.ct||0,k])});
@@ -6534,7 +6548,7 @@ function ringId(n,c){if(c==null||n==null||n==='')return n;const id=n+'~'+c;if(CH
     for(let r=0;r<rows;r++)for(let f=0;f<cols;f++){g.drawImage(rc,f*cw,r*ch);g.drawImage(im,...src(r,f),cw,ch,f*cw,r*ch,cw,ch)}
     CHRC[id]={n:b?.n||['',''],g:'ring',x:b?.x,t:b?.t,s:[cv.toDataURL('image/png'),cw,ch,cols,rows,2,ow?'drlu':s.o],m:num?[7,2]:(b.m||[0,0])};changed()}catch(e){console.warn('ring',e)}};im.src=s.src;return n}
 // the name over a walker wears the colour too (one small style sheet, by player id)
-function colCss(){if(!isScreen()||ROOM.legacy||!S.roster&&!S.state)return;let t='';try{lkPpl().forEach(p=>{const h=pHex(p);if(!h)return;twAv(p);const i=CSS.escape(p.id);t+=`[data-p="${i}"]{--pc:${h};--pi:${KIT.ink(h)}}`+`:is(#twp-${i}:not(.hl),#lkp-${i},#ctp-${i}) .lkq b{background:${h};color:${KIT.ink(h)};text-shadow:none;border-radius:7px;padding:0 6px;box-shadow:0 0 0 2px rgba(59,38,51,.55)}`})}catch(e){return}
+function colCss(){if(!isScreen()||ROOM.legacy||!S.roster&&!S.state)return;let t='';try{lkPpl().forEach(p=>{const h=pHex(p);if(!h)return;twAv(p);const i=CSS.escape(p.id);t+=`:is([data-p="${i}"],#twp-${i},#lkp-${i},#ctp-${i}){--pc:${h};--pi:${KIT.ink(h)}}`+`:is(#twp-${i}:not(.hl),#lkp-${i},#ctp-${i}) .lkq b{background:${h};color:${KIT.ink(h)};text-shadow:none;border-radius:7px;padding:0 6px;box-shadow:0 0 0 2px rgba(59,38,51,.55)}`})}catch(e){return}
   if(S.colCss===t)return;S.colCss=t;let e=document.getElementById('colcss');if(!e){e=document.createElement('style');e.id='colcss';document.head.appendChild(e)}e.textContent=t}
 // the phone's Game Boy is in my colour all evening
 // round 216 (stage 2): the line's reader. A line read by ONE participant puts the text box in their colour (the frame and the name tag; the letters stay dark).
@@ -7041,16 +7055,16 @@ const IG_W=432,IG_H=270,IG_P=4,IG_B=48,IG_C=170,IG_AR=(IG_W*IG_P+2*IG_B)/(IG_H*I
 const igLoad=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
 function igTrim(im){const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);let d;try{d=g.getImageData(0,0,c.width,c.height).data}catch(e){return [0,0,c.width,c.height]}
   let x0=c.width,y0=c.height,x1=0,y1=0;for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}return x1<x0?[0,0,c.width,c.height]:[x0,y0,x1-x0+1,y1-y0+1]}
-function igImg(p,sps){const L=sps||partyOf(p.id).map(q=>q.sp),src=qbSprite(p),key=p.id+'|'+L.join()+'|'+src.length+src.slice(0,60)+'|'+p.name+EN,M=S.igM||(S.igM={});if(M[key])return M[key];
+function igImg(p,sps){const L=sps||partyOf(p.id).map(q=>q.sp),src=qbSprite(p),key=p.id+'|'+L.join()+'|'+src.length+src.slice(0,60)+'|'+p.name+EN+pHex(p),M=S.igM||(S.igM={});if(M[key])return M[key];
   return M[key]=(async()=>{try{const[bg,me,...ms]=await Promise.all([igLoad('img/bg-photo.webp'),igLoad(src),...L.map(sp=>igLoad(`img/pm/${WM_DEX[sp]}.png`))]);try{await document.fonts?.load('88px "Secular One"')}catch(e){}
-    const c=document.createElement('canvas');c.width=IG_W*IG_P+2*IG_B;c.height=IG_H*IG_P+IG_B+IG_C;const g=c.getContext('2d');g.fillStyle='#FBF8F0';g.fillRect(0,0,c.width,c.height);g.imageSmoothingEnabled=false;
+    const c=document.createElement('canvas');c.width=IG_W*IG_P+2*IG_B;c.height=IG_H*IG_P+IG_B+IG_C;const g=c.getContext('2d');const hx=pHex(p),ik=hx?KIT.ink(hx):'#2B2B2B';g.fillStyle=hx||'#FBF8F0';g.fillRect(0,0,c.width,c.height);if(hx){g.fillStyle='#FBF8F0';g.fillRect(IG_B-12,IG_B-12,IG_W*IG_P+24,IG_H*IG_P+24)}g.imageSmoothingEnabled=false;
     g.save();g.beginPath();g.rect(IG_B,IG_B,IG_W*IG_P,IG_H*IG_P);g.clip();g.translate(IG_B,IG_B);if(bg)g.drawImage(bg,(480-IG_W)/2,270-IG_H,IG_W,IG_H,0,0,IG_W*IG_P,IG_H*IG_P);
     const cx=IG_W/2,fy=252,at=[[-60,-5],[60,-5],[-118,5],[118,5],[-172,-7],[172,-7]],D=ms.map((m,i)=>m&&{m,x:cx+at[i][0],y:fy+at[i][1],w:m.naturalWidth*IG_P,h:m.naturalHeight*IG_P}).filter(Boolean);
     if(me){const[a,b,w,h]=igTrim(me),k=h>=150&&h<=330?1:290/h;D.push({m:me,s:[a,b,w,h],x:cx,y:fy,w:w*k,h:h*k,sm:k!==1})}
     D.sort((a,b)=>a.y-b.y).forEach(o=>{const X=o.x*IG_P,Y=o.y*IG_P;g.fillStyle='rgba(30,50,40,.3)';g.beginPath();g.ellipse(X,Y-4,o.w*.36,16,0,0,7);g.fill();g.imageSmoothingEnabled=!!o.sm;
       const x=Math.round((X-o.w/2)/IG_P)*IG_P,y=Math.round(Y-o.h);if(o.s)g.drawImage(o.m,...o.s,x,y,o.w,o.h);else g.drawImage(o.m,x,y,o.w,o.h)});g.restore();
-    const ty=IG_B+IG_H*IG_P+IG_C/2+4;g.fillStyle='#2B2B2B';g.textBaseline='middle';g.textAlign='center';g.direction=/[֐-׿]/.test(p.name)?'rtl':'ltr';let fs=96;do{g.font=`${fs}px "Secular One",Rubik,Arial,sans-serif`;fs-=6}while(g.measureText(p.name).width>c.width*.5&&fs>40);g.fillText(p.name,c.width/2,ty);
-    g.direction='ltr';g.fillStyle='#8A8478';g.font='34px Rubik,Arial,sans-serif';g.textAlign='left';g.fillText('INDIGO PLATEAU',IG_B+6,ty);g.textAlign='right';const n=new Date();g.fillText([n.getDate(),n.getMonth()+1,n.getFullYear()].join('.'),c.width-IG_B-6,ty);
+    const ty=IG_B+IG_H*IG_P+IG_C/2+4;g.fillStyle=ik;g.textBaseline='middle';g.textAlign='center';g.direction=/[֐-׿]/.test(p.name)?'rtl':'ltr';let fs=96;do{g.font=`${fs}px "Secular One",Rubik,Arial,sans-serif`;fs-=6}while(g.measureText(p.name).width>c.width*.5&&fs>40);g.fillText(p.name,c.width/2,ty);
+    g.direction='ltr';g.fillStyle=hx?ik:'#8A8478';g.font='34px Rubik,Arial,sans-serif';g.textAlign='left';g.fillText('INDIGO PLATEAU',IG_B+6,ty);g.textAlign='right';const n=new Date();g.fillText([n.getDate(),n.getMonth()+1,n.getFullYear()].join('.'),c.width-IG_B-6,ty);
     return c.toDataURL('image/jpeg',.92)}catch(e){delete M[key];return ''}})()}
 // the phone: its own picture, right after it was taken, and later from the Pokédex menu
 const igKey=()=>'psp-iph-'+ROOM.code+'-'+(S.state?.eve||'')+'-'+S.me;
@@ -10131,6 +10145,7 @@ async function lgxPlay(){const X=S.lgx,{P,C,sc,tot,rooms}=X.D,live=()=>S.lgx===X
 // while the rest watch from the sides. The HP boxes are only here: they show how close it gets
 async function lgxLast(W){const X=S.lgx,{P,tot}=X.D,top=Math.max(...P.map(p=>tot[p.id])),win=P.filter(p=>tot[p.id]===top),oth=P.filter(p=>tot[p.id]!==top),n=win.length,f=n===1&&genderOf(win[0])==='f';
   lgxHead(`<img class="big" src="${chr('red').b}" alt=""><div><small>${ll('הקרב האחרון','THE LAST BATTLE')}</small><h2>${ll('לרד נשאר פוקימון אחד','Red\'s last Pokémon')}</h2><p>${ll(n>1?'רק מי שבראש הטבלה עולים מולו':f?'רק מי שבראש הטבלה עולה מולו':'רק מי שבראש הטבלה עולה מולו','Only the top of the table goes up against it')}</p></div>`);
+  if(!document.querySelector('.lgxu'))lgxUnits(0,P);   // nobody scored in the gym race: no battle put them in this room
   document.querySelectorAll('.lgxf,.lgxp').forEach(e=>e.remove());document.querySelectorAll('.lgxu').forEach(e=>{e.classList.remove('out','win');e.firstChild.style.display='none'});
   // the others clear the floor: three down each side, whoever is left in a row at the back
   const A=oth.map(p=>({p,x:+lgxU(p.id).dataset.x})).sort((a,b)=>a.x-b.x),nl=Math.min(3,Math.ceil(A.length/2)),nr=Math.min(3,A.length-nl),mid=A.length-nl-nr;
@@ -10152,7 +10167,7 @@ function lgxEnd(anim){const X=S.lgx,{P,C,tot}=X.D;X.ph='done';X.skip=false;C.for
   if(!R.length){lgxHead(`<div><h2>${ll('הערב אף אחד לא צבר נקודות','Nobody scored tonight')}</h2></div>`,'ch');return}
   const nm=lgpNames(R[0].map(p=>({p})),!EN),f=R[0].every(p=>genderOf(p)==='f'),n=R[0].length>1;
   const step=k=>{const r=R[k-1];if(!r)return '';const m=r.length,h=Math.round([0,250,205,180][k]/(m>3?2.1:m>2?1.7:m>1?1.35:1));
-    return `<div class="lgps s${k}" data-k="${k}"><div class="lgpav">${k===1?'<span class="lgpcr">👑</span>':''}${r.map(p=>avFull(p,h)).join('')}</div><div class="lgpblk" style="--st:${[0,120,70,35][k]}"><span class="lgpm">${['','🥇','🥈','🥉'][k]}</span><p class="lgpnm${m>1?' many':''}" dir="${EN?'ltr':'rtl'}">${lgpNames(r.map(p=>({p})),!EN)}</p><small dir="${EN?'ltr':'rtl'}">${V[k-1]} ${ll('נק׳','pts')}</small></div></div>`};
+    return `<div class="lgps s${k}" data-k="${k}"><div class="lgpav">${k===1?'<span class="lgpcr">👑</span>':''}${r.map(p=>`<span class="lgpa" style="${pSty(p)}">${avFull(p,h)}</span>`).join('')}</div><div class="lgpblk" style="--st:${[0,120,70,35][k]}"><span class="lgpm">${['','🥇','🥈','🥉'][k]}</span><p class="lgpnm${m>1?' many':''}" dir="${EN?'ltr':'rtl'}">${r.map(p=>`<span class="lgpc" style="${pSty(p)}">${esc(p.name)}</span>`).join(' ')}</p><small dir="${EN?'ltr':'rtl'}">${V[k-1]} ${ll('נק׳','pts')}</small></div></div>`};
   $('#lgxin').innerHTML=`<div class="lgxpod"><div class="lgpstage">${[2,1,3].map(step).join('')}</div></div>`;
   const title=()=>lgxHead(`<div><small>${ll('ליגת הפוקימון','POKÉMON LEAGUE')}</small><h2>🏆 ${n?ll(`${f?'אלופות':'אלופי'} הליגה של הערב: ${nm}!`,`Tonight's league champions: ${nm}!`):ll(`${f?'אלופת':'אלוף'} הליגה של הערב: ${nm}!`,`Tonight's league champion: ${nm}!`)}</h2></div>`,'ch'),on=k=>document.querySelector(`.lgxpod .s${k}`)?.classList.add('on');
   if(!anim){[1,2,3].forEach(on);title();return}
@@ -10654,7 +10669,7 @@ function bzPaint(){const B=S.bz,cv=$('#cv');if(!B||cur()?.kind!=='buzz'||!cv)ret
     h=`<div class="bzhead"><b>BuzzQuiz</b><span>${ll(`שאלה ${B.q+1} מתוך 3`,`Question ${B.q+1} of 3`)}</span></div><h2 class="bzq">${qt(Q.q)}</h2>
      <div class="bzopts">${Q.o.map((o,i)=>`<div class="bzopt${B.ph==='rev'&&W.includes(i)?' win':''}${B.ph==='rev'&&!W.includes(i)?' lose':''}"><i>${o[2]}</i><b>${esc(LL([o[0],o[1]]))}</b><div class="bzwho">${who[i].map(p=>lkAv(p)?`<img src="${lkAv(p)}" alt="">`:'').join('')}</div></div>`).join('')}</div>
      ${B.ph==='rev'?`<div class="bzrev"><span>${ll(`${n} הוא…`,`${n} is…`)}</span><b>${W.map(k=>`${Q.o[k][2]} ${esc(LL([Q.o[k][0],Q.o[k][1]]))}`).join(ll(' וגם ',' and '))}!</b></div>`:`<p class="bzcount">${ll(`${tot} ענו`,`${tot} answered`)}</p>${B.ph==='q'&&B.end?`<div class="bzclock">${Math.max(0,Math.ceil((B.end-Date.now())/1000))}</div>`:''}`}`;
-    if(B.ph==='ask'){const p=person(B.plant);if(p)h+=`<div class="bzask2"><div class="bzbub"><p>✋ ${ll(`${esc(p.name)} ${genderOf(p)==='f'?'הרימה':'הרים'} יד`,`${esc(p.name)} raised a hand`)}</p></div><div class="bzav2">${avFull(p,240)}<i class="qbang">!</i></div></div>`}}
+    if(B.ph==='ask'){const p=person(B.plant);if(p)h+=`<div class="bzask2"><div class="bzbub"><p>✋ ${ll(`${esc(p.name)} ${genderOf(p)==='f'?'הרימה':'הרים'} יד`,`${esc(p.name)} raised a hand`)}</p></div><div class="bzav2" data-p="${p.id}">${avFull(p,240)}<i class="qbang">!</i></div></div>`}}
   else if(B.ph==='no')h=`<div class="bzno"><b>${ll('לא!','NO!')}</b><p>${ll('אז מה כן? על זה נדבר בחלק השני, אחרי ההפסקה: מה זה מדע, מה זו תיאוריה ומה זו פרדיגמה.','So what is it? That is part two, after the break: what science is, what a theory is, and what a paradigm is.')}</p></div>`;
   const key=B.ph+B.q+(B.ph==='q'?JSON.stringify(bzVotes(B.q).c):'');if(cv.dataset.bz===key)return;cv.dataset.bz=key;
   if(B.ph==='no'){cv.innerHTML=`<div class="st bz ${B.ph}">${h}</div>`;return}
@@ -11330,14 +11345,14 @@ function memHTML(){const M=S.mem,set=MEM[M.key];
 function memKey(){const m=$('#cv .mem');if(m&&!m.querySelector('#mlegbox'))m.insertAdjacentHTML('beforeend',`<div id="mlegbox" class="mlegbox">${memLegend()}</div>`)}
 function memPaint(){const M=S.mem;if(!M)return;const cv=$('#cv');if(!cv.querySelector('.mem'))return;
   M.layout.forEach((id,i)=>{const el=cv.querySelector(`.mmc[data-mi="${i}"]`);if(!el)return;const up=M.flips.includes(i)||M.matched[i]!=null;el.classList.toggle('up',up);el.classList.toggle('got',M.matched[i]!=null);
-    const o=el.querySelector('.mown'),p=person(M.matched[i]);o.innerHTML=p?avHead(p,44):''});
+    const o=el.querySelector('.mown'),p=person(M.matched[i]);o.innerHTML=p?avHead(p,44,pHex(p)):''});
   const side=$('#mside'),cp=person(memCur()),rows=M.order.map(id=>({p:person(id),s:M.scores[id]||0})).filter(r=>r.p).sort((a,b)=>b.s-a.s);
   const board=`<div class="mrow qsm" id="mrow" style="--cols:${qCols(rows.length,4)}">${qRowHTML('mem-'+M.key,rows.map(r=>r.p),p=>({bang:'',balls:(MEM[M.key].n||3)===2?Array(Math.floor((M.scores[p.id]||0)/2)).fill(2):Array(M.scores[p.id]||0).fill(3)}))}</div>`;
   if(!M.started&&!ROOM.legacy){const two=(MEM[M.key].n||3)===2;side.innerHTML=M.intro?'':gcHead('mem');if(!M.intro&&!M.shown)gcShow('mem',gcard('mem',two?[ll('בכל תור הופכים <b>שני קלפים</b> מהטלפון.','Each turn, flip <b>two cards</b> from your phone.'),ll('משקפיים + השאלה שלהם = <b>זוג</b>.','The glasses + their question = <b>a pair</b>.'),ll(`${MEM_T} שניות לתור.`,`${MEM_T} seconds per turn.`)]
       :[ll('בכל תור הופכים <b>שלושה קלפים</b> מהטלפון.','Each turn, flip <b>three cards</b> from your phone.'),ll('משקפיים + השאלה שלהם + מה שהם עושים = <b>שלישייה</b>.','The glasses + their question + what they do = <b>a set</b>.'),ll(`${MEM_T} שניות לתור.`,`${MEM_T} seconds per turn.`)],{go:0,balls:[[two?2:3,two?ll('זוג','a pair'):ll('שלישייה','a set')]]}));memKey();return}
   if(!M.started){side.innerHTML=`<p class="msh">${ll('איך משחקים','HOW TO PLAY')}</p><div class="mrules">${(MEM[M.key].n||3)===2?ll(`<p>בכל תור הופכים <b>שני קלפים</b> מהטלפון.</p><p>משקפיים והשאלה שלהם? <b>זוג וגרייט בול</b>.</p><p>${MEM_T} שניות לתור.</p>`,`<p>Each turn, flip <b>two cards</b> from your phone.</p><p>The glasses and their question? <b>A pair and a Great Ball</b>.</p><p>${MEM_T} seconds per turn.</p>`):ll(`<p>בכל תור הופכים <b>שלושה קלפים</b> מהטלפון.</p><p>משקפיים, השאלה שלהם ומה שהם עושים? <b>שלישייה ונקודה</b>.</p><p>${MEM_T} שניות לתור.</p>`,`<p>Each turn, flip <b>three cards</b> from your phone.</p><p>The glasses, their question and what they do? <b>A set and a point</b>.</p><p>${MEM_T} seconds per turn.</p>`)}</div><p class="mgo">${ll('לחיצה, ומתחילים','Click to start')}</p>`;memKey();return}
   memKey();if(M.done){side.innerHTML=`<p class="msh">${ll('סוף המשחק: סופרים','GAME OVER: COUNTING')}</p>${board}`;const was=M.tallied;M.tallied=true;qTally($('#mrow'),()=>S.mem===M&&!!$('#mrow'),was,true);return}
-  side.innerHTML=`<p class="msh">${M.bonus?ll('תור נוסף!','BONUS TURN!'):ll('התור של','NOW PLAYING')}</p><div class="mturn">${cp?avHead(cp,84):''}<b>${cp?esc(cp.name):ll('מי שליד המסך','Whoever is at the screen')}</b></div>
+  side.innerHTML=`<p class="msh">${M.bonus?ll('תור נוסף!','BONUS TURN!'):ll('התור של','NOW PLAYING')}</p><div class="mturn">${cp?avHead(cp,84,pHex(cp)):''}<b${cp&&pHex(cp)?` class="pcn" style="${pSty(cp)}"`:''}>${cp?esc(cp.name):ll('מי שליד המסך','Whoever is at the screen')}</b></div>
    <div class="mclock" id="mclock"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="qcb"/><circle cx="50" cy="50" r="44" class="qcf" pathLength="100"/></svg><b></b></div>${board}`;memTick()}
 function memLegend(){const P=MEM[S.mem.key].pairs,six=P.length>4;return `<div class="mleg${six?' six':''}">${P.map(p=>`<div style="border-inline-start:8px solid ${PAIR_COL[p.k]||'#C9A227'};padding-inline-start:10px;border-radius:4px">${memIcon(p.k,six?34:LENS_COL[p.k]?50:32)}<b>${esc(six?LL(p.a).replace(/^(המשקפיים של |)/,'').replace(/’s glasses$/,''):LL(p.a))}</b><span>${esc(LL(LENS_TAG[p.k]))}</span></div>`).join('')}</div>`}
 function memTick(){const M=S.mem,el=$('#mclock');if(!M||!el)return;const l=Math.max(0,(M.end-Date.now())/1000);el.querySelector('b').textContent=Math.ceil(l);el.querySelector('.qcf').style.strokeDashoffset=100-l/MEM_T*100}
@@ -11889,10 +11904,11 @@ function bnSend(){if(ROOM.legacy||!albOn()||!S.db||!S.state?.result)return;const
 function bnAuto(){if(!albWho()||!S.me||document.getElementById('packov'))return;const K=S.packs?.[S.me]?.fin;if(!K||K.o||!K.fin){S.bnAt=0;return}
   const key=ROOM.code+'|'+(S.state?.eve||'');if(S.bnAutoK===key)return;if(!S.bnAt){S.bnAt=Date.now();return}if(Date.now()-S.bnAt<1500)return;S.bnAutoK=key;S.bnAt=0;packOpen('fin')}
 function bnAv(p){return roomAv(p,'f')||(avKey(p)?`img/av-f-${avKey(p)}${avG(p)}.webp`:defSprite(p))}
-function pkBonusCard(k){const D=BN_DEF[k]||['','','#F2C94C','★'],c=(S.bonus?.cards||[]).find(x=>x.k===k),P=(c?.p||[]).map(id=>person(id)||{id,name:'?'}),c1=D[2],nm=P.map(p=>p.name).join(' · '),t=ll(D[0],D[1]),n=P.length;
-  return `<div class="pkc evo subj bn" style="--f1:${pkMix(c1,[255,255,255],.72)};--f2:${pkMix(c1,[255,255,255],.45)};--f3:${pkMix(c1,[255,255,255],.2)};--ink:#211B1E;--hpc:${pkMix(c1,[0,0,0],.35)};--i1:${c1};--i2:${c1}" dir="ltr"><div class="pkface">
+function pkBonusCard(k){const D=BN_DEF[k]||['','','#F2C94C','★'],c=(S.bonus?.cards||[]).find(x=>x.k===k),P=(c?.p||[]).map(id=>person(id)||{id,name:'?'}),c1=D[2],H=P.map(p=>pHex(p)||c1),hA=H[0]||c1,hB=H.at(-1)||c1,W=[255,255,255],nm=P.map(p=>p.name).join(' · '),t=ll(D[0],D[1]),n=P.length,
+  bands=H.length>1?`linear-gradient(90deg,${H.map((h,i)=>{const m=pkMix(h,W,.25);return `${m} ${(i*100/H.length).toFixed(1)}% ${((i+1)*100/H.length).toFixed(1)}%`}).join(',')})`:`radial-gradient(circle at 50% 45%,#fff 0 12%,${pkMix(hA,W,.45)} 42%,${hA})`;
+  return `<div class="pkc evo subj bn" style="--f1:${pkMix(hA,W,.5)};--f2:${pkMix(H[H.length>>1]||c1,W,.35)};--f3:${pkMix(hB,W,.2)};--ink:#211B1E;--hpc:${pkMix(c1,[0,0,0],.3)};--i1:${c1};--i2:${c1}" dir="ltr"><div class="pkface">
    <div class="pktop"><div class="pknm"><div class="pkname" dir="auto" style="font-size:${nm.length>22?1.05:nm.length>12?1.3:1.6}em">${esc(nm)}</div><div class="pkstg"><b>BONUS</b><i dir="auto">${esc(t)}</i></div></div><div class="pkhp"><b class="bnsym">${D[3]}</b></div></div>
-   <div class="pkpic sjpic bnpic" style="--c1:${c1};--c2:${pkMix(c1,[0,0,0],.25)}"><i class="sjrays"></i><div class="bnppl n${n}">${P.map(p=>`<img src="${bnAv(p)}" alt="${esc(p.name)}">`).join('')}</div></div>
+   <div class="pkpic sjpic bnpic" style="background:${bands}"><i class="sjrays"></i><div class="bnppl n${n}">${P.map(p=>`<img src="${bnAv(p)}" alt="${esc(p.name)}">`).join('')}</div></div>
    <div class="pkstrip" dir="auto">${esc(t)}</div>
    <div class="pkatk bnatk"><div class="bnwhy" dir="auto">${bnWhy(k)}</div></div>
    <div class="pkrule"></div><div class="pkret"><span>PSP · ${esc((ROOM.code||'').toUpperCase())}</span></div></div></div>`}
@@ -12732,7 +12748,7 @@ function leagueHTML(){const fin=cur()?.fin!==false||HOF_STEPS[HOF]==='champ'&&cu
 // the columns stand in a fixed mixed order (by name and evening), never by points, so the winner's place gives nothing away
 const lgMix=T=>{const k=s=>[...(String(ROOM?.code||'')+'|'+s)].reduce((a,c)=>(a*131+c.charCodeAt(0))>>>0,7);return [...T].sort((a,b)=>k(a.p.name)-k(b.p.name))};
 function lgRiseHTML(done){const T=leagueTable(),mx=Math.max(1,...T.map(r=>r.pts)),n=T.length,w=Math.min(150,Math.floor(1640/Math.max(1,n))),top=T[0]?.pts||0,win=T.filter(r=>r.pts===top&&top>0);
-  const DV=[...new Set(T.map(r=>r.pts))].sort((a,b)=>b-a),col=r=>`<div class="lgc${done&&r.pts===top&&top>0?' win':''}${done&&DV[1]>0&&r.pts===DV[1]?' m2':''}${done&&DV[2]>0&&r.pts===DV[2]?' m3':''}${done?' stop':''}" data-v="${r.pts}" style="width:${w}px"><div class="lgtop"><em>${done?r.pts:0}</em>${avFull(r.p,Math.min(130,w-6))}</div><div class="lgbar" style="height:${done?Math.round(r.pts/mx*500):0}px"></div><b>${esc(r.p.name)}</b></div>`;
+  const DV=[...new Set(T.map(r=>r.pts))].sort((a,b)=>b-a),col=r=>`<div class="lgc${done&&r.pts===top&&top>0?' win':''}${done&&DV[1]>0&&r.pts===DV[1]?' m2':''}${done&&DV[2]>0&&r.pts===DV[2]?' m3':''}${done?' stop':''}" data-v="${r.pts}" style="${pSty(r.p)}width:${w}px"><div class="lgtop"><em>${done?r.pts:0}</em>${avFull(r.p,Math.min(130,w-6))}</div><div class="lgbar" style="height:${done?Math.round(r.pts/mx*500):0}px"></div><b>${esc(r.p.name)}</b></div>`;
   return `<div class="st lgchamp"><p class="lgeb" dir="ltr">POKÉMON LEAGUE · CHAMPION</p><h2 class="lgti" id="lgh">${done&&win.length?'🏆 '+ll('אלוף הליגה: ','League champion: ')+win.map(r=>esc(r.p.name)).join(' · '):ll('ליגת הערב: מי יטפס הכי גבוה?','The evening league: who climbs highest?')}</h2><div class="lgcols" id="lgcols">${lgMix(T).map(col).join('')}</div></div>`}
 function lgRise(key){const box=$('#lgcols');if(!box||S.lgRun)return;S.lgRun=true;const cols=[...box.querySelectorAll('.lgc')],vals=cols.map(c=>+c.dataset.v),mx=Math.max(1,...vals),unit=500/mx;let cur=0,last=performance.now(),slow=false;
   const rate=mx/9;music(null);
@@ -12785,9 +12801,9 @@ function lgpLayout(){const G=twGymOf(),t=G.t,kb=1080/G.h,W=G.w*kb,gx=EN?1920-W:0
 function lgpWho(){return TK_WHO.bill}
 function lgpHTML(key){const L=lgpLayout(),{G,kb,W,gx,P,sc,d}=L,st=S.lgp?.key===key?S.lgp:null,done=!!st&&st.ph!=='run';
   S.lgpL=L;if(!st)S.lgp={key,ph:'run',rev:0};
-  const piles=P.map((p,i)=>`<div class="lgpp" data-i="${i}" style="left:${p.x}px;top:${p.base}px;z-index:${Math.round(p.base)}">${p.balls.map((b,j)=>`<img class="lgpb" data-j="${j}" src="img/${QBALL[b.n][0]}.webp" alt="" style="width:${d.toFixed(1)}px;left:${(b.x-d/2).toFixed(1)}px;top:${(-b.y-d/2).toFixed(1)}px">`).join('')}<em class="lgpn" style="bottom:${done?p.h+6:6}px">${done?p.r.pts:0}</em></div>`).join('');
-  const walkers=P.map((p,i)=>{const n=twAv(p.r.p),[x,y]=done?[p.wx,p.wy]:[p.sx,p.sy];return `<div class="lgpw${p.seated||done?'':' late'}" data-i="${i}" data-n="${n}" style="left:${x}px;top:${y}px;z-index:${Math.round(y)+1};--sc:${sc}"><i class="lks" style="${owStyle(n)};background-position:${owPos(n,done?'d':'u',0)}"></i>${gymMonHTML(p.r.p.id,kb,G.cs,G.t*kb)}<b>${esc(p.r.p.name)}</b></div>`}).join('');
-  const outs=L.O.map(o=>{const n=twAv(o.r.p);return `<div class="lgpw lgpo" data-n="${n}" style="left:${o.pos[0]}px;top:${o.pos[1]}px;z-index:${Math.round(o.pos[1])+1};--sc:${sc}"><i class="lks" style="${owStyle(n)};background-position:${owPos(n,'u',0)}"></i>${gymMonHTML(o.r.p.id,kb,G.cs,G.t*kb)}<b>${esc(o.r.p.name)}</b></div>`}).join('');
+  const piles=P.map((p,i)=>`<div class="lgpp" data-i="${i}" style="${pSty(p.r.p)}left:${p.x}px;top:${p.base}px;z-index:${Math.round(p.base)}">${p.balls.map((b,j)=>`<img class="lgpb" data-j="${j}" src="img/${QBALL[b.n][0]}.webp" alt="" style="width:${d.toFixed(1)}px;left:${(b.x-d/2).toFixed(1)}px;top:${(-b.y-d/2).toFixed(1)}px">`).join('')}<em class="lgpn" style="bottom:${done?p.h+6:6}px">${done?p.r.pts:0}</em></div>`).join('');
+  const walkers=P.map((p,i)=>{const n=twAv(p.r.p),[x,y]=done?[p.wx,p.wy]:[p.sx,p.sy];return `<div class="lgpw${p.seated||done?'':' late'}" data-i="${i}" data-n="${n}" style="${pSty(p.r.p)}left:${x}px;top:${y}px;z-index:${Math.round(y)+1};--sc:${sc}"><i class="lks" style="${owStyle(n)};background-position:${owPos(n,done?'d':'u',0)}"></i>${gymMonHTML(p.r.p.id,kb,G.cs,G.t*kb)}<b>${esc(p.r.p.name)}</b></div>`}).join('');
+  const outs=L.O.map(o=>{const n=twAv(o.r.p);return `<div class="lgpw lgpo" data-n="${n}" style="${pSty(o.r.p)}left:${o.pos[0]}px;top:${o.pos[1]}px;z-index:${Math.round(o.pos[1])+1};--sc:${sc}"><i class="lks" style="${owStyle(n)};background-position:${owPos(n,'u',0)}"></i>${gymMonHTML(o.r.p.id,kb,G.cs,G.t*kb)}<b>${esc(o.r.p.name)}</b></div>`}).join('');
   const W0=lgpWho(),side=1920-W,lg=lgKinds().map(n=>`<span><img src="img/${QBALL[n][0]}.webp" alt="">${QBALL[n][1]} <b>${QBALL[n][2]}</b></span>`).join('');
   return `<div class="st lgp${done?' grown':''}" id="lgp" dir="${EN?'ltr':'rtl'}">
     <div class="lgpgym" id="lgpgym" style="left:${gx}px;width:${W}px"><div class="lgpgin" id="lgpgin" style="width:${W}px;height:1080px">${twGymInner(G,kb,null)}</div><i class="lgpdim"></i></div>
@@ -12883,7 +12899,7 @@ function lgpCrown(anim){const L=S.lgpL,box=$('#lgp');if(!L||!box)return;const to
 // the podium beside the gym: 3rd, 2nd, 1st come up one after another; everyone in the gym turns to it and cheers
 function lgpPod(still){const L=S.lgpL,box=$('#lgp'),st=S.lgp;if(!L||!box)return;{const bd=$('#lgpbd');if(bd){bd.classList.remove('still');bd.classList.add(still?'gone':'bye')}}st.ph=st.ph==='podDone'&&still?'podDone':'pod';box.classList.add('pod');
   const T=L.inn,rk=L.rank,steps=[1,2,3].map(k=>({k,rows:T.filter(r=>rk(r)===k)})).filter(s=>s.rows.length),M=['','🥇','🥈','🥉'],HT={1:225,2:170,3:135};
-  const stepHTML=s=>{const n=s.rows.length,h=Math.round([0,240,205,185][s.k]/(n>3?2.1:n>2?1.7:n>1?1.3:1));return `<div class="lgps s${s.k}" data-k="${s.k}"><div class="lgpav">${s.k===1?'<span class="lgpcr">👑</span>':''}${s.rows.map(r=>avFull(r.p,h)).join('')}</div><div class="lgpblk" style="height:${HT[s.k]}px"><span class="lgpm">${M[s.k]}</span><p class="lgpnm${n>1?' many':''}" dir="${EN?'ltr':'rtl'}">${lgpNames(s.rows,!EN)}</p><small dir="${EN?'ltr':'rtl'}">${s.rows[0].pts} ${ll('נק׳','pts')}</small></div></div>`};
+  const stepHTML=s=>{const n=s.rows.length,h=Math.round([0,240,205,185][s.k]/(n>3?2.1:n>2?1.7:n>1?1.3:1));return `<div class="lgps s${s.k}" data-k="${s.k}"><div class="lgpav">${s.k===1?'<span class="lgpcr">👑</span>':''}${s.rows.map(r=>`<span class="lgpa" style="${pSty(r.p)}">${avFull(r.p,h)}</span>`).join('')}</div><div class="lgpblk" style="height:${HT[s.k]}px"><span class="lgpm">${M[s.k]}</span><p class="lgpnm${n>1?' many':''}" dir="${EN?'ltr':'rtl'}">${s.rows.map(r=>`<span class="lgpc" style="${pSty(r.p)}">${esc(r.p.name)}</span>`).join(' ')}</p><small dir="${EN?'ltr':'rtl'}">${s.rows[0].pts} ${ll('נק׳','pts')}</small></div></div>`};
   $('#lgppod').innerHTML=`<div class="lgpstage">${[2,1,3].map(k=>steps.find(s=>s.k===k)).filter(Boolean).map(stepHTML).join('')}</div>`;
   const ti=$('#lgpti');if(ti)ti.textContent=ll('טקס הפודיום','The podium');
   // the crowd: everyone in the gym faces the podium's side, the ones held back at the seats too
@@ -13800,6 +13816,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 216 · 18/12 21:13';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 216 · 18/12 21:43';document.body.appendChild(t)}
 boot();
 </script>
