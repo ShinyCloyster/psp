@@ -120,6 +120,10 @@ window.INV_TEXT = {
     cardTitle: 'התעודה שלך',
     cardLead: { m: 'בנה לעצמך דמות. היא תייצג אותך בערב, על המסך ובטלפון.', f: 'בני לעצמך דמות. היא תייצג אותך בערב, על המסך ובטלפון.' },
     // round 214: the mini maker
+    // round 216: my colour
+    colT: 'הצבע שלך', colLead: { m: 'קודם כל, בחר צבע. הוא שלך בלבד לכל הערב: הבגדים של הדמות, הגיים בוי בטלפון ועוד.', f: 'קודם כל, בחרי צבע. הוא שלך בלבד לכל הערב: הבגדים של הדמות, הגיים בוי בטלפון ועוד.' },
+    colMine: 'זה הצבע שלך לכל הערב. אפשר להחליף לכל צבע שעדיין פנוי.', colMore: 'עוד צבעים ייפתחו כשששת הראשונים ייתפסו.', colLocked: 'זה הצבע שלך הערב.',
+    colLost: { m: '{f} בחר את הצבע {c} רגע לפניך. צריך לבחור צבע אחר.', f: '{f} בחרה את הצבע {c} רגע לפניך. צריך לבחור צבע אחר.' }, leftCol: 'לבחור צבע',
     mkTabB: 'בונים דמות', mkTabR: 'דמויות מוכנות',
     mkBody: 'גוף', mkBoy: 'בן', mkGirl: 'בת', mkHead: 'שיער / כובע', mkHairC: 'צבע שיער', mkHatC: 'צבע כובע',
     mkOutfit: 'בגדים', mkTop: 'צבע הבגד', mkBot: 'צבע מכנסיים', mkSkin: 'גוון עור', mkGl: 'משקפיים', mkNo: 'בלי', mkYes: 'עם',
@@ -702,6 +706,9 @@ window.INV_TEXT = {
     decideTitle: 'What’s your answer?',
     cardTitle: 'Your card',
     cardLead: 'Build your character. It will stand for you on the evening, on the screen and on your phone.',
+    colT: 'Your colour', colLead: 'First, pick a colour. It’s yours alone all evening: your character’s clothes, the Game Boy on your phone and more.',
+    colMine: 'This is your colour for the evening. You can swap it for any colour that’s still free.', colMore: 'More colours open once the first six are taken.', colLocked: 'This is your colour tonight.',
+    colLost: '{f} picked {c} a moment before you. Please choose another colour.', leftCol: 'pick a colour',
     mkTabB: 'Build one', mkTabR: 'Ready-made',
     mkBody: 'Body', mkBoy: 'Boy', mkGirl: 'Girl', mkHead: 'Hair / hat', mkHairC: 'Hair colour', mkHatC: 'Hat colour',
     mkOutfit: 'Clothes', mkTop: 'Clothes colour', mkBot: 'Trousers colour', mkSkin: 'Skin tone', mkGl: 'Glasses', mkNo: 'No', mkYes: 'Yes',
