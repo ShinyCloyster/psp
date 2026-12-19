@@ -1032,7 +1032,7 @@ body.admsun{background:linear-gradient(rgba(249,217,188,0) 150px,#F9D9BC 285px) 
 .rdshb header{display:flex;align-items:center;gap:10px;margin-bottom:4px}.rdshb header .rdrn b{font:400 21px var(--display)}.rdsm{flex:none;background:none;border:2px solid var(--line);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;color:inherit}
 .rdop{display:flex;align-items:center;gap:11px;text-align:start;background:none;border:2px solid var(--hair);border-radius:14px;padding:10px 12px;color:inherit}.rdop i{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line)}.rdop.on{border-color:var(--gold);background:var(--night3)}.rdop.on i{border:6px solid var(--gold)}.rdop span{display:flex;flex-direction:column;line-height:1.3}.rdop b{font-weight:600}.rdop small{font-size:12.5px;color:var(--mist)}.rdop:disabled{opacity:.45;cursor:default}
 .rdpp{display:flex;flex-wrap:wrap;gap:8px}.rdpp button{background:none;border:2px solid var(--hair);border-radius:999px;padding:8px 15px;font-size:15px;color:inherit}.rdpp button.on{background:#CFE6D3;border-color:#2A7A4E;color:#1F4D31}.rddf{background:none;border:0;color:var(--mist);font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:8px;align-self:center}
-.nmrw,.rdlp{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--hair,var(--line))}.rdlp>span:not(.rdtm){flex:1;font-size:13px}.rdlp>b{min-width:80px}.rdtm{flex:none;background:none;border:1.5px dashed var(--line);border-radius:999px;padding:6px 10px;font-size:12.5px;font-weight:600;color:var(--mist)}button.rdtm.on{background:#8A2F3C;border:1.5px solid #8A2F3C;color:#FFFAF0}.rdtm.no{border-color:transparent}
+.nmrel{flex:none;white-space:nowrap}.nmrel:disabled{opacity:.38;cursor:default}.nmrw,.rdlp{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--hair,var(--line))}.rdlp>span:not(.rdtm){flex:1;font-size:13px}.rdlp>b{min-width:80px}.rdtm{flex:none;background:none;border:1.5px dashed var(--line);border-radius:999px;padding:6px 10px;font-size:12.5px;font-weight:600;color:var(--mist)}button.rdtm.on{background:#8A2F3C;border:1.5px solid #8A2F3C;color:#FFFAF0}.rdtm.no{border-color:transparent}
 .rdlab{background:#F9D9BC;border-radius:16px;padding:14px}
 .eritime{text-align:center;padding:16px;display:flex;flex-direction:column;align-items:center;gap:6px;border:2px solid var(--line)}.eritime .etn{font-size:16px;color:var(--mist)}.eritime .etl{font:400 44px var(--pixel)}.eritime .rtbar{width:100%}
 .eritime .etm{margin:4px 0 0;font-size:17px;font-weight:700;min-height:1.3em}.eritime.warn{border-color:var(--gold)}
@@ -3526,7 +3526,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1797623020';
+const BUILDV='1797666545';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -4524,8 +4524,8 @@ function selMenu(){const me=S.me&&person(S.me);if(!me||S.remoteMode)return;docum
     <button class="btn" data-sel="sw">${ll(`לא ${esc(me.name)}? החלפת שם`,`Not ${esc(me.name)}? Switch name`)}</button><button class="btn ghost" data-sel="x">${ll('ביטול','Cancel')}</button></div>`;
   ov.onclick=e=>{const b=e.target.closest('[data-sel]');if(!b&&e.target!==ov)return;ov.remove();if(b?.dataset.sel==='sw'){nmFree(S.me,true);nmLeave();render()}};document.body.appendChild(ov)}
 function nmHostHTML(){const L=inRoom().filter(p=>!isPresenter(p)),hs=hostSwHTML();if(!L.length)return hs;const lg=ROOM.legacy;
-  return `${hs}<p class="muted" style="font-size:13px;margin:0 0 6px">${lg?'':ll('״צוות רוקט״ = מי משחק נגד כולם בקרבות של קורס 4, עד שלושה. ','“Team Rocket” = who plays against everyone in the course 4 duels, up to three. ')}${ll('״שחרור שם״ מחזיר את הטלפון לבחירת שם.','“Free name” sends that phone back to picking a name.')}</p>
-  ${L.map(p=>{const d=S.joinedDev?.[p.id],inn=S.joined?.has(p.id)&&d&&d!=='bot',rd=lg?[]:rdReads(p.id);return `<div class="nmrw"><span class="rdrn"><b>${esc(p.name)}</b><small>${inn?ll('נכנס','in'):d==='bot'?ll('בוט','bot'):ll('לא נכנס','not in')}${rd.length?' · '+ll('מקריא: ','reads: ')+esc(rd.join(', ')):''}</small></span>${lg?'':rdTeamBtn(p.id,0)}${inn?`<button class="btn ghost small" onclick="nmRel('${esc(p.id)}',this)">${ll('שחרור שם','Free name')}</button>`:''}</div>`}).join('')}`}
+  return `${hs}<p class="muted" style="font-size:13px;margin:0 0 6px">${lg?'':ll('״צוות רוקט״ = מי משחק נגד כולם בקרבות של קורס 4, עד שלושה. ','“Team Rocket” = who plays against everyone in the course 4 duels, up to three. ')}${ll('״שחרור שם״ מחזיר את הטלפון לבחירת שם, ונדלק כשמישהו נכנס בשם הזה.','“Free name” sends that phone back to picking a name. It lights up once someone has joined under that name.')}</p>
+  ${L.map(p=>{const d=S.joinedDev?.[p.id],inn=S.joined?.has(p.id)&&d&&d!=='bot',rd=lg?[]:rdReads(p.id);return `<div class="nmrw"><span class="rdrn"><b>${esc(p.name)}</b><small>${inn?ll('נכנס','in'):d==='bot'?ll('בוט','bot'):ll('לא נכנס','not in')}${rd.length?' · '+ll('מקריא: ','reads: ')+esc(rd.join(', ')):''}</small></span>${lg?'':rdTeamBtn(p.id,0)}<button class="btn ghost small nmrel"${inn?` onclick="nmRel('${esc(p.id)}',this)"`:' disabled'}>${ll('שחרור שם','Free name')}</button></div>`}).join('')}${lg?'':(S.state?.pre?.late||[]).map(x=>`<div class="nmrw"><span class="rdrn"><b>${esc(x.n)}</b><small>${ll('כן בהזמנה, אחרי שהערב התחיל','said yes in the invitation after the evening began')}</small></span><button class="btn small" onclick="this.disabled=true;admDo({cmd:'padd',k:'${esc(x.k)}'})">${ll('להוסיף לערב','Add to the evening')}</button></div>`).join('')}`}
 function nmRel(id,b){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent=ll('בטוח? ללחוץ שוב','Sure? Tap again');setTimeout(()=>{if(b.isConnected){b.dataset.ok='';b.textContent=ll('שחרור שם','Free name')}},4000);return}
   nmFree(id);toast(ll(`השם ${person(id)?.name||''} שוחרר`,`${person(id)?.name||''} is free`))}
 function remoteCtlView(me){const pres=isPresenter(me);const bar=`<div class="rcbar"><button class="rcback" data-act="ctlprev">${ll('חזרה','Back')}</button><button class="rcbig" data-act="ctlnext">${ll('הבא','Next')}</button></div>`;
@@ -5871,6 +5871,7 @@ function ctlCmd(d){if(d.cmd==='jump'&&d.i>=0&&d.i<SEQ.length){POS=d.i;HOF=0;SUB=
   else if(d.cmd==='memset')setState({memOn:!!d.on});
   else if(d.cmd==='plset')planSet(d.k,!!d.on);
   else if(d.cmd==='hostans'){if(!ROOM.legacy)setState({hostAns:!!d.on}).then(()=>{toast(d.on?ll(`${hostNmK(roomHost()?.name||'')} עונה על השאלון`,`${hostNmK(roomHost()?.name||'')} answers the questionnaire`):ll(`${hostNmK(roomHost()?.name||'')} רק מנחה`,`${hostNmK(roomHost()?.name||'')} only hosts`));renderPanel()})}
+  else if(d.cmd==='padd'){const L=invNew().filter(x=>x.k===d.k);if(L.length)invAdd(L)}
   else if(d.cmd==='popx')popClose();
   else if(d.cmd==='nrmute')nrToggle();
   else if(d.cmd==='nextslide')nextSlide();
@@ -6572,7 +6573,26 @@ const OW={c:34,z:2,cols:10,rows:'drlu'},owPos=(n,d,f)=>{if(owChr(n))return chrPo
 // the screen gives a character to anyone in the room who has none yet (the invitation's pick, else a free one), so the minis show everywhere
 // round 214: the screen reads the invitation file itself, so a character changed in the invitation after the room was opened still counts
 function invLive(){const id=S.state?.pre?.inv;if(!id||S.invLiveId===id||!S.db?.raw||!isScreen())return;S.invLiveId=id;S.invLiveAt=Date.now();try{S.db.raw.doc('invites/'+id).onSnapshot(d=>{const v=d.exists?d.data():null;if(!v)return;const a={};
-  if(v.subject&&(typeof v.av==='number'||isKitCode(v.av)))a[String(v.subject).trim()]=v.av;Object.values(v.team||{}).forEach(x=>{if(x&&x.n&&x.ans==='yes'&&(typeof x.av==='number'||isKitCode(x.av)))a[String(x.n).trim()]=x.av});S.invAv=a;S.invCol=invCols(v);S.invCN=invCnt(v)},()=>{})}catch(e){}}
+  if(v.subject&&(typeof v.av==='number'||isKitCode(v.av)))a[String(v.subject).trim()]=v.av;Object.values(v.team||{}).forEach(x=>{if(x&&x.n&&x.ans==='yes'&&(typeof x.av==='number'||isKitCode(x.av)))a[String(x.n).trim()]=x.av});S.invAv=a;S.invCol=invCols(v);S.invCN=invCnt(v);S.invV=v;invJoin()},()=>{})}catch(e){}}
+// round 216d: a friend who says yes in the invitation after the room was opened joins the evening. Before the subject saved the players: into the
+// list he starts from (pre.names). After: a row of their own at a fair share, the others make room. On the cover by itself; once the lecture runs
+// the host decides (pre.late -> a button in the people list), since a new player changes who reads what. pre.ik = the invitation keys already
+// handled, so a friend the subject took out, or one renamed in the Lab, doesn't come back.
+function invNew(){const v=S.invV,pre=S.state?.pre;if(!v||!pre?.inv||ROOM.legacy)return [];const have=new Set([...roster().map(p=>p.name),...(pre.names||[])].map(n=>String(n||'').trim())),ik=pre.ik||[];
+  return Object.entries(v.team||{}).filter(([k,x])=>k!=='_h'&&x&&x.ans==='yes'&&!x.r&&String(x.n||'').trim()&&!ik.includes(k)&&!have.has(String(x.n).trim())).map(([k,x])=>({k,n:String(x.n).trim(),g:x.g==='f'?'f':'m',w:typeof x.w==='number'?x.w:null,av:x.av}))}
+function invJoin(){if(!isScreen()||S.invBusy||!S.state?.pre?.inv||!S.setupLoaded||S.state.revealed||roomClosed())return;const L=invNew(),pre=S.state.pre,want=cur()?.id==='cover'?[]:L.map(({k,n})=>({k,n}));
+  if(JSON.stringify(want)!==JSON.stringify(pre.late||[])){S.invBusy=1;setState({'pre.late':want}).finally(()=>{S.invBusy=0})}else if(cur()?.id==='cover'&&L.length)invAdd(L)}
+async function invAdd(L){if(S.invBusy||!L.length)return;S.invBusy=1;
+  try{const pre=S.state.pre||{},names=[...(pre.names||[]),...L.map(x=>x.n)],r0=S.setup?.roster;let done=L;
+    if(r0&&r0.length){const ref=S.db.raw.doc('setup/'+ROOM.code),make=su=>{const R=(su.roster||[]).map(p=>({...p}));done=L.filter(x=>!R.some(p=>p.id==='iv'+x.k));const self=R.filter(p=>p.role==='self');let fr=R.filter(p=>p.role!=='self');
+        done.forEach(x=>{const tot=fr.reduce((a,p)=>a+(+p.weight||0),0)||55,w=Math.max(1,Math.min(40,Math.round(x.w??tot/(fr.length+1)))),chr=isRehearsal()&&!(typeof x.av==='number'||isKitCode(x.av))?botChrByName(x.n):null;
+          fr.push({id:'iv'+x.k,name:x.n,role:'friend',relation:ll('חבר/ה','friend'),weight:w,...(isRehearsal()?{bot:true,g:x.g,...(chr?{chr}:{})}:{})});wsFit(fr,fr.length-1,tot-w)});return {...su,roster:[...self,...fr]}};
+      if(S.db.raw.runTransaction)await S.db.raw.runTransaction(async t=>{const d=await t.get(ref);if(d.exists)t.set(ref,make(d.data()))});else await ref.set(make(S.setup));
+      if(isRehearsal())for(const x of done)if(!S.joinedDev?.['iv'+x.k])await S.db.doc('joined/iv'+x.k).set({at:new Date().toISOString(),gender:x.g,dev:'bot'})}
+    await S.db.doc('state/main').update({'pre.names':names,'pre.n':Math.max(+pre.n||0,names.length),'pre.ik':[...(pre.ik||[]),...L.map(x=>x.k)],'pre.late':(pre.late||[]).filter(x=>!L.some(y=>y.k===x.k))});
+    if(done.length)toast(ll(`${done.map(x=>x.n).join(', ')} ${done.length>1?'נוספו':done[0].g==='f'?'נוספה':'נוסף'} לערב מההזמנה`,`${done.map(x=>x.n).join(', ')} joined the evening from the invitation`))}
+  catch(e){console.warn('invAdd',e);S.invErr=Date.now()}finally{S.invBusy=0;renderPanel()}}
+setInterval(()=>{try{if(isScreen()&&S.state?.pre?.inv&&!ROOM.legacy){invLive();if(Date.now()-(S.invErr||0)>15000)invJoin()}}catch(e){}},1500);
 function autoAv(){if(!isScreen()||!S.stageSeen||!S.db||!gamePlayers().length)return;if(colNeed()||gamePlayers().some(p=>!pChr(p)&&S.gIn?.[p.id]?.av==null))lakeAuto()}
 function lakeAuto(){invLive();if(S.state?.pre?.inv&&!S.invAv&&Date.now()-(S.invLiveAt||0)<6000)return;/* wait a moment for the invitation file */colAuto();const inC=(p,v)=>{const c=pCol(p);return c!=null&&isKitCode(v)?KIT.recolor(v,c):v};lkPpl().forEach(p=>{const v=S.gIn?.[p.id]?.av,w=inC(p,v);if(w!==v){S.gIn[p.id].av=w;S.db.doc('stage/g-'+p.id).set({av:w},{merge:true}).catch(()=>{})}});const used=new Set([...lkPpl().map(p=>S.gIn?.[p.id]?.av).filter(v=>v!=null)]);lkPpl().forEach(p=>{if(pChr(p)||S.gIn?.[p.id]?.av!=null)return;const nm=String(p.name||'').trim(),ia=inC(p,S.invAv?.[nm]??S.state?.pre?.av?.[nm]);if((typeof ia==='number'||isKitCode(ia))&&!used.has(ia)){used.add(ia);S.gIn=S.gIn||{};S.gIn[p.id]={...(S.gIn[p.id]||{}),av:ia};S.db.doc('stage/g-'+p.id).set({av:ia},{merge:true}).catch(()=>{});return}if(!ROOM.legacy&&window.KIT&&KIT.loaded){const gg=genderOf(p)||S.state?.pre?.g?.[String(p.name||'').trim()],g=gg==='f'?'f':gg==='m'?'m':Math.random()<.5?'m':'f',v=KIT.random(g,[...used],pCol(p));used.add(v);S.gIn=S.gIn||{};S.gIn[p.id]={...(S.gIn[p.id]||{}),av:v};S.db.doc('stage/g-'+p.id).set({av:v},{merge:true}).catch(()=>{});return}
   const free=[...Array(LK_MINI).keys()].filter(i=>!used.has(i)&&lkFree(i)),v=free.length?free[Math.floor(Math.random()*free.length)]:Math.floor(Math.random()*LK_MINI);used.add(v);S.gIn=S.gIn||{};S.gIn[p.id]={...(S.gIn[p.id]||{}),av:v};S.db.doc('stage/g-'+p.id).set({av:v},{merge:true}).catch(()=>{})})}
@@ -13816,6 +13836,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 216 · 18/12 21:43';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 216d · 19/12 09:49';document.body.appendChild(t)}
 boot();
 </script>
