@@ -3558,7 +3558,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1797684045';
+const BUILDV='1797686117';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -7805,7 +7805,7 @@ function scBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),tb=cf.rules?scTownBack
   const signH=(c,eb,ti)=>`<div class="scsign off" id="scsign"><div data-course="${c}"><img src="img/badge-${c}.webp" alt=""><p class="sceb">${esc(eb)}</p><h2>${esc(ti)}</h2></div></div>`;
   const midH=A.mid?`${signH(cf.course,A.eb,A.ti)}${A.vis?`<div class="scvis scmid" dir="ltr" id="scvis">${A.vis}</div>`:''}`:'';
   cv.innerHTML=`<div class="st scst" id="scst" dir="${EN?'ltr':'rtl'}">
-    <div class="scgym" id="scgym" data-k="${k}" data-c="${G.t*k}" style="left:${gx}px;top:${gy}px;width:${W}px;height:${H}px">${twGymInner(G,k,null)}</div>
+    <div class="scgym" id="scgym" data-k="${k}" data-c="${G.t*k}" style="left:${gx}px;top:${gy}px;width:${W}px;height:${H}px${ROOM.legacy?'':';isolation:isolate'}">${twGymInner(G,k,null)}</div>
     <div class="twname scnm" id="scnm">${ll(...(TW_NAME[cf.town||tb||twMiniTown()]||TW_NAME.pewter))} · GYM</div>
     ${cf.jy?`<div class="lsmap mnmap jymap off" id="lsmap" style="left:${(1920-MN_BW)/2}px;top:40px;width:${MN_BW}px;height:${MN_BH}px;background:#000"><div id="mnw"></div><div class="lsname">${ll('הג׳ים של סינבאר','CINNABAR GYM')}</div></div>`:''}
     ${A.rules?A.board:A.mid?midH:`<div class="scmap off" id="scmap"><div class="scmapin" id="scmapin"><img class="tm" src="invite/img/townmap.png" alt="">${mk}<i class="scdn" id="scdn"></i></div></div>
@@ -8098,7 +8098,7 @@ function mnWalk(k,pts,end,v,cb){const el=mnEl(k);if(!el)return;mnPut(k,pts[0],en
 const mnGo=(k,a,b,end,v,cb)=>mnWalk(k,mnPath(S.mn.world,a,b),end,v,cb);
 function mnSay(k,html,cls){const el=mnEl(k);if(!el)return;el.querySelector('.lsbub')?.remove();if(html)el.insertAdjacentHTML('beforeend',`<i class="lsbub ${cls||''}">${html}</i>`)}
 // the camera: fit a map rectangle into the stage box (a map smaller than the box is centred)
-function mnCam(r,anim){const inn=$('#mnin');if(!inn)return;const[w,h]=MN_MAP[S.mn.world].slice(1),c=Math.min(MN_BW/((r[2]-r[0])*MN_Z),MN_BH/((r[3]-r[1])*MN_Z)),W=w*MN_Z*c,H=h*MN_Z*c;
+function mnCam(r,anim){const inn=$('#mnin');if(!inn)return;const[w,h]=MN_MAP[inn.dataset.m||S.mn.world].slice(1),c=Math.min(MN_BW/((r[2]-r[0])*MN_Z),MN_BH/((r[3]-r[1])*MN_Z)),W=w*MN_Z*c,H=h*MN_Z*c;
   let tx=MN_BW/2-(r[0]+r[2])/2*MN_Z*c,ty=MN_BH/2-(r[1]+r[3])/2*MN_Z*c;tx=W<=MN_BW?(MN_BW-W)/2:Math.min(0,Math.max(MN_BW-W,tx));ty=H<=MN_BH?(MN_BH-H)/2:Math.min(0,Math.max(MN_BH-H,ty));
   const tr=`translate(${tx}px,${ty}px) scale(${c})`;if(inn.style.transform===tr)return;if(!anim)inn.classList.add('nott');inn.style.transform=tr;if(!anim){void inn.offsetWidth;inn.classList.remove('nott')}}
 const MN_CAM={room:[0,0,413,345],tv:[116,12,214,80],moon:[330,150,712,380]},MN_TV=[142,30,188,62];
@@ -9748,12 +9748,12 @@ function apMini(){return S.apMini||(S.apMini={img:'img/ap-flat.png',t:16,w:318,h
 // worlds of ep-2 / rk-4 / pv-3 / x-trait / g-mew / op-4) shows the same. A gym's cut-out view is widened where its thing lies outside the old one (phones keep the old, pview).
 // sp: the places (tiles, like the seats), handed out in this order; w: the places for a gym world whose stage covers some of them.
 // round 219: Pewter, Celadon and Viridian have a picture with more boulders / flowers / arrow tiles (app/gym_extra_build.py).
-if(!ROOM.legacy){Object.entries({gym:[.5,2.6,10.5,14],gym2:[2.6,1,13.4,12.2],gym3:[7.3,5.9,20.7,15.6],gym4:[0,1,10,12],gym5:[0,1,10,13],gym6:[1,3,11,15.2],gym7:[2.5,10,11.5,17.2],gym8:[.6,.3,10.4,13.6]}).forEach(([k,v])=>{const G=TOWN[k];if(G){G.pview=G.view;G.view=v}});
+if(!ROOM.legacy){Object.entries({gym:[.5,2.6,10.5,14],gym2:[2.6,1,13.4,12.2],gym3:[7.3,5.9,20.7,15.6],gym4:[0,1,16,18],gym5:[0,1,10,13],gym6:[1,3,11,15.2],gym7:[2.5,10,11.5,17.2],gym8:[.6,.3,10.4,13.6]}).forEach(([k,v])=>{const G=TOWN[k];if(G){G.pview=G.view;G.view=v}});
   ['gym','gym4','gym6'].forEach(k=>{if(TOWN[k])TOWN[k].img=`img/tw-${k}-b.webp`});MN_MAP.gym[0]='img/tw-gym6-b.webp'}
 const GP={'img/tw-gym2.webp':{k:'wat',sp:[[5.1,5.4],[11.7,2.7],[6,8.7],[12,9.3],[4.3,2.7],[10.6,5.4],[7.7,8.7],[13.1,3.1],[12.8,11],[10.7,10.9],[2.8,9.2],[5.2,11.4],[2.7,5.4],[13.6,6.4]]},
  'img/tw-gym7.webp':{k:'nin',sp:[[4.8,11.3],[9.7,11.3],[3.1,12.9],[11,12.9],[4.9,13.4],[9.5,13.4],[7,10.7],[3.2,10.7],[11,10.9],[3.2,16.9],[11,16.9],[5.6,17.2],[8.5,17.2],[7,17.3]],w:[[3.2,12.6],[10.9,12.6],[1.9,13.3],[12.3,13.3],[3.3,14.1],[11,14.1],[2.1,14.9],[12.1,14.9],[4.5,13.2],[9.7,13.2]]},
  // boulders: the Pokémon's feet on top of each (the middle of a boulder minus half a tile)
- 'img/tw-gym-b.webp':{k:'roc',max:3,sp:[[2.4,13.35],[8.6,13.35],[1.9,10.45],[9.1,10.45],[3.5,4.55],[.8,13.35],[10.2,13.35],[7.5,4.55],[.5,9.55],[10.5,9.55],[1.7,8.75],[9.3,8.75],[.5,7.55],[10.5,7.55]]},
+ 'img/tw-gym-b.webp':{k:'roc',max:3,sp:[[2.4,13.35],[8.6,13.35],[1.9,10.45],[9.1,10.45],[4.5,2.55],[.8,13.35],[10.2,13.35],[7.5,4.55],[.5,9.55],[10.5,9.55],[1.7,8.75],[9.3,8.75],[.5,7.55],[10.5,7.55]]},
  // beside the bins (x 1 3 5 7 9, y 10 and 12): they go from one to another all the time, like the player in the game
  'img/tw-gym5.webp':{k:'bin',max:5,gap:[300,900],sp:[[5,10.85],[3,12.85],[7,10.85],[1,10.85],[9,12.85],[4,9.9],[6,11.9],[2,11.9],[8,9.9],[5,12.85],[3,10.85],[7,12.85],[9,10.85],[1,12.85],[0,9.9],[10,11.9],[0,11.9],[10,9.9],[2,9.9],[4,11.9],[6,9.9],[8,11.9]]},
  // the first eight by the flowers (six of them at the back), the others nap; w: the hall of rk-4 (the table, Oak and Team Rocket stand in the middle)
@@ -9761,12 +9761,14 @@ const GP={'img/tw-gym2.webp':{k:'wat',sp:[[5.1,5.4],[11.7,2.7],[6,8.7],[12,9.3],
  // the leader's room and the room below it, each with its quiz machines; w: the worlds of g-mew / op-4, where the room below belongs to the story
  'img/tw-gym8.webp':{k:'fir',max:3,sp:[[1.2,4.3],[3.6,12.6],[9,4.3],[7.4,12.6],[5.5,11.2],[2.5,5],[1.3,13.5],[8.2,5.5],[9,13.5],[4.4,10],[6.5,10],[9.1,5.8],[1.3,5.7],[5.5,13.4]],
   w:[[1.2,4.3],[9,4.3],[2.5,5],[8.2,5.5],[1.3,5.6],[9.1,5.8],[2.4,6.2],[1.2,6.8],[9.2,7],[2.5,3.8],[8.2,3.8],[6.9,2.7],[3.6,2.7],[4.6,2.7]]},
- 'img/tw-gym4-b.webp':{k:'spi',max:3,gap:[600,1600],sp:[[6,9],[2,10.9],[5,7],[8.2,3],[7,4],[1,10.9],[6,3],[6,6],[1.1,12],[4.1,6],[9.3,3],[.1,12],[5,3],[7,5.4]]},
+ // spread over the maze; w: Bill's part before Monica's door (ap-8), where the camera ends above the lowest rooms
+ 'img/tw-gym4-b.webp':{k:'spi',max:4,gap:[500,1400],sp:[[6,9],[13,7],[2,10.9],[8,3],[10,13],[8,17],[14,3],[5,7],[13,10.9],[15,16],[1.1,13],[11,17],[6,4],[16,10]],
+  w:[[6,9],[13,7],[2,10.9],[8,3],[10,13],[14,3],[5,7],[13,10.9],[16,10],[1.1,13],[8,10.9],[6,4],[10,7],[15,13]]},
  'img/tw-gym3.webp':{k:'tel',max:3,sp:[[10.6,11.2],[17.5,11.2],[12,10.3],[16.2,10.3],[10.2,12.5],[18.2,12.6],[10.1,14],[18.2,13.9],[11.6,12],[16.5,12],[10.6,15.1],[16.3,15.2],[12.4,15.2],[14.4,15.2]],w:[[10.1,12.4],[17.9,12.3],[10.1,13.6],[17.9,13.5],[11.4,12.6],[16.6,12.6],[10.1,14.8],[12.7,12.8],[15.3,12.8],[14,12.8]]}};
 // Saffron's pads in the rooms next door, inside the view, and one step from each; Viridian's arrow tiles
 const GP_PAD=[18,14.9],GP_FAR=[[8,12,8,13.3],[20,12,20.2,13.3],[8,15,8,13.9],[20,15,20.2,13.9],[12,7,13.1,6.9],[16,7,14.9,6.9]];
 const GP_ARW={'11,3':'r','18,3':'d','4,10':'d','16,13':'d','19,14':'u','5,17':'r','4,18':'r','13,21':'l','13,22':'l','0,20':'u','1,20':'u','19,2':'l','5,2':'r','10,2':'d','0,10':'r','3,11':'l','6,12':'u'};
-const GP_STOP=['10,5','4,12','6,7'],GP_DIR={l:[-1,0],r:[1,0],u:[0,-1],d:[0,1]};
+const GP_STOP=['10,5','4,12','6,7','15,3'],GP_DIR={l:[-1,0],r:[1,0],u:[0,-1],d:[0,1]};
 // the shortest way over free tiles; a and b may stand on a tile that isn't free; go = where a step onto a tile really ends (Viridian's arrows)
 function gpBfs(free,a,b,go){const k=t=>t[0]+','+t[1],P=new Map([[k(a),null]]),q=[a];while(q.length){const c=q.shift();if(k(c)===k(b))break;
     for(const[dx,dy]of Object.values(GP_DIR)){const s=[c[0]+dx,c[1]+dy];if(!free(...s)&&k(s)!==k(b))continue;const e=go?go(s):s;if(P.has(k(e)))continue;P.set(k(e),{c,s,e});q.push(e)}}
@@ -9852,10 +9854,10 @@ const GP_ACT={
       await gpWait(700);await gpWalk(key,id,[...way.slice().reverse(),[hx,hy]],v0)}finally{delete G.q[qk]}},
   // Viridian, like in the games: it walks through the maze, steps on an arrow tile and is sent off spinning until a stop pad, a wall or the next arrow; then it finds its way home
   // (an arrow on the way sends it off too)
-  async spi(key,G,id,m,hx,hy){const gr=LGP_GRID['img/tw-gym4.webp'],at=(x,y)=>gr[y]?.[x]??'#',arw=(x,y)=>GP_ARW[x+','+y],stop=(x,y)=>at(x,y)==='Y'||GP_STOP.includes(x+','+y),free=(x,y)=>at(x,y)!=='#';
+  async spi(key,G,id,m,hx,hy){const gr=LGP_GRID['img/tw-gym4.webp'],at=(x,y)=>gr[y]?.[x]??'#',arw=(x,y)=>GP_ARW[x+','+y],stop=(x,y)=>at(x,y)==='Y'||GP_STOP.includes(x+','+y),yMax=G.sp===G.D.w?13:18,free=(x,y)=>x<17&&y<=yMax&&at(x,y)!=='#';
     const slide=(x,y)=>{const o=[];let d=arw(x,y),n=0;while(d&&n++<40){const[dx,dy]=GP_DIR[d];if(!free(x+dx,y+dy))break;x+=dx;y+=dy;o.push([x,y]);if(stop(x,y))break;d=arw(x,y)||d}return o},end=t=>arw(...t)?slide(...t).at(-1)||t:t;
     const run=async(st,tail)=>{let k=0;for(const o of st){await gpWalk(key,id,[o.s],3);if(!arw(...o.s))continue;const L=slide(...o.s);for(const[x,y]of L){m.x=x;m.y=y;m.d='lurd'[k++%4];gpMove(key,id,115);await gpWait(58);m.d='lurd'[k++%4];gpTurn(key,id);await gpWait(57)}for(let i=0;i<3;i++){gpFace(key,id,'lurd'[k++%4]);await gpWait(90)}gpFace(key,id,'d');await gpWait(650)}if(tail)await gpWalk(key,id,[tail],3)};
-    const home=gpRound({x:hx,y:hy}),busy=new Set(Object.values(G.m).map(q=>q.arw)),go=[[5,2],[0,10],[3,11],[6,12],[4,10],[10,2]].filter(a=>!busy.has(a.join())).map(a=>{const nb=Object.values(GP_DIR).map(([dx,dy])=>[a[0]-dx,a[1]-dy]).filter(t=>free(...t)&&!arw(...t)).map(t=>{const p=t.join()===home.join()?[]:gpBfs(free,home,t,end);return p&&{a,p:[...p,{s:a}]}}).filter(Boolean).sort((x,y)=>x.p.length-y.p.length)[0];return nb}).filter(o=>o&&o.p.length<17).sort((x,y)=>x.p.length-y.p.length).slice(0,2);
+    const home=gpRound({x:hx,y:hy}),busy=new Set(Object.values(G.m).map(q=>q.arw)),go=[[5,2],[0,10],[3,11],[6,12],[4,10],[10,2],[11,3],[16,13],[5,17],[4,18]].filter(a=>!busy.has(a.join())&&slide(...a).length>1).map(a=>{const nb=Object.values(GP_DIR).map(([dx,dy])=>[a[0]-dx,a[1]-dy]).filter(t=>free(...t)&&!arw(...t)).map(t=>{const p=t.join()===home.join()?[]:gpBfs(free,home,t,end);return p&&{a,p:[...p,{s:a}]}}).filter(Boolean).sort((x,y)=>x.p.length-y.p.length)[0];return nb}).filter(o=>o&&o.p.length<17).sort((x,y)=>x.p.length-y.p.length).slice(0,2);
     if(!go.length)return;const g=go[Math.floor(Math.random()*go.length)];m.arw=g.a.join();
     try{await run(g.p);const back=gpBfs(free,gpRound(m),home,end);if(back)await run(back,[hx,hy]);else gpPut(key,id,{x:hx,y:hy})}finally{delete m.arw}}};
 // only the picture turns, the glide goes on
@@ -10773,10 +10775,10 @@ const AP_RAC=['img/frf-rachelw.webp','img/frf-rachel.webp']; // Rachel's big spr
 function apLc(lc,src){if(!lc)return;lc.src=src;lc.style.translate=src===AP_RAC[1]?(EN?5:-96)*((lc.offsetHeight||430)/300)+'px 0':''}
 function apWorldHTML(w){const Z=MN_Z,pl=S.apPl||[];
   if(w==='gym'){const[img,mw,mh]=MN_MAP.vgym,[dx,dy]=apT(...AP_G.door);
-    return `<div class="lsin apin" id="mnin" style="width:${mw*Z}px;height:${mh*Z}px"><img class="lsimg" src="${img}" alt="" style="width:${mw*Z}px;height:${mh*Z}px">${apActor('bill')}${pl.map(id=>apActor('p:'+id)).join('')}</div>`}
+    return `<div class="lsin apin" id="mnin"${ROOM.legacy?'':' data-m="vgym"'} style="width:${mw*Z}px;height:${mh*Z}px"><img class="lsimg" src="${img}" alt="" style="width:${mw*Z}px;height:${mh*Z}px">${apActor('bill')}${pl.map(id=>apActor('p:'+id)).join('')}</div>`}
   const[img,mw,mh]=MN_MAP.apt;
   return `<div class="lsin apin" id="mnin" style="width:${mw*Z}px;height:${mh*Z}px"><img class="lsimg" src="${img}" alt="" style="width:${mw*Z}px;height:${mh*Z}px"><img class="apcls" id="apcls" src="img/ap-closet.png" alt="" style="left:${AP_A.cls[0]*Z}px;top:${AP_A.cls[1]*Z}px"><img class="apbd" id="apbd" src="img/ap-bdoor.png" alt="" style="left:${AP_A.bd[0]*Z}px;top:${AP_A.bd[1]*Z}px">${['cpmon','cpros','cpjoe','cpcha','cppho','cpracw','cprac','bill'].map(k=>apActor(k)).join('')}${pl.map(id=>apActor('p:'+id)).join('')}</div>`}
-function apSetWorld(w){if(S.mn.world===w&&$('#mnin'))return;S.mn.world=w;$('#mnw').innerHTML=apWorldHTML(w);$('#mnname').textContent=w==='gym'?ll('הג׳ים של ויררידיאן','VIRIDIAN GYM'):ll('הדירה של מוניקה','MONICA\'S APARTMENT');mnCam(w==='gym'?AP_G.cam:AP_A.cam,false)}
+function apSetWorld(w){if(S.mn.world===w&&$('#mnin'))return;S.mn.world=w;$('#mnw').innerHTML=apWorldHTML(w);$('#mnname').textContent=w==='gym'?ll('הג׳ים של ויררידיאן','VIRIDIAN GYM'):ll('הדירה של מוניקה','MONICA\'S APARTMENT');mnCam(w==='gym'?ROOM.legacy?AP_G.cam:[0,0,304,226]:AP_A.cam,false);if(w==='gym')gpIn('vgym',(S.apPl||[]).map(person).filter(Boolean),66)}
 function apEnter(it,atEnd){const C=S.sc,n=scBeats(it.id).length;C.b=atEnd?n-1:0;S.mn=S.mn||{};S.mn.world='';
   const pl=mnPpl();S.mnN={};pl.forEach(({p,n})=>S.mnN['p:'+p.id]=n);S.apPl=pl.slice(0,AP_SPOT.length).map(({p})=>p.id);
   S.ap={lol:atEnd?Object.fromEntries(AP_L().map((l,i)=>[i,1])):{},seen:{},cuts:0,to:[]};AP_RAC.forEach(u=>{const i=new Image();i.src=u});apBuild(it,!atEnd);apApply(C.b,!atEnd);if(!atEnd)music(null)}
@@ -10877,7 +10879,7 @@ function ofrGym(){const G=TOWN.gym,k=OFK,c=G.t*k,W=G.w*k,H=G.h*k,at=(x,y)=>`left
   // everyone sits, the subject too (only the friends come up to the stage, ofrList); same seats as the mini map
   const P=gamePlayers().filter(p=>!isPresenter(p)).slice(0,G.seats.length);
   return `<div class="ofgym" style="width:${W}px;height:${H}px"><img class="twgimg" src="${G.img}" alt="" style="width:${W}px;height:${H}px;left:0;top:0">${lectHTML(G,k,at,G.lect[0],G.lect[1])}`+
-    P.map((p,i)=>{const[x,y]=G.seats[i],n=twAv(p);return `<div class="twseat ofp" data-p="${p.id}" data-x="${x}" data-y="${y}" data-sx="${x}" data-sy="${y}" style="${at(x,y)};z-index:${Math.round(y*10)}"><i class="lks" style="${owStyle(n)};background-position:${owPos(n,'u',0)};transform:scale(${(k/2).toFixed(3)})"></i><b class="ofnm">${esc(p.name)}</b></div>`}).join('')+`</div>`}
+    P.map((p,i)=>{const[x,y]=G.seats[i],n=twAv(p);return `<div class="twseat ofp" data-p="${p.id}" data-x="${x}" data-y="${y}" data-sx="${x}" data-sy="${y}" style="${at(x,y)};z-index:${Math.round(y*10)}"><i class="lks" style="${owStyle(n)};background-position:${owPos(n,'u',0)};transform:scale(${(k/2).toFixed(3)})"></i><b class="ofnm">${esc(p.name)}</b></div>`}).join('')+gpHTML(G.img,P,c,Math.round(30*k*(G.cs||1)),0,0,10)+`</div>`}
 function ofrWalk(id,up){const el=document.querySelector(`.ofgym .ofp[data-p="${id}"]`);if(!el)return;const G=TOWN.gym,c=G.t*OFK,p=person(id),n=twAv(p||{id}),sp=el.querySelector('.lks');
   const x0=+el.dataset.x,y0=+el.dataset.y,sx=+el.dataset.sx,sy=+el.dataset.sy,[lx,ly]=G.lect;
   // around the rows, never through them: into the empty gap above your row, along it to the side, up the side, across the front, onto the stage
@@ -14102,6 +14104,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 219 · 19/12 14:40';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 220 · 19/12 15:15';document.body.appendChild(t)}
 boot();
 </script>
