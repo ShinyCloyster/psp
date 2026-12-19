@@ -3558,7 +3558,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1797686117';
+const BUILDV='1797687837';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -8081,7 +8081,7 @@ function mnActorHTML(k,name){const s=mnSpr(k);return `<div class="lsp mna" data-
 // P = the player's drawn cell (px), the same proportions as gymMonHTML (mon 30/34 of the cell, half a tile = .235 cell to the side)
 const gpWorld=w=>MN_MAP[w]?MN_MAP[w][0]:'';
 // round 217: in a world that is one of the spread-out gyms (Cerulean in ep-2, Fuchsia in pv-3) the Pokémon stand in the room (gpIn), not beside their trainers
-function gpIn(w,ppl,P,c){const img=gpWorld(w),inn=$('#mnin');if(!inn||!gpOf(img))return;inn.querySelectorAll('.gpm').forEach(e=>e.remove());inn.insertAdjacentHTML('beforeend',gpHTML(img,ppl,c||16*MN_Z,Math.round(P*30/34),0,0,16,true))}
+function gpIn(w,ppl,P,c,set){const img=gpWorld(w),inn=$('#mnin');if(!inn||!gpOf(img))return;inn.querySelectorAll('.gpm').forEach(e=>e.remove());inn.insertAdjacentHTML('beforeend',gpHTML(img,ppl,c||16*MN_Z,Math.round(P*30/34),0,0,16,set||true))}
 function mnMonHTML(pid,P,wld){if(wld&&gpOf(gpWorld(wld)))return '';const q=partyLead(pid);if(!q)return '';const w=Math.round(P*30/34),zz=[...String(pid)].reduce((a,ch)=>a+ch.charCodeAt(0),0)%3===0;
   return `<i class="twfm mnfm${zz?' zz':''}${wmBigC(q.sp)}" style="--w:${w}px;width:${w}px;height:${w}px;left:${Math.round(-w/2+P*.3)}px;top:${Math.round(-w*.9+P*.06)}px;background-size:${w*2}px ${WM.length*w*4}px;background-position:0 ${-(q.sp*4+1)*w}px"></i>`}
 const mnEl=k=>document.querySelector(`#mnin .mna[data-k="${k}"]`);
@@ -9758,9 +9758,10 @@ const GP={'img/tw-gym2.webp':{k:'wat',sp:[[5.1,5.4],[11.7,2.7],[6,8.7],[12,9.3],
  'img/tw-gym5.webp':{k:'bin',max:5,gap:[300,900],sp:[[5,10.85],[3,12.85],[7,10.85],[1,10.85],[9,12.85],[4,9.9],[6,11.9],[2,11.9],[8,9.9],[5,12.85],[3,10.85],[7,12.85],[9,10.85],[1,12.85],[0,9.9],[10,11.9],[0,11.9],[10,9.9],[2,9.9],[4,11.9],[6,9.9],[8,11.9]]},
  // the first eight by the flowers (six of them at the back), the others nap; w: the hall of rk-4 (the table, Oak and Team Rocket stand in the middle)
  'img/tw-gym6-b.webp':{k:'gra',max:3,fl:8,wf:4,sp:[[3,13.05],[9,13.05],[1.1,13.05],[10.9,13.05],[4.1,6.2],[2,15.05],[10,15.05],[8.1,6.2],[1,8.9],[11,8.5],[2.1,7.6],[10,7.4],[2.1,4.9],[10,4.9]],w:[[1.1,13.05],[10.9,13.05],[3,13.05],[9,13.05],[1,14.3],[11,14.3],[2.1,8.7],[9.9,8.7],[1,9.1],[11,8.6],[2.2,17.8],[9.8,17.8],[3.4,17.9],[8.6,17.9]]},
- // the leader's room and the room below it, each with its quiz machines; w: the worlds of g-mew / op-4, where the room below belongs to the story
+ // the leader's room and the room below it, each with its quiz machines; w: op-4's Joey (the room below belongs to the story), m: g-mew (Mew): a few here, the rest in the rooms below and beside
  'img/tw-gym8.webp':{k:'fir',max:3,sp:[[1.2,4.3],[3.6,12.6],[9,4.3],[7.4,12.6],[5.5,11.2],[2.5,5],[1.3,13.5],[8.2,5.5],[9,13.5],[4.4,10],[6.5,10],[9.1,5.8],[1.3,5.7],[5.5,13.4]],
-  w:[[1.2,4.3],[9,4.3],[2.5,5],[8.2,5.5],[1.3,5.6],[9.1,5.8],[2.4,6.2],[1.2,6.8],[9.2,7],[2.5,3.8],[8.2,3.8],[6.9,2.7],[3.6,2.7],[4.6,2.7]]},
+  w:[[1.2,4.3],[15,5.3],[17.6,6.3],[9,4.3],[15.4,12.9],[20,5],[17.2,11.2],[2.4,5.4],[20.4,13],[13.6,7],[18.4,14],[8.2,5.5],[14,14.3],[20.6,7.2]],
+  m:[[1.2,4.3],[3.6,12.6],[15,5.3],[7.4,12.4],[17.6,6.3],[15.4,12.9],[5.5,11],[18.6,4.4],[17.2,11.2],[2.4,5.4],[13.6,7],[1.3,13.1],[18.4,13],[8.9,13]]},
  // spread over the maze; w: Bill's part before Monica's door (ap-8), where the camera ends above the lowest rooms
  'img/tw-gym4-b.webp':{k:'spi',max:4,gap:[500,1400],sp:[[6,9],[13,7],[2,10.9],[8,3],[10,13],[8,17],[14,3],[5,7],[13,10.9],[15,16],[1.1,13],[11,17],[6,4],[16,10]],
   w:[[6,9],[13,7],[2,10.9],[8,3],[10,13],[14,3],[5,7],[13,10.9],[16,10],[1.1,13],[8,10.9],[6,4],[10,7],[15,13]]},
@@ -9775,8 +9776,8 @@ function gpBfs(free,a,b,go){const k=t=>t[0]+','+t[1],P=new Map([[k(a),null]]),q=
   if(!P.has(k(b)))return null;const o=[];for(let p=P.get(k(b));p;p=P.get(k(p.c)))o.unshift(p);return o}
 const gpRound=m=>[Math.round(m.x),Math.round(m.y)];
 const gpOf=img=>ROOM.legacy?null:GP[String(img||'').split('?')[0]]||null;
-const gpKey=(img,world)=>String(img||'').split('?')[0]+(world&&gpOf(img)?.w?'|w':'');
-function gpState(img,P,world){const D=gpOf(img);if(!D)return null;const key=gpKey(img,world),A=S.gpA||(S.gpA={}),G=A[key]||(A[key]={D,sp:world&&D.w?D.w:D.sp,m:{},busy:0,next:Date.now()+2500});
+const gpKey=(img,world)=>String(img||'').split('?')[0]+(world&&gpOf(img)?.w?'|'+(gpOf(img)[world]?world:'w'):'');
+function gpState(img,P,world){const D=gpOf(img);if(!D)return null;const key=gpKey(img,world),A=S.gpA||(S.gpA={}),G=A[key]||(A[key]={D,sp:world&&D.w?D[world]||D.w:D.sp,m:{},busy:0,next:Date.now()+2500});
   P.forEach((p,i)=>{if(G.m[p.id])return;const used=new Set(Object.values(G.m).map(m=>m.s));let j=G.sp.findIndex((_,q)=>!used.has(q));if(j<0)j=i%G.sp.length;G.m[p.id]={s:j,x:G.sp[j][0],y:G.sp[j][1],d:D.k==='bin'&&(G.sp[j][0]%2)?'u':'d',on:1,nap:D.k==='gra'&&j>=(G.sp===D.w?D.wf:D.fl)?1:0}});return G}
 const gpSf=d=>({u:0,r:1,l:2,d:3}[d]??3)*100/3+'%';
 const gpBg=(sp,d,w)=>{const r=d==='u'?0:d==='d'?1:2;return `${-(sp*4+r)*w}px`};
@@ -9846,7 +9847,8 @@ const GP_ACT={
   // Cinnabar: a question at a quiz machine of its own room, right or wrong (a wrong answer smokes); while the whole gym is on the screen also at the machines further in
   async fir(key,G,id,m,hx,hy){const r=Math.random,L=hy>9,big=L&&!!document.querySelector('#scgym:not(.gone) .gpm')&&r()<.45,v=[5.4,13.6],
       Q=big?[[1.2,20.75,[v,[5.4,19.6],[4.4,21.7],[1.2,21.8]]],[2.25,20.75,[v,[5.4,19.6],[4.4,21.7],[2.25,21.8]]],[13.3,20.75,[v,[5.4,22.5],[12.6,24.8],[13.3,22]]],[14.4,20.75,[v,[5.4,22.5],[12.6,24.8],[14.4,22]]]]
-        :L?[[1.2,11.75,[[1.2,12.8]]],[2.25,11.75,[[2.25,12.8]]]]:hx<5?[[1.2,2.75,[[1.2,3.8]]],[2.25,2.75,[[2.25,3.8]]]]:[...(G.sp===G.D.w?[]:[[8,2.75,[[8,3.8]]]]),[9,2.75,[[9,3.8]]]];
+        :hx>12?L?[13.3,14.3].map(x=>[x,11.75,hy<12?[[hx,12.8],[x,12.8]]:[[x,12.8]]]):[16.3,17.3].map(x=>[x,2.75,[[x,3.8]]])
+        :L?[[1.2,11.75,[[1.2,12.8]]],[2.25,11.75,[[2.25,12.8]]]]:hx<5?[[1.2,2.75,[[1.2,3.8]]],[2.25,2.75,[[2.25,3.8]]]]:[...(G.sp!==G.D.sp?[]:[[8,2.75,[[8,3.8]]]]),[9,2.75,[[9,3.8]]]];
     G.q=G.q||{};const fr=Q.filter(q=>!G.q[q[0]+','+q[1]]);if(!fr.length){await gpHop(key,id,null,null,260,.3);return}
     const[qx,qy,way]=fr[Math.floor(r()*fr.length)],qk=qx+','+qy,v0=big?4:2.2;G.q[qk]=1;
     try{await gpWalk(key,id,[...way,[qx,qy]],v0);gpFace(key,id,'u');gpFx(key,qx,qy,'gpask',1300);await gpWait(1500);const ok=r()<.6;gpFx(key,qx,qy,ok?'gpyes':'gpno',1200);
@@ -10174,7 +10176,7 @@ function exApply(b,anim){const C=S.sc,B=scBeats(C.id);++C.run;clearInterval(S.sc
 // way and the pull, left for the last course (named, not explained). Bill: off to the Mansion, I'll wait for you in Viridian (he and Ditto
 // teleport away). Round 113b (Eyal): Seviper/Rayquaza and the legendaries line dropped.
 // Reuses the Mt. Moon actors (mnActorHTML/mnPut/mnWalk/mnCam on #mnin, world 'bgym'). Sprites: python app/mew_build.py.
-const BS_F=.625,BS_IMG='img/tw-gym8.webp?v=129b',BS_CAM=[8,0,178,150];
+const BS_F=.625,BS_IMG='img/tw-gym8.webp?v=129b',BS_CAM=ROOM.legacy?[8,0,178,150]:[8,0,320,232];   // round 221 (Eyal): a wider look, it was too crowded
 MN_MAP.bgym=[BS_IMG,1000*BS_F,727*BS_F];
 Object.assign(MN_SPR,{mew:['img/bs-mew.png',42,48,4,4,2,[0,1,2,3]],ditto:['img/bs-ditto.png',34,28,4,4,2,[0,1,2,3]]});
 Object.assign(MN_SC,{mew:.62,ditto:.46});
@@ -10228,7 +10230,7 @@ function bsBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),bar=scSec(cf.bar)?.que
     <img class="sclect${fresh?' rise':''}" id="sclect" src="img/tr-bill.webp" alt="">
     <div class="scbox${fresh?' rise':''}"><b class="scname">${ll(...cf.name)}</b><p class="sctx" id="sctx"></p><div class="scmini off" id="twmini"></div></div></div>`;
   S.mn.world=''}
-const bsGp=()=>{const s=mnSpr('p:x');gpIn('bgym',mnPpl().slice(0,TOWN.gym8.seats.length).map(x=>x.p),s.w*s.s,26*BS_F*MN_Z)};
+const bsGp=set=>{const s=mnSpr('p:x');gpIn('bgym',mnPpl().slice(0,TOWN.gym8.seats.length).map(x=>x.p),s.w*s.s,26*BS_F*MN_Z,set)};
 function bsWorldHTML(){const G=TOWN.gym8,pl=mnPpl().slice(0,G.seats.length);S.mnN={};pl.forEach(({p,n})=>S.mnN['p:'+p.id]=n);const[,w,h]=MN_MAP.bgym,W=w*MN_Z,H=h*MN_Z;
   return `<div class="lsin exin bsin" id="mnin" style="width:${W}px;height:${H}px"><img class="lsimg" src="${BS_IMG}" alt="" style="width:${W}px;height:${H}px">${['bill','mew','ditto'].map(k=>mnActorHTML(k)).join('')}${pl.map(({p})=>mnActorHTML('p:'+p.id,p.name)).join('')}</div>`}
 // Mew into Ditto: both as white silhouettes, swapping faster and faster, then Ditto and a flash (Transform)
@@ -10265,7 +10267,7 @@ function bsStage(k,into,run){const K=BS_K,P=BS_P,G=TOWN.gym8,st=bsState(k),live=
     S.bsTo2=setTimeout(()=>{if(!live())return;mnFlash(at);sfx('sfx-ball-poof',.4);mnPut('ditto',null)},700)},2600)}
 function bsApply(b,anim){const C=S.sc,B=scBeats(C.id);++C.run;clearInterval(S.scT);C.typing=C.fly=0;const st=$('#scst');if(!st)return;
   const run=C.run,into=anim?b:-1;st.dataset.k=b;
-  if(S.mn.world!=='bgym'||!$('#mnin')){S.mn.world='bgym';$('#mnw').innerHTML=bsWorldHTML();bsGp()}
+  if(S.mn.world!=='bgym'||!$('#mnin')){S.mn.world='bgym';$('#mnw').innerHTML=bsWorldHTML();bsGp('m')}
   bsStage(b,into,run);$('#bsh2').textContent=BS_H(b);
   // the chart waits for Ditto's transform before it changes
   clearTimeout(S.bsCh);if(into===BS_K.ditto){S.bsCh=setTimeout(()=>{if(S.sc?.run===run)bsChart(b,true)},2300)}else bsChart(b,anim);
@@ -14104,6 +14106,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 220 · 19/12 15:15';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 221 · 19/12 15:44';document.body.appendChild(t)}
 boot();
 </script>
