@@ -29,6 +29,7 @@
 <script src="config.js"></script>
 <script src="strings.js"></script>
 <script src="../kit.js?v=216"></script>
+<script src="../partner.js?v=222"></script>
 <style>
 /* round 196, the sunset: ink on peach paper; navy is gone. The sky itself is at the end of the sheet */
 :root{--night:#3B2633;--ink:#3B2633;--soft:#5E4250;--wine:#8A2F3C;--cream:#FFFAF0;--frame:#E8A37C;--rule:#E6CDB4;--sand:#FBEBD6;--gold:#FFCE4F;--red:#D63C35;--sky:#6FC3E8;--ok:#4DB27A;--line:#E8A37C;--mist:#5E4250;
@@ -692,6 +693,7 @@ body:is([data-tod=dusk],[data-tod=night]) .howto li::before{text-shadow:none}
 .msgprev{word-break:normal;overflow-wrap:anywhere}
 .hubg>*{min-width:0}
 .trplus{display:grid!important;place-items:center;line-height:1;padding:0}
+.pkb{display:flex;align-items:center;gap:12px}.pkb>div{min-width:0;flex:1}.pkb p{margin:4px 0 10px}.pkb .ghostbtn{display:inline-block;text-decoration:none}
 @media(max-width:350px){.wts .wnm{flex-basis:48%}.wts .wnm b{font-size:13px}.wts .wrow{gap:6px}.soon .hubg{gap:6px}.soon .hubt{padding-inline:2px}.soon .hubt b{font-size:14px}.soon .hubt small{font-size:12px}#locq{padding-inline:6px}}
 </style>
 </head>
@@ -801,16 +803,18 @@ function dnRun(){clearInterval(dnT);const tick=()=>{const k=dnK%DN.n;$('#dn').st
 $('#startSub').textContent=T('startSub');$('#ps').textContent=T('pressStart');
 const skipBtn=$('#skip');skipBtn.textContent=T('skip');
 skipBtn.onclick=e=>{e.stopPropagation();unlock();toLetter(true)};
-function begin(){if(scene!=='start')return;unlock();mus(true);sfxSoon('a',.5);if(GROUP&&!mem.me){pickWho();return}arrive()}
+function begin(){if(scene!=='start')return;unlock();mus(true);sfxSoon('a',.5);if(GROUP&&!mem.me){pickWho();return}if(starting)return;starting=true;pkStart().finally(()=>{starting=false})}
+let starting=false;
 // the group link: "who is opening the invitation?", names from the subject's list, or a name of your own
 async function pickWho(){scene='who';document.body.dataset.scene='who';['start','arrive','holo'].forEach(x=>$('#'+x).classList.add('hide'));const w=$('#who');w.classList.remove('hide');
   w.innerHTML=`<div class="gbp-box" style="min-height:0;padding-bottom:16px"><b class="q">${H('pickTitle')}</b>${H('pickLead')}</div><div class="gbp-menu" id="whol"><p class="muted" style="margin:10px 14px">${H('pickLoading')}</p></div>`;
   let team=null,gone=false;try{const db=await Promise.race([dbReady,new Promise(r=>setTimeout(()=>r(null),12000))]);if(db){const d=await Promise.race([db.doc('invites/'+IID).get(),new Promise((_,no)=>setTimeout(()=>no('slow'),12000))]);if(d.exists)team=d.data().team||{};else gone=true}}catch(e){console.warn('pick',e)}
   if(!team){w.innerHTML=`<div class="gbp-box" style="min-height:0;padding-bottom:16px"><b class="q">${H(gone?'pickGoneT':'pickNetT')}</b>${H(gone?'pickGone':'pickNet')}</div>${gone?'':`<button class="nextbtn" id="pagain">${H('pickAgain')}</button>`}`;$('#pagain')?.addEventListener('click',()=>location.reload());return}
-  const QK=(Q.get('k')||'').replace(/[^a-z0-9]/g,'');if(QK&&team[QK]&&team[QK].n){const v=team[QK];choose(v.n,v.g==='f'?'f':'m',QK,!!v.r);return}
+  const enter=(k,v)=>{const go=()=>choose(v.n,v.g==='f'?'f':'m',k,!!v.r);if(PTN.ok(v.pk)&&!PTN.knows(IID,k,v.pk))PTN.gate(()=>({...pkOpt(v.n),k,pk:v.pk,onOk:()=>{mem.pkSeen=v.pk;go()},onBack:()=>pickWho()}));else go()};
+  const QK=(Q.get('k')||'').replace(/[^a-z0-9]/g,'');if(QK&&team[QK]&&team[QK].n&&!pickWho.q){pickWho.q=1;enter(QK,team[QK]);return}
   const L=Object.entries(team).filter(([k,v])=>v&&v.n&&v.ans!=='removed').sort((a,b)=>String(a[1].n).localeCompare(String(b[1].n)));
   $('#whol').innerHTML=L.map(([k,v])=>`<button data-k="${esc(k)}">${esc(v.n)} ${v.g==='f'?'♀':'♂'}${v.ans==='yes'?' ✓':''}${v.r?` · ${H('remoteTag')}`:''}</button>`).join('')+`<button data-k="">${H('pickOther')}</button>`;
-  $('#whol').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{sfx('a',.5);const k=b.dataset.k;if(k){const v=team[k];if((v.ans==='yes'||v.ans==='no')&&!confirm(T('pickTaken').replace(/\{f\}/g,v.n)))return;choose(v.n,v.g==='f'?'f':'m',k,!!v.r);return}
+  $('#whol').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{sfx('a',.5);const k=b.dataset.k;if(k){const v=team[k];if((v.ans==='yes'||v.ans==='no')&&!PTN.ok(v.pk)&&!confirm(T('pickTaken').replace(/\{f\}/g,v.n)))return;enter(k,v);return}
     let g='m';w.insertAdjacentHTML('beforeend',`<div class="blk addf" style="margin-top:12px;width:min(100%,460px)"><label for="pname">${H('pickName')}</label><input id="pname" maxlength="30" autocomplete="off"><div class="gsel" style="margin-top:10px"><button data-g="m" class="on">${H('boy')}</button><button data-g="f">${H('girl')}</button></div><button class="nextbtn wbtn" id="pgo">${H('pickGo')} ${AR_NEXT}</button></div>`);
     w.querySelectorAll('.gsel [data-g]').forEach(x=>x.onclick=()=>{g=x.dataset.g;w.querySelectorAll('.gsel [data-g]').forEach(y=>y.classList.toggle('on',y===x))});$('#pname').focus();
     $('#pgo').onclick=()=>{const n=($('#pname').value||'').trim().slice(0,30);if(!n){$('#pname').classList.add('bad');return}choose(n,g,rid(8))}})}
@@ -865,7 +869,7 @@ const wa=(text,num)=>{const n=num===undefined?CFG.wa:num;return n||num===''?`htt
 let page=0,ans='ask',faqI=-1,taps=0;
 const pickT=v=>fill(pick(v));
 function toLetter(skipped){clearInterval(dnT);clearInterval(typing);$('#env').classList.add('hide');show('letter');skipBtn.classList.add('hide');mus(true);if(!skipped)sfx('page',.6);mem.seen=1;save();
-  page=0;if(ROLE==='s'&&mem.hub&&!AFTER()){mem.routeDone=1;page=2}renderLetter()}
+  page=0;if(ROLE==='s'&&mem.hub&&!AFTER()){mem.routeDone=1;page=2}renderLetter();pkShow()}
 // the pages, in story order: what this is, the evening's route, the decision;
 // after yes also your card, and for the subject the team
 function PAGES(){
@@ -1269,25 +1273,25 @@ addEventListener('online',async()=>{if(await dbReady)return;dbReady=dbTry();if(!
 const now=()=>new Date().toISOString();
 // the subject: create the file on yes (or mark it again), keep the answer and the character up to date
 let making=null;
-async function dbSubject(change){if(ROLE!=='s')return false;if(!mem.iid)mem.iid=rid(16);if(change)mem.out={...mem.out,...change};save();const db=await dbReady;if(!db){late();return false}
+async function dbSubject(change){if(ROLE!=='s'||LOCKED())return false;if(!mem.iid)mem.iid=rid(16);if(change)mem.out={...mem.out,...change};save();const db=await dbReady;if(!db){late();return false}
   const ref=db.doc('invites/'+mem.iid);
-  if(!mem.iidMade){making=making||sent(ref.set({subject:NAME,g:G,lang:LANG,at:now(),ans:mem.ans==='yes'?'yes':'open',team:{},...(mem.av!=null?{av:mem.av}:{})})).then(v=>{making=null;if(v){mem.iidMade=1;save();keepUrl();watchTeam()}return v});if(!await making)return false}
+  if(!mem.iidMade){making=making||sent(ref.set({subject:NAME,g:G,lang:LANG,at:now(),ans:mem.ans==='yes'?'yes':'open',team:{},...(mem.av!=null?{av:mem.av}:{})})).then(v=>{making=null;if(v){mem.iidMade=1;mem.pkMine=1;save();keepUrl();watchTeam()}return v});if(!await making)return false}
   const o={...mem.out};if(!Object.keys(o).length)return true;if(!await sent(ref.update({at:now(),...o})))return false;
   Object.keys(o).forEach(k=>{if(mem.out&&JSON.stringify(mem.out[k])===JSON.stringify(o[k]))delete mem.out[k]});save();return true}
 // what was left unsent last time, once the file is here; a friend who answered meanwhile keeps the answer
 function flushOut(){if(ROLE==='f'){if(mem.fout)dbFriend();return}if(!FILE||!mem.out)return;const t=FILE.team||{};
   Object.keys(mem.out).forEach(k=>{const m=k.match(/^team\.(\w+)\.ans$/);if(m&&mem.out[k]==='inv'&&t[m[1]]&&t[m[1]].ans)delete mem.out[k]});save();if(Object.keys(mem.out).length)dbSubject()}
 // a friend: write my answer and character into the subject's file
-async function dbFriend(){if(ROLE!=='f'||!IID||!FKEY)return;const n=mem.fout=Date.now();save();const db=await dbReady;if(!db){late();return}
+async function dbFriend(){if(ROLE!=='f'||!IID||!FKEY||LOCKED())return;const n=mem.fout=Date.now();save();const db=await dbReady;if(!db){late();return}
   if(await sent(db.doc('invites/'+IID).set({team:{[FKEY]:{n:NAME,g:G,ans:mem.ans==='yes'?'yes':mem.declined?'no':'inv',av:mem.av??null,...(REMOTE?{}:{c:mem.c??null,ct:mem.ct||0}),d:mem.dates||[],r:REMOTE?1:0,at:now()}}},{merge:true}))&&mem.fout===n){delete mem.fout;save()}}
 const dbSync=change=>ROLE==='f'?dbFriend():dbSubject(change);
 // the subject's team page listens to the file: a friend who says yes fills their slot, with their character and a sound
 let TEAM=null,teamSeen=null,teamUn=null;
 const watchTeam=()=>watchFile();
 async function watchFile(){const iid=ROLE==='s'?(mem.iidMade&&mem.iid):IID;const db=await dbReady;if(!db||!iid||teamUn)return;
-  teamUn=db.doc('invites/'+iid).onSnapshot(d=>{const had=hasDates();FILE=d.exists?d.data():null;const t=(FILE&&FILE.team)||{},yes=Object.keys(t).filter(k=>t[k]&&t[k].n&&t[k].ans==='yes');
+  teamUn=db.doc('invites/'+iid).onSnapshot(fileGot=d=>{lastD=d;const had=hasDates();FILE=d.exists?d.data():null;fileIn();if(LOCKED()){if(scene!=='start'&&PTN.open()!=='gate')pkGate(()=>scene==='letter'?toLetter(true):0);return}const t=(FILE&&FILE.team)||{},yes=Object.keys(t).filter(k=>t[k]&&t[k].n&&t[k].ans==='yes');
     if(ROLE==='s'&&teamSeen&&yes.some(k=>!teamSeen.has(k))){sfx('caught',.7);const k=yes.find(k=>!teamSeen.has(k));toast(fill(pickG(TX.joined,t[k].g)).replace('{f}',t[k].n))}
-    teamSeen=new Set(yes);TEAM=t;avFromHost();restoreFromFile();colCheck();testBar();if(TEST()&&mem.sentAll)fakeAnswerAll();if(scene!=='letter')return;const cur=PAGES()[page];if(had!==hasDates()&&$('#steps'))navBar();
+    teamSeen=new Set(yes);TEAM=t;avFromHost();restoreFromFile();colCheck();testBar();pkClaim();pkShow();if(TEST()&&mem.sentAll)fakeAnswerAll();if(scene!=='letter')return;const cur=PAGES()[page];if(had!==hasDates()&&$('#steps'))navBar();
     watchEve();
     if(cur&&cur[0]==='hub'&&!$('.locp .locs')&&!(locMode&&$('.locp'))){const y=$('#letter').scrollTop;$('#pg').innerHTML=pHub();bindHub();$('#letter').scrollTop=y}
     if(cur&&cur[0]==='decide'&&$('.dearly')){$('.dearly').outerHTML=datesEarly();bindChips(()=>{$('.dearly').outerHTML=datesEarly();bindAnswer()})}
@@ -1296,11 +1300,29 @@ async function watchFile(){const iid=ROLE==='s'?(mem.iidMade&&mem.iid):IID;const
     if(cur&&(cur[0]==='team'||cur[0]==='dates')){const y=$('#letter').scrollTop,i=$('#fname'),v=i&&[i.value,$('#fremote')?.checked,document.activeElement===i,i.selectionStart];$('#pg').innerHTML=cur[1]();cur[2]();
       const j=$('#fname');if(v&&j){j.value=v[0];if($('#fremote'))$('#fremote').checked=!!v[1];if(v[2]){j.focus({preventScroll:true});try{j.setSelectionRange(v[3],v[3])}catch(e){}}}$('#letter').scrollTop=y}},e=>console.warn('file',e))}
 
+// ---------- round 222: the secret partner (../partner.js). team.<key>.pk, the subject's under team._h. Set by the Lab for a new invitation, by itself for a
+// friend who said yes. A phone that doesn't know it can neither see nor change that person's things; the host can draw a new one in the Lab.
+let lastD=null,fileGot=null,fileOk;const fileWait=new Promise(r=>{fileOk=r}),fileIn=()=>fileOk();
+const pkK=()=>ROLE==='s'?'_h':FKEY,pkId=()=>ROLE==='s'?mem.iid||'':IID;
+function pkNow(){const e=FILE&&FILE.team&&FILE.team[pkK()];return e&&PTN.ok(e.pk)?e.pk:null}
+function LOCKED(){const p=pkNow();return !!p&&!PTN.knows(pkId(),pkK(),p)}
+const pkOpt=who=>({lang:LANG,z:30,top:'58px',who,iid:pkId(),mute:!soundOn,forgot:wa(T('pkForgot').replace('{who}',who).replace('{sub}',ROLE==='s'?NAME:BY))});
+function pkGate(next){PTN.gate(()=>({...pkOpt(NAME),k:pkK(),pk:pkNow(),onOk:()=>{mem.pkSeen=pkNow();save();next&&next();if(fileGot&&lastD)fileGot(lastD)},...(GROUP?{onBack:()=>{delete mem.me;save();location.reload()}}:{})}))}
+// PRESS START: a phone that was here before goes straight in; a new one waits a moment for the file, to know whether there is a partner to ask for
+async function pkStart(){const id=pkId();if(id&&(ROLE==='f'||mem.iidMade)&&!FILE){$('#ps').textContent=T('pickLoading');await Promise.race([fileWait,wait(mem.seen?2500:7000)]);$('#ps').textContent=T('pressStart')}
+  if(scene!=='start')return;if(LOCKED()){pkGate(arrive);return}arrive()}
+let claiming=false;
+async function pkClaim(){const k=pkK(),e=FILE&&FILE.team&&FILE.team[k];if(claiming||pkNow()||!(ROLE==='s'?mem.pkMine&&mem.ans==='yes'&&FILE:e&&e.ans==='yes'&&mem.ans==='yes'))return;claiming=true;const id=pkId(),pk=PTN.rnd(PTN.used(FILE.team));PTN.trust(id,k,pk);
+  try{const db=await dbReady,ref=db.doc('invites/'+id);await db.runTransaction(async t=>{const d=await t.get(ref),x=((d.data()||{}).team||{})[k];if(!d.exists||(x&&PTN.ok(x.pk)))throw new Error('has one');t.update(ref,{[`team.${k}.pk`]:pk})})}catch(x){console.warn('pk',x);PTN.trust(id,k,null);setTimeout(()=>{if(LOCKED()&&fileGot&&lastD)fileGot(lastD)},0)}finally{claiming=false}}
+const pkWa=()=>wa(T('pkSelf').replace('{pk}',PTN.name(pkNow(),LANG)).replace('{sub}',ROLE==='s'?NAME:BY),'');
+function pkShow(){const p=pkNow();if(!p||LOCKED()||scene!=='letter'||!AFTER()||mem.pkSeen===p||PTN.open())return;PTN.reveal(()=>({lang:LANG,z:30,top:'58px',pk:p,wa:pkWa(),mute:!soundOn,onOk:()=>{mem.pkSeen=p;save();if(PAGES()[page][0]==='hub'){$('#pg').innerHTML=pHub();bindHub()}}}))}
+const pkBlock=()=>{const p=pkNow();return p&&!LOCKED()?`<section class="blk pkb">${PTN.pic(p)}<div><b>${H('pkMine')}: ${esc(PTN.name(p,LANG))}</b><p class="muted">${H('pkMineL')}</p><a class="ghostbtn" target="_blank" rel="noopener" href="${esc(pkWa())}">${H('pkSend')}</a></div></section>`:''};
+
 // round 216e: the host changed this person's character in the Lab (avh = when): his choice replaces this phone's copy, once
 function avFromHost(){const x=ROLE==='s'?FILE:((FILE&&FILE.team)||{})[FKEY];if(!x||!(x.avh>(mem.avh||0)))return;mem.avh=x.avh;if(x.av!=null&&x.av!==mem.av){mem.av=x.av;clearTimeout(mkSaveT);delete mem.mk;delete mem.mkTab;MK=null}save()}
 let restored=false;
 function restoreFromFile(){if(restored||!FILE)return;restored=true;let ch=false;if(ROLE==='f'&&mem.fout){flushOut();return}setTimeout(flushOut);
-  if(ROLE==='s'){if(!mem.ans&&FILE.ans==='yes'){mem.ans='yes';ch=true}if(!mem.hub&&(FILE.ans==='yes'||Object.keys(FILE.team||{}).length||(Array.isArray(FILE.tr)&&FILE.tr.some(Boolean))||FILE.loc)){mem.hub=1;mem.seen=1;mem.routeDone=1;ch=true}if(!mem.ans&&FILE.ans==='no'&&!mem.declined){mem.declined=1;ch=true}if(mem.av==null&&FILE.av!=null){mem.av=FILE.av;ch=true}{const h=(FILE.team||{})._h;if(mem.c==null&&h&&Number.isInteger(h.c)&&!(mem.out&&'team._h.c' in mem.out)){mem.c=h.c;mem.ct=h.ct||0;ch=true}}if(!mem.sd&&Array.isArray(FILE.sd))mem.sd=FILE.sd;
+  if(ROLE==='s'){if(!mem.ans&&FILE.ans==='yes'){mem.ans='yes';ch=true}if(!mem.hub&&(FILE.ans==='yes'||Object.keys(FILE.team||{}).some(k=>k!=='_h')||(Array.isArray(FILE.tr)&&FILE.tr.some(Boolean))||FILE.loc)){mem.hub=1;mem.seen=1;mem.routeDone=1;ch=true}if(!mem.ans&&FILE.ans==='no'&&!mem.declined){mem.declined=1;ch=true}if(mem.av==null&&FILE.av!=null){mem.av=FILE.av;ch=true}{const h=(FILE.team||{})._h;if(mem.c==null&&h&&Number.isInteger(h.c)&&!(mem.out&&'team._h.c' in mem.out)){mem.c=h.c;mem.ct=h.ct||0;ch=true}}if(!mem.sd&&Array.isArray(FILE.sd))mem.sd=FILE.sd;
     if(Array.isArray(FILE.tr)&&!(mem.trainers||[]).some(x=>x&&x.t)){mem.trainers=FILE.tr.map(t=>({t:t||''}));if(FILE.tr.length===3)mem.ntr=3;ch=true}
     if(typeof mem.trn!=='number'&&Array.isArray(FILE.tr)&&!(FILE.tr.length===3&&!FILE.tr.some(x=>String(x||'').trim()))){mem.trn=Math.min(3,FILE.tr.length);ch=true}
     if(!(mem.party||[]).length){const L=Object.entries(FILE.team||{}).filter(([k,v])=>v&&v.n&&v.ans!=='removed').map(([k,v])=>({n:v.n,g:v.g==='f'?'f':'m',k,...(v.r?{r:1}:{})}));if(L.length){mem.party=L;ch=true}}}
@@ -1562,7 +1584,7 @@ function pHub(){const link=wa(T('waYes'),''),S=ROLE==='s',n=S?nextTask().k:'';
   ${S?nextBlock():''}${S&&fakeWait().length?fakeBlock():''}${S&&SOON()?soonBlock():`<div class="hubg">${hubTiles()}</div>`}
   ${n==='place'?'':wwBlock()}${S?'':crewRow()}
   ${S?`<details class="blk ckfold"><summary><b>${H('ckAll')}</b></summary>${checklistHTML()}</details>`:`<section class="blk"><ol class="todo">${(TXR('todo')||[]).filter(x=>!x.go).map((x,i)=>`<li><b>${esc(pickT(x.t))}</b><span>${esc(pickT(x.d))}</span>${i===0&&link?`<a class="wa" href="${link}" target="_blank" rel="noopener">${H('waYesBtn')}</a>`:''}</li>`).join('')}</ol></section>`}
-  <div class="hubl">${S?`<button class="ghostbtn" data-go="route">${ic('map')} ${H('routeTitle')}</button>`:''}<button class="ghostbtn" data-go="letter">${ic('mail')} ${H('hubLetter')}</button></div>
+  ${pkBlock()}<div class="hubl">${S?`<button class="ghostbtn" data-go="route">${ic('map')} ${H('routeTitle')}</button>`:''}<button class="ghostbtn" data-go="letter">${ic('mail')} ${H('hubLetter')}</button></div>
   ${chgBlock()}`}
 // "change my answer": the old answer stands until a new one is tapped
 let chg=false;
@@ -1608,7 +1630,7 @@ function pagePut(k){const L=$('#letter'),pg=$('#pg');pg.querySelectorAll('detail
 async function setLang(l){if(l===LANG)return;const keep=scene==='letter'&&$('#pg')?pageKeep():null,st=stop,wasDef=!Q.get('to')&&!(GROUP&&mem.me);
   LANG=l;TX=(window.INV_TEXT||{})[l]||{};HOST=(CFG.host||{})[l]||'';RTL=l==='he';AR_NEXT=RTL?'◀':'▶';AR_PREV=RTL?'▶':'◀';if(wasDef)NAME=pick(TX.defaultName)||'';
   mem.lang=l;save();try{const q=new URLSearchParams(location.search);q.set('lang',l);history.replaceState(null,'',location.pathname+'?'+q.toString().replace(/\+/g,'%20')+location.hash)}catch(e){}
-  langStatic();if(scene==='who'){const n=$('#pname')?.value,g=$('#who .gsel .on')?.dataset.g;await pickWho();if(n!=null){$('#whol [data-k=""]')?.click();if($('#pname'))$('#pname').value=n;$(`#who .gsel [data-g=${g||'m'}]`)?.click()}return}
+  langStatic();if(PTN.open())PTN.refresh();if(scene==='who'&&!PTN.open()){const n=$('#pname')?.value,g=$('#who .gsel .on')?.dataset.g;await pickWho();if(n!=null){$('#whol [data-k=""]')?.click();if($('#pname'))$('#pname').value=n;$(`#who .gsel [data-g=${g||'m'}]`)?.click()}return}
   if(scene==='arrive'){if(!$('#arrbox').classList.contains('hide'))arrText();if(!$('#env').classList.contains('hide'))envText();$('#cutt').textContent=T('enRoute')}
   if(scene==='holo'&&LINES.length){LINES=TL('oak');li=Math.min(li,LINES.length-1);clearInterval(typing);typing=null;if(full){full=LINES[li]||'';$('#oaktxt').textContent=full;$('#oaktri').style.visibility=''}}
   if(keep){stopPlay();flyStop();const L=$('#letter');renderLetter();if(PAGES()[page]?.[0]==='route'&&ROLE==='s'&&st){stop=st;placeIc(STOPS[st]);city(st);stopInfo(st,true)}pagePut(keep);const b=$('#pbar');if(b)b.title=T('ckOf').replace('{p}',b.dataset.p||0)}}

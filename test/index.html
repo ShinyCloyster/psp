@@ -324,6 +324,7 @@ body.labday #app{padding:0}
 .l2tl div{position:relative;font-size:13.5px;padding:4px 0}
 .l2tl div::before{content:"";position:absolute;right:-17px;top:10px;width:8px;height:8px;border-radius:50%;background:#A9D3F2;border:2px solid #fff}
 .l2tl span{color:var(--l2ink3);font-size:12px;margin-inline-start:8px}
+.l2pk{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.l2pk .ptn-p{flex:none}.l2lt .l2pk{width:210px}.l2pkrow{margin-top:12px;display:grid;gap:6px}.l2pkrow h3{margin:0}.l2g2>.l2stack{min-width:0;grid-template-columns:minmax(0,1fr)}.l2sec:has(>.l2lt){overflow-x:auto}
 .avb{flex:none;padding:4px 9px!important;font-size:12.5px!important;white-space:nowrap}
 #aved{position:fixed;inset:0;z-index:400;background:rgba(45,35,41,.5);display:grid;place-items:center;padding:16px;overflow:auto;min-height:0}
 .avbox{width:min(480px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:20px;color:var(--l2ink)}.avbox h2{margin:0}
@@ -3306,6 +3307,7 @@ body:has(.intronudge) #introfab{display:none}
 </style>
 
 <script src="kit.js?v=216"></script>
+<script src="partner.js?v=222"></script>
 <div class="wrap" id="app"><div class="col"><p class="eyebrow">PSP · LOADING</p><h1>טוען…</h1></div></div>
 
 <script>
@@ -3558,7 +3560,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1797687837';
+const BUILDV='1797699177';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -3915,6 +3917,13 @@ function l2Miss(v){const T=l2Team(v),yes=T.filter(x=>x.ans==='yes'),W=T.filter(x
 function l2Nudge(v,miss){const EN=v.lang==='en';return (EN?`Hi ${v.subject}! A small reminder from PSP: still to do: ${miss.map(x=>x[1]).join(', ')}. It's all here:`:`היי ${v.subject}! תזכורת קטנה מ־PSP: נשאר עוד ${miss.map(x=>x[0]).join(', ')}. הכל כאן:`)+'\n'+invLink(v,v.id)}
 const l2D=d=>{const [a,t]=String(d).split('T'),p=a.split('-');return (p.length===3?(+p[2])+'.'+(+p[1]):a)+(t?' · '+t:'')};
 const l2Wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
+// round 222: the secret partner in the Lab: who has which, send it, draw a new one (every phone of that person has to pick the new one)
+const pkOfV=(v,k)=>{const p=k==='_h'?v?.hs?.pk:v?.team?.[k]?.pk;return window.PTN&&PTN.ok(p)?p:null};
+const pkMsg=(v,k)=>{const en=v.lang==='en',x=k==='_h'?{n:v.subject,g:v.g}:v.team[k],p=PTN.name(pkOfV(v,k),en?'en':'he');return en?`Hi ${x.n}! Your secret partner in PSP is ${p}. The invitation asks for it on a new phone. Keep it to yourself 🤫`:`היי ${x.n}! השותף הסודי שלך ב־PSP הוא ${p}. ההזמנה תשאל עליו בטלפון חדש. ${x.g==='f'?'אל תגלי':'אל תגלה'} לאף אחד 🤫`};
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-pkin]'),v=a&&(S.invites||[]).find(x=>x.id===a.dataset.pkin),p=v&&!v.test&&pkOfV(v,'_h');if(p)PTN.trust(v.id,'_h',p)},true);   // 'open as the subject' from the host's own browser isn't asked; a trial is, so the screen can be tried
+const pkLive=v=>v.test||!/\/test\//.test(location.pathname);   // a real person's link leads to the live site: a partner is added to an existing invitation only from there
+function pkCell(v,k){if(!window.PTN)return '';const p=pkOfV(v,k),a=`${esc(v.id)}|${esc(k)}`;if(!p)return k==='_h'&&!l2Done(l2Room(v.room))?`<button class="btn ghost small" data-pkn="${a}">🔒 להוסיף שותף סודי</button>`:'<span class="l2mut">—</span>';
+  return `<div class="l2pk">${PTN.pic(p,"",.5)}<b>${esc(PTN.name(p,'he'))}</b>${v.test?'':`<a class="btn ghost small" target="_blank" rel="noopener" href="${l2Wa(pkMsg(v,k))}">לשלוח</a>`}<button class="btn ghost small" data-copy="${esc(pkMsg(v,k))}">העתקה</button><button class="btn ghost small" data-pkn="${a}" title="להגריל שותף חדש">🎲</button></div>`}
 function l2Poll(v){const here=l2Team(v).filter(x=>x.ans==='yes'&&!x.r),tot=1+here.length,cnt=d=>((v.sd||[]).includes(d)?1:0)+here.filter(x=>(x.d||[]).includes(d)).length;
   const D=(v.dates||[]).map(d=>({d,c:cnt(d)}));const best=D.slice().sort((a,b)=>b.c-a.c)[0];return {D,tot,here,best,full:best&&best.c===tot&&tot>1?best:null}}
 function l2Step(it){if(it.r)return l2Done(it.r)?7:5;const v=it.v,yes=l2Team(v).filter(x=>x.ans==='yes');const f=[1,v.ans==='yes',!!v.loc,yes.length>=4,!!v.date];let i=0;while(i<f.length&&f[i])i++;return i}
@@ -3959,7 +3968,7 @@ function l2Home(items){const vis=items.filter(it=>S.l2tr||!it.test),T=S.l2tr?ite
   const col=(k,ic,t,hint)=>{const L=vis.filter(it=>it.col===k);return `<div class="l2col"><div class="l2colh"><img src="img/${ic}.webp" alt=""><b>${t}</b><span class="n">${L.length}</span><span class="hint">${hint}</span></div>${L.map(l2Card).join('')||`<p class="l2empty">${k==='inv'?'אין הזמנות פתוחות. "+ חדש" פותח אחת.':k==='eve'?'אין ערב פתוח.':'עוד אין ערבים שנגמרו.'}</p>`}</div>`};
   const board=`<div class="l2cols">${col('inv','it-poke-ball','בהזמנה','מזמינים ומתאמים')}${col('eve','it-ultra-ball','ערבים','לפני ובזמן')}${col('done','it-master-ball','ארכיון','אחרי החשיפה')}</div>`;
   const list=`<div class="l2card"><table class="l2lt"><tr><th>נבדק</th><th>שלב</th><th>תאריך</th><th>צוות</th><th>מקום</th><th>הבא</th><th></th></tr>${vis.map(it=>{const v=it.v,[nt,nb]=l2Next(it),T=l2Team(v);return `<tr data-lf="${it.k}|${esc(it.id)}" data-q="${esc((it.name+' '+it.code).toLowerCase())}"><td><div class="row" style="gap:8px"><img src="${l2Spr(it)}" style="height:30px" alt=""><b>${esc(it.name)}</b>${it.code?`<span class="labcode l2code">${esc(it.code)}</span>`:''}${it.test?'<span class="l2c p">🧪</span>':''}</div></td><td>${l2Balls(it.st,false)}</td><td>${v?.date?invFmt(v.date):it.r?l2Day(it.r.eve):'—'}</td><td>${T.length?T.filter(x=>x.ans==='yes').length+'/'+T.length:it.r?.pre?.n||'—'}</td><td>${esc(String(v?.loc?.a||v?.place||(v?INV_PLACE:'')).split(',')[0])||'—'}</td><td class="l2mut">${nt}</td><td>${nb}</td></tr>`}).join('')}</table></div>`;
-  const done=S.niDone?`<div class="l2card l2done"><img src="img/it-poke-ball.webp" alt=""><div class="grow"><b>ההזמנה של ${esc(S.niDone.subject)} מוכנה. לשלוח לו:</b><div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">${S.niDone.test?'':`<a class="btn small l2wa" target="_blank" rel="noopener" href="${l2Wa(invMsg(S.niDone,S.niDone.id))}">בוואטסאפ</a>`}<button class="btn ghost small" data-copy="${esc(invMsg(S.niDone,S.niDone.id))}">להעתיק</button><button class="btn ghost small" data-lf="inv|${esc(S.niDone.id)}">לתיק שלו</button></div></div><button class="x" data-l2nodone="1" aria-label="סגירה">✕</button></div>`:'';
+  const done=S.niDone?`<div class="l2card l2done"><img src="img/it-poke-ball.webp" alt=""><div class="grow"><b>ההזמנה של ${esc(S.niDone.subject)} מוכנה. לשלוח לו:</b><div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">${S.niDone.test?'':`<a class="btn small l2wa" target="_blank" rel="noopener" href="${l2Wa(invMsg(S.niDone,S.niDone.id))}">בוואטסאפ</a>`}<button class="btn ghost small" data-copy="${esc(invMsg(S.niDone,S.niDone.id))}">להעתיק</button><button class="btn ghost small" data-lf="inv|${esc(S.niDone.id)}">לתיק שלו</button></div>${pkOfV(S.niDone,'_h')?`<div class="l2pkrow"><b>ובנפרד, בפרטי, את השותף הסודי:</b>${pkCell(S.niDone,'_h')}</div>`:''}</div><button class="x" data-l2nodone="1" aria-label="סגירה">✕</button></div>`:'';
   const trials=S.l2tr?`<div class="l2trial"><span class="grow">🧪 <b>ניסויים</b> · חברים מדומים ובוטים עונים לבד, ושום הודעה לא יוצאת באמת. ${T.length} פתוחים.</span><button class="btn ghost small" data-niopen="1">+ הזמנת ניסוי</button><button class="btn ghost small" data-nropen="1">+ ערב ניסוי</button></div>`:'';
   return `${done}${oak}${kpis}${trials}<div class="l2bh"><h2 class="grow">הערבים</h2><div class="l2seg"><button class="${S.l2view!=='list'?'on':''}" data-l2view="board">לוח</button><button class="${S.l2view==='list'?'on':''}" data-l2view="list">רשימה</button></div></div>${S.l2view==='list'?list:board}`}
 // ---- round 216e: THE HOST CHANGES A CHARACTER from the Lab's team list. The same maker as the invitation's (build / ready-made), in the person's
@@ -4029,7 +4038,7 @@ function l2Inv(it){const v=it.v;if(!v)return `<div class="l2card l2sec l2center"
   const P=l2Poll(v),T=l2Team(v),id=esc(v.id),nph=Object.values(v.ph||{}).flat().length,mk=(x,d)=>(x.d||[]).includes(d);
   const poll=P.D.length?`<table class="l2poll"><tr><th></th><th><img src="${l2Spr(it)}" alt="">${esc(v.subject)}</th>${P.here.map(x=>`<th><img ${l2Av(x.av)} alt="">${esc(x.n||'')}</th>`).join('')}<th></th><th></th></tr>
     ${P.D.map(({d,c})=>`<tr class="${v.date===d?'set':P.full?.d===d?'best':''}"><td>${v.date===d?'🏆 ':''}${invFmt(d)}</td><td class="${(v.sd||[]).includes(d)?'y':'n'}">${(v.sd||[]).includes(d)?'✓':'—'}</td>${P.here.map(x=>`<td class="${mk(x,d)?'y':'n'}">${mk(x,d)?'✓':(x.d||[]).length?'✕':'—'}</td>`).join('')}<td><div class="l2bar"><i style="width:${Math.round(c/P.tot*100)}%"></i></div><small>${c}/${P.tot}</small></td><td>${v.date===d?'<span class="l2c g">נקבע</span>':`<button class="btn ${P.full?.d===d?'':'ghost'} small" data-invset="${id}|${d}">לקבוע</button>`}</td></tr>`).join('')}</table><p class="l2mut l2sm">${v.date?'לחיצה על מועד אחר תחליף את התאריך לכולם.':'לחיצה על "לקבוע" קובעת את המועד לכולם. מי שלא סימן כלום מופיע כ"—" ולא חוסם.'}</p>`:'<p class="l2mut">אין מועדים בהזמנה הזאת.</p>';
-  const team=`<table class="l2lt"><tr><th>חבר</th><th>תשובה</th><th>איך</th><th>מועדים</th><th>דמות</th></tr>${l2TeamK(v).map(([k,x])=>`<tr><td><div class="row" style="gap:8px"><img ${l2Av(x.av)} style="height:28px" alt="">${esc(x.n||'')} ${x.g==='f'?'♀':'♂'}</div></td><td>${x.ans==='yes'?'<span class="l2c g">כן</span>':x.ans==='no'?'<span class="l2c r">לא יכול</span>':'<span class="l2c">ממתין</span>'}</td><td>${x.ans==='yes'?(x.r?'מרחוק':'פנים אל פנים'):'—'}${x.o?' · רשות':''}</td><td>${x.ans==='yes'&&!x.r?(x.d||[]).length+'/'+P.D.length:'—'}</td><td>${x.ans==='no'||x.r?(x.av!=null?'✓':'—'):avBtn(it,k)||(x.av!=null?'✓':'—')}</td></tr>`).join('')||'<tr><td colspan="5" class="l2mut">עוד אין חברים ברשימה.</td></tr>'}</table>`;
+  const team=`<table class="l2lt"><tr><th>חבר</th><th>תשובה</th><th>איך</th><th>מועדים</th><th>דמות</th><th>שותף סודי</th></tr>${l2TeamK(v).map(([k,x])=>`<tr><td><div class="row" style="gap:8px"><img ${l2Av(x.av)} style="height:28px" alt="">${esc(x.n||'')} ${x.g==='f'?'♀':'♂'}</div></td><td>${x.ans==='yes'?'<span class="l2c g">כן</span>':x.ans==='no'?'<span class="l2c r">לא יכול</span>':'<span class="l2c">ממתין</span>'}</td><td>${x.ans==='yes'?(x.r?'מרחוק':'פנים אל פנים'):'—'}${x.o?' · רשות':''}</td><td>${x.ans==='yes'&&!x.r?(x.d||[]).length+'/'+P.D.length:'—'}</td><td>${x.ans==='no'||x.r?(x.av!=null?'✓':'—'):avBtn(it,k)||(x.av!=null?'✓':'—')}</td><td>${pkCell(v,k)}</td></tr>`).join('')||'<tr><td colspan="6" class="l2mut">עוד אין חברים ברשימה.</td></tr>'}</table>`;
   const fill=S.fillOpen===v.id?`<div class="labfill"><p class="labsm" style="margin:0">מה שתמלא כאן מופיע אצל ${esc(v.subject)} מיד.</p>
      <div class="row" style="gap:6px;flex-wrap:wrap"><input type="text" placeholder="שם של חבר" value="${esc(S.fln||'')}" oninput="S.fln=this.value" style="flex:1 1 140px"><button class="np-o labo ${S.flg!=='f'?'on':''}" data-flg="m">בן ♂</button><button class="np-o labo ${S.flg==='f'?'on':''}" data-flg="f">בת ♀</button><button class="btn small" data-fladd="${id}">+ לצוות</button></div>
      <div class="row" style="gap:6px"><input type="text" placeholder="מקום (כתובת בתל אביב)" value="${esc(S.flp??(v.loc?.a||''))}" oninput="S.flp=this.value" style="flex:1"><button class="btn small" data-flp="${id}">לקבוע מקום</button></div></div>`:'';
@@ -4037,7 +4046,8 @@ function l2Inv(it){const v=it.v;if(!v)return `<div class="l2card l2sec l2center"
   return `<div class="l2g2"><div class="l2stack"><div class="l2card l2sec"><div class="row"><h2 class="grow">מועדים</h2></div>${poll}</div>
    <div class="l2card l2sec"><div class="row"><h2 class="grow">הצוות</h2><button class="btn ghost small" data-fill="${id}">${S.fillOpen===v.id?'סגירה':'✏️ למלא בשבילו'}</button></div>${fill}${team}</div></div>
    <div class="l2stack"><div class="l2card l2sec"><h3>ההזמנה של ${esc(v.subject)}</h3><div class="l2link"><code>${esc(invLink(v,v.id))}</code><button class="btn ghost small" data-copy="${esc(invMsg(v,v.id))}">העתקה</button></div>
-     <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">${v.test?'':`<a class="btn small l2wa" target="_blank" rel="noopener" href="${l2Wa(invMsg(v,v.id))}">בוואטסאפ</a>`}<a class="btn ghost small" href="${esc(invLink(v,v.id))}" target="_blank" rel="noopener">לפתוח כנבדק</a></div>
+     <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">${v.test?'':`<a class="btn small l2wa" target="_blank" rel="noopener" href="${l2Wa(invMsg(v,v.id))}">בוואטסאפ</a>`}<a class="btn ghost small" href="${esc(invLink(v,v.id))}" target="_blank" rel="noopener" data-pkin="${id}">לפתוח כנבדק</a></div>
+     <div class="l2pkrow"><h3>השותף הסודי של ${esc(v.subject)}</h3>${pkCell(v,'_h')}<p class="l2mut l2sm">${pkOfV(v,'_h')?'הקישור נפתח בטלפון חדש רק למי שמכיר אותו. כדאי לשלוח אותו בפרטי, ולא בהודעה של הקישור.':'בלי שותף, כל מי שיש לו את הקישור נכנס.'}</p></div>
      <p class="l2mut l2sm">נפתחה ${l2Day(v.at)}${v.lang==='en'?' · באנגלית':''}${v.test?' · 🧪 ניסוי':''}</p></div>
     <div class="l2card l2sec"><div class="row"><h3 class="grow">מקום</h3>${v.loc?'<span class="l2c g">נקבע</span>':'<span class="l2c a">עוד לא</span>'}</div><p style="margin:0">📍 ${esc(v.loc?.a||v.place||INV_PLACE)}</p></div>
     <div class="l2card l2sec"><div class="row"><h3 class="grow">תמונות המאמנים</h3><span class="l2mut">${nph}</span></div>${phs}</div></div></div>`}
@@ -4069,7 +4079,7 @@ function l2File(it){if(!it)return `<button class="l2back" data-l2v="home">→ כ
   const v=it.v,r=it.r,[nt,nb]=l2Next(it),m=v?l2Miss(v).length:0,tab=S.lft||'over';
   const tabs=[['over','סקירה',m],['inv','ההזמנה'],['prep','הכנת הערב'],['eve',it.col==='done'?'תוצאות':'הערב']];
   const body=tab==='inv'?l2Inv(it):tab==='prep'?l2Prep(it):tab==='eve'?l2Eve(it):l2Over(it);
-  const menu=`<details class="l2menu"><summary class="btn ghost" aria-label="עוד">⋯</summary><div class="pop">${v?`<button data-copy="${esc(invMsg(v,v.id))}">📋 קישור לנבדק</button><a href="${esc(invLink(v,v.id))}" target="_blank" rel="noopener">👤 לפתוח כנבדק</a>`:''}${r?`<button data-copy="${esc(roomLink(r.code))}">📱 קישור למשתתפים</button><a href="#admin=${esc(r.code)}" onclick="setTimeout(()=>location.reload(),30)">⚙️ ניהול הערב</a>`:''}${v?`<hr><button class="del" data-invdel="${esc(v.id)}">🗑 למחוק את ההזמנה…</button>`:r?.rehearsal?`<hr><button class="del" data-del="${esc(r.code)}">🗑 למחוק את ערב הניסוי…</button>`:''}</div></details>`;
+  const menu=`<details class="l2menu"><summary class="btn ghost" aria-label="עוד">⋯</summary><div class="pop">${v?`<button data-copy="${esc(invMsg(v,v.id))}">📋 קישור לנבדק</button><a href="${esc(invLink(v,v.id))}" target="_blank" rel="noopener" data-pkin="${esc(v.id)}">👤 לפתוח כנבדק</a>`:''}${r?`<button data-copy="${esc(roomLink(r.code))}">📱 קישור למשתתפים</button><a href="#admin=${esc(r.code)}" onclick="setTimeout(()=>location.reload(),30)">⚙️ ניהול הערב</a>`:''}${v?`<hr><button class="del" data-invdel="${esc(v.id)}">🗑 למחוק את ההזמנה…</button>`:r?.rehearsal?`<hr><button class="del" data-del="${esc(r.code)}">🗑 למחוק את ערב הניסוי…</button>`:''}</div></details>`;
   return `<button class="l2back" data-l2v="home">→ כל הערבים</button>
   <div class="l2card l2fhead"><img src="${l2Spr(it)}" alt=""><div class="grow"><div class="row" style="gap:10px;flex-wrap:wrap"><h1>${esc(it.name)}</h1>${l2Chip(it)}${it.test?'<span class="l2c p">🧪 ניסוי</span>':''}</div>
    <div class="l2mut l2sm">${it.g==='f'?'♀ בת':'♂ בן'} · ${it.lang==='en'?'English':'עברית'}${it.code?` · <span class="labcode l2code">${esc(it.code)}</span>`:''}</div>
@@ -4279,8 +4289,12 @@ function roomsView(){
     if(b.dataset.niadd){const day=$('#ni-d')?.value,tms=S.ni.times||['20:00'];if(!day){toast('קודם בוחרים יום');try{$('#ni-d').showPicker()}catch(e){$('#ni-d')?.focus()}return}if(!tms.length){toast('קודם מסמנים שעה');return}tms.forEach(tm=>{const d=day+'T'+tm;if(!S.ni.dates.includes(d))S.ni.dates.push(d)});S.ni.dates.sort();S.ni.day=day;roomsView();return}
     if(b.dataset.nidel){S.ni.dates=S.ni.dates.filter(x=>x!==b.dataset.nidel);roomsView();return}
     if(b.dataset.act==='newinvite'){const N=S.ni,n=(N.n||'').trim().slice(0,40);if(!n){toast('מה השם?');return}if(!N.dates.length){toast('צריך לפחות מועד אחד');return}
-      const id=invId(),v={subject:n,g:N.g,lang:N.lang,at:new Date().toISOString(),ans:'open',team:{},hq:N.hq||'ask',dates:[...N.dates],...(N.test?{test:true}:{}),...(N.test&&fakeList(N.fake).length?{fake:fakeList(N.fake).map(([n,g])=>({n,g}))}:{}),...(N.place.trim()&&N.place.trim()!==INV_PLACE?{place:N.place.trim()}:{}),...(N.ps.trim()?{ps:N.ps.trim()}:{})};
-      b.disabled=true;try{await S.db.raw.doc('invites/'+id).set(v);S.niDone={...v,id};S.niOpen=false;S.l2v='home';S.ni={n:'',g:'m',lang:'he',dates:[],place:INV_PLACE,ps:'',time:'20:00',hq:'ask'};toast('ההזמנה נפתחה')}catch(e){console.error(e);toast('לא נשמר. האם הודבקו החוקים החדשים בקונסול?')}roomsView();return}
+      const id=invId(),v={subject:n,g:N.g,lang:N.lang,at:new Date().toISOString(),ans:'open',team:window.PTN?{_h:{pk:PTN.rnd()}}:{},hq:N.hq||'ask',dates:[...N.dates],...(N.test?{test:true}:{}),...(N.test&&fakeList(N.fake).length?{fake:fakeList(N.fake).map(([n,g])=>({n,g}))}:{}),...(N.place.trim()&&N.place.trim()!==INV_PLACE?{place:N.place.trim()}:{}),...(N.ps.trim()?{ps:N.ps.trim()}:{})};
+      b.disabled=true;try{await S.db.raw.doc('invites/'+id).set(v);S.niDone=invHs({...v,id});S.niOpen=false;S.l2v='home';S.ni={n:'',g:'m',lang:'he',dates:[],place:INV_PLACE,ps:'',time:'20:00',hq:'ask'};toast('ההזמנה נפתחה')}catch(e){console.error(e);toast('לא נשמר. האם הודבקו החוקים החדשים בקונסול?')}roomsView();return}
+    if(b.dataset.pkn){const [id,k]=b.dataset.pkn.split('|'),v=(S.invites||[]).find(x=>x.id===id);if(!v)return;const had=pkOfV(v,k),nm=k==='_h'?v.subject:v.team?.[k]?.n||'';
+      if(!had&&!pkLive(v)){toast('להזמנה אמיתית מוסיפים שותף רק מהאתר החי');return}
+      if(!confirm(had?`להגריל שותף חדש ל${nm}? כל טלפון של ${nm} יצטרך לבחור את החדש, אז צריך לשלוח אותו.`:`להוסיף שותף סודי ל${nm}? מעכשיו הקישור יבקש אותו, גם בטלפון שכבר נכנס. צריך לשלוח אותו ל${nm} בפרטי.`))return;
+      const pk=PTN.rnd([...PTN.used(v.team),v.hs?.pk]);await S.db.raw.doc('invites/'+id).update({['team.'+k+'.pk']:pk}).then(()=>{if(S.niDone?.id===id)S.niDone={...S.niDone,hs:{...S.niDone.hs,pk}};toast('השותף החדש: '+PTN.name(pk,'he'));roomsView()}).catch(()=>toast('לא נשמר'));return}
     if(b.dataset.invset){const [id,d]=b.dataset.invset.split('|');await S.db.raw.doc('invites/'+id).update({date:d}).catch(()=>toast('לא נשמר'));return}
     if(b.dataset.inv){const v=(S.invites||[]).find(x=>x.id===b.dataset.inv);if(!v)return;const names=Object.values(v.team||{}).filter(x=>x&&x.ans==='yes'&&!x.r).map(x=>x.n);
       S.nrn=v.subject||'';S.nrg=v.g==='f'?'f':'m';S.nrl=v.lang==='en'?'en':'he';S.nrnames=names.join(', ');S.nrc=Math.max(1,Math.min(14,names.length||S.nrc||5));
@@ -4600,6 +4614,13 @@ function deckLabels(){document.body.classList.toggle('admsun',!!document.querySe
 // Freeing = joined/<id>.dev 'free' (a rehearsal bot goes back to 'bot'); the phone that held it drops to the name list.
 function nmFreeVal(id){return isRehearsal()&&person(id)?.bot?'bot':'free'}
 function nmFree(id,mine){if(!id||!S.db)return;if(mine&&S.joinedDev?.[id]!==DEV)return;S.db.doc('joined/'+id).set({dev:nmFreeVal(id)},{merge:true}).catch(()=>{})}
+// round 222: 'yes, it's me' on a name another phone already holds asks for the secret partner from the invitation (partner.js). A name without one (typed
+// by hand, an older invitation) goes in as before; the host's 'free name' opens it without the partner.
+async function pkPass(){const id=S.state?.pre?.inv,me=person(S.me);if(!id||!me||!window.PTN||!S.db?.raw)return true;let v;
+  try{const d=await Promise.race([S.db.raw.doc('invites/'+id).get(),new Promise((_,no)=>setTimeout(()=>no('slow'),9000))]);v=d.exists?d.data():null}catch(e){console.warn('pk',e);toast(ll('אין חיבור. נסו שוב','No connection. Try again'));return false}
+  const T=v?.team||{},k=me.role==='self'?'_h':String(me.id).startsWith('iv')&&T[String(me.id).slice(2)]?String(me.id).slice(2):Object.keys(T).find(x=>x!=='_h'&&T[x]?.ans!=='removed'&&String(T[x]?.n||'').trim()===String(me.name||'').trim()),pk=k&&!me.host?T[k]?.pk:null;
+  if(!PTN.ok(pk)||PTN.knows(id,k,pk))return true;const who=S.me;
+  return new Promise(r=>PTN.gate(()=>({lang:LANG,who:me.name,iid:id,k,pk,note:ll('שכחת? המנחה יכול לשחרר את השם שלך.','Forgot? The host can free your name.'),onOk:()=>r(S.me===who),onBack:()=>r(false)})))}
 function nmLeave(){S.me=null;store.set('psp-me','');S.intro=null;S.sameOk=null;S.joinSent=false;document.getElementById('rdlive')?.remove();document.getElementById('rdcue')?.remove();document.body.classList.remove('rdlive-on')}
 function selMenu(){const me=S.me&&person(S.me);if(!me||S.remoteMode)return;document.getElementById('selov')?.remove();const ov=document.createElement('div');ov.id='selov';ov.dir=EN?'ltr':'rtl';
   ov.innerHTML=`<div class="card"><p class="eyebrow" style="margin:0">SELECT</p><h2>${ll(`${gx('אתה מחובר','את מחוברת')} בתור ${esc(me.name)}`,`You're in as ${esc(me.name)}`)}</h2>
@@ -5861,7 +5882,7 @@ function bindPhone(){
     }
     const act=b.dataset.act;
     if(act==='switch'){nmFree(S.me,true);nmLeave();render()}
-    if(act==='sameok'){S.sameOk=S.me;S.db.doc('joined/'+S.me).set({dev:DEV},{merge:true}).catch(()=>{});render()}
+    if(act==='sameok'){b.disabled=true;pkPass().then(ok=>{b.disabled=false;if(!ok)return;S.sameOk=S.me;S.db.doc('joined/'+S.me).set({dev:DEV},{merge:true}).catch(()=>{});render()});return}
     if(act==='ia'){introAdvance();return}
     if(act==='ifromok'){const v=($('#gbp-from')?.value||'').trim();if(!v){toast(ll('מה לכתוב?','What should it say?'));return}S.intro.from=v.slice(0,60);S.intro.fromOther=false;introSaveAsk();introNext();return}
     if(act==='iyrok'){const v=Math.round(+($('#gbp-yr')?.value||''));if(!Number.isFinite(v)||v<0||v>99||$('#gbp-yr').value===''){toast(ll('מספר בין 0 ל־99','A number from 0 to 99'));return}S.intro.years=v;introSaveAsk();introNext();return}
@@ -14106,6 +14127,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 221 · 19/12 15:44';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 222 · 19/12 18:53';document.body.appendChild(t)}
 boot();
 </script>
