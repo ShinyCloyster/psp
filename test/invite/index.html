@@ -1287,7 +1287,7 @@ const watchTeam=()=>watchFile();
 async function watchFile(){const iid=ROLE==='s'?(mem.iidMade&&mem.iid):IID;const db=await dbReady;if(!db||!iid||teamUn)return;
   teamUn=db.doc('invites/'+iid).onSnapshot(d=>{const had=hasDates();FILE=d.exists?d.data():null;const t=(FILE&&FILE.team)||{},yes=Object.keys(t).filter(k=>t[k]&&t[k].n&&t[k].ans==='yes');
     if(ROLE==='s'&&teamSeen&&yes.some(k=>!teamSeen.has(k))){sfx('caught',.7);const k=yes.find(k=>!teamSeen.has(k));toast(fill(pickG(TX.joined,t[k].g)).replace('{f}',t[k].n))}
-    teamSeen=new Set(yes);TEAM=t;restoreFromFile();colCheck();testBar();if(TEST()&&mem.sentAll)fakeAnswerAll();if(scene!=='letter')return;const cur=PAGES()[page];if(had!==hasDates()&&$('#steps'))navBar();
+    teamSeen=new Set(yes);TEAM=t;avFromHost();restoreFromFile();colCheck();testBar();if(TEST()&&mem.sentAll)fakeAnswerAll();if(scene!=='letter')return;const cur=PAGES()[page];if(had!==hasDates()&&$('#steps'))navBar();
     watchEve();
     if(cur&&cur[0]==='hub'&&!$('.locp .locs')&&!(locMode&&$('.locp'))){const y=$('#letter').scrollTop;$('#pg').innerHTML=pHub();bindHub();$('#letter').scrollTop=y}
     if(cur&&cur[0]==='decide'&&$('.dearly')){$('.dearly').outerHTML=datesEarly();bindChips(()=>{$('.dearly').outerHTML=datesEarly();bindAnswer()})}
@@ -1296,6 +1296,8 @@ async function watchFile(){const iid=ROLE==='s'?(mem.iidMade&&mem.iid):IID;const
     if(cur&&(cur[0]==='team'||cur[0]==='dates')){const y=$('#letter').scrollTop,i=$('#fname'),v=i&&[i.value,$('#fremote')?.checked,document.activeElement===i,i.selectionStart];$('#pg').innerHTML=cur[1]();cur[2]();
       const j=$('#fname');if(v&&j){j.value=v[0];if($('#fremote'))$('#fremote').checked=!!v[1];if(v[2]){j.focus({preventScroll:true});try{j.setSelectionRange(v[3],v[3])}catch(e){}}}$('#letter').scrollTop=y}},e=>console.warn('file',e))}
 
+// round 216e: the host changed this person's character in the Lab (avh = when): his choice replaces this phone's copy, once
+function avFromHost(){const x=ROLE==='s'?FILE:((FILE&&FILE.team)||{})[FKEY];if(!x||!(x.avh>(mem.avh||0)))return;mem.avh=x.avh;if(x.av!=null&&x.av!==mem.av){mem.av=x.av;clearTimeout(mkSaveT);delete mem.mk;delete mem.mkTab;MK=null}save()}
 let restored=false;
 function restoreFromFile(){if(restored||!FILE)return;restored=true;let ch=false;if(ROLE==='f'&&mem.fout){flushOut();return}setTimeout(flushOut);
   if(ROLE==='s'){if(!mem.ans&&FILE.ans==='yes'){mem.ans='yes';ch=true}if(!mem.hub&&(FILE.ans==='yes'||Object.keys(FILE.team||{}).length||(Array.isArray(FILE.tr)&&FILE.tr.some(Boolean))||FILE.loc)){mem.hub=1;mem.seen=1;mem.routeDone=1;ch=true}if(!mem.ans&&FILE.ans==='no'&&!mem.declined){mem.declined=1;ch=true}if(mem.av==null&&FILE.av!=null){mem.av=FILE.av;ch=true}{const h=(FILE.team||{})._h;if(mem.c==null&&h&&Number.isInteger(h.c)&&!(mem.out&&'team._h.c' in mem.out)){mem.c=h.c;mem.ct=h.ct||0;ch=true}}if(!mem.sd&&Array.isArray(FILE.sd))mem.sd=FILE.sd;
