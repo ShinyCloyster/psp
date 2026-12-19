@@ -3307,7 +3307,7 @@ body:has(.intronudge) #introfab{display:none}
 </style>
 
 <script src="kit.js?v=216"></script>
-<script src="partner.js?v=222"></script>
+<script src="partner.js?v=223"></script>
 <div class="wrap" id="app"><div class="col"><p class="eyebrow">PSP · LOADING</p><h1>טוען…</h1></div></div>
 
 <script>
@@ -3560,7 +3560,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1797699177';
+const BUILDV='1797718432';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -3920,7 +3920,8 @@ const l2Wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
 // round 222: the secret partner in the Lab: who has which, send it, draw a new one (every phone of that person has to pick the new one)
 const pkOfV=(v,k)=>{const p=k==='_h'?v?.hs?.pk:v?.team?.[k]?.pk;return window.PTN&&PTN.ok(p)?p:null};
 const pkMsg=(v,k)=>{const en=v.lang==='en',x=k==='_h'?{n:v.subject,g:v.g}:v.team[k],p=PTN.name(pkOfV(v,k),en?'en':'he');return en?`Hi ${x.n}! Your secret partner in PSP is ${p}. The invitation asks for it on a new phone. Keep it to yourself 🤫`:`היי ${x.n}! השותף הסודי שלך ב־PSP הוא ${p}. ההזמנה תשאל עליו בטלפון חדש. ${x.g==='f'?'אל תגלי':'אל תגלה'} לאף אחד 🤫`};
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-pkin]'),v=a&&(S.invites||[]).find(x=>x.id===a.dataset.pkin),p=v&&!v.test&&pkOfV(v,'_h');if(p)PTN.trust(v.id,'_h',p)},true);   // 'open as the subject' from the host's own browser isn't asked; a trial is, so the screen can be tried
+// round 223: is the subject's link locked? (whoever opens it on a phone or browser that doesn't know the partner is asked, the host too)
+const pkChip=(v,long)=>!v||!window.PTN?'':pkOfV(v,'_h')?`<span class="l2c g" title="רק מי שמכיר את השותף הסודי נכנס">🔒 נעולה</span>`:`<span class="l2c a" title="כל מי שיש לו את הקישור נכנס">🔓 פתוחה${long?' לכל מי שיש לו קישור':''}</span>`;
 const pkLive=v=>v.test||!/\/test\//.test(location.pathname);   // a real person's link leads to the live site: a partner is added to an existing invitation only from there
 function pkCell(v,k){if(!window.PTN)return '';const p=pkOfV(v,k),a=`${esc(v.id)}|${esc(k)}`;if(!p)return k==='_h'&&!l2Done(l2Room(v.room))?`<button class="btn ghost small" data-pkn="${a}">🔒 להוסיף שותף סודי</button>`:'<span class="l2mut">—</span>';
   return `<div class="l2pk">${PTN.pic(p,"",.5)}<b>${esc(PTN.name(p,'he'))}</b>${v.test?'':`<a class="btn ghost small" target="_blank" rel="noopener" href="${l2Wa(pkMsg(v,k))}">לשלוח</a>`}<button class="btn ghost small" data-copy="${esc(pkMsg(v,k))}">העתקה</button><button class="btn ghost small" data-pkn="${a}" title="להגריל שותף חדש">🎲</button></div>`}
@@ -3954,7 +3955,7 @@ function l2Card(it){const v=it.v,r=it.r,[nt,nb]=l2Next(it),T=l2Team(v),yes=T.fil
   return `<div class="l2fc${it.test?' trial':''}" data-lf="${it.k}|${esc(it.id)}" data-q="${esc((it.name+' '+it.code).toLowerCase())}">
    <div class="l2fh"><img src="${l2Spr(it)}" alt=""><div class="grow"><div class="nm">${esc(it.name)}</div>${it.code?`<span class="labcode l2code">${esc(it.code)}</span>`:''}</div>${it.test?'<span class="l2c p">🧪</span>':''}${l2Chip(it)}</div>
    ${it.col==='done'&&r?.result?l2Res(r):l2Balls(it.st)}${v?l2Minis(v):''}
-   <div class="l2facts">${facts.filter(Boolean).map(x=>`<span>${x}</span>`).join('')}</div>
+   <div class="l2facts">${it.col==='done'?'':pkChip(v)}${facts.filter(Boolean).map(x=>`<span>${x}</span>`).join('')}</div>
    <div class="l2next"><span class="k">הבא</span><span class="grow ivstuck">${nt}</span>${nb}${v&&!r&&v.ans==='yes'&&!nb.includes('data-inv=')?`<button class="btn ghost small l2ico" data-inv="${esc(v.id)}" title="פתיחת הערב" aria-label="פתיחת הערב">🎮</button>`:''}</div></div>`}
 function l2Home(items){const vis=items.filter(it=>S.l2tr||!it.test),T=S.l2tr?items.filter(it=>it.test):[];
   const todo=vis.filter(it=>it.col!=='done').map(it=>({it,n:l2Next(it)})).filter(x=>x.n[2]<=3).sort((a,b)=>a.n[2]-b.n[2]).slice(0,4);
@@ -3967,7 +3968,7 @@ function l2Home(items){const vis=items.filter(it=>S.l2tr||!it.test),T=S.l2tr?ite
   const kpis=`<div class="l2kpis">${kp.map(([i,b,s])=>`<div class="kpi"><img src="img/${i}" alt=""><div><b>${b}</b><span>${s}</span></div></div>`).join('')}</div>`;
   const col=(k,ic,t,hint)=>{const L=vis.filter(it=>it.col===k);return `<div class="l2col"><div class="l2colh"><img src="img/${ic}.webp" alt=""><b>${t}</b><span class="n">${L.length}</span><span class="hint">${hint}</span></div>${L.map(l2Card).join('')||`<p class="l2empty">${k==='inv'?'אין הזמנות פתוחות. "+ חדש" פותח אחת.':k==='eve'?'אין ערב פתוח.':'עוד אין ערבים שנגמרו.'}</p>`}</div>`};
   const board=`<div class="l2cols">${col('inv','it-poke-ball','בהזמנה','מזמינים ומתאמים')}${col('eve','it-ultra-ball','ערבים','לפני ובזמן')}${col('done','it-master-ball','ארכיון','אחרי החשיפה')}</div>`;
-  const list=`<div class="l2card"><table class="l2lt"><tr><th>נבדק</th><th>שלב</th><th>תאריך</th><th>צוות</th><th>מקום</th><th>הבא</th><th></th></tr>${vis.map(it=>{const v=it.v,[nt,nb]=l2Next(it),T=l2Team(v);return `<tr data-lf="${it.k}|${esc(it.id)}" data-q="${esc((it.name+' '+it.code).toLowerCase())}"><td><div class="row" style="gap:8px"><img src="${l2Spr(it)}" style="height:30px" alt=""><b>${esc(it.name)}</b>${it.code?`<span class="labcode l2code">${esc(it.code)}</span>`:''}${it.test?'<span class="l2c p">🧪</span>':''}</div></td><td>${l2Balls(it.st,false)}</td><td>${v?.date?invFmt(v.date):it.r?l2Day(it.r.eve):'—'}</td><td>${T.length?T.filter(x=>x.ans==='yes').length+'/'+T.length:it.r?.pre?.n||'—'}</td><td>${esc(String(v?.loc?.a||v?.place||(v?INV_PLACE:'')).split(',')[0])||'—'}</td><td class="l2mut">${nt}</td><td>${nb}</td></tr>`}).join('')}</table></div>`;
+  const list=`<div class="l2card"><table class="l2lt"><tr><th>נבדק</th><th>שלב</th><th>תאריך</th><th>צוות</th><th>מקום</th><th>הבא</th><th></th></tr>${vis.map(it=>{const v=it.v,[nt,nb]=l2Next(it),T=l2Team(v);return `<tr data-lf="${it.k}|${esc(it.id)}" data-q="${esc((it.name+' '+it.code).toLowerCase())}"><td><div class="row" style="gap:8px"><img src="${l2Spr(it)}" style="height:30px" alt=""><b>${esc(it.name)}</b>${it.code?`<span class="labcode l2code">${esc(it.code)}</span>`:''}${it.test?'<span class="l2c p">🧪</span>':''}${it.col==='done'?'':pkChip(v)}</div></td><td>${l2Balls(it.st,false)}</td><td>${v?.date?invFmt(v.date):it.r?l2Day(it.r.eve):'—'}</td><td>${T.length?T.filter(x=>x.ans==='yes').length+'/'+T.length:it.r?.pre?.n||'—'}</td><td>${esc(String(v?.loc?.a||v?.place||(v?INV_PLACE:'')).split(',')[0])||'—'}</td><td class="l2mut">${nt}</td><td>${nb}</td></tr>`}).join('')}</table></div>`;
   const done=S.niDone?`<div class="l2card l2done"><img src="img/it-poke-ball.webp" alt=""><div class="grow"><b>ההזמנה של ${esc(S.niDone.subject)} מוכנה. לשלוח לו:</b><div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">${S.niDone.test?'':`<a class="btn small l2wa" target="_blank" rel="noopener" href="${l2Wa(invMsg(S.niDone,S.niDone.id))}">בוואטסאפ</a>`}<button class="btn ghost small" data-copy="${esc(invMsg(S.niDone,S.niDone.id))}">להעתיק</button><button class="btn ghost small" data-lf="inv|${esc(S.niDone.id)}">לתיק שלו</button></div>${pkOfV(S.niDone,'_h')?`<div class="l2pkrow"><b>ובנפרד, בפרטי, את השותף הסודי:</b>${pkCell(S.niDone,'_h')}</div>`:''}</div><button class="x" data-l2nodone="1" aria-label="סגירה">✕</button></div>`:'';
   const trials=S.l2tr?`<div class="l2trial"><span class="grow">🧪 <b>ניסויים</b> · חברים מדומים ובוטים עונים לבד, ושום הודעה לא יוצאת באמת. ${T.length} פתוחים.</span><button class="btn ghost small" data-niopen="1">+ הזמנת ניסוי</button><button class="btn ghost small" data-nropen="1">+ ערב ניסוי</button></div>`:'';
   return `${done}${oak}${kpis}${trials}<div class="l2bh"><h2 class="grow">הערבים</h2><div class="l2seg"><button class="${S.l2view!=='list'?'on':''}" data-l2view="board">לוח</button><button class="${S.l2view==='list'?'on':''}" data-l2view="list">רשימה</button></div></div>${S.l2view==='list'?list:board}`}
@@ -4046,8 +4047,8 @@ function l2Inv(it){const v=it.v;if(!v)return `<div class="l2card l2sec l2center"
   return `<div class="l2g2"><div class="l2stack"><div class="l2card l2sec"><div class="row"><h2 class="grow">מועדים</h2></div>${poll}</div>
    <div class="l2card l2sec"><div class="row"><h2 class="grow">הצוות</h2><button class="btn ghost small" data-fill="${id}">${S.fillOpen===v.id?'סגירה':'✏️ למלא בשבילו'}</button></div>${fill}${team}</div></div>
    <div class="l2stack"><div class="l2card l2sec"><h3>ההזמנה של ${esc(v.subject)}</h3><div class="l2link"><code>${esc(invLink(v,v.id))}</code><button class="btn ghost small" data-copy="${esc(invMsg(v,v.id))}">העתקה</button></div>
-     <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">${v.test?'':`<a class="btn small l2wa" target="_blank" rel="noopener" href="${l2Wa(invMsg(v,v.id))}">בוואטסאפ</a>`}<a class="btn ghost small" href="${esc(invLink(v,v.id))}" target="_blank" rel="noopener" data-pkin="${id}">לפתוח כנבדק</a></div>
-     <div class="l2pkrow"><h3>השותף הסודי של ${esc(v.subject)}</h3>${pkCell(v,'_h')}<p class="l2mut l2sm">${pkOfV(v,'_h')?'הקישור נפתח בטלפון חדש רק למי שמכיר אותו. כדאי לשלוח אותו בפרטי, ולא בהודעה של הקישור.':'בלי שותף, כל מי שיש לו את הקישור נכנס.'}</p></div>
+     <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">${v.test?'':`<a class="btn small l2wa" target="_blank" rel="noopener" href="${l2Wa(invMsg(v,v.id))}">בוואטסאפ</a>`}<a class="btn ghost small" href="${esc(invLink(v,v.id))}" target="_blank" rel="noopener">לפתוח כנבדק</a></div>
+     <div class="l2pkrow"><h3>השותף הסודי של ${esc(v.subject)}</h3>${pkCell(v,'_h')}<p class="l2mut l2sm">${pkOfV(v,'_h')?'כל טלפון או דפדפן שעוד לא בחר אותו יישאל, גם שלך. כדאי לשלוח אותו בפרטי, ולא בהודעה של הקישור.':'בלי שותף, כל מי שיש לו את הקישור נכנס.'}</p></div>
      <p class="l2mut l2sm">נפתחה ${l2Day(v.at)}${v.lang==='en'?' · באנגלית':''}${v.test?' · 🧪 ניסוי':''}</p></div>
     <div class="l2card l2sec"><div class="row"><h3 class="grow">מקום</h3>${v.loc?'<span class="l2c g">נקבע</span>':'<span class="l2c a">עוד לא</span>'}</div><p style="margin:0">📍 ${esc(v.loc?.a||v.place||INV_PLACE)}</p></div>
     <div class="l2card l2sec"><div class="row"><h3 class="grow">תמונות המאמנים</h3><span class="l2mut">${nph}</span></div>${phs}</div></div></div>`}
@@ -4079,9 +4080,9 @@ function l2File(it){if(!it)return `<button class="l2back" data-l2v="home">→ כ
   const v=it.v,r=it.r,[nt,nb]=l2Next(it),m=v?l2Miss(v).length:0,tab=S.lft||'over';
   const tabs=[['over','סקירה',m],['inv','ההזמנה'],['prep','הכנת הערב'],['eve',it.col==='done'?'תוצאות':'הערב']];
   const body=tab==='inv'?l2Inv(it):tab==='prep'?l2Prep(it):tab==='eve'?l2Eve(it):l2Over(it);
-  const menu=`<details class="l2menu"><summary class="btn ghost" aria-label="עוד">⋯</summary><div class="pop">${v?`<button data-copy="${esc(invMsg(v,v.id))}">📋 קישור לנבדק</button><a href="${esc(invLink(v,v.id))}" target="_blank" rel="noopener" data-pkin="${esc(v.id)}">👤 לפתוח כנבדק</a>`:''}${r?`<button data-copy="${esc(roomLink(r.code))}">📱 קישור למשתתפים</button><a href="#admin=${esc(r.code)}" onclick="setTimeout(()=>location.reload(),30)">⚙️ ניהול הערב</a>`:''}${v?`<hr><button class="del" data-invdel="${esc(v.id)}">🗑 למחוק את ההזמנה…</button>`:r?.rehearsal?`<hr><button class="del" data-del="${esc(r.code)}">🗑 למחוק את ערב הניסוי…</button>`:''}</div></details>`;
+  const menu=`<details class="l2menu"><summary class="btn ghost" aria-label="עוד">⋯</summary><div class="pop">${v?`<button data-copy="${esc(invMsg(v,v.id))}">📋 קישור לנבדק</button><a href="${esc(invLink(v,v.id))}" target="_blank" rel="noopener">👤 לפתוח כנבדק</a>`:''}${r?`<button data-copy="${esc(roomLink(r.code))}">📱 קישור למשתתפים</button><a href="#admin=${esc(r.code)}" onclick="setTimeout(()=>location.reload(),30)">⚙️ ניהול הערב</a>`:''}${v?`<hr><button class="del" data-invdel="${esc(v.id)}">🗑 למחוק את ההזמנה…</button>`:r?.rehearsal?`<hr><button class="del" data-del="${esc(r.code)}">🗑 למחוק את ערב הניסוי…</button>`:''}</div></details>`;
   return `<button class="l2back" data-l2v="home">→ כל הערבים</button>
-  <div class="l2card l2fhead"><img src="${l2Spr(it)}" alt=""><div class="grow"><div class="row" style="gap:10px;flex-wrap:wrap"><h1>${esc(it.name)}</h1>${l2Chip(it)}${it.test?'<span class="l2c p">🧪 ניסוי</span>':''}</div>
+  <div class="l2card l2fhead"><img src="${l2Spr(it)}" alt=""><div class="grow"><div class="row" style="gap:10px;flex-wrap:wrap"><h1>${esc(it.name)}</h1>${l2Chip(it)}${it.col==='done'?'':pkChip(v,1)}${it.test?'<span class="l2c p">🧪 ניסוי</span>':''}</div>
    <div class="l2mut l2sm">${it.g==='f'?'♀ בת':'♂ בן'} · ${it.lang==='en'?'English':'עברית'}${it.code?` · <span class="labcode l2code">${esc(it.code)}</span>`:''}</div>
    <div class="l2prog">${L2S.map((s,i)=>`<div class="${i<it.st?'ok':i===it.st?'now':'off'}"><img src="img/${L2B[i]}.webp" alt="">${s}</div>`).join('')}</div></div>
    <div class="l2fact"><span class="l2mut l2sm">${nt}</span><div class="row" style="gap:8px">${nb}${menu}</div></div></div>
@@ -14127,6 +14128,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 222 · 19/12 18:53';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 223 · 20/12 00:13';document.body.appendChild(t)}
 boot();
 </script>
