@@ -2835,6 +2835,7 @@ body:has(.intronudge) #introfab{display:none}
 .lstwo p{margin:0;font-size:21px;line-height:1.3;color:#604D58;text-align:start}
 
 .scgym{position:absolute;overflow:hidden;border-radius:14px;box-shadow:0 0 0 6px #2B1923,0 0 0 10px #F2C94C;transform-origin:0 0;transition:transform .9s cubic-bezier(.3,.7,.3,1),opacity .6s}
+.scgym.aside{transform:translateX(var(--ax))}
 .scgym.gone{opacity:0;transform:translateY(260px) scale(.5)!important;pointer-events:none}
 .scst .scnm{z-index:40;transition:opacity .4s}.scst .scnm.gone{opacity:0}
 .scbox{position:absolute;bottom:92px;height:214px;inset-inline-start:390px;inset-inline-end:60px;z-index:60;background:#FFFDF8;border:6px solid #422D39;border-radius:16px;box-shadow:inset 0 0 0 5px #FFFDF8,inset 0 0 0 9px #E3A27E,0 8px 0 rgba(0,0,0,.35);display:flex;align-items:center;gap:26px;padding:22px 26px 22px 40px}
@@ -3300,7 +3301,7 @@ body:has(.intronudge) #introfab{display:none}
 #cv[data-bg] .lgpside{background:rgba(59,38,51,.9)}
 #cv[data-bg=hall]>.st{background:linear-gradient(rgba(46,20,32,.8),rgba(46,20,32,.86))}
 #cv[data-bg] .ofsec .oftx2 b{color:#3B2633!important}#cv[data-bg] .ofsec .oftx2 span{color:#5C3A48!important}#cv .ctrp .ctrcr{color:#5C3A48}
-.scvis.scmid>div:has(img[src*='img/t-']){zoom:.95}
+.scvis.scmid>div:has(img[src*='img/t-']){zoom:.95}.scvis.scmid.side{left:auto;right:60px;translate:none;width:840px;box-sizing:border-box;padding:36px 30px;top:100px}html.en .scvis.scmid.side{right:auto;left:60px}.scvis.scmid.side>div:has(img[src*='img/t-']){zoom:.7}
 .en #cv .ofsec{padding-left:790px!important}
 </style>
 
@@ -3557,7 +3558,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1797681087';
+const BUILDV='1797684045';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -7713,7 +7714,7 @@ const SC={
     lines:(n,town,nT,ti)=>[['gym',`ברוכים הבאים ל${town}! כאן מחכה התג הרביעי.`,`Welcome to ${town}! The fourth badge is waiting here.`],
       ['sign',`הקורס הבא: ${scDot(ti)}`,`Next course: ${scDot(ti)}`],
       ['tile','אבל קודם, שאלה קטנה אליכם.','But first, a little question for you.']]},
-  'cd-6':{mid:1,part:3,course:6,town:'saffron',drop:['f-divider-2'],div:'f-divider-2',prev:'f-divider',gymBack:false,vis:s=>s?.querySelector('img[src*="img/t-"]')?.parentElement,
+  'cd-6':{mid:1,part:3,course:6,town:'saffron',drop:['f-divider-2'],div:'f-divider-2',prev:'f-divider',gymBack:1,side:1,vis:s=>s?.querySelector('img[src*="img/t-"]')?.parentElement,
     lines:(n,town,nT,ti)=>[['gym',`ברוכים הבאים ל${town}! כאן מחכה התג השישי.`,`Welcome to ${town}! The sixth badge is waiting here.`],
       ['sign',`הקורס הבא: ${scDot(ti)}`,`Next course: ${scDot(ti)}`],
       ['tile','תשעת הסוגים ה״פיזיים״: במשחקים הישנים, כל המתקפות שלהם היו Physical.','The nine "physical" types: in the old games, all their attacks were Physical.'],
@@ -7822,7 +7823,8 @@ function scApplyMid(b,anim){const C=S.sc,cf=SC[C.id],B=scBeats(C.id),run=++C.run
   const gb=lv>=2&&cf.gymBack!==false;g.classList.toggle('gone',lv>=2&&!gb);$('#scnm').classList.toggle('gone',lv>=2&&!gb);mini.classList.toggle('off',lv<2||gb);
   sign.classList.remove('in','scflying');sign.style.transform='';sign.style.display='';sign.classList.toggle('off',lv!==1&&!(lv===2&&stepIn));if(lv===1&&stepIn){sign.classList.add('in');sfx('sfx-tink',.5)}
   $('#scbar0').style.display=lv>=2?'none':'';$('#scbar1').style.display=lv>=2?'':'none';
-  if(vis){vis.classList.remove('in');vis.style.display=lv>=2&&!stepIn?'':'none'}
+  if(vis){vis.classList.remove('in');vis.classList.toggle('side',!!cf.side);vis.style.display=lv>=2&&!stepIn?'':'none'}
+  if(cf.side){g.style.setProperty('--ax',(EN?1920-60-g.offsetWidth:60)-g.offsetLeft+'px');g.classList.toggle('aside',lv>=2)}   // round 219 (Eyal): the gym stays big and moves aside for the types
   if(lv>=2&&stepIn)scFlyTile(sign,run);else if(lv>=2)$('#scbar1 .scnew')?.classList.remove('scnew');
   scType(B[b].t,anim)}
 function scApplyRules(b,anim){const C=S.sc,B=scBeats(C.id),run=++C.run;clearInterval(S.scT);C.typing=C.fly=0;
@@ -9742,29 +9744,38 @@ function apMini(){return S.apMini||(S.apMini={img:'img/ap-flat.png',t:16,w:318,h
 // room and does something that belongs there. Pewter: they sit on the boulders and dig. Cerulean: they ride the surf figure (Eyal's sheet, app/gymsurf_build.py), water types
 // swim. Vermilion: they peep into the bins, and a spark jumps out. Celadon: they smell the flowers and nap among the trees. Fuchsia: they walk into the invisible walls, or
 // vanish like ninjas. Saffron: they teleport to the pads of the rooms next door and back. Cinnabar: they try the quiz machines. Viridian: the arrow tiles spin them through the maze.
-// At most two move at once, and nobody sets out while a line is being typed or read. One state per gym (S.gpA), so every picture of it (the scene, the mini map, the gym
+// At most `max` (2) move at once, `gap` ms apart, and nobody sets out while a line is being typed or read. One state per gym (S.gpA), so every picture of it (the scene, the mini map, the gym
 // worlds of ep-2 / rk-4 / pv-3 / x-trait / g-mew / op-4) shows the same. A gym's cut-out view is widened where its thing lies outside the old one (phones keep the old, pview).
 // sp: the places (tiles, like the seats), handed out in this order; w: the places for a gym world whose stage covers some of them.
-if(!ROOM.legacy)Object.entries({gym:[.5,2.6,10.5,11],gym5:[0,1,10,12],gym3:[7.3,5.9,20.7,15.6],gym4:[0,1,9,10.9],gym7:[2.5,10,11.5,17.2],gym2:[2.6,1,13.4,12.2]}).forEach(([k,v])=>{const G=TOWN[k];if(G){G.pview=G.view;G.view=v}});
+// round 219: Pewter, Celadon and Viridian have a picture with more boulders / flowers / arrow tiles (app/gym_extra_build.py).
+if(!ROOM.legacy){Object.entries({gym:[.5,2.6,10.5,14],gym2:[2.6,1,13.4,12.2],gym3:[7.3,5.9,20.7,15.6],gym4:[0,1,10,12],gym5:[0,1,10,13],gym6:[1,3,11,15.2],gym7:[2.5,10,11.5,17.2],gym8:[.6,.3,10.4,13.6]}).forEach(([k,v])=>{const G=TOWN[k];if(G){G.pview=G.view;G.view=v}});
+  ['gym','gym4','gym6'].forEach(k=>{if(TOWN[k])TOWN[k].img=`img/tw-${k}-b.webp`});MN_MAP.gym[0]='img/tw-gym6-b.webp'}
 const GP={'img/tw-gym2.webp':{k:'wat',sp:[[5.1,5.4],[11.7,2.7],[6,8.7],[12,9.3],[4.3,2.7],[10.6,5.4],[7.7,8.7],[13.1,3.1],[12.8,11],[10.7,10.9],[2.8,9.2],[5.2,11.4],[2.7,5.4],[13.6,6.4]]},
  'img/tw-gym7.webp':{k:'nin',sp:[[4.8,11.3],[9.7,11.3],[3.1,12.9],[11,12.9],[4.9,13.4],[9.5,13.4],[7,10.7],[3.2,10.7],[11,10.9],[3.2,16.9],[11,16.9],[5.6,17.2],[8.5,17.2],[7,17.3]],w:[[3.2,12.6],[10.9,12.6],[1.9,13.3],[12.3,13.3],[3.3,14.1],[11,14.1],[2.1,14.9],[12.1,14.9],[4.5,13.2],[9.7,13.2]]},
  // boulders: the Pokémon's feet on top of each (the middle of a boulder minus half a tile)
- 'img/tw-gym.webp':{k:'roc',sp:[[3.5,4.55],[7.5,4.55],[2.5,6.55],[8.5,6.55],[4.5,6.55],[6.5,6.55],[10.5,7.55],[.5,7.55],[3.5,8.55],[7.5,8.55],[10.5,9.55],[.5,9.55],[4.5,2.55],[6.5,2.55]]},
- // between the bins (their middles: x 1.5 3.5 5.5 7.5 9.5, y 10.4 and 12.4)
- 'img/tw-gym5.webp':{k:'bin',sp:[[4,9.95],[6,9.95],[2,9.95],[8,9.95],[4,11.8],[6,11.8],[2,11.8],[8,11.8],[.1,9.95],[9.9,9.95],[.1,11.8],[9.9,11.8],[1.3,4],[8.7,4]],bins:[1.5,3.5,5.5,7.5,9.5]},
- // the first five by the flowers, the others nap; w: the hall of rk-4 (the table, Oak and Team Rocket stand in the middle)
- 'img/tw-gym6.webp':{k:'gra',fl:5,sp:[[4.1,6.2],[8.1,6.2],[5.3,7.1],[7.3,7.1],[6.3,7.3],[2.1,4.6],[10,4.6],[2.1,7.6],[10,7.4],[1.2,6],[11,6.4],[2,2.9],[10,2.9],[1.3,8.8]],w:[[1.1,12.2],[10.9,12.2],[2.1,13.3],[9.9,13.3],[1,14],[11,14],[2.1,8.7],[9.9,8.7],[1,9.1],[11,8.6],[2.2,17.8],[9.8,17.8],[3.4,17.9],[8.6,17.9]]},
- // two at the machines, two machines free for whoever wants a try
- 'img/tw-gym8.webp':{k:'fir',sp:[[1.2,2.75],[9,2.75],[1.2,4.3],[9,4.3],[2.5,5],[8.2,5.5],[1.3,5.6],[9.1,5.8],[2.4,6.2],[1.2,6.8],[9.2,7],[2.5,3.8],[8.2,3.8],[6.9,2.7]],q:[[2.25,2.75],[8,2.75]]},
- 'img/tw-gym4.webp':{k:'spi',sp:[[6,6],[2,10.1],[5,7],[6,9],[7,4],[0,10.1],[6,2.6],[4.2,6.1],[7.8,3.1],[1,11],[3,10.9],[8.9,2.3],[5.1,3],[7,5.4]]},
- 'img/tw-gym3.webp':{k:'tel',sp:[[10.6,11.2],[17.5,11.2],[12,10.3],[16.2,10.3],[10.2,12.5],[18.2,12.6],[10.1,14],[18.2,13.9],[11.6,12],[16.5,12],[10.6,15.1],[16.3,15.2],[12.4,15.2],[14.4,15.2]],w:[[10.1,12.4],[17.9,12.3],[10.1,13.6],[17.9,13.5],[11.4,12.6],[16.6,12.6],[10.1,14.8],[12.7,12.8],[15.3,12.8],[14,12.8]]}};
+ 'img/tw-gym-b.webp':{k:'roc',max:3,sp:[[2.4,13.35],[8.6,13.35],[1.9,10.45],[9.1,10.45],[3.5,4.55],[.8,13.35],[10.2,13.35],[7.5,4.55],[.5,9.55],[10.5,9.55],[1.7,8.75],[9.3,8.75],[.5,7.55],[10.5,7.55]]},
+ // beside the bins (x 1 3 5 7 9, y 10 and 12): they go from one to another all the time, like the player in the game
+ 'img/tw-gym5.webp':{k:'bin',max:5,gap:[300,900],sp:[[5,10.85],[3,12.85],[7,10.85],[1,10.85],[9,12.85],[4,9.9],[6,11.9],[2,11.9],[8,9.9],[5,12.85],[3,10.85],[7,12.85],[9,10.85],[1,12.85],[0,9.9],[10,11.9],[0,11.9],[10,9.9],[2,9.9],[4,11.9],[6,9.9],[8,11.9]]},
+ // the first eight by the flowers (six of them at the back), the others nap; w: the hall of rk-4 (the table, Oak and Team Rocket stand in the middle)
+ 'img/tw-gym6-b.webp':{k:'gra',max:3,fl:8,wf:4,sp:[[3,13.05],[9,13.05],[1.1,13.05],[10.9,13.05],[4.1,6.2],[2,15.05],[10,15.05],[8.1,6.2],[1,8.9],[11,8.5],[2.1,7.6],[10,7.4],[2.1,4.9],[10,4.9]],w:[[1.1,13.05],[10.9,13.05],[3,13.05],[9,13.05],[1,14.3],[11,14.3],[2.1,8.7],[9.9,8.7],[1,9.1],[11,8.6],[2.2,17.8],[9.8,17.8],[3.4,17.9],[8.6,17.9]]},
+ // the leader's room and the room below it, each with its quiz machines; w: the worlds of g-mew / op-4, where the room below belongs to the story
+ 'img/tw-gym8.webp':{k:'fir',max:3,sp:[[1.2,4.3],[3.6,12.6],[9,4.3],[7.4,12.6],[5.5,11.2],[2.5,5],[1.3,13.5],[8.2,5.5],[9,13.5],[4.4,10],[6.5,10],[9.1,5.8],[1.3,5.7],[5.5,13.4]],
+  w:[[1.2,4.3],[9,4.3],[2.5,5],[8.2,5.5],[1.3,5.6],[9.1,5.8],[2.4,6.2],[1.2,6.8],[9.2,7],[2.5,3.8],[8.2,3.8],[6.9,2.7],[3.6,2.7],[4.6,2.7]]},
+ 'img/tw-gym4-b.webp':{k:'spi',max:3,gap:[600,1600],sp:[[6,9],[2,10.9],[5,7],[8.2,3],[7,4],[1,10.9],[6,3],[6,6],[1.1,12],[4.1,6],[9.3,3],[.1,12],[5,3],[7,5.4]]},
+ 'img/tw-gym3.webp':{k:'tel',max:3,sp:[[10.6,11.2],[17.5,11.2],[12,10.3],[16.2,10.3],[10.2,12.5],[18.2,12.6],[10.1,14],[18.2,13.9],[11.6,12],[16.5,12],[10.6,15.1],[16.3,15.2],[12.4,15.2],[14.4,15.2]],w:[[10.1,12.4],[17.9,12.3],[10.1,13.6],[17.9,13.5],[11.4,12.6],[16.6,12.6],[10.1,14.8],[12.7,12.8],[15.3,12.8],[14,12.8]]}};
 // Saffron's pads in the rooms next door, inside the view, and one step from each; Viridian's arrow tiles
-const GP_FAR=[[8,12,8,13.3],[20,12,20.2,13.3],[8,15,8,13.9],[20,15,20.2,13.9],[12,7,13.1,6.9],[16,7,14.9,6.9]];
-const GP_ARW={'11,3':'r','18,3':'d','4,10':'d','16,13':'d','19,14':'u','5,17':'r','4,18':'r','13,21':'l','13,22':'l','0,20':'u','1,20':'u','19,2':'l'};
+const GP_PAD=[18,14.9],GP_FAR=[[8,12,8,13.3],[20,12,20.2,13.3],[8,15,8,13.9],[20,15,20.2,13.9],[12,7,13.1,6.9],[16,7,14.9,6.9]];
+const GP_ARW={'11,3':'r','18,3':'d','4,10':'d','16,13':'d','19,14':'u','5,17':'r','4,18':'r','13,21':'l','13,22':'l','0,20':'u','1,20':'u','19,2':'l','5,2':'r','10,2':'d','0,10':'r','3,11':'l','6,12':'u'};
+const GP_STOP=['10,5','4,12','6,7'],GP_DIR={l:[-1,0],r:[1,0],u:[0,-1],d:[0,1]};
+// the shortest way over free tiles; a and b may stand on a tile that isn't free; go = where a step onto a tile really ends (Viridian's arrows)
+function gpBfs(free,a,b,go){const k=t=>t[0]+','+t[1],P=new Map([[k(a),null]]),q=[a];while(q.length){const c=q.shift();if(k(c)===k(b))break;
+    for(const[dx,dy]of Object.values(GP_DIR)){const s=[c[0]+dx,c[1]+dy];if(!free(...s)&&k(s)!==k(b))continue;const e=go?go(s):s;if(P.has(k(e)))continue;P.set(k(e),{c,s,e});q.push(e)}}
+  if(!P.has(k(b)))return null;const o=[];for(let p=P.get(k(b));p;p=P.get(k(p.c)))o.unshift(p);return o}
+const gpRound=m=>[Math.round(m.x),Math.round(m.y)];
 const gpOf=img=>ROOM.legacy?null:GP[String(img||'').split('?')[0]]||null;
 const gpKey=(img,world)=>String(img||'').split('?')[0]+(world&&gpOf(img)?.w?'|w':'');
 function gpState(img,P,world){const D=gpOf(img);if(!D)return null;const key=gpKey(img,world),A=S.gpA||(S.gpA={}),G=A[key]||(A[key]={D,sp:world&&D.w?D.w:D.sp,m:{},busy:0,next:Date.now()+2500});
-  P.forEach((p,i)=>{if(G.m[p.id])return;const used=new Set(Object.values(G.m).map(m=>m.s));let j=G.sp.findIndex((_,q)=>!used.has(q));if(j<0)j=i%G.sp.length;G.m[p.id]={s:j,x:G.sp[j][0],y:G.sp[j][1],d:D.k==='fir'&&j<2?'u':'d',on:1,nap:D.k==='gra'&&(G.sp===D.w||j>=D.fl)?1:0}});return G}
+  P.forEach((p,i)=>{if(G.m[p.id])return;const used=new Set(Object.values(G.m).map(m=>m.s));let j=G.sp.findIndex((_,q)=>!used.has(q));if(j<0)j=i%G.sp.length;G.m[p.id]={s:j,x:G.sp[j][0],y:G.sp[j][1],d:D.k==='bin'&&(G.sp[j][0]%2)?'u':'d',on:1,nap:D.k==='gra'&&j>=(G.sp===D.w?D.wf:D.fl)?1:0}});return G}
 const gpSf=d=>({u:0,r:1,l:2,d:3}[d]??3)*100/3+'%';
 const gpBg=(sp,d,w)=>{const r=d==='u'?0:d==='d'?1:2;return `${-(sp*4+r)*w}px`};
 // c = one tile in px, w = the Pokémon's cell in px, [vx,vy] = the first tile shown, zk = z-index per tile
@@ -9803,50 +9814,60 @@ const GP_ACT={
   async nin(key,G,id,m,hx,hy){const r=Math.random;
     if(r()<.5){const sx=hx<7?(r()<.6?-1:1):(r()<.6?1:-1),x=hx+sx*.7;await gpWalk(key,id,[[x,hy]],2.4);gpFx(key,+(x+sx*.62).toFixed(2),hy,'gpwall',900);await gpPose(key,id,()=>[{translate:'0 0'},{translate:sx*-7+'px -3px'},{translate:sx*3+'px 0'},{translate:'0 0'}],{duration:380},'.gpi');await gpWait(520);gpFace(key,id,'d');await gpWait(500);await gpWalk(key,id,[[hx,hy]],2);return}
     const used=new Set(Object.values(G.m).map(q=>q.s)),fr=G.sp.map((_,i)=>i).filter(i=>!used.has(i));gpFx(key,m.x,m.y,'gppoof',700);gpPut(key,id,{on:0});if(fr.length)m.s=fr[Math.floor(r()*Math.min(fr.length,4))];const[x,y]=G.sp[m.s];await gpWait(1300);gpFx(key,x,y,'gppoof',700);gpPut(key,id,{x,y,d:'d',on:1})},
-  // Saffron: straight from its place to a pad next door, a step and a look around, back on the pad and home
+  // Saffron: it walks to the room's warp pad, stands on it and only then teleports; next door a step and a look around, back on the pad there, out of ours and home
   async tel(key,G,id,m,hx,hy){const r=Math.random,used=new Set(Object.values(G.m).map(q=>q.far)),fr=GP_FAR.map((_,i)=>i).filter(i=>!used.has(i));if(!fr.length)return;
-    m.far=fr[Math.floor(r()*fr.length)];const[px,py,qx,qy]=GP_FAR[m.far];m.away=1;
-    try{await gpWarp(key,id,px,py-.1);await gpWait(500);await gpWalk(key,id,[[qx,qy]],1.6);gpFace(key,id,'d');G.busy--;try{await gpWait(1500);gpFace(key,id,r()<.5?'l':'r');await gpWait(1500+r()*3000)}finally{G.busy++}
-      await gpWalk(key,id,[[px,py-.1]],1.6);gpFace(key,id,'d');await gpWait(250);await gpWarp(key,id,hx,hy)}finally{m.away=0;delete m.far}},
+    m.far=fr[Math.floor(r()*fr.length)];const[px,py,qx,qy]=GP_FAR[m.far],[ox,oy]=GP_PAD,home=gpRound({x:hx,y:hy});
+    const free=(x,y)=>x>=10&&x<=18&&y>=10&&y<=15&&!(y===11&&x>11&&x<17)&&!((y===13||y===14)&&x>10&&x<18);
+    const way=(a,b)=>(gpBfs(free,a,b)||[]).map(o=>o.e),lock=async()=>{while(G.pad)await gpWait(150);G.pad=id},off=()=>{if(G.pad===id)G.pad=0};
+    m.away=1;try{const w=way(home,[18,15]);await gpWalk(key,id,w.slice(0,-1),2.6);await lock();await gpWalk(key,id,[[ox,oy]],2);gpFace(key,id,'d');await gpWait(350);await gpWarp(key,id,px,py-.1);off();await gpWait(400);
+      await gpWalk(key,id,[[qx,qy]],1.6);gpFace(key,id,'d');await gpWait(1200);gpFace(key,id,r()<.5?'l':'r');await gpWait(1200+r()*1800);
+      await gpWalk(key,id,[[px,py-.1]],1.6);gpFace(key,id,'d');await gpWait(350);await lock();await gpWarp(key,id,ox,oy);await gpWait(250);const b=way([18,15],home);await gpWalk(key,id,b.slice(0,1),2.6);off();await gpWalk(key,id,[...b.slice(1,-1),[hx,hy]],2.6)}finally{off();m.away=0;delete m.far}},
   // Pewter: off the boulder, digs itself into the sand, comes up again and hops back; or just makes the boulder shake
   async roc(key,G,id,m,hx,hy){const cx=hx+.5;if(Math.random()<.3){for(let i=0;i<3;i++){await gpHop(key,id,null,null,260,.4);gpShake(key,hx,hy+.4,1,1.02,260)}gpFx(key,hx,hy+.4,'gpdirt',600);return}
-    const sx=cx<1.5?1:cx>10.5?-1:cx<6?-1:1,gx=hx+sx,gy=hy+.4;await gpHop(key,id,gx,gy,360,.7);gpFace(key,id,'d');await gpWait(250);gpFx(key,gx,gy,'gphole',4300);
+    const sx=(cx<1.5?1:cx>10.5?-1:cx<6?-1:1)*.85,gx=+(hx+sx).toFixed(2),gy=hy+.4;await gpHop(key,id,gx,gy,360,.7);gpFace(key,id,'d');await gpWait(250);gpFx(key,gx,gy,'gphole',4300);
     for(let i=0;i<3;i++){gpFx(key,+(gx+(i%2?.12:-.12)).toFixed(2),gy,'gpdirt',600);await gpPose(key,id,c=>[{translate:'0 0'},{translate:`${-.07*c}px ${.04*c}px`},{translate:`${.07*c}px 0`},{translate:'0 0'}],{duration:260})}
     const dn=c=>[{translate:'0 0',clipPath:'inset(-40% -40% 10% -40%)'},{translate:`0 ${1.25*c}px`,clipPath:'inset(-40% -40% 85% -40%)'}];
     await gpPose(key,id,dn,{duration:420},'.gpi');gpPut(key,id,{on:0});await gpWait(900);gpFx(key,gx,gy,'gpdirt',600);gpPut(key,id,{on:1});await gpPose(key,id,c=>dn(c).reverse(),{duration:300},'.gpi');await gpWait(700);await gpHop(key,id,hx,hy,360,.8)},
-  // Vermilion: up on the rim of the bin beside it, a look inside; a spark throws it back, or it dives in and the bin rattles
-  async bin(key,G,id,m,hx,hy){const r=Math.random;if(hy<9){gpFx(key,hx,hy-.5,'gpspark',600);await gpHop(key,id,null,null,300,.5);await gpWait(400);return}
-    const by=hy<11?10.4:12.4,B=G.D.bins.filter(x=>Math.abs(x-hx-.5)<1.3);if(!B.length)return;const bx=B[Math.floor(r()*B.length)],rx=bx-.5,ry=by-1.2;
-    await gpHop(key,id,rx,ry,380,.7);gpFace(key,id,'d');await gpPose(key,id,()=>[{scale:'1 1'},{scale:'1.06 .82'},{scale:'1 1'}],{duration:520,iterations:2});
-    if(r()<.45){gpPut(key,id,{on:0});for(let i=0;i<2;i++){gpShake(key,bx-.5,by-.5,1.02,1.02,420);await gpWait(700)}gpPut(key,id,{on:1});gpFx(key,rx,ry,'gpspark',600);await gpHop(key,id,hx,hy,420,1)}
-    else if(r()<.75){gpFx(key,rx,ry+.3,'gpspark',600);gpShake(key,bx-.5,by-.5,1.02,1.02,320);await gpHop(key,id,hx,hy,300,.9);await gpWait(250);await gpHop(key,id,null,null,220,.25)}
-    else{await gpWait(400);await gpHop(key,id,hx,hy,380,.6)}},
+  // Vermilion: from bin to bin, wherever there is room beside one, and a look inside, like the player pressing A on them: mostly nothing, at times a spark
+  async bin(key,G,id,m){const r=Math.random,free=(x,y)=>x>=0&&x<=10&&y>=9&&y<=13&&!(x%2&&(y===10||y===12));
+    for(let n=0;n<2;n++){const taken=new Set(Object.values(G.m).map(q=>q.s)),near=i=>Math.abs(G.sp[i][0]-m.x)+Math.abs(G.sp[i][1]-m.y),fr=G.sp.map((_,i)=>i).filter(i=>!taken.has(i)&&near(i)>1.3).sort((a,b)=>near(a)-near(b)).slice(0,6);if(!fr.length)return 1;
+      const a=gpRound(m);m.s=fr[Math.floor(r()*fr.length)];const[x,y]=G.sp[m.s],b=gpRound({x,y}),w=gpBfs(free,a,b)||[];await gpWalk(key,id,[...w.slice(0,-1).map(o=>o.e),[x,y]],2.6);
+      const side=b[0]%2===0,bx=side?b[0]+(b[0]===0?1:b[0]===10?-1:r()<.5?-1:1):b[0],by=side?b[1]:b[1]-1,d=side?(bx<b[0]?'l':'r'):'u';gpFace(key,id,d);await gpWait(200);
+      const[ux,uy]=GP_DIR[d];await gpPose(key,id,c=>[{translate:'0 0'},{translate:`${ux*.16*c}px ${uy*.2*c}px`,scale:'1.04 .9'},{translate:'0 0'}],{duration:520,iterations:2});const z=r();
+      if(z<.35){gpFx(key,bx,by-.35,'gpspark',600);gpShake(key,bx,by-.1,1.02,1.02,320);await gpHop(key,id,null,null,260,.6);await gpHop(key,id,null,null,200,.25)}
+      else if(z<.6){gpShake(key,bx,by-.1,1.02,1.02,420);await gpWait(600)}
+      await gpWait(400)}return 1},
   // Celadon: the ones by the flowers smell them (and sometimes doze off); the others nap, wake, stretch their legs and nap again
-  async gra(key,G,id,m,hx,hy){const r=Math.random,fl=G.sp===G.D.sp&&m.s<G.D.fl,was=m.nap;if(was){gpPut(key,id,{nap:0});await gpHop(key,id,null,null,240,.25);await gpWait(500)}
-    if(fl){await gpWalk(key,id,[[hx+(hx<6?.2:hx>6.6?-.1:0),hy-.28]],.9);gpFace(key,id,'u');await gpPose(key,id,()=>[{scale:'1 1'},{scale:'1.05 .88'},{scale:'1 1'}],{duration:700,iterations:2});gpFx(key,hx,+(hy-.5).toFixed(2),'gppetal',1500);await gpHop(key,id,null,null,260,.25);await gpWait(900);await gpWalk(key,id,[[hx,hy]],.9);if(!was&&r()<.35){gpPut(key,id,{d:'d',nap:1})}return}
+  async gra(key,G,id,m,hx,hy){const r=Math.random,fl=m.s<(G.sp===G.D.sp?G.D.fl:G.D.wf),was=m.nap;if(was){gpPut(key,id,{nap:0});await gpHop(key,id,null,null,240,.25);await gpWait(500)}
+    if(fl){await gpWalk(key,id,[[hx,hy-.28]],.9);gpFace(key,id,'u');await gpPose(key,id,()=>[{scale:'1 1'},{scale:'1.05 .88'},{scale:'1 1'}],{duration:700,iterations:2});gpFx(key,hx,+(hy-.5).toFixed(2),'gppetal',1500);await gpHop(key,id,null,null,260,.25);await gpWait(900);await gpWalk(key,id,[[hx,hy]],.9);if(!was&&r()<.35){gpPut(key,id,{d:'d',nap:1})}return}
     const dy=r()<.5?-.8:.8;await gpWalk(key,id,[[hx,hy+dy]],1);gpFace(key,id,hx<6?'r':'l');await gpWait(900);await gpWalk(key,id,[[hx,hy]],1);gpFace(key,id,'d');await gpWait(700);gpPut(key,id,{nap:1})},
-  // Cinnabar: a question at the quiz machine, right or wrong (a wrong answer smokes)
-  async fir(key,G,id,m,hx,hy){const r=Math.random,own=m.s<2,qi=hx<5?0:1;if(!own&&(G['q'+qi]||hx>5&&hx<8)){await gpHop(key,id,null,null,260,.3);return}
-    const[qx,qy]=own?[hx,hy]:G.D.q[qi];if(!own)G['q'+qi]=1;
-    try{if(!own)await gpWalk(key,id,[[qx,hy>qy+1?qy+1:hy],[qx,qy]],2);gpFace(key,id,'u');gpFx(key,qx,qy,'gpask',1300);await gpWait(1500);const ok=r()<.6;gpFx(key,qx,qy,ok?'gpyes':'gpno',1200);
+  // Cinnabar: a question at a quiz machine of its own room, right or wrong (a wrong answer smokes); while the whole gym is on the screen also at the machines further in
+  async fir(key,G,id,m,hx,hy){const r=Math.random,L=hy>9,big=L&&!!document.querySelector('#scgym:not(.gone) .gpm')&&r()<.45,v=[5.4,13.6],
+      Q=big?[[1.2,20.75,[v,[5.4,19.6],[4.4,21.7],[1.2,21.8]]],[2.25,20.75,[v,[5.4,19.6],[4.4,21.7],[2.25,21.8]]],[13.3,20.75,[v,[5.4,22.5],[12.6,24.8],[13.3,22]]],[14.4,20.75,[v,[5.4,22.5],[12.6,24.8],[14.4,22]]]]
+        :L?[[1.2,11.75,[[1.2,12.8]]],[2.25,11.75,[[2.25,12.8]]]]:hx<5?[[1.2,2.75,[[1.2,3.8]]],[2.25,2.75,[[2.25,3.8]]]]:[...(G.sp===G.D.w?[]:[[8,2.75,[[8,3.8]]]]),[9,2.75,[[9,3.8]]]];
+    G.q=G.q||{};const fr=Q.filter(q=>!G.q[q[0]+','+q[1]]);if(!fr.length){await gpHop(key,id,null,null,260,.3);return}
+    const[qx,qy,way]=fr[Math.floor(r()*fr.length)],qk=qx+','+qy,v0=big?4:2.2;G.q[qk]=1;
+    try{await gpWalk(key,id,[...way,[qx,qy]],v0);gpFace(key,id,'u');gpFx(key,qx,qy,'gpask',1300);await gpWait(1500);const ok=r()<.6;gpFx(key,qx,qy,ok?'gpyes':'gpno',1200);
       if(ok){gpFace(key,id,'d');await gpHop(key,id,null,null,260,.45);await gpHop(key,id,null,null,260,.45)}else{gpFx(key,qx,qy,'gppoof',700);await gpPose(key,id,c=>[{translate:'0 0'},{translate:`${-.1*c}px 0`},{translate:`${.1*c}px 0`},{translate:'0 0'}],{duration:130,iterations:4})}
-      await gpWait(700);if(!own)await gpWalk(key,id,[[qx,hy>qy+1?qy+1:hy],[hx,hy]],2);else gpFace(key,id,'u')}finally{if(!own)G['q'+qi]=0}},
-  // Viridian: through the maze to an arrow tile, spun along the arrows to the stop pad, and back on foot
-  async spi(key,G,id,m,hx,hy){const r=Math.random,gr=LGP_GRID['img/tw-gym4.webp'],fl=gr.map(l=>l.replace(/A/g,'#')),st=[Math.round(hx),Math.round(hy)],way=(a,b)=>{const g=fl.map((l,y)=>y===b[1]?l.slice(0,b[0])+'.'+l.slice(b[0]+1):l),p=lgpBfs(g,a,b);return p.length>2||Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])<2?p:null};
-    const go=[[11,3],[4,10]].filter(a=>!Object.values(G.m).some(q=>q.arw===a.join())).map(a=>({a,p:way(st,a)})).filter(o=>o.p&&o.p.length<19).sort((a,b)=>a.p.length-b.p.length)[0];
-    if(!go||r()<.3){for(const d of['l','u','r','d','l','u','r','d']){gpFace(key,id,d);await gpWait(80)}await gpHop(key,id,null,null,240,.25);return}
-    m.arw=go.a.join();try{await gpWalk(key,id,go.p.slice(1),3.2);
-      let[x,y]=go.a,d=GP_ARW[x+','+y],n=0,k=0;while(n++<24){const[dx,dy]={l:[-1,0],r:[1,0],u:[0,-1],d:[0,1]}[d],nx=x+dx,ny=y+dy,t=gr[ny]?.[nx];if(!t||t==='#')break;x=nx;y=ny;m.x=x;m.y=y;m.d='lurd'[k++%4];gpMove(key,id,130);await gpWait(130);if(t==='Y')break;if(t==='A')d=GP_ARW[x+','+y]||d}
-      for(let i=0;i<4;i++){gpFace(key,id,'lurd'[k++%4]);await gpWait(110)}gpFace(key,id,'d');await gpWait(900);const back=way([x,y],st);
-      if(back)await gpWalk(key,id,[...back.slice(1),[hx,hy]],3.6);else{gpPut(key,id,{x:hx,y:hy})}}finally{delete m.arw}}};
+      await gpWait(700);await gpWalk(key,id,[...way.slice().reverse(),[hx,hy]],v0)}finally{delete G.q[qk]}},
+  // Viridian, like in the games: it walks through the maze, steps on an arrow tile and is sent off spinning until a stop pad, a wall or the next arrow; then it finds its way home
+  // (an arrow on the way sends it off too)
+  async spi(key,G,id,m,hx,hy){const gr=LGP_GRID['img/tw-gym4.webp'],at=(x,y)=>gr[y]?.[x]??'#',arw=(x,y)=>GP_ARW[x+','+y],stop=(x,y)=>at(x,y)==='Y'||GP_STOP.includes(x+','+y),free=(x,y)=>at(x,y)!=='#';
+    const slide=(x,y)=>{const o=[];let d=arw(x,y),n=0;while(d&&n++<40){const[dx,dy]=GP_DIR[d];if(!free(x+dx,y+dy))break;x+=dx;y+=dy;o.push([x,y]);if(stop(x,y))break;d=arw(x,y)||d}return o},end=t=>arw(...t)?slide(...t).at(-1)||t:t;
+    const run=async(st,tail)=>{let k=0;for(const o of st){await gpWalk(key,id,[o.s],3);if(!arw(...o.s))continue;const L=slide(...o.s);for(const[x,y]of L){m.x=x;m.y=y;m.d='lurd'[k++%4];gpMove(key,id,115);await gpWait(58);m.d='lurd'[k++%4];gpTurn(key,id);await gpWait(57)}for(let i=0;i<3;i++){gpFace(key,id,'lurd'[k++%4]);await gpWait(90)}gpFace(key,id,'d');await gpWait(650)}if(tail)await gpWalk(key,id,[tail],3)};
+    const home=gpRound({x:hx,y:hy}),busy=new Set(Object.values(G.m).map(q=>q.arw)),go=[[5,2],[0,10],[3,11],[6,12],[4,10],[10,2]].filter(a=>!busy.has(a.join())).map(a=>{const nb=Object.values(GP_DIR).map(([dx,dy])=>[a[0]-dx,a[1]-dy]).filter(t=>free(...t)&&!arw(...t)).map(t=>{const p=t.join()===home.join()?[]:gpBfs(free,home,t,end);return p&&{a,p:[...p,{s:a}]}}).filter(Boolean).sort((x,y)=>x.p.length-y.p.length)[0];return nb}).filter(o=>o&&o.p.length<17).sort((x,y)=>x.p.length-y.p.length).slice(0,2);
+    if(!go.length)return;const g=go[Math.floor(Math.random()*go.length)];m.arw=g.a.join();
+    try{await run(g.p);const back=gpBfs(free,gpRound(m),home,end);if(back)await run(back,[hx,hy]);else gpPut(key,id,{x:hx,y:hy})}finally{delete m.arw}}};
+// only the picture turns, the glide goes on
+function gpTurn(key,id){const m=S.gpA?.[key]?.m[id];document.querySelectorAll(`.gpm[data-p="${id}"]`).forEach(e=>{if(e.dataset.g!==key)return;const i=e.querySelector('.gpi');i.style.backgroundPositionY=gpBg(+e.dataset.sp,m.d,+e.dataset.w);const b=WM_BIG.has(+e.dataset.sp);i.style.scale=m.d==='r'?(b?'-2 2':'-1 1'):''})}
 // one small thing one Pokémon does
 async function gpAct(key,G,id){const m=G.m[id],[hx,hy]=G.sp[m.s];G.busy++;m.b=1;
-  try{await GP_ACT[G.D.k](key,G,id,m,hx,hy);if(!(G.D.k==='fir'&&m.s<2))m.d='d';gpMove(key,id,0)}finally{G.busy--;m.b=0}}
+  try{if(!await GP_ACT[G.D.k](key,G,id,m,hx,hy)){m.d='d';gpMove(key,id,0)}}finally{G.busy--;m.b=0}}
 // the next one sets out: 2.5-5 s after the last, never while somebody speaks; in Saffron at most two are away
 function gpTick(){if(!isScreen()||document.hidden)return;const e=document.querySelector('.gpm');if(!e)return;const key=document.querySelector('#scst .gpm,#twgb .gpm,.svst .gpm')?.dataset.g||e.dataset.g,G=S.gpA?.[key],now=Date.now();
-  if(!G||now<G.next||G.busy>=2)return;if(S.sc?.typing||S.sc?.fly||NRS.a||CRN.a){G.next=now+900;return}
-  const L=[...new Set([...document.querySelectorAll('.gpm')].filter(x=>x.dataset.g===key).map(x=>x.dataset.p))].filter(id=>G.m[id]&&!G.m[id].b&&id!==G.last);if(!L.length||Object.values(G.m).filter(m=>m.away).length>=2)return;
-  const id=L[Math.floor(Math.random()*L.length)];G.last=id;G.next=now+2500+Math.random()*2500;gpAct(key,G,id)}
+  if(!G||now<G.next||G.busy>=(G.D.max||2))return;if(S.sc?.typing||S.sc?.fly||NRS.a||CRN.a){G.next=now+900;return}
+  const L=[...new Set([...document.querySelectorAll('.gpm')].filter(x=>x.dataset.g===key).map(x=>x.dataset.p))].filter(id=>G.m[id]&&!G.m[id].b&&id!==G.last);if(!L.length)return;
+  const id=L[Math.floor(Math.random()*L.length)];G.last=id;const[g0,g1]=G.D.gap||[2000,4000];G.next=now+g0+Math.random()*(g1-g0);gpAct(key,G,id)}
 setInterval(()=>{try{gpTick()}catch(e){}},300);
 // the gym room: the lecturer at the leader's spot, everyone seated facing them; drawn at k pixels per picture pixel, cut to view [x0,y0,x1,y1] (tiles) or whole
 function twGymInner(G,k,view){if(!view)folPopNow();const t=G.t,c=t*k,[vx,vy]=view?view:[0,0],P=gamePlayers().filter(p=>lkAv(p)).slice(0,G.seats.length);
@@ -9859,7 +9880,7 @@ const LECT_MINI={1:'eyal',3:'turo',4:'bill'};
 function partNow(){for(let i=Math.max(0,POS);i<SEQ.length;i++){const id=SEQ[i].id;{if(SC[id])return SC[id].part}const m=id.match(/^x-(part|sum|round|break|trainer)-(\d)/);if(m)return m[1]==='trainer'?+m[2]+1:+m[2];const c=courseOf(id);if(c){for(const p in PARTS)if(PARTS[p].includes(c))return +p}}return 4}
 function lectHTML(G,k,at,x,y){const m=LECT_MINI[partNow()],ala=['w-vermilion','x-part-2','s-divider','op-2'].includes(cur()?.id)?`<div class="twseat" style="${at(x+1.3,y)};z-index:${Math.round(y*10)+1}"><i class="xalam" style="transform:scale(${(G.t*k*(G.cs||1)*1.5/75).toFixed(3)})"></i></div>`:'';return m?`<div class="twseat lect" style="${at(x,y)}"><img class="lectmini" src="img/lect-${m}.png" alt="" style="height:${Math.round(30*k*(G.cs||1)*.95)}px"></div>`
   :`<div class="twseat lect" style="${at(x,y)}"><i class="oaksp" style="${oakStyle()};background-position:${oakPos('d',0)};transform:scale(${(k/3*(G.cs||1)).toFixed(3)})"></i></div>${ala}`}
-function twMiniK(G){return 290/((G.view[2]-G.view[0]+1)*G.t)}
+function twMiniK(G){return Math.min(290/((G.view[2]-G.view[0]+1)*G.t),335/((G.view[3]-G.view[1]+1)*G.t))}
 function twMiniHTML(){const G=twGymOf(),k=twMiniK(G),w=(G.view[2]-G.view[0]+1)*G.t*k,h=(G.view[3]-G.view[1]+1)*G.t*k;
   return `<div class="twmini" id="twmini" style="width:${w}px;height:${h}px">${twGymInner(G,k,G.view)}<b class="twmn">${G.nm?ll(...G.nm):ll(...TW_NAME[twMiniTown()||S.tw?.town||'pewter'])+' · GYM'}</b></div>`}
 // where the gym mini map goes: tight boxes of what is really drawn (text lines, pictures, boxes with a background or border),
@@ -10113,7 +10134,7 @@ function xtPanel(b,into,run){const K=XT_K,pan=$('#lspan');$('#exh2').textContent
 // gym through the closet they came out of.
 const EX_A={bill:[172,148]},EX_CAMA=[4,62,220,224];
 MN_SPR.bill=['img/lw-bill.png',25,33,3,4,2,[1,0,2,0]];MN_SC.bill=.9;
-MN_MAP.vgym=['img/tw-gym4.webp',320,372];
+MN_MAP.vgym=[ROOM.legacy?'img/tw-gym4.webp':'img/tw-gym4-b.webp',320,372];
 const EX_G=()=>TOWN[TOWN.gymOf?.viridian]||TOWN.gym4;
 SC['h-extra']={ex:1,part:4,drop:['f-extra'],bar:'f-extra',name:['ביל','BILL'],label:['ביל: יוצאים לליגה','Bill: off to the League'],
   lines:()=>[['end','וזהו, זה היה השיעור האחרון לפני היכל התהילה.','And that\'s it: that was the last lesson before the Hall of Fame.','bill'],
@@ -13035,6 +13056,7 @@ function lgRise(key){const box=$('#lgcols');if(!box||S.lgRun)return;S.lgRun=true
 const LGP_GRID={'img/tw-gym4.webp':['####################','####################','##Y##......Y.......A','#...#......A.....YAY','#...###.##.#######..','#...###.##.#######..','#.......#..#.....#..','#......###.......#..','######.########..#..','######.#.######..#..','....A#.#.........#..','Y....#.#......##.#..','..##.#.#......##.#..','.Y##.#.#.......#A#..','..##...#.......#.#YA','..##.#########..Y...','..##.#########......','..##YA.......Y......','..##A........Y......','..############.#...#','AA############.#...#','.....Y.......A......','.Y...........A......']};
 // [stand, pile] tiles, handed out in this order (spread over the gym first); every pile tile has 3 free floor tiles above it
 const LGP_SPOTS={'img/tw-gym4.webp':[[[10,13],[11,13]],[[15,9],[16,9]],[[5,14],[6,14]],[[15,17],[14,17]],[[9,6],[10,6]],[[16,18],[17,18]],[[9,12],[8,12]],[[14,13],[13,13]],[[6,6],[7,6]],[[18,11],[19,11]],[[1,15],[0,15]],[[18,7],[19,7]],[[0,19],[1,19]],[[15,21],[14,21]]]};
+LGP_GRID['img/tw-gym4-b.webp']=LGP_GRID['img/tw-gym4.webp'];LGP_SPOTS['img/tw-gym4-b.webp']=LGP_SPOTS['img/tw-gym4.webp'];
 const LGP_MAX=12;
 const lgpOn=()=>twOn()&&(!!cur()?.final||cur()?.kind==='league')&&!!LGP_SPOTS[twGymOf()?.img];
 function lgpBalls(id){return leagueBalls(id,{...(S.league||{}),red:{}})}
@@ -14080,6 +14102,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 218 · 19/12 13:51';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 219 · 19/12 14:40';document.body.appendChild(t)}
 boot();
 </script>
