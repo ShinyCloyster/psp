@@ -332,9 +332,9 @@ body.labday #app{padding:0}
 .avrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--l2line2);font-size:14px}.avrow>b{width:96px;flex:none;font-weight:600}.avrow>div{flex:1;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
 .avsw{width:26px;height:26px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);padding:0;cursor:pointer}.avsw.on{box-shadow:0 0 0 3px var(--l2blue)}
 .avst{display:flex;align-items:center;gap:8px}.avst button{width:38px;height:32px;border:1px solid var(--l2line);border-radius:9px;background:#fff;color:var(--l2ink);cursor:pointer}.avst i{font-style:normal;min-width:48px;text-align:center;font-variant-numeric:tabular-nums}
-.avgrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;max-height:300px;overflow-y:auto}.avgrid button{height:58px;display:grid;place-items:center;border:2px solid transparent;border-radius:10px;background:var(--l2sunk);cursor:pointer;padding:0}.avgrid button.on{border-color:var(--l2blue);background:var(--l2blueL)}.avgrid button:disabled{opacity:.28;cursor:default}.avgrid img{height:46px}
+.avgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}.avgrid button{height:84px;display:grid;place-items:center;border:2px solid transparent;border-radius:10px;background:var(--l2sunk);cursor:pointer;padding:0}.avgrid button.on{border-color:var(--l2blue);background:var(--l2blueL)}.avgrid button:disabled{opacity:.28;cursor:default}.avgrid img{zoom:2.4;image-rendering:pixelated}
 .avdot{width:12px;height:12px;border-radius:50%;display:inline-block}.avfoot{gap:8px;margin-top:14px}
-@media(max-width:480px){.avgrid{grid-template-columns:repeat(6,minmax(0,1fr))}.avrow>b{width:80px}.avtop{gap:10px}}
+@media(max-width:480px){.avrow>b{width:80px}.avtop{gap:10px}}
 .l2pp{display:flex;align-items:center;gap:10px;padding:4px 0;font-size:14px}.l2pp img{height:32px;width:28px;object-fit:contain}
 .l2poll{width:100%;border-collapse:collapse;font-size:14px}
 .l2poll th{font-weight:500;font-size:12px;color:var(--l2ink2);padding:6px 4px;text-align:center}.l2poll th img{height:30px;display:block;margin:0 auto}
@@ -3306,7 +3306,7 @@ body:has(.intronudge) #introfab{display:none}
 .en #cv .ofsec{padding-left:790px!important}
 </style>
 
-<script src="kit.js?v=216"></script>
+<script src="kit.js?v=224"></script>
 <script src="partner.js?v=223"></script>
 <div class="wrap" id="app"><div class="col"><p class="eyebrow">PSP · LOADING</p><h1>טוען…</h1></div></div>
 
@@ -3560,7 +3560,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1797718752';
+const BUILDV='1797765893';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -3972,7 +3972,7 @@ function l2Home(items){const vis=items.filter(it=>S.l2tr||!it.test),T=S.l2tr?ite
   const done=S.niDone?`<div class="l2card l2done"><img src="img/it-poke-ball.webp" alt=""><div class="grow"><b>ההזמנה של ${esc(S.niDone.subject)} מוכנה. לשלוח לו:</b><div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">${S.niDone.test?'':`<a class="btn small l2wa" target="_blank" rel="noopener" href="${l2Wa(invMsg(S.niDone,S.niDone.id))}">בוואטסאפ</a>`}<button class="btn ghost small" data-copy="${esc(invMsg(S.niDone,S.niDone.id))}">להעתיק</button><button class="btn ghost small" data-lf="inv|${esc(S.niDone.id)}">לתיק שלו</button></div>${pkOfV(S.niDone,'_h')?`<div class="l2pkrow"><b>ובנפרד, בפרטי, את השותף הסודי:</b>${pkCell(S.niDone,'_h')}</div>`:''}</div><button class="x" data-l2nodone="1" aria-label="סגירה">✕</button></div>`:'';
   const trials=S.l2tr?`<div class="l2trial"><span class="grow">🧪 <b>ניסויים</b> · חברים מדומים ובוטים עונים לבד, ושום הודעה לא יוצאת באמת. ${T.length} פתוחים.</span><button class="btn ghost small" data-niopen="1">+ הזמנת ניסוי</button><button class="btn ghost small" data-nropen="1">+ ערב ניסוי</button></div>`:'';
   return `${done}${oak}${kpis}${trials}<div class="l2bh"><h2 class="grow">הערבים</h2><div class="l2seg"><button class="${S.l2view!=='list'?'on':''}" data-l2view="board">לוח</button><button class="${S.l2view==='list'?'on':''}" data-l2view="list">רשימה</button></div></div>${S.l2view==='list'?list:board}`}
-// ---- round 216e: THE HOST CHANGES A CHARACTER from the Lab's team list. The same maker as the invitation's (build / ready-made), in the person's
+// ---- round 216e: THE HOST CHANGES A CHARACTER from the Lab's team list. The same maker as the invitation's (suggestions / build; round 224: no ready-made ones, they have no colour), in the person's
 // own colour. Saved to the invitation (+ avh, a time stamp: that person's phone takes the host's choice over its own copy) and, once the evening
 // is open, to the room as well (stage/<code>~g-<pid>), so the big screen changes at once.
 const l2TeamK=v=>Object.entries(v?.team||{}).filter(([k,x])=>k!=='_h'&&x&&x.ans!=='removed');
@@ -3980,26 +3980,28 @@ const avCan=it=>!!window.KIT&&it.r?.code!==LEGACY_ROOM&&!l2Done(it.r);
 const avBtn=(it,k)=>avCan(it)?`<button type="button" class="btn ghost small avb" onclick="avOpen('${encodeURIComponent(k).replace(/'/g,'%27')}')" title="לערוך את הדמות">✏️ דמות</button>`:'';
 let AVE=null;
 async function avOpen(key){const it=l2Cur();if(!it)return;key=decodeURIComponent(key);const v=it.v,subj=key==='_s'||(!v&&key==='n:'+it.name),x=subj?null:v?.team?.[key],nm=String(subj?it.name:x?.n||key.slice(2)).trim(),code=it.r&&it.r.status!=='pre'?it.r.code:'';
-  const A=AVE={id:v?.id||'',key,subj,nm,g:(subj?it.g:x?.g)==='f'?'f':'m',code,pid:null,col:(subj?v?.hs?.c:x?.c)??null,av:(subj?v?.av:x?.av)??it.r?.pre?.av?.[nm]??null,others:[],tab:'b',busy:0};
+  const A=AVE={id:v?.id||'',key,subj,nm,g:(subj?it.g:x?.g)||it.r?.pre?.g?.[nm]||null,code,pid:null,col:(subj?v?.hs?.c:x?.c)??null,av:(subj?v?.av:x?.av)??it.r?.pre?.av?.[nm]??null,others:[],tab:'b',busy:0};
   if(v){if(!subj&&v.av!=null)A.others.push(v.av);l2TeamK(v).forEach(([k,y])=>{if(k!==key&&y.ans!=='no'&&y.av!=null)A.others.push(y.av)})}else Object.entries(it.r?.pre?.av||{}).forEach(([n,a])=>{if(n!==nm)A.others.push(a)});
   if(code){const ros=(await rawOnce('setup/'+code))?.roster||[],p=subj?ros.find(q=>q.role==='self'):ros.find(q=>q.id==='iv'+key)||ros.find(q=>q.role!=='self'&&!q.remote&&String(q.name||'').trim()===nm);if(AVE!==A)return;
-    if(p){A.pid=p.id;A.chr=p.chr||null;const gs=await Promise.all(ros.filter(q=>!q.remote).map(q=>rawOnce('stage/'+code+'~g-'+q.id).then(d=>[q.id,d])));if(AVE!==A)return;gs.forEach(([i,d])=>{if(!d)return;if(i===p.id){if(d.av!=null)A.av=d.av;if(Number.isInteger(d.col))A.col=d.col}else if(d.av!=null)A.others.push(d.av)})}}
-  KIT.ready(()=>{if(AVE!==A)return;A.tab=typeof A.av==='number'?'r':'b';A.mk=KIT.parse(isKitCode(A.av)?(A.col!=null?KIT.recolor(A.av,A.col):A.av):KIT.random(A.g,A.others,A.col));A.mk.gl=0;A.cur=A.av;
+    if(p){A.pid=p.id;A.chr=p.chr||null;if(!A.g&&!subj)A.g=p.g||(await rawOnce('joined/'+code+'~'+p.id))?.gender||null;const gs=await Promise.all(ros.filter(q=>!q.remote).map(q=>rawOnce('stage/'+code+'~g-'+q.id).then(d=>[q.id,d])));if(AVE!==A)return;gs.forEach(([i,d])=>{if(!d)return;if(i===p.id){if(d.av!=null)A.av=d.av;if(Number.isInteger(d.col))A.col=d.col}else if(d.av!=null)A.others.push(d.av)})}}
+  KIT.ready(()=>{if(AVE!==A)return;A.tab=isKitCode(A.av)?'b':'r';A.mk=KIT.parse(isKitCode(A.av)?(A.col!=null?KIT.recolor(A.av,A.col):A.av):KIT.random(A.g||'m',A.others,A.col));A.mk.gl=0;if(A.g)KIT.body(A.mk,A.g);A.cur=isKitCode(A.av)?KIT.make(A.mk):A.av;
     document.getElementById('aved')?.remove();const o=document.createElement('div');o.id='aved';o.className='lab2';o.dir='rtl';o.innerHTML='<div class="l2card avbox" role="dialog" aria-modal="true"></div>';document.body.appendChild(o);o.onclick=avClick;avPaint();avAnim()})}
-const avVal=()=>AVE.tab==='b'?KIT.make(AVE.mk):typeof AVE.cur==='number'?AVE.cur:null,avTk=a=>a!=null&&AVE.others.includes(a);
-function avPaint(){const A=AVE,b=document.querySelector('#aved .avbox');if(!A||!b)return;const y=b.querySelector('.avgrid')?.scrollTop||0,M=KIT.META,P=M[A.mk.g],K=A.mk,val=avVal(),c=A.col!=null?KIT.COLORS[A.col]:null;
+const avVal=()=>AVE.cur??null,avTk=a=>a!=null&&AVE.others.includes(a);
+function avPaint(){const A=AVE,b=document.querySelector('#aved .avbox');if(!A||!b)return;const y=b.querySelector('.avgrid')?.scrollTop||0,M=KIT.META,P=M[A.mk.g],K=A.mk,val=avVal(),c=A.col!=null?KIT.COLORS[A.col]:null,hk=KIT.headK(K),hs=KIT.heads(K.g,hk),sk=K.g+A.col;if(!A.sug||A.sug.k!==sk)A.sug={k:sk,L:KIT.suggest(K.g,A.others,A.col)};
   const sw=(k,L,cur,t)=>L.map((q,i)=>`<button class="avsw${cur===i?' on':''}" data-k="${k}" data-v="${i}" style="background:#${q[Math.min(t,q.length-1)]}" aria-label="${i+1}"></button>`).join(''),cw=(k,ids,cur)=>ids.map(i=>`<button class="avsw${cur===i?' on':''}" data-k="${k}" data-v="${i}" style="background:#${M.cloth[i][1][1]}" aria-label="${M.cloth[i][0]}"></button>`).join('');
   const sh=c?c.sh:[...Array(13).keys()],pt=c?[...KIT.PANTS,...sh].filter((q,i,a)=>a.indexOf(q)===i):sh,st=(k,i,n)=>`<span class="avst" dir="ltr"><button data-s="${k}" data-d="-1" aria-label="הקודם">◀</button><i>${i+1}/${n}</i><button data-s="${k}" data-d="1" aria-label="הבא">▶</button></span>`,row=(t,h)=>`<div class="avrow"><b>${t}</b><div>${h}</div></div>`;
   b.innerHTML=`<div class="row"><h2 class="grow">הדמות של <bdi>${esc(A.nm)}</bdi></h2>${c?`<span class="l2c"><i class="avdot" style="background:${c.hex}"></i>${c.he}</span>`:''}</div>
-   <div class="avtop"><canvas id="avcv" width="128" height="128"></canvas><div class="l2stack" style="gap:8px"><div class="l2seg"><button data-t="b" class="${A.tab==='b'?'on':''}">בונים דמות</button><button data-t="r" class="${A.tab==='r'?'on':''}">דמויות מוכנות</button></div>${A.tab==='b'?'<button class="btn ghost small" data-rnd="1">🎲 דמות אקראית</button>':''}</div></div>
-   ${A.tab==='b'?row('גוף',`<button class="np-o labo ${K.g==='m'?'on':''}" data-g="m">בן</button><button class="np-o labo ${K.g==='f'?'on':''}" data-g="f">בת</button>`)+row('שיער / כובע',st('h',K.h,P.heads.length))+row('צבע שיער',sw('hc',M.hair.map(q=>q[1]),K.hc,1))+(P.heads[K.h].k==='hat'?row('צבע כובע',cw('tc',sh,K.tc)):'')+row('בגדים',st('o',K.o,P.outfits.length))+row('צבע הבגד',cw('uc',sh,K.uc))+(P.outfits[K.o].r.p?row('צבע מכנסיים',cw('pc',pt,K.pc)):'')+row('גוון עור',sw('s',M.skin,K.s,0))
-    :`<div class="avgrid">${Array.from({length:LK_MINI},(_,i)=>LK_OUT.has(i)&&A.cur!==i?'':`<button data-av="${i}" class="${A.cur===i?'on':''}" ${avTk(i)?'disabled title="תפוסה אצל מישהו אחר"':''}><img src="img/mini/${i}.png" alt=""></button>`).join('')}</div>`}
+   <div class="avtop"><canvas id="avcv" width="128" height="128"></canvas><div class="l2stack" style="gap:8px"><div class="l2seg"><button data-t="r" class="${A.tab==='r'?'on':''}">הצעות</button><button data-t="b" class="${A.tab==='b'?'on':''}">בונים דמות</button></div>${A.tab==='b'?'<button class="btn ghost small" data-rnd="1">🎲 דמות אקראית</button>':'<button class="btn ghost small" data-more="1">🎲 עוד הצעות</button>'}</div></div>
+   ${A.g?'':row('גוף',`<button class="np-o labo ${K.g==='m'?'on':''}" data-g="m">בן</button><button class="np-o labo ${K.g==='f'?'on':''}" data-g="f">בת</button>`)/* round 224b: the body follows the gender that was set; asked only when nobody set one */}
+   ${A.tab==='b'?row('ראש',`<button class="np-o labo ${hk==='hair'?'on':''}" data-h="hair">שיער</button><button class="np-o labo ${hk==='hat'?'on':''}" data-h="hat">כובע</button>`+st('h',hs.indexOf(K.h),hs.length))+row('צבע שיער',sw('hc',M.hair.map(q=>q[1]),K.hc,1))+(P.heads[K.h].k==='hat'?row('צבע כובע',cw('tc',sh,K.tc)):'')+row('בגדים',st('o',K.o,P.outfits.length))+row('צבע הבגד',cw('uc',sh,K.uc))+(P.outfits[K.o].r.p?row('צבע מכנסיים',cw('pc',pt,K.pc)):'')+row('גוון עור',sw('s',M.skin,K.s,0))
+    :`${typeof A.cur==='number'?'<p class="l2mut l2sm" style="margin:0 0 8px">זאת דמות מוכנה מלפני שהיו צבעים. היא תישאר עד שתבחר אחרת.</p>':''}<div class="avgrid">${A.sug.L.map(q=>`<button data-av="${q}" class="${A.cur===q?'on':''}" ${avTk(q)?'disabled title="תפוסה אצל מישהו אחר"':''}><img src="${KIT.mini(q)}" alt=""></button>`).join('')}</div>`}
    <p class="l2mut l2sm" style="margin:8px 0 0">${avTk(val)?'<span style="color:var(--red)">בדיוק הדמות הזאת כבר אצל מישהו אחר. צריך לשנות פרט אחד.</span>':A.code?'השינוי יופיע גם בהזמנה וגם בערב שכבר פתוח.'.replace('גם בהזמנה וגם ',A.id?'גם בהזמנה וגם ':''):'השינוי יופיע גם בהזמנה של '+esc(A.nm)+'.'}</p>
-   <div class="row avfoot"><button class="btn" data-ok="1" ${val==null||avTk(val)||A.busy?'disabled':''}>${A.busy?'שומר…':'שמירה'}</button><button class="btn ghost" data-x="1">ביטול</button></div>`;
+   <div class="row avfoot"><button class="btn" data-ok="1" ${val==null||typeof val==='number'||avTk(val)||A.busy?'disabled':''}>${A.busy?'שומר…':'שמירה'}</button><button class="btn ghost" data-x="1">ביטול</button></div>`;
   const g=b.querySelector('.avgrid');if(g)g.scrollTop=y;avDraw()}
 function avClick(e){const b=e.target.closest('button'),A=AVE;if(!A)return;if(e.target.id==='avcv'){A.dir=((A.dir||0)+1)%4;A.hold=Date.now()+2500;avDraw();return}if(!b||A.busy)return;const d=b.dataset,K=A.mk;
-  if(d.x){avClose();return}if(d.ok){avSave();return}if(d.t)A.tab=d.t;else if(d.rnd)A.mk=KIT.parse(KIT.random(K.g,A.others,A.col));else if(d.av!=null)A.cur=+d.av;
-  else if(d.g){K.g=d.g;K.h=Math.min(K.h,KIT.META[K.g].heads.length-1);K.o=Math.min(K.o,KIT.META[K.g].outfits.length-1)}else if(d.s){const n=d.s==='h'?KIT.META[K.g].heads.length:KIT.META[K.g].outfits.length;K[d.s]=(K[d.s]+ +d.d+n)%n}else if(d.k)K[d.k]=+d.v;else return;avPaint()}
+  if(d.x){avClose();return}if(d.ok){avSave();return}if(d.t){A.tab=d.t;avPaint();return}if(d.more){A.sug={k:K.g+A.col,L:KIT.more(K.g,A.others,A.col)};avPaint();return}if(d.av){A.mk=KIT.parse(d.av);A.cur=d.av;avPaint();return}if(d.g&&A.tab==='r'){KIT.body(K,d.g);avPaint();return}
+  if(d.rnd)A.mk=KIT.parse(KIT.random(K.g,A.others,A.col));
+  else if(d.g)KIT.body(K,d.g);else if(d.h){if(KIT.headK(K)!==d.h)K.h=KIT.heads(K.g,d.h)[0]}else if(d.s==='h')KIT.stepHead(K,+d.d);else if(d.s){const n=KIT.META[K.g].outfits.length;K.o=(K.o+ +d.d+n)%n}else if(d.k)K[d.k]=+d.v;else return;A.cur=KIT.make(A.mk);avPaint()}
 function avClose(){clearInterval(AVE?.tm);AVE=null;document.getElementById('aved')?.remove()}
 function avDraw(){const A=AVE,cv=document.getElementById('avcv');if(!A||!cv)return;const v=avVal(),x=cv.getContext('2d'),kit=typeof v==='string',src=v==null?null:kit?KIT.sheet(v):'img/ow-sheet.webp';if(!src){x.clearRect(0,0,128,128);return}
   if(A.src!==src){A.src=src;A.im=new Image();A.im.onload=avDraw;A.im.src=src}if(!A.im.complete||!A.im.naturalWidth)return;const d='dlur'[A.dir||0],f=(A.f||0)%4;x.imageSmoothingEnabled=false;x.clearRect(0,0,128,128);
@@ -6694,7 +6696,7 @@ function invJoin(){if(!isScreen()||S.invBusy||!S.state?.pre?.inv||!S.setupLoaded
 async function invAdd(L){if(S.invBusy||!L.length)return;S.invBusy=1;
   try{const pre=S.state.pre||{},names=[...(pre.names||[]),...L.map(x=>x.n)],r0=S.setup?.roster;let done=L;
     if(r0&&r0.length){const ref=S.db.raw.doc('setup/'+ROOM.code),make=su=>{const R=(su.roster||[]).map(p=>({...p}));done=L.filter(x=>!R.some(p=>p.id==='iv'+x.k));const self=R.filter(p=>p.role==='self');let fr=R.filter(p=>p.role!=='self');
-        done.forEach(x=>{const tot=fr.reduce((a,p)=>a+(+p.weight||0),0)||55,w=Math.max(1,Math.min(40,Math.round(x.w??tot/(fr.length+1)))),chr=isRehearsal()&&!(typeof x.av==='number'||isKitCode(x.av))?botChrByName(x.n):null;
+        done.forEach(x=>{const tot=fr.reduce((a,p)=>a+(+p.weight||0),0)||55,w=Math.max(1,Math.min(40,Math.round(x.w??tot/(fr.length+1)))),chr=null;
           fr.push({id:'iv'+x.k,name:x.n,role:'friend',relation:ll('חבר/ה','friend'),weight:w,...(isRehearsal()?{bot:true,g:x.g,...(chr?{chr}:{})}:{})});wsFit(fr,fr.length-1,tot-w)});return {...su,roster:[...self,...fr]}};
       if(S.db.raw.runTransaction)await S.db.raw.runTransaction(async t=>{const d=await t.get(ref);if(d.exists)t.set(ref,make(d.data()))});else await ref.set(make(S.setup));
       if(isRehearsal())for(const x of done)if(!S.joinedDev?.['iv'+x.k])await S.db.doc('joined/iv'+x.k).set({at:new Date().toISOString(),gender:x.g,dev:'bot'})}
@@ -13394,7 +13396,8 @@ async function rehearseCreate(nm,lang,skip,fast,iv){let typed0,pool0;const taken
     // first the typed names that are characters (so a random pick can't take Misty from the friend called Misty), then everyone else
     todo.forEach(x=>{const own=x.typed?botChrByName(x.p.name):null;if(own&&!used.has(own)){used.add(own);x.p.chr=own;if(x.i>0)x.p.g=ivG(x.p.name)||CHR[own].x}});
     todo.forEach(({p,i,typed})=>{if(p.chr)return;const want=i===0?(S.nrg==='f'?'f':'m'):typed?(ivG(p.name)||'m'):null,id=take(want);if(!id)return;p.chr=id;
-      if(!typed){p.name=CHR[id].n[EN2?1:0];if(i>0)p.g=CHR[id].x}else if(i>0)p.g=want})}
+      if(!typed){p.name=CHR[id].n[EN2?1:0];if(i>0)p.g=CHR[id].x}else if(i>0)p.g=want});
+    ros.forEach(p=>{delete p.chr})}   // round 224 (Eyal): the bank gives only names and genders; on the map every bot is a built character in their own colour (lakeAuto), as in a real evening
   const gd=S.nrg==='f'?'f':'m',host=(S.nrh||'').trim()?{name:S.nrh.trim(),g:S.nrhg==='f'?'f':'m'}:null;
   await S.db.raw.doc('state/'+c).set({subject:ros[0].name,gender:gd,open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now(),status:'open',lang,skip,rehearsal:true,fast:!!fast,presenter:'',host,hostQ:S.nrhq||'ask',pre:{n:nf,...(iv&&iv.hw?{hw:iv.hw}:{}),names:ros.slice(1).filter(p=>!p.remote).map(p=>p.name),...(iv?{inv:iv.id,av:iv.av,g:iv.g||{}}:{})}});
   if(iv){await S.db.raw.doc('invites/'+iv.id).update({room:c}).catch(()=>{});await invCopyPhotos(c);for(const [i,t] of (S.nrt||[]).entries()){const v=String(t||'').trim();if(v)await S.db.raw.doc('setup/'+c+'~asset-tr-'+(i+1)).set({label:v}).catch(()=>{})}}

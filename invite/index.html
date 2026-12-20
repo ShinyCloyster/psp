@@ -28,7 +28,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
 <script src="config.js"></script>
 <script src="strings.js"></script>
-<script src="../kit.js?v=216"></script>
+<script src="../kit.js?v=224"></script>
 <script src="../partner.js?v=223"></script>
 <style>
 /* round 196, the sunset: ink on peach paper; navy is gone. The sky itself is at the end of the sheet */
@@ -233,7 +233,7 @@ html[lang=en] .tcbl{direction:ltr}
 .tcbadges{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;background:rgba(30,34,56,.35);border-radius:10px;padding:6px}
 .tcbadges img{width:100%;aspect-ratio:1;object-fit:contain;filter:grayscale(1) brightness(.35);opacity:.6}
 .tcbadges img.on{filter:none;opacity:1;animation:pop .4s ease-out}
-.approved{position:absolute;inset-inline-end:10px;bottom:56px;transform:rotate(-10deg);font:400 14px/1 var(--pixel);color:#C2362F;border:3px solid #C2362F;border-radius:6px;padding:6px 8px;background:rgba(255,255,255,.85)}
+.approved{position:absolute;inset-inline-end:10px;bottom:56px;transform:rotate(-10deg);font:400 14px/1 var(--pixel);color:#C2362F;border:3px solid #C2362F;border-radius:6px;padding:.535em .5em .5em .6em;background:rgba(255,255,255,.85)}/* the pixel font leaves an eighth of an em empty on the right and at the bottom of every letter: the padding makes up for it */
 .blk h2+.muted,.muted{color:var(--soft);font-size:14px;margin:-6px 0 10px}
 .pgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;max-height:330px;overflow-y:auto;padding:2px}
 .pgrid button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:62px;background:var(--sand);border:2px solid transparent;border-radius:10px;padding:3px 0}
@@ -249,6 +249,7 @@ html[lang=en] .tcbl{direction:ltr}
 .colb.lk i{background:var(--sand)!important;box-shadow:0 0 0 2px rgba(59,38,51,.15)}.colb.lk span{color:var(--soft);font-weight:500}
 .cdot{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(59,38,51,.45);vertical-align:-2px;flex:none}
 /* round 214: the mini maker */
+.pgrid.sug{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-height:none;margin-top:8px}.pgrid.sug button{min-height:84px;padding:6px 0}.pgrid.sug img{zoom:2.5;image-rendering:pixelated}.sugb{display:flex;justify-content:center;gap:10px;margin-top:10px}.sugb .mkrnd{max-width:none}.mkold{margin:0 0 8px}
 .mktabs{display:flex;gap:6px;margin-bottom:10px}.mktabs button{flex:1;padding:9px 6px;border-radius:10px;border:2px solid var(--sand);background:#fff;font:700 15px/1.2 var(--body);color:var(--ink)}
 .mktabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .mkstage{display:flex;align-items:center;justify-content:center;gap:14px;margin:2px 0 8px}
@@ -655,7 +656,7 @@ img.ic{display:inline-block;vertical-align:middle;flex:none}
 .tvb p{margin:8px 0 0;text-align:center}.tvb b{display:block;font:400 22px/1.2 var(--display)}.tvb small{font-size:15px;color:var(--soft)}
 /* the evolution */
 #evo{background:var(--sh) 50% 100%/auto 844px repeat-x,var(--st) var(--sb) 50% 100%/auto 844px repeat-x;image-rendering:pixelated}@media(min-height:845px){#evo{background-size:auto 1266px}}
-.evob{position:relative}.evob .approved{opacity:0;bottom:auto;top:46%;left:50%;inset-inline-end:auto;font-size:22px;padding:12px 14px;transform:translate(-50%,-50%) rotate(-12deg) scale(2.6);border-width:5px;background:#FFFAF0;z-index:3}
+.evob{position:relative}.evob .approved{opacity:0;bottom:auto;top:46%;left:50%;inset-inline-end:auto;font-size:22px;transform:translate(-50%,-50%) rotate(-12deg) scale(2.6);border-width:5px;background:#FFFAF0;z-index:3}
 .evob.stamped .approved{opacity:1;transform:translate(-50%,-50%) rotate(-12deg) scale(1);transition:transform .22s cubic-bezier(.5,0,1,.6),opacity .1s}
 @media (prefers-reduced-motion:reduce){.sky .sun{transition:none}}
 /* after the first look */
@@ -1101,7 +1102,7 @@ function colCheck(){const c=myCol();if(c==null||mkLocked())return;
   const o=colTaken()[c];if(!o)return;const me=ROLE==='s'?'_h':FKEY,mt=mem.ct||0;if(o.ct>mt||(o.ct===mt&&o.k>me))return;
   delete mem.c;delete mem.ct;colSave();toast(pickG(TX.colLost,o.g).replace('{f}',o.n).replace('{c}',colN(c)))}
 
-// ---- round 214: THE MINI MAKER. Build your own character from parts (KIT), or take a ready-made one (the 77, the second tab).
+// ---- round 214: THE MINI MAKER. Build your own character from parts (KIT), or take one of the suggestions.
 // One person per character: an exact copy of someone else's is 'taken'. It can be changed from this link until an hour before the evening.
 function mkOthers(){const out=[],t=(FILE&&FILE.team)||TEAM||{};Object.entries(t).forEach(([k,x])=>{if(!x||!x.n||x.ans==='removed'||x.ans==='no')return;if(ROLE==='f'&&k===FKEY)return;if(x.av!=null)out.push(x.av)});
   if(ROLE==='f'&&FILE&&FILE.av!=null)out.push(FILE.av);return out}
@@ -1110,24 +1111,31 @@ const mkTaken=v=>v!=null&&mkOthers().includes(v);
 function mkLockAt(){const d=String((FILE&&FILE.date)||'');if(!/^\d{4}-\d\d-\d\d/.test(d))return null;const [day,tm]=d.split('T'),[y,mo,da]=day.split('-').map(Number),[h,mi]=(tm||'20:00').split(':').map(Number);return new Date(y,mo-1,da,h||0,mi||0).getTime()-3600e3}
 const mkLocked=()=>{const t=mkLockAt();return !!t&&Date.now()>=t};
 let MK=null,mkSaveT=0,mkTimer=0;
-function mkInit(){if(MK)return;const c=isKit(mem.av)?mem.av:isKit(mem.mk)?mem.mk:null;MK=c?KIT.parse(myCol()!=null?KIT.recolor(c,myCol()):c):KIT.parse(KIT.random(G,mkOthers(),myCol()));if(MK)MK.gl=0}  // Eyal: glasses don't read at this size, so no glasses
+// round 224b (Eyal): a boy builds a boy and a girl a girl: the body is the gender set for this person (the file's, else the link's), there is no choice
+const mkG=()=>{const g=ROLE==='s'?FILE&&FILE.g:((FILE&&FILE.team&&FILE.team[FKEY])||{}).g;return (g||G)==='f'?'f':'m'};
+function mkInit(){if(MK){KIT.body(MK,mkG());return}const c=isKit(mem.av)?mem.av:isKit(mem.mk)?mem.mk:null;MK=c?KIT.parse(myCol()!=null?KIT.recolor(c,myCol()):c):KIT.parse(KIT.random(mkG(),mkOthers(),myCol()));if(MK){MK.gl=0;KIT.body(MK,mkG())}}  // Eyal: glasses don't read at this size, so no glasses
 const mkCur=()=>KIT.make(MK);
-const mkTab=()=>mem.mkTab||(typeof mem.av==='number'?'r':'b');
+const mkTab=()=>mem.mkTab||(isKit(mem.av)?'b':'r');
 function mkBlock(){if(!window.KIT)return '';if(colOn()&&myCol()==null&&!mkLocked())return '<div id="custbox"></div>';const lead=`<p class="mknote">${H(mkLocked()?'mkLocked':'mkLock')}</p>`;
   if(mkLocked())return `<section class="blk mkr">${lead}</section>`;
-  return `<section class="blk mkr"><div class="mktabs"><button data-mkt="b" class="${mkTab()==='b'?'on':''}">${H('mkTabB')}</button><button data-mkt="r" class="${mkTab()==='r'?'on':''}">${H('mkTabR')}</button></div>
+  return `<section class="blk mkr"><div class="mktabs"><button data-mkt="r" class="${mkTab()==='r'?'on':''}">${H('mkTabR')}</button><button data-mkt="b" class="${mkTab()==='b'?'on':''}">${H('mkTabB')}</button></div>
     <div id="mkpane">${mkPaneHTML()}</div>${lead}<div id="custbox"></div></section>`}
 const mkPaneHTML=()=>mkTab()==='b'?mkBuildHTML():mkReadyHTML();
-function mkReadyHTML(){return `<div class="pgrid">${Array.from({length:MINI_N},(_,i)=>MINI_OUT.has(i)&&mem.av!==i?'':`<button data-av="${i}" class="${mem.av===i?'on':''}${mkTaken(i)?' tk':''}"><img class="px" src="../img/mini/${i}.png" alt=""></button>`).join('')}</div>`}
-function mkBuildHTML(){if(!KIT.loaded)return `<p class="muted" style="text-align:center">…</p>`;mkInit();const M=KIT.META,P=M[MK.g],hd=P.heads[MK.h];
+// round 224: no ready-made characters any more (they aren't in anyone's colour): eight looks in my own colour instead, to take as they are or to change in
+// the maker. A number picked before stays until it is changed (mkOld).
+let SUG=null;
+function mkSug(){const k=MK.g+myCol();if(!SUG||SUG.k!==k)SUG={k,L:KIT.suggest(MK.g,mkOthers(),myCol())};return SUG.L}
+function mkReadyHTML(){if(!KIT.loaded)return `<p class="muted" style="text-align:center">…</p>`;mkInit();
+  return `${typeof mem.av==='number'?`<p class="mknote mkold">${H('mkOld')}</p>`:''}<div class="pgrid sug">${mkSug().map(c=>`<button data-sug="${c}" class="${mem.av===c?'on':''}${mkTaken(c)?' tk':''}">${KIT.img(c,'px')}</button>`).join('')}</div>
+   <div class="sugb"><button class="mkrnd" id="sugmore">${H('mkMore')}</button>${isKit(mem.av)?`<button class="mkrnd" id="sugedit">${H('mkEdit')}</button>`:''}</div>`}
+function mkBuildHTML(){if(!KIT.loaded)return `<p class="muted" style="text-align:center">…</p>`;mkInit();const M=KIT.META,P=M[MK.g],hd=P.heads[MK.h],hs=KIT.heads(MK.g,hd.k);
   const sw=(k,list,cur,tone)=>list.map((c,i)=>`<button class="mksw${cur===i?' on':''}" data-mkc="${k}" data-v="${i}" style="background:#${c[Math.min(tone,c.length-1)]}" aria-label="${i+1}"></button>`).join('');
   // round 216: the clothes come only in shades of my own colour (trousers: plain ones too); the hair is free
   const cw=(k,ids,cur)=>ids.map(i=>`<button class="mksw${cur===i?' on':''}" data-mkc="${k}" data-v="${i}" style="background:#${M.cloth[i][1][1]}" aria-label="${M.cloth[i][0]}"></button>`).join(''),mc=myCol(),sh=mc==null?[...Array(13).keys()]:KIT.COLORS[mc].sh,pt=mc==null?sh:[...KIT.PANTS,...sh].filter((x,i,a)=>a.indexOf(x)===i);
   const step=(k,i,n)=>`<div class="mkstep" dir="ltr"><button data-mks="${k}" data-d="-1">◀</button><span>${i+1}/${n}</span><button data-mks="${k}" data-d="1">▶</button></div>`;
   const row=(lb,v)=>`<div class="mkrow"><b>${H(lb)}</b><div class="mkv">${v}</div></div>`,cur=mkCur();
   return `<div class="mkstage"><canvas id="mkcv" width="128" height="128"></canvas><button class="mkrnd" id="mkrnd">${H('mkRnd')}</button></div>
-   ${row('mkBody',`<button class="mkpill${MK.g==='m'?' on':''}" data-mkg="m">${H('mkBoy')}</button><button class="mkpill${MK.g==='f'?' on':''}" data-mkg="f">${H('mkGirl')}</button>`)}
-   ${row('mkHead',step('h',MK.h,P.heads.length))}
+   ${row('mkHead',`<button class="mkpill${hd.k==='hair'?' on':''}" data-mkh="hair">${H('mkHair')}</button><button class="mkpill${hd.k==='hat'?' on':''}" data-mkh="hat">${H('mkHat')}</button>${step('h',hs.indexOf(MK.h),hs.length)}`)}
    ${row('mkHairC',sw('hc',M.hair.map(x=>x[1]),MK.hc,1))}
    ${hd.k==='hat'?row('mkHatC',cw('tc',sh,MK.tc)):''}
    ${row('mkOutfit',step('o',MK.o,P.outfits.length))}
@@ -1141,11 +1149,12 @@ function mkRefresh(){const p=$('#mkpane');if(!p)return;const L=$('#letter'),y=L?
 function mkBind(){document.querySelectorAll('[data-mkt]').forEach(b=>b.onclick=()=>{mem.mkTab=b.dataset.mkt;save();sfx('tink',.4);document.querySelectorAll('[data-mkt]').forEach(x=>x.classList.toggle('on',x===b));mkRefresh()});
   if(window.KIT&&!KIT.loaded)KIT.ready(mkRefresh);mkBindPane()}
 function mkBindPane(){const P=()=>KIT.META[MK.g];
-  document.querySelectorAll('[data-av]').forEach(bt=>bt.onclick=()=>{const v=+bt.dataset.av;if(mkLocked()||mkTaken(v))return;mem.av=v;save();dbSync({av:mem.av});sfx('tink',.6);
-    document.querySelectorAll('[data-av]').forEach(x=>x.classList.toggle('on',x===bt));$('#tcfig').innerHTML=cardFig();$('.tcard').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})});
+  document.querySelectorAll('[data-sug]').forEach(bt=>bt.onclick=()=>{const v=bt.dataset.sug;if(mkLocked()||mkTaken(v))return;MK=KIT.parse(v);mem.mkTab='r';sfx('tink',.6);mkSet();$('.tcard')?.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})});
+  const sm=$('#sugmore');if(sm)sm.onclick=()=>{SUG={k:MK.g+myCol(),L:KIT.more(MK.g,mkOthers(),myCol())};sfx('caught',.4);mkRefresh()};
+  const se=$('#sugedit');if(se)se.onclick=()=>document.querySelector('[data-mkt="b"]')?.click();
   if(!MK)return;
-  document.querySelectorAll('[data-mkg]').forEach(b=>b.onclick=()=>{if(MK.g===b.dataset.mkg)return;MK.g=b.dataset.mkg;MK.h=Math.min(MK.h,P().heads.length-1);MK.o=Math.min(MK.o,P().outfits.length-1);sfx('tink',.5);mkSet()});
-  document.querySelectorAll('[data-mks]').forEach(b=>b.onclick=()=>{const k=b.dataset.mks,n=k==='h'?P().heads.length:P().outfits.length;MK[k]=(MK[k]+ +b.dataset.d+n)%n;sfx('tink',.4);mkSet()});
+  document.querySelectorAll('[data-mkh]').forEach(b=>b.onclick=()=>{if(KIT.headK(MK)===b.dataset.mkh)return;MK.h=KIT.heads(MK.g,b.dataset.mkh)[0];sfx('tink',.5);mkSet()});
+  document.querySelectorAll('[data-mks]').forEach(b=>b.onclick=()=>{const k=b.dataset.mks,n=P().outfits.length;if(k==='h')KIT.stepHead(MK,+b.dataset.d);else MK[k]=(MK[k]+ +b.dataset.d+n)%n;sfx('tink',.4);mkSet()});
   document.querySelectorAll('[data-mkc]').forEach(b=>b.onclick=()=>{MK[b.dataset.mkc]=+b.dataset.v;sfx('tink',.4);mkSet()});
   document.querySelectorAll('[data-mkl]').forEach(b=>b.onclick=()=>{MK.gl=+b.dataset.mkl;sfx('tink',.4);mkSet()});
   const r=$('#mkrnd');if(r)r.onclick=()=>{MK=KIT.parse(KIT.random(MK.g,mkOthers(),myCol()));sfx('caught',.5);mkSet()};
@@ -1289,7 +1298,7 @@ const dbSync=change=>ROLE==='f'?dbFriend():dbSubject(change);
 let TEAM=null,teamSeen=null,teamUn=null;
 const watchTeam=()=>watchFile();
 async function watchFile(){const iid=ROLE==='s'?(mem.iidMade&&mem.iid):IID;const db=await dbReady;if(!db||!iid||teamUn)return;
-  teamUn=db.doc('invites/'+iid).onSnapshot(fileGot=d=>{lastD=d;const had=hasDates();FILE=d.exists?d.data():null;fileIn();if(LOCKED()){if(scene!=='start'&&PTN.open()!=='gate')pkGate(()=>scene==='letter'?toLetter(true):0);return}const t=(FILE&&FILE.team)||{},yes=Object.keys(t).filter(k=>t[k]&&t[k].n&&t[k].ans==='yes');
+  teamUn=db.doc('invites/'+iid).onSnapshot(fileGot=d=>{lastD=d;const had=hasDates();FILE=d.exists?d.data():null;gFromFile();fileIn();if(LOCKED()){if(scene!=='start'&&PTN.open()!=='gate')pkGate(()=>scene==='letter'?toLetter(true):0);return}const t=(FILE&&FILE.team)||{},yes=Object.keys(t).filter(k=>t[k]&&t[k].n&&t[k].ans==='yes');
     if(ROLE==='s'&&teamSeen&&yes.some(k=>!teamSeen.has(k))){sfx('caught',.7);const k=yes.find(k=>!teamSeen.has(k));toast(fill(pickG(TX.joined,t[k].g)).replace('{f}',t[k].n))}
     teamSeen=new Set(yes);TEAM=t;avFromHost();restoreFromFile();colCheck();testBar();pkClaim();pkShow();if(TEST()&&mem.sentAll)fakeAnswerAll();if(scene!=='letter')return;const cur=PAGES()[page];if(had!==hasDates()&&$('#steps'))navBar();
     watchEve();
@@ -1319,6 +1328,8 @@ function pkShow(){const p=pkNow();if(!p||LOCKED()||scene!=='letter'||!AFTER()||m
 const pkBlock=()=>{const p=pkNow();return p&&!LOCKED()?`<section class="blk pkb">${PTN.pic(p)}<div><b>${H('pkMine')}: ${esc(PTN.name(p,LANG))}</b><p class="muted">${H('pkMineL')}</p><a class="ghostbtn" target="_blank" rel="noopener" href="${esc(pkWa())}">${H('pkSend')}</a></div></section>`:''};
 
 // round 216e: the host changed this person's character in the Lab (avh = when): his choice replaces this phone's copy, once
+// round 224b: the gender in the file wins over this phone's copy or the link (a save used to write the old one back over it)
+function gFromFile(){const g=mkG();if(g===G)return;G=g;if(mem.me&&mem.me.g!==g){mem.me.g=g;save()}}
 function avFromHost(){const x=ROLE==='s'?FILE:((FILE&&FILE.team)||{})[FKEY];if(!x||!(x.avh>(mem.avh||0)))return;mem.avh=x.avh;if(x.av!=null&&x.av!==mem.av){mem.av=x.av;clearTimeout(mkSaveT);delete mem.mk;delete mem.mkTab;MK=null}save()}
 let restored=false;
 function restoreFromFile(){if(restored||!FILE)return;restored=true;let ch=false;if(ROLE==='f'&&mem.fout){flushOut();return}setTimeout(flushOut);
@@ -1496,7 +1507,8 @@ let fakeQ={};
 function fakeAnswerAll(){if(!PRACT()||ROLE!=='s')return;fakeWait().filter(k=>!fakeQ[k]).forEach((k,i)=>{fakeQ[k]=1;setTimeout(()=>fakeAnswer(k),2500+i*3500+Math.random()*1500)})}
 async function fakeAnswer(k){const db=await dbReady,f=FILE&&FILE.team&&FILE.team[k];if(!db||!mem.iid||!f||f.ans!=='inv'){delete fakeQ[k];return}
   const D=(FILE&&FILE.dates)||[],main=myDates()[0]||D[0],own=Array.isArray(FILE.fake)&&FILE.fake.length,no=!own&&f.n===FAKE[LANG==='en'?'en':'he'][5][0]&&Object.keys(FILE.team).length>5,i=Object.keys(FILE.team).sort().indexOf(k);
-  try{await db.doc('invites/'+mem.iid).set({team:{[k]:{n:f.n,g:f.g,ans:no?'no':'yes',r:f.r?1:0,...(no||f.r||!window.KIT?{}:(()=>{const t=colTaken(),m=myCol(),c=KIT.COLORS.findIndex((_,j)=>!t[j]&&j!==m);return c<0?{}:{c,ct:Date.now()}})()),av:no?null:(v=>MINI_OUT.has(v)?v+12:v)((fakeBase+i*11)%MINI_N),d:f.r||no?[]:D.filter(d=>d===main||Math.random()<.6),at:now()}}},{merge:true})}catch(e){delete fakeQ[k]}}
+  const look=(()=>{if(no)return {av:null};if(!window.KIT)return {av:(fakeBase+i*11)%MINI_N};const t=colTaken(),m=myCol(),c=f.r?-1:KIT.COLORS.findIndex((_,j)=>!t[j]&&j!==m),L=KIT.suggest(f.g==='f'?'f':'m',[...mkOthers(),...(mem.av!=null?[mem.av]:[])],c<0?undefined:c);return {...(c<0?{}:{c,ct:Date.now()}),av:L[(Math.max(0,i)*3)%L.length]}})();   // round 224: a look in their own colour
+  try{await db.doc('invites/'+mem.iid).set({team:{[k]:{n:f.n,g:f.g,ans:no?'no':'yes',r:f.r?1:0,...look,d:f.r||no?[]:D.filter(d=>d===main||Math.random()<.6),at:now()}}},{merge:true})}catch(e){delete fakeQ[k]}}
 function fakeBlock(){if(!PRACT()||ROLE!=='s')return '';const n=fakeWait().length;if(!n&&party().length>=4)return '';
   return `<section class="blk fakeb"><p>${H(n?(TEST()&&mem.sentAll?'fakeRun':'fakeWaitL'):'fakeLead')}</p>${n?`<button class="ghostbtn wbtn" id="fakego">${ic('ball')} ${esc(T('fakeGo').replace('{n}',n))}</button>`:party().length<4?`<button class="ghostbtn wbtn" id="fakef">${ic('ball')} ${H('fakeAdd').replace('6',fakeSrc().length)}</button>`:''}</section>`}
 function bindFake(rer){$('#fakef')?.addEventListener('click',()=>{fakeFriends();rer()});$('#fakego')?.addEventListener('click',()=>{fakeQ={};mem.sentAll=1;save();toast(T('fakeComing'));fakeAnswerAll();rer()})}
