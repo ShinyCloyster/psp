@@ -3560,7 +3560,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1797764334';
+const BUILDV='1797765913';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -3980,11 +3980,11 @@ const avCan=it=>!!window.KIT&&it.r?.code!==LEGACY_ROOM&&!l2Done(it.r);
 const avBtn=(it,k)=>avCan(it)?`<button type="button" class="btn ghost small avb" onclick="avOpen('${encodeURIComponent(k).replace(/'/g,'%27')}')" title="לערוך את הדמות">✏️ דמות</button>`:'';
 let AVE=null;
 async function avOpen(key){const it=l2Cur();if(!it)return;key=decodeURIComponent(key);const v=it.v,subj=key==='_s'||(!v&&key==='n:'+it.name),x=subj?null:v?.team?.[key],nm=String(subj?it.name:x?.n||key.slice(2)).trim(),code=it.r&&it.r.status!=='pre'?it.r.code:'';
-  const A=AVE={id:v?.id||'',key,subj,nm,g:(subj?it.g:x?.g)==='f'?'f':'m',code,pid:null,col:(subj?v?.hs?.c:x?.c)??null,av:(subj?v?.av:x?.av)??it.r?.pre?.av?.[nm]??null,others:[],tab:'b',busy:0};
+  const A=AVE={id:v?.id||'',key,subj,nm,g:(subj?it.g:x?.g)||it.r?.pre?.g?.[nm]||null,code,pid:null,col:(subj?v?.hs?.c:x?.c)??null,av:(subj?v?.av:x?.av)??it.r?.pre?.av?.[nm]??null,others:[],tab:'b',busy:0};
   if(v){if(!subj&&v.av!=null)A.others.push(v.av);l2TeamK(v).forEach(([k,y])=>{if(k!==key&&y.ans!=='no'&&y.av!=null)A.others.push(y.av)})}else Object.entries(it.r?.pre?.av||{}).forEach(([n,a])=>{if(n!==nm)A.others.push(a)});
   if(code){const ros=(await rawOnce('setup/'+code))?.roster||[],p=subj?ros.find(q=>q.role==='self'):ros.find(q=>q.id==='iv'+key)||ros.find(q=>q.role!=='self'&&!q.remote&&String(q.name||'').trim()===nm);if(AVE!==A)return;
-    if(p){A.pid=p.id;A.chr=p.chr||null;const gs=await Promise.all(ros.filter(q=>!q.remote).map(q=>rawOnce('stage/'+code+'~g-'+q.id).then(d=>[q.id,d])));if(AVE!==A)return;gs.forEach(([i,d])=>{if(!d)return;if(i===p.id){if(d.av!=null)A.av=d.av;if(Number.isInteger(d.col))A.col=d.col}else if(d.av!=null)A.others.push(d.av)})}}
-  KIT.ready(()=>{if(AVE!==A)return;A.tab=isKitCode(A.av)?'b':'r';A.mk=KIT.parse(isKitCode(A.av)?(A.col!=null?KIT.recolor(A.av,A.col):A.av):KIT.random(A.g,A.others,A.col));A.mk.gl=0;A.cur=isKitCode(A.av)?KIT.make(A.mk):A.av;
+    if(p){A.pid=p.id;A.chr=p.chr||null;if(!A.g&&!subj)A.g=p.g||(await rawOnce('joined/'+code+'~'+p.id))?.gender||null;const gs=await Promise.all(ros.filter(q=>!q.remote).map(q=>rawOnce('stage/'+code+'~g-'+q.id).then(d=>[q.id,d])));if(AVE!==A)return;gs.forEach(([i,d])=>{if(!d)return;if(i===p.id){if(d.av!=null)A.av=d.av;if(Number.isInteger(d.col))A.col=d.col}else if(d.av!=null)A.others.push(d.av)})}}
+  KIT.ready(()=>{if(AVE!==A)return;A.tab=isKitCode(A.av)?'b':'r';A.mk=KIT.parse(isKitCode(A.av)?(A.col!=null?KIT.recolor(A.av,A.col):A.av):KIT.random(A.g||'m',A.others,A.col));A.mk.gl=0;if(A.g)KIT.body(A.mk,A.g);A.cur=isKitCode(A.av)?KIT.make(A.mk):A.av;
     document.getElementById('aved')?.remove();const o=document.createElement('div');o.id='aved';o.className='lab2';o.dir='rtl';o.innerHTML='<div class="l2card avbox" role="dialog" aria-modal="true"></div>';document.body.appendChild(o);o.onclick=avClick;avPaint();avAnim()})}
 const avVal=()=>AVE.cur??null,avTk=a=>a!=null&&AVE.others.includes(a);
 function avPaint(){const A=AVE,b=document.querySelector('#aved .avbox');if(!A||!b)return;const y=b.querySelector('.avgrid')?.scrollTop||0,M=KIT.META,P=M[A.mk.g],K=A.mk,val=avVal(),c=A.col!=null?KIT.COLORS[A.col]:null,hk=KIT.headK(K),hs=KIT.heads(K.g,hk),sk=K.g+A.col;if(!A.sug||A.sug.k!==sk)A.sug={k:sk,L:KIT.suggest(K.g,A.others,A.col)};
@@ -3992,7 +3992,7 @@ function avPaint(){const A=AVE,b=document.querySelector('#aved .avbox');if(!A||!
   const sh=c?c.sh:[...Array(13).keys()],pt=c?[...KIT.PANTS,...sh].filter((q,i,a)=>a.indexOf(q)===i):sh,st=(k,i,n)=>`<span class="avst" dir="ltr"><button data-s="${k}" data-d="-1" aria-label="הקודם">◀</button><i>${i+1}/${n}</i><button data-s="${k}" data-d="1" aria-label="הבא">▶</button></span>`,row=(t,h)=>`<div class="avrow"><b>${t}</b><div>${h}</div></div>`;
   b.innerHTML=`<div class="row"><h2 class="grow">הדמות של <bdi>${esc(A.nm)}</bdi></h2>${c?`<span class="l2c"><i class="avdot" style="background:${c.hex}"></i>${c.he}</span>`:''}</div>
    <div class="avtop"><canvas id="avcv" width="128" height="128"></canvas><div class="l2stack" style="gap:8px"><div class="l2seg"><button data-t="r" class="${A.tab==='r'?'on':''}">הצעות</button><button data-t="b" class="${A.tab==='b'?'on':''}">בונים דמות</button></div>${A.tab==='b'?'<button class="btn ghost small" data-rnd="1">🎲 דמות אקראית</button>':'<button class="btn ghost small" data-more="1">🎲 עוד הצעות</button>'}</div></div>
-   ${row('גוף',`<button class="np-o labo ${K.g==='m'?'on':''}" data-g="m">בן</button><button class="np-o labo ${K.g==='f'?'on':''}" data-g="f">בת</button>`)}
+   ${A.g?'':row('גוף',`<button class="np-o labo ${K.g==='m'?'on':''}" data-g="m">בן</button><button class="np-o labo ${K.g==='f'?'on':''}" data-g="f">בת</button>`)/* round 224b: the body follows the gender that was set; asked only when nobody set one */}
    ${A.tab==='b'?row('ראש',`<button class="np-o labo ${hk==='hair'?'on':''}" data-h="hair">שיער</button><button class="np-o labo ${hk==='hat'?'on':''}" data-h="hat">כובע</button>`+st('h',hs.indexOf(K.h),hs.length))+row('צבע שיער',sw('hc',M.hair.map(q=>q[1]),K.hc,1))+(P.heads[K.h].k==='hat'?row('צבע כובע',cw('tc',sh,K.tc)):'')+row('בגדים',st('o',K.o,P.outfits.length))+row('צבע הבגד',cw('uc',sh,K.uc))+(P.outfits[K.o].r.p?row('צבע מכנסיים',cw('pc',pt,K.pc)):'')+row('גוון עור',sw('s',M.skin,K.s,0))
     :`${typeof A.cur==='number'?'<p class="l2mut l2sm" style="margin:0 0 8px">זאת דמות מוכנה מלפני שהיו צבעים. היא תישאר עד שתבחר אחרת.</p>':''}<div class="avgrid">${A.sug.L.map(q=>`<button data-av="${q}" class="${A.cur===q?'on':''}" ${avTk(q)?'disabled title="תפוסה אצל מישהו אחר"':''}><img src="${KIT.mini(q)}" alt=""></button>`).join('')}</div>`}
    <p class="l2mut l2sm" style="margin:8px 0 0">${avTk(val)?'<span style="color:var(--red)">בדיוק הדמות הזאת כבר אצל מישהו אחר. צריך לשנות פרט אחד.</span>':A.code?'השינוי יופיע גם בהזמנה וגם בערב שכבר פתוח.'.replace('גם בהזמנה וגם ',A.id?'גם בהזמנה וגם ':''):'השינוי יופיע גם בהזמנה של '+esc(A.nm)+'.'}</p>
@@ -14131,6 +14131,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 224 · 20/12 12:58';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 224b · 20/12 13:25';document.body.appendChild(t)}
 boot();
 </script>
