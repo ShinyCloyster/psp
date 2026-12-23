@@ -1000,7 +1000,7 @@ body:not(.en) section[id^="x-round-"]>div:first-child{padding-bottom:140px}   /*
 .mgbbox{position:absolute;left:60px;right:60px;bottom:40px;height:170px;background:#422D39;border:6px solid #E5E7EB;border-radius:16px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;box-shadow:inset 0 0 0 5px #6D5060}
 .mgbbox p{margin:0;font:700 46px var(--body);color:#fff}.mgst[dir=ltr] .mgbbox p{font:400 46px var(--pixel)}.mgbbox b{font:400 64px var(--pixel);color:#F2C94C}
 /* round 193: the two who stay behind (Durkheim and Marx) change shape at the gate, see mgTwo */.mgfront{position:absolute;inset:0;z-index:997;pointer-events:none;image-rendering:pixelated}
-.mgin .mna.mgfly{z-index:5000!important}.mgfly[data-k="zmew"] .lks{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 12px #F9A8D4)}.mgfly[data-k="mewtwo"] .lks{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 12px #B79CF0)}.mgbox.mglow{bottom:20px;height:240px}
+.mgin .mna.mgfly{z-index:5000!important}.mgfly[data-k="zmew"] .lks{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 12px #F9A8D4)}.mgfly[data-k="mewtwo"] .lks{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 12px #B79CF0)}.mgbox.mglow{bottom:548px;height:300px;inset-inline-start:40px;inset-inline-end:auto;width:530px}
 .mwbt{display:flex;align-items:center;gap:14px;background:linear-gradient(#FBF3DC,#CFE3A6);border:4px solid #463C42;border-radius:18px;padding:10px 16px;margin:4px 0 12px;color:#422D39}
 .mwbt img{width:96px;height:auto;image-rendering:pixelated;filter:drop-shadow(0 0 8px #F472B6);animation:mgbob 2.4s ease-in-out infinite}.mwbt small{display:block;font:700 14px var(--body);letter-spacing:.04em;opacity:.75}.mwbt b{font:800 22px var(--body)}
 .mewself{display:flex;align-items:center;gap:14px;background:rgba(232,121,249,.12);border:2px solid rgba(232,121,249,.5);border-radius:18px;padding:10px 20px;max-width:1100px;text-align:right}
@@ -3560,7 +3560,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1798017035';
+const BUILDV='1798063871';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -5245,7 +5245,7 @@ function mirSnap(){const cv=$('#cv');if(!cv)return null;const CR=cv.getBoundingC
   A.sort((p,q)=>(p.z||0)-(q.z||0)||p.n-q.n);const out={};A.forEach((a,i)=>{a.n=i;out[a.k]=a;delete a.k});
   const usedK={};A.forEach(a=>(a.an||[]).forEach(s=>usedK[s[0]]=KF[s[0]]));
   const D={v:2,a:out,rd:Math.round(meterGet()/500)*500};if(Object.keys(usedK).length)D.K=usedK;if(Object.keys(U).length)D.U=U;if(S.mirZc)D.zc=S.mirZc;
-  if(scr||full){D.sc=1}else if(root){const rr=root.getBoundingClientRect();D.w=[mirR((rr.left-X)/k),mirR((rr.top-Y)/k),mirR(rr.width/k),mirR(rr.height/k)];if(root.matches('#tw,.ctrp,#lkcam,.lsmap,#scmap'))D.fm=1}
+  if(scr||full){D.sc=1}else if(root){const rr=root.getBoundingClientRect();D.w=[mirR((rr.left-X)/k),mirR((rr.top-Y)/k),mirR(rr.width/k),mirR(rr.height/k)];if(root.matches('#tw,.ctrp,#lkcam,.lsmap,#scmap'))D.fm=1;if(it?.id==='mw-gate'&&S.mg?.all)D.ct=1}
   const nm=(root?.querySelector('.twmn,.twname')?.textContent||'').trim();if(nm)D.nm=nm.slice(0,40);
   const sb=document.querySelector('.scbox');if(sb&&S.scLine&&mirVis(sb)&&!sb.closest('.trmode')){D.cap={n:(sb.querySelector('.scname')?.textContent||'').trim().slice(0,40),x:S.scLine.slice(0,400),i:S.scLineN||0,...(sb.dataset.rc?{c:sb.dataset.rc}:{})}}
   return D}
@@ -5258,9 +5258,9 @@ function mirPub(){if(!isScreen()||!S.db||ROOM.legacy||!twOn()||!S.screenOn)retur
   if(mirZooming()){if(!S.mirZ)S.mirZ=now;if(now-S.mirZ<2500)return}else if(S.mirZ){S.mirZ=0;S.mirZc=(S.mirZc||0)+1}
   S.mirAt=now;
   let D=null;try{D=mirSnap()}catch(e){console.error(e)}if(!D)D={v:2,a:{}};if(D.rd==null)D.rd=Math.round(meterGet()/500)*500;const rt=mirRtOk();if(rt)try{D.pr=prSnap()}catch(e){}
-  if(rt){const L=S.mirSent;if(!L||L.rt!==S.rtGen){const as={};for(const k in D.a)as[k]=JSON.stringify(D.a[k]);S.mirSent={rt:S.rtGen,as,f:{},us:{...(D.U||{})}};['w','sc','fm','nm','cap','K','rd','zc','pr'].forEach(f=>S.mirSent.f[f]=JSON.stringify(D[f]??null));
+  if(rt){const L=S.mirSent;if(!L||L.rt!==S.rtGen){const as={};for(const k in D.a)as[k]=JSON.stringify(D.a[k]);S.mirSent={rt:S.rtGen,as,f:{},us:{...(D.U||{})}};['w','sc','fm','ct','nm','cap','K','rd','zc','pr'].forEach(f=>S.mirSent.f[f]=JSON.stringify(D[f]??null));
       S.rt.ref('mir/'+ROOM.code).set({...D,t:now}).catch(e=>console.warn('mir set',e));S.mirN=(S.mirN||0)+1;return}
-    const up={};let n=0;for(const f of ['w','sc','fm','nm','cap','K','rd','zc','pr']){const s=JSON.stringify(D[f]??null);if(s!==L.f[f]){up[f]=D[f]??null;L.f[f]=s;n++}}
+    const up={};let n=0;for(const f of ['w','sc','fm','ct','nm','cap','K','rd','zc','pr']){const s=JSON.stringify(D[f]??null);if(s!==L.f[f]){up[f]=D[f]??null;L.f[f]=s;n++}}
     for(const h in (D.U||{}))if(!L.us[h]){up['U/'+h]=D.U[h];L.us[h]=1;n++}
     for(const k in D.a){const s=JSON.stringify(D.a[k]);if(s!==L.as[k]){up['a/'+k]=D.a[k];L.as[k]=s;n++}}for(const k in L.as)if(!(k in D.a)){up['a/'+k]=null;delete L.as[k];n++}
     if(!n)return;up.t=now;S.rt.ref('mir/'+ROOM.code).update(up).catch(e=>console.warn('mir up',e));S.mirN=(S.mirN||0)+1;return}
@@ -5316,8 +5316,9 @@ function mirPaint(){const box=$('#mir'),w=$('#mirw');if(!box||!w||!mirOk())retur
   // changes (a cut, no glide) and moves again only if what happens in it leaves the frame; a click, a new line, a new beat never move it.
   // Following me (walks, the Center, the lake, the ball pick) keeps one zoom and glides after me.
   const fol=mirFollow();let follow=false;const bk=cw+'x'+ch,C=S.mirCam;
-  const wk=[D.sc?'s':'',(D.w||[]).map(Math.round).join(',')].join('|');
+  const wk=[D.sc?'s':'',D.ct?'c':'',(D.w||[]).map(Math.round).join(',')].join('|');
   if(D.sc||!D.w){sc=Math.min(cw/1920,ch/1080);ox=(cw-1920*sc)/2;oy=(ch-1080*sc)/2}
+  else if(D.ct){const[wx,wy,ww,wh]=D.w,cp=$('#mircap'),h=ch-(D.cap&&cp?.offsetHeight?cp.offsetHeight+8:0);sc=Math.min(cw/ww,h/wh);ox=(cw-ww*sc)/2-wx*sc;oy=(h-wh*sc)/2-wy*sc}   // round 229: the whole room (the line-up and the door), above the spoken line
   else{const[wx,wy,ww,wh]=D.w,cov=Math.max(cw/ww,ch/wh);
     const clamp=(s,fx,fy)=>[Math.min(-wx*s,Math.max(cw-(wx+ww)*s,cw/2-fx*s)),Math.min(-wy*s,Math.max(ch-(wy+wh)*s,ch/2-fy*s))];
     const me=D.fm&&fol&&ww>1200&&A.filter(a=>a.k.startsWith(mirKey(S.me+'_'))&&a.u&&(a.o??1)>.3&&!/mon|fol|twm|zz|cr\//.test(a.k+a.u)&&a.b[2]>8&&a.b[0]>=wx&&a.b[0]+a.b[2]<=wx+ww&&a.b[1]>=wy&&a.b[1]+a.b[3]<=wy+wh).sort((p,q)=>q.b[2]*q.b[3]-p.b[2]*p.b[3])[0];
@@ -10497,13 +10498,13 @@ const MG_SLOT=[[6,9],[5,9],[7,9],[4,9],[8,9],[3,9],[9,9],[5,10],[7,10],[4,10],[8
 // the arches' tops (map px of tw-indigo): drawn over every walker, like the game's top layer
 const MG_ARCH=[[159,210,209,227],[159,276,209,293]];
 function mgArchHTML(W,H,k){return MG_ARCH.map(([x0,y0,x1,y1])=>`<div class="mgarch" style="left:${x0*k}px;top:${y0*k}px;width:${(x1-x0)*k}px;height:${(y1-y0)*k}px;background-image:url(${TOWN.indigo.img});background-size:${W}px ${H}px;background-position:${-x0*k}px ${-y0*k}px"></div>`).join('')+(TOWN.indigo.top?`<img class="mgfront" src="${TOWN.indigo.top}" alt="" style="width:${W}px;height:${H}px;clip-path:inset(${9*16*k}px 0 0 0)">`:'')}
-const MG_ROW=[(i,n)=>[6+i-(n-1)/2,11.1],(i,n)=>[6+i-(n-1)/2,12.3],i=>[5+i%3,i<3?13.7:14.9],(i,n)=>[[5,16.1],[7,16.1],[n>3?5.6:6,16.8],[6.5,16.8]][i],i=>[5+i*2,18]];
+const MG_ROW=[(i,n)=>[6+i-(n-1)/2,11.1],(i,n)=>[6+i-(n-1)/2,12.3],i=>[5+i%3,i<3?13.7:14.9],(i,n)=>[[5,16.1],[7,16.1],...(n>4?[[7,17],[6,17],[5,17]]:[[6,16.1],[6,17]])][i],i=>[5+i*2,18.7]];  // round 229 (Eyal): Meowth between Jessie and James, Pikachu behind them; with Umbreon: Umbreon behind Jessie, Meowth behind James, Pikachu between
 // round 148 (Eyal): no Elsa/Katniss/Beyoncé here (they were the Friends women in costume)
-const MG_CAST=[['eyal','turo','bill'],['cpmon','cprac','cpros','cppho','cpcha','cpjoe'],['ash','p:misty','brock','gary','joy','jenny'],['jessie','james','meowth'],['durk','marx']];  // round 193: the fathers come last
+const MG_CAST=[['eyal','turo','bill'],['cpmon','cprac','cpros','cppho','cpcha','cpjoe'],['ash','p:misty','brock','gary','joy','jenny'],['jessie','james','meowth','rkpika'],['durk','marx']];  // round 193: the fathers come last
 Object.assign(MN_SPR,{turo:['img/lw-turo.png',21,32,3,4,2,[1,0,2,0]],ash:['img/ow-ash.png',34,34,3,4,2,[1,0,2,0]],brock:['img/ow-brock.png',34,34,3,4,2,[1,0,2,0]],gary:['img/ow-gary.png',34,34,3,4,2,[1,0,2,0]],
   joy:['img/ow-joy.png',34,34,3,4,2,[1,0,2,0]],jenny:['img/ow-jenny.png',34,34,3,4,2,[1,0,2,0]],durk:['img/mn-durk.png',24,32,3,4,2,[1,0,2,0]],marx:['img/mn-marx.png',24,32,3,4,2,[1,0,2,0]]});
 // one height on this map (a player's ow sprite ×1.375 is the yardstick)
-const MG_SC={p:1.375,oak:1.375,eyal:1.15,turo:1.15,bill:1.1,ash:1.375,brock:1.375,gary:1.375,joy:1.375,jenny:1.375,durk:1.3,marx:1.3,jessie:1.15,james:1.15,meowth:.5,umb:1.15,elsa:1.42,kat:1.48,bey:1.5,mew:1.1,zmew:1.5,mewtwo:1.6};
+const MG_SC={p:1.375,oak:1.375,eyal:1.15,turo:1.15,bill:1.1,ash:1.375,brock:1.375,gary:1.375,joy:1.375,jenny:1.375,durk:1.3,marx:1.3,jessie:1.15,james:1.15,meowth:.5,rkpika:1.1,umb:1.15,elsa:1.42,kat:1.48,bey:1.5,mew:1.1,zmew:1.5,mewtwo:1.6};
 Object.keys(CP_FILE).forEach(k=>MG_SC['cp'+k]=1.375);  // round 145: the 32x32 Gen 4 sheets (round 138) are drawn at the players' scale, like MN_SC
 /* round 127b: 'oakx' = the END HOST (endHost: professor 1 when recast, else Prof. Oak; Oak's own sheet is the fallback); the other professors walk in the parade, the host's character never twice */
 MN_SPR.oakx=['img/ow-oak.png',36,36,3,4,2];MG_SC.oakx=1.375;
@@ -10542,7 +10543,7 @@ function mgBuild(){const cv=$('#cv'),T=MG_T,k=Math.min(1920/T.w,1080/T.h),W=Math
       <i class="mgplat me"></i><div class="mgrow" id="mgrow"></div><div class="mgbbox"><p id="mgbq"></p><b id="mgbn" dir="ltr"></b></div></div></div>`;
   const L=$('#mnin'),pl=twPpl();S.mnN=S.mnN||{};pl.forEach(p=>S.mnN['p:'+p.id]=twAv(p));S.mnN['p:misty']=42;
   L.innerHTML=['oakx','mew','zmew','mewtwo',...mgCast().flat()].map(k=>mgActorHTML(k)).join('')+pl.map(p=>mgActorHTML('p:'+p.id,p.name)).join('')}
-function mgCam(on,anim,low,Z=1.3){const cam=$('#mgcam'),M=S.mg;if(!cam||!M)return;const px=M.ox+6.5*M.c,py=M.oy+(low===true?13:low||8.3)*M.c;
+function mgCam(on,anim,low,Z=1.3){const cam=$('#mgcam'),M=S.mg;if(!cam||!M)return;const px=M.ox+6.5*M.c,py=M.oy+(low||8.3)*M.c;
   cam.style.transition=anim?`transform ${anim===2?1.6:3.4}s cubic-bezier(.45,.05,.3,1)`:'none';cam.style.transform=on?`translate(${(960-Z*px).toFixed(1)}px,${(470-Z*py).toFixed(1)}px) scale(${Z})`:'none'}
 function mgMewGo(v){const m=S.state?.mew;if(v===1){if(m?.status==='ready'){if(m.go!==1)setState({mew:{...m,go:1}})}else if(m?.status!=='working'&&!S.mewBusy)buildMew()}
   else if(m?.status==='ready'&&m.go===1)setState({mew:{...m,go:2}})}
@@ -10567,7 +10568,7 @@ function mgStage(b,into){const K=MG_K,M=S.mg,run=M.run,live=()=>S.mg?.run===run&
   (M.to||[]).forEach(clearTimeout);M.to=[];clearInterval(M.iv);const later=(ms,f)=>M.to.push(setTimeout(()=>{if(live())f()},ms)),next=ms=>later(ms,()=>scGo(1));
   document.querySelectorAll('#mnin .lsbub').forEach(e=>e.remove());document.querySelectorAll('#mnin .mggone').forEach(e=>e.classList.remove('mggone'));document.querySelectorAll('#mnin .exwhite,#mnin .mgfly').forEach(e=>e.classList.remove('exwhite','mgfly'));['durk','marx','zmew','mewtwo'].forEach(k=>{const e=mnEl(k);if(e)e.style.visibility=''});mnPut('zmew',null);mnPut('mewtwo',null);
   const sl=mgSlots(),sj=subjId(),pl=twPpl(),CS=mgCastSlots(),hasSj=pl.some(p=>p.id===sj),gone=b===K.in;
-  if(into===K.gate){const cam=$('#mgcam');mgCam(false);void cam.offsetWidth;requestAnimationFrame(()=>mgCam(true,true))}else mgCam(true,into===K.parade?2:false,b>=K.parade);
+  if(into===K.gate){const cam=$('#mgcam');mgCam(false);void cam.offsetWidth;requestAnimationFrame(()=>mgCam(true,true))}else mgCam(b<K.parade,into===K.parade?2:false);M.all=b>=K.parade;  // round 229 (Eyal): from the parade until everyone is in, the whole room with the door
   st.classList.toggle('glow',b>=K.sky&&(b<K.step||into===K.step));
   const face=(id)=>id===sj?(b<K.thanks?'u':'d'):(b>=K.wait&&b<K.in?'d':'u');
   const at=id=>{const t=MG_SLOT[sl[id]]||[6,11];return id===sj&&b>=K.step?[t[0],t[1]-1]:t};
@@ -10609,7 +10610,7 @@ function mgEnterAll(live,later){const sl=mgSlots(),sj=subjId(),pl=twPpl(),CS=mgC
   const end=300+who.length*150+2000;later(end,()=>{sfx('sfx-door',.6);music(null)});later(end+900,()=>mgTwo(live,later,CS))}
 // round 193 (Eyal): the end of the Marx = Mewtwo / Durkheim = Mew easter egg, without a word: the two walk up to where the players stood, turn to us,
 // change shape like a game evolution, look at each other, circle once and teleport away
-function mgTwo(live,later,CS){const M=S.mg,Y=8,at=x=>mgFeet(x,Y);mgCam(true,true,8,1.75);
+function mgTwo(live,later,CS){const M=S.mg,Y=8,at=x=>mgFeet(x,Y);M.all=0;mgCam(true,true,8,1.75);
   MG_TWO.forEach(([k,,x])=>mnWalk(k,[mgFeet(...CS[k]),at(x)],'u',84));const t0=Math.round((CS.durk[1]-Y)*MG_U/84*1000)+500;
   later(t0,()=>{MG_TWO.forEach(([k,,x])=>mnPut(k,at(x),'d'));sfx('sfx-tink',.3)});
   later(t0+1100,()=>{const T=[380,330,280,230,190,160,130,110,90,80,70,60,60,60];let i=0,on=0;sfx('sfx-shooting-star',.45);
