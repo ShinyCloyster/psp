@@ -49,11 +49,11 @@ function slide(p,d){let [a,b]=p;const c=[];while(cell(a+D[d][0],b+D[d][1])==='.'
 function best(from,key){const seen=new Set([from+'|0']),q=[[from,0,0]];for(const [p,h,n] of q)for(let d=0;d<4;d++){const s=slide(p,d);let k=h;if(!k)for(const c of s.c){const i=keyAt(...c);if(i<0||G.done.has(i))continue;k=i===key?1:-1;break}
   if(k<0)continue;if(k&&s.hole)return n+1;const id=s.to+'|'+k;if(!seen.has(id)){seen.add(id);q.push([s.to,k,n+1])}}return null}
 function start(t){G={m:0,t,p:MAPS[0].starts[t].slice(),d:2,have:-1,open:-1,done:new Set(),log:[],mv:null,q:null,fx:[],n:0,t0:0};G.from=G.p.slice();$('#end').classList.remove('on');tabs();btns();cnt();say('תסכם עם הפותח על <b>מספר</b>, ותחליק אל המפתח שלו')}
-function btns(){const on=G.open>=0;$('#bw').classList.toggle('on',on);document.querySelectorAll('#bw button').forEach(b=>b.disabled=!on)}
+function btns(){const on=G.open>=0;$('#bw').classList.toggle('on',on);$('#dp').style.opacity=on?.3:1;document.querySelectorAll('#bw button').forEach(b=>b.disabled=!on)}
 function say(h,c=''){const a=$('#ask');a.className=c;a.innerHTML=`<span>${h}</span>`}
 function cnt(){$('#cnt').textContent=`${G.done.size}/${GOAL} תיבות · ${G.n} החלקות`}
 function tabs(){$('#tabs').innerHTML=TEAM.map((l,i)=>`<button class="tab ${l[1]}${G.t===i?' on':''}" data-m="${i}">${l[0]}</button>`).join('')}
-function go(d){unlock();if($('#end').classList.contains('on'))return;if(G.mv){G.q=d;return}
+function go(d){unlock();if($('#end').classList.contains('on')||G.open>=0)return;if(G.mv){G.q=d;return}
   G.d=d;const s=slide(G.p,d);if(!s.c.length&&!s.hole){sfx('bump',.4);return}
   if(!s.c.length&&G.have<0){sfx('bump',.4);return}
   if(!G.t0)G.t0=performance.now();if(s.c.length){G.n++;cnt()}
@@ -63,8 +63,8 @@ function step(now){const M=G.mv;if(!M)return;const f=M.ms?Math.min(1,(now-M.t)/M
     G.best=best(G.from,i);say(`<b>מפתח ${i+1}</b> אצלך. עכשיו להחליק אל <b>חור ברצפה</b>`,'ok')}}
   if(f<1)return;G.p=M.s.to;G.mv=null;if(M.s.hole&&G.have>=0)drop(M);else if(M.s.c.length>2)sfx('bump',.25);
   if(G.q!=null){const d=G.q;G.q=null;go(d)}}
-function drop(M){const i=G.have,[dx,dy]=D[G.d];G.have=-1;G.fx.push({i,a:G.p.slice(),b:[G.p[0]+dx*1.4,G.p[1]+dy*1.4],t:performance.now()});sfx('faint-fall',.4);
-  G.log.push({k:i+1,n:G.n,b:G.best,s:(performance.now()-G.t0)/1000});G.open=i;btns();cnt();say(`<b>מפתח ${i+1}</b> אצל הפותח. עד שהוא ינחש אפשר להחליק, אבל אי אפשר לקחת מפתח`)}
+function drop(M){const i=G.have,[dx,dy]=D[G.d];G.have=-1;G.q=null;G.fx.push({i,a:G.p.slice(),b:[G.p[0]+dx*1.4,G.p[1]+dy*1.4],t:performance.now()});sfx('faint-fall',.4);
+  G.log.push({k:i+1,n:G.n,b:G.best,s:(performance.now()-G.t0)/1000});G.open=i;btns();cnt();say(`<b>מפתח ${i+1}</b> אצל הפותח. עד שהוא ינחש אתה עומד במקום. זה הזמן <b>לתכנן את המסלול הבא</b>`)}
 function guessed(ok){const i=G.open;if(i<0)return;G.open=-1;G.log[G.log.length-1].ok=ok;if(ok)G.done.add(i);G.n=0;G.t0=0;G.from=(G.mv?G.mv.s.to:G.p).slice();btns();cnt();sfx(ok?'item':'denied',.35);
   if(G.done.size>=GOAL)return end();say(ok?'הפותח צדק! אפשר לקחת מפתח חדש':`הפותח טעה. מפתח ${i+1} חזר למקומו, ואפשר לקחת מפתח חדש`,ok?'ok':'bad')}
 function end(){sfx('dex-page-added',.5);const L=G.log,av=f=>L.reduce((a,r)=>a+f(r),0)/L.length;
@@ -74,8 +74,8 @@ function key(cx,cy,n,o={}){x.save();x.translate(cx,cy);x.scale(o.s||1,o.s||1);x.
 function draw(now){step(now);
   let [a,b]=G.p;if(G.mv){const M=G.mv,f=M.ms?Math.min(1,(now-M.t)/M.ms):1;a=M.from[0]+(M.s.to[0]-M.from[0])*f;b=M.from[1]+(M.s.to[1]-M.from[1])*f}
   cam=Math.max(0,Math.min(W-VW,OX+a*T+8-VW/2));x.setTransform(Z,0,0,Z,-Math.round(cam*Z),0);x.imageSmoothingEnabled=false;if(BG[0].complete)x.drawImage(BG[0],0,0);
-  const man=()=>{const px=OX+a*T+8,py=OY+b*T+15;x.fillStyle='rgba(40,25,0,.3)';x.beginPath();x.ellipse(px,py-1,7,3,0,0,7);x.fill();x.strokeStyle=TEAM[G.t][2];x.lineWidth=1.6;x.beginPath();x.ellipse(px,py-1,8.5,4,0,0,7);x.stroke();if(RED.complete)x.drawImage(RED,0,ROW[G.d]*34,34,34,Math.round((px-17)*Z)/Z,Math.round((py-31)*Z)/Z,34,34);if(G.have>=0)key(px,py-32,G.have+1,{c:G.t+1})};
-  let drawn=0;MAPS[G.m].keys.map((k,i)=>[k,i]).sort((p,q)=>p[0][1]-q[0][1]).forEach(([k,i])=>{if(!drawn&&k[1]>b){man();drawn=1}if(G.done.has(i)||G.have===i||G.open===i)return;key(OX+k[0]*T+8,OY+k[1]*T+5+Math.sin(now/350+i)*.7,i+1,{a:G.open>=0?.45:1})});if(!drawn)man();
+  const man=()=>{const px=OX+a*T+8,py=OY+b*T+15;x.fillStyle='rgba(40,25,0,.3)';x.beginPath();x.ellipse(px,py-1,7,3,0,0,7);x.fill();x.strokeStyle=TEAM[G.t][2];x.lineWidth=1.6;x.beginPath();x.ellipse(px,py-1,8.5,4,0,0,7);x.stroke();if(RED.complete)x.drawImage(RED,0,ROW[G.d]*34,34,34,Math.round((px-17)*Z)/Z,Math.round((py-31)*Z)/Z,34,34);if(G.have>=0)key(px,py-32,G.have+1,{c:G.t+1});if(G.open>=0){x.fillStyle='#1B1426';x.fillRect(px-11,py-43,22,12);x.fillStyle='#fff';x.fillRect(px-10,py-42,20,10);x.fillRect(px-2,py-32,4,2);x.fillStyle='#1B1426';for(let i=0;i<3;i++)if((now/350|0)%4>i)x.fillRect(px-7+i*5,py-38,3,3)}};
+  let drawn=0;MAPS[G.m].keys.map((k,i)=>[k,i]).sort((p,q)=>p[0][1]-q[0][1]).forEach(([k,i])=>{if(!drawn&&k[1]>b){man();drawn=1}if(G.done.has(i)||G.have===i||G.open===i)return;key(OX+k[0]*T+8,OY+k[1]*T+5+Math.sin(now/350+i)*.7,i+1,{})});if(!drawn)man();
   G.fx=G.fx.filter(f=>now-f.t<650);G.fx.forEach(f=>{const u=(now-f.t)/650;key(OX+(f.a[0]+(f.b[0]-f.a[0])*Math.min(1,u*2))*T+8,OY+(f.a[1]+(f.b[1]-f.a[1])*Math.min(1,u*2))*T+4-Math.sin(Math.min(1,u*2)*3.14)*10,f.i+1,{c:G.t+1,s:u<.5?1:Math.max(.05,2-u*2),a:u<.5?1:2-u*2})});
   requestAnimationFrame(draw)}
 function fit(){const r=$('#scr').getBoundingClientRect(),k=Math.min(r.height/H,Math.max(r.width/W,r.width/330));VW=Math.min(W,r.width/k);cv.width=Math.round(VW*Z);cv.style.width=VW*k+'px';cv.style.height=H*k+'px'}
