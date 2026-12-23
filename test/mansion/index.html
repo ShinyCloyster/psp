@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>חדר המפתחות</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#C8C4BC;color:#26283A;font:600 16px/1.3 Rubik,Arial,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none}
+#app{height:100dvh;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 8px max(10px,env(safe-area-inset-bottom))}
+#top{width:100%;max-width:560px;display:flex;gap:6px;align-items:center;justify-content:space-between}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:none}
+.tab{white-space:nowrap;background:#E9E5DC;border-radius:9px;padding:8px 9px}.tab.on{background:#26283A;color:#fff}
+b{font-weight:700}
+#cnt{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13px}
+#scr{flex:1 1 0;min-height:0;width:100%;display:flex;justify-content:center;align-items:center}
+canvas{display:block;border-radius:6px;background:#000}
+#ask{width:100%;max-width:560px;min-height:46px;background:#FFFDF6;border:3px solid #4E5263;border-radius:10px;padding:7px 12px;font-size:17px;text-align:center;display:flex;align-items:center;justify-content:center}
+#ask.bad{background:#FFE3DE}#ask.ok{background:#DFF5DF}
+#pad{width:100%;max-width:430px;height:174px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 12px;direction:ltr}
+#dp{position:relative;width:168px;height:168px}
+#dp button{position:absolute;width:58px;height:58px;background:#34363F;color:#9EA2B0;font-size:22px;border-radius:10px}#dp button:active,#dp .on{background:#0F1015;color:#fff}
+#dp i{position:absolute;left:55px;top:55px;width:58px;height:58px;background:#34363F}
+[data-d="3"]{left:55px;top:0}[data-d="2"]{left:55px;bottom:0}[data-d="1"]{left:0;top:55px}[data-d="0"]{right:0;top:55px}
+#b{width:78px;height:78px;border-radius:50%;background:#8E2A4E;color:#fff;font-size:26px}#b:disabled{opacity:.35}
+#bw{text-align:center;font-size:13px;direction:rtl}
+#end{position:fixed;inset:0;background:rgba(20,22,34,.72);display:none;align-items:center;justify-content:center;padding:18px}#end.on{display:flex}
+#card{background:#FFFDF6;border:4px solid #4E5263;border-radius:16px;padding:18px;max-width:420px;width:100%;text-align:center}
+#card h2{margin:0 0 10px;font-size:22px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-bottom:12px}td,th{padding:5px;border-bottom:1px solid #DDD6C6;font-size:15px}
+#card button{background:#26283A;color:#fff;border-radius:10px;padding:12px 18px;margin:4px}
+@media (orientation:landscape) and (max-height:560px){#app{display:grid;grid-template-columns:1fr 250px;grid-template-rows:auto auto 1fr;gap:6px}#scr{grid-column:1;grid-row:1/4;height:100%}#top,#ask,#pad{grid-column:2}#cnt{display:none}#pad{padding:0;align-self:end}#b{width:62px;height:62px}}
+</style></head><body><div id="app">
+<div id="top"><div id="tabs" style="display:flex;gap:5px"></div><span id="cnt"></span></div>
+<div id="ask" aria-live="polite"></div>
+<div id="scr"><canvas id="c"></canvas></div>
+<div id="pad"><div id="dp"><i></i><button data-d="3" aria-label="למעלה">▲</button><button data-d="2" aria-label="למטה">▼</button><button data-d="1" aria-label="שמאלה">◀</button><button data-d="0" aria-label="ימינה">▶</button></div>
+<div id="bw"><button id="b" disabled>B</button><br>להחזיר מפתח</div></div></div>
+<div id="end"><div id="card"></div></div>
+<script>
+const MAPS=[{"grid": ["............#.......", "....#...............", ".............#......", "........#...........", "......#.......oo#...", "............##oo#...", "#.....#..#..........", "###..##.......oo....", "####..........oo....", "####...#.........#..", ".......#............", "..............#.....", "..#...........#.....", "..#..#..........#...", "...#.........#..#...", ".....#....oo........", "...#.#....oo.......#", "...#...........#....", "...#....#...#...#.##", "............#...#..."], "keys": [[11, 0], [13, 4], [19, 1], [10, 5], [6, 10], [10, 12], [15, 11], [19, 14], [1, 19], [5, 19], [11, 18], [15, 16]], "start": [9, 17]}, {"grid": ["............#.......", ".....#.#....#..#....", "...............#....", ".....oo...#.........", "#....oo.........#...", "#.................#.", "............#.......", "......##............", "....#..#............", ".#.........#.....##.", ".#......oo....#.#...", "..###..#oo......#.#.", "..###.............#.", "..###.......##......", "..#.....#...........", "........#...........", "#.....#.#.#.........", "......#.#.#.........", "................#..#", "...................#"], "keys": [[0, 0], [1, 3], [4, 0], [15, 0], [11, 7], [14, 8], [19, 6], [13, 11], [19, 10], [2, 15], [3, 19], [14, 17]], "start": [9, 19]}, {"grid": ["....#..........#...#", "....................", "......#...oo......#.", "###...#...oo#.......", "###.........#.......", "###...#..#..........", "#.#.#...##oo........", "....#...##oo........", "............#.......", "............#.#.....", "..............#...#.", "........#.......#.#.", "#..........#........", "#........#.#.....#..", "...#.....#..........", ".......#...........#", "..........#........#", ".....#..............", ".....#............#.", "........#..........."], "keys": [[15, 4], [1, 6], [5, 9], [19, 9], [7, 13], [9, 10], [14, 14], [17, 12], [2, 18], [6, 17], [14, 18], [18, 19]], "start": [4, 18]}],N=20,T=16,OX=8,OY=48,W=336,H=380,Z=4,D=[[1,0],[-1,0],[0,1],[0,-1]],ROW=[1,2,0,3],GOAL=6;
+const $=s=>document.querySelector(s),cv=$('#c'),x=cv.getContext('2d');cv.width=W*Z;cv.height=H*Z;
+const img=s=>{const i=new Image();i.src=s;return i},BG=MAPS.map((_,i)=>img(`room${i+1}.png`)),RED=img('red.png');
+const SND={};let AC=null;
+function unlock(){if(AC){AC.resume?.();return}try{AC=new (window.AudioContext||webkitAudioContext)()}catch(e){return}
+  ['item','bump','faint-fall','denied','dex-page-added'].forEach(n=>fetch(`sfx-${n}.mp3`).then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b,d=>SND[n]=d)).catch(()=>{}))}
+function sfx(n,v=.5){if(!AC||!SND[n])return;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=SND[n];g.gain.value=v;s.connect(g).connect(AC.destination);s.start()}
+let G;
+const cell=(a,b)=>a<0||b<0||a>=N||b>=N?'#':MAPS[G.m].grid[b][a],keyAt=(a,b)=>MAPS[G.m].keys.findIndex(k=>k[0]===a&&k[1]===b);
+function slide(p,d){let [a,b]=p;const c=[];while(cell(a+D[d][0],b+D[d][1])==='.'){a+=D[d][0];b+=D[d][1];c.push([a,b])}return{to:[a,b],c,hole:cell(a+D[d][0],b+D[d][1])==='o'}}
+// the fewest slides from here: this key first, then a hole
+function best(from,key){const seen=new Set([from+'|0']),q=[[from,0,0]];for(const [p,h,n] of q)for(let d=0;d<4;d++){const s=slide(p,d);let k=h;if(!k)for(const c of s.c){const i=keyAt(...c);if(i<0||G.done.has(i))continue;k=i===key?1:-1;break}
+  if(k<0)continue;if(k&&s.hole)return n+1;const id=s.to+'|'+k;if(!seen.has(id)){seen.add(id);q.push([s.to,k,n+1])}}return null}
+function start(m){G={m,p:MAPS[m].start.slice(),d:2,have:-1,done:new Set(),log:[],mv:null,q:null,fx:[],n:0,ord:MAPS[m].keys.map((_,i)=>i).sort(()=>Math.random()-.5)};$('#end').classList.remove('on');tabs();ask()}
+function ask(){G.want=G.ord[G.log.length];G.n=0;G.t0=0;G.best=best(G.p,G.want);say(`הפותח מבקש: <b style="font-size:22px;margin:0 6px">מפתח ${G.want+1}</b>`);cnt()}
+function say(h,c=''){const a=$('#ask');a.className=c;a.innerHTML=`<span>${h}</span>`}
+function cnt(){$('#cnt').textContent=`${G.log.length}/${GOAL} מפתחות · ${G.n} החלקות`}
+function tabs(){$('#tabs').innerHTML=['א','ב','ג'].map((l,i)=>`<button class="tab${G.m===i?' on':''}" data-m="${i}">מפה ${l}</button>`).join('')}
+function go(d){unlock();if($('#end').classList.contains('on')||G.wait)return;if(G.mv){G.q=d;return}
+  G.d=d;const s=slide(G.p,d);if(!s.c.length&&!s.hole){sfx('bump',.4);return}
+  if(!s.c.length&&G.have<0){sfx('bump',.4);return}
+  if(!G.t0)G.t0=performance.now();if(s.c.length){G.n++;cnt()}
+  G.mv={s,from:G.p.slice(),t:performance.now(),i:0,ms:s.c.length*58}}
+function step(now){const M=G.mv;if(!M)return;const f=M.ms?Math.min(1,(now-M.t)/M.ms):1,k=f*M.s.c.length;
+  while(M.i<Math.floor(k+1e-6)){const c=M.s.c[M.i++],i=keyAt(...c);if(i>=0&&G.have<0&&!G.done.has(i)){G.have=i;sfx('item',.45);$('#b').disabled=false;
+    if(i===G.want)say(`יש! עכשיו להחליק אל <b>חור ברצפה</b>`,'ok');else say(`לקחת את מפתח ${i+1}, והפותח ביקש ${G.want+1}. לחיצה על B מחזירה אותו`,'bad')}}
+  if(f<1)return;G.p=M.s.to;G.mv=null;if(M.s.hole&&G.have>=0)drop(M);else if(M.s.c.length>2)sfx('bump',.25);
+  if(G.q!=null&&!G.wait){const d=G.q;G.q=null;go(d)}}
+function drop(M){const i=G.have,[dx,dy]=D[G.d];G.have=-1;$('#b').disabled=true;G.q=null;G.fx.push({i,a:G.p.slice(),b:[G.p[0]+dx*1.4,G.p[1]+dy*1.4],t:performance.now()});sfx('faint-fall',.4);
+  if(i!==G.want){say(`זה מפתח ${i+1}, והפותח ביקש ${G.want+1}. הוא חזר למקומו`,'bad');sfx('denied',.3);return}
+  const s=(performance.now()-G.t0)/1000;G.done.add(i);G.log.push({k:i+1,n:G.n,b:G.best,s});cnt();say(`מפתח ${i+1} נמסר! ${G.n} החלקות, ${s.toFixed(0)} שניות`,'ok');
+  const g=G;g.wait=1;setTimeout(()=>{if(G!==g)return;g.wait=0;g.log.length>=GOAL?end():ask()},1500)}
+function end(){sfx('dex-page-added',.5);const L=G.log,av=f=>L.reduce((a,r)=>a+f(r),0)/L.length;
+  $('#card').innerHTML=`<h2>מפה ${'אבג'[G.m]}: שישה מפתחות!</h2><table><tr><th>מפתח</th><th>החלקות</th><th>הכי קצר</th><th>שניות</th></tr>${L.map(r=>`<tr><td>${r.k}</td><td>${r.n}</td><td>${r.b??'–'}</td><td>${r.s.toFixed(0)}</td></tr>`).join('')}<tr><th>ממוצע</th><th>${av(r=>r.n).toFixed(1)}</th><th>${av(r=>r.b||0).toFixed(1)}</th><th>${av(r=>r.s).toFixed(0)}</th></tr></table><button data-m="${G.m}">שוב</button>${G.m<2?`<button data-m="${G.m+1}">למפה הבאה</button>`:''}`;$('#end').classList.add('on')}
+function back(){if(G.have<0||G.mv||G.wait)return;G.have=-1;$('#b').disabled=true;sfx('denied',.25);say(`הפותח מבקש: <b style="font-size:22px;margin:0 6px">מפתח ${G.want+1}</b>`)}
+function key(cx,cy,n,o={}){x.save();x.translate(cx,cy);x.scale(o.s||1,o.s||1);x.globalAlpha=o.a??1;x.lineJoin='round';
+  const shape=()=>{x.beginPath();x.rect(-1.6,5,3.2,9);x.rect(1.6,9,3,2);x.rect(1.6,12,3,2)};
+  shape();x.strokeStyle='#4A2E00';x.lineWidth=2.4;x.stroke();x.beginPath();x.arc(0,-1,7.6,0,7);x.fillStyle='#4A2E00';x.fill();x.fillStyle='#F6C21C';shape();x.fill();x.beginPath();x.arc(0,-1,6.5,0,7);x.fill();
+  x.fillStyle='#2A1A00';x.font=`800 ${n>9?8.6:10}px Arial`;x.textAlign='center';x.textBaseline='middle';x.fillText(n,0,-.4);x.restore()}
+function draw(now){step(now);x.setTransform(Z,0,0,Z,0,0);x.imageSmoothingEnabled=false;if(BG[G.m].complete)x.drawImage(BG[G.m],0,0);
+  let [a,b]=G.p;if(G.mv){const M=G.mv,f=M.ms?Math.min(1,(now-M.t)/M.ms):1;a=M.from[0]+(M.s.to[0]-M.from[0])*f;b=M.from[1]+(M.s.to[1]-M.from[1])*f}
+  const man=()=>{const px=OX+a*T+8,py=OY+b*T+15;x.fillStyle='rgba(40,25,0,.3)';x.beginPath();x.ellipse(px,py-1,7,3,0,0,7);x.fill();if(RED.complete)x.drawImage(RED,0,ROW[G.d]*34,34,34,Math.round((px-17)*Z)/Z,Math.round((py-31)*Z)/Z,34,34);if(G.have>=0)key(px,py-32,G.have+1,{s:.8})};
+  let drawn=0;MAPS[G.m].keys.map((k,i)=>[k,i]).sort((p,q)=>p[0][1]-q[0][1]).forEach(([k,i])=>{if(!drawn&&k[1]>b){man();drawn=1}if(G.done.has(i)||G.have===i)return;key(OX+k[0]*T+8,OY+k[1]*T+5+Math.sin(now/350+i)*.7,i+1)});if(!drawn)man();
+  G.fx=G.fx.filter(f=>now-f.t<650);G.fx.forEach(f=>{const u=(now-f.t)/650;key(OX+(f.a[0]+(f.b[0]-f.a[0])*Math.min(1,u*2))*T+8,OY+(f.a[1]+(f.b[1]-f.a[1])*Math.min(1,u*2))*T+4-Math.sin(Math.min(1,u*2)*3.14)*10,f.i+1,{s:u<.5?1:Math.max(.05,2-u*2),a:u<.5?1:2-u*2})});
+  requestAnimationFrame(draw)}
+function fit(){const r=$('#scr').getBoundingClientRect(),k=Math.min(r.width/W,r.height/H);cv.style.width=W*k+'px';cv.style.height=H*k+'px'}
+addEventListener('resize',fit);new ResizeObserver(fit).observe($('#scr'));
+$('#dp').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-d]');if(!b)return;e.preventDefault();navigator.vibrate?.(10);go(+b.dataset.d)});
+$('#b').addEventListener('pointerdown',e=>{e.preventDefault();back()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){unlock();start(+b.dataset.m)}});
+let sw=null;cv.addEventListener('pointerdown',e=>{sw=[e.clientX,e.clientY]});addEventListener('pointermove',e=>{if(!sw)return;const dx=e.clientX-sw[0],dy=e.clientY-sw[1];if(Math.hypot(dx,dy)<24)return;sw=null;go(Math.abs(dx)>Math.abs(dy)?(dx>0?0:1):(dy>0?2:3))});addEventListener('pointerup',()=>sw=null);addEventListener('pointercancel',()=>sw=null);
+addEventListener('keydown',e=>{const d={ArrowRight:0,ArrowLeft:1,ArrowDown:2,ArrowUp:3,KeyD:0,KeyA:1,KeyS:2,KeyW:3}[e.code];if(d!=null){e.preventDefault();if(!e.repeat)go(d)}else if(e.code==='KeyB'||e.code==='Escape')back()});
+document.addEventListener('contextmenu',e=>e.preventDefault());
+start(Math.max(0,Math.min(2,(+new URLSearchParams(location.search).get('m')||1)-1)));fit();requestAnimationFrame(draw);
+</script></body></html>
