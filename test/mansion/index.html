@@ -3,29 +3,29 @@
 <title>חדר המפתחות</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;background:#C8C4BC;color:#26283A;font:600 16px/1.3 Rubik,Arial,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#C8C4BC;color:#4A2F22;font:600 16px/1.3 Rubik,Arial,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none}
 #app{height:100dvh;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 8px max(10px,env(safe-area-inset-bottom))}
 #top{width:100%;max-width:560px;display:flex;gap:6px;align-items:center;justify-content:space-between}
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:none}
-.tab{white-space:nowrap;background:#E9E5DC;border-radius:9px;padding:8px 9px}.tab.on{background:#26283A;color:#fff}
+.tab{white-space:nowrap;background:#E9E5DC;border-radius:9px;padding:8px 9px}.tab.on{background:#4A2F22;color:#fff}
 b{font-weight:700}
 #cnt{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13px}
 #scr{flex:1 1 0;min-height:0;width:100%;display:flex;justify-content:center;align-items:center}
 canvas{display:block;border-radius:6px;background:#000}
-#ask{width:100%;max-width:560px;min-height:62px;background:#FFFDF6;border:3px solid #4E5263;border-radius:10px;padding:7px 12px;font-size:17px;text-align:center;display:flex;align-items:center;justify-content:center}
+#ask{width:100%;max-width:560px;min-height:62px;background:#FFFDF6;border:3px solid #7A5A44;border-radius:10px;padding:7px 12px;font-size:17px;text-align:center;display:flex;align-items:center;justify-content:center}
 #ask.bad{background:#FFE3DE}#ask.ok{background:#DFF5DF}
 #pad{width:100%;max-width:430px;height:174px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 12px;direction:ltr}
 #dp{position:relative;width:168px;height:168px}
-#dp button{position:absolute;width:58px;height:58px;background:#34363F;color:#9EA2B0;font-size:22px;border-radius:10px}#dp button:active,#dp .on{background:#0F1015;color:#fff}
-#dp i{position:absolute;left:55px;top:55px;width:58px;height:58px;background:#34363F}
+#dp button{position:absolute;width:58px;height:58px;background:#403A36;color:#B8ADA4;font-size:22px;border-radius:10px}#dp button:active,#dp .on{background:#1C1714;color:#fff}
+#dp i{position:absolute;left:55px;top:55px;width:58px;height:58px;background:#403A36}
 [data-d="3"]{left:55px;top:0}[data-d="2"]{left:55px;bottom:0}[data-d="1"]{left:0;top:55px}[data-d="0"]{right:0;top:55px}
 #bw{width:122px;text-align:center;font-size:12px;direction:rtl;display:grid;gap:7px;opacity:.35}#bw.on{opacity:1}
 #bw button{border-radius:10px;padding:13px 4px;color:#fff;font-size:15px;background:#2F7D46}#bw button+button{background:#A5402F}
-.tab.on.g{background:#D79A12;color:#221500}.tab.on.s{background:#7F8BA3;color:#fff}
-#end{position:fixed;inset:0;background:rgba(20,22,34,.72);display:none;align-items:center;justify-content:center;padding:18px}#end.on{display:flex}
-#card{background:#FFFDF6;border:4px solid #4E5263;border-radius:16px;padding:18px;max-width:420px;width:100%;text-align:center}
+.tab.on.g{background:#D79A12;color:#221500}.tab.on.s{background:#8D8F94;color:#fff}
+#end{position:fixed;inset:0;background:rgba(40,22,14,.74);display:none;align-items:center;justify-content:center;padding:18px}#end.on{display:flex}
+#card{background:#FFFDF6;border:4px solid #7A5A44;border-radius:16px;padding:18px;max-width:420px;width:100%;text-align:center}
 #card h2{margin:0 0 10px;font-size:22px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-bottom:12px}td,th{padding:5px;border-bottom:1px solid #DDD6C6;font-size:15px}
-#card button{background:#26283A;color:#fff;border-radius:10px;padding:12px 18px;margin:4px}
+#card button{background:#4A2F22;color:#fff;border-radius:10px;padding:12px 18px;margin:4px}
 @media (orientation:landscape) and (max-height:560px){#app{display:grid;grid-template-columns:1fr 250px;grid-template-rows:auto auto 1fr;gap:6px}#scr{grid-column:1;grid-row:1/4;height:100%}#top,#ask,#pad{grid-column:2}#cnt{display:none}#pad{padding:0;align-self:end}#dp{zoom:.82}#bw{width:100px}}
 </style></head><body><div id="app">
 <div id="top"><div id="tabs" style="display:flex;gap:5px"></div><span id="cnt"></span></div>
@@ -70,11 +70,11 @@ function guessed(ok){const i=G.open;if(i<0)return;G.open=-1;G.log[G.log.length-1
 function end(){sfx('dex-page-added',.5);const L=G.log,av=f=>L.reduce((a,r)=>a+f(r),0)/L.length;
   $('#card').innerHTML=`<h2>שש תיבות נפתחו!</h2><table><tr><th>מפתח</th><th>החלקות</th><th>הכי קצר</th><th>שניות</th><th>הפותח</th></tr>${L.map(r=>`<tr><td>${r.k}</td><td>${r.n}</td><td>${r.b??'–'}</td><td>${r.s.toFixed(0)}</td><td>${r.ok?'✓':'✗'}</td></tr>`).join('')}<tr><th>ממוצע</th><th>${av(r=>r.n).toFixed(1)}</th><th>${av(r=>r.b||0).toFixed(1)}</th><th>${av(r=>r.s).toFixed(0)}</th><th></th></tr></table><button data-m="${G.t}">שוב</button><button data-m="${1-G.t}">לנסות בתור ${TEAM[1-G.t][0]}</button>`;$('#end').classList.add('on')}
 function key(cx,cy,n,o={}){x.save();x.translate(cx,cy);x.scale(o.s||1,o.s||1);x.globalAlpha=o.a??1;if(KEYS.complete)x.drawImage(KEYS,(o.c||0)*24,0,24,24,-12,-11,24,24);
-  x.font='800 10px Arial';x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=3;x.strokeStyle='#1B1426';x.fillStyle='#fff';x.strokeText(n,5,6);x.fillText(n,5,6);x.restore()}
+  x.font='800 10px Arial';x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=3;x.strokeStyle='#2C1A12';x.fillStyle='#fff';x.strokeText(n,5,6);x.fillText(n,5,6);x.restore()}
 function draw(now){step(now);
   let [a,b]=G.p;if(G.mv){const M=G.mv,f=M.ms?Math.min(1,(now-M.t)/M.ms):1;a=M.from[0]+(M.s.to[0]-M.from[0])*f;b=M.from[1]+(M.s.to[1]-M.from[1])*f}
   cam=Math.max(0,Math.min(W-VW,OX+a*T+8-VW/2));x.setTransform(Z,0,0,Z,-Math.round(cam*Z),0);x.imageSmoothingEnabled=false;if(BG[0].complete)x.drawImage(BG[0],0,0);
-  const man=()=>{const px=OX+a*T+8,py=OY+b*T+15;x.fillStyle='rgba(40,25,0,.3)';x.beginPath();x.ellipse(px,py-1,7,3,0,0,7);x.fill();x.strokeStyle=TEAM[G.t][2];x.lineWidth=1.6;x.beginPath();x.ellipse(px,py-1,8.5,4,0,0,7);x.stroke();if(RED.complete)x.drawImage(RED,0,ROW[G.d]*34,34,34,Math.round((px-17)*Z)/Z,Math.round((py-31)*Z)/Z,34,34);if(G.have>=0)key(px,py-32,G.have+1,{c:G.t+1});if(G.open>=0){x.fillStyle='#1B1426';x.fillRect(px-11,py-43,22,12);x.fillStyle='#fff';x.fillRect(px-10,py-42,20,10);x.fillRect(px-2,py-32,4,2);x.fillStyle='#1B1426';for(let i=0;i<3;i++)if((now/350|0)%4>i)x.fillRect(px-7+i*5,py-38,3,3)}};
+  const man=()=>{const px=OX+a*T+8,py=OY+b*T+15;x.fillStyle='rgba(40,25,0,.3)';x.beginPath();x.ellipse(px,py-1,7,3,0,0,7);x.fill();x.strokeStyle=TEAM[G.t][2];x.lineWidth=1.6;x.beginPath();x.ellipse(px,py-1,8.5,4,0,0,7);x.stroke();if(RED.complete)x.drawImage(RED,0,ROW[G.d]*34,34,34,Math.round((px-17)*Z)/Z,Math.round((py-31)*Z)/Z,34,34);if(G.have>=0)key(px,py-32,G.have+1,{c:G.t+1});if(G.open>=0){x.fillStyle='#2C1A12';x.fillRect(px-11,py-43,22,12);x.fillStyle='#fff';x.fillRect(px-10,py-42,20,10);x.fillRect(px-2,py-32,4,2);x.fillStyle='#2C1A12';for(let i=0;i<3;i++)if((now/350|0)%4>i)x.fillRect(px-7+i*5,py-38,3,3)}};
   let drawn=0;MAPS[G.m].keys.map((k,i)=>[k,i]).sort((p,q)=>p[0][1]-q[0][1]).forEach(([k,i])=>{if(!drawn&&k[1]>b){man();drawn=1}if(G.done.has(i)||G.have===i||G.open===i)return;key(OX+k[0]*T+8,OY+k[1]*T+5+Math.sin(now/350+i)*.7,i+1,{})});if(!drawn)man();
   G.fx=G.fx.filter(f=>now-f.t<650);G.fx.forEach(f=>{const u=(now-f.t)/650;key(OX+(f.a[0]+(f.b[0]-f.a[0])*Math.min(1,u*2))*T+8,OY+(f.a[1]+(f.b[1]-f.a[1])*Math.min(1,u*2))*T+4-Math.sin(Math.min(1,u*2)*3.14)*10,f.i+1,{c:G.t+1,s:u<.5?1:Math.max(.05,2-u*2),a:u<.5?1:2-u*2})});
   requestAnimationFrame(draw)}
