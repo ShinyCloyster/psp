@@ -3631,7 +3631,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1798113755';
+const BUILDV='1798119910';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -8361,7 +8361,7 @@ function mnStage(k,into,run,arrive){const live=()=>S.sc?.run===run&&cur()?.id===
 // the slides). Eyal in Cerulean's gym: "you can't find <subject>'s Pokémon alone: for that you need friends"; Squirtle pushes in a TV on a cart,
 // the camera dives into the screen, the 8-bit theme with the gang by the fountain, the episode's title, then Central Perk (Eyal's map, people
 // painted out by app/cafe_build.py): the six rate Monica one by one (their thoughts in the box, the clip beside it, the score over the head on
-// Eyal's click with a laugh track), the weights as a pie (Rachel asks for a 4.5, Monica: 1 to 5, the rules), "to be continued", the TV goes
+// Eyal's click with a laugh track), the weights as a pie (Joey asks for a 4.5, Monica: 1 to 5, the rules), "to be continued", the TV goes
 // off and Eyal explains the five layers as stops on the journey. Each friend's line is read aloud by a player: stage/cast {roles, now, next}.
 MN_MAP.cgym=['img/tw-gym2.webp',272,272];MN_MAP.cafe=['img/cp-cafe.webp',446,354];
 MN_GRID.cgym={ox:0,oy:0,ts:16,g:[]};MN_GRID.cafe={ox:0,oy:0,ts:22,g:[]};
@@ -8405,7 +8405,7 @@ SC['ep-2']={ep:1,part:1,label:['הפרק שבו כולם מחפשים את הפ�
     ['c5','תמיד אפשר לענות ״לא יודע״. עדיף חור בנתונים מאשר ניחוש.','You can always answer "don’t know". Better a gap in the data than a guess.','eyal'],
     ['w0','רגע, מוניקה. איזה משקל כל אחד מאיתנו מקבל בשאלון הזה?','Wait, Monica. How much weight does each of us get in this questionnaire?','ros'],
     ['w1','הממ… כתוב כאן שלי תמיד יש 45%. ואת השאר אני מחלקת איך שאני רוצה. מעולה. יש לי שיטה.','Hmm… it says here I always get 45%. And the rest I split however I want. Perfect. I have a system.','mon'],
-    ['w2','מון, ואם אני רוצה לתת 4.5?','Mon, what if I want to give a 4.5?','rac'],
+    ['w2','מון, ואם אני רוצה לתת 4.5?','Mon, what if I want to give a 4.5?','joe'],
     ['w3','לא! אחת עד חמש. בלי חצאים. אלה החוקים. והחוקים עוזרים לשלוט בכיף!','No! One to five. No halves. Those are the rules. And rules help control the fun!','mon','lol'],
     ['e0','המשך יבוא…','To be continued…','sys'],
     ['m0',`${n} כבר ${sgF('חילק','חילקה')} את העוגה ${sgF('שלו','שלה')} לפני הערב.`,`${n} already split ${sgF('his','her')} pie before tonight.`,'eyal'],
@@ -8496,9 +8496,9 @@ function cpStage(b,into,run,from){const key=cpKey(b),K=CP_K,live=()=>S.sc?.run==
   // Central Perk
   const A=CP_AT;
   CP_READ.forEach(k=>{const[x,y,d]=A[k];mnPut('cp'+k,[x,y],d,0)});
-  // the camera: the friend up close for their question and punchline, the living room for the weights, Rachel then Monica for the 4.5
+  // the camera: the friend up close for their question and punchline, the living room for the weights, Joey then Monica for the 4.5
   const close=(k,wd)=>{const[x,y]=A[k];return [x-(wd||75),y-80,x+(wd||75),y+32]},Q=cpQ(key);
-  const cam=key==='c0'?close('mon',110):Q?close(Q.w,Q.w==='rac'?85:75):key==='w2'?close('rac',85):key==='w3'?close('mon',110):(key[0]==='w'||key==='e0')?[190,120,430,290]:[0,0,446,354];
+  const cam=key==='c0'?close('mon',110):Q?close(Q.w,Q.w==='rac'?85:75):key==='w2'?close('joe',85):key==='w3'?close('mon',110):(key[0]==='w'||key==='e0')?[190,120,430,290]:[0,0,446,354];
   mnCam(cam,into===b&&!!from===false);
   // the phones buzz on c0: everyone gets a "!"
   CP_READ.forEach(k=>mnSay('cp'+k,''));
@@ -10107,10 +10107,10 @@ function townPhone(me,G){if((G.snap||[]).includes(S.me))return igPhone(me)+gbPad
 function twHand(){if(!S.db||!S.me)return;if(Date.now()-(S.handAt||0)<6000){toast(ll('היד כבר מורמת','Your hand is already up'));return}S.handAt=Date.now();try{navigator.vibrate?.(20)}catch(e){}
   S.db.doc('stage/hand-'+S.me).set({at:Date.now()}).catch(()=>{});toast(ll('✋ הרמת יד','✋ Hand raised'))}
 // ---------- round 206: THE EXTRA TRAIT WITH PHOEBE (x-trait, the end of course 6, before x-sum-3; walking-world rooms only, ERI1 keeps the
-// f-extra slide). It used to be Bill's last lesson of course 8 (h-extra, rounds 102-158). The middle room of Saffron's gym: Turo asks the type
-// of a Pokémon, the room answers aloud, and Phoebe (with her late mother's spirit in a Sprigatito) shouts another type and turns out to be
-// right: Golduck by its moves (what you do), Chansey by its Pokédex entry (what others tell), Decidueye by who it used to be. Ross storms in
-// ("there's no such thing as a past life, there's evolution!"). Everyone comes and goes by the gym's warp pad. Phoebe and Ross are read by
+// f-extra slide). It used to be Bill's last lesson of course 8 (h-extra, rounds 102-158). The middle room of Saffron's gym. Round 234 (Eyal): Professor
+// Geller (Ross) gives a pop quiz, the room answers aloud, and Phoebe (with her late mother's spirit in a Sprigatito) shouts another type and is
+// right every time: Golduck by its moves (what you do), Chansey by its Pokédex entry (what others tell), Decidueye by who it used to be (past life
+// or evolution). When both have left, Turo comes in for the summary. Everyone comes and goes by the gym's warp pad. Phoebe and Ross are read by
 // participants (RD_X / RD_ORDER); a 'lol' line = the host's click plays the laugh, the next beat follows 1.25 s later.
 // Reuses the Mt. Moon actors (mnPut/mnWalk/mnCam on #mnin, world 'xtg') and the .ex* panel. Minis: python app/trait_build.py (img/tx-*.png).
 MN_MAP.xtg=['img/tw-gym3.webp',464,388];MN_GRID.xtg={ox:0,oy:0,ts:16,g:[]};
@@ -10119,28 +10119,28 @@ XT_MON.forEach(n=>{MN_SPR['tx'+n]=['img/tx-'+n+'.png',32,32,2,4,2,[0,1]]});
 // feet, map px (16 px tiles); pad = the warp pad in the room's lower right corner, the way in and out
 // everyone stands in the middle of a tile: the speakers on row 11, the way in along row 12, the audience on rows 14-15 (row 13 is free for their bubbles)
 const XT_T=(x,y)=>[x*16+8,y*16+12];
-const XT_P={turo:XT_T(11,11),mon:XT_T(13,11),pho:XT_T(15,11),sprig:XT_T(16,11),ros:XT_T(17,11),pad:XT_T(18,15),a:XT_T(12,11),b:XT_T(14,11),c:XT_T(16,11)};
+const XT_P={turo:XT_T(11,11),ros:XT_T(11,11),mon:XT_T(13,11),pho:XT_T(15,11),sprig:XT_T(16,11),pad:XT_T(18,15),a:XT_T(12,11),b:XT_T(14,11),c:XT_T(16,11)};
 const XT_IN=to=>[XT_P.pad,XT_T(18,12),[to[0],XT_T(0,12)[1]],to],XT_OUT=at=>[...XT_IN(at)].reverse();
 const XT_AUD=[14,15].flatMap(y=>[14,13,15,12,16,11,17,10].map(x=>XT_T(x,y))),XT_SC={p:1,turo:.84,cp:.86,tx:.9,txsprig:.85,txrowlet:.8};
 const EX_MOVES=[[1,'Aqua Jet','water'],[1,'Scratch','normal'],[1,'Tail Whip','normal'],[1,'Water Gun','water'],[1,'Confusion','psychic'],[9,'Fury Swipes','normal'],[12,'Water Pulse','water'],[15,'Disable','normal'],
   [18,'Zen Headbutt','psychic'],[21,'Screech','normal'],[24,'Aqua Tail','water'],[27,'Soak','water'],[30,'Psych Up','normal'],[36,'Amnesia','psychic'],[40,'Hydro Pump','water'],[45,'Wonder Room','psychic']];
-const xtPF=()=>{try{return chr(prId('turo'))?.x==='f'}catch(e){return false}};   // part 3's professor may be cast as a woman
 SC['x-trait']={xt:1,part:3,skip:6,before:'x-sum-3',bar:'t-steel',name:['פרופ׳ טורו','PROF. TURO'],label:['האפיון הנוסף: פיבי, רוס וספריגטיטו','The extra trait: Phoebe, Ross and Sprigatito'],
-  lines:()=>[['open','לפני שאנחנו נפרדים מהסוגים, מבחן קטן. אני מראה פוקימון, ואתם אומרים בקול מה הסוג שלו.','Before we leave the types, a little test. I show you a Pokémon, and you say its type out loud.','turo'],
+  lines:()=>[['open','שלום לכולם, אני פרופסור גלר, והיום יש בוחן פתע! אני מראה פוקימון, ואתם אומרים בקול מה הסוג שלו.','Hello everyone, I\'m Professor Geller, and today we have a pop quiz! I show you a Pokémon, and you say its type out loud.','ros'],
     ['late','סליחה על האיחור. תכירו, זאת אמא שלי.','Sorry I\'m late. Everyone, this is my mother.','pho'],
-    ['cat','זאת… ספריגטיטו.','That\'s… a Sprigatito.','turo'],
+    ['cat','פיבי… זאת ספריגטיטו.','Phoebe… that\'s a Sprigatito.','ros'],
     ['mom','כן, הרוח של אימי המנוחה נמצאת בתוך ספריגטיטו.','Yes, my late mother\'s spirit is inside Sprigatito.','pho','lol'],
-    ['gol','איזה סוג הוא גולדאק?','What type is Golduck?','turo'],
+    ['gol','…בסדר. שאלה ראשונה: איזה סוג הוא גולדאק?','…Okay. First question: what type is Golduck?','ros'],
     ['psy','סייקיק!','Psychic!','pho'],
-    ['no','לא… הוא מים.','No… it\'s Water.','turo'],
-    ['mov',xtPF()?'אבל תסתכלי על ההתקפות שלו!':'אבל תסתכל על ההתקפות שלו!','But look at its moves!','pho'],
-    ['do','בעצם… נכון. הסוג הרשמי שלו מים, אבל האפיון הנוסף שלו הוא סייקיק. רואים את זה בהתקפות שלו, במה שהוא עושה.','Actually… you\'re right. Its official type is Water, but its extra trait is Psychic. You can see it in its moves, in what it does.','turo'],
-    ['cha','איזה סוג היא צ׳אנסי?','What type is Chansey?','turo'],
+    ['no','לא, פיבי. הוא מים. זאת עובדה.','No, Phoebe. It\'s Water. That\'s a fact.','ros'],
+    ['mov','אבל תסתכל על ההתקפות שלו!','But look at its moves!','pho'],
+    ['do','ארבע מתוך שש־עשרה הן סייקיק… טוב. הסוג הרשמי שלו מים, אבל האפיון הנוסף שלו הוא סייקיק. רואים את זה במה שהוא עושה.','Four out of sixteen are Psychic… Fine. Its official type is Water, but its extra trait is Psychic. You can see it in what it does.','ros'],
+    ['cha','שאלה שנייה: איזה סוג היא צ׳אנסי?','Second question: what type is Chansey?','ros'],
     ['fai','פיירי! קראתי את זה בפוקדקס שלה.','Fairy! I read it in her Pokédex.','pho'],
-    ['dex','בואי נבדוק. ״עדינה וטובת לב, חולקת ביצת מרפא עם כל פצוע״… טוב לב, ריפוי, רכות. האפיון הנוסף שלה הוא באמת פיירי.','Let\'s check. "Gentle and kindhearted, it shares its eggs with the injured"… Kindness, healing, softness. Its extra trait really is Fairy.','turo'],
-    ['dec','דסיג׳ואיי: גראס וגוסט. שני סוגים! אין פה מקום לעוד אחד.','Decidueye: Grass and Ghost. Two types! There\'s no room here for another one.','turo'],
+    ['dex','מה פתאום! צ׳אנסי היא נורמאל. בואי נבדוק. ״עדינה וטובת לב, חולקת ביצת מרפא עם כל פצוע״… טוב לב, ריפוי, רכות… האפיון הנוסף שלה הוא באמת פיירי.','No way! Chansey is Normal. Let\'s check. "Gentle and kindhearted, it shares its eggs with the injured"… Kindness, healing, softness… Its extra trait really is Fairy.','ros'],
+    ['two','שתיים מתוך שתיים. ואפילו לא למדתי למבחן!','Two out of two. And I didn\'t even study for the test!','pho','lol'],
+    ['dec','שאלה אחרונה. דסיג׳ואיי: גראס וגוסט. שני סוגים! אין פה מקום לעוד אחד.','Last question. Decidueye: Grass and Ghost. Two types! There\'s no room here for another one.','ros'],
     ['fly','מעופף!','Flying!','pho'],
-    ['where','איפה את רואה פה מעופף?','Where do you see Flying here?','turo'],
+    ['where','איפה את רואה פה מעופף?','Where do you see Flying here?','ros'],
     ['past','לא עכשיו. לפני שהוא התפתח, בגלגול הקודם שלו, בתור דארטריקס ורולט.','Not now. Before it evolved, in its past life, as Dartrix and Rowlet.','pho'],
     ['ros','אין דבר כזה גלגול קודם! יש אבולוציה!','There\'s no such thing as a past life! There\'s evolution!','ros'],
     ['bel','אה, אבולוציה. לא, אני לא כל כך מאמינה בזה.','Oh, evolution. No, I don\'t really believe in that.','pho','lol'],
@@ -10155,9 +10155,9 @@ SC['x-trait']={xt:1,part:3,skip:6,before:'x-sum-3',bar:'t-steel',name:['פרופ
     ['s1','פיבי קוראת לזה גלגול קודם, רוס קורא לזה אבולוציה. ושניהם ראו אותו דבר: המעופף נשאר בו.','Phoebe calls it a past life, Ross calls it evolution. And they both saw the same thing: the Flying stayed in it.','turo'],
     ['s2','אז האפיון הנוסף מסתתר בשלושה מקומות: במה שאתה עושה: ההתקפות. במה שמספרים עליך: הפוקדקס. ובמי שהיית: לפני ההתפתחות.','So the extra trait hides in three places: what you do: the moves. What others tell about you: the Pokédex. And who you were: before evolving.','turo'],
     ['s3',`גם ל${subjectName()} יש סוג כזה, והוא מתגלה מתוך התשובות שלכם.`,`${subjectName()} has a type like that too, and it comes out of your answers.`,'turo']]};
-const XT_L=()=>SC['x-trait'].lines(),XT_K=Object.fromEntries(['open','late','cat','mom','gol','psy','no','mov','do','cha','fai','dex','dec','fly','where','past','ros','bel','tiny','may','cave','what','sys','how','hush','hat','s1','s2','s3'].map((k,i)=>[k,i]));
+const XT_L=()=>SC['x-trait'].lines(),XT_K=Object.fromEntries(['open','late','cat','mom','gol','psy','no','mov','do','cha','fai','dex','two','dec','fly','where','past','ros','bel','tiny','may','cave','what','sys','how','hush','hat','s1','s2','s3'].map((k,i)=>[k,i]));
 const XT_H=k=>{const K=XT_K,x=ll('האפיון הנוסף','Extra trait');return k<K.gol?ll('מה הסוג?','What\'s the type?'):k<K.no?ll('גולדאק: איזה סוג?','Golduck: which type?'):k===K.no?ll('גולדאק: מים','Golduck: Water'):k===K.mov?ll('16 התקפות, 4 מהן סייקיק','16 moves, 4 of them Psychic'):k===K.do?ll('מה שאתה עושה','What you do')
-  :k<K.dex?ll('צ׳אנסי: איזה סוג?','Chansey: which type?'):k<=K.dex?ll('מה שמספרים עליך','What others tell about you'):k<K.past?ll('דסיג׳ואיי: גראס וגוסט','Decidueye: Grass and Ghost'):k<K.s1?ll('לפני שהוא התפתח','Before it evolved'):k===K.s1?ll('מי שהיית','Who you were')
+  :k<K.dex?ll('צ׳אנסי: איזה סוג?','Chansey: which type?'):k<K.dec?ll('מה שמספרים עליך','What others tell about you'):k<K.past?ll('דסיג׳ואיי: גראס וגוסט','Decidueye: Grass and Ghost'):k<K.s1?ll('לפני שהוא התפתח','Before it evolved'):k===K.s1?ll('מי שהיית','Who you were')
   :k===K.s2?ll('האפיון הנוסף: שלושה מקומות','The extra trait: three places'):ll(`ומה עם ${subjectName()}?`,`And ${subjectName()}?`)};
 function xtActor(k){const s=mnSpr(k),p=/^p:/.test(k),sc=XT_SC[k]??(p?XT_SC.p:/^cp/.test(k)?XT_SC.cp:/^tx/.test(k)?XT_SC.tx:s.s);
   return `<div class="lsp mna" data-k="${k}"${p?` data-p="${k.slice(2)}"`:''} style="display:none"><i class="lks" style="${s.st};left:${-s.w/2}px;top:${-s.h+3}px;transform:scale(${sc});transform-origin:50% ${s.h-3}px"></i>${p?mnMonHTML(k.slice(2),s.w*sc,'xtg'):''}</div>`}
@@ -10181,7 +10181,7 @@ function xtBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),bar=scSec(cf.bar)?.que
   cv.innerHTML=`<div class="st scst lsst mnst exst xtst" id="scst" dir="${EN?'ltr':'rtl'}">
     <div class="lsmap mnmap" id="lsmap" style="left:${ml}px;top:44px;width:${MN_BW}px;height:${MN_BH}px;background:#2B1923"><div id="mnw">${world}</div><div class="lsname">${ll('הג׳ים של סאפרון','SAFFRON GYM')}</div></div>
     <div class="lspan" id="lspan">${pan}</div><div class="scbar0" id="scbar0">${bar}</div>
-    <img class="sclect${fresh?' rise':''}" id="sclect" src="img/tr-turo.webp" alt="">
+    <img class="sclect${fresh?' rise':''}" id="sclect" src="img/frf-ross.webp" alt="">
     <div class="scbox${fresh?' rise':''}"><b class="scname"></b><p class="sctx" id="sctx"></p><div class="scmini off" id="twmini"></div></div></div>`}
 // some characters are drawn off the middle of their sheet cell: measure the lower half of the standing back view and shift it onto the tile's middle
 async function xtCentre(){for(const el of document.querySelectorAll('#mnin .mna[data-p]')){const sp=el.querySelector('.lks'),cs=getComputedStyle(sp),u=cs.backgroundImage.match(/url\("?(.*?)"?\)/)?.[1];if(!u)continue;
@@ -10214,12 +10214,12 @@ function xtStage(b,into,run){const K=XT_K,P=XT_P,L=XT_L(),C=S.sc,mi=$('#mnin');i
   clearInterval(S.xtT);mi.classList.remove('laugh','exmem');mi.querySelectorAll('.lsbub,.exspk,.mnpoof').forEach(e=>e.remove());
   mi.querySelectorAll('.mna').forEach(e=>{e.classList.remove('exfly','exwhite');e.style.visibility=''});
   S.xt.pl.forEach((id,i)=>mnPut('p:'+id,XT_AUD[i],'u',0));
-  // Phoebe and Sprigatito (her mother), Ross
-  const ph=b>=K.late&&b<=K.how,sp=b>=K.late&&b<=K.hush||b===K.hat&&an,ro=b>=K.ros&&b<=K.hush||b===K.hat&&an;
-  mnPut('turo',P.turo,who==='turo'?'d':'r',0);
-  mnPut('cppho',ph?P.pho:null,who==='pho'?'d':b>=K.ros?'r':'l',0);
-  mnPut('txsprig',sp?P.sprig:null,b===K.hush||b===K.hat?'r':'d',0);
-  mnPut('cpros',ro?P.ros:null,b===K.hush?'l':b===K.hat?'d':who==='ros'?'d':'l',0);
+  // Ross gives the quiz on the professor's spot, Phoebe and Sprigatito (her mother) join him; Turo comes only after they left, for the summary
+  const ph=b>=K.late&&b<=K.how,sp=b>=K.late&&b<=K.hush||b===K.hat&&an,ro=b<=K.hush||b===K.hat&&an;
+  mnPut('turo',b>=K.s1?P.turo:null,'d',0);
+  mnPut('cppho',ph?P.pho:null,who==='pho'?'d':'l',0);
+  mnPut('txsprig',sp?P.sprig:null,b===K.hush||b===K.hat?'l':'d',0);
+  mnPut('cpros',ro?P.ros:null,b!==K.hush&&who==='ros'?'d':'r',0);
   // the Pokémon of the question; in the summary the three stand together
   const sum=b>=K.s1,cr=b<K.gol?null:b<K.cha?'txgolduck':b<K.dec?'txchansey':'txdecid';
   ['txgolduck','txchansey','txdecid'].forEach((k,i)=>mnPut(k,sum?[P.a,P.b,P.c][i]:k===cr?P.mon:null,'d',0));mnPut('txrowlet',null);mnPut('txdartrix',null);
@@ -10231,23 +10231,23 @@ function xtStage(b,into,run){const K=XT_K,P=XT_P,L=XT_L(),C=S.sc,mi=$('#mnin');i
   if(!an){if(b===K.hush)mnSay('cpros','…','mk');return}
   const pop=(k,cry)=>{mnPut(k,null);later(150,()=>{sfx('sfx-ball-toss',.35)});later(520,()=>{mnPut(k,P.mon,'d',0);mnFlash(P.mon);sfx('sfx-ball-poof',.5);later(250,()=>cmtCry(cry,.4))})};
   if(b===K.late){mnPut('cppho',null);mnPut('txsprig',null);xtArrive('cppho',P.pho,'d',100);later(650,()=>xtArrive('txsprig',P.sprig,'d',100))}
-  else if(b===K.cat){mnSay('turo','…','mk');later(1500,()=>mnSay('turo',''))}
+  else if(b===K.cat){mnSay('cpros','…','mk');later(1500,()=>mnSay('cpros',''))}
   else if(b===K.gol)pop('txgolduck',55);
   else if(b===K.psy||b===K.fai||b===K.fly)sfx('sfx-excl',.45)
   else if(b===K.mov)sfx('sfx-tink',.4);
   else if(b===K.cha)pop('txchansey',113);
   else if(b===K.dex)sfx('sfx-dex-page-added',.45);
   else if(b===K.dec)pop('txdecid',724);
-  else if(b===K.ros){mnPut('cpros',null);mnFlash(P.pad);sfx('sfx-door',.6);mnWalk('cpros',XT_IN(P.ros),'d',190,()=>{if(live())sfx('sfx-excl',.5)});['turo','cppho'].forEach((k,i)=>later(500+i*90,()=>mnSay(k,'!','bang')));later(1900,()=>mi.querySelectorAll('.lsbub').forEach(e=>e.remove()))}
+  else if(b===K.ros){sfx('sfx-excl',.5);mnSay('cppho','!','bang');later(1300,()=>mnSay('cppho',''))}
   // her question, and the answer on the stage: Rowlet, Dartrix, Decidueye again (the Flying pill falls off in the panel)
   else if(b===K.tiny){C.fly=1;mi.classList.add('exmem');mnPut('txdecid',null);mnPut('txrowlet',P.mon,'d');mnEl('txrowlet').classList.add('exfly');mnFlash(P.mon);sfx('sfx-ball-poof',.4);later(200,()=>cmtCry(722,.35));
     later(1300,()=>xtEvolve('txrowlet','txdartrix',live,later,()=>{mnEl('txdartrix').classList.add('exfly');
       later(800,()=>{xtEvolve('txdartrix','txdecid',live,later,()=>{mi.classList.remove('exmem');C.fly=0});later(500,()=>{const f=document.querySelector('#exch .exfall');f?.classList.remove('go');void f?.offsetWidth;f?.classList.add('go')})})}))}
-  else if(b===K.may||b===K.what)mnPut('cpros',P.ros,'l',0);
-  else if(b===K.hush){C.fly=1;mnPut('cpros',P.ros,'l',0);mnPut('txsprig',P.sprig,'d',0);mnPut('cppho',P.pho,'r',0);xtLeave('cppho',P.pho,72,()=>{if(!live())return;later(500,()=>{mnPut('txsprig',P.sprig,'r',0);mnSay('cpros','…','mk')});later(1100,()=>{C.fly=0})})}
+  else if(b===K.may||b===K.what)mnPut('cpros',P.ros,'r',0);
+  else if(b===K.hush){C.fly=1;mnPut('cpros',P.ros,'r',0);mnPut('txsprig',P.sprig,'d',0);mnPut('cppho',P.pho,'r',0);xtLeave('cppho',P.pho,72,()=>{if(!live())return;later(500,()=>{mnPut('txsprig',P.sprig,'l',0);mnSay('cpros','…','mk')});later(1100,()=>{C.fly=0})})}
   // Mrs. Buffay leaves first, after her daughter; Ross after her
   else if(b===K.hat)later(typed+250,()=>{xtLeave('txsprig',P.sprig,95);later(700,()=>xtLeave('cpros',P.ros,85))});
-  else if(b===K.s1){['txgolduck','txchansey'].forEach((k,i)=>{mnPut(k,null);later(250+i*260,()=>{const at=[P.a,P.b][i];mnPut(k,at,'d',0);mnFlash(at);sfx('sfx-ball-poof',.35)})})}
+  else if(b===K.s1){mnPut('turo',null);xtArrive('turo',P.turo,'d',110);['txgolduck','txchansey'].forEach((k,i)=>{mnPut(k,null);later(250+i*260,()=>{const at=[P.a,P.b][i];mnPut(k,at,'d',0);mnFlash(at);sfx('sfx-ball-poof',.35)})})}
   else if(b===K.s2)['txgolduck','txchansey','txdecid'].forEach((k,i)=>later(typed*(.5+i*.2),()=>{mnSay(k,['💪','💬','🥚'][i],'mk');sfx('sfx-tink',.35)}))}
 // the panel: the card with its "?", the moves / the Pokédex / the line, the gold tag, and the three places collected at the bottom
 function xtPanel(b,into,run){const K=XT_K,pan=$('#lspan');$('#exh2').textContent=XT_H(b);
