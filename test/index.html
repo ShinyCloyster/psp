@@ -2937,7 +2937,7 @@ body:has(.intronudge) #introfab{display:none}
 .sctr{position:absolute;inset:0 0 120px 0;display:flex;align-items:center;justify-content:center;gap:90px;transition:opacity .5s}.sctr.off{opacity:0;pointer-events:none}
 .sctrc{width:560px;height:560px;flex:none;border-radius:50%;background:#F6F1E7;border:12px solid #F2C94C;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
 .sctrc img{height:470px;max-width:470px;object-fit:contain;object-position:bottom;image-rendering:pixelated;margin-bottom:30px}
-.scst.trmode .scbox,.scst.trmode .sclect{opacity:0;transform:translateY(40px);pointer-events:none;transition:opacity .4s,transform .4s}
+.scst.jyq .scbox,.scst.jyq .sclect,.scst.trmode .scbox,.scst.trmode .sclect{opacity:0;transform:translateY(40px);pointer-events:none;transition:opacity .4s,transform .4s}
 #photoov.pix img{image-rendering:pixelated;width:min(92vw,calc(88vh*10/9));height:auto}
 .scpicp{width:760px;display:flex;flex-direction:column;gap:30px;transition:opacity .5s}
 .scpicp .sceb{font-family:'Press Start 2P',monospace;font-size:24px;color:#F2C94C;text-align:left;line-height:1.6}[dir=rtl] .scpicp .sceb{text-align:right}
@@ -3631,7 +3631,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1798107934';
+const BUILDV='1798113290';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -7824,7 +7824,7 @@ const SC={
   'op-4':{part:4,town:'cinnabar',jy:1,drop:['x-part-4','g-divider'],div:'g-divider',name:['ביל','BILL'],zoom:[44,68,1.15],
     lines:(n,town)=>[
       // round 232 (Eyal): Bill promised a gym ready with chairs (twDragon); he stands with his back to the door, the gym is empty; everyone walks in, Chandler right behind them
-      ['empty','...היו פה כיסאות.','...There were chairs here.','bill'],
+      ['empty','','','bill'],   // round 233 (Eyal): no line, only a "?" over his head
       ['cha','או מיי גאד!','Oh my God!','cha'],
       ['jwhat','מה?','What?','joe','lol'],
       ['jout','הוא הבטיח שהוא לא ייקח את הכורסאות!','He promised he wouldn\'t take the chairs!','joe','lol'],
@@ -10324,11 +10324,13 @@ SC['g-mew']={bs:1,part:4,drop:['g-bst'],bar:'g-bst',name:['ביל','BILL'],label
   lines:s=>[['m1','בחיי ארקאוס הגדול שבמרומים! זה מיו! הוא כן קיים!','By the great Arceus in the heavens! It’s Mew! It does exist!'],
     ['m2','אהה... זה דיטו. התבלבלתי, כי המשקפיים מראים רק את הצורה, לא את הסכום.','Ohh... it’s Ditto. I got confused, because the glasses only show the shape, not the total.'],
     ['m3','אצל הציפורים: אותו סכום, צורה שונה. מיו ודיטו: אותה צורה, סכום שונה.','The birds: same total, different shape. Mew and Ditto: same shape, different total.'],
-    ['m4','אנחנו לא מדרגים מי חזק יותר, אלא במה כל אחד הכי חזק ביחס לעצמו.','We don’t rank who is stronger, but what each one is strongest at, relative to themselves.'],
+    // round 233 (Eyal): said slowly, in two lines: what the questionnaire does NOT check, then what it does
+    ['m4',`ככה גם השאלון שמילאתם: הוא לא בודק כמה ${s} ${sgF('חזק או חלש','חזקה או חלשה')}.`,`Your questionnaire works the same way: it doesn’t check how strong or weak ${s} is.`],
+    ['m4b',`הוא בודק רק את החלוקה: במה ${s} יותר ${sgF('חזק','חזקה')} ובמה פחות, ביחס ${sgF('לעצמו','לעצמה')}.`,`It only checks the balance: what ${s} is stronger at and what less, relative to ${sgF('himself','herself')}.`],
     ['m5','ואיך מגיעים לגרסה הכי חזקה של עצמך? על זה בקורס האחרון, בווירידיאן.','And how do you reach the strongest version of yourself? That’s in the last course, in Viridian.']]};
 SC_DROP['g-mew']=SC['g-mew'].drop;
-const BS_K={mew:0,ditto:1,birds:2,glasses:3,next:4};
-const BS_H=k=>[ll('מיו?!','Mew?!'),ll('דיטו!','Ditto!'),ll('סכום וצורה','Total and shape'),ll('כל אחד ביחס לעצמו','Each one relative to themselves'),ll('הגרסה הכי חזקה שלך','Your strongest version')][k];
+const BS_K={mew:0,ditto:1,birds:2,glasses:3,self:4,next:5};
+const BS_H=k=>[ll('מיו?!','Mew?!'),ll('דיטו!','Ditto!'),ll('סכום וצורה','Total and shape'),ll('לא בודקים כמה חזק','Not how strong'),ll('כל אחד ביחס לעצמו','Each one relative to themselves'),ll('הגרסה הכי חזקה שלך','Your strongest version')][k];
 // what the panel shows at beat k: the two slots of the chart ([mon, dashed]), glasses on, the numbers of the newest, the types, the last course
 function bsState(k){const K=BS_K,g=k>=K.glasses;
   return {g:g||k===K.mew,A:['mew',k>=K.ditto?1:0],B:k>=K.ditto?['ditto',0]:null,num:k===K.ditto?['ditto',0]:null,chart:k!==K.birds,next:k>=K.next,cmp:k===K.birds}}
@@ -10372,7 +10374,7 @@ function bsChart(k,anim){const st=bsState(k),pa=$('#bspa'),pb=$('#bspb');if(!pa)
   // the numbers of the newest one, outside its corners (not through the glasses)
   const m=st.num&&BS_MON[st.num[0]],r=m&&bsRad(m.s,false);BS_AX.forEach((si,i)=>{const e=$('#bsn'+i);if(!m){e.textContent='';return}const[x,y]=bsPt(i,Math.max(.2,r[i])+.1);e.setAttribute('x',x);e.setAttribute('y',y+7);e.textContent=m.s[si]});
   const tot=s=>s.reduce((a,b)=>a+b,0);
-  $('#bslg').innerHTML=[st.A,st.B].filter(Boolean).map(([id,d])=>{const m=BS_MON[id];return `<div class="bsl${d?' dash':''}" style="--c:${m.c}"><img src="img/${m.img}.webp" alt=""><b>${ll(...m.n)}</b><div class="bsr">${st.g&&st.A&&!st.B?'':`<span dir="ltr">Σ ${tot(m.s)}</span>`}</div></div>`}).join('');
+  $('#bslg').innerHTML=[st.A,st.B].filter(Boolean).map(([id,d])=>{const m=BS_MON[id];return `<div class="bsl${d?' dash':''}" style="--c:${m.c}"><img src="img/${m.img}.webp" alt=""><b>${ll(...m.n)}</b><div class="bsr">${st.g&&st.A&&!st.B?'':`<span dir="ltr"${k>=BS_K.glasses?' style="text-decoration:line-through;opacity:.45"':''}>Σ ${tot(m.s)}</span>`}</div></div>`}).join('');
   const ch=$('#bsch');ch.classList.toggle('on',st.chart);ch.classList.toggle('gl',st.g);ch.classList.toggle('nx',st.next);$('#bscmp').classList.toggle('on',st.cmp)}
 // the stage in the state of beat k; into = k when stepping into it
 function bsStage(k,into,run){const K=BS_K,P=BS_P,bsFeet=blFeet,st=bsState(k),live=()=>S.sc?.run===run&&cur()?.id==='g-mew',inn=$('#mnin');if(!inn)return;
@@ -10505,7 +10507,7 @@ function hrPick(v){const G=S.game;if(G?.g!=='hall'||G.ph!=='pick')return;const t
 const JY_ST=['empty','cha','jwhat','jout','jbill'],JY_CAM=[392,291,564,449],JY_ALL=[0,0,625,454],JY_CAB=[758,561,37,39];   // round 232: the room by the door; the whole empty gym first
 // gym tiles (26 px of tw-gym8): Chandler from below into the lower room's bottom doorway, later up and right beside the cabinet;
 // Joey appears at the cabinet's front and steps down one tile (the game's furniture has no open frame)
-const JY_P={door:[29.35,26],billIn:[29.35,24.7],bill:[26.3,22.4],chaIn:[29.35,26],cha:[29.35,24],chaM:[31.3,24],chaC:[31.3,22.6],joeIn:[29.35,22.3],joe:[29.35,23.1]};
+const JY_P={door:[29.35,26],billIn:[29.35,24.7],bill:[26.3,22.4],billMid:[29.35,22.9],chaIn:[29.35,26],cha:[29.35,24],chaM:[31.3,24],chaC:[31.3,22.6],joeIn:[29.35,22.3],joe:[29.35,23.1]};
 // the players: two rows on both sides of the door's column (more than twelve: a third row by the walls)
 const JY_X=[27.9,30.8,26.6,32.1,25.3,33.4],jySeat=i=>i<12?[JY_X[i%6],i<6?24.3:25.3]:[i%2?33.4:25.3,23.3-(i-12>>1)*.9];
 RD_X['op-4']=['cha','joe'];
@@ -10521,13 +10523,19 @@ function jyApply(b,on,into,run){const jm=$('#lsmap');if(!jm)return 0;const B=scB
   clearTimeout(S.jyT);clearTimeout(S.jyT2);clearTimeout(S.jyT3);jm.classList.toggle('off',!on);if(!on)return 0;$('#scmap')?.classList.add('off');
   S.mn=S.mn||{ph:'ask',sid:'',world:''};if(S.mn.world!=='bgym'||!$('#mnin')){S.mn.world='bgym';$('#mnw').innerHTML=jyWorldHTML();bsGp()}
   const n=JY_ST.indexOf(scStage(B,b).st),cv=n===3&&!B[b].st,P=JY_P,F=bsFeet,live=()=>S.sc?.run===run&&cur()?.id==='op-4',cab=$('#jycab');mnCam(n?JY_CAM:into?JY_ALL:[330,200,625,454],!!into&&n===1);
-  mnPut('bill',F(n?P.bill:P.billIn),n?(n===4?'d':'r'):'u');mnSay('cpcha',n===1?'!':'');
+  mnPut('bill',F(n===4?P.billMid:n?P.bill:P.billIn),n?(n===4?'d':'r'):'u');mnSay('cpcha',n===1?'!':'');mnSay('bill',n?'':into?'':'?');
+  $('#scst').classList.toggle('jyq',n===0);   // Bill's "?" has no words: the text box waits for the first line
   const pl=mnPpl().slice(0,16);pl.forEach(({p},i)=>mnPut('p:'+p.id,n?F(jySeat(i)):null,'u'));
   cab.classList.remove('shk');
-  mnPut('cpcha',n<1?null:n<3?F(P.cha):F(P.chaC),n===3?'l':'u');mnPut('cpjoe',n<3?null:F(P.joe),n===4?'d':cv?'r':'d');
+  mnPut('cpcha',n<1||n===4?null:n<3?F(P.cha):F(P.chaC),n===3?'l':'u');mnPut('cpjoe',n!==3?null:F(P.joe),cv?'r':'d');
   const shake=()=>{cab.classList.remove('shk');void cab.offsetWidth;cab.classList.add('shk')};
   if(!into)return 0;
-  if(n===0){S.jyT=setTimeout(()=>{if(live())mnCam([330,200,625,454],true)},1500);return 900}
+  if(n===0){S.jyT=setTimeout(()=>{if(live())mnCam([330,200,625,454],true)},1500);[[2300,'l'],[2750,'r'],[3200,'d']].forEach(([t,d])=>setTimeout(()=>{if(!live())return;mnPut('bill',F(P.billIn),d);if(d==='d'){mnSay('bill','?');sfx('sfx-tink',.5)}},t));return 0}
+  // round 233 (Eyal): Joey and Chandler leave through the door, Bill takes the middle and only then speaks
+  if(n===4){mnPut('cpjoe',F(P.joe),'d');mnPut('cpcha',F(P.chaC),'l');mnPut('bill',F(P.bill),'r');sfx('sfx-door',.5);
+    mnWalk('cpjoe',[F(P.joe),F(P.door)],'d',80,()=>{if(live())mnPut('cpjoe',null)});
+    mnWalk('cpcha',[F(P.chaC),F([P.chaC[0],P.joe[1]]),F(P.joe),F(P.door)],'d',80,()=>{if(live())mnPut('cpcha',null)});
+    S.jyT=setTimeout(()=>{if(live())mnWalk('bill',[F(P.bill),F([P.bill[0],P.billMid[1]]),F(P.billMid)],'d',75)},650);return 1700}
   // the players come in through the door and take their places, Bill makes room; Chandler is right behind them
   if(n===1){mnSay('cpcha','');mnPut('cpcha',null);pl.forEach(({p})=>mnPut('p:'+p.id,null));sfx('sfx-door',.5);mnWalk('bill',[F(P.billIn),F([26.3,24.7]),F(P.bill)],'r',90);
     pl.forEach(({p},i)=>{const t=jySeat(i);setTimeout(()=>{if(live())mnWalk('p:'+p.id,[F(P.door),F([P.door[0],t[1]]),F(t)],'u',110)},700+i*130)});const w=1200+pl.length*130;
@@ -10542,7 +10550,7 @@ function jyApply(b,on,into,run){const jm=$('#lsmap');if(!jm)return 0;const B=scB
 function jyGo(d){const C=S.sc,b=C.b,B=scBeats('op-4');
   // the last line: Bill and then everyone out through the door they stand by, and the walk to the Mansion follows
   if(d>0&&b===B.length-1&&!C.typing&&SEQ[POS+1]?.id==='w-hall'){if(C.out)return C.out===1;C.out=1;const F=bsFeet,P=JY_P,run=C.run,pl=mnPpl().slice(0,16),hide=k=>()=>{const e=mnEl(k);if(e)e.style.display='none'};sfx('sfx-door',.5);
-    mnWalk('bill',[F(P.bill),F([26.3,23.6]),F([P.door[0],23.6]),F(P.door)],'d',150,hide('bill'));pl.forEach(({p},i)=>{const t=jySeat(i);setTimeout(()=>mnWalk('p:'+p.id,[F(t),F([P.door[0],t[1]]),F(P.door)],'d',130,hide('p:'+p.id)),650+i*110)});
+    mnWalk('bill',[F(P.billMid),F(P.door)],'d',150,hide('bill'));pl.forEach(({p},i)=>{const t=jySeat(i);setTimeout(()=>mnWalk('p:'+p.id,[F(t),F([P.door[0],t[1]]),F(P.door)],'d',130,hide('p:'+p.id)),650+i*110)});
     setTimeout(()=>{if(S.sc?.run===run&&cur()?.id==='op-4'){C.out=2;go(1)}},1300+pl.length*110);return true}
   if(d<=0||B[b]?.o!=='lol'||S.jyLol?.[b]||C.typing)return false;(S.jyLol=S.jyLol||{})[b]=1;cpLaugh();
   const mi=$('#mnin');mi?.classList.remove('laugh');void mi?.offsetWidth;mi?.classList.add('laugh');if(B[b].st==='jwhat')mnSay('cpcha','…');
@@ -14575,6 +14583,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 232 · 24/12 12:25';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 233 · 24/12 13:54';document.body.appendChild(t)}
 boot();
 </script>
