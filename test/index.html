@@ -3610,7 +3610,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1798098562';
+const BUILDV='1798099882';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -11695,8 +11695,8 @@ const MZ_SH={},mzNum=id=>/^\d+$/.test(String(id))&&+id<LK_MINI;   // a plain num
 function mzSheet(pid){const p=person(pid);let id=p?twAv0(p):null;if(id!=null&&mzNum(id)&&!MZ_SH['x'+id]);else if(id==null||!chrSheet(id)||MZ_SH['x'+id]){if(!MZ_SH['x'+id]&&performance.now()<(S.mzT0=S.mzT0||performance.now())+3000)return null;id=[...String(pid)].reduce((s,c)=>(s*31+c.charCodeAt(0))>>>0,7)%LK_MINI}
   const h=MZ_SH[id];if(h)return h.c;const nm=mzNum(id),s=nm?{src:'img/ow-sheet.webp',cw:34,ch:34,ow:+id}:chrSheet(id),at=(d,f)=>{if(!nm)return chrRect(id,d,f);if(f===1&&(d==='l'||d==='r'))d=d==='l'?'r':'l';return [((s.ow%10)*3+f)*34,(Math.floor(s.ow/10)*4+'drlu'.indexOf(d))*34]};
   const o=MZ_SH[id]={c:null},im=new Image();im.onload=()=>{try{const k=s.ow!=null?1:chrK(id,owRef())/2;o.c=MZ.sheet(im,(r,f)=>[...at('rldu'[r],f),s.cw,s.ch],k);if(!o.c)MZ_SH['x'+id]=1}catch(e){MZ_SH['x'+id]=1}};im.onerror=()=>{MZ_SH['x'+id]=1};im.src=s.src;return null}
-// the circle of a player, as in the other games. A walker with no big sprite (a built character, a numbered mini) gives null: the game shows the mini's face
-function mzHead(pid){const p=person(pid);if(!p)return null;const ra=roomAv(p,'h');if(ra)return `<img src="${ra}" alt="">`;const id=twAv0(p),c=mzNum(id)?Object.values(CHR).find(c=>c.ow===+id&&c.b):chr(id);return c?.b?faceImg(c.b,''):null}
+// the circle of a player, as in the other games. A walker with no big sprite of its own (a built character, a numbered mini) gets the picture the other games give it (defSprite), never the mini's face
+function mzHead(pid){const p=person(pid);if(!p)return null;const ra=roomAv(p,'h');if(ra)return `<img src="${ra}" alt="">`;const id=twAv0(p),c=mzNum(id)?Object.values(CHR).find(c=>c.ow===+id&&c.b):chr(id);return faceImg(c?.b||defSprite(p),'')}
 // the cards are the evening's own (pkFlip) and need the page's styles, so they stay outside the game's shadow root and show through a slot
 const mzCard=root=>(id,w)=>{w=Math.round(w);const n='c-'+id+'-'+w;if(root()&&![...root().children].some(e=>e.slot===n)){const e=document.createElement('div');e.slot=n;e.style.width=w+'px';e.innerHTML=pkFlip(id,{w});root().appendChild(e)}return `<slot name="${n}" class="cw"></slot>`};
 function mzHush(){const a=S.mzA;S.mzA=null;if(a){a.onended=a.onerror=null;audioFree(a)}}
@@ -14432,6 +14432,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 230 · 24/12 09:49';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 230 · 24/12 10:11';document.body.appendChild(t)}
 boot();
 </script>
