@@ -3610,7 +3610,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1798099867';
+const BUILDV='1798106025';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -6218,7 +6218,7 @@ function slideMusic(id){
   if(id==='closing')return music('mus-ending',{vol:.35});
   music(null)}
 // characters come up by themselves: 12 s for the first, 10 for the second, 8 for the third; the host can also move on by hand
-const QD=[10,9,8],qDur=()=>{if(bnsQ(cur()?.id))return bnsSec(crdAll().find(x=>x.sid===cur().id&&x.k===BUILD));const d=QD[Math.max(0,Math.min(2,BUILD-1))];return S.qAuto?.all?Math.min(d,Math.max(Q_ALL,crdSecAt(BUILD)+.8)):d};
+const QD=[10,9,8],qDur=()=>{if(bnsQ(cur()?.id))return bnsSec(crdAll().find(x=>x.sid===cur().id&&x.k===BUILD));const d=QD[Math.max(0,Math.min(2,BUILD-1))];const r=crdSecAt(BUILD),D=EN?Math.max(d,r+2):d;return S.qAuto?.all?Math.min(D,Math.max(Q_ALL,r+.8)):D};
 // round 76: everyone answered -> 4 s for the running character and each one after it
 const Q_ALL=4;function qAllIn(){const it=cur();if(!S.qAuto||S.qAuto.all||!/^q-/.test(it?.id||''))return;const t=it.id.slice(2),pl=inRoom().filter(p=>!isPresenter(p)),G=S.guesses||{};
   if(!pl.length||!pl.every(p=>G[p.id]?.[t]))return;S.qAuto.all=1;const w=Math.max(Q_ALL,crdLeft());if(S.qAuto.next-Date.now()>w*1000){S.qAuto.next=Date.now()+w*1000;S.qAuto.len=w;quizSync()}}
@@ -7215,15 +7215,17 @@ function igCam(d){const e=$('#igcam');if(!e)return;const w=e.offsetWidth;e.style
 // ---------- round 217 (Eyal): THE GYM GUIDE. The man from every gym's door ("Yo! Champ in the making!") stands before the photographer. Whoever
 // has more than six Pokémon arranges the six on the phone (swaps with Bill's PC, the first leads): everyone at the same time, up to 30 s, no
 // choice = the party stays. The photographer takes the others meanwhile. tw.ig.gd {pid: deadline}; the choice = `stage/team` {<pid>:{six:[keys],lead}}.
-// Text only until Eyal records the lines (igSay).
+// Round 231: heard in English (igSay(text, line n) plays nr/en/guide-n.mp3); in Hebrew text only until Eyal records the lines.
 function igAsk(id){const I=S.tw.ig,n=partyAll(id).length;if(n<=PARTY_MAX||S.joinedDev?.[id]==='bot'||!S.joined?.has(id))return;I.gd=I.gd||{};I.gd[id]=Date.now()+IG.six;I.gs=I.gs||{};I.gs[id]=JSON.stringify(S.team?.[id]?.six||0)+(S.team?.[id]?.sixAt||0);gamePub();
-  if(!I.yo){I.yo=1;sfx('sfx-excl',.5);igSay(ll('יו! אלוף בהתהוות!','Yo! Champ in the making!'));setTimeout(()=>{if(S.tw?.ig===I&&igGd(I).length)igSay(ll('לליגה נכנסים עם שישה פוקימונים. בוחרים אותם בטלפון!','You enter the League with six Pokémon. Pick them on your phone!'))},2600)}}
+  if(!I.yo){I.yo=1;sfx('sfx-excl',.5);igSay(ll('יו! אלוף בהתהוות!','Yo! Champ in the making!'),1);setTimeout(()=>{if(S.tw?.ig===I&&igGd(I).length)igSay(ll('לליגה נכנסים עם שישה פוקימונים. בוחרים אותם בטלפון!','You enter the League with six Pokémon. Pick them on your phone!'),2)},2600)}}
 const igGd=I=>Object.keys(I?.gd||{});
-function igSay(t){const e=$('#iggd'),st=$('.twst');document.querySelector('#igsay')?.remove();if(!e||!st||!t)return;const R=e.getBoundingClientRect(),C=st.getBoundingClientRect(),z=C.width/1920||1,x=(R.left+R.width/2-C.left)/z;
+function igSay(t,n){const e=$('#iggd'),st=$('.twst'),a0=S.igA;S.igA=null;if(a0){a0.onended=a0.onerror=null;audioFree(a0)}document.querySelector('#igsay')?.remove();if(!e||!st||!t)return;
+  if(EN&&n&&isScreen()&&!nrMuted()){const a=S.igA=audioNew(`nr/en/guide-${n}.mp3?v=`+BUILDV,1);a.volume=1;a.play().catch(()=>{})}
+  const R=e.getBoundingClientRect(),C=st.getBoundingClientRect(),z=C.width/1920||1,x=(R.left+R.width/2-C.left)/z;
   st.insertAdjacentHTML('beforeend',`<p class="igsay" id="igsay" dir="${EN?'ltr':'rtl'}" style="left:960px;top:${Math.round((R.bottom-C.top)/z+16)}px;--ax:${Math.round(x-960)}px">${esc(t)}</p>`)}
 // chosen on the phone, or out of time: the ones who came out of the PC evolve like the rest, then the photographer may call this player
 function igGuideTick(I){if(!I.gd)return;let ch=0;igGd(I).forEach(id=>{const T=S.team?.[id]||{},done=JSON.stringify(T.six||0)+(T.sixAt||0)!==I.gs[id],P=S.tw.pos[id];if(!done&&Date.now()<I.gd[id]&&P&&!P.done)return;delete I.gd[id];ch=1;if(done){Object.assign(I.evo[id]=I.evo[id]||{},evoIndigo(id)[id]||{});sfx('sfx-caught-mon',.35)}const p=person(id);if(p)igImg(p)});
-  if(ch){gamePub();if(!igGd(I).length){igSay(ll('זאת נבחרת של אלופים. בהצלחה!','Now that\'s a team of champions. Good luck!'));setTimeout(()=>{if(S.tw?.ig===I&&!igGd(I).length)igSay('')},3000)}}}
+  if(ch){gamePub();if(!igGd(I).length){igSay(ll('זאת נבחרת של אלופים. בהצלחה!','Now that\'s a team of champions. Good luck!'),3);setTimeout(()=>{if(S.tw?.ig===I&&!igGd(I).length)igSay('')},3000)}}}
 // the phone: the six (the first leads) and Bill's PC; tap two = they swap
 function sixPhone(me,G){const A=partyAll(me.id),K=A.map(q=>q.k),X=S.six&&S.six.sid===G.sid&&S.six.k.length===K.length&&S.six.k.every(k=>K.includes(k))?S.six:(S.six={sid:G.sid,k:K,sel:null}),by=Object.fromEntries(A.map(q=>[q.k,q]));
   const cell=(k,i)=>{const q=by[k];return `<button class="sxc${X.sel===k?' on':''}${i===0?' lead':''}" data-sx="${k}"><i style="${wmBg(q.sp,1,0,48)}"></i><b>${esc(monName(q))}</b></button>`};
@@ -8042,7 +8044,7 @@ const LS={x0:30,y0:23,bw:946,bh:704};LS.z=Math.min(LS.bw/(33*LK.t),LS.bh/(24*LK.
 const PAR6=[['edu','jenny','השוטרת ג׳ני','Officer Jenny','tr-jenny.webp','#6390F0',['צריך לאלף אותו! פוקימון צריך ללמוד להישמע למאמן שלו.','He needs training! A Pokémon has to learn to obey his trainer.'],['צריך לאלף אותו','He needs training'],['איך מלמדים אותו לציית?','How do we teach him to obey?'],['חינוך','Education']],
  ['med','joy','האחות ג׳וי','Nurse Joy','tr-nurse.webp','#F95587',['אולי הוא פצוע! צריך לקחת אותו ישר למרכז הפוקימונים!','Maybe he\'s hurt! We need to take him straight to the Pokémon Center!'],['אולי הוא פצוע','Maybe he\'s hurt'],['אולי הוא פצוע?','Maybe he\'s hurt?'],['רפואה','Medicine']],
  ['psy','misty','מיסטי','Misty','tr-misty.webp','#A98FF3',['אולי הוא פשוט מפחד? תסתכלו עליו, הוא רועד כשהוא רואה את הכדור.','Maybe he\'s just scared? Look at him, he trembles when he sees the ball.'],['אולי הוא מפחד','Maybe he\'s scared'],['אולי הוא מפחד?','Maybe he\'s scared?'],['פסיכולוגיה','Psychology']],
- ['eco','brock','ברוק','Brock','tr-brock.webp','#C9A227',['מה הוא מקבל בתמורה? תנו לו משהו טעים, ותראו איך הוא נכנס.','What does he get in return? Give him something tasty and watch him go in.'],['מה הוא מקבל בתמורה?','What does he get in return?'],['מה הוא מקבל בתמורה?','What does he get in return?'],['כלכלה','Economics']],
+ ['eco','brock','ברוק','Brock','tr-brock.webp','#C9A227',['מה הוא מקבל בתמורה? תנו לו משהו טעים, ותראו איך הוא נכנס.','What does he get in return? Give him something tasty and watch him go.'],['מה הוא מקבל בתמורה?','What does he get in return?'],['מה הוא מקבל בתמורה?','What does he get in return?'],['כלכלה','Economics']],
  ['sta','gary','גרי','Gary','tr-gary.webp','#EE8130',['אולי הוא פשוט לא רוצה מאמן מפסידן כמוך, אש.','Maybe he just doesn\'t want a loser trainer like you, Ash.'],['לא רוצה מאמן מפסידן','He doesn\'t want a loser trainer'],['אולי הוא לא רוצה מאמן מפסידן?','Maybe he doesn\'t want a loser trainer?'],['מעמד','Status']],
  ['soc','ash','אש','Ash','tr-ash.webp','#7AC74C',['זאת לא הסיבה. הוא פשוט רוצה חבר, לא מאמן!','That\'s not the reason. He just wants a friend, not a trainer!'],['הוא רוצה חבר, לא בעלים','He wants a friend, not an owner'],['אולי הוא רוצה חבר, לא עוד פוקימון בקופסה?','Maybe he wants a friend, not one more Pokémon in a box?'],['סוציולוגיה','Sociology']]];
 const parImg=src=>`img/${src}`;
@@ -8529,11 +8531,11 @@ const RD_SC={'ep-2':[2,['פרק ״חברים״','The Friends episode']],'s-lpar'
 const RD_ROLES=[['mon','ep-2'],['cha','ep-2'],['pho','ep-2'],['ros','ep-2'],['joe','ep-2'],['rac','ep-2'],
   ['jes','rk-4'],['jam','rk-4'],['meo','rk-4']];
 // ---------- round 134: THE NARRATOR. Recorded lines the screen plays by itself, in place of a reader. NARR[scene][beat key] = [file in nr/, seconds, then]
-// (NR_EN the same for English rooms, empty for now). then 'next' = the next beat comes by itself half a second after the line ends; otherwise it
+// (NR_EN the same for English rooms, files in nr/en/). then 'next' = the next beat comes by itself half a second after the line ends; otherwise it
 // waits for the click as usual. Every beat of every scene passes through nrBeat (from scApply). A click during a line stops it and goes on as usual;
 // a file that doesn't load or isn't allowed to play leaves the beat silent, as before. M on the screen / 🎙️ on the host's remote mutes the narrator
 // (kept on that screen): everything goes back to the silent text. To add lines: put the mp3 in pub2/nr/ (ffmpeg loudnorm I=-16, mono 96k) + one entry.
-// Round 203: a line plays only while its character is on "recorded" (nrPlays); with no recording (the Hat, English) the host reads it.
+// Round 203: a line plays only while its character is on "recorded" (nrPlays); with no recording (the Hebrew Hat) the host reads it.
 const NARR={'ep-2':{xmon:['fq-mon',2.54,'next'],xcha:['fq-cha',3.14,'next'],xpho:['fq-pho',2.72,'next'],xrac:['fq-rac',2.02,'next']},
   // round 163: the six glasses on the Lake of Rage in the characters' own voices (Eyal's recordings through voice models of the Hebrew dub);
   // each goes on to the next by itself, Ash's waits for the click before Oak's 'def'
@@ -8541,7 +8543,10 @@ const NARR={'ep-2':{xmon:['fq-mon',2.54,'next'],xcha:['fq-cha',3.14,'next'],xpho
   // Dec 11: Team Rocket in their own voices (Eyal's recording through the dub's voice models: Jessie +12, James +3, Meowth +8, the chorus = all three);
   // 'chain' = goes on by itself only when the next beat that will really play is another recorded Rocket line, else waits for the click (Oak, the duels)
   'rk-4':{a5:['rk-a5',1.5,'chain'],a6:['rk-a6',1.76,'chain'],a7:['rk-a7',1.4,'chain'],a8:['rk-a8',6.61,'chain'],g0:['rk-g0',5.28,'chain'],g1:['rk-g1',4.57,'chain'],g2:['rk-g2',2.73,'chain'],g3:['rk-g3',3.07,'chain'],gr1:['rk-gr1',3.56,'chain'],gr2:['rk-gr2',3.3,'chain'],gr3:['rk-gr3',2.99,'chain'],g4:['rk-g4',4.05,'chain'],/* g5 (Meowth) waits for a new recording: the old rk-g5.mp3 says Jolteon (round 209) */g7:['rk-g7',2.56,'chain'],b5:['rk-b5',2.65,'chain'],b6:['rk-b6',3.42,'chain'],c0:['rk-c0',5.86,'chain'],c2:['rk-c2',3.51,'chain'],c5:['rk-c5',6.44,'chain'],cr1:['rk-cr1',2.38,'chain'],cr2:['rk-cr2',2.95,'chain'],c8:['rk-c8',1.52,'chain'],c9:['rk-c9',2.45,'chain'],d5:['rk-d5',1.6,'chain'],m0:['rk-m0',6.14,'chain'],m0b:['rk-m0b',7.99,'chain'],m1:['rk-m1',2.92,'chain'],m2:['rk-m2',4.09,'chain'],m4:['rk-m4',7.3,'chain'],m6:['rk-m6',4.24,'chain'],m17:['rk-m17',3.1,'chain'],m23:['rk-m23',3.33,'chain']},
-  },NR_EN={};
+  },
+  // round 231: the English recordings (FlowSpeech takes through voice models of the English dub; recording/en_build.py writes nr/en/ and recording/en/lines.json). The questionnaire has none.
+  NR_EN={'s-lpar':{jy:['en/lp-jy',4.44,'next'],j:['en/lp-j',3.78,'next'],m:['en/lp-m',5.68,'next'],b:['en/lp-b',3.44,'next'],g:['en/lp-g',3.11,'next'],a:['en/lp-a',3.55]},
+  'rk-4':{a5:['en/rk-a5',1.7,'chain'],a6:['en/rk-a6',1.3,'chain'],a7:['en/rk-a7',1.91,'chain'],a8:['en/rk-a8',8.83,'chain'],g0:['en/rk-g0',6.77,'chain'],g1:['en/rk-g1',4.93,'chain'],g2:['en/rk-g2',3.56,'chain'],g3:['en/rk-g3',5.13,'chain'],gr1:['en/rk-gr1',4.04,'chain'],gr2:['en/rk-gr2',4.55,'chain'],gr3:['en/rk-gr3',3.24,'chain'],g4:['en/rk-g4',3.4,'chain'],g5:['en/rk-g5',6.86,'chain'],g7:['en/rk-g7',2.52,'chain'],b5:['en/rk-b5',2.76,'chain'],b6:['en/rk-b6',3.3,'chain'],c0:['en/rk-c0',5.61,'chain'],c2:['en/rk-c2',3.52,'chain'],c3:['en/rk-c3',10.11,'chain'],c5:['en/rk-c5',6.7,'chain'],cr1:['en/rk-cr1',2.13,'chain'],cr2:['en/rk-cr2',3.45,'chain'],c8:['en/rk-c8',1.15,'chain'],c9:['en/rk-c9',2.52,'chain'],d5:['en/rk-d5',1.38,'chain'],m0:['en/rk-m0',6.73,'chain'],m0b:['en/rk-m0b',7.83,'chain'],m1:['en/rk-m1',3.82,'chain'],m2:['en/rk-m2',4.52,'chain'],m4:['en/rk-m4',6.92,'chain'],m6:['en/rk-m6',4.93,'chain'],m17:['en/rk-m17',3.41,'chain'],m23:['en/rk-m23',2.52,'chain']}};
 const NRS={a:null,k:'',t:0,to:0};
 const nrMuted=()=>{try{return localStorage.getItem('psp-nr-off')==='1'}catch(e){return false}};
 function nrOf(sc,k){if(!sc||!k||ROOM.legacy||!isScreen())return null;return nrPlays(sc,k)?(EN?NR_EN:NARR)[sc][k]:null}
@@ -8723,19 +8728,19 @@ function rdCnt(k){if(k.startsWith('w:')){const L=crdAll().filter(e=>'w:'+e.w===k
 // the voice of a character: 'rec' | 'none' | '' (the host) | a player's id
 function rdV(k){const A=rdA(),w=k.startsWith('w:');let v=A?.cast?.[k];
   if(v==null||(v&&v!=='rec'&&v!=='none'&&!rdPer(v)))v=w?((!RDX&&wOwn(k.slice(2)))||'none'):RD_PR.includes(k)?'':RD_FR.includes(k)?rdRoles()[k]:'rec';
-  if(v==='rec'&&!(w&&(RDX||(!NRD&&!EN)))&&!rdCnt(k).r)v=w?'none':'';return v}
+  if(v==='rec'&&!(w&&(RDX||!NRD))&&!rdCnt(k).r)v=w?'none':'';return v}
 const rdPid=k=>{const v=rdV(k);return v&&v!=='rec'&&v!=='none'?v:''};
 function rdLineV(x){if(nrPlays(x.sc,x.k))return 'rec';if(x.w==='sj')return subjId()||'';const ks=RD_CHORUS[x.w]||[x.w],p=ks.filter(k=>RD_VK.includes(k)).map(rdPid).find(Boolean);if(p)return p;
   return ks.every(k=>RD_VK.includes(k)&&rdV(k)==='none')?'none':''}
 // ---- recorded card definitions
-let NRD=null,NRD_P=null;
-function nrdLoad(){if(!NRD_P)NRD_P=fetch('nr/d.json?v='+BUILDV).then(r=>r.ok?r.json():{}).catch(()=>({})).then(d=>{NRD=d;rdHostFill()});fetch('nr/dv.json?v='+BUILDV).then(r=>r.ok?r.json():{}).catch(()=>({})).then(d=>{NRV=d});return NRD_P}
+let NRD=null,NRD_P=null;const NRP=EN?'nr/en/':'nr/';   // round 231: English rooms have their own files; there a card's file = the character's name, then the definition
+function nrdLoad(){if(!NRD_P)NRD_P=fetch(NRP+'d.json?v='+BUILDV).then(r=>r.ok?r.json():{}).catch(()=>({})).then(d=>{NRD=d;rdHostFill()});fetch(NRP+'dv.json?v='+BUILDV).then(r=>r.ok?r.json():{}).catch(()=>({})).then(d=>{NRV=d});return NRD_P}
 // round 217 (Eyal): while a recorded card is read, the Pokémon character whose voice it is stands beside the panel, small (nr/dv.json: {"id|dim": voice}, made by
 // recording/card_voices.py from the recordings' list; a card that gets a recording gets its reader there too). A card nobody recorded shows no one.
 let NRV=null;const CRD_IMG={ash:'ash',misty:'misty',brock:'brock',gary:'gary',jenny:'jenny',joy:'nurse',jessie:'jessie',james:'james',meowth:'meowth'};
 function crdFace(){const e=CRN.a&&CRN.e,v=e&&NRV?.[e.id+'|'+e.d],cv=$('#cv'),el=$('#crdvo');if(!v||!CRD_IMG[v]||!cv||!$('#qbhp')){if(el&&!el.classList.contains('out')){el.classList.add('out');setTimeout(()=>el.remove(),350)}return}
   if(el?.dataset.v===v&&!el.classList.contains('out'))return;el?.remove();const b=$('#qbhp'),R=b.getBoundingClientRect(),C=cv.getBoundingClientRect(),z=C.width/1920||1;b.parentElement.insertAdjacentHTML('beforeend',`<img id="crdvo" class="crdvo" data-v="${v}" src="img/tr-${CRD_IMG[v]}.webp" alt="" style="left:${Math.round((R.left-C.left)/z+14)}px;top:${Math.round((R.top-C.top)/z-172)}px;z-index:40">`)}
-const crdSec=e=>(!EN&&e&&NRD?.[e.id+'|'+e.d])||0,crdFile=e=>'nr/d/'+e.id+'-'+e.d.replace('+','p').replace('-','m')+'.mp3';
+const crdSec=e=>(e&&NRD?.[e.id+'|'+e.d])||0,crdFile=e=>NRP+'d/'+e.id+'-'+e.d.replace('+','p').replace('-','m')+'.mp3';
 const crdRec=e=>rdV('w:'+e.w)==='rec'&&!nrMuted()?crdSec(e):0;
 // how long card k of a types round is read, and what is left of the reading now (seconds): the "everyone guessed" clock waits for it
 function crdSecAt(k){const id=cur()?.id,e=crdAll().find(x=>x.sid===id&&x.k===k);return e?crdRec(e):0}
@@ -8744,7 +8749,7 @@ function crdLeft(){let s=CRN.q.reduce((a,e)=>a+crdRec(e)+.3,0);if(CRN.a&&CRN.e)s
 function crdStop(){CRN.q=[];const a=CRN.a;CRN.a=CRN.e=null;clearTimeout(CRN.t);if(a){a.onended=a.onerror=a.onplaying=null;audioFree(a)}}
 function crdPlay(){if(CRN.a)return;const e=CRN.q.shift();if(!e)return;if(!crdRec(e))return crdPlay();const a=audioNew(crdFile(e)+'?v='+BUILDV),end=()=>{if(CRN.a!==a)return;CRN.a=CRN.e=null;clearTimeout(CRN.t);audioFree(a);CRN.t=setTimeout(crdPlay,250)};
   a.volume=1;CRN.a=a;CRN.e=e;let ok=0;a.onplaying=()=>{ok=1};a.onended=a.onerror=end;a.play().catch(end);CRN.t=setTimeout(()=>{if(!ok)end()},2000)}
-function crdTick(){if(!isScreen()||!S.screenOn||ROOM.legacy||EN)return;const it=cur(),id=it?.id||'',pq=/^pq-(st|ev)-/.test(id),ty=/^q-/.test(id);if(!NRD)nrdLoad();
+function crdTick(){if(!isScreen()||!S.screenOn||ROOM.legacy)return;const it=cur(),id=it?.id||'',pq=/^pq-(st|ev)-/.test(id),ty=/^q-/.test(id);if(!NRD)nrdLoad();
   if(CRN.sid!==id){if(CRN.a||CRN.q.length)crdStop();CRN.sid=id;CRN.n={}}
   if(!pq&&!ty)return;
   const live=ty?!!S.qAuto&&BUILD>=1&&BUILD<=3:!!(S.pq&&S.pq.slide===id&&!S.pq.intro&&!S.pq.revealed&&!S.pq.done&&Date.now()>=S.pq.t0);
@@ -11747,7 +11752,7 @@ const EG_BILL={level:['צבירה של ניסיון וזמן. ההתפתחות �
  none:['אוורסטון. אדם כזה מגיע לכל מסגרת חדשה כבר שלם, ומשתנה פחות מהסביבה.','Everstone. Someone like this arrives in every new setting already whole, and changes less than the people around.']};
 const EG_TM=[['r',['צוות רובי','Team Ruby'],'#D6363C','#FFE3E1','it-red-orb'],['s',['צוות ספיר','Team Sapphire'],'#2C68CC','#DFEAFF','it-blue-orb'],['e',['צוות אמרלד','Team Emerald'],'#178F58','#DBF5E6','it-jade-orb']];
 const egW=k=>EG_W.find(w=>w[0]===k),EG_T=()=>S.fastOn?14:25,EG_GT=()=>S.fastOn?8:10,egTn=i=>LL(EG_TM[S.eg.teams[i].k][1]),egLS=()=>'psp-eg-'+ROOM.code;
-let EGV=null;const egVLoad=()=>{if(!EGV){EGV={};fetch('nr/ev.json?v='+BUILDV).then(r=>r.ok?r.json():{}).then(d=>EGV=d).catch(()=>{})}};
+let EGV=null;const egVLoad=()=>{if(!EGV){EGV={};fetch(NRP+'ev.json?v='+BUILDV).then(r=>r.ok?r.json():{}).then(d=>EGV=d).catch(()=>{})}};
 // who plays: the evening's cast; a seat whose character has no before/after (an evening cast before this round) gets the best one who has
 function egCast(){const s=castSeats()||{},C=CAST?.chars||{},used=new Set(),seated=new Set(Object.values(s).flat()),out={},ok=(id,k)=>{const e=C[id]?.ev;return !!(CAST.evt?.[id+'|'+k]&&e&&pkOK(e[0])&&pkOK(e[1])&&!used.has(id))};
   ['special','level','trade','friend','none','item','move'].forEach(k=>{let id=s[k]?.[0];if(!id||!ok(id,k))id=(CAST?.rows||[]).filter(r=>r[1]===k&&ok(r[0],k)).sort((a,b)=>seated.has(a[0])-seated.has(b[0])||b[3]-a[3])[0]?.[0];if(id){out[k]=id;used.add(id)}});return out}
@@ -11786,11 +11791,11 @@ function egDeal(){sfx('sfx-flip',.8);egStep('deal',2300,()=>egTurn(S.eg.turn))}
 function egTurn(i){const E=S.eg;egHush();while(!egM(E.teams[i]).length&&E.teams.some(t=>egM(t).length))i=(i+1)%E.teams.length;E.turn=i;E.flips=[];E.g=E.res=E.rd=E.peek=null;E.tid++;E.end=Date.now()+EG_T()*1000;egStep('turn');egSave()}
 function egOver(miss){const E=S.eg,t=E.teams[E.turn];t.ci++;const nx=()=>egTurn((E.turn+1)%E.teams.length);if(miss)return egStep('miss',S.fastOn?1300:2200,nx);sfx('sfx-too-bad',.5);E.late=1;egStep('miss',1700,()=>{E.late=0;nx()})}
 function egFlip(i,by){const E=S.eg;if(!E||E.ph!=='turn'||E.flips.length>1||E.flips.includes(i)||!E.cards[i]||egGone(i))return false;E.flips.push(i);E.left=E.end-Date.now();sfx('sfx-flip',.9);egStep('flip',750,()=>egRead(i));return true}
-function egRead(i){const E=S.eg,c=E.cards[i],first=!E.seen[c],v=egV(c),x=LL(egTx(c));E.seen[c]=1;E.know[i]=c;const sec=!EN&&!nrMuted()&&v?.[0]||0;
+function egRead(i){const E=S.eg,c=E.cards[i],first=!E.seen[c],v=egV(c),x=LL(egTx(c));E.seen[c]=1;E.know[i]=c;const sec=!nrMuted()&&v?.[0]||0;
   // round 228 (8, Eyal): a card that was already read only turns over in its place, nothing big on the screen
   if(!first){E.rd=null;return egStep('read',1400,egReadEnd)}
   E.rd={i,v:v?.[1]||'',a:sec?1:0};
-  let ms=Math.max(3400,1500+x.length*75);if(E.rd.a){ms=Math.max(3000,sec*1000+1100);egHush();const [k,s]=egP(c),a=S.egA=audioNew(`nr/ev/${E.cast[k]}-${k}-${s}.mp3?v=`+BUILDV);a.volume=1;setTimeout(()=>{if(S.egA===a)a.play().catch(()=>{})},350)}
+  let ms=Math.max(3400,1500+x.length*75);if(E.rd.a){ms=Math.max(3000,sec*1000+1100);egHush();const [k,s]=egP(c),a=S.egA=audioNew(`${NRP}ev/${E.cast[k]}-${k}-${s}.mp3?v=`+BUILDV);a.volume=1;setTimeout(()=>{if(S.egA===a)a.play().catch(()=>{})},350)}
   egStep('read',ms,egReadEnd)}
 function egReadEnd(){const E=S.eg;egHush();E.rd=null;
   if(E.bonus){if(E.flips.length<2){const j=E.cards.findIndex((c,n)=>!egGone(n)&&!E.flips.includes(n));E.flips.push(j);sfx('sfx-flip',.9);return egStep('flip',750,()=>egRead(j))}const k=egP(E.cards[E.flips[0]])[0];E.res={k,took:-1,right:[],bonus:1};const c=albEvoId(k);if(c&&k!=='none')albGive(Object.fromEntries(E.teams.flatMap(t=>egM(t).map(id=>[id,[c]]))));return egBill()}
