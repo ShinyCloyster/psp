@@ -487,7 +487,7 @@ html[lang=he] .dexinfo span{font:500 14px/1.3 var(--body)}
 #locres{display:flex;flex-direction:column;gap:6px;margin:8px 0}.locr{text-align:start;background:var(--sand);border:0;border-radius:10px;padding:10px 12px;font:500 15px var(--body);color:var(--ink)}
 .locsel{font-weight:700;color:#2E8B57;margin:6px 0}.lockmsg{font-weight:700;color:#B03A2E;margin:6px 0}
 .fakeb{background:#EFE7FF!important}.fakeb p{margin:0 0 8px;font-size:14px;color:#3B2A6B}
-.eveb{text-align:center}.eveb a.nextbtn{text-decoration:none;display:block}.eveb h2{margin:0 0 8px}.eveb p{font-size:15px}
+.ebar{position:relative;height:12px;border:2px solid currentColor;border-radius:8px;overflow:hidden;margin:4px 0 10px}.ebar i{display:block;height:100%;background:#E4483F}.ebar b{position:absolute;top:0;bottom:0;width:2px;background:currentColor}.eveb{text-align:center}.eveb a.nextbtn{text-decoration:none;display:block}.eveb h2{margin:0 0 8px}.eveb p{font-size:15px}
 .dex.done .dexsil img{width:84px;height:84px;object-fit:contain;image-rendering:pixelated}
 .trhow ul{margin:6px 0 0;padding-inline-start:20px}.trhow li{margin:4px 0;font-size:15px;line-height:1.45}
 .dtab tr.none td{color:#7A6570}.dnone{font-size:13px;margin:6px 0 0}
@@ -1551,6 +1551,14 @@ const SOON=()=>ROLE==='s'&&!!(FILE&&FILE.date);
 // the direct questionnaire link of a remote friend: the evening's room (reserved by the Lab with the invitation, 'rc') with their own id
 function qLink(k,n,g){if(!FILE||!FILE.date||!k)return '';const code=FILE.room||FILE.rc;if(!code)return '';const base=location.origin+location.pathname.replace(/invite\/.*$/,'');
   const q=new URLSearchParams();q.set('n',n||'');q.set('rid','r'+k);q.set('g',g==='f'?'f':'m');return base+'?'+q.toString().replace(/\+/g,'%20')+'#remote='+code}
+// round 242: the questionnaire can be started at home once the date is set (the evening's room, remote/<room>~e-<key>); what's answered shortens the evening's rounds
+let EN={},enAt=0;const eKey=()=>ROLE==='s'?'subj':FKEY,eCode=()=>FILE&&(FILE.room||FILE.rc)||'';
+const eOn=()=>!!(FILE&&FILE.date&&eCode()&&eKey()&&!REMOTE&&(ROLE==='s'?FILE.ans==='yes'||mem.ans==='yes':mem.ans==='yes')&&!(EVE&&(EVE.open>0||EVE.revealed)));
+async function eCount(){if(!eOn()||Date.now()-enAt<4000)return;enAt=Date.now();const k=eCode()+'~e-'+eKey(),db=await dbReady;if(!db)return;try{const d=await db.doc('remote/'+k).get(),n=d.exists?Object.keys(d.data().answers||{}).length:0;if(EN[k]===n)return;EN[k]=n;const cur=PAGES()[page];if(scene==='letter'&&cur&&cur[0]==='hub'&&$('#early'))$('#early').outerHTML=earlyBlock()}catch(e){console.warn('early',e)}}
+addEventListener('pageshow',()=>{enAt=0;eCount()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){enAt=0;eCount()}});
+function earlyBlock(){if(!eOn())return '';setTimeout(eCount);const n=EN[eCode()+'~e-'+eKey()]||0,q=new URLSearchParams();q.set('n',NAME);q.set('e',eKey());
+  const u=location.origin+location.pathname.replace(/invite\/.*$/,'')+'?'+q.toString().replace(/\+/g,'%20')+'#remote='+eCode(),per=Math.round((150-n)/3);
+  return `<section class="blk eveb" id="early"><h2>${H('earlyT')}</h2><p>${n?esc(T('earlyN').replace('{n}',n).replace('{p}',per)):H('early')}</p>${n?`<div class="ebar" role="img" aria-label="${n}/150"><i style="width:${n/1.5}%"></i><b style="inset-inline-start:40%"></b></div>`:''}<p class="muted">${H(n>=60?'earlyGot':'earlyPack')}</p>${n<131?`<a class="nextbtn wbtn${n<60?' glow':''}" href="${esc(u)}">${H(n?'earlyMore':'earlyBtn')}</a>`:''}</section>`}
 function soonBlock(){const tr=mem.trainers||[],trn=tr.slice(0,NTR()).filter(x=>x&&x.t&&x.t.trim()).length,P=teamList().filter(f=>tAns(f)!=='no'),W=wPeople(),tiles=[];
   const tile=(k,ic,sub,done)=>tiles.push(`<button class="hubt${done?' done':''}" data-go="${k}"><span class="hi">${ic}</span><b>${H('tab_'+k)}</b><small>${esc(sub)}</small></button>`);
   tile('trainers',ic('trainers'),trTile(),trDone());
@@ -1592,7 +1600,7 @@ function bindWeights(){let tm=null;
 async function wSave(quiet){if(!WD||!WD.length)return;const o={};WD.forEach(x=>{o[`team.${x.f.k}.w`]=x.w;if(x.f.h)o[`team.${x.f.k}.h`]=1;if(TEAM&&TEAM[x.f.k])TEAM[x.f.k].w=x.w});
   const v=await dbSubject(o);if(v&&quiet!==true)toast(T('wSaved'));navBar();return v}
 function pHub(){const link=wa(T('waYes'),''),S=ROLE==='s',n=S?nextTask().k:'';
-  return `${ptitle(S?'ckTitle':'f_hubTitle')}${S?`<p class="plead hublead">${H(leadKey())}</p>`:`<p class="savedtag">${H('saved')}</p>`}${simBlock()}${eveBlock()}${dexDone()}
+  return `${ptitle(S?'ckTitle':'f_hubTitle')}${S?`<p class="plead hublead">${H(leadKey())}</p>`:`<p class="savedtag">${H('saved')}</p>`}${simBlock()}${eveBlock()}${earlyBlock()}${dexDone()}
   ${S?nextBlock():''}${S&&fakeWait().length?fakeBlock():''}${S&&SOON()?soonBlock():`<div class="hubg">${hubTiles()}</div>`}
   ${n==='place'?'':wwBlock()}${S?'':crewRow()}
   ${S?`<details class="blk ckfold"><summary><b>${H('ckAll')}</b></summary>${checklistHTML()}</details>`:`<section class="blk"><ol class="todo">${(TXR('todo')||[]).filter(x=>!x.go).map((x,i)=>`<li><b>${esc(pickT(x.t))}</b><span>${esc(pickT(x.d))}</span>${i===0&&link?`<a class="wa" href="${link}" target="_blank" rel="noopener">${H('waYesBtn')}</a>`:''}</li>`).join('')}</ol></section>`}

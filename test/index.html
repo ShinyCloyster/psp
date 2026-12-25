@@ -3663,8 +3663,15 @@ const afterColon=s=>{const i=String(s||'').indexOf(':');return i<0?s:s.slice(i+1
 function rng(seed){let h=1779033703^seed.length;for(const c of seed){h=Math.imul(h^c.charCodeAt(0),3432918353);h=h<<13|h>>>19}
   return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
 const PLANS={};
+// round 242 (Eyal): THE EARLY QUESTIONNAIRE. Whoever starts at home (remote/<code>~e-<key>, S.early) has fewer questions tonight: what is left is split
+// evenly between the 3 rounds (30 at home = 40 a round, 90 = 20). P.home = the questions done at home, P.rounds = tonight's, P.all = both.
+// key: 'subj', the invitation's friend key (p.ek, or an 'iv<key>' latecomer), 'host', a rehearsal bot's id.
+const EARLY_GOAL=60,EARLY_MAX=135;   // what we ask for (= a card pack) and where home stops, so everybody has at least 5 questions in every round
+const earlyKey=pid=>pid==='subj'?pid:person(pid)?.ek||(/^iv/.test(pid)?pid.slice(2):pid);
+function earlyOf(pid){if(ROOM.legacy||!pid||!S.early||S.remoteMode||!Object.keys(S.early).length)return null;const a=S.early[earlyKey(pid)]?.answers;return a&&Object.keys(a).length?a:null}
 function planFor(pid){
-  if(PLANS[pid])return PLANS[pid];
+  const E=earlyOf(pid),en=E?Object.keys(E).length:0;
+  if(PLANS[pid]&&PLANS[pid].en===en)return PLANS[pid];
   const units=[],scen={};
   for(const it of BANK.items){
     if(it.kind==='bonus')continue;
@@ -3673,16 +3680,18 @@ function planFor(pid){
   }
   const r=rng('psp-'+pid);
   for(let i=units.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[units[i],units[j]]=[units[j],units[i]]}
+  const home=E?units.filter(u=>u.ids.every(id=>id in E)):[],left=E?units.filter(u=>!home.includes(u)):units;
   const rounds=ROUND_SIZE.map(()=>[]);let k=0,n=0;
-  for(const u of units){if(k<NR-1&&n>=ROUND_SIZE[k]){k++;n=0}rounds[k].push(u);n+=u.ids.length}
-  const num={};let c=0;rounds.flat().forEach(u=>u.ids.forEach(id=>num[id]=++c));
-  return PLANS[pid]={rounds,num};
+  if(home.length){const T=countIds(left);for(const u of left){while(k<NR-1&&n+u.ids.length/2>T*(k+1)/NR)k++;rounds[k].push(u);n+=u.ids.length}}
+  else for(const u of units){if(k<NR-1&&n>=ROUND_SIZE[k]){k++;n=0}rounds[k].push(u);n+=u.ids.length}
+  const num={},all=[...home,...rounds.flat()];let c=0;all.forEach(u=>u.ids.forEach(id=>num[id]=++c));
+  return PLANS[pid]={rounds,num,home,all,en};
 }
 const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1798180916';
+const BUILDV='1798182893';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -3830,7 +3839,7 @@ async function boot(){
     if(Q?.revealed&&m&&!(was?.type===Q.type&&was.revealed)&&person(S.me)&&!isPresenter(person(S.me)))sfx(m.g===Q.type?'sfx-caught-mon':'sfx-ball-poof');render()});
   rtInit();
   S.db.collection('stage').onSnapshot(q=>{mtSnap('stage',q);S.stageSeen=true;stFire(q);mzFs(q);S.guesses={};S.album=null;S.trades={};S.packs=null;S.team=null;S.albx=null;S.bonus=null;q.docs.forEach(d=>{if(d.id==='album')S.album=clone(d.data());if(d.id==='bonus')S.bonus=clone(d.data());if(d.id==='packs')S.packs=clone(d.data());if(d.id==='team')S.team=clone(d.data());if(d.id==='albx')S.albx=clone(d.data());if(d.id==='view'&&!isScreen()){const x=d.data()||{};if(x.t&&x.t!==S.mirFsT){S.mirFsT=x.t;let D=null;try{D=JSON.parse(x.v||'null')}catch(e){}if(D&&D.v===2)mirGot({D,t:x.t,src:'fs'})}}if(d.id.startsWith('trade-'))S.trades[d.id.slice(6)]=clone(d.data());if(d.id.startsWith('q-'))S.guesses[d.id.slice(2)]=clone(d.data());if(d.id.startsWith('say-')&&isScreen())sayIn(d.id.slice(4),d.data());if(d.id.startsWith('g-')){const G=S.gIn||(S.gIn={}),k=d.id.slice(2);G[k]=isScreen()&&botIds().includes(k)?{...clone(d.data()),...(G[k]||{}),...(d.data().av!=null?{av:d.data().av}:{})}:clone(d.data())}if(d.id.startsWith('mv-')&&isScreen()){const M=S.mv||(S.mv={}),p=d.id.slice(3),x=clone(d.data()),L=S.mvFs||(S.mvFs={}),j=JSON.stringify(x);if(L[p]!==j){const first=L[p]==null;L[p]=j;if(!first||!M[p])M[p]=x}}if(d.id.startsWith('hand-')&&isScreen()){const at=+d.data().at||0;(S.hands||(S.hands={}))[d.id.slice(5)]=at;if(S.handHeard!=null&&at>S.handHeard&&Date.now()-at<8000)exclSfx();S.handHeard=Math.max(S.handHeard??Date.now(),at)}if(d.id.startsWith('intro-')){const x=d.data()||{};(S.intros||(S.intros={}))[d.id.slice(6)]={f:String(x.f||'').slice(0,90),s:String(x.s??x.t??'').slice(0,240),y:Number.isFinite(+x.y)&&x.y!==''&&x.y!=null?Math.max(0,Math.min(99,Math.round(+x.y))):null}}});if(isScreen()&&cur()?.id==='o-friends'&&S.ofr){const k=JSON.stringify(S.intros||{});if(k!==S.introK){S.introK=k;const y=document.querySelector('.ofsay');if(y&&!S.ofrHold)ofrPaint()}}S.sayInit=true;gameIn();if(isScreen())colCss();else gbTint();if(!isScreen()){const mg=S.gIn?.[S.me];if(mg&&JSON.stringify(mg)!==JSON.stringify(S.myG||{})){S.myG={...mg};if(S.game?.g)render()}}const was=S.stageLoaded;S.stageLoaded=true;if(!was&&!isScreen())render();if(isScreen()){quizBoardUpdate();qbSync()}else{const m=S.guesses[S.me];if(JSON.stringify(m||{})!==JSON.stringify(S.myQ||{})){S.myQ=m||{};render()}if(!isScreen()){albTick();try{evoTick()}catch(e){}}}if(isScreen()){albBotTrades();packBots()}else packFab()},()=>{});
-  S.db.collection('remote').onSnapshot(q=>{mtSnap('remote',q);S.remote={};q.docs.forEach(d=>{S.remote[d.id]=clone(d.data())});if(S.remoteMode&&S.rid&&S.remote[S.rid]&&(!S.rdoc||!S.rdoc.started))S.rdoc={...clone(S.remote[S.rid]),started:true};changed()},()=>{});
+  S.db.collection('remote').onSnapshot(q=>{mtSnap('remote',q);S.remote={};S.early={};S.remoteLoaded=true;q.docs.forEach(d=>{if(d.id.startsWith('e-'))S.early[d.id.slice(2)]=clone(d.data());else S.remote[d.id]=clone(d.data())});if(S.remoteMode&&S.rid&&S.remote[S.rid]&&(!S.rdoc||!S.rdoc.started))S.rdoc={...clone(S.remote[S.rid]),started:true};changed()},()=>{S.remoteLoaded=true;changed()});
   S.db.collection('setup').onSnapshot(q=>{mtSnap('setup',q);S.assets={};S.assetPeople={};q.docs.forEach(d=>{if(!d.id.startsWith('asset-'))return;const x=clone(d.data());S.assets[d.id.slice(6)]=x;if(x.person)(S.assetPeople[x.person]||(S.assetPeople[x.person]={}))[x.kind]=x.data});S.assetsLoaded=true;chrApply();if(!ROOM.legacy)castLoad().then(()=>{castApplyPQ();if(!isScreen())albTick()});changed()},()=>{});
   if(ansFull())ansAll();
 }
@@ -4143,6 +4152,21 @@ async function avSave(){const A=AVE,av=avVal(),db=S.db.raw;if(av==null||avTk(av)
 // ---- the file
 function l2Cur(){const f=S.lf;if(!f)return null;return l2Items().find(it=>it.k===f.k&&it.id===f.id)||null}
 function l2Acc(id,ic,t,s,st,body){const o=(S.lacc||(S.lacc={plan:1}))[id];return `<div class="l2acc${o?' open':''}"><button class="l2acch" data-lacc="${id}"><span class="ai">${ic}</span><span class="grow"><b>${t}</b><small>${s}</small></span>${st}<span class="chev">‹</span></button>${o?`<div class="l2accb">${body}</div>`:''}</div>`}
+// round 242: who already started the questionnaire at home: only the counts, never the answers
+const L2E={};
+function l2Early(v){const c=v?.room||v?.rc;if(!c||!S.db?.raw)return null;const E=L2E[c];if(!E||Date.now()-E.t>30000){L2E[c]={t:Date.now(),n:E?.n||null};const FP=firebase.firestore.FieldPath.documentId();let un=null,dn=0;
+    un=S.db.raw.collection('remote').orderBy(FP).startAt(c+'~e-').endAt(c+'~e-\uf8ff').onSnapshot(q=>{if(dn)return;dn=1;const n={};q.docs.forEach(d=>n[d.id.slice(c.length+3)]=Object.keys(d.data().answers||{}).length);const ch=JSON.stringify(n)!==JSON.stringify(L2E[c].n);L2E[c].n=n;setTimeout(()=>un&&un());if(ch&&labOn()&&S.l2v==='file')roomsView()},()=>{})}
+  return L2E[c].n}
+function l2Group(v){const q=new URLSearchParams();q.set('r','f');q.set('by',v.subject||'');q.set('bg',v.g==='f'?'f':'m');q.set('i',v.id);return location.origin+location.pathname.replace(/index\.html$/,'')+'invite/'+(v.lang==='en'?'f/en/':'f/')+'?'+q.toString().replace(/\+/g,'%20')}
+function l2EarlyCard(v,r){if(!v?.date||!(v.rc||v.room)||(r&&(r.open>0||l2Done(r))))return '';const n=l2Early(v);if(!n)return '';const EN2=v.lang==='en',L=[['subj',v.subject,1],...l2TeamK(v).filter(([,x])=>x.ans==='yes'&&!x.r).map(([k,x])=>[k,x.n]),...(invHq(v)==='yes'?[['host','אתה (המנחה)']]:[])];
+  const fr=L.filter(([k])=>k!=='subj'&&k!=='host'),miss=fr.filter(([k])=>!n[k]).map(x=>x[1]),who=miss.length&&miss.length<fr.length?miss.join(', ')+', ':'',code=v.room||v.rc;
+  const gm=(EN2?`Hi ${who||'everyone, '}you can start the questionnaire about ${v.subject} now. About 8 minutes at home makes the evening shorter, and wins you a card pack 🎁`:`היי ${who||'חברים, '}אפשר להתחיל כבר עכשיו את השאלון על ${v.subject}. 8 דקות מהבית מקצרות את הערב, ומזכות בחפיסת קלפים 🎁`)+'\n'+l2Group(v);
+  const sm=(EN2?`Hi ${v.subject}! You can start your questionnaire now. About 8 minutes at home makes the evening shorter 🎁`:`היי ${v.subject}! אפשר להתחיל כבר עכשיו את השאלון שלך. 8 דקות מהבית מקצרות את הערב 🎁`)+'\n'+invLink(v,v.id);
+  const b=(t,m)=>v.test?`<button class="btn ghost small" data-copy="${esc(m)}">העתקה: ${t}</button>`:`<a class="btn small l2wa" target="_blank" rel="noopener" href="${l2Wa(m)}">${t}</a>`;
+  return `<div class="l2card l2sec" id="l2early"><div class="row"><h3 class="grow">🏠 השאלון מהבית</h3><span class="l2mut">${L.filter(([k])=>n[k]>=EARLY_GOAL).length}/${L.length} הגיעו ל־${EARLY_GOAL}</span></div>
+   ${L.map(([k,nm])=>`<div class="l2pp"><span class="grow">${esc(nm||'')}</span><span class="l2c ${n[k]>=EARLY_GOAL?'g':n[k]?'a':''}">${n[k]?`<bdi>${n[k]}/150</bdi>`:'לא התחיל'}</span></div>`).join('')}
+   <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">${miss.length?b('תזכורת לחברים',gm):''}${n.subj?'':b('תזכורת ל'+esc(v.subject),sm)}${invHq(v)==='yes'?`<a class="btn ghost small" target="_blank" rel="noopener" href="${esc(location.pathname+'?e=host&n='+encodeURIComponent(v.host||'')+'#remote='+code)}">לענות בעצמי</a>`:''}</div>
+   <p class="l2mut l2sm" style="margin:6px 0 0">רואים כאן רק כמה ענו, לא מה ענו.</p></div>`}
 function l2Over(it){const v=it.v,r=it.r;let h='';
   if(v){const m=l2Miss(v),T=l2Team(v),yes=T.filter(x=>x.ans==='yes'),P=l2Poll(v),id=esc(v.id);
     const act=x=>x[2]==='📅'&&P.full?`<button class="btn small" data-invset="${id}|${P.full.d}">לקבוע ${l2D(P.full.d)}</button>`:x[2]==='📅'?`<button class="btn ghost small" data-lft="inv">לטבלת המועדים</button>`:x[2]==='📍'||x[2]==='👥'?`<button class="btn ghost small" data-lft="inv" data-fill2="${id}">✏️ למלא בשבילו</button>`:x[2]==='🧢'?`<button class="btn ghost small" data-lft="prep">למאמנים</button>`:'';
@@ -4161,7 +4185,7 @@ function l2Over(it){const v=it.v,r=it.r;let h='';
   const team=v?`<div class="l2pp"><img ${v.av!=null?l2Av(v.av):`src="${l2Spr(it)}"`} alt=""><b class="grow">${esc(it.name)}</b>${avBtn(it,'_s')}<span class="l2c b">${it.g==='f'?'הנבדקת':'הנבדק'}</span></div>${l2TeamK(v).map(([k,x])=>`<div class="l2pp"><img ${l2Av(x.av)} alt=""><span class="grow">${esc(x.n||'')}${x.o?' <small class="l2mut">(רשות)</small>':''}</span>${x.ans==='no'||x.r?'':avBtn(it,k)}${x.ans==='yes'?`<span class="l2c g">✓ ${x.r?'מרחוק':'בא'}</span>`:x.ans==='no'?'<span class="l2c r">לא יכול</span>':'<span class="l2c">לא ענה</span>'}</div>`).join('')}`
     :(names.length&&!it.legacy&&r?.code!==LEGACY_ROOM?[it.name]:[]).concat(names).map((n,i)=>`<div class="l2pp"><img ${l2Av(r?.pre?.av?.[n])} alt=""><span class="grow">${esc(n)}</span>${avBtn(it,'n:'+n)}</div>`).join('')||'<p class="l2mut" style="margin:0">בלי שמות מראש.</p>';
   return `<div class="l2g2"><div class="l2stack">${h}</div><div class="l2stack"><div class="l2card l2sec"><h3>בקצרה</h3><dl class="l2kv">${kv.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div>
-   <div class="l2card l2sec"><div class="row"><h3 class="grow">הצוות</h3>${v?`<span class="l2mut">${T.filter(x=>x.ans==='yes').length}/${T.length} באים</span>`:''}</div>${team}</div></div></div>`}
+   <div class="l2card l2sec"><div class="row"><h3 class="grow">הצוות</h3>${v?`<span class="l2mut">${T.filter(x=>x.ans==='yes').length}/${T.length} באים</span>`:''}</div>${team}</div>${v?l2EarlyCard(v,r):''}</div></div>`}
 function l2Inv(it){const v=it.v;if(!v)return `<div class="l2card l2sec l2center"><img src="img/it-poke-ball.webp" alt=""><h2>אין הזמנה לערב הזה</h2><p class="l2mut">הערב נפתח ישירות, בלי הזמנה. כל השאר נמצא ב"הכנת הערב" וב"הערב".</p></div>`;
   const P=l2Poll(v),T=l2Team(v),id=esc(v.id),nph=Object.values(v.ph||{}).flat().length,mk=(x,d)=>(x.d||[]).includes(d);
   const poll=P.D.length?`<table class="l2poll"><tr><th></th><th><img src="${l2Spr(it)}" alt="">${esc(v.subject)}</th>${P.here.map(x=>`<th><img ${l2Av(x.av)} alt="">${esc(x.n||'')}</th>`).join('')}<th></th><th></th></tr>
@@ -4356,7 +4380,7 @@ function roomsView(){
    <textarea id="nr-names" class="np-names" rows="2" placeholder="השמות שלהם, מופרדים בפסיק" oninput="S.nrnames=this.value">${esc(S.nrnames||'')}</textarea>
    <p class="np-h">המאמנים (מאמן שמסומן לדילוג בסילבוס לא יופיע)</p><div class="np-tr">${[0,1,2].map(i=>`<input type="text" placeholder="מאמן ${i+1} · ${['באונייה','במגדל','באחוזה'][i]}${(S.nrs||[]).includes('t'+(i+1))?' · מדלגים':''}" value="${esc((S.nrt||[])[i]||'')}" oninput="(S.nrt=S.nrt||[])[${i}]=this.value">`).join('')}</div>
    <p class="np-h">הסילבוס של הערב</p>${planPick(S.nrs||[],'nrs')}
-   <div class="np-reh"><button class="np-o ${S.nrr?'on':''}" data-nrr="1" style="min-height:0;flex-direction:row;padding:8px 12px">${S.nrr?'☑':'☐'} 🧪 ערב ניסוי עם בוטים</button>${S.nrr?`<button class="np-o ${S.nrf?'on':''}" data-nrf="1" style="min-height:0;flex-direction:row;padding:8px 12px">${S.nrf?'☑':'☐'} ⏩ מצב מהיר</button>`:''}</div>
+   <div class="np-reh"><button class="np-o ${S.nrr?'on':''}" data-nrr="1" style="min-height:0;flex-direction:row;padding:8px 12px">${S.nrr?'☑':'☐'} 🧪 ערב ניסוי עם בוטים</button>${S.nrr?`<button class="np-o ${S.nrf?'on':''}" data-nrf="1" style="min-height:0;flex-direction:row;padding:8px 12px">${S.nrf?'☑':'☐'} ⏩ מצב מהיר</button><button class="np-o ${S.nre?'on':''}" data-nre="1" style="min-height:0;flex-direction:row;padding:8px 12px">${S.nre?'☑':'☐'} 🏠 הבוטים ענו 60 מהבית</button>`:''}</div>
    <p class="muted" style="font-size:12px;margin:6px 0 10px">בערב ניסוי הבוטים (לפי המספר והשמות למעלה) עונים, משחקים ומדברים לבד. מעבירים שקפים כרגיל, ובפאנל המארח יש דוח זמנים.</p>
    <button class="btn np-go" data-act="newroom">${S.nrr?'🧪 פתיחת ערב ניסוי':'⚡ פתיחת הערב'}</button></div>`;
   const roomCard=r=>`<div class="card"><div class="row"><b class="grow">${esc(r.subject||'')}</b><span class="labcode">${esc(r.code)}</span></div><p class="muted" style="margin:4px 0 10px">${st(r)}${r.lang==='en'?' · English':''}${r.rehearsal?' · 🧪 ניסוי'+(r.fast?' ⏩':''):''}</p>
@@ -4410,6 +4434,7 @@ function roomsView(){
     if(b.dataset.nrg){S.nrg=b.dataset.nrg;roomsView();return}
     if(b.dataset.nrl){S.nrl=b.dataset.nrl;roomsView();return}
     if(b.dataset.nrf){S.nrf=!S.nrf;roomsView();return}
+    if(b.dataset.nre){S.nre=!S.nre;roomsView();return}
     if(b.dataset.nrr){S.nrr=!S.nrr;roomsView();return}
     if(b.dataset.nig){S.ni.g=b.dataset.nig;roomsView();return}
     if(b.dataset.nil){S.ni.lang=b.dataset.nil;roomsView();return}
@@ -4442,7 +4467,7 @@ function roomsView(){
     if(b.dataset.act==='newroom'&&S.nrr){b.disabled=true;await rehearseCreate(($('#nr-name')?.value||'').trim(),S.nrl==='en'?'en':'he',S.nrs||[],S.nrf,invFrom());return}
     if(b.dataset.act==='newroom'){const nm=($('#nr-name')?.value||'').trim();if(!nm){toast('מה השם?');return}
       const taken=new Set((S.roomList||[]).map(r=>r.code));let c=invFrom()?.rc||'';if(!c)do{c=Array.from({length:4},()=>ROOM_ABC[Math.floor(Math.random()*ROOM_ABC.length)]).join('')}while(taken.has(c)||c===LEGACY_ROOM);
-      b.disabled=true;await S.db.raw.doc('state/'+c).set({subject:nm,gender:S.nrg==='f'?'f':'m',open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now(),status:'open',lang:S.nrl==='en'?'en':'he',skip:S.nrs||[],host:(S.nrh||'').trim()?{name:S.nrh.trim(),g:S.nrhg==='f'?'f':'m'}:null,hostQ:S.nrhq||'ask',pre:(()=>{const names=(S.nrnames||'').split(/[,،\n]+/).map(x=>x.trim()).filter(Boolean).slice(0,14),iv=invFrom();return {n:Math.max(S.nrc||5,names.length),names,...(iv&&iv.hw?{hw:iv.hw}:{}),...(iv?{inv:iv.id,av:iv.av,g:iv.g,...(Object.keys(iv.col).length?{col:iv.col}:{}),cn:iv.cn,...(Object.keys(iv.w).length?{w:iv.w}:{}),...(Object.keys(iv.rw).length?{rw:iv.rw}:{})}:{})}})()});
+      b.disabled=true;await S.db.raw.doc('state/'+c).set({subject:nm,gender:S.nrg==='f'?'f':'m',open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now(),status:'open',lang:S.nrl==='en'?'en':'he',skip:S.nrs||[],host:(S.nrh||'').trim()?{name:S.nrh.trim(),g:S.nrhg==='f'?'f':'m'}:null,hostQ:S.nrhq||'ask',pre:(()=>{const names=(S.nrnames||'').split(/[,،\n]+/).map(x=>x.trim()).filter(Boolean).slice(0,14),iv=invFrom();return {n:Math.max(S.nrc||5,names.length),names,...(iv&&iv.hw?{hw:iv.hw}:{}),...(iv?{inv:iv.id,ek:iv.ek,av:iv.av,g:iv.g,...(Object.keys(iv.col).length?{col:iv.col}:{}),cn:iv.cn,...(Object.keys(iv.w).length?{w:iv.w}:{}),...(Object.keys(iv.rw).length?{rw:iv.rw}:{})}:{})}})()});
       if(S.nrInv){await S.db.raw.doc('invites/'+S.nrInv).update({room:c}).catch(()=>{});await invCopyPhotos(c)}
       for(const [i,t] of (S.nrt||[]).entries()){const v=String(t||'').trim();if(v)await S.db.raw.doc('setup/'+c+'~asset-tr-'+(i+1)).set({label:v}).catch(()=>{})}
       RAWSTORE.set('psp-lang:'+c,S.nrl==='en'?'en':'he');location.hash='screen='+c;location.reload()}}}
@@ -4626,7 +4651,7 @@ function bindAdmin(){const app=$('#app');
     if(k==='mkcards'){b.disabled=true;toast('יוצר כרטיסים…');S.admCards={};for(const r of profile().raters){const p=person(r.pid)||{id:r.pid,name:r.name,role:r.role};S.admCards[p.id]=await drawDeep(p);render()}}
     if(k==='dlall'){for(const [id,u] of Object.entries(S.admCards||{})){const a=document.createElement('a');a.href=u;a.download=`PSP-${person(id)?.name||id}.jpg`;document.body.append(a);a.click();a.remove();await new Promise(r=>setTimeout(r,400))}}}}
 function clone(o){try{return JSON.parse(JSON.stringify(o))}catch(e){return o}}
-function changed(){ if(isScreen()){colCss();screenData()} else render(); }
+function changed(){ planSync(); if(isScreen()){colCss();screenData()} else render(); }
 window.addEventListener('hashchange',()=>{const hp=hashParts();if(hp.mode!=='card'&&hp.code&&hp.code!==ROOM.code){location.reload();return}if(isScreen()){if(ROOM.code)startScreen();else render()}else render()});
 
 function myDoc(){if(S.remoteMode)return S.rdoc||(S.rdoc={answers:{}});return S.answers[S.me]||(S.answers[S.me]={answers:{},mew:''})}
@@ -4634,6 +4659,7 @@ function saveMine(){
   clearTimeout(S.saving);
   S.saving=setTimeout(async()=>{
     const d=myDoc();
+    if(S.earlyMode){try{await S.db.doc('remote/'+S.rid).set({name:d.name||'',early:true,answers:d.answers,at:new Date().toISOString()},{merge:true})}catch(e){toast(ll('השמירה נכשלה, ננסה שוב בתשובה הבאה','Saving failed, will retry on the next answer'))}S.saving=null;return}
     if(S.remoteMode){try{await S.db.doc('remote/'+S.rid).set({name:d.name,relation:d.relation,gender:d.gender||'m',answers:d.answers,done:Object.keys(d.answers).length>=150,at:new Date().toISOString()})}catch(e){toast(ll('השמירה נכשלה, ננסה שוב בתשובה הבאה','Saving failed, will retry on the next answer'))}S.saving=null;return}
     try{await S.db.doc('answers/'+S.me).set({answers:d.answers,mew:d.mew||'',at:new Date().toISOString()})}
     catch(e){toast(ll('השמירה נכשלה, ננסה שוב בתשובה הבאה','Saving failed, will retry on the next answer'))}
@@ -4706,7 +4732,7 @@ function hostRow(L){const H=roomHost(),fr=(L||[]).filter(p=>p.role!=='self'&&!p.
 const hostP=()=>roster().find(p=>p.host)||null;
 // what's still open for him: the questions of the rounds opened so far, and Mew's question once it's his turn
 function presLeft(me){if(!me||!S.state)return 0;const open=S.state.open||0,P=planFor(me.id),ans=myDoc()?.answers||{};let n=0;for(let r=0;r<open;r++)(P.rounds[r]||[]).forEach(u=>u.ids.forEach(id=>{if(!(id in ans))n++}));
-  const done=answeredIn(P.rounds.flat(),ans);if(done>=150&&S.state.mew?.status==='ready'&&!myDoc()?.mew&&(!mewLate()||S.state.mew.go===1))n++;return n}
+  const done=answeredIn(P.all,ans);if(done>=150&&S.state.mew?.status==='ready'&&!myDoc()?.mew&&(!mewLate()||S.state.mew.go===1))n++;return n}
 // the switch in 'people' (the remote and the gear panel)
 function hostSwHTML(){if(ROOM.legacy||!ROOM.code)return '';const H=roomHost(),nm=String(H?.name||'').trim();if(!nm)return '';const on=hostAnsOn(),q=hostQ(),f=H?.g==='f';
   const why=S.state?.hostAns!=null?ll('נקבע בשלט','set on the remote'):q==='yes'?ll('נקבע ביצירת הערב','set when the evening was made'):q==='ask'?(S.setup?.hostAns===true?ll(`${subjectName()} ${gs('בחר','בחרה')} כן`,`${subjectName()} chose yes`):S.setup?ll(`${subjectName()} ${gs('בחר','בחרה')} לא`,`${subjectName()} chose no`):ll(`${subjectName()} עוד לא ${gs('בחר','בחרה')}`,`${subjectName()} hasn't chosen yet`)):ll('ברירת המחדל','the default');
@@ -5173,7 +5199,8 @@ function phoneView(){
   if(S.joinedLoaded&&S.joinedDev?.[me.id]&&S.joinedDev[me.id]!==DEV&&!['bot','free'].includes(S.joinedDev[me.id])&&S.sameOk!==me.id)return `<p class="eyebrow">PSP · WHO'S THAT TRAINER?</p><h1>${ll(`${esc(me.name)} כבר ${genderOf(me)==='f'?'נכנסה':'נכנס'} מטלפון אחר`,`${esc(me.name)} already joined from another phone`)}</h1><p class="muted">${ll(`זה באמת ${esc(me.name)}, או שבחרת בטעות?`,`Is this really ${esc(me.name)}, or did you pick by mistake?`)}</p>
     <button class="btn" data-act="sameok">${ll(`כן, זה אני`,`Yes, it's me`)}</button><button class="btn ghost" data-act="switch">${ll(`לא, לבחור שם אחר`,`No, pick another name`)}</button>`;
   if(!S.joinSent&&S.db&&(S.joinedLoaded||!twOn())){S.joinSent=true;S.db.doc('joined/'+me.id).set({at:new Date().toISOString(),...(me.host?{gender:roomHost()?.g==='f'?'f':'m'}:{}),...(S.joinedDev?.[me.id]&&!['bot','free'].includes(S.joinedDev[me.id])?{}:{dev:DEV}),...(['bot','free'].includes(S.joinedDev?.[me.id])&&S.joinedG?.[me.id]&&me.role!=='self'?(S.hiPend=me.id,{hi:0}):{}),...(labWant(me)&&S.joinedLab?.[me.id]==null&&(!S.joinedG?.[me.id]||['bot','free'].includes(S.joinedDev?.[me.id]))&&!labHas(me.id,1)?{lab:1}:{})},{merge:true}).catch(()=>{S.joinSent=false})}
-  if(!S.setupLoaded||!ansMine())return `<p class="eyebrow">PSP · CONNECTING</p>${ll(`<h1>רגע…</h1>`,`<h1>One moment…</h1>`)}`;
+  if(!S.setupLoaded||!ansMine()||(!ROOM.legacy&&!S.remoteLoaded))return `<p class="eyebrow">PSP · CONNECTING</p>${ll(`<h1>רגע…</h1>`,`<h1>One moment…</h1>`)}`;
+  earlyMerge(me);
   if(roomClosed()){const a=answersOf(me.id);return a&&Object.keys(a).length?cardView(me):`<p class="eyebrow">PSP · RESULTS</p><h1>${ll(`אין כאן תשובות של ${esc(me.name)}`,`No answers here from ${esc(me.name)}`)}</h1><p class="muted">${ll(`החדר כבר נסגר.`,`The room is already closed.`)}</p>${switchLink(me)}${deepBtn()}`}
   if(me.role==='self'&&(S.intro?.live||(!S.setup&&S.view!=='setup')))return introView();
   if(me.role!=='self'&&!me.host&&(S.intro?.live||(S.joinedLoaded&&(!S.joinedG?.[me.id]||S.joinedHi?.[me.id]===0||S.hiPend===me.id||(isRehearsal()&&S.stateLoaded!==false&&S.state&&!eveDone('hi'))))))return introView();   // round 188b: hi 0 = took over a trial bot
@@ -5185,7 +5212,7 @@ function phoneView(){
   if(S.game?.g&&!isPresenter(me)&&!me.remote&&!(S.game.g==='center'&&roundNeed(me)))return gameView(me);
   if(S.quiz?.type&&!isPresenter(me)&&!me.remote)return quizView(me);
   const open=S.state.open||0,P=planFor(me.id),ans=myDoc().answers;
-  const all=P.rounds.flat(),done=answeredIn(all,ans);
+  const all=P.all,done=answeredIn(all,ans);
   if(isPresenter(me)&&S.view!=='review'&&!S.holdUnit){
     const left=presLeft(me),o=S.state.open||0;if(S.hostRcO!==o){S.hostRcO=o;S.hostRc=false}   // round 210: a new round brings the questionnaire back
     if(!left||(me.host&&S.hostRc))return remoteCtlView(me);
@@ -5207,18 +5234,51 @@ function phoneView(){
   if(mirOk())return mirView(me,ll(`✓ סבב ${open} הושלם`,`✓ Round ${open} done`))+gbPad();
   if(mmLook())return lookView();
   if(mmOk())return mmView(me,open>=(ROOM.legacy?4:3)?ll('✓ ענית על כל השאלות. תודה!','✓ You answered every question. Thank you!'):ll(`✓ סבב ${open} הושלם. אפשר לנוח עד הסבב הבא.`,`✓ Round ${open} done. Rest until the next one.`));
-  return `<p class="eyebrow">ROUND ${open}/4 · CLEAR</p><div class="row" style="gap:12px">${avHead(me,52,avColor(me,0))}<h1 style="margin:0">${ll(`סבב ${open} הושלם`,`Round ${open} done`)}</h1></div>
+  return `<p class="eyebrow">ROUND ${open}/${ROOM.legacy?4:3} · CLEAR</p><div class="row" style="gap:12px">${avHead(me,52,avColor(me,0))}<h1 style="margin:0">${ll(`סבב ${open} הושלם`,`Round ${open} done`)}</h1></div>
   <div class="card center"><p>${ll(`ענית על כל השאלות של הסבב. אפשר לנוח עד הסבב הבא. ככה כולם מתקדמים:`,`You answered every question in this round. Rest until the next one. Here's how everyone is doing:`)}</p><div class="dialwrap" style="display:flex;justify-content:center;padding:34px 0 30px">${dialHTML(phoneDialSize(),open,{labelCol:'#F6F1E7'})}</div></div>${progressCard(P,ans)}${me.role==='self'?photosBtn():''}${switchLink(me)}`;
 }
 
 // ----- remote questionnaire (#remote): for people who won't be at the evening. One flow, no rounds, no Mew, no results. -----
+// what was answered at home goes into this phone's own answers once the person is in (never over a newer answer)
+function earlyMerge(me){const E=earlyOf(me.id);if(!E||roomClosed())return;const d=myDoc();d.answers=d.answers||{};const M=Object.keys(E).filter(k=>!(k in d.answers));if(!M.length)return;M.forEach(k=>d.answers[k]=E[k]);saveMine()}
+// the rounds' clock follows whoever has the most left: 50 questions = the plan's 7 minutes, 30 = 4
+let planR0=null;
+function roundMax(k){const L=inRoom().map(p=>countIds(planFor(p.id).rounds[k-1]));return {mx:L.length?Math.max(...L):50,mn:L.length?Math.min(...L):50}}
+function planSync(){if(ROOM.legacy||!S.early||S.remoteMode||!ROOM.code)return;if(!Object.keys(S.early).length&&!planR0)return;
+  try{planR0=planR0||PLAN.map(p=>p[2]);PLAN.forEach((p,i)=>{const m=p[0].match(/^r(\d)$/);if(m)p[2]=Math.max(2,Math.min(planR0[i],Math.round(planR0[i]*roundMax(+m[1]).mx/50)))});let t=0;PLAN.forEach(p=>{PLAN_START[p[0]]=t;t+=p[2]})}catch(e){console.warn('planSync',e)}}
+// ----- the early questionnaire (#remote=<code> with ?e=<key>, from the invitation) -----
+const earlyParam=()=>(new URLSearchParams(location.search).get('e')||'').replace(/[^a-z0-9]/gi,'').slice(0,14);
+function earlyView(key){const subj=subjectName(),q=new URLSearchParams(location.search),self=key==='subj';S.earlyMode=true;S.rid='e-'+key;
+  if(!S.db||!S.stateLoaded||!S.remoteLoaded||!S.joinedLoaded||!S.setupLoaded)return `<p class="eyebrow">PSP · CONNECTING</p>${ll(`<h1>מתחבר…</h1>`,`<h1>Connecting…</h1>`)}`;
+  if(!S.state)return `<p class="eyebrow">PSP</p><h1>${ll('השאלון לא נמצא','Questionnaire not found')}</h1><p class="muted">${ll('כדאי לפתוח שוב את הקישור מההזמנה.','Open the link in the invitation again.')}</p>`;
+  const save=S.early[key];
+  if(!S.rdoc)S.rdoc={name:(q.get('n')||save?.name||'').trim().slice(0,30),answers:{...(S.remote['r'+key]?.answers||{}),...(save?.answers||{})}};
+  else if(save?.answers)Object.entries(save.answers).forEach(([k,v])=>{if(!(k in S.rdoc.answers))S.rdoc.answers[k]=v});
+  const d=S.rdoc,ans=d.answers,me={id:'e-'+key,name:d.name,role:self?'self':'friend'},P=planFor(me.id),units=P.all,done=answeredIn(units,ans),per=Math.round((150-done)/NR);
+  const pid=(S.setup?.roster||[]).find(p=>(p.id==='subj'?'subj':p.ek||p.id.replace(/^iv/,''))===key)?.id||key,dev=S.joinedDev?.[pid],inn=!!dev&&!['bot','free'].includes(dev);
+  const left=ll(`בערב יישארו לך בערך ${per} שאלות בכל סבב, במקום 50.`,`On the evening you'll have about ${per} questions in each round, not 50.`);
+  if(roomClosed()||S.state.open>0||inn)return `<p class="eyebrow">PSP · START</p><h1>${ll('הערב כבר התחיל','The evening has started')}</h1><div class="card"><p>${ll(`${done?`${done} התשובות מהבית שמורות. `:''}ממשיכים לענות במסך של הערב.`,`${done?`Your ${done} answers from home are saved. `:''}Carry on in the evening itself.`)}</p></div><a class="btn" style="text-decoration:none;text-align:center" href="${esc(location.pathname+'?n='+encodeURIComponent(d.name)+'#r='+ROOM.code)}">${ll('לערב','To the evening')}</a>`;
+  const pack=done>=EARLY_GOAL?ll('🎁 חפיסת קלפים מחכה לך בערב.','🎁 A card pack is waiting for you on the evening.'):ll(`🎁 מי שמגיע ל־${EARLY_GOAL} מקבל בערב חפיסת קלפים.`,`🎁 Reach ${EARLY_GOAL} and a card pack waits for you on the evening.`);
+  if(!d.started&&S.view!=='review')return `<p class="eyebrow">PSP · ${ll('מתחילים מהבית','START AT HOME')}</p><h1>${self?ll('השאלון עליך','The questionnaire about you'):ll(`השאלון על ${esc(subj)}`,`The questionnaire about ${esc(subj)}`)}</h1>
+    <div class="card"><p>${ll(`כל שאלה שעונים עליה עכשיו מקצרת את הסבבים בערב. ${EARLY_GOAL} שאלות לוקחות בערך 8 דקות, ואפשר לעצור מתי שרוצים: הכול נשמר.`,`Every question you answer now makes the evening's rounds shorter. ${EARLY_GOAL} questions take about 8 minutes, and you can stop whenever you like: everything is saved.`)}</p>
+     <p>${self?ll('עונים בכנות, מ־1 עד 5, עד כמה כל משפט נכון לגביך. תמיד אפשר ״לא יודע״.','Answer honestly, from 1 to 5, how true each sentence is of you. "Don\'t know" is always fine.'):ll(`עונים בכנות, מ־1 עד 5, עד כמה כל משפט נכון לגבי ${esc(subj)}. תמיד אפשר ״לא יודע״.`,`Answer honestly, from 1 to 5, how true each sentence is of ${esc(subj)}. "Don't know" is always fine.`)}</p>
+     <p style="color:var(--gold);font-weight:700">${self?ll('🤫 לא לדבר על השאלות עם החברים לפני הערב.','🤫 Please don\'t discuss the questions with your friends before the evening.'):ll(`🤫 לא לגלות ל${esc(subj)} ולא לחברים מה יש בשאלון.`,`🤫 Please don't tell ${esc(subj)} or the others what's in it.`)}</p><p class="muted">${pack}</p></div>
+    ${done?`<div class="card center"><b>${ll(`ענית כבר על ${done}`,`${done} answered so far`)}</b><p class="muted" style="margin:4px 0 0">${left}</p></div>`:''}<button class="btn" data-act="estart">${done?ll('להמשיך','Carry on'):ll('מתחילים','Let\'s start')}</button>`;
+  if(S.view==='review'&&S.reviewUnit)return unitView(S.reviewUnit,me,done,done<EARLY_GOAL?EARLY_GOAL:EARLY_MAX,true);
+  const goal=done<EARLY_GOAL?EARLY_GOAL:EARLY_MAX,foot=`<p class="muted center" style="font-size:14px;margin:12px 0 0">${done?left+' '+ll('אפשר לעצור בכל רגע.','You can stop any time.'):''}</p>`;
+  if(S.holdUnit)return unitView(S.holdUnit,me,done,goal,false)+foot;
+  const next=units.find(u=>{const m=u.ids.filter(id=>!(id in ans)).length;return m&&done+m<=EARLY_MAX});
+  if(!next)return `<p class="eyebrow">PSP · CLEAR</p><h1>${ll('סיימת את החלק של הבית!','The home part is done!')}</h1><div class="card center"><div class="ball wobble" style="--s:110px"></div><p>${ll(`${done} תשובות שמורות. השאלות האחרונות מחכות לערב, כמה בכל סבב.`,`${done} answers saved. The last few questions wait for the evening, some in each round.`)}</p><p class="muted">${pack}</p></div>`;
+  if(done>=EARLY_GOAL&&!d.more&&!store.get('psp-emore-'+key))return `<p class="eyebrow">PSP · ${done}</p><h1>${ll(`הגעת ל־${EARLY_GOAL}!`,`You reached ${EARLY_GOAL}!`)}</h1><div class="card center"><img src="img/card-back.webp" alt="" style="width:120px;border-radius:8px"><p><b>${pack}</b></p><p>${left}</p></div><button class="btn" data-act="emore">${ll('להמשיך עוד קצת','A few more')}</button><p class="muted center">${ll('או פשוט לסגור. הכול שמור.','Or just close this. Everything is saved.')}</p>`;
+  return unitView(next,me,done,goal,false)+foot}
 function remoteView(){
-  const subj=subjectName();
+  const subj=subjectName(),ek=earlyParam();if(ek&&!ROOM.legacy)return earlyView(ek);
   if(!S.db)return `<p class="eyebrow">PSP · CONNECTING</p>${ll(`<h1>מתחבר…</h1>`,`<h1>Connecting…</h1>`)}`;
   if(!S.rid){const q=new URLSearchParams(location.search),qr=(q.get('rid')||'').replace(/[^a-z0-9]/g,'').slice(0,14);S.rid=qr||store.get('psp-remote-id')||('r'+Math.random().toString(36).slice(2,9));store.set('psp-remote-id',S.rid);
     if(qr&&!S.remote?.[S.rid]&&!S.rdoc){const n=(q.get('n')||'').trim().slice(0,30),g=q.get('g');if(n||g)S.rdoc={name:n,gender:g==='f'?'f':g==='m'?'m':'',relation:'friend',answers:{}}}}
   if(!S.rdoc&&S.remote?.[S.rid])S.rdoc={...clone(S.remote[S.rid]),started:true};
   const d=S.rdoc;
+  {const E=/^r/.test(S.rid)&&S.early?.[S.rid.slice(1)]?.answers;if(d&&E&&!S.remote?.[S.rid]&&!Object.keys(d.answers||{}).length)d.answers={...E}}   // round 242: started at home, then can't come
   if(!d||!d.name||!d.started){const g=d?.gender||'';
     return `<p class="eyebrow">PSP · REMOTE TRAINER</p><h1>${ll(`שאלון PSP על ${esc(subj)}`,`PSP questionnaire about ${esc(subj)}`)}</h1>
     <div class="card"><p>${ll(`${esc(subj)} רוצה לשמוע גם ממך. השאלון מורכב מ־150 משפטים קצרים, ועל כל אחד עונים עד כמה הוא נכון לגבי ${esc(subj)}, מ־1 עד 5. לוקח בערך 20 דקות, ואפשר לעצור ולחזור לאותו קישור מאותו טלפון. התשובות נשמרות לבד.`,`${esc(subj)} wants to hear from you too. The questionnaire has 150 short statements, and for each you answer how true it is of ${esc(subj)}, from 1 to 5. It takes about 20 minutes, and you can stop and come back to the same link on the same phone. Answers save automatically.`)}</p>
@@ -5229,7 +5289,7 @@ function remoteView(){
      <label class="muted" for="r-rel">${ll(`מה הקשר שלך ל${esc(subj)}?`,`How do you know ${esc(subj)}?`)}</label><select id="r-rel">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${(d?.relation||'family')===k?'selected':''}>${v}</option>`).join('')}</select>
      <label class="muted">${ll(`בן או בת? (רק בשביל הניסוח)`,`Man or woman? (only for the wording)`)}</label><div class="row" style="gap:8px;margin-top:6px"><button class="btn ghost small ${g==='m'?'on':''}" ${ll(`data-rg="m">בן</button>`,`data-rg="m">Man</button>`)}<button class="btn ghost small ${g==='f'?'on':''}" ${ll(`data-rg="f">בת</button>`,`data-rg="f">Woman</button>`)}</div></div>
     <button class="btn" data-act="rstart"${ll(`>מתחילים</button>`,`>Let's start</button>`)}`}
-  const me={id:S.rid,name:d.name,role:d.relation||'family'},P=planFor(S.rid),units=P.rounds.flat(),ans=d.answers||{};
+  const me={id:S.rid,name:d.name,role:d.relation||'family'},P=planFor(S.rid),units=P.all,ans=d.answers||{};
   const total=countIds(units),done=answeredIn(units,ans);
   if(done>=total&&(roomClosed()||S.deck?.seg==='end')&&person(S.rid))return cardView(person(S.rid));
   if(done>=total)return `<p class="eyebrow">PSP · CLEAR</p><h1>${ll(`תודה, ${esc(d.name)}!`,`Thank you, ${esc(d.name)}!`)}</h1><div class="card center"><div class="ball wobble" style="--s:110px"></div><p>${ll(`ענית על כל השאלון. התשובות שלך נשמרו ויישקללו בערב של ${esc(subj)}.`,`You answered the whole questionnaire. Your answers are saved and will count at ${esc(subj)}'s evening.`)}</p></div>`;
@@ -5515,7 +5575,7 @@ function mmView(me,note,fit){const m=S.deck.mm,G=TOWN[TOWN.gymOf[m.t]],[x0,y0,x1
 function phoneDialSize(){return Math.max(220,Math.min(320,innerWidth-130))}
 function switchLink(me){return `<button class="btn ghost small" data-act="switch">${ll(`לא ${esc(me.name)}? החלפת שם`,`Not ${esc(me.name)}? Switch name`)}</button>`}
 function progressCard(P,ans){
-  return `<div class="card">${ll(`<h3>ההתקדמות שלך</h3>`,`<h3>Your progress</h3>`)}${P.rounds.map((u,i)=>{const t=countIds(u),d=answeredIn(u,ans);
+  return `<div class="card">${ll(`<h3>ההתקדמות שלך</h3>`,`<h3>Your progress</h3>`)}${P.home?.length?`<p class="muted" style="margin:0 0 6px">🏠 ${ll(`${countIds(P.home)} שאלות כבר ענית מהבית`,`${countIds(P.home)} questions already answered at home`)}</p>`:''}${P.rounds.map((u,i)=>{const t=countIds(u),d=answeredIn(u,ans);
     return `<div class="row">${ll(`<span style="min-width:56px">סבב ${i+1}</span>`,`<span style="min-width:56px">Round ${i+1}</span>`)}<div class="bar grow"><i style="width:${t?d/t*100:0}%"></i></div><span class="muted" style="font-variant-numeric:tabular-nums">${d}/${t}</span></div>`}).join('')}</div>`;
 }
 function pickView(){return pickView0()+(roomClosed()?deepBtn():'')+roomFoot()}
@@ -5532,6 +5592,7 @@ function pickView0(){
 }
 
 // ----- subject setup -----
+const ekOf=p=>{const k=!p.remote&&!p.host&&S.state?.pre?.ek?.[String(p.name||'').trim()];return k?{ek:k}:{}};   // round 242: whose answers from home these are
 const newId=()=>'p'+Math.random().toString(36).slice(2,8);
 function draft(){
   if(S.draft)return S.draft;
@@ -5939,7 +6000,7 @@ function scaleRow(id,val){
 function unitView(u,me,done,total,review){
   const ans=myDoc().answers,self=me.role==='self',n=subjectName(),P=planFor(me.id);
   const hrc=me.host&&isPresenter(me)&&!S.remoteMode?`<div class="hrc"><span class="muted" style="font-size:13px">${ll('השאלון שלך, בלי לעצור את הערב','Your questionnaire; the evening goes on')}</span><button class="btn ghost small" data-act="hostrc">${ll('לשלט','To the remote')}</button></div>`:'';
-  const head=hrc+(S.remoteMode?`<p class="eyebrow" style="margin:0">PSP · ${done}/${total}</p><div class="bar"><i style="width:${total?done/total*100:0}%"></i></div>`:`<div class="row" style="justify-content:space-between;align-items:center"><p class="eyebrow" style="margin:0">ROUND ${S.state.open}/4 · ${done}/${total}</p>${avHead(me,30,avColor(me,0))}</div><div class="bar"><i style="width:${total?done/total*100:0}%"></i></div>`);
+  const head=hrc+(S.remoteMode?`<p class="eyebrow" style="margin:0">PSP · ${done}/${total}</p><div class="bar"><i style="width:${total?done/total*100:0}%"></i></div>`:`<div class="row" style="justify-content:space-between;align-items:center"><p class="eyebrow" style="margin:0">ROUND ${S.state.open}/${ROOM.legacy?4:3} · ${done}/${total}</p>${avHead(me,30,avColor(me,0))}</div><div class="bar"><i style="width:${total?done/total*100:0}%"></i></div>`);
   if(u.kind==='scenario'){
     const its=u.ids.map(id=>ITEMS[id]);
     return `${head}<div class="card">${ll(`<p class="muted">תרחיש</p>`,`<p class="muted">Scenario</p>`)}<p class="scen">${esc(its[0].scenario)}</p><p class="muted">${esc(fill(BANK.scenario_prompt[self?0:1],n))}${ll(` מדרגים כל תגובה בנפרד.`,` Rate each response separately.`)}</p>
@@ -6037,11 +6098,13 @@ function bindPhone(){
 
     if(act==='photos'){S.view='photos';render();return}
     if(act==='photosback'){S.view=/^tr\d$/.test(S.deck?.seg||'')?'nophotos-'+S.deck.seg:'';render();return}
+    if(act==='estart'){S.rdoc.started=true;S.view='';render();window.scrollTo(0,0);return}
+    if(act==='emore'){S.rdoc.more=1;store.set('psp-emore-'+S.rid.slice(2),'1');render();return}
     if(act==='rstart'){const n=($('#r-name')?.value||'').trim();if(!n){toast(ll('צריך שם','A name is needed'));return}const d=S.rdoc=S.rdoc||{answers:{}};d.name=n;d.relation=$('#r-rel')?.value||'family';d.gender=d.gender||'m';d.answers=d.answers||{};d.started=true;S.view='';saveMine();render();return}
     if(act==='inameok'){const v=($('#gbp-name')?.value||'').trim();if(!v){toast(ll('צריך שם','A name is needed'));return}S.intro.name=v;S.intro.naming=false;introNext();return}
     if(act==='introsave'){
       const errs=validateSetup();if(errs.length){S.setupErr=errs;render();return}S.setupErr=null;
-      const I=S.intro,r=[{id:'subj',name:I.name,role:'self',weight:45},...draft().map(p=>({id:p.id,name:p.name.trim(),role:p.role,relation:ROLES[p.role],weight:+p.weight,...(p.remote?{remote:true}:{}),...(p.host?{host:true,relation:ll('המנחה','the host')}:{})}))];
+      const I=S.intro,r=[{id:'subj',name:I.name,role:'self',weight:45},...draft().map(p=>({id:p.id,name:p.name.trim(),role:p.role,relation:ROLES[p.role],weight:+p.weight,...ekOf(p),...(p.remote?{remote:true}:{}),...(p.host?{host:true,relation:ll('המנחה','the host')}:{})}))];
       S.db.doc('setup/main').set({roster:r,name:I.name,...(ROOM.legacy?{}:{hostAns:r.some(p=>p.host)}),gender:I.g||'m',at:new Date().toISOString()}).then(()=>{S.draft=null;introNext()}).catch(()=>toast(ll('השמירה נכשלה. נסו שוב.','Saving failed. Try again.')));
       return;
     }
@@ -6052,7 +6115,7 @@ function bindPhone(){
     if(act==='addp'){const d=draft();d.push({id:newId(),name:'',role:'friend',weight:Math.round(55/(d.length+1))});wsFit(d,d.length-1,55-d.at(-1).weight);render()}
     if(act==='savesetup'){
       const errs=validateSetup();if(errs.length){S.setupErr=errs;render();return}
-      const r=[{id:'subj',name:subjectName(),role:'self',weight:45},...draft().map(p=>({id:p.id,name:p.name.trim(),role:p.role,relation:ROLES[p.role],weight:+p.weight,...(p.remote?{remote:true}:{}),...(p.host?{host:true,relation:ll('המנחה','the host')}:{})}))];
+      const r=[{id:'subj',name:subjectName(),role:'self',weight:45},...draft().map(p=>({id:p.id,name:p.name.trim(),role:p.role,relation:ROLES[p.role],weight:+p.weight,...ekOf(p),...(p.remote?{remote:true}:{}),...(p.host?{host:true,relation:ll('המנחה','the host')}:{})}))];
       S.db.doc('setup/main').set({roster:r,name:subjectName(),...(ROOM.legacy?{}:{hostAns:r.some(p=>p.host)}),gender:S.setup?.gender||'m',at:new Date().toISOString()}).then(()=>{toast(ll('נשמר','Saved'));S.view='';S.draft=null;render()}).catch(()=>toast(ll('השמירה נכשלה. נסו שוב.','Saving failed. Try again.')));
     }
     if(act==='next'){if(S.view==='review'){S.view='';S.reviewUnit=null}else if(S.holdUnit){S.lastUnit=S.holdUnit;S.holdUnit=null}render()}
@@ -6542,7 +6605,12 @@ function sayShow(pid,t){const p=person(pid);if(!p)return;const host=$('#photoov.
 function segTimer(){clearInterval(S.segT);$('#segclock')?.remove();const it=cur();if(!it)return;const seg=segAt(POS);if(!/^[rb]\d$/.test(seg)||it.kind==='hof')return;
   const nx=PLAN[PLAN.findIndex(x=>x[0]===seg)+1],after=seg[0]==='r'&&nx?(nx[0][0]==='b'?ll(`ואחריו: הפסקה · ${nx[2]} דקות`,`then: a break · ${nx[2]} min`):nx[0]==='tr4'?ll('ואחריו: המאמן הרביעי, וההיכל','then: the fourth trainer, and the Hall'):ll('ואחריו: היכל התהילה','then: the Hall of Fame')):'';
   $('#cv').insertAdjacentHTML('beforeend',`<div id="segclock" class="segclock"><b></b><span></span>${after?`<small class="segnext">${after}</small>`:''}</div>`);
-  const tick=()=>{const el=$('#segclock');if(!el||!S.deck?.segAt)return;const p=planOf(seg),left=p[2]-(Date.now()-S.deck.segAt)/60000;
+  const rk=seg[0]==='r'?+seg[1]:0;
+  const tick=()=>{const el=$('#segclock');if(!el||!S.deck?.segAt)return;
+    // round 242: everybody finished = the round is over: a moment to see it, then the break by itself (once a round)
+    if(rk&&!ROOM.legacy&&it.id==='x-round-'+rk&&cur()?.id===it.id&&(S.state?.open||0)>=rk&&stats().length&&!gateMissing(rk).length){const E=S.rAll||(S.rAll={}),key=(S.state.eve||'')+'-'+rk;E[key]=E[key]||Date.now();el.classList.remove('over');el.querySelector('b').textContent='✓';el.querySelector('span').textContent=ll('כולם סיימו!\u200f','everyone is done!');
+      if(E[key]>0&&Date.now()-E[key]>4000&&SEQ[POS+1]?.id==='x-break-'+rk){E[key]=-1;go(1)}return}
+    const p=planOf(seg),left=p[2]-(Date.now()-S.deck.segAt)/60000;
     el.querySelector('b').textContent=left>0?mmss(left):'0:00';el.classList.toggle('over',left<=0);
     el.querySelector('span').textContent=seg[0]==='r'?(left>0?ll('זמן לסבב','round time'):(seg==='r'+NR&&!mewLate()?ll('מחכים לכולם, כולל מיו','waiting for everyone, Mew too'):ll('מי שלא סיים, ממשיך בהפסקה','if you\'re not done, keep going in the break'))):(left>0?ll('עד סוף ההפסקה','until the break ends'):ll('חוזרים למקומות','back to your seats'))};
   tick();S.segT=setInterval(tick,1000)}
@@ -6685,8 +6753,8 @@ function prSnap(){const o={};stats().forEach(x=>o[x.p.id]=[...x.rounds.map(r=>r[
 function stats(){const pr=!ansFull()&&S.ansOn!==2?S.mir?.src==='rt'&&S.mir.D?.pr:null;
   if(pr||!(S.state?.open>0))S.prMiss=0;else if(!ansFull()&&S.ansOn!==2){S.prMiss=S.prMiss||Date.now();if(Date.now()-S.prMiss>15000)ansAll();else if(!S.prT)S.prT=setTimeout(()=>{S.prT=0;render()},15500)}   // a round is open and no fast channel for 15 s: ask for the answers themselves
   return inRoom().map(p=>{const P=planFor(p.id),n=pr&&p.id!==S.me&&pr[p.id]!=null?String(pr[p.id]).split(',').map(Number):null;
-    if(n){const rounds=P.rounds.map((u,i)=>[n[i]||0,countIds(u)]);return {p,rounds,all:rounds.reduce((t,r)=>t+r[0],0),mew:!!n[P.rounds.length]}}
-    const a=S.answers[p.id]?.answers||{};return {p,rounds:P.rounds.map(u=>[answeredIn(u,a),countIds(u)]),all:answeredIn(P.rounds.flat(),a),mew:!!S.answers[p.id]?.mew}});
+    if(n){const rounds=P.rounds.map((u,i)=>[n[i]||0,countIds(u)]);return {p,rounds,all:rounds.reduce((t,r)=>t+r[0],countIds(P.home)),mew:!!n[P.rounds.length]}}
+    const a=S.answers[p.id]?.answers||{};return {p,rounds:P.rounds.map(u=>[answeredIn(u,a),countIds(u)]),all:answeredIn(P.all,a),mew:!!S.answers[p.id]?.mew}});
 }
 function renderLobby(){twArrivals();
   const box=$('#lobby');if(!box)return;S.lobbyShown=S.lobbyShown||new Set();
@@ -6719,7 +6787,7 @@ function profile(){
     if(p.role!=='self')r.weight=+p.weight||1;
     raters.push(r);
   }
-  if(!ROOM.legacy&&!raters.some(r=>r.pid===HOST_ID)&&!roster().some(p=>p.host)){const a=answersOf(HOST_ID);if(a&&answeredIn(planFor(HOST_ID).rounds.flat(),a)>=150){const sv=(S.setup?.roster||[]).find(p=>p.host);
+  if(!ROOM.legacy&&!raters.some(r=>r.pid===HOST_ID)&&!roster().some(p=>p.host)){const a=answersOf(HOST_ID);if(a&&answeredIn(planFor(HOST_ID).all,a)>=150){const sv=(S.setup?.roster||[]).find(p=>p.host);
     raters.push({pid:HOST_ID,name:roomHost()?.name||'',role:'friend',weight:+(sv?.weight)||hostRow(roster()).weight,scores:PSP.scoreRater(a,BANK)})}}   // round 210
   return {raters};
 }
@@ -6996,7 +7064,7 @@ async function invAdd(L){if(S.invBusy||!L.length)return;S.invBusy=1;
           fr.push({id:'iv'+x.k,name:x.n,role:'friend',relation:ll('חבר/ה','friend'),weight:w,...(isRehearsal()?{bot:true,g:x.g,...(chr?{chr}:{})}:{})});wsFit(fr,fr.length-1,tot-w)});return {...su,roster:[...self,...fr]}};
       if(S.db.raw.runTransaction)await S.db.raw.runTransaction(async t=>{const d=await t.get(ref);if(d.exists)t.set(ref,make(d.data()))});else await ref.set(make(S.setup));
       if(isRehearsal())for(const x of done)if(!S.joinedDev?.['iv'+x.k])await S.db.doc('joined/iv'+x.k).set({at:new Date().toISOString(),gender:x.g,dev:'bot'})}
-    await S.db.doc('state/main').update({'pre.names':names,'pre.n':Math.max(+pre.n||0,names.length),'pre.ik':[...(pre.ik||[]),...L.map(x=>x.k)],'pre.late':(pre.late||[]).filter(x=>!L.some(y=>y.k===x.k))});
+    await S.db.doc('state/main').update({'pre.names':names,'pre.n':Math.max(+pre.n||0,names.length),'pre.ik':[...(pre.ik||[]),...L.map(x=>x.k)],'pre.ek':{...(pre.ek||{}),...Object.fromEntries(L.map(x=>[x.n,x.k]))},'pre.late':(pre.late||[]).filter(x=>!L.some(y=>y.k===x.k))});
     if(done.length)toast(ll(`${done.map(x=>x.n).join(', ')} ${done.length>1?'נוספו':done[0].g==='f'?'נוספה':'נוסף'} לערב מההזמנה`,`${done.map(x=>x.n).join(', ')} joined the evening from the invitation`))}
   catch(e){console.warn('invAdd',e);S.invErr=Date.now()}finally{S.invBusy=0;renderPanel()}}
 setInterval(()=>{try{if(isScreen()&&S.state?.pre?.inv&&!ROOM.legacy){invLive();if(Date.now()-(S.invErr||0)>15000)invJoin()}}catch(e){}},1500);
@@ -8128,7 +8196,7 @@ SC['cu-4']={rules:1,part:2,drop:['c-urge'],src:'c-urge',bar:'c-urge',label:['ה�
     [0,'הרצון למיין אנשים הוא בעצמו תופעה חברתית. ותכף נראה כמה הוא חשוב.','The urge to sort people is itself a social phenomenon. And soon we\'ll see how much it matters.']]};
 for(let k=1;k<=NR;k++){const last=k===NR,min=()=>PLAN.find(p=>p[3]==='x-round-'+k)?.[2]||9,ord=[['הראשון','one'],['השני','two'],['השלישי והאחרון','three, the last one']][k-1]||[k,k];
   SC['rd-'+k]={rules:1,part:k,round:k,before:'x-round-'+k,src:'x-round-'+k,bar:'x-round-'+k,wild:1,
-    items:()=>[['50',ll('כ-50 שאלות · סט אקראי לכל אחד','About 50 questions · a random set each')],['?',ll('תמיד אפשר לענות ״לא יודע״','"Don\'t know" is always allowed')],
+    items:()=>[(({mx,mn})=>mn>=48?['50',ll('כ-50 שאלות · סט אקראי לכל אחד','About 50 questions · a random set each')]:mx-mn<4?[''+mx,ll(`כ-${mx} שאלות · סט אקראי לכל אחד`,`About ${mx} questions · a random set each`)]:[''+mx,ll(`עד ${mx} שאלות · מי שהתחיל מהבית, פחות`,`Up to ${mx} questions · fewer if you started at home`)])(roundMax(k)),['?',ll('תמיד אפשר לענות ״לא יודע״','"Don\'t know" is always allowed')],
       [min()+'′',ll(`${min()} דקות · משלימים בהפסקה`,`${min()} minutes · finish in the break`)]],
     // round 158 (Eyal): one line with the board full, then the wild questions; since round 236 round 1 too (the Friends episode just said the rest)
     lines:()=>[['i3',`סוף החלק! סבב השאלות ${ord[0]}: ${min()} דקות, ומי שלא מסיים משלים בהפסקה.`,`End of the part! Question round ${ord[1]}: ${min()} minutes, and if you don't finish, you finish in the break.`],
@@ -13001,14 +13069,16 @@ const PZ_AT={quiz:['bg-pewter',/^o-quiz$/],lake:['bg-lake',/^s-(lake|lsci|lth)$/
 function pzScore(g){const L=S.league||{};if(g==='stats')return L['pq-stats']||{};if(g==='evo')return L['pq-evo']||{};if(!/^types/.test(g))return L[g]||{};
   if(Object.values(L.types||{}).some(v=>v>0))return lgxTypes()[g];const o={};
   gamePlayers().forEach(p=>o[p.id]=Object.entries(S.guesses?.[p.id]||{}).reduce((a,[t,x])=>a+(x&&x.g===t&&TYPES_B.includes(t)===(g==='types2')?4-x.n:0),0));return o}
-function pzTick(){if(!isScreen()||ROOM.legacy||!S.stageSeen||!SEQ.length||!albOn())return;const ppl=new Set(albPeople().map(p=>p.id)),given=k=>Object.values(S.packs||{}).some(P=>P?.[k]),W=S.pzW||(S.pzW={}),now=Date.now();
+// round 242: EARLY_GOAL questions at home = a pack, once round 1 is over (that is when packs can be opened)
+function homePacks(){const i=SEQ.findIndex(x=>x.id==='x-round-1');if(i<0||POS<=i)return;const W=S.hpW||(S.hpW={}),eve=S.state?.eve||'';albPeople().forEach(p=>{if(W[eve+p.id]||S.packs?.[p.id]?.['pz-home'])return;const E=earlyOf(p.id);if(!E||Object.keys(E).length<EARLY_GOAL)return;W[eve+p.id]=1;packGive(p.id,null,'prize',{k:'pz-home',x:{pz:'home'}})})}
+function pzTick(){if(!isScreen()||ROOM.legacy||!S.stageSeen||!SEQ.length||!albOn())return;homePacks();const ppl=new Set(albPeople().map(p=>p.id)),given=k=>Object.values(S.packs||{}).some(P=>P?.[k]),W=S.pzW||(S.pzW={}),now=Date.now();
   const past=(g,f)=>{let i=-1;SEQ.forEach((x,n)=>{if(f(x.id,x))i=n});if(i<0||POS<=i){delete W[g];return false}W[g]=W[g]||now;return now-W[g]>=4000};
   Object.entries(PZ_AT).forEach(([g,[,re,part]])=>{if(given('pz-'+g)||!past(g,id=>re.test(id)&&(!part||TYPES_B.includes(id.slice(2))===(part===2))))return;
     const sc=pzScore(g),e=gamePlayers().map(p=>[p.id,+sc[p.id]||0]).filter(x=>x[1]>0),mx=Math.max(0,...e.map(x=>x[1]));e.filter(x=>x[1]===mx&&ppl.has(x[0])).forEach(([id])=>packGive(id,null,'prize',{k:'pz-'+g,x:{pz:g}}))});
   if(!given('lg-0')&&past('lg',(id,x)=>id==='x-league'||x.kind==='league')){const {P,tot}=lgxData(),V=[...new Set(P.map(p=>tot[p.id]).filter(v=>v>0))].sort((a,b)=>b-a).slice(0,3);
     P.forEach(p=>{const r=V.indexOf(tot[p.id]);if(r<0||!ppl.has(p.id))return;for(let n=0;n<3-r;n++)packGive(p.id,null,'prize',{k:'lg-'+n,x:{pz:'league',r:r+1,t:now+n}})})}}
 setInterval(()=>{try{pzTick()}catch(e){console.error(e)}},1000);
-const pzName=K=>K.pz==='league'?ll('ליגת הפוקימון','The Pokémon League'):ll(...(kqGames().find(g=>g[0]===K.pz)?.[1]||['','']));
+const pzName=K=>K.pz==='home'?ll('התחלת מהבית','Started at home'):K.pz==='league'?ll('ליגת הפוקימון','The Pokémon League'):ll(...(kqGames().find(g=>g[0]===K.pz)?.[1]||['','']));
 const pzPlace=r=>ll(['','מקום ראשון','מקום שני','מקום שלישי'][r],['','1st place','2nd place','3rd place'][r]);
 // tear it open = the cards go into the album (and the duplicates are counted); returns [[id,'new'|'dup',copies]]
 async function packCommit(pid,k){const K=packFill(pid,k);if(!K||K.o||!S.db)return null;const have=albHas(pid),X=S.albx?.[pid]||{},t=Date.now(),A={},Xd={},res=[];
@@ -13022,7 +13092,7 @@ const packOn=()=>albTradeOn();
 const packMine=()=>Object.entries(S.packs?.[S.me]||{}).filter(([,K])=>!K.o&&(K.c?.length||K.n)).sort((a,b)=>a[1].t-b[1].t);
 function packCol(K){return TYPE_COL[WM_TOWN[K.town]?.[0]]||'#F2C94C'}
 function packFab(){let b=document.getElementById('packfab');const L=albWho()&&S.me&&!S.intro?.live&&S.setupLoaded?packMine():[];
-  if(S.packN==null)S.packN=L.length;else if(L.length>S.packN&&!L.some(([k])=>k==='fin')){const K=L.at(-1)[1],n=L.filter(([,x])=>x.pz==='league').length;toast(K.pz==='league'?`🏆 ${pzName(K)}: ${pzPlace(K.r)}! `+(n>1?ll(`קיבלת ${n} חפיסות קלפים. פותחים אותן בסוף הערב`,`You got ${n} card packs. Open them after the evening`):ll('קיבלת חפיסת קלפים. פותחים אותה בסוף הערב','You got a card pack. Open it after the evening')):K.pz?`🏆 ${pzName(K)}: `+ll('ניצחת וקיבלת חפיסת קלפים! פותחים אותה בהפסקה, בשאלון או בסוף הערב','you won a card pack! Open it in a break, a questionnaire or after the evening'):ll('🎁 קיבלת חפיסת קלפים! פותחים אותה בהפסקה, בשאלון או בסוף הערב','🎁 You got a card pack! Open it in a break, a questionnaire or after the evening'));S.packN=L.length}else S.packN=L.length;
+  if(S.packN==null)S.packN=L.length;else if(L.length>S.packN&&!L.some(([k])=>k==='fin')){const K=L.at(-1)[1],n=L.filter(([,x])=>x.pz==='league').length;toast(K.pz==='league'?`🏆 ${pzName(K)}: ${pzPlace(K.r)}! `+(n>1?ll(`קיבלת ${n} חפיסות קלפים. פותחים אותן בסוף הערב`,`You got ${n} card packs. Open them after the evening`):ll('קיבלת חפיסת קלפים. פותחים אותה בסוף הערב','You got a card pack. Open it after the evening')):K.pz==='home'?ll('🎁 ענית מהבית וקיבלת חפיסת קלפים!','🎁 You answered at home and got a card pack!'):K.pz?`🏆 ${pzName(K)}: `+ll('ניצחת וקיבלת חפיסת קלפים! פותחים אותה בהפסקה, בשאלון או בסוף הערב','you won a card pack! Open it in a break, a questionnaire or after the evening'):ll('🎁 קיבלת חפיסת קלפים! פותחים אותה בהפסקה, בשאלון או בסוף הערב','🎁 You got a card pack! Open it in a break, a questionnaire or after the evening'));S.packN=L.length}else S.packN=L.length;
   if(!L.length||document.getElementById('packov')){b?.remove();return}
   if(!b){b=document.createElement('button');b.id='packfab';b.onclick=()=>{if(packOn())packOpen();else toast(ll('את החפיסה פותחים בהפסקה, בשאלון או בסוף הערב','You open the pack in a break, a questionnaire or after the evening'))};document.body.appendChild(b)}
   const K=L[0][1],h=`<i class="pfp" style="--tc:${packCol(K)}"></i><b>${L.length}</b>`;if(b.innerHTML!==h)b.innerHTML=h;b.classList.toggle('on',packOn());b.setAttribute('aria-label',ll('חפיסת קלפים','Card pack'))}
@@ -13031,14 +13101,14 @@ setInterval(()=>{try{if(S.me&&!isScreen()){packFab();bnAuto()}}catch(e){}},1000)
 // number = which part of it shows), the Pokémon's battle sprite at twice its pixels, the town's name. A prize pack is gold: the game's icon
 // where it was played, or the winner on the Hall of Fame's podium. The last pack = the subject on that podium.
 const PK_BGX={pewter:22,cerulean:8,vermilion:82,celadon:94,fuchsia:6,saffron:92,cinnabar:20,viridian:94};
-function packFace(K){const lg=K.fin||K.pz==='league',bg=lg?'bg-hall':K.pz?PZ_AT[K.pz]?.[0]||'bg-hall':'bg-'+K.town,x=lg?50:PK_BGX[bg.slice(3)]??50,sub=K.fin?'BONUS WORLD':K.pz==='league'?'POKéMON LEAGUE':K.pz?(kqGames().find(g=>g[0]===K.pz)?.[1][1]||'').split(':')[0].toUpperCase():TW_NAME[K.town]?.[1]||'';
-  const art=lg?`<img class="packsj" src="${bnAv(K.fin?subjP():person(S.me))}" alt="">`:K.pz?`<img class="packgm" src="img/gm-${K.pz}.webp" alt="">`:`<img class="packmon" src="img/pm/${WM_DEX[K.m]}.png" alt="${esc(wmName(K.m))}" onload="this.style.width=this.naturalWidth*2+'px'">`;
+function packFace(K){const lg=K.fin||K.pz==='league',bg=lg?'bg-hall':K.pz?PZ_AT[K.pz]?.[0]||'bg-hall':'bg-'+K.town,x=lg?50:PK_BGX[bg.slice(3)]??50,sub=K.fin?'BONUS WORLD':K.pz==='home'?'HOME':K.pz==='league'?'POKéMON LEAGUE':K.pz?(kqGames().find(g=>g[0]===K.pz)?.[1][1]||'').split(':')[0].toUpperCase():TW_NAME[K.town]?.[1]||'';
+  const art=lg?`<img class="packsj" src="${bnAv(K.fin?subjP():person(S.me))}" alt="">`:K.pz?`<img class="packgm" src="img/gm-${K.pz==='home'?'quiz':K.pz}.webp" alt="">`:`<img class="packmon" src="img/pm/${WM_DEX[K.m]}.png" alt="${esc(wmName(K.m))}" onload="this.style.width=this.naturalWidth*2+'px'">`;
   return `<div class="packbody${lg?' hall':''}" style="background-image:url(img/${bg}.webp);background-position:${x}% 100%"><i class="packray"></i><div class="packlogo">PSP</div><b class="packtown" dir="ltr">${esc(sub)}</b><i class="packshd"></i><div class="packart">${art}</div><i class="packfoil"></i><i class="packshine"></i></div>`}
 function packOpen(want){const L=packMine();if(!L.length||document.getElementById('packov'))return;const[k,K]=(want&&L.find(x=>x[0]===want))||L[0],me=S.me,fin=!!K.fin;document.getElementById('albov')?.remove();document.getElementById('meov')?.remove();
   const cw=Math.min(innerWidth-70,250),pw=Math.round(cw*.9),ph=Math.round(cw*1.32),col=fin?'#F2C94C':packCol(K);
   const ov=document.createElement('div');ov.id='packov';ov.dir=EN?'ltr':'rtl';ov.style.cssText=`--tc:${col};--pw:${pw}px;--ph:${ph}px;--cw:${cw}px`;
   const town=ll(...(TW_NAME[K.town]||['','']));
-  ov.innerHTML=`<button class="x pakx" aria-label="${ll('סגירה','Close')}">✕</button><p class="pakot">${fin?ll('החפיסה האחרונה של הערב','The evening\'s last pack'):K.pz?`🏆 ${esc(pzName(K))}`+(K.r?` · ${pzPlace(K.r)}`:''):ll(`חפיסה מ${town}`,`A pack from ${town}`)}</p>
+  ov.innerHTML=`<button class="x pakx" aria-label="${ll('סגירה','Close')}">✕</button><p class="pakot">${fin?ll('החפיסה האחרונה של הערב','The evening\'s last pack'):K.pz?`${K.pz==='home'?'🏠':'🏆'} ${esc(pzName(K))}`+(K.r?` · ${pzPlace(K.r)}`:''):ll(`חפיסה מ${town}`,`A pack from ${town}`)}</p>
     <div class="pakst"><div class="pack">${packFace(K)}
       <div class="packtop"></div><i class="packbot"></i><i class="packcut"></i><i class="packglow"></i><i class="pakfing">👆</i></div><div class="pakcards"></div></div>
     <p class="pakhint">${ll('החליקו לאורך הקצה העליון כדי לקרוע','Swipe along the top edge to tear it open')}</p><div class="pakrow"></div><div class="pakbtns"></div>`;
@@ -14154,8 +14224,8 @@ async function invCopyPhotos(c){const v=S.nrInv&&(S.invites||[]).find(x=>x.id===
   for(const t of [0,1,2,3]){if(t>=sl.length)continue;for(const id of (v.ph[t]||[])){try{const d=await S.db.raw.doc('invph/'+id).get();if(d.exists){n++;await S.db.raw.doc('setup/'+c+'~asset-ph-'+sl[t]+String(n).padStart(8,'0')).set({data:d.data().data,label:String((v.tr||[])[t]||'')})}}catch(e){}}}}
 // the invitation this evening comes from: its id and the characters picked (by name), so the evening carries them
 const invFromV=()=>S.nrInv&&(S.invites||[]).find(x=>x.id===S.nrInv)||null;
-function invFrom(){const v=S.nrInv&&(S.invites||[]).find(x=>x.id===S.nrInv);if(!v)return null;const av={},team=[],g={},w={},rw={},okAv=a=>typeof a==='number'||isKitCode(a);if(okAv(v.av))av[v.subject]=v.av;
-  Object.entries(v.team||{}).forEach(([k,x])=>{if(!x||x.ans==='removed'||x.ans==='no')return;if(x.r){if(typeof x.w==='number')rw['r'+k]=x.w;return}if(x.ans==='yes'){team.push({n:x.n,g:x.g});if(x.g==='m'||x.g==='f')g[x.n]=x.g;if(typeof x.w==='number')w[x.n]=x.w;if(okAv(x.av))av[x.n]=x.av}});return {id:v.id,av,col:invCols(v),cn:invCnt(v),team,g,w,rw,rc:v.rc||'',hw:invHq(v)==='yes'&&typeof v.hs?.w==='number'?v.hs.w:0}}
+function invFrom(){const v=S.nrInv&&(S.invites||[]).find(x=>x.id===S.nrInv);if(!v)return null;const ek={},av={},team=[],g={},w={},rw={},okAv=a=>typeof a==='number'||isKitCode(a);if(okAv(v.av))av[v.subject]=v.av;
+  Object.entries(v.team||{}).forEach(([k,x])=>{if(!x||x.ans==='removed'||x.ans==='no')return;if(x.r){if(typeof x.w==='number')rw['r'+k]=x.w;return}if(x.ans==='yes'){ek[String(x.n||'').trim()]=k;team.push({n:x.n,g:x.g});if(x.g==='m'||x.g==='f')g[x.n]=x.g;if(typeof x.w==='number')w[x.n]=x.w;if(okAv(x.av))av[x.n]=x.av}});return {id:v.id,ek,av,col:invCols(v),cn:invCnt(v),team,g,w,rw,rc:v.rc||'',hw:invHq(v)==='yes'&&typeof v.hs?.w==='number'?v.hs.w:0}}
 // round 158 (Eyal): the bots' characters. Only named people with a full mini AND a big sprite: anime and game trainers; not the professors (a 'Prof.' name reads oddly), the
 // trainer classes ('Youngster'), the lecturers, Eri's, Friends' or the pop-culture guests (they have parts of their own tonight), nor a second
 // costume of the same person ('Ash (Kalos)'), nor the team grunts. A typed name that IS a character takes it; any other name gets a random one, never twice.
@@ -14179,7 +14249,11 @@ async function rehearseCreate(nm,lang,skip,fast,iv){let typed0,pool0;const taken
       if(!typed){p.name=CHR[id].n[EN2?1:0];if(i>0)p.g=CHR[id].x}else if(i>0)p.g=want});
     ros.forEach(p=>{delete p.chr})}   // round 224 (Eyal): the bank gives only names and genders; on the map every bot is a built character in their own colour (lakeAuto), as in a real evening
   const gd=S.nrg==='f'?'f':'m',host=(S.nrh||'').trim()?{name:S.nrh.trim(),g:S.nrhg==='f'?'f':'m'}:null;
-  await S.db.raw.doc('state/'+c).set({subject:ros[0].name,gender:gd,open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now(),status:'open',lang,skip,rehearsal:true,fast:!!fast,presenter:'',host,hostQ:S.nrhq||'ask',pre:{n:nf,...(iv&&iv.hw?{hw:iv.hw}:{}),names:ros.slice(1).filter(p=>!p.remote).map(p=>p.name),...(iv?{inv:iv.id,av:iv.av,g:iv.g||{}}:{})}});
+  await S.db.raw.doc('state/'+c).set({subject:ros[0].name,gender:gd,open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now(),status:'open',lang,skip,rehearsal:true,fast:!!fast,presenter:'',host,hostQ:S.nrhq||'ask',pre:{n:nf,...(iv&&iv.hw?{hw:iv.hw}:{}),names:ros.slice(1).filter(p=>!p.remote).map(p=>p.name),...(iv?{inv:iv.id,ek:iv.ek,av:iv.av,g:iv.g||{}}:{})}});
+  if(iv)ros.forEach(p=>{const k=p.id!=='subj'&&!p.remote&&iv.ek[p.name];if(k)p.ek=k});
+  if(S.nre)for(const p of ros){if(p.remote)continue;const key=p.ek||p.id,ref='remote/'+c+'~e-'+key,old=iv?await rawOnce(ref).catch(()=>null):null;if(old&&Object.keys(old.answers||{}).length)continue;
+    const g=rng('home-'+c+key),bias={},dim={},a={};BANK.items.forEach(it=>dim[it.id]=it.dim);for(const u of planFor('home-'+key).all){if(Object.keys(a).length+u.ids.length>EARLY_GOAL)continue;u.ids.forEach(q=>{bias[dim[q]]??=1+g()*4;a[q]=Math.max(1,Math.min(5,Math.round(bias[dim[q]]+(g()-.5)*2)))})}
+    await S.db.raw.doc(ref).set({name:p.name,early:true,demo:true,answers:a,at:new Date().toISOString()}).catch(()=>{})}
   if(iv){await S.db.raw.doc('invites/'+iv.id).update({room:c}).catch(()=>{});await invCopyPhotos(c);for(const [i,t] of (S.nrt||[]).entries()){const v=String(t||'').trim();if(v)await S.db.raw.doc('setup/'+c+'~asset-tr-'+(i+1)).set({label:v}).catch(()=>{})}}
   await S.db.raw.doc('setup/'+c).set({roster:ros,gender:gd,name:ros[0].name,at:Date.now()});
   for(const p of ros)await S.db.raw.doc('joined/'+c+'~'+p.id).set({at:new Date().toISOString(),gender:p.id==='subj'?gd:(p.g||'m'),dev:'bot'});
@@ -14188,13 +14262,14 @@ async function rehearseCreate(nm,lang,skip,fast,iv){let typed0,pool0;const taken
 function speedSync(){if(!S.state)return;const f=!!S.state.fast;if(S.fastOn===f)return;S.fastOn=f;if(f){QD.splice(0,3,4,4,3);MEM_T=7;BT_T=7;BT_RES=3;PQ_T=6}else{QD.splice(0,3,10,9,8);MEM_T=20;BT_T=20;BT_RES=7;PQ_T=15}}
 // a bot answers a round only when that round opens, each bot after its own short delay; its leanings stay the same across the rounds
 async function botRound(id,k){const P=planFor(id),R=P&&P.rounds[k];if(!R)return;const cur=S.answers?.[id]?.answers||{},a={},br=rng('bot-'+id),bias={},r=rng('bot-'+id+Date.now()),dim={};BANK.items.forEach(it=>dim[it.id]=it.dim);
-  R.forEach(u=>u.ids.forEach(q=>{if(q in cur)return;const d=dim[q];if(bias[d]==null){const g=rng('bot-'+id+'-'+d);bias[d]=1+g()*4}a[q]=Math.max(1,Math.min(5,Math.round(bias[d]+(r()-.5)*2)))}));
+  Object.entries(earlyOf(id)||{}).forEach(([q,v])=>{if(!(q in cur))a[q]=v});
+  R.forEach(u=>u.ids.forEach(q=>{if(q in cur||q in a)return;const d=dim[q];if(bias[d]==null){const g=rng('bot-'+id+'-'+d);bias[d]=1+g()*4}a[q]=Math.max(1,Math.min(5,Math.round(bias[d]+(r()-.5)*2)))}));
   if(Object.keys(a).length)await S.db.doc('answers/'+id).set({answers:a,demo:true,at:new Date().toISOString()},{merge:true}).catch(()=>{})}
 // what this phone still owes in a rehearsal: unanswered questions in the open rounds, or Mew's vote
 function randLeft(){if(!isRehearsal()||S.remoteMode||!S.me||!person(S.me))return 0;const a=myDoc().answers||{},P=planFor(S.me),o=Math.min(4,S.state?.open||0);let n=0;for(let k=0;k<o;k++)n+=countIds(P.rounds[k])-answeredIn(P.rounds[k],a);const m=S.state?.mew;if(!n&&m?.status==='ready'&&m.statements?.length&&!myDoc().mew)n=1;return n}
 function randFill(){if(!randLeft())return;const d=myDoc(),a=d.answers=d.answers||{},P=planFor(S.me),o=Math.min(4,S.state?.open||0),r=rng('me-'+S.me+Date.now()),bias={},dim={};BANK.items.forEach(it=>dim[it.id]=it.dim);
   for(let k=0;k<o;k++)P.rounds[k].forEach(u=>u.ids.forEach(id=>{if(id in a)return;bias[dim[id]]??=1+r()*4;a[id]=Math.max(1,Math.min(5,Math.round(bias[dim[id]]+(r()-.5)*2)))}));
-  const m=S.state?.mew;if(m?.status==='ready'&&m.statements?.length&&!d.mew&&answeredIn(P.rounds.flat(),a)>=countIds(P.rounds.flat()))d.mew=m.statements[Math.floor(r()*m.statements.length)].id;
+  const m=S.state?.mew;if(m?.status==='ready'&&m.statements?.length&&!d.mew&&answeredIn(P.all,a)>=countIds(P.all))d.mew=m.statements[Math.floor(r()*m.statements.length)].id;
   sfx('sfx-tink');saveMine();toast(ll('מולא באקראי','Filled at random'));render()}
 // round 85b: what a rehearsal bot writes for the friends' intros (o-friends)
 function botIntro(){const n=subjectName(),F=[['מהצבא','from the army'],['מהעבודה','from work'],['מהתיכון','from high school'],['מהאוניברסיטה','from university'],['מהשכונה','from the neighbourhood'],['מגן חובה','since kindergarten'],['מהמשפחה','family'],['מחוג שחייה','from swimming class']],
@@ -14912,6 +14987,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 241 · 25/12 08:42';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 242 · 25/12 09:15';document.body.appendChild(t)}
 boot();
 </script>
