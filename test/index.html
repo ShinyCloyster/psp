@@ -3672,7 +3672,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1798127745';
+const BUILDV='1798166191';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -6158,7 +6158,7 @@ const PLAN_OLD=[['open',ll('פתיחה','Opening'),7,'cover'],['c1',ll('חלק 1
 // round 157d (Eyal): every round 7 minutes (round 3's Mew question inside it), every break 5
 // round 158: course minutes from the timing estimate v3.3 (handoff/PSP-timing-v3.md): 2:39 with the default one trainer (slot 2), 2:49 with three;
 //   a trainer's walk sits in the course before it (c2 / c3 / c4), a skipped trainer's segment is never logged, so it never counts as late
-const PLAN=ROOM.legacy?PLAN_OLD:[['open',ll('פתיחה','Opening'),5,'cover'],['c1',ll('חלק 1','Part 1'),13,'x-part-1'],['r1',ll('סבב 1','Round 1'),7,'x-round-1'],['b1',ll('הפסקה 1','Break 1'),5,'x-break-1'],
+const PLAN=ROOM.legacy?PLAN_OLD:[['open',ll('פתיחה','Opening'),5,'cover'],['c1',ll('חלק 1','Part 1'),12,'x-part-1'],['r1',ll('סבב 1','Round 1'),7,'x-round-1'],['b1',ll('הפסקה 1','Break 1'),5,'x-break-1'],
  ['c2',ll('חלק 2','Part 2'),11,'x-part-2'],['tr1',ll('המאמן הראשון','Trainer 1'),5,'x-trainer-1'],['c2b',ll('חלק 2 · המשך','Part 2 · continued'),12,'c-divider'],['r2',ll('סבב 2','Round 2'),7,'x-round-2'],['b2',ll('הפסקה 2','Break 2'),5,'x-break-2'],
  ['c3',ll('חלק 3','Part 3'),15,'x-part-3'],['tr2',ll('המאמן השני','Trainer 2'),5,'x-trainer-2'],['c3b',ll('חלק 3 · המשך','Part 3 · continued'),14,'f-divider-2'],['r3',ll('סבב 3 ומיו','Round 3 and Mew'),7,'x-round-3'],['b3',ll('הפסקה 3','Break 3'),5,'x-break-3'],
  ['c4',ll('חלק 4','Part 4'),10,'x-part-4'],['tr3',ll('המאמן השלישי','Trainer 3'),5,'x-trainer-3'],['c4b',ll('חלק 4 · המשך','Part 4 · continued'),19,'h-divider'],['hof',ll('היכל התהילה','Hall of Fame'),19,'x-finale'],['end',ll('סיום','End'),1,'closing']];
@@ -8055,8 +8055,7 @@ const SC={
       ['jbill',...(m=>[`צ׳נדלר הביס את ג׳ואי במשפט אחד. ג׳ואי נכנס לארונית רק כדי להוכיח לחתול שאפשר. שני קצוות של אותו סטט. איזה?${m?' בואו לאחוזה שממול.':''}`,`Chandler beat Joey with one line. Joey got into the cabinet just to prove to a cat that he could. Two ends of the same stat. Which one?${m?' Come with me to the Mansion across the way.':''}`])(SEQ.some(x=>x.id==='st-mz')),'bill']]},
   // the second course of parts 2-4 (after the trainer): the gym's sign instead of the dark divider slide
   'cd-4':{mid:1,part:2,course:4,town:'celadon',drop:['c-divider'],div:'c-divider',prev:'s-divider',gymBack:1,
-    lines:(n,town,nT,ti)=>[['gym',`ברוכים הבאים ל${town}! כאן מחכה התג הרביעי.`,`Welcome to ${town}! The fourth badge is waiting here.`],
-      ['sign',`הקורס הבא: ${scDot(ti)}`,`Next course: ${scDot(ti)}`],
+    lines:(n,town,nT,ti)=>[['sign',`ברוכים הבאים ל${town}! כאן מחכה התג הרביעי. הקורס הבא: ${scDot(ti)}`,`Welcome to ${town}! The fourth badge is waiting here. Next course: ${scDot(ti)}`],
       ['tile','אבל קודם, שאלה קטנה אליכם.','But first, a little question for you.']]},
   'cd-6':{mid:1,part:3,course:6,town:'saffron',drop:['f-divider-2'],div:'f-divider-2',prev:'f-divider',gymBack:1,side:1,vis:s=>s?.querySelector('img[src*="img/t-"]')?.parentElement,
     lines:(n,town,nT,ti)=>[['gym',`ברוכים הבאים ל${town}! כאן מחכה התג השישי.`,`Welcome to ${town}! The sixth badge is waiting here.`],
@@ -8064,9 +8063,7 @@ const SC={
       ['tile','תשעת הסוגים ה״פיזיים״: במשחקים הישנים, כל המתקפות שלהם היו Physical.','The nine "physical" types: in the old games, all their attacks were Physical.'],
       ...(btOn()?[[0,'ובסוף: כמה קרבות, לראות אם אפשר לחשב מראש מי ינצח.','And at the end: a few battles, to see if you can work out who will win.']]:[])]},  // round 121: only when the host chose to play them
   'cd-8':{mid:1,part:4,course:8,town:'viridian',drop:['h-divider'],div:'h-divider',prev:'g-divider',gymBack:1,
-    lines:(n,town,nT,ti)=>[['gym',`ברוכים הבאים ל${town}! כאן מחכה התג האחרון.`,`Welcome to ${town}! The last badge is waiting here.`],
-      ['sign',`הקורס הבא: ${scDot(ti)}`,`Next course: ${scDot(ti)}`],
-      ['tile','בואו נתחיל.',"Let's begin."]]}};
+    lines:(n,town,nT,ti)=>[['sign',`ברוכים הבאים ל${town}! כאן מחכה התג האחרון. הקורס הבא: ${scDot(ti)}`,`Welcome to ${town}! The last badge is waiting here. Next course: ${scDot(ti)}`]]}};
 // the rules (new rooms): the part's lecturer explains in the box and every rule comes up on a board above it.
 // rl-3 replaces the "Who's that type?" rules slide; rd-k comes before the round's live screen (x-round-k) and ends in a wild-battle transition into it
 const scBalls=()=>`<i class="scballs">${[['ultra',1,3],['great',2,2],['poke',3,1]].map(([b,c,pt])=>`<span><img src="img/it-${b}-ball.webp" alt="">${ll(`דמות ${c} · ${pt} נק׳`,`character ${c} · ${pt} pt${pt>1?'s':''}`)}</span>`).join('')}</i>`;
@@ -8106,12 +8103,8 @@ for(let k=1;k<=NR;k++){const last=k===NR,min=()=>PLAN.find(p=>p[3]==='x-round-'+
   SC['rd-'+k]={rules:1,part:k,round:k,before:'x-round-'+k,src:'x-round-'+k,bar:'x-round-'+k,wild:1,
     items:()=>[['50',ll('כ-50 שאלות · סט אקראי לכל אחד','About 50 questions · a random set each')],['?',ll('תמיד אפשר לענות ״לא יודע״','"Don\'t know" is always allowed')],
       [min()+'′',ll(`${min()} דקות · משלימים בהפסקה`,`${min()} minutes · finish in the break`)]],
-    // round 158 (Eyal): rounds 2 and 3 skip what everyone already knows: one line with the board full, then the wild questions
-    lines:()=>k>1?[['i3',`סוף החלק! סבב השאלות ${ord[0]}: ${min()} דקות, ומי שלא מסיים משלים בהפסקה.`,`End of the part! Question round ${ord[1]}: ${min()} minutes, and if you don't finish, you finish in the break.`],
-      ['wild','שאלות פראיות הופיעו!','Wild questions appeared!']]:[['gym',`סוף החלק! ולפני ההפסקה: סבב השאלות ${ord[0]}.`,`End of the part! And before the break: question round ${ord[1]}.`],
-      ['i1','כ-50 שאלות בטלפון, וכל אחד מקבל סט אקראי משלו.','About 50 questions on your phone, and each of you gets a random set.'],
-      ['i2','ואפשר תמיד לענות ״לא יודע״.','And you can always answer "don\'t know".'],
-      ['i3',`${min()} דקות. מי שלא מסיים, משלים בהפסקה.`,`${min()} minutes. If you don't finish, you finish in the break.`],
+    // round 158 (Eyal): one line with the board full, then the wild questions; since round 236 round 1 too (the Friends episode just said the rest)
+    lines:()=>[['i3',`סוף החלק! סבב השאלות ${ord[0]}: ${min()} דקות, ומי שלא מסיים משלים בהפסקה.`,`End of the part! Question round ${ord[1]}: ${min()} minutes, and if you don't finish, you finish in the break.`],
       ['wild','שאלות פראיות הופיעו!','Wild questions appeared!']]}}
 // a mid-part scene (and a rules scene) speaks with its part's lecturer
 Object.values(SC).forEach(c=>{if(c.mid||c.rules||c.lake)c.name=Object.values(SC).find(o=>!o.mid&&!o.rules&&!o.lake&&o.part===c.part).name});
@@ -8165,7 +8158,9 @@ function scApplyMid(b,anim){const C=S.sc,cf=SC[C.id],B=scBeats(C.id),run=++C.run
   const g=$('#scgym'),sign=$('#scsign'),vis=$('#scvis'),mini=$('#twmini');if(!g)return;
   const {st,at}=scStage(B,b),stepIn=anim&&at===b,lv=['gym','sign','tile'].indexOf(st);
   const gb=lv>=2&&cf.gymBack!==false;g.classList.toggle('gone',lv>=2&&!gb);$('#scnm').classList.toggle('gone',lv>=2&&!gb);mini.classList.toggle('off',lv<2||gb);
-  sign.classList.remove('in','scflying');sign.style.transform='';sign.style.display='';sign.classList.toggle('off',lv!==1&&!(lv===2&&stepIn));if(lv===1&&stepIn){sign.classList.add('in');sfx('sfx-tink',.5)}
+  sign.classList.remove('in','scflying');sign.style.transform='';sign.style.display='';sign.classList.toggle('off',lv!==1&&!(lv===2&&stepIn));if(lv===1&&stepIn){const on=()=>{sign.classList.remove('off');sign.classList.add('in');sfx('sfx-tink',.5)};
+    // round 236 (Eyal): the welcome and the course's name are one line in courses 4 and 8: the gym is seen first, then the sign; a scene that is only this line sends the sign into its badge by itself
+    if(b)on();else{const live=()=>C.run===run&&S.sc===C&&cur()?.id===C.id&&!!$('#scsign');sign.classList.add('off');setTimeout(()=>live()&&on(),1500);if(B.length===1)setTimeout(()=>live()&&scFlyTile(sign,run),6500)}}
   $('#scbar0').style.display=lv>=2?'none':'';$('#scbar1').style.display=lv>=2?'':'none';
   if(vis){vis.classList.remove('in');vis.classList.toggle('side',!!cf.side);vis.style.display=lv>=2&&!stepIn?'':'none'}
   if(cf.side){g.style.setProperty('--ax',(EN?1920-60-g.offsetWidth:60)-g.offsetLeft+'px');g.classList.toggle('aside',lv>=2)}   // round 219 (Eyal): the gym stays big and moves aside for the types
@@ -8272,8 +8267,8 @@ function scGo(d){const it=cur(),C=S.sc;if(!C||C.id!==it?.id)return false;if(d>0&
 // what is shown in a panel beside it, Oak's lines in the text box. s-lsci replaces s-science; s-lth = the Gyarados theories game + what a theory is
 SC['s-lsci']={lake:'sci',part:2,drop:['s-science'],bar:'s-science',label:['מדע: טענה שאפשר להפריך','Science: a claim that can be falsified'],
   lines:()=>[['l0','מה שעשיתם עכשיו באגם, זה מדע. בואו נראה למה.','What you just did at the lake was science. Let\'s see why.'],
-    ['c1','קודם תצפית: גיאראדוס כחול. ועוד אחד. ועוד אחד.','First an observation: a blue Gyarados. And another. And another.'],
-    ['c2','ואז השערה: כל הגיאראדוסים כחולים.','Then a hypothesis: all Gyarados are blue.'],
+    // round 236 (Eyal): the observation and the hypothesis are one line; the blue ones come up, then the second card
+    ['c2','קודם תצפית: גיאראדוס כחול. ועוד אחד. ועוד אחד. ומכאן השערה: כל הגיאראדוסים כחולים.','First an observation: a blue Gyarados. And another. And another. So, a hypothesis: all Gyarados are blue.'],
     ['c3','ניסוי: לא מחפשים עוד כחולים, אלא בכוונה את מה שיפיל אותה.','An experiment: you don\'t look for more blue ones. You look on purpose for what would bring it down.'],
     ['c4','ואז הוא הופיע. אדום אחד מפיל הכול, וחוזרים להתחלה.','And then it showed up. One red one brings it all down, and it\'s back to the start.'],
     ['arc','ועכשיו אטען טענה: ארסאוס בקע מביצה בתוך הריק, וברא את העולם. האם היא טענה מדעית?','And now a claim: Arceus hatched from an egg in the void, and created the world. Is it a scientific claim?'],
@@ -8282,8 +8277,7 @@ SC['s-lth']={lake:'th',part:2,drop:['s-why','s-theory'],bar:'s-theory',label:['�
   lines:()=>[['q','ועכשיו תעלומה: למה יש פתאום כל כך הרבה גיאראדוסים באגם?','And now a mystery: why are there suddenly so many Gyarados in the lake?'],
     ['run','כתבו בטלפון את התיאוריה שלכם.','Write your theory on your phone.'],
     ['rocket','והתשובה האמיתית: צוות רוקט! הם שידרו אות שמכריח מג׳יקארפים להתפתח.','And the real answer: Team Rocket! They broadcast a signal that forces Magikarp to evolve.'],
-    ['def','וזה מה שעשיתם הרגע: לקחתם תצפיות מבולגנות, ובניתם מהן הסבר.','And that is what you just did: you took messy observations, and built an explanation out of them.'],
-    ['two','נזק של גיאראדוס אפשר למדוד. בני אדם לא חוזרים על ניסוי, אז התיאוריה עוזרת לפרש.','A Gyarados\'s damage can be measured. People don\'t replay an experiment, so theory helps us interpret.'],
+    ['two','וזה מה שעשיתם: מתצפיות מבולגנות בניתם הסבר. נזק של גיאראדוס אפשר למדוד. בני אדם לא חוזרים על ניסוי, אז התיאוריה עוזרת לפרש.','You just built an explanation from messy observations. People don\'t replay an experiment, so theory helps us interpret.'],
     ['pk','ועכשיו הגענו לחלק הכי חשוב: פרדיגמה. רגע… מי זה?','And now we reach the most important part: paradigm. Wait… who is that?'],
     ['catch','פיקאצ׳ו פראי! תנסו לתפוס אותו!','A wild Pikachu! Try to catch him!']],wild:1};
 ['s-lsci','s-lth'].forEach(id=>{const c=SC[id];c.name=Object.values(SC).find(o=>!o.mid&&!o.rules&&!o.lake&&o.part===c.part).name;SC_DROP[id]=c.drop});
@@ -9353,7 +9347,7 @@ const RK_FB=[['img/fem-elsa.gif','אחיות שמצילות זו את זו, בל
 // [key, he, en, who, options]: the key's first letter is the section (RK_W); 'full' = the colour is back (Meowth's eyes), 'auto' = goes on by itself
 SC['rk-4']={rk:1,part:2,label:['למה דווקא פוקימון?','Why Pokémon?'],drop:['c-thinkers','c-cmt','c-pixels','s-fairy'],bar:'c-urge',name:['פרופ׳ אוק','Prof. Oak'],
   lines:n=>{const g=sgF,T=(he,en)=>[he,en];return [
-    ['f0',`בקורס הקודם למדנו מה זו פרדיגמה: משקפיים שדרכם מפרשים את המציאות. ${n}, בשלושת הכדורים מחכים משקפיים שמבטיחים לתאר אותך.`,`In the last course we learned what a paradigm is: glasses you read reality through. ${n}, in the three balls there are glasses that promise to describe you.`,'oak'],
+    ['f0',`פרדיגמה היא משקפיים שדרכם מפרשים את המציאות. ${n}, בשלושת הכדורים מחכים משקפיים שמבטיחים לתאר אותך.`,`A paradigm is glasses you read reality through. ${n}, in the three balls there are glasses that promise to describe you.`,'oak'],
     ['f2','איך יודעים אילו יתארו אותך הכי טוב? בודקים שלושה דברים: האם הם מפורטים מספיק? מחושבים מספיק? משתנים כשהעולם משתנה?','How do you know which will describe you best? You check three things: Are they detailed enough? Calculated enough? Do they change when the world changes?','oak'],
     ['f4',`${n}, ${g('לך','לכי')} לשולחן ו${g('בחר','בחרי')} את המשקפיים שלדעתך יתארו אותך הכי טוב.`,`${n}, go to the table and pick the glasses you think will describe you best.`,'oak','pick'],
     ['a0','אה! בחרת להסתכל על עצמך דרך המשקפיים של אבות הסוציולוגיה!','Ah! You chose to look at yourself through the glasses of the fathers of sociology!','oak'],
@@ -9392,8 +9386,8 @@ SC['rk-4']={rk:1,part:2,label:['למה דווקא פוקימון?','Why Pokémon
     ['v1','ואם המשקפיים לא מבחינים אפילו בין איווי לפיקאצ׳ו, איך הם יבחינו בך? משקפי אבות הסוציולוגיה נכשלו במבחן הפירוט.','And if the glasses can\'t even tell an Eevee from a Pikachu, how will they tell who you are? The fathers of sociology\'s glasses failed the detail test.','oak','','W'],
     // round 209: Team Rocket won duel 1, so nobody netted Pikachu: Oak's line is about Umbreon
     ['v1r','את אומבריאון הם זיהו רק בלי המשקפיים. אז איך המשקפיים יבחינו בך? משקפי אבות הסוציולוגיה נכשלו במבחן הפירוט.','They only spotted Umbreon without the glasses. So how will the glasses tell who you are? The fathers of sociology\'s glasses failed the detail test.','oak','','R'],
-    ['v2',`${n}, נשארו שני כדורים. ${g('בחר','בחרי')} את המשקפיים שלדעתך יתארו אותך הכי טוב.`,`${n}, two balls left. Pick the glasses you think will describe you best.`,'oak','pick'],
-    ['b0','אה! בחרת להסתכל על עצמך דרך מצנפת המיון של הוגוורטס!','Ah! You chose to look at yourself through Hogwarts\' Sorting Hat!','oak'],
+    ['v2',`${n}, נשארו שני כדורים. ${g('בחר','בחרי')} אחד.`,`${n}, two balls left. Pick one.`,'oak','pick'],
+    ['b0','אה! מצנפת המיון של הוגוורטס!','Ah! Hogwarts\' Sorting Hat!','oak'],
     ['b1','ארבעה בתים: אומץ, שאפתנות, חוכמה ונאמנות. המצנפת קוראת את הלב, ומחליטה.','Four houses: courage, ambition, wisdom and loyalty. The Hat reads your heart, and decides.','oak'],
     ['b3',`${g('קח','קחי')} אותם, ונבדוק א—`,'Take them, and let\'s se—','oak','auto'],
     ['b4','...שוב?!','...again?!','oak','dark'],
@@ -9414,7 +9408,7 @@ SC['rk-4']={rk:1,part:2,label:['למה דווקא פוקימון?','Why Pokémon
     ['c9','צוות רוקט שוב מתעופף!','Team Rocket\'s blasting off again!','rkt','full','W'],
     ['w0','המצנפת יודעת לספר סיפור. פוקימון יודע לחשב, ומה שמחושב אפשר לבדוק מראש. משקפי מצנפת המיון נכשלו במבחן החישוב.','The Hat knows how to tell a story. Pokémon knows how to calculate, and what\'s calculated can be checked in advance. The Sorting Hat\'s glasses failed the calculation test.','oak'],
     ['w2',`נשאר כדור אחד. ${g('בחר','בחרי')} אותו, ונראה אם הוא יתאר אותך.`,'One ball left. Pick it, and let\'s see if it describes you.','oak','pick'],
-    ['d0','אה! בחרת להסתכל על עצמך דרך מפת הכוכבים של האסטרולוגיה!','Ah! You chose to look at yourself through astrology\'s star map!','oak'],
+    ['d0','אה! מפת הכוכבים של האסטרולוגיה!','Ah! Astrology\'s star map!','oak'],
     ['d1','12 מזלות, לפי מקום השמש ביום שנולדת. שיטה בת אלפיים שנה, מבבל ועד יוון.','12 signs, by where the sun stood on the day you were born. A 2,000-year-old system, from Babylon to Greece.','oak'],
     ['d3',`${g('קח','קחי')} אותם, ונב—`,'Take them, and let\'s—','oak','auto'],
     ['d4','כן, כן. היכונו לצרות, כפולות ומכופלות, וכל זה.','Yes, yes. Prepare for trouble, make it double, all that.','oak','dark'],
@@ -9442,7 +9436,7 @@ SC['rk-4']={rk:1,part:2,label:['למה דווקא פוקימון?','Why Pokémon
     ['m20','קלפ! קלפיירי!','Clef! Clefairy!','clef'],
     ['m22','קלפיירי השתמשה במון־בלאסט!','Clefairy used Moonblast!','sys','auto'],
     ['m23','צוות רוקט שוב מתעופף!','Team Rocket\'s blasting off again!','rkt'],
-    ['x0','פוקימון ידעה להשתנות יחד עם רוח התקופה, וכבר שלושים שנה היא ממשיכה להתעדכן ולדייק את עצמה.','Pokémon knew how to change with the spirit of the times, and for thirty years it has kept updating and sharpening itself.','oak'],
+    ['x0','פוקימון השתנתה עם רוח התקופה, וכבר שלושים שנה היא ממשיכה להתעדכן.','Pokémon changed with the spirit of the times, and for thirty years it has kept updating.','oak'],
     ['x2','והאסטרולוגיה? מאז שהמציאו אותה, השמיים זזו כמעט במזל שלם, והיא עדיין לא התעדכנה. משקפי האסטרולוגיה נכשלו במבחן השינוי.','And astrology? Since it was invented, the sky has shifted almost a whole sign, and it still hasn\'t updated. Astrology\'s glasses failed the change test.','oak'],
     ['e2','כל זוג ראה משהו אמיתי, אבל אף אחד לא עבר את שלושת המבחנים. יש רק זוג אחד שיכול לתאר אותך באמת, והוא כאן בכיס: הפוקה־סושיאל פרדיגמה.','Each pair saw something real, but none passed all three tests. There is only one pair that can really describe you, and it\'s right here in my pocket: the Poké-Social Paradigm.','oak'],
     ['e4',`ומעכשיו, בעזרתם נמצא ביחד את הפוקימון של ${n}.`,`And from now on, with them, together we\'ll find ${n}\'s Pokémon.`,'oak']]}};
@@ -10008,9 +10002,9 @@ function lsApply(b,anim){const C=S.sc,cf=SC[C.id],B=scBeats(C.id);++C.run;clearI
   {const w=LS_WHO[cf.lines()[b]?.[3]||'oak'],nm=st.querySelector('.scname'),lc=$('#sclect');if(nm)nm.textContent=ll(...w[0]);if(lc&&!lc.src.endsWith(w[1])){lc.src=w[1];lc.classList.remove('rise');void lc.offsetWidth;lc.classList.add('rise')}}
   if(cf.lake==='par')lsParApply(st,k,stepIn);
   else if(cf.lake==='sci'){
-    st.querySelectorAll('.lsc').forEach((e,i)=>{e.classList.toggle('on',k>i);e.classList.remove('in');if(stepIn&&k===i+1){void e.offsetWidth;e.classList.add('in')}});
-    // the lake: three blue ones come up one by one (c1), the yes-voters say so (c2), the blue ones dim (c3), the red one surfaces (c4)
-    st.querySelectorAll('.lsgy.b0,.lsgy.b1,.lsgy.b2').forEach((g,i)=>{g.classList.toggle('on',k>=1);g.classList.remove('pop');if(stepIn&&k===1){g.style.animationDelay=(i*.7)+'s';void g.offsetWidth;g.classList.add('pop')}g.classList.toggle('dim',k>=3)});
+    st.querySelectorAll('.lsc').forEach((e,i)=>{e.classList.toggle('on',k>i);e.classList.remove('in');e.style.animation='';if(stepIn&&(k===i+1||(k===2&&!i))){void e.offsetWidth;e.classList.add('in');if(k===2&&i)e.style.animation='scriin .5s cubic-bezier(.2,.8,.3,1) 2.4s backwards'}});
+    // the lake: three blue ones come up one by one and the yes-voters say so (c2, one line since round 236), the blue ones dim (c3), the red one surfaces (c4)
+    st.querySelectorAll('.lsgy.b0,.lsgy.b1,.lsgy.b2').forEach((g,i)=>{g.classList.toggle('on',k>=1);g.classList.remove('pop');if(stepIn&&k===2){g.style.animationDelay=(i*.7)+'s';void g.offsetWidth;g.classList.add('pop')}g.classList.toggle('dim',k>=3)});
     const rd=st.querySelector('.lsgy.rd');rd.classList.toggle('on',k>=4);rd.classList.remove('pop');if(stepIn&&k===4){void rd.offsetWidth;rd.classList.add('pop')}
     st.querySelectorAll('.lsbub').forEach(e=>e.remove());const L=S.lake;
     if(k===2&&L)st.querySelectorAll('.lsp[data-p]').forEach(e=>{if(S.gIn?.[e.dataset.p]?.['lkv'+L.sid]===1)e.insertAdjacentHTML('beforeend','<i class="lsbub sm">✓</i>')});
@@ -10030,7 +10024,7 @@ function lsApply(b,anim){const C=S.sc,cf=SC[C.id],B=scBeats(C.id);++C.run;clearI
     {const tr=st.querySelector('.lspan .trio');if(tr&&tr.dataset.i!==String(k>=5?2:1)){tr.outerHTML=trioHTML(k>=5?2:1);st.querySelector('.lspan .trio').dataset.i=k>=5?2:1}}
     {const sp=lsSpots().pika;if(k<5){const e=$('#lsn-pika');if(e)e.style.display='none'}else{lsNpcAt('pika',sp,'d',stepIn&&k===5,'r')}
      lsZoom(k>=5?sp:null,1.8,stepIn&&k===5);
-     lsSay('pika',k===6?'!':'',k===6?'bang':'');if(stepIn&&k===6){sfx('sfx-excl',.6);setTimeout(()=>{if(S.sc?.b===6&&cur()?.id==='s-lth')cmtCry(25,.7)},450)}}
+     lsSay('pika',k===6?'!':'',k===6?'bang':'');if(stepIn&&k===6){sfx('sfx-excl',.6);setTimeout(()=>{if(S.sc===C&&lsK(C.b).k===6&&cur()?.id==='s-lth')cmtCry(25,.7)},450)}}
     if(stepIn&&k>=3)sfx('sfx-dex-page-added',.5);
     S.lsKey=null;lsWhyPaint()}
   scType(B[b].t,anim)}
@@ -11425,21 +11419,19 @@ function buzzPhone(me,G){const Q=BZ[G.q]||BZ[0],mine=S.myG?.['bz'+G.q]??S.gIn?.[
   if(plantBtn)return `<p class="eyebrow">BUZZQUIZ · 3/3</p><h1 style="font-size:28px">${ll(genderOf(me)==='f'?'יש לך תפקיד מיוחד בשאלה הזו!':'יש לך תפקיד מיוחד בשאלה הזו!','You have a special job in this question!')}</h1>${plantBtn}`;
   return `<p class="eyebrow">BUZZQUIZ · ${G.q+1}/3</p><h1 style="font-size:26px">${esc(LL(Q.q).replace('{n}',n))}</h1><div class="bzpbtns">${Q.o.map((o,i)=>`<button class="${mine===i?'on':''}" onclick="bzAns(${G.q},${i})"><i>${o[2]}</i>${esc(LL([o[0],o[1]]))}</button>`).join('')}</div>`}
 function bzAns(q,i){if(S.game?.g!=='buzz'||S.game.ph!=='q'||S.game.q!==q)return;S.myG={...(S.myG||{}),['bz'+q]:i};try{navigator.vibrate?.(15)}catch(e){}render();S.db.doc('stage/g-'+S.me).set({['bz'+q]:i},{merge:true}).catch(()=>{})}
-// ---------- round 116: COURSE 1 ends with a POKÉ QUIZ (new rooms; ERI1 keeps BuzzQuiz): 8 questions, kahoot style (4 colours on the
-// screen and the phones; a right answer = 1, the fastest right answer = 3, into the league as 'quiz'). After questions 2, 4, 6 and 8
+// ---------- round 116: COURSE 1 ends with a POKÉ QUIZ (new rooms; ERI1 keeps BuzzQuiz): 6 questions (round 236), kahoot style (4 colours on the
+// screen and the phones; a right answer = 1, the fastest right answer = 3, into the league as 'quiz'). After questions 2, 3 and 5
 // Eyal stops and explains the evening with a picture: the 8 games and their top points, the gym race, the album (it opens on every
-// phone), the worlds. Then the WORLD DRAFT: snake order by the quiz (the leader picks first), 15 s a pick, two worlds each, the rest
+// phone). Not used since round 159: the WORLD DRAFT: snake order by the quiz (the leader picks first), 15 s a pick, two worlds each, the rest
 // stay with Eyal. stage/worlds {own:{world:pid}} = who reads that world's cards in the types, stats and evolution games. ----------
 const KQ_COL=[['#E5484D','▲'],['#2F6FD0','◆'],['#D99A00','●'],['#2E9A48','■']];
 const KQ=[
  {q:['מי הפוקימון הזה?','Who’s that Pokémon?'],img:'s1',a:1,o:[['צ׳רמנדר','Charmander'],['בולבזור','Bulbasaur'],['סקווירטל','Squirtle'],['צ׳יקוריטה','Chikorita']]},
  {q:['כמה תגים צריך מאמן כדי להיכנס לליגת הפוקימון?','How many badges does a trainer need to enter the Pokémon League?'],a:1,o:[['6','6'],['8','8'],['10','10'],['12','12']],stop:'games'},
- {q:['סאטושי טאג׳ירי, היוצר של פוקימון, קיבל את הרעיון מתחביב הילדות שלו. איזה?','Satoshi Tajiri, Pokémon’s creator, got the idea from his childhood hobby. Which one?'],a:2,o:[['דיג','Fishing'],['איסוף בולים','Collecting stamps'],['איסוף חרקים','Collecting bugs'],['משחק גולות','Playing marbles']],note:['הוא דמיין חרקים זוחלים בכבל שבין שני גיימבויים.','He imagined bugs crawling along the cable between two Game Boys.']},
- {q:['באיזו עיר מתחיל המסע במשחקי הפוקימון הראשונים?','In which town does the journey start in the first Pokémon games?'],a:3,o:[['וירידיאן','Viridian'],['פיוטר','Pewter'],['סרוליאן','Cerulean'],['פאלט','Pallet']],stop:'race'},
+ {q:['סאטושי טאג׳ירי, היוצר של פוקימון, קיבל את הרעיון מתחביב הילדות שלו. איזה?','Satoshi Tajiri, Pokémon’s creator, got the idea from his childhood hobby. Which one?'],a:2,o:[['דיג','Fishing'],['איסוף בולים','Collecting stamps'],['איסוף חרקים','Collecting bugs'],['משחק גולות','Playing marbles']],note:['הוא דמיין חרקים זוחלים בכבל שבין שני גיימבויים.','He imagined bugs crawling along the cable between two Game Boys.'],stop:'race'},
  {q:['אחרי כמה שנים אש הפך סוף סוף לאלוף העולם?','After how many years did Ash finally become world champion?'],a:3,o:[['5','5'],['12','12'],['18','18'],['25','25']],rimg:'kq-ash',note:['25 שנה, מ־1997 עד 2022. ועדיין, הוא ממשיך לשאוף להיות פוקימון מאסטר.','25 years, from 1997 to 2022. And still, he keeps aiming to be a Pokémon Master.']},
  {q:['בפברואר 2026 נמכר קלף פוקימון אחד ב־16,492,000 דולר. איזה קלף?','In February 2026 one Pokémon card sold for $16,492,000. Which card?'],a:0,o:[['פיקאצ׳ו אילוסטרייטור','Pikachu Illustrator'],['צ׳אריזרד, מהדורה ראשונה','1st Edition Charizard'],['בלסטויז, קלף ניסיון','Prototype Blastoise'],['מיו, קלף קידום','Promo Mew']],rimg:'kq-logan',note:['הקלף הכי יקר שנמכר אי פעם במכירה פומבית. ב־2021 קנה אותו ב־5.275 מיליון לוגן פול, יוטיובר ומתאבק WWE, שעלה איתו על הצוואר לזירה ברסלמניה.','The most expensive card ever sold at auction. In 2021 Logan Paul, YouTuber and WWE wrestler, bought it for 5.275 million and wore it around his neck into the ring at WrestleMania.'],stop:'album'},
- {q:['מה היה הפוקימון הראשון שעוצב אי פעם?','Which was the very first Pokémon ever designed?'],a:2,o:[['פיקאצ׳ו','Pikachu'],['מיו','Mew'],['ריידון','Rhydon'],['בולבזור','Bulbasaur']]},
- {q:['פוקימון הוא מותג המדיה שהכניס הכי הרבה כסף אי פעם. מי במקום השני?','Pokémon is the highest-grossing media franchise ever. Who is second?'],a:0,o:[['הלו קיטי','Hello Kitty'],['מיקי מאוס','Mickey Mouse'],['מלחמת הכוכבים','Star Wars'],['הארי פוטר','Harry Potter']],chart:1,stop:'worlds'}];
+ {q:['פוקימון הוא מותג המדיה שהכניס הכי הרבה כסף אי פעם. מי במקום השני?','Pokémon is the highest-grossing media franchise ever. Who is second?'],a:0,o:[['הלו קיטי','Hello Kitty'],['מיקי מאוס','Mickey Mouse'],['מלחמת הכוכבים','Star Wars'],['הארי פוטר','Harry Potter']],chart:1}];
 const KQ_FR=[['פוקימון','Pokémon',288],['הלו קיטי','Hello Kitty',88.5],['פו הדב','Winnie the Pooh',76.7],['מיקי מאוס','Mickey Mouse',74],['מלחמת הכוכבים','Star Wars',73.7],['מריו','Mario',57.3],
  ['אנפנמן','Anpanman',56.5],['נסיכות דיסני','Disney Princess',46.3],['מארוול','Marvel (MCU)',45.1],['שונן ג׳אמפ','Shōnen Jump',40],['הארי פוטר','Harry Potter',37.7],['דרגון בול','Dragon Ball',31.6]];
 // the 7 games of the evening (round 227) and the most one player can get in each (worked out from the games themselves)
@@ -11547,8 +11539,6 @@ function kqStopHTML(k){
   if(k==='album'){const ids=Object.values(castSeats()||{}).flat().filter(id=>id&&pkOK(id)),pick=[ids[3],ids[11],ids[22]].filter(Boolean);
     return `<h2 class="kqst">${ll('📖 אלבום הקלפים','📖 The card album')}</h2><div class="kqalb">${pick.map((id,i)=>pkFlip(id,{w:230,st:`transform:rotate(${(i-1)*8}deg) translateY(${i===1?-18:0}px)`})).join('')}</div>
     <p class="kqsub">${ll('האלבום נפתח עכשיו אצל כולם בטלפון. קלפים מוצאים לאורך כל הערב, ואפשר להחליף בהפסקות ובסוף.','The album is opening on everyone’s phone now. You find cards all evening, and you can trade in the breaks and at the end.')}</p>`}
-  if(k==='worlds')return `<h2 class="kqst">${ll('מאיפה באות הדמויות על הקלפים','Where the characters on the cards come from')}</h2><div class="kqwl">${kqWorlds().map(w=>`<div><img src="img/wl-${w}.webp" alt=""><b>${esc(kqWName(w))}</b></div>`).join('')}</div>
-    <p class="kqsub">${ll('כל אחד בוחר שני עולמות, ואת המשפטים של הדמויות מהם יקריא במשחקים. הכול מחכה ב־🎭 ״התסריט שלי״ בטלפון.','Everyone picks two worlds and will read their characters’ lines in the games. It is all in 🎭 “My script” on the phone.')}</p>`;
   return ''}
 function kqBoard(){const K=S.kq,R=kqRank();return `<h2 class="kqst">${ll('תוצאות החידון','The quiz results')}</h2><div class="kqrank">${R.map((p,i)=>`<div class="${i===0&&(K.sc[p.id]||0)>0?'top':''}"><i>${i+1}</i>${avHead(p,46)}<span class="kqrn">${esc(p.name)}</span><b>${K.sc[p.id]||0}</b></div>`).join('')}</div>`}
 function kqDraftHTML(){const K=S.kq,D=K.dr,i=D.picks.length,cp=person(D.ord[i]),by={};D.picks.forEach(([p,w])=>by[w]=p);const done=K.ph==='done';
@@ -11558,7 +11548,7 @@ function kqDraftHTML(){const K=S.kq,D=K.dr,i=D.picks.length,cp=person(D.ord[i]),
 function kqPaint(){const K=S.kq,cv=$('#cv');if(!K||cur()?.kind!=='kq'||!cv)return;const Q=KQ[K.q];let h='';
   const head=t=>`<div class="kqhead"><b>POKÉ QUIZ</b><span>${t}</span></div>`;
   if(K.ph==='intro'&&!ROOM.legacy){h=head('');gcShow('quiz',gcard('quiz',[ll(`${KQ.length} שאלות, עונים בטלפון.`,`${KQ.length} questions, answered on your phone.`),ll('תשובה נכונה = פוקה בול. הכי מהיר שצדק = אולטרה בול.','A right answer = a Poké Ball. The fastest right answer = an Ultra Ball.')],{go:0,balls:[[3,ll('נכון','right')],[1,ll('הכי מהיר','fastest')]]}))}
-  else if(K.ph==='intro0')h=head('')+`<div class="kqmid"><p class="kqbig">${ll('חידון פוקימון! 8 שאלות','A Pokémon quiz! 8 questions')}</p><p class="kqsub">${ll('עונים בטלפון. תשובה נכונה = פוקה בול, הכי מהיר שצדק = אולטרה בול.','Answer on your phone. A right answer = a Poké Ball, the fastest right answer = an Ultra Ball.')}</p><div class="kqrace sm">${[3,1].map(i=>`<div><img src="img/${QBALL[i][0]}.webp" alt=""><b>${QBALL[i][2]}</b></div>`).join('')}</div></div>`;
+  else if(K.ph==='intro0')h=head('')+`<div class="kqmid"><p class="kqbig">${ll('חידון פוקימון! 6 שאלות','A Pokémon quiz! 6 questions')}</p><p class="kqsub">${ll('עונים בטלפון. תשובה נכונה = פוקה בול, הכי מהיר שצדק = אולטרה בול.','Answer on your phone. A right answer = a Poké Ball, the fastest right answer = an Ultra Ball.')}</p><div class="kqrace sm">${[3,1].map(i=>`<div><img src="img/${QBALL[i][0]}.webp" alt=""><b>${QBALL[i][2]}</b></div>`).join('')}</div></div>`;
   else if(K.ph==='q'||K.ph==='rev'){const rev=K.ph==='rev',n=Object.keys(K.seen[K.q]||{}).length,f=rev&&person(K.fast[K.q]);
     h=head(ll(`שאלה ${K.q+1} מתוך ${KQ.length}`,`Question ${K.q+1} of ${KQ.length}`))+`<h2 class="kqq">${esc(LL(Q.q))}</h2>${Q.img?`<img class="kqimg${rev?'':' sil'}" src="img/${Q.img}.webp" alt="">`:''}
       ${rev&&Q.chart?kqChart():kqOpts(Q,K,rev)}${rev&&Q.rimg?`<img class="kqrimg" src="img/${Q.rimg}.webp" alt="">`:''}${rev&&Q.note?`<p class="kqnote">${esc(LL(Q.note))}</p>`:''}
@@ -11576,14 +11566,14 @@ function kqPaint(){const K=S.kq,cv=$('#cv');if(!K||cur()?.kind!=='kq'||!cv)retur
 // ----- the phone -----
 function kqPhone(me,G){const mine=v=>S.myG?.[v]??S.gIn?.[me.id]?.[v],eb=`<p class="eyebrow">POKÉ QUIZ${G.ph==='q'||G.ph==='rev'?` · ${G.q+1}/${KQ.length}`:''}</p>`,Q=KQ[G.q]||KQ[0],sc=G.sc?.[me.id]||0;
   if(G.ph==='intro')return gcPh('quiz',ll(`${KQ.length} שאלות. תשובה נכונה = פוקה בול, הכי מהיר שצדק = אולטרה בול. השאלה תופיע כאן.`,`${KQ.length} questions. A right answer = a Poké Ball, the fastest right answer = an Ultra Ball. The question shows up here.`));
-  if(G.ph==='intro0')return eb+`<h1>${ll('חידון פוקימון!','A Pokémon quiz!')}</h1><p class="muted">${ll('8 שאלות. תשובה נכונה = פוקה בול, הכי מהיר שצדק = אולטרה בול. השאלה תופיע כאן.','8 questions. A right answer = a Poké Ball, the fastest right answer = an Ultra Ball. The question shows up here.')}</p>`;
+  if(G.ph==='intro0')return eb+`<h1>${ll('חידון פוקימון!','A Pokémon quiz!')}</h1><p class="muted">${ll('6 שאלות. תשובה נכונה = פוקה בול, הכי מהיר שצדק = אולטרה בול. השאלה תופיע כאן.','6 questions. A right answer = a Poké Ball, the fastest right answer = an Ultra Ball. The question shows up here.')}</p>`;
   if(G.ph==='q'){const v=mine('kq'+G.q);if(v>=0&&v<4)return eb+`<h1 style="font-size:24px">${esc(LL(Q.q))}</h1><div class="kqpick" style="--c:${KQ_COL[v][0]}"><i>${KQ_COL[v][1]}</i>${esc(LL(Q.o[v]))}</div><p class="muted">${ll('נעול. מחכים לכולם…','Locked in. Waiting for everyone…')}</p>`;
     return eb+`<h1 style="font-size:24px">${esc(LL(Q.q))}</h1><div class="kqpb">${Q.o.map((o,i)=>`<button style="--c:${KQ_COL[i][0]}" onclick="kqAns(${G.q},${i})"><i>${KQ_COL[i][1]}</i>${esc(LL(o))}</button>`).join('')}</div>`}
   if(G.ph==='rev'){const v=mine('kq'+G.q),ok=v===Q.a,fast=G.fast===me.id;
     return eb+`<div class="kqres ${ok?'ok':'no'}"><b>${fast?ll('⚡ הכי מהיר!','⚡ Fastest!'):ok?ll('✔ צדקת!','✔ Right!'):v>=0?ll('✘ לא הפעם','✘ Not this time'):ll('לא הספקת','Too late')}</b>${ok?`<img src="img/${QBALL[fast?1:3][0]}.webp" alt="">`:''}<span>${ll('התשובה','The answer')}: ${esc(LL(Q.o[Q.a]))}</span></div><p class="muted">${ll('הנקודות שלך בחידון','Your quiz points')}: <b>${sc}</b></p>`}
   if(G.ph==='stop'){const k=Q.stop;if(k==='album'&&S.kqAlb!==S.state?.eve){S.kqAlb=S.state?.eve;setTimeout(()=>{try{albOpen()}catch(e){}},400)}
-    const ic={games:'gm-quiz',race:'gm-walk',album:'gm-mem',worlds:'wl-hp'}[k];
-    return eb+`<div class="kqstp"><img src="img/${ic}.webp" alt=""><h1 style="font-size:26px">${ll('אייל מסביר. תסתכלו על המסך','Eyal is explaining. Look at the screen')}</h1>${k==='album'?`<button class="btn" onclick="albOpen()">📖 ${ll('פתיחת האלבום','Open the album')}</button>`:''}${k==='worlds'?`<p class="muted">${ll('עוד רגע כל אחד בוחר שני עולמות. את המשפטים של הדמויות מהם תקריאו במשחקים.','In a moment everyone picks two worlds. You will read their characters’ lines in the games.')}</p>`:''}</div>`}
+    const ic={games:'gm-quiz',race:'gm-walk',album:'gm-mem'}[k];
+    return eb+`<div class="kqstp"><img src="img/${ic}.webp" alt=""><h1 style="font-size:26px">${ll('אייל מסביר. תסתכלו על המסך','Eyal is explaining. Look at the screen')}</h1>${k==='album'?`<button class="btn" onclick="albOpen()">📖 ${ll('פתיחת האלבום','Open the album')}</button>`:''}</div>`}
   if(G.ph==='board')return eb+`<h1>${ll('החידון נגמר!','The quiz is over!')}</h1><p style="font-size:22px">${ll('הנקודות שלך','Your points')}: <b>${sc}</b></p>`;
   if(G.ph==='draft'||G.ph==='done'){const D=G.dr||{},T=D.taken||{},myW=Object.keys(T).filter(w=>T[w]===me.id),myT=G.ph==='draft'&&D.cur===me.id,cp=person(D.cur),left=(D.ord||[]).slice(D.i||0).indexOf(me.id),inOrd=(D.ord||[]).includes(me.id);
     const minec=myW.length?`<div class="kqmy">${myW.map(w=>`<span><img src="img/wl-${w}.webp" alt="">${esc(kqWName(w))}</span>`).join('')}</div>`:'',eb2=`<p class="eyebrow">${ll('בחירת העולמות','THE WORLD DRAFT')}</p>`;
@@ -14803,6 +14793,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 235 · 24/12 17:55';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 236 · 25/12 04:36';document.body.appendChild(t)}
 boot();
 </script>
