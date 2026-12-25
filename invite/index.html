@@ -963,8 +963,8 @@ function pLetter(){return `<article class="paper">
   </article>${tvBlock()}${AFTER()?'':`<p class="hint2">${H('letterNext')}</p>`}${GROUP?`<button class="restart" style="order:0" id="notme">${H('notMe')}</button>`:''}`}
 
 // the trailer: a small TV under the letter; nothing is loaded before the tap, and the music steps aside
-function tvBlock(){return `<section class="tvb"><div class="tv"><i class="ant"></i><div class="tvs" id="tvs"><button id="tvgo" aria-label="${esc(T('tvT'))}"><img src="img/trailer.webp?v=31" alt=""><i class="play"></i></button></div><i class="kn"></i></div><p><b>${H('tvT')}</b><small>${H('tvSub')}</small></p></section>`}
-function bindLetter(){$('#tvgo')?.addEventListener('click',()=>{sfx('a',.4);mus(false);const b=$('#tvs');b.innerHTML='<video src="vid/trailer.mp4?v=31" poster="img/trailer.webp?v=31" controls playsinline autoplay></video>';const v=b.querySelector('video');v.play().catch(()=>{});
+function tvBlock(){return `<section class="tvb"><div class="tv"><i class="ant"></i><div class="tvs" id="tvs"><button id="tvgo" aria-label="${esc(T('tvT'))}"><img src="img/trailer.webp?v=36" alt=""><i class="play"></i></button></div><i class="kn"></i></div><p><b>${H('tvT')}</b><small>${H('tvSub')}</small></p></section>`}
+function bindLetter(){$('#tvgo')?.addEventListener('click',()=>{sfx('a',.4);mus(false);const b=$('#tvs');b.innerHTML='<video src="vid/trailer.mp4?v=36" poster="img/trailer.webp?v=36" controls playsinline autoplay></video>';const v=b.querySelector('video');v.play().catch(()=>{});
   v.addEventListener('play',()=>mus(false));['pause','ended'].forEach(k=>v.addEventListener(k,()=>{if(v.isConnected&&!v.seeking&&(k==='ended'||v.paused))mus(true)}));v.addEventListener('error',()=>{toast(T('tvFail'));mus(true);b.closest('.tvb').outerHTML=tvBlock();bindLetter()})})}
 
 // ---- 2. the route: the evening is the badge route through Kanto; Dragonite flies you from stop to stop ----
