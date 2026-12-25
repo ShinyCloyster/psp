@@ -1734,7 +1734,7 @@ body.rdpad #app{padding-bottom:var(--rdpad)!important}
 .chpick span{display:flex;flex-direction:column;font-weight:700}.chpick small{color:var(--muted);font-weight:400;font-size:11px;direction:ltr;text-align:start}.chpick em,.chg em.chq{font-style:normal;color:#B26A00}
 .chmi{display:inline-block;position:relative;flex:none}.chmi.none{background:#eee;border-radius:8px;text-align:center;color:#999;font-style:normal;line-height:40px}
 .chbig{height:64px;max-width:70px;object-fit:contain;image-rendering:pixelated}.chbig.none{font-size:11px;color:#C62828;height:auto;max-width:none}
-.chrev{border:none;background:#eef;border-radius:50%;width:30px;height:30px;font-size:16px;cursor:pointer}.chdupm{width:100%;margin:0;color:#C62828;font-size:13px;font-weight:700}.chup{display:flex;gap:6px;width:100%}
+.chrev{border:none;background:#eef;border-radius:50%;width:30px;height:30px;font-size:16px;cursor:pointer}.chtch{background:#E3F4E6;color:#1F6B35;border-radius:10px;padding:3px 9px;font-size:12px;font-weight:700}.chdupm{width:100%;margin:0;color:#C62828;font-size:13px;font-weight:700}.chup{display:flex;gap:6px;width:100%}
 .chpv summary{font-size:12px;color:var(--muted);cursor:pointer;margin:-2px 0 4px 8px}.chprev{display:flex;align-items:flex-end;gap:8px;background:#302029;border-radius:12px;padding:8px 10px 10px;margin:0 0 8px}
 .chprev img{height:90px;image-rendering:pixelated}.chprev div{flex:1;background:#fff;border:3px solid #6B4F5F;border-radius:10px;padding:6px 10px}.chprev b{display:inline-block;background:#E53935;color:#fff;border-radius:6px;padding:1px 8px;font-size:13px;margin-top:-18px}.chprev p{margin:4px 0 0;font-size:14px}
 .chtr{border-top:1px dashed #ddd;padding-top:8px;margin-top:8px}.chtl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.chtl label{font-weight:700}.chtl input{flex:1;min-width:150px}.chtl small{width:100%}
@@ -3676,7 +3676,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1798169407';
+const BUILDV='1798174532';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -6382,7 +6382,7 @@ function edStar(g){const s=$('#edcs'),E=S.ed;if(!s||!E?.sh||s.querySelector(`[da
   s.insertAdjacentHTML('beforeend',`<g data-g="${g.i}"><g class="s" style="animation-delay:${-g.i*.4}s"><circle cx="${x}" cy="${y}" r="22" fill="${g.c}" opacity=".5"/><path transform="translate(${x} ${y})" d="M0-15 4-4 15 0 4 4 0 15-4 4-15 0-4-4Z" fill="#fff"/></g><text x="${x+h*32}" y="${y+Math.sin(a)*30+9}" text-anchor="${h>.35?'start':h<-.35?'end':'middle'}">${esc(g.p.name)}</text></g>`)}
 // home: whoever everybody met tonight waits there, in three groups with a name over each
 function edHome(z,E){E.home=1;z(3900,()=>{E.dir='d';E.W.forEach((o,i)=>setTimeout(()=>edHop(o.e),i*70));sfx('sfx-cheer',.35)});edCrowd(E,z)}
-function edCrowd(E,z){E.back=[];const has=r=>[...E.ids].some(i=>r.test(i)),T=[[260,mgCast()[0].concat('oakx'),ll('הפרופסורים','The professors'),has(/^op-/)],[960,['cpmon','cpcha','cpros','cprac','cpjoe','cppho'],ll('החברים','Friends'),has(/^(ep|ap)-|^o-friends/)],[1600,['ash','rkpika'],ll('אש ופיקאצ׳ו','Ash and Pikachu'),has(/^s-(lake|pika)/)]];
+function edCrowd(E,z){E.back=[];const has=r=>[...E.ids].some(i=>r.test(i)),T=[[260,mgCast()[0].concat('oakx'),mgCast()[0].length?ll('הפרופסורים','The professors'):endName().replace(/\u2063/g,''),has(/^op-/)],[960,['cpmon','cpcha','cpros','cprac','cpjoe','cppho'],ll('החברים','Friends'),has(/^(ep|ap)-|^o-friends/)],[1600,['ash','rkpika'],ll('אש ופיקאצ׳ו','Ash and Pikachu'),has(/^s-(lake|pika)/)]];
   T.forEach(([cx,L,nm,on],q)=>{if(!on)return;const w=104,hi=E.W.length>8?64:0,t=document.createElement('b');t.className='edgn';t.textContent=nm;t.style.cssText=`left:${cx}px;top:${716-hi}px`;$('#edwk').appendChild(t);
     L.forEach((k,i)=>{const e=edMini(k),x=cx+(i-(L.length-1)/2)*w;e.style.cssText=`left:${x}px;top:${872-hi}px;z-index:500`;$('#edwk').appendChild(e);E.back.push(e);if(!z){edFace(e,E.dir==='u'?'u':'d',0);return}
       // they stand there waiting while the town slides in with the last steps
@@ -7590,7 +7590,7 @@ function twLeg(it,i){const L=twLegsOf(it.id)[i];let tw=S.tw;
   if(S.twPrev&&S.twPrev!==L.town&&inOut){sfx('sfx-door',.6);cv.insertAdjacentHTML('beforeend','<i class="twblink"></i>');setTimeout(()=>$('.twblink')?.remove(),700)}S.twPrev=L.town;
   const rk=call&&L.rocket;if(rk)twRkRide(tw);
   music(rk?'mus-rocket':TW_MUS[L.town]||'mus-route101',{vol:.2});if(L.place)trNpc(trNum());else if(TR_PLACE[L.town])trNpc(trLast());
-  const ldTo=TW_LEAD[it.id]||(L.via&&TW_LEAD[L.via]);tw.lead=!!(L.anim&&(i===0||L.via)&&(L.from==='door'||L.from==='bld')&&ldTo&&who);if(tw.lead)lwLead(who,ldTo);
+  const ldTo=TW_LEAD[it.id]||(L.via&&TW_LEAD[L.via])||(TW_PART[it.id]&&prCont(TW_PART[it.id])?'exit':0);tw.lead=!!(L.anim&&(i===0||L.via)&&(L.from==='door'||L.from==='bld')&&ldTo&&who);if(tw.lead)lwLead(who,ldTo);
   if(call){const fin=()=>{if(S.tw!==tw||cur()!==it||tw.ph!=='intro')return;tw.ph='go';tw.end=Date.now()+dur+(tw.extra||0);twMarks();gamePub()};if(rk)twRocket(it,tw,who,fin);else lwCall(who,fin)}
   if(L.anim){$('#twhud')?.classList.add('hide');twAuto(it,L)}gamePub()}
 // FireRed: every map plays its own town's theme (Cerulean and Fuchsia share one, Saffron uses Pewter's, as in the game; the climb to the League is Victory Road)
@@ -7653,6 +7653,7 @@ const TW_VIA={'w-celadon':'w-ssanne','w-saffron':'w-tower','w-viridian':'w-mansi
 // everyone to the town's exit; they never go to a trainer: Oak in Vermilion turns east toward Celadon instead of the ship, Bill heads for Cinnabar's exit, not the Mansion.
 // Sheets: img/lw-<name>.png (app/lect_build.py: rows d/l/r/u, stand + 2 steps, cell size below, shown 2x); Oak uses his own sheet.
 const LW={eyal:[21,32],bill:[25,33],turo:[21,32]},LW_NAME={eyal:['אייל','EYAL'],oak:['פרופ׳ אוק','PROF. OAK'],turo:['פרופ׳ טורו','PROF. TURO'],bill:['ביל','BILL']};
+const TW_PART={'w-vermilion':2,'w-fuchsia':3,'w-cinnabar':4};   // round 239: the walks into a new part
 const TW_LEAD={'w-hall':'bld','w-cerulean':'exit','w-ssanne':[[47,18],[47,19],[47,17]],'w-tower':'exit','w-mansion':'exit'};
 const lwWho=()=>{const p=partNow();return p===2?'oak':LECT_MINI[p]||null};
 function lwSprite(who,d,f){if(who==='umbreon')return `width:46px;height:46px;background-image:url(img/ow-umbreon.png);background-size:92px 184px;background-position:${-(f%2)*46}px ${-'dlru'.indexOf(d)*46}px`;  // round 155
@@ -7727,7 +7728,7 @@ function dnMake(tw,x,y,d){const on=$('#twon');if(!on)return null;on.insertAdjace
   D.to=(x1,y1,ms,end,up)=>{const x0=D.x,y0=D.y,u0=D.up,t0=performance.now(),st=t=>{if(!D.el.isConnected||S.tw!==tw)return;const k=Math.min(1,Math.max(0,(t-t0)/ms)),e=k<.5?2*k*k:1-2*(1-k)*(1-k);D.x=x0+(x1-x0)*e;D.y=y0+(y1-y0)*e;if(up!=null)D.up=u0+(up-u0)*e;k<1?requestAnimationFrame(st):end?.()};requestAnimationFrame(st)};return D}
 // arriving at Cinnabar: he hovers over the shore in front of the riders and welcomes them, while Team Rocket carry the chairs out behind his back; then in to the gym
 function twDragon(tw,done){const it=cur(),D=dnMake(tw,30.6,6,'d');if(!D)return done();const live=()=>S.tw===tw&&cur()===it&&D.el.isConnected,at=(ms,f)=>setTimeout(()=>{if(live())f()},ms);cmtCry(149,.5);
-  D.to(30.9,23.6,1200,()=>{D.d='r';$('#cv')?.insertAdjacentHTML('beforeend',`<div class="twsay" dir="${EN?'ltr':'rtl'}"><img src="img/tr-bill.webp" alt=""><b class="scname">${ll('ביל','BILL')}</b><p>${ll('ברוכים הבאים לסינבאר! אני ביל. הג׳ים מוכן, הכיסאות מסודרים. נתראה בפנים!','Welcome to Cinnabar! I’m Bill. The gym is ready, the chairs are all set. See you inside!')}</p></div>`);sfx('sfx-excl',.5)});
+  D.to(30.9,23.6,1200,()=>{D.d='r';$('#cv')?.insertAdjacentHTML('beforeend',`<div class="twsay" dir="${EN?'ltr':'rtl'}"><img src="img/tr-bill.webp" alt=""><b class="scname">${ll('ביל','BILL')}</b><p>${(h=>ll(`ברוכים הבאים לסינבאר! ${h[0]}הג׳ים מוכן, הכיסאות מסודרים. נתראה בפנים!`,`Welcome to Cinnabar! ${h[1]}The gym is ready, the chairs are all set. See you inside!`))(prHi(4,'אני ביל. ','I’m Bill. '))}</p></div>`);sfx('sfx-excl',.5)});
   at(8500,()=>{$('.twsay')?.classList.add('out');D.d='l';D.to(28,18.6,900,()=>{D.d='u';D.to(28,18.2,250,()=>{const L=lwMake('bill',28,18.4,'u');D.bill=0;D.d='d';D.to(31,-6,1100,()=>D.el.remove(),1);if(!L)return done();
     lwWalk(L,[[28,18.4],[28,17]],3.4,125,()=>{L.el.classList.add('gone');sfx('sfx-door',.4);setTimeout(()=>{L.el.remove();$('.twsay')?.remove();done()},380)})},0)})})}
 // leaving Cinnabar: Dragonite comes out of its ball at the end of the pier, he climbs on and flies north; everyone surfs after him
@@ -8036,12 +8037,12 @@ const SC={
       ['fly',`שמונה תגים, ${nT?scTrs(nT)+' בדרך, ':''}ובסוף: היכל התהילה. התחנה הראשונה: היכרות, ואז השאלון.`,`Eight badges, ${nT?scTrs(nT)+' on the way, ':''}and at the end: the Hall of Fame. First stop: introductions, then the questionnaire.`],
       ['tile','אבל קודם, מתחילים מההתחלה: מי אנחנו.','But first, from the very beginning: who we are.']]},
   'op-2':{part:2,town:'vermilion',drop:['x-part-2','s-divider'],div:'s-divider',name:['פרופ׳ אוק','PROF. OAK'],zoom:[119,65,1.4],
-    lines:(n,town)=>[['gym',`ברוכים הבאים ל${town}! אני פרופסור אוק, המרצה שלכם בחלק השני.`,`Welcome to ${town}! I'm Professor Oak, your lecturer for part two.`],
+    lines:(n,town,nT,ti,hi=prHi(2,'אני פרופסור אוק, המרצה שלכם בחלק השני.',"I'm Professor Oak, your lecturer for part two."))=>[['gym',`ברוכים הבאים ל${town}! ${hi[0]}`,`Welcome to ${town}! ${hi[1]}`],
       ['fly','שני תגים בכיס! בחלק הזה: מה זה מדע, ואיך הסוציולוגיה מסתכלת על אנשים.','Two badges in the bag! In this part: what science is, and how sociology looks at people.'],
       ['tile','נתחיל בשלוש שאלות: מה זה מדע, מה זו תיאוריה, ומה זו פרדיגמה.','We start with three questions: what is science, what is a theory, and what is a paradigm.'],
       [0,'ובשביל זה, אני שולח אתכם לשטח: לאגם הזעם!','And for that, I am sending you into the field: to the Lake of Rage!']]},
   'op-3':{part:3,town:'fuchsia',drop:['x-part-3','f-divider'],div:'f-divider',name:['פרופ׳ טורו','PROF. TURO'],zoom:[135,78,1.4],vis:s=>s?.querySelector('img[src*="img/t-"]')?.parentElement,
-    lines:(n,town)=>[['gym',`ברוכים הבאים ל${town}! אני פרופסור טורו, המרצה שלכם בחלק השלישי.`,`Welcome to ${town}! I'm Professor Turo, your lecturer for part three.`],
+    lines:(n,town,nT,ti,hi=prHi(3,'אני פרופסור טורו, המרצה שלכם בחלק השלישי.',"I'm Professor Turo, your lecturer for part three."))=>[['gym',`ברוכים הבאים ל${town}! ${hi[0]}`,`Welcome to ${town}! ${hi[1]}`],
       ['fly','ארבעה תגים בכיס!','Four badges in the bag!'],
       ['tile','סוג הוא הכוח שאדם מביא לעולם, וגם המפה של מי משפיע עליו ועל מי הוא משפיע.','A type is the power a person brings into the world, and also the map of who affects them and whom they affect.'],
       [0,'מתחילים בתשעת הסוגים ה״מיוחדים״: במשחקים הישנים, כל המתקפות שלהם היו Special.','We start with the nine "special" types: in the old games, all their attacks were Special.']]},
@@ -8982,6 +8983,8 @@ let RDX=null;  // the Lab works on another room's casting: {ppl,sj,roles,cast}
 const rdA=()=>RDX||S.assets?.roles,rdPpl=()=>RDX?RDX.ppl:rdPeople(),rdSj=()=>RDX?RDX.sj:subjId(),rdPer=id=>!id?null:RDX?RDX.ppl.find(p=>p.id===id):person(id);
 const rdProfId=k=>RDX?(S.cs?.ch?.prof?.[RD_PR.indexOf(k)]||PROF_DEFAULT[RD_PR.indexOf(k)]):prId(k);
 function rdIn(lab,f){const o=RDX;RDX=lab?S.cs?.rd||null:null;try{return f()}finally{RDX=o}}
+// round 239: a professor who teaches several parts is one character here: the first of their slots (rdCan) holds the voice of all of them
+const rdCan=k=>{const i=RD_PR.indexOf(k);if(i<1||ROOM.legacy&&!RDX)return k;const id=rdProfId(k);return RD_PR.find(q=>rdProfId(q)===id)||k},rdOne=k=>rdCan(k)===k,rdSame=k=>RD_PR.includes(k)?RD_PR.filter(q=>rdCan(q)===rdCan(k)):[k];
 const rdSlot=sc=>sc==='mw-gate'?'eyal':RD_PR[(SC[sc]?.part||1)-1];
 const rdLines=sc=>sc==='ep-2'?CP_L().map(l=>l[0][0]==='x'?[l[0],...cpQ(l[0]).t,...l.slice(3)]:l):sc==='rk-4'?RK_L():SC[sc].town?SC[sc].lines(subjectName(),ll(...(TW_NAME[SC[sc].town]||['','']))):SC[sc].lines();
 const rdW=(l,sc)=>{const w=l[3]||'oak';return rdLect(w)?rdSlot(sc):w};
@@ -8992,14 +8995,15 @@ function nrWho(sc,k){if(!NR_W[sc]){try{NR_W[sc]=Object.fromEntries(rdLines(sc).m
 const nrPlays=(sc,k)=>nrOf0(sc,k)&&nrWho(sc,k).every(q=>rdV(q)==='rec');
 // a character's lines in the evening and how many are recorded: {n, r, f: a file to listen to}
 const RD_CN={};
-function rdCnt(k){if(k.startsWith('w:')){const L=crdAll().filter(e=>'w:'+e.w===k),R=L.filter(e=>crdSec(e));return {n:L.length,r:R.length,f:R[0]?crdFile(R[0]):''}}
+function rdCnt(k){const S0=rdSame(k);if(S0.length>1){const L=S0.map(rdCnt1);return {n:L.reduce((a,o)=>a+o.n,0),r:L.reduce((a,o)=>a+o.r,0),f:L.map(o=>o.f).find(Boolean)||''}}return rdCnt1(k)}
+function rdCnt1(k){if(k.startsWith('w:')){const L=crdAll().filter(e=>'w:'+e.w===k),R=L.filter(e=>crdSec(e));return {n:L.length,r:R.length,f:R[0]?crdFile(R[0]):''}}
   const c=(EN?'e':'h')+k;if(RD_CN[c])return RD_CN[c];const o={n:0,r:0,f:''};
   RD_ALL.forEach(sc=>{if(!SC[sc]||!rdScIs(k,sc))return;rdLines(sc).forEach(l=>{const t=String(l[1]||'').trim();if(!t||t==='…'||!rdKeysOf(l,sc).includes(k))return;o.n++;
     const e=(EN?NR_EN:NARR)[sc]?.[l[0]];if(e){o.r++;if(nrWho(sc,l[0]).length===1&&(!o.f||e[1]>o.s)){o.f='nr/'+e[0]+'.mp3';o.s=e[1]}}})});
   if(k==='turo'||k==='bill')Object.entries(TK).forEach(([id,T])=>{if(T.who===k&&id!=='g-bst')o.n+=T.lines.length});
   return RD_CN[c]=o}
 // the voice of a character: 'rec' | 'none' | '' (the host) | a player's id
-function rdV(k){const A=rdA(),w=k.startsWith('w:');let v=A?.cast?.[k];
+function rdV(k){k=rdCan(k);const A=rdA(),w=k.startsWith('w:');let v=A?.cast?.[k];
   if(v==null||(v&&v!=='rec'&&v!=='none'&&!rdPer(v)))v=w?((!RDX&&wOwn(k.slice(2)))||'none'):RD_PR.includes(k)?'':RD_FR.includes(k)?rdRoles()[k]:'rec';
   if(v==='rec'&&!(w&&(RDX||!NRD))&&!rdCnt(k).r)v=w?'none':'';return v}
 const rdPid=k=>{const v=rdV(k);return v&&v!=='rec'&&v!=='none'?v:''};
@@ -9035,7 +9039,7 @@ function crdListPub(){if(ROOM.legacy||!S.db||S.wown===undefined||S.kq?.ph==='dra
   const O=S.wown,same=O&&(O.eve||'')===eve;if(same&&O.lk===k)return;S.db.doc('stage/worlds').set(same?{...O,cards:L,lk:k}:{own:{},eve,done:false,cards:L,lk:k}).catch(()=>{S.crdLK=''})}
 // ---- saving
 function rdPut(ks,v){const A=rdA()||{},cast={...(A.cast||{})};let R=A.roles?{...A.roles}:null;
-  ks.forEach(k=>{const f=RD_FR.includes(k);if(v===undefined){delete cast[k];if(f&&R)R[k]=rdAuto(rdPpl(),rdSj(),RDX?S.cs.room:String(ROOM.code||''))[k]}
+  ks.forEach(k=>{k=rdCan(k);const f=RD_FR.includes(k);if(v===undefined){delete cast[k];if(f&&R)R[k]=rdAuto(rdPpl(),rdSj(),RDX?S.cs.room:String(ROOM.code||''))[k]}
     else if(f&&v!=='rec'&&v!=='none'){delete cast[k];R=R||rdRoles();R[k]=v}else cast[k]=v});
   rdStore(cast,R)}
 function rdStore(cast,R){if(RDX){RDX.cast=cast;if(R)RDX.roles=R;rdLabSave();return}if(!S.db)return;
@@ -9047,14 +9051,14 @@ function rdTeamTog(id,lab){rdIn(lab,()=>{const R=rdRoles(),T=rdTeam();
   else{const f=RD_RK.find((x,i)=>!R[x]||RD_RK.findIndex(y=>R[y]===R[x])!==i);if(!f){toast(ll('כבר יש שלושה. קודם מורידים מישהו מהצוות.','There are already three. Take someone off the team first.'));return}R[f]=id}
   rdStore({...(rdA()?.cast||{})},R)});if(!lab){if(isScreen())renderPanel();else render()}}
 const rdTeamBtn=(id,lab)=>id===rdSj()?`<span class="rdtm no">${ll('הנבדק','The subject')}</span>`:`<button type="button" class="rdtm${rdTeam().includes(id)?' on':''}" aria-pressed="${rdTeam().includes(id)}" onclick="event.stopPropagation();rdTeamTog('${esc(id)}',${lab?1:0})">${ll('צוות רוקט','Team Rocket')}</button>`;
-const rdReads=id=>RD_VK.filter(k=>rdPid(k)===id).map(rdName).concat([...new Set(crdAll().map(e=>e.w))].filter(w=>rdPid('w:'+w)===id).map(kqWName));
+const rdReads=id=>RD_VK.filter(k=>rdOne(k)&&rdPid(k)===id).map(rdName).concat([...new Set(crdAll().map(e=>e.w))].filter(w=>rdPid('w:'+w)===id).map(kqWName));
 // ---- the page
 const rdWorlds=()=>RDX?(CAST?.worlds||[]).map(w=>w[0]):[...new Set(crdAll().map(e=>e.w))].sort((a,b)=>kqWName(a).localeCompare(kqWName(b),EN?'en':'he'));
-const rdGroups=()=>[['pr',ll('הפרופסורים','The professors'),RD_PR],['rk',ll('צוות רוקט','Team Rocket'),RD_RK],['fr',ll('חברים','Friends'),RD_FR.concat('fq')],['gl',ll('דמויות פוקימון','Pokémon characters'),RD_GL],['cd',ll('הקלפים, לפי עולם','The cards, by world'),rdWorlds().map(w=>'w:'+w)]];
+const rdGroups=()=>[['pr',ll('הפרופסורים','The professors'),RD_PR.filter(rdOne)],['rk',ll('צוות רוקט','Team Rocket'),RD_RK],['fr',ll('חברים','Friends'),RD_FR.concat('fq')],['gl',ll('דמויות פוקימון','Pokémon characters'),RD_GL],['cd',ll('הקלפים, לפי עולם','The cards, by world'),rdWorlds().map(w=>'w:'+w)]];
 const rdNm=k=>k.startsWith('w:')?kqWName(k.slice(2)):rdName(k);
 const rdPic=(k,h)=>k.startsWith('w:')?`<img class="rdfc" src="img/wl-${esc(k.slice(2))}.webp" alt="" style="height:${h}px">`:rdFace(k,h);
 function rdSub(k){const c=rdCnt(k),w=k.startsWith('w:'),i=RD_PR.indexOf(k),n=w?(RDX?'':c.n===1?ll('קלף אחד','1 card'):ll(`${c.n} קלפים`,`${c.n} cards`)):c.n===1?ll('משפט אחד','1 line'):ll(`${c.n} משפטים`,`${c.n} lines`);
-  return [i>=0?ll('חלק '+(i+1),'Part '+(i+1)):'',n,RDX&&w?'':c.r===0?(i>=0?'':ll('אין הקלטות','no recordings')):c.r>=c.n?(c.n===1?ll('מוקלט','recorded'):ll('הכול מוקלט','all recorded')):ll(`${c.r} מוקלטים`,`${c.r} recorded`)].filter(Boolean).join(' · ')}
+  const ps=rdSame(k).map(q=>RD_PR.indexOf(q)+1).join(', ');return [i>=0?(ps.length>1?ll('חלקים '+ps,'Parts '+ps):ll('חלק '+ps,'Part '+ps)):'',n,RDX&&w?'':c.r===0?(i>=0?'':ll('אין הקלטות','no recordings')):c.r>=c.n?(c.n===1?ll('מוקלט','recorded'):ll('הכול מוקלט','all recorded')):ll(`${c.r} מוקלטים`,`${c.r} recorded`)].filter(Boolean).join(' · ')}
 const rdVName=v=>v==='rec'?ll('קול מוקלט','Recorded'):v==='none'?ll('אף אחד','Nobody'):v?(rdPer(v)?.name||'?'):ll('המנחה','The host');
 const rdVCls=v=>v==='rec'?'rec':v==='none'?'none':v?'pl':'host';
 function rdRowHTML(k,lab){const U=rdU(),on=U.sel?.has(k),v=rdV(k),away=!lab&&rdPid(k)&&S.joinedLoaded&&!S.joined?.has(v);
@@ -9110,7 +9114,7 @@ function rdSheetHTML(k){const m=k==='m',g=m||k.startsWith('g:'),ks=rdShK(k),vs=n
     <button type="button" class="rddf" data-rv="def">${k==='g:fr'?ll('חזרה לחלוקה המקורית','Back to the original casting'):ll('חזרה לברירת המחדל','Back to the default')}</button></div>`}
 // ---- the Lab
 function rdLabHTML(C){if(!C.room)return '';if(!C.rd)return `<div class="card"><p class="muted" style="margin:0">טוען את תפקידי ההקראה…</p></div>`;if(!NRD)nrdLoad();
-  return rdIn(1,()=>{const L=C.rd.ppl.map(p=>{const ks=RD_VK.filter(k=>rdPid(k)===p.id),ws=rdWorlds().filter(w=>rdPid('w:'+w)===p.id);return `<div class="rdlp"><b><bdi>${esc(p.name)}</bdi></b><span>${ks.map(k=>`${esc(rdName(k))} ${rdCnt(k).n}`).concat(ws.map(w=>esc(kqWName(w)))).join(' · ')||'<span class="muted">בלי תפקיד הקראה</span>'}</span>${rdTeamBtn(p.id,1)}</div>`}).join('');
+  return rdIn(1,()=>{const L=C.rd.ppl.map(p=>{const ks=RD_VK.filter(k=>rdOne(k)&&rdPid(k)===p.id),ws=rdWorlds().filter(w=>rdPid('w:'+w)===p.id);return `<div class="rdlp"><b><bdi>${esc(p.name)}</bdi></b><span>${ks.map(k=>`${esc(rdName(k))} ${rdCnt(k).n}`).concat(ws.map(w=>esc(kqWName(w)))).join(' · ')||'<span class="muted">בלי תפקיד הקראה</span>'}</span>${rdTeamBtn(p.id,1)}</div>`}).join('');
     return `<div class="sun rdlab"><p class="muted" style="margin:0 0 10px;font-size:13px">אותו מסך כמו ״מי מקריא״ בשלט. מי שמקריא רואה את השורות שלו בטלפון.</p>${rdCastHTML(1)}<section class="rdgr" style="margin-top:12px"><header><b>לפי משתתף, ומי צוות רוקט בקרבות</b><button type="button" data-rdauto="1">חלוקה חדשה</button></header>${L}</section></div>`})}
 async function rdLabLoad(code){const C=S.cs;C.rd=null;if(!code)return;const [st,su,ro]=await Promise.all([rawOnce('state/'+code),rawOnce('setup/'+code),rawOnce('setup/'+code+'~asset-roles')]);
   if(S.cs?.room!==code)return;const pres=String(st?.presenter||'').trim(),all=su?.roster||[],ppl=all.filter(p=>p&&p.id&&!p.remote&&!p.host&&!(pres&&String(p.name||'').trim()===pres)),sj=all.find(p=>p.role==='self')?.id;
@@ -9156,6 +9160,11 @@ function chrMiniHTML(id,h,d){const s=chrSheet(id);if(!s)return `<i class="chmi n
 const chrName=id=>{const c=chr(id);return c?ll(...c.n):id};
 const prId=r=>{const i=PROF_DEF.indexOf(r);return (PRC&&PRC.prof&&PRC.prof[i])||r};
 const prSet=r=>{const id=prId(r);return id!==r&&!!chr(id)};// recast (names, big sprite)
+/* round 239 (Eyal): the same professor may teach several parts, even all four. prSeen(part) = whoever teaches it already taught an earlier part
+   tonight (then they don't introduce themselves again); prCont(part) = they taught the part right before it (then they lead the way there) */
+const prSeen=part=>{const id=prId(PROF_DEF[part-1]);return PROF_DEF.slice(0,part-1).some((r,i)=>prId(r)===id&&SEQ.some(x=>x.id==='op-'+(i+1)))};
+const prCont=part=>part>1&&prId(PROF_DEF[part-1])===prId(PROF_DEF[part-2])&&SEQ.some(x=>x.id==='op-'+(part-1));
+const prHi=(part,he,en)=>!prSeen(part)?[he,en]:part===2?[`אני ${chr(prId(PROF_DEF[1]))?.x==='f'?'ממשיכה':'ממשיך'} איתכם גם בחלק השני.`,"I'm staying with you for part two."]:part===3?['אני איתכם גם בחלק השלישי.',"I'm with you for part three too."]:['',''];
 const prOn=r=>prSet(r)&&!!chrSheet(prId(r));// recast and drawable (walking, minis)
 /* round 127b: the END HOST (Mew's gate "Wait a moment!" and the Hall of Fame) = professor 1, whoever the cast makes them (default Oak).
    Its picture carries '#real' so the role swap (CHR_RW) skips it, its name sits in the U+2063 marker so prTx skips it. */
@@ -9221,7 +9230,8 @@ function chrLabEyTr(v){const H=S.cs?.ch;if(!H)return;H.eyTr=!!v;chrLabSave()}
 const chrX=id=>chr(id)?.x||'';
 async function chrLabSave(){const C=S.cs,H=C?.ch;if(!C?.room||!H)return;H.saved=false;
   try{await S.db.raw.doc('setup/'+C.room+'~asset-chars').set({prof:H.prof,tr:H.tr,orig:H.orig,eyTr:H.eyTr===true,at:Date.now()});H.saved=true}catch(e){console.error(e);toast('לא נשמר')}if(labOn())roomsView()}
-function chrIssues(H){const out=[],cnt={};[...H.prof,...H.tr].filter(Boolean).forEach(id=>cnt[id]=(cnt[id]||0)+1);
+function chrIssues(H){const out=[],cnt={};[...new Set(H.prof),...H.tr].filter(Boolean).forEach(id=>cnt[id]=(cnt[id]||0)+1);   // round 239: one professor in several parts is fine
+ 
   const dup=Object.keys(cnt).filter(k=>cnt[k]>1);dup.forEach(id=>out.push(['bad',`אותה דמות מופיעה פעמיים: ${esc(chrName(id))}`]));
   H.tr.forEach((id,i)=>{if((H.st?.skip||[]).includes('t'+(i+1)))return;if(!id)out.push(['warn',`המאמן ${i+1}${H.labels[i]?' ('+esc(H.labels[i])+')':''} עדיין בלי דמות`]);if(!H.labels[i].trim())out.push(['warn',`למאמן ${i+1} אין שם`])});
   H.ppl.forEach(p=>{if(!p.name.trim())out.push(['warn','יש משתתף בלי שם'])});
@@ -9236,13 +9246,14 @@ function chrSlotHTML(key,id,lab,sub,dup,rev){const c=chr(id),h=chrHas(id);
 function chrPrevHTML(id,he){const c=chr(id);if(!c)return '';return `<div class="chprev"><img src="${c.b||'img/tr-silhouette.webp'}" alt=""><div><b>${esc(c.n[0])}</b><p>ברוכים הבאים! אני ${esc(c.n[0])}, ואני אלמד אתכם את ${esc(he)}.</p></div></div>`}
 function chrLabHTML(C){if(!C.room)return '';const H=C.ch;if(!H)return `<div class="card"><p class="muted" style="margin:0">טוען את דמויות הערב…</p></div>`;
   const I=chrIssues(H),rv=(show,attr)=>show?`<button class="chrev" ${attr} title="החזר למה שנקבע במקור">↺</button>`:'';
-  const prof=H.prof.map((id,i)=>chrSlotHTML('p'+i,id,`פרופסור ${i+1}`,PROF_PART[i],I.dup,rv(id!==PROF_DEFAULT[i],`data-chrev="p${i}"`))+`<details class="chpv"><summary>👁 תצוגה מקדימה</summary>${chrPrevHTML(id,PROF_PART[i].split('·')[1].trim())}</details>`+(i===0?`<label class="cheytr"><input type="checkbox" ${H.eyTr===true?'checked':''} onchange="chrLabEyTr(this.checked)"> ${esc(chrName(id))} ${chrX(id)==='f'?'מציגה':'מציג'} בפתיחה את המאמן ${chrX(id)==='f'?'שלה':'שלו'} (כרטיס המאמן + התמונות בטלפון של המנחה)</label>`:'')).join('');
+  const one=H.prof.every(x=>x===H.prof[0]),parts=id=>H.prof.map((x,j)=>x===id?j+1:0).filter(Boolean),teach=id=>{const p=parts(id),v=chrX(id)==='f'?'מלמדת':'מלמד';return one?v+' בכל הערב':v+' בחלקים '+p.join(', ')};
+  const prof=H.prof.map((id,i)=>chrSlotHTML('p'+i,id,`פרופסור ${i+1}`,PROF_PART[i],I.dup,rv(id!==PROF_DEFAULT[i],`data-chrev="p${i}"`)+(parts(id).length>1?`<small class="chtch">${teach(id)}</small>`:'')+(one?'':`<button class="btn ghost small" data-chall="${i}">אותו פרופסור בכל הערב</button>`))+`<details class="chpv"><summary>👁 תצוגה מקדימה</summary>${chrPrevHTML(id,PROF_PART[i].split('·')[1].trim())}</details>`+(i===0?`<label class="cheytr"><input type="checkbox" ${H.eyTr===true?'checked':''} onchange="chrLabEyTr(this.checked)"> ${esc(chrName(id))} ${chrX(id)==='f'?'מציגה':'מציג'} בפתיחה את המאמן ${chrX(id)==='f'?'שלה':'שלו'} (כרטיס המאמן + התמונות בטלפון של המנחה)</label>`:'')).join('');
   const sj=esc(H.subject||'הנבדק');
   const tr=H.tr.map((id,i)=>`<div class="chtr"><div class="chtl"><label>המאמן ${i+1}: השם</label><input value="${esc(H.labels[i])}" placeholder="למשל: הצבא" onchange="chrLabLabel(${i},this.value)">${rv(H.labels[i]!==(H.orig.tr[i]||''),`data-chrev="l${i}"`)}${H.orig.tr[i]&&H.labels[i]!==H.orig.tr[i]?`<small class="muted">במקור: ${esc(H.orig.tr[i])}</small>`:''}</div>
     ${chrSlotHTML('t'+i,id,'הדמות','',I.dup,'')}${H.labels[i].trim()?`<button class="btn ghost small" data-chnew="${i}">＋ דמות חדשה בשם ״${esc(H.labels[i].trim())}״</button>`:''}</div>`).join('');
   const srcTag=H.src==='inv'?'מההזמנה':'משיחת אוק';
   const ppl=H.ppl.map(p=>{const o=H.orig.names[p.id];return `<div class="chpp"><input value="${esc(p.name)}" ${p.fixed?'disabled':''} onchange="chrLabName('${esc(p.id)}',this.value)"><small class="muted">${p.self?'הנבדק · ':''}${o!=null&&o!==p.name?'במקור: '+esc(o):srcTag}</small>${rv(o!=null&&o!==p.name,`data-chrev="n:${esc(p.id)}"`)}</div>`}).join('');
-  const iss=I.out.length?`<div class="chiss">${I.out.map(([k,t])=>`<p class="${k}">${k==='bad'?'⚠️':'○'} ${t}</p>`).join('')}</div>`:`<div class="chiss ok"><p>✅ כל המשבצות מלאות, בלי כפילויות, ולכל דמות יש שם, מיני ספרייט וספרייט גדול</p></div>`;
+  const iss=I.out.length?`<div class="chiss">${I.out.map(([k,t])=>`<p class="${k}">${k==='bad'?'⚠️':'○'} ${t}</p>`).join('')}</div>`:`<div class="chiss ok"><p>✅ כל המשבצות מלאות, בלי התנגשויות, ולכל דמות יש שם, מיני ספרייט וספרייט גדול</p></div>`;
   return `<div class="card chl"><h3 style="margin:0 0 4px">🧑‍🏫 דמויות הערב</h3><p class="muted" style="margin:0 0 10px;font-size:13px">שם, מיני ספרייט וספרייט גדול הולכים תמיד יחד: בוחרים דמות פעם אחת, והיא מופיעה כך בכל הערב (בג׳ים, בהליכות, בסצנות ובתיבת הדיבור).</p>${iss}
     <p class="np-h">פרופסורים</p>${prof}<p class="np-h" style="margin-top:14px">המאמנים של ${sj}</p>${tr}<p class="np-h" style="margin-top:14px">משתתפים</p>${ppl}
     ${H.saved?`<p class="muted" style="font-size:12px;margin:8px 0 0">✓ נשמר לערב ${esc(C.room)}</p>`:''}</div>${H.pick?chrPickerHTML(H):''}`}
@@ -9316,6 +9327,7 @@ function chrLabClick(b){const C=S.cs,H=C?.ch,ds=b.dataset;if(!H)return false;
   if(ds.chx){H.pick=null;roomsView();return true}
   if(ds.chgrp){H.grp=ds.chgrp;document.querySelectorAll('.chgr button').forEach(x=>x.classList.toggle('on',x.dataset.chgrp===H.grp));chrPickFilter();return true}
   if(ds.chset&&H.pick){const i=+H.pick.slice(1);if(H.pick[0]==='p')H.prof[i]=ds.chset;else H.tr[i]=ds.chset;H.pick=null;chrLabSave();return true}
+  if(ds.chall!=null){H.prof=H.prof.map(()=>H.prof[+ds.chall]);chrLabSave();return true}
   if(ds.chrev){const v=ds.chrev;if(v[0]==='p')H.prof[+v[1]]=PROF_DEFAULT[+v[1]];else if(v[0]==='l'){chrLabLabel(+v[1],H.orig.tr[+v[1]]||'');return true}else if(v.startsWith('n:')){const id=v.slice(2);chrLabName(id,H.orig.names[id]||'');return true}chrLabSave();return true}
   if(ds.chnew!=null){chrNew(+ds.chnew);return true}
   return false}
@@ -11086,7 +11098,7 @@ function mgStage(b,into){const K=MG_K,M=S.mg,run=M.run,live=()=>S.mg?.run===run&
   else if(b===K.wait){if(hasSj)mnSay('p:'+sj,'!','bang');sfx('sfx-excl',.6);
     pl.forEach((p,i)=>{if(p.id!==sj){mnPut('p:'+p.id,mgFeet(...at(p.id)),'u');later(500+i*90,()=>mnPut('p:'+p.id,mgFeet(...at(p.id)),'d'))}});
     later(2300,()=>{if(hasSj)mnSay('p:'+sj,'');mnWalk('oakx',[mgFeet(6,20),mgFeet(6,11),mgFeet(7,11),mgFeet(...oakAt)],'d',105,()=>{if(live())next(700)})})}
-  else if(b===K.parade){let t=200;mgCast().forEach((g,gi)=>{later(t,()=>sfx(gi%2?'sfx-tink':'sfx-ball-poof',.4));
+  else if(b===K.parade){let t=200;mgCast().forEach((g,gi)=>{if(!g.length)return;later(t,()=>sfx(gi%2?'sfx-tink':'sfx-ball-poof',.4));
       // round 148 (Eyal): each group, once all of it has arrived, turns to us for a moment (faces seen), then back to the subject
       let got=0;const turn=()=>{if(++got<g.length)return;g.forEach(k=>mnPut(k,mgFeet(...CS[k]),'d'));later(0,()=>sfx('sfx-tink',.25));setTimeout(()=>{if(live())g.forEach(k=>mnPut(k,mgFeet(...CS[k]),'u'))},1300)};
       g.forEach((k,i)=>{const to=CS[k],x0=Math.max(5,Math.min(7,to[0]));later(t+i*260,()=>mnWalk(k,[mgFeet(x0,21),mgFeet(x0,to[1]),mgFeet(...to)],'u',150,turn))});t+=g.length*260+1300});
@@ -14911,6 +14923,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 237 · 25/12 05:30';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 239 · 25/12 06:55';document.body.appendChild(t)}
 boot();
 </script>
