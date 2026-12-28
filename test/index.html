@@ -3695,7 +3695,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1798321982';
+const BUILDV='1798441508';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -6687,6 +6687,7 @@ function show(fresh,atEnd){if(S.gcPos!==POS){S.gcPos=POS;S.gcDone={};if(S.gcVs)g
     slideMusic(it.id);
     if(it.id==='cover')twCover();
     if(it.id==='o-friends')ofrEnter();
+    if(/^x-sum-[1-4]$/.test(it.id)&&!atEnd)nrSum(it.id);
     if(plOn(it))plEnter(it,atEnd);else if(tlOn(it))tlEnter(it,atEnd);else if(tkOn(it))tkEnter(it,atEnd);
     quizSync();
     if(it.id==='closing'){try{computeResult()}catch(e){}if(edOn())edStart(atEnd);else{cv.innerHTML=closingHTML();try{bnSend()}catch(e){console.error(e)}}}
@@ -7105,7 +7106,7 @@ function lakeEnter(){let L=S.lake;if(!L){L=S.lake={sid:(Date.now()%1e9)|0,phase:
   lakeRun();gamePub()}
 // Professor Oak walks in, says why we're here, and leads everyone to the water
 const OAK_SAY=[['ביקשתי מאלקזם לשגר אותנו לאגם הזעם שבג׳וטו: כאן נבין מה זה מדע, מה זו תיאוריה ומה זו פרדיגמה. בואו אחריי, ישר למים!','I asked Alakazam to teleport us to the Lake of Rage in Johto: here we will see what science, a theory and a paradigm are. Follow me, straight into the water!'],['עכשיו תסתכלו טוב על המים… כשגיאראדוס מופיע, מסתובבים אליו וזורקים עליו פוקה בול עם A!','Now watch the water closely… When a Gyarados shows up, turn to face it and throw a Poké Ball with A!']];
-function lkOakBox(i){lakeBox(`<div class="lkoakb"><img src="img/tr-oak.webp" alt=""><div><b>${ll('פרופסור אוק','Professor Oak')}</b><span>${LL(OAK_SAY[i])}</span></div></div>`,1)}
+function lkOakBox(i){lakeBox(`<div class="lkoakb"><img src="img/tr-oak.webp" alt=""><div><b>${ll('פרופסור אוק','Professor Oak')}</b><span>${LL(OAK_SAY[i])}</span></div></div>`,1);if(!i)nrX('lake-0','oak',()=>nrGo(()=>S.lake?.phase==='oak',500,()=>lakeGo(1)))}
 function lakeOak(){const L=S.lake;lkPhase('oak','',1);L.oakP={x:lkC(...LK.oakFrom)[0],y:lkC(...LK.oakFrom)[1],d:'u'};// he walks up through the group and turns to face them from the front (north), above the text box
   let t=null;for(let dy=4;dy>=0&&!t;dy--)for(const dx of[0,1,-1,2,-2]){const c=[LK.start[0]+dx,LK.start[1]-dy];if(lkAt(...c)!=='#'&&LK.ds[c[1]]?.[c[0]]>=0){t=c;break}}
   L.oakPath=lkPath(LK.oakFrom,t||LK.start);L.oakThen=()=>{L.oakP.d='d';lkOakBox(0)}}
@@ -7127,7 +7128,7 @@ function lkRelease(L,p,P,i,now){const on=document.querySelector('#lkcam .lkon'),
 function lkRideAll(L){lkPpl().forEach(p=>{const P=L.pos[p.id];if(!P||P.ride!=null||!lkAv(p))return;P.path=null;P.mon=null;const g=P.goal;if(g){const c=lkC(...g.w);P.to=null;P.x=c[0];P.y=c[1];P.d=g.d}P.ride=lkSurfM(p.id);P.rel=2})}
 function lakeAtLake(){const L=S.lake;lkRideAll(L);lkPhase('free','',1);if(ROOM.legacy)lkOakBox(1);else lkCard()}
 // round 211: on the water, the game card instead of Oak's second box (the red one's 5 stays a surprise)
-const lkCard=()=>{S.lake.card=1;gcShow('lake',gcard('lake',[],{cls:'gm',go:0,pics:[['lake-1',ll('<b>מתקרבים</b>ומסתובבים אל הגיאראדוס','<b>Get close</b>and face the Gyarados')],['lake-2',ll('<b>לוחצים A</b>וזורקים פוקה בול. אחד לכל סיבוב','<b>Press A</b>to throw a Poké Ball. One catch a round')]],balls:[[1,ll('ראשון','1st')],[2,ll('שני','2nd')],[3,ll('שלישי','3rd')]]}))};
+const lkCard=()=>{S.lake.card=1;nrX('lake-card','oak');gcShow('lake',gcard('lake',[],{cls:'gm',go:0,pics:[['lake-1',ll('<b>מתקרבים</b>ומסתובבים אל הגיאראדוס','<b>Get close</b>and face the Gyarados')],['lake-2',ll('<b>לוחצים A</b>וזורקים פוקה בול. אחד לכל סיבוב','<b>Press A</b>to throw a Poké Ball. One catch a round')]],balls:[[1,ll('ראשון','1st')],[2,ll('שני','2nd')],[3,ll('שלישי','3rd')]]}))};
 function lakeHTML(){const pp=lkPpl().map(p=>`<div class="lkp" id="lkp-${p.id}"><div class="lkq"><b>${esc(p.name)}</b><span class="lki"><i class="lks" data-s=""></i></span></div></div>`).join('');
   return `<div class="st lake lk2"><div class="lkcam" id="lkcam" style="width:${LK.W}px;height:${LK.H}px"><div class="lkw" id="lkw"><img src="img/lake2.webp?v=244" alt="" style="width:${LK.W}px;height:${LK.H}px"></div><div class="lkon"><div id="lkg" style="display:none;width:${LK.gd}px;height:${LK.gd}px;background-size:${LK.gd*4}px ${LK.gd*4}px"></div><div class="lkp lkoak" id="lkoak" style="display:none"><div class="lkq"><b>${ll('פרופסור אוק','Prof. Oak')}</b><span class="lki"><i class="lks" style="${oakStyle()}"></i></span></div></div>${pp}</div></div><div class="lktop"></div><div id="lkoffs"></div><p class="lkeb" dir="ltr">LAKE OF RAGE</p><h2 class="lkti">${ll('אגם הזעם','The Lake of Rage')}</h2><p class="lkc" id="lkc" dir="ltr"></p><div class="lkbox" id="lkbox"></div><div class="lkdone" id="lkdone"></div>${trioHTML(0)}</div>`}
 function lkSz(i){const k=1.6*LK.k;i.style.width=Math.round(i.naturalWidth*k)+'px';i.style.height=Math.round(i.naturalHeight*k)+'px'}
@@ -7841,7 +7842,7 @@ function dnMake(tw,x,y,d){const on=$('#twon');if(!on)return null;on.insertAdjace
   D.to=(x1,y1,ms,end,up)=>{const x0=D.x,y0=D.y,u0=D.up,t0=performance.now(),st=t=>{if(!D.el.isConnected||S.tw!==tw)return;const k=Math.min(1,Math.max(0,(t-t0)/ms)),e=k<.5?2*k*k:1-2*(1-k)*(1-k);D.x=x0+(x1-x0)*e;D.y=y0+(y1-y0)*e;if(up!=null)D.up=u0+(up-u0)*e;k<1?requestAnimationFrame(st):end?.()};requestAnimationFrame(st)};return D}
 // arriving at Cinnabar: he hovers over the shore in front of the riders and welcomes them, while Team Rocket carry the chairs out behind his back; then in to the gym
 function twDragon(tw,done){const it=cur(),D=dnMake(tw,30.6,6,'d');if(!D)return done();const live=()=>S.tw===tw&&cur()===it&&D.el.isConnected,at=(ms,f)=>setTimeout(()=>{if(live())f()},ms);cmtCry(149,.5);
-  D.to(30.9,23.6,1200,()=>{D.d='r';$('#cv')?.insertAdjacentHTML('beforeend',`<div class="twsay" dir="${EN?'ltr':'rtl'}"><img src="img/tr-bill.webp" alt=""><b class="scname">${ll('ביל','BILL')}</b><p>${(h=>ll(`ברוכים הבאים לסינבאר! ${h[0]}הג׳ים מוכן, הכיסאות מסודרים. נתראה בפנים!`,`Welcome to Cinnabar! ${h[1]}The gym is ready, the chairs are all set. See you inside!`))(prHi(4,'אני ביל. ','I’m Bill. '))}</p></div>`);sfx('sfx-excl',.5)});
+  D.to(30.9,23.6,1200,()=>{D.d='r';$('#cv')?.insertAdjacentHTML('beforeend',`<div class="twsay" dir="${EN?'ltr':'rtl'}"><img src="img/tr-bill.webp" alt=""><b class="scname">${ll('ביל','BILL')}</b><p>${(h=>ll(`ברוכים הבאים לסינבאר! ${h[0]}הג׳ים מוכן, הכיסאות מסודרים. נתראה בפנים!`,`Welcome to Cinnabar! ${h[1]}The gym is ready, the chairs are all set. See you inside!`))(prHi(4,'אני ביל. ','I’m Bill. '))}</p></div>`);sfx('sfx-excl',.5);nrX(prSeen(4)||rdName('bill').replace(/⁣/g,'')!=='ביל'?'sea-bill-x':'sea-bill','bill')});
   at(8500,()=>{$('.twsay')?.classList.add('out');D.d='l';D.to(28,18.6,900,()=>{D.d='u';D.to(28,18.2,250,()=>{const L=lwMake('bill',28,18.4,'u');D.bill=0;D.d='d';D.to(31,-6,1100,()=>D.el.remove(),1);if(!L)return done();
     lwWalk(L,[[28,18.4],[28,17]],3.4,125,()=>{L.el.classList.add('gone');sfx('sfx-door',.4);setTimeout(()=>{L.el.remove();$('.twsay')?.remove();done()},380)})},0)})})}
 // leaving Cinnabar: Dragonite comes out of its ball at the end of the pier, he climbs on and flies north; everyone surfs after him
@@ -8055,7 +8056,7 @@ function tkEnter(it,atEnd){const cv=$('#cv'),sec=cv.querySelector('section');if(
   tkApply(S.tk.b,!atEnd)}
 function tkApply(b,anim){const C=S.tk,L=TK[C.id].lines[b],tin=$('#tkin');if(!tin)return;const cs=(L[0]||'').split('+').filter(Boolean),on=cs.some(c=>tin.querySelector(`.tkrow[data-tk="${c}"]`));
   tin.classList.toggle('dim',on);tin.querySelectorAll('.tkrow').forEach(e=>e.classList.toggle('hl',on&&cs.includes(e.dataset.tk)));
-  const t=ll(L[1],L[2]),el=$('#sctx');rdTint();clearInterval(S.scT);el.classList.remove('done');
+  const t=ll(L[1],L[2]),el=$('#sctx');rdTint();nrTkL(b,anim);clearInterval(S.scT);el.classList.remove('done');
   if(!anim){el.textContent=t;el.classList.add('done');C.typing=0;return}
   C.typing=1;let i=0;el.textContent='';sfx('sfx-a',.25);S.scT=setInterval(()=>{if(!el.isConnected){clearInterval(S.scT);return}i+=2;el.textContent=t.slice(0,i);if(i>=t.length){clearInterval(S.scT);el.classList.add('done');C.typing=0}},30)}
 // a click while typing finishes the line; otherwise the next line (or back); past the ends the deck moves on
@@ -8250,7 +8251,8 @@ function scBeats(id){const cf=SC[id],nT=scRoute().filter(s=>s.t).length;
 // round 125: does professor 1 present his own trainer (the Lab's casting card or the admin plan, setup/<code>~asset-chars.eyTr; default no since round 154)
 const eyTrOn=()=>ROOM.legacy||S.assets?.chars?.eyTr===true; // round 154: default OUT; the admin screen's plan turns it on
 function scStage(B,b){for(let i=b;i>=0;i--)if(B[i].st)return {st:B[i].st,at:i};return {st:'gym',at:0}}
-function scEnter(it,atEnd){if(SC[it.id]?.gc&&!ROOM.legacy){const g=SC[it.id].gc;setTimeout(()=>{if(cur()?.id===it.id&&(S.sc?.b||0)===0)gcShow(g,gcard(g,['!'+GC_OP()],{go:0,pics:[['types-1'+gcL(),ll('<b>דמות ראשונה</b>ניחוש נכון שווה הכי הרבה','<b>First character</b>a right guess is worth the most')],['types-2'+gcL(),ll('<b>עוד שתיים</b>קל יותר, אבל פחות נקודות','<b>Two more</b>easier, but fewer points')],['types-3'+gcL(),ll('<b>בטלפון</b>ניחוש אחד לכל סוג. האחרון: בונוס, בלי ניחוש','<b>On your phone</b>one guess per type. The last one: a bonus, no guessing')]],balls:gcBalls3()}))},400)}const n=scBeats(it.id).length;S.sc={id:it.id,b:atEnd?n-1:0,run:(S.sc?.run||0)+1};if(SC[it.id].lgx){lgxEnter(it,atEnd);return}if(SC[it.id].ep){epEnter(it,atEnd);return}if(SC[it.id].rk){rkEnter(it,atEnd);return}if(SC[it.id].hl){hlEnter(it,atEnd);return}if(SC[it.id].moon){mnEnter(it,atEnd);return}if(SC[it.id].ex){exEnter(it,atEnd);return}if(SC[it.id].xt){xtEnter(it,atEnd);return}if(SC[it.id].bs){bsEnter(it,atEnd);return}if(SC[it.id].mg){mgEnter(it,atEnd);return}if(SC[it.id].pv){pvEnter(it,atEnd);return}if(SC[it.id].ap){apEnter(it,atEnd);return}if(SC[it.id].lake){lsBuild(it,!atEnd);lsApply(S.sc.b,!atEnd);if(!atEnd&&SC[it.id].lake!=='par')music(SC[it.id].lake==='sci'?'mus-surfing':null,{vol:.16});gamePub();return}scBuild(it,!atEnd);scApply(S.sc.b,!atEnd,true);if(!atEnd&&!SC[it.id].mid&&!SC[it.id].rules)music('mus-badge',{loop:false,vol:.4});else if(!atEnd&&SC[it.id].mid)music(null)}
+function scEnter(it,atEnd){NRS.nx='';scEnter0(it,atEnd);try{if(!atEnd&&S.sc?.id===it.id&&!NRS.a&&NRS.nx!==S.sc.b){NRS.fl=0;nrBeat(it.id,scBeats(it.id)[S.sc.b]?.st,true)}}catch(e){}}
+function scEnter0(it,atEnd){if(SC[it.id]?.gc&&!ROOM.legacy){const g=SC[it.id].gc;setTimeout(()=>{if(cur()?.id===it.id&&(S.sc?.b||0)===0)gcShow(g,gcard(g,['!'+GC_OP()],{go:0,pics:[['types-1'+gcL(),ll('<b>דמות ראשונה</b>ניחוש נכון שווה הכי הרבה','<b>First character</b>a right guess is worth the most')],['types-2'+gcL(),ll('<b>עוד שתיים</b>קל יותר, אבל פחות נקודות','<b>Two more</b>easier, but fewer points')],['types-3'+gcL(),ll('<b>בטלפון</b>ניחוש אחד לכל סוג. האחרון: בונוס, בלי ניחוש','<b>On your phone</b>one guess per type. The last one: a bonus, no guessing')]],balls:gcBalls3()}))},400)}const n=scBeats(it.id).length;S.sc={id:it.id,b:atEnd?n-1:0,run:(S.sc?.run||0)+1};if(SC[it.id].lgx){lgxEnter(it,atEnd);return}if(SC[it.id].ep){epEnter(it,atEnd);return}if(SC[it.id].rk){rkEnter(it,atEnd);return}if(SC[it.id].hl){hlEnter(it,atEnd);return}if(SC[it.id].moon){mnEnter(it,atEnd);return}if(SC[it.id].ex){exEnter(it,atEnd);return}if(SC[it.id].xt){xtEnter(it,atEnd);return}if(SC[it.id].bs){bsEnter(it,atEnd);return}if(SC[it.id].mg){mgEnter(it,atEnd);return}if(SC[it.id].pv){pvEnter(it,atEnd);return}if(SC[it.id].ap){apEnter(it,atEnd);return}if(SC[it.id].lake){lsBuild(it,!atEnd);lsApply(S.sc.b,!atEnd);if(!atEnd&&SC[it.id].lake!=='par')music(SC[it.id].lake==='sci'?'mus-surfing':null,{vol:.16});gamePub();return}scBuild(it,!atEnd);scApply(S.sc.b,!atEnd,true);if(!atEnd&&!SC[it.id].mid&&!SC[it.id].rules)music('mus-badge',{loop:false,vol:.4});else if(!atEnd&&SC[it.id].mid)music(null)}
 // the town of the last walk before here (a rules scene comes after a save point, where the mini map's own lookup stops)
 function scTownBack(){for(let i=POS;i>=0;i--)if(SEQ[i].kind==='town'){const L=TW_LEGS[SEQ[i].id]||[];return L[L.length-1]?.town||null}return null}
 function scBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),tb=cf.rules?scTownBack():null,G=tb?(TOWN[TOWN.gymOf?.[tb]]||TOWN.gym):twGymOf(),A=scParts(cf),R=scRoute(),M=SC_M;
@@ -8357,7 +8359,7 @@ function scFlyTile(t,run){const C=S.sc,vis=$('#scvis');if(!$('#scbar0')||!t)retu
 // An empty box never shows it (CSS :empty). Checked every 200 ms on the screen, so it appears the moment its wait is over.
 function scNoArrow(){const C=S.sc,id=C?.id;if(!C||cur()?.id!==id||!SC[id])return false;if(C.fly)return true;
   const B=scBeats(id),b=C.b,k=B[b]?.st,cf=SC[id];if(!B[b])return false;
-  {const e=nrOf(id,k);if(e&&(e[2]==='next'||(e[2]==='chain'&&nrChain(id)))&&!nrMuted()&&((NRS.a&&NRS.k===k)||NRS.nx===k))return true}   // only while the narrator really plays it
+  {const e=nrAt(id,b);if(!nrMuted()&&((NRS.a&&NRS.k===b)||NRS.nx===b)&&(e?(e[3]?nrFlow(id,b):e[2]==='next'||(e[2]==='chain'&&nrChain(id))||nrAt(id,b+1)?.[3]):NRS.nx===b))return true}   // only while the narrator really plays it
   if(cf.mg&&['wild','q','wait'].includes(k))return true;             // Mew at the gate
   if(cf.rules&&cf.wild&&k==='wild')return true;                      // "Wild questions appeared!" goes into the round by itself
   if(id==='s-moon'){if(k==='rage')return true;if(k==='when'&&S.mn?.ph==='run')return true}
@@ -8934,17 +8936,60 @@ const NARR={'ep-2':{xmon:['fq-mon',2.54,'next'],xcha:['fq-cha',3.14,'next'],xpho
 const NRS={a:null,k:'',t:0,to:0};
 const nrMuted=()=>{try{return localStorage.getItem('psp-nr-off')==='1'}catch(e){return false}};
 function nrOf(sc,k){if(!sc||!k||ROOM.legacy||!isScreen())return null;return nrPlays(sc,k)?(EN?NR_EN:NARR)[sc][k]:null}
+// ---------- round 246 (Eyal): THE PROFESSORS AND THE FRIENDS RECORDED (Hebrew; off until "recorded" is chosen for them in "who reads"). His recordings, all the
+// professors through Oak's voice model and each Friend through their own; the space-bar clicks are taken out. NRH = {hash of the line: [file in nr/, seconds]},
+// NRI = {id: [file, seconds, 1 = the subject's name is said]} for what is said outside the scenes (nrX). Both written by recording/he_build.py.
+// A line is found by who says it and the words on the screen (nrTk), so a recording never plays over another text: a man's line, another name, another professor = no recording.
+// Lines said one after the other go on by themselves; what waits for the room (NR_STOP) still waits for the click.
+const NRH={"4xzjr9":["he/op-1-gym",4.92],"qdvan4":["he/op-1-map",4.05],"i5czw":["he/op-1-fly",4.68],"-nn43gn":["he/op-1-fly",4.68],"-u95lgm":["he/op-1-fly",4.68],"feilk5":["he/op-1-fly",4.68],"-gsxpkz":["he/op-1-tile",2.04],"puy7sp":["he/ep-2-g0",4.49],"ir5bk4":["he/ep-2-g2",3.54],"jkrsc9":["he/ep-2-c0",6.13],"fvlhqm":["he/ep-2-c1",7.9],"-l8r4ut":["he/ep-2-qmon",6.48],"-qlz4h4":["he/ep-2-qcha",6.41],"o0f5re":["he/ep-2-qpho",7.41],"gog9j2":["he/ep-2-qrac",4.83],"jbq5eh":["he/ep-2-c5",3.48],"-820l2l":["he/ep-2-w0",3.66],"ml6blt":["he/ep-2-w1",7.15],"3d4jbn":["he/ep-2-w2",2.0],"-g5a91x":["he/ep-2-w3",4.47],"brvyp0":["he/ep-2-m0",2.48],"-mgrw68":["he/ep-2-m1",11.57],"h1jds5":["he/ep-2-m5",4.25],"-7caw3g":["he/rd-1-i3",4.34],"-dd93hn":["he/rd-1-wild",1.45],"1p5ri3":["he/op-2-gym",4.49],"-fku7r9":["he/op-2-fly",4.74],"yaguxj":["he/op-2-tile",4.05],"-bocb0x":["he/op-2-0",3.61],"-nsaucu":["he/s-lsci-l0",2.8],"-2uq73y":["he/s-lsci-c2",5.74],"-lgktjb":["he/s-lsci-c3",3.63],"-ak4e2i":["he/s-lsci-c4",3.86],"-cymzxb":["he/s-lsci-arc",7.4],"-3p8wv3":["he/s-lth-q",3.97],"bzx6d2":["he/s-lth-run",2.28],"-dsot9":["he/s-lth-rocket",4.78],"-g4f90e":["he/s-lth-two",9.03],"kvkky3":["he/s-lth-pk",4.26],"fnjxke":["he/s-lth-catch",2.0],"uzqnxf":["he/s-lpar-o",3.32],"5nd6kg":["he/s-lpar-def",5.31],"ee1ly3":["he/s-lpar-tele",6.77],"-mmnkc9":["he/sm-psp-gym",4.72],"renod7":["he/cd-4-sign",6.74],"u0h1aw":["he/cd-4-tile",1.97],"1hyylj":["he/cu-4-gym",2.12],"-bmjpc":["he/cu-4-0",2.0],"mmp3x0":["he/cu-4-0_2",4.92],"-72sus7":["he/rk-4-f0",7.5],"-syeoeb":["he/rk-4-f2",8.26],"9sfq1n":["he/rk-4-f4",4.36],"95fwdv":["he/rk-4-a0",4.26],"91v0dq":["he/rk-4-a1",10.83],"aaitk6":["he/rk-4-a1b",5.4],"-z2yg85":["he/rk-4-a2",10.04],"nqy3il":["he/rk-4-a2c",0.74],"-ui7j2l":["he/rk-4-a2b",2.93],"3yw1o5":["he/rk-4-a3",2.42],"p1uv66":["he/rk-4-a4",2.52],"-z7rjxp":["he/rk-4-a9",1.2],"-swuk9r":["he/rk-4-v0",6.23],"y8cbo2":["he/rk-4-v1r",7.27],"f8nhzn":["he/rk-4-v2",2.14],"-6vhtou":["he/rk-4-b0",2.53],"-ht4ocb":["he/rk-4-b1",5.42],"-4adab4":["he/rk-4-b3",1.28],"-ig3q76":["he/rk-4-b7",1.75],"73amj8":["he/rk-4-w0",10.0],"-cxz7cq":["he/rk-4-w2",3.22],"-8hbllz":["he/rk-4-d0",2.27],"-o22zx2":["he/rk-4-d1",6.11],"-4700wr":["he/rk-4-d3",1.03],"-w1t8zc":["he/rk-4-d4",2.93],"9nvii5":["he/rk-4-m8",3.01],"i9kvjl":["he/rk-4-m8b",1.69],"-lxp2r4":["he/rk-4-m9",10.2],"-75veah":["he/rk-4-m11",8.98],"-o5la0p":["he/rk-4-m12",4.9],"-hw70t5":["he/rk-4-m13",8.08],"-kethbr":["he/rk-4-m14",5.81],"ni7y3q":["he/rk-4-m15",8.48],"grvta7":["he/rk-4-m19",3.86],"nn4n27":["he/rk-4-x0",4.06],"-3koine":["he/rk-4-x2",8.38],"ox0rkc":["he/rk-4-e2",9.05],"-scg9js":["he/rk-4-e4",3.38],"-yce1f":["he/rd-2-i3",4.66],"ghirpw":["he/op-3-gym",5.31],"-tju5o7":["he/op-3-fly",1.07],"-oey7qm":["he/op-3-tile",5.75],"3dl5j4":["he/op-3-0",4.93],"-gvb770":["he/pv-3-ty",6.38],"il7ooy":["he/pv-3-cast",8.07],"xtp77a":["he/pv-3-p1",1.16],"-lkl6v":["he/pv-3-p2",1.15],"-gdyyoo":["he/pv-3-p3",4.47],"-1kv06":["he/pv-3-p4",1.53],"kr7ug6":["he/pv-3-p5",4.97],"-vj72bc":["he/pv-3-p7",6.26],"whmoeq":["he/pv-3-p8",9.39],"-yg8mmg":["he/pv-3-p9",1.86],"yl1b9s":["he/pv-3-cut",3.73],"-kg39cp":["he/pv-3-two",5.73],"g8uxkp":["he/pv-3-sum2",7.77],"-4rt0b":["he/t-psychic-0",5.81],"r6r1a0":["he/t-psychic-se",5.16],"-9h353e":["he/t-psychic-weak",5.97],"1nqt5h":["he/t-fire-0",6.53],"c2wk2q":["he/t-fire-se",5.9],"1czxcj":["he/t-fire-weak",5.68],"-ukf4co":["he/t-water-0",8.2],"-6fkdiq":["he/t-water-se",3.69],"-92d98j":["he/t-water-weak",5.2],"-cdh7n":["he/t-electric-0",6.65],"-ltk6gh":["he/t-electric-se",4.57],"-om62wq":["he/t-electric-weak",3.14],"hxrruh":["he/t-grass-0",6.47],"eaf7r0":["he/t-grass-se",4.13],"-sghgon":["he/t-grass-weak",5.84],"gsyola":["he/t-ice-0",6.44],"-10ywvs":["he/t-ice-se",5.78],"-kueg9q":["he/t-ice-weak",4.82],"2z6lnt":["he/t-dragon-0",7.81],"dxr0op":["he/t-dragon-res",4.15],"-ee3vix":["he/t-dragon-weak",5.3],"rf3f31":["he/t-dark-0",7.16],"kiynj5":["he/t-dark-immpse",4.65],"odi0oq":["he/t-dark-weak",5.84],"fg5l3b":["he/t-fairy-0",7.89],"q8lkos":["he/t-fairy-sepimm",6.03],"-ahkth":["he/t-fairy-weak",5.08],"-1tlklk":["he/cd-6-gym",3.37],"3pf8m4":["he/cd-6-sign",2.33],"19k3v3":["he/cd-6-tile",3.87],"-og0hx3":["he/t-normal-0",7.16],"2ks99y":["he/t-normal-weak",4.63],"-9ecv1k":["he/t-normal-imm",3.03],"-b6x0ep":["he/t-fighting-0",6.99],"-k2rat":["he/t-fighting-se",5.91],"rsxscr":["he/t-fighting-weak",4.6],"vfont7":["he/t-poison-0",6.73],"-1bdxws":["he/t-poison-sepres",4.6],"nezn4k":["he/t-poison-weak",3.06],"408syu":["he/t-ground-0",7.07],"-odxvhn":["he/t-ground-immpse",5.24],"-cv8dtr":["he/t-ground-weak",3.78],"-pk6cnw":["he/t-flying-0",6.51],"dtsyyp":["he/t-flying-immpse",5.73],"vm9tbt":["he/t-flying-weak",3.73],"-ism89j":["he/t-bug-0",6.82],"83ahod":["he/t-bug-se",4.77],"uslqtc":["he/t-bug-weak",3.62],"1qm4ol":["he/t-rock-0",7.68],"-g3zc3n":["he/t-rock-se",5.29],"gg4u6c":["he/t-rock-weak",5.23],"-v62jby":["he/t-ghost-0",8.18],"p6cyn":["he/t-ghost-immpse",5.65],"-21wy5d":["he/t-ghost-weak",3.18],"87d3c":["he/t-steel-0",6.6],"-n3hz6g":["he/t-steel-respse",5.44],"-pryil4":["he/t-steel-weak",3.58],"e1g61k":["he/x-trait-open",6.04],"s6bqei":["he/x-trait-late",2.28],"7990xr":["he/x-trait-cat",2.25],"-46zdcw":["he/x-trait-mom",2.93],"-m1c6mt":["he/x-trait-gol",3.17],"q8o1t7":["he/x-trait-psy",0.72],"tnp7ux":["he/x-trait-no",2.13],"7fv3u8":["he/x-trait-mov",1.57],"-jchiga":["he/x-trait-do",7.9],"-4t9i7i":["he/x-trait-cha",2.48],"-38g79r":["he/x-trait-fai",2.03],"216q8v":["he/x-trait-dex",10.47],"g601ga":["he/x-trait-two",2.55],"wrjuu2":["he/x-trait-dec",4.5],"szb95":["he/x-trait-fly",0.62],"kigjuu":["he/x-trait-where",1.51],"-8s00ml":["he/x-trait-past",3.96],"-ac5q84":["he/x-trait-ros",2.32],"-8eeje4":["he/x-trait-bel",3.38],"-d0jd5":["he/x-trait-tiny",7.71],"svwc4b":["he/x-trait-may",4.82],"nqnbe0":["he/x-trait-cave",1.26],"-tocg87":["he/x-trait-sys",5.66],"kwdt8u":["he/x-trait-how",6.3],"bdvotr":["he/x-trait-hat",1.66],"-6h4u44":["he/x-trait-s1",6.56],"jk30cm":["he/x-trait-s2",8.4],"-uj7zvf":["he/x-trait-s3",3.32],"r5uzc5":["he/rd-3-i3",4.89],"-ofcwso":["he/op-4-cha",0.77],"lq9bzg":["he/op-4-jout",2.12],"-vi6emg":["he/op-4-0",4.56],"-26fhev":["he/op-4-0_2",3.5],"-lcthtt":["he/op-4-0_3",1.74],"-dys2t1":["he/op-4-0_4",4.77],"aumqp6":["he/op-4-0_5",1.24],"1eba4j":["he/op-4-jbill",8.9],"y9m49j":["he/st-hall-hall",5.52],"-pibkcf":["he/st-hall-b0",6.7],"-1oz1vd":["he/st-hall-b1",7.92],"ani3jd":["he/st-hall-b2",6.54],"-hp3fvo":["he/st-hall-all",8.41],"jjflyd":["he/st-hall-mew",7.83],"cg4jje":["he/st-hall-teams",4.77],"-x95law":["he/st-hall-r0",2.76],"z94xa4":["he/st-hall-r2",2.79],"-n427t":["he/st-hall-r1",3.32],"92uiet":["he/g-mew-m1",4.09],"j73pwx":["he/g-mew-m2",5.6],"uejhwx":["he/g-mew-m3",6.7],"oebjct":["he/g-mew-m4",4.46],"-w93prz":["he/g-mew-m4b",5.28],"-ix5mys":["he/g-mew-m5",5.06],"4hi4t1":["he/cd-8-sign",4.89],"-tgjgb0":["he/ap-8-b1",6.34],"-ap1x7":["he/ap-8-b2",5.77],"-pagl2w":["he/ap-8-peek",1.54],"-tjl876":["he/ap-8-cls",2.13],"fyybwh":["he/ap-8-r1",1.5],"yn0g7d":["he/ap-8-r2",2.52],"p78oio":["he/ap-8-ph1",9.3],"-8c8swl":["he/ap-8-ph2",3.39],"ggd56x":["he/ap-8-r3",5.96],"5hx83n":["he/ap-8-mon",3.26],"-m1dca7":["he/h-extra-end",3.06],"e4mgzx":["he/h-extra-go",3.55],"t3ur1w":["he/mw-gate-wait",0.76],"-hzzucf":["he/mw-gate-oak1",2.81],"fmjqn4":["he/mw-gate-oak2",1.36],"-ahreb7":["he/sm-psp-alt",4.51],"-i9v5yh":["he/pv-3-set",2.15],"-i9bdd4":["he/pv-3-take2",2.0],"w4ir9d":["he/pv-3-m1",3.04],"-rpgc9":["he/pv-3-m2",3.22],"v7gg15":["he/pv-3-m3",3.0],"cxase9":["he/pv-3-p6",0.54],"1sqtjg":["he/x-trait-what",0.48],"1oc6eu":["he/op-4-jwhat",0.78],"w6rp":["he/rk-4-b4",1.02],"-g0k2l8":["he/rk-4-f0-x",6.86],"-a68gw":["he/rk-4-f4-x",3.6],"-10jdbc":["he/rk-4-v2-x",2.16],"31qix7":["he/mw-gate-oak2-x",1.36],"w1l8fm":["he/op-2-gym-x",2.08],"m6c314":["he/op-2-gym-x",2.08],"-t74m41":["he/op-2-gym-x",2.08],"-somyw4":["he/op-3-gym-x",1.92],"-3lwo2y":["he/op-3-gym-x",1.92]},NRI={"quiz-1":["he/quiz-1",6.48],"x-sum-1-a":["he/x-sum-1-a",7.36,1],"x-sum-1-b":["he/x-sum-1-b",8.78,1],"lake-0":["he/lake-0",7.82],"lake-card":["he/lake-card",7.9],"x-sum-2-a":["he/x-sum-2-a",7.42],"x-sum-2-b":["he/x-sum-2-b",6.85],"x-sum-3-a":["he/x-sum-3-a",6.72],"x-sum-3-b":["he/x-sum-3-b",8.4],"sea-bill":["he/sea-bill",5.02],"st-spe":["he/st-spe",3.58],"st-def":["he/st-def",5.71],"st-hp":["he/st-hp",5.66],"st-spa":["he/st-spa",7.08],"st-atk":["he/st-atk",6.46],"ev-special":["he/ev-special",5.27],"ev-friend":["he/ev-friend",5.78],"x-sum-4-a":["he/x-sum-4-a",3.39],"x-sum-4-b":["he/x-sum-4-b",5.06],"quiz-who":["he/quiz-who",0.89],"sea-bill-x":["he/sea-bill-x",4.66]};/*NRH*/
+const nrHs=s=>cpH(s.replace(/פרופ׳/g,'פרופסור').replace(/[^א-ת0-9a-zA-Z@#]/g,'')).toString(36),NR_HC={};
+function nrTk(t,w){if(EN||ROOM.legacy&&!RDX||!t)return null;w=RD_FR.includes(w)?w:'';const nm=subjectName()||'',c=nm+'|'+w+'|'+t;if(c in NR_HC)return NR_HC[c];
+  const u=t.replace(/⁣[^⁣]*⁣/g,'#');return NR_HC[c]=NRH[nrHs(w+t)]||NRH[nrHs(w+(nm?u.split(nm).join('@'):u))]||null}
+// the recording of a line [key, he, en, who] of a scene, if it plays now
+function nrLn(sc,l){if((EN?NR_EN:NARR)[sc]?.[l[0]])return nrPlays(sc,l[0])?(EN?NR_EN:NARR)[sc][l[0]]:null;const h=nrTk(prTx(l[1]),l[3]);if(!h)return null;
+  const K=nrKs(sc,l);return K.length&&K.every(q=>rdV(q)==='rec')?[h[0],h[1],'chain',1]:null}
+const nrKs=(sc,l)=>{const K=rdKeysOf(l,sc);return K.length||l[3]!=='sys'?K:[rdSlot(sc)]};
+function nrAt(sc,b){if(!sc||ROOM.legacy||!isScreen())return null;const x=scBeats(sc)[b];return x?nrLn(sc,[x.st,x.t,x.t,x.w]):null}
+const NR_STOP={'s-lth':['q','run','catch'],'s-lsci':['arc'],'rk-4':['f4','v2','w2'],'cu-4':['gym',0],'mw-gate':['wait']},NR_MIN={'ap-8r1':3300,'pv-3m1':3400,'pv-3m2':3400,'pv-3m3':3600,'pv-3set':2600,'pv-3take2':2600};
+// a beat nobody says, between two recorded lines: how long it stays (0 = waits for the click, -1 = it goes on by itself anyway)
+function nrPass(sc,b){const x=scBeats(sc)[b],t=String(x?.t||'').trim();if(!x)return 0;if(sc==='mw-gate')return t?0:-1;if(sc==='ep-2')return x.st==='op'?-1:x.st==='e0'?2600:0;
+  if(sc==='rk-4')return rkOpt(b)==='zap'?2000:x.w==='umb'?1300:rkOpt(b)==='auto'?-1:0;return !t||t==='…'?1900:0}
+// does the next line come by itself after beat b? (the next slide too, when it is a scene that opens with a recorded line)
+function nrFlow(sc,b){const n=scBeats(sc).length;if((NR_STOP[sc]||[]).includes(scBeats(sc)[b]?.st)&&!(sc==='cu-4'&&b>1))return 0;let nb=b+1;while(nb<n&&((sc==='rk-4'&&rkHide(nb))||(!nrAt(sc,nb)&&nrPass(sc,nb))))nb++;
+  return nb<n?(nrAt(sc,nb)?1:0):SC[sc].wild?0:nrNextSc()}
+const nrNextSc=()=>{const x=SEQ[POS+1];return x?.kind==='scene'&&SC[x.id]&&nrAt(x.id,0)?2:0};
+// go on once the text and the walk are done
+function nrGo(live,ms,f){clearTimeout(NRS.t);let n=0;const t=()=>{if(!live())return;const C=[S.sc,S.tl,S.pl,S.tk].find(x=>x?.id===cur()?.id)||{};if((C.typing||C.fly||C.busy)&&n++<300){NRS.t=setTimeout(t,80);return}f()};NRS.t=setTimeout(t,ms)}
+// one clip: a = the audio; live() = still the same line; end() after it
+function nrClip(e,k,live,end){const a=audioNew('nr/'+e[0]+'.mp3?v='+BUILDV);a.volume=1;NRS.a=a;NRS.k=k;let ok=false;a.onplaying=()=>{ok=true};a.ontimeupdate=()=>{if(NRS.a===a&&!live())nrStop()};a.onerror=()=>{if(NRS.a===a)nrStop()};
+  a.onended=()=>{if(NRS.a!==a)return;nrStop();if(live())end()};a.play().catch(()=>{if(NRS.a===a)nrStop()});NRS.to=setTimeout(()=>{if(NRS.a===a&&!ok)nrStop()},2500)}
+const nrPre=e=>{if(e)try{const a=new Audio();a.preload='auto';a.src='nr/'+e[0]+'.mp3?v='+BUILDV;NRS.pre=a}catch(x){}};
+// a recorded professor's or Friend's line in a scene: it starts with its text (after the walk in, or the game's opening splash)
+function nrBeatH(sc,b,e){const run=S.sc.run,t0=Date.now(),st=scBeats(sc)[b].st,live=()=>S.sc?.id===sc&&S.sc.run===run&&S.sc.b===b&&cur()?.id===sc;nrPre(nrAt(sc,b+1));NRS.nx=b;
+  const go1=()=>{if(!live()||nrMuted())return;if((!$('#sctx')?.textContent||S.gcVs)&&Date.now()-t0<9000){NRS.t=setTimeout(go1,60);return}
+    nrClip(e,b,live,()=>{const f=nrFlow(sc,b);if(!f){NRS.nx='';return}NRS.nx=b;const lol=sc==='rk-4'&&rkOpt(b)==='lol'?1100:0;
+      nrGo(live,Math.max(f===2?900:260+lol,(NR_MIN[sc+st]||0)-(Date.now()-t0)),()=>{if(f===2)return go(1);NRS.fl=1;scGo(1)})})};go1();return true}
+// a line of an explanation slide
+function nrTkL(b,anim){if(!isScreen()||ROOM.legacy||!anim)return;const id=cur()?.id,T=TK[id];nrStop();if(!T||nrMuted()||rdV(T.who)!=='rec')return;const e=nrTk(T.lines[b]?.[1]);if(!e)return;const C=()=>[S.tl,S.pl,S.tk].find(x=>x?.id===id),live=()=>cur()?.id===id&&C()?.b===b&&!C()?.out,nx=T.lines[b+1];
+  nrPre(nx&&nrTk(nx[1]));nrClip(e,'tk'+b,live,()=>{const f=nx?(nrTk(nx[1])?1:0):nrNextSc();if(f)nrGo(live,f===2?900:300,()=>go(1))})}
+// what is said outside the scenes: once each time the slide is entered
+function nrX(id,who,end){if(EN||ROOM.legacy||!isScreen()||nrMuted())return;const e=NRI[id],p=POS;if(!e||NRS.x===id+p||rdV(who)!=='rec'||(e[2]&&subjectName()!=='מריה'))return;NRS.x=id+p;nrStop();nrClip(e,id,()=>POS===p,()=>end?.())}
+function nrSum(id){const n=id.slice(-1);if(!skipSet().size)nrX('x-sum-'+n+'-a',RD_PR[n-1],()=>nrGo(()=>cur()?.id===id,500,()=>nrX('x-sum-'+n+'-b',RD_PR[n-1])))}
+// the Mansion: Bill's explanation of a stat, when it comes up
+setInterval(()=>{const O=S.mz?.H?.S?.O,k=O?.ph==='bill'&&S.mz.cards?.[O.i]?.k;if(!k){if(S.mz)S.mz.nrK='';return}if(S.mz.nrK===k||S.mzA)return;S.mz.nrK=k;NRS.x='';nrX('st-'+k,'bill')},200);
 const nrOn=(sc,k)=>!!nrOf(sc,k)&&!nrMuted();
 function nrStop(){clearTimeout(NRS.t);clearTimeout(NRS.to);const a=NRS.a;NRS.a=null;NRS.k='';if(a){a.onplaying=a.onerror=a.ontimeupdate=null;audioFree(a)}}
-function nrBeat(sc,k,stepIn){nrStop();NRS.nx='';const e=nrOf(sc,k);if(!e||!stepIn||nrMuted())return false;const run=S.sc?.run,live=()=>S.sc?.id===sc&&S.sc?.run===run&&cur()?.id===sc;
+function nrBeat(sc,k,stepIn){nrStop();NRS.nx='';NRS.x='';const fl=NRS.fl,b=S.sc?.b,e=nrAt(sc,b);NRS.fl=0;if(!stepIn||nrMuted())return false;
+  if(!e){const ps=k==='evo'&&sc==='ap-8'&&nrAt(sc,b+1)?.[3]?900:fl?nrPass(sc,b):0;if(ps>0&&nrFlow(sc,b)){const r=S.sc.run;NRS.nx=b;nrGo(()=>S.sc?.id===sc&&S.sc.run===r&&S.sc.b===b&&cur()?.id===sc,ps,()=>{NRS.fl=1;scGo(1)})}else if(ps<0)NRS.fl=1;return false}
+  if(e[3])return nrBeatH(sc,b,e);k=b;const run=S.sc?.run,live=()=>S.sc?.id===sc&&S.sc?.run===run&&cur()?.id===sc;
   const a=audioNew('nr/'+e[0]+'.mp3?v='+BUILDV);a.volume=1;NRS.a=a;NRS.k=k;let ok=false;
   a.onplaying=()=>{ok=true};a.ontimeupdate=()=>{if(NRS.a===a&&!live())nrStop()};a.onerror=()=>{if(NRS.a===a)nrStop()};
-  a.onended=()=>{if(NRS.a!==a)return;nrStop();if((e[2]==='next'||(e[2]==='chain'&&nrChain(sc)))&&live()){NRS.nx=k;NRS.t=setTimeout(()=>{if(live())scGo(1)},150)}};   // Dec 11: the next line right after (the files' silences are trimmed too)
+  a.onended=()=>{if(NRS.a!==a)return;nrStop();if((e[2]==='next'||(e[2]==='chain'&&nrChain(sc))||nrAt(sc,S.sc.b+1)?.[3])&&live()){NRS.nx=k;NRS.t=setTimeout(()=>{if(live())scGo(1)},150)}};   // Dec 11: the next line right after (the files' silences are trimmed too)
   a.play().catch(()=>{if(NRS.a===a)nrStop()});
-  try{const n=scBeats(sc),nb=S.sc.b+1,nx=nb<n.length&&nrOf(sc,n[nb]?.st);if(nx&&(e[2]==='next'||e[2]==='chain')){const pa=new Audio();pa.preload='auto';pa.src='nr/'+nx[0]+'.mp3?v='+BUILDV;NRS.pre=pa}}catch(x){}   // the next line loads while this one plays
+  try{const nx=nrAt(sc,S.sc.b+1);if(nx&&(e[2]==='next'||e[2]==='chain')){const pa=new Audio();pa.preload='auto';pa.src='nr/'+nx[0]+'.mp3?v='+BUILDV;NRS.pre=pa}}catch(x){}   // the next line loads while this one plays
   NRS.to=setTimeout(()=>{if(NRS.a===a&&!ok)nrStop()},1500);
   return true}
-function nrChain(sc){const n=scBeats(sc).length;let nb=(S.sc?.b??-1)+1;if(sc==='rk-4')while(nb<n&&rkHide(nb))nb++;return nb<n&&!!nrOf(sc,scBeats(sc)[nb]?.st)}
+function nrChain(sc){const n=scBeats(sc).length;let nb=(S.sc?.b??-1)+1;if(sc==='rk-4')while(nb<n&&rkHide(nb))nb++;return nb<n&&!!nrAt(sc,nb)}
 function nrToggle(){const off=!nrMuted();try{localStorage.setItem('psp-nr-off',off?'1':'0')}catch(e){}if(off)nrStop();
   toast(off?ll('כל ההקלטות מושתקות','All recordings muted'):ll('ההקלטות פועלות','Recordings on'));try{const it=cur();if(S.sc&&it?.id===S.sc.id)scApply(S.sc.b,false)}catch(e){}}
 // the questionnaire's narrated sentence: the speaker is the questionnaire itself (a pixel microphone), not the friend
@@ -8971,7 +9016,7 @@ function rdFace(w,sz){sz=sz||44;if(w==='fq')return `<img class="rdfc" src="${NR_
 // a professor is in r only when a participant reads them; the questionnaire's sentences count as said only when a participant reads them
 function rdRaw(sc){const L=rdLines(sc);
   return L.map((l,b)=>{const fq=sc==='ep-2'&&l[0][0]==='x',ks=rdKeysOf(l,sc),fp=fq&&!!rdPid('fq'),w=fp?'fq':rdW(l,sc),t=String(l[1]||'').trim(),said=!!t&&t!=='…'&&(!fq||fp),
-      c=sc==='rk-4'&&RK_COS[w]&&b>=RK_K.m9?1:0,r=said&&!nrPlays(sc,l[0])?ks.filter(k=>k==='sj'||(RD_PR.includes(k)||k==='fq'?!!rdPid(k):rdV(k)!=='none')):[];
+      c=sc==='rk-4'&&RK_COS[w]&&b>=RK_K.m9?1:0,r=said&&!nrLn(sc,l)?ks.filter(k=>k==='sj'||(RD_PR.includes(k)||k==='fq'?!!rdPid(k):rdV(k)!=='none')):[];
     return {sc,b,k:l[0],w,he:l[1],en:l[2],said,r,c}})}
 // round 155: while a duel runs (or a team is guessing) the reading sheet and strip step aside, so the phone's buttons are free
 const rkDuBusy=()=>{const G=S.game;return G?.g==='rkduel'&&!!G.n&&(G.ph==='run'||G.ph==='guess')};
@@ -9107,17 +9152,17 @@ const nrPlays=(sc,k)=>nrOf0(sc,k)&&nrWho(sc,k).every(q=>rdV(q)==='rec');
 const RD_CN={};
 function rdCnt(k){const S0=rdSame(k);if(S0.length>1){const L=S0.map(rdCnt1);return {n:L.reduce((a,o)=>a+o.n,0),r:L.reduce((a,o)=>a+o.r,0),f:L.map(o=>o.f).find(Boolean)||''}}return rdCnt1(k)}
 function rdCnt1(k){if(k.startsWith('w:')){const L=crdAll().filter(e=>'w:'+e.w===k),R=L.filter(e=>crdSec(e));return {n:L.length,r:R.length,f:R[0]?crdFile(R[0]):''}}
-  const c=(EN?'e':'h')+k;if(RD_CN[c])return RD_CN[c];const o={n:0,r:0,f:''};
+  const c=(EN?'e':'h')+k+'|'+subjectName();if(RD_CN[c])return RD_CN[c];const o={n:0,r:0,f:''};
   RD_ALL.forEach(sc=>{if(!SC[sc]||!rdScIs(k,sc))return;rdLines(sc).forEach(l=>{const t=String(l[1]||'').trim();if(!t||t==='…'||!rdKeysOf(l,sc).includes(k))return;o.n++;
-    const e=(EN?NR_EN:NARR)[sc]?.[l[0]];if(e){o.r++;if(nrWho(sc,l[0]).length===1&&(!o.f||e[1]>o.s)){o.f='nr/'+e[0]+'.mp3';o.s=e[1]}}})});
-  if(k==='turo'||k==='bill')Object.entries(TK).forEach(([id,T])=>{if(T.who===k&&id!=='g-bst')o.n+=T.lines.length});
+    const e=(EN?NR_EN:NARR)[sc]?.[l[0]]||nrTk(prTx(l[1]),l[3]);if(e){o.r++;if(rdKeysOf(l,sc).length===1&&(!o.f||e[1]>o.s)){o.f='nr/'+e[0]+'.mp3';o.s=e[1]}}})});
+  if(k==='turo'||k==='bill')Object.entries(TK).forEach(([id,T])=>{if(T.who===k&&/^t-/.test(id)){o.n+=T.lines.length;T.lines.forEach(l=>{if(nrTk(l[1]))o.r++})}});
   return RD_CN[c]=o}
 // the voice of a character: 'rec' | 'none' | '' (the host) | a player's id
 function rdV(k){k=rdCan(k);const A=rdA(),w=k.startsWith('w:');let v=A?.cast?.[k];
   if(v==null||(v&&v!=='rec'&&v!=='none'&&!rdPer(v)))v=w?((!RDX&&wOwn(k.slice(2)))||'none'):RD_PR.includes(k)?'':RD_FR.includes(k)?rdRoles()[k]:'rec';
   if(v==='rec'&&!(w&&(RDX||!NRD))&&!rdCnt(k).r)v=w?'none':'';return v}
 const rdPid=k=>{const v=rdV(k);return v&&v!=='rec'&&v!=='none'?v:''};
-function rdLineV(x){if(nrPlays(x.sc,x.k))return 'rec';if(x.w==='sj')return subjId()||'';const ks=RD_CHORUS[x.w]||[x.w],p=ks.filter(k=>RD_VK.includes(k)).map(rdPid).find(Boolean);if(p)return p;
+function rdLineV(x){if(TK[x.sc]?rdV(x.w)==='rec'&&!!nrTk(x.he):nrLn(x.sc,[x.k,x.he,x.en,x.w]))return 'rec';if(x.w==='sj')return subjId()||'';const ks=RD_CHORUS[x.w]||[x.w],p=ks.filter(k=>RD_VK.includes(k)).map(rdPid).find(Boolean);if(p)return p;
   return ks.every(k=>RD_VK.includes(k)&&rdV(k)==='none')?'none':''}
 // ---- recorded card definitions
 let NRD=null,NRD_P=null;const NRP=EN?'nr/en/':'nr/';   // round 231: English rooms have their own files; there a card's file = the character's name, then the definition
@@ -11451,7 +11496,7 @@ function apLead(run,live,later){const G=AP_G,door=apT(...G.door),din=G.din,C=S.s
   ord.forEach(([id,s],i)=>later(900+i*260,()=>mnWalk('p:'+id,[apT(...s),...(gpBfs((x,y)=>y>1&&gr[y]?.[x]!=null&&gr[y][x]!=='#'&&!taken(i).has(x+','+y),s,[3,3])||[]).map(o=>apT(...o.e)),door,din],'u',150,()=>{if(live())apOut('p:'+id,1)})));
   const t=900+ord.length*260+1500;later(t,()=>{const bl=$('#mnblink');bl?.classList.add('on');sfx('sfx-door',.55)});
   later(t+420,()=>{apSetWorld('apt');apPlace(AP_K.b2);$('#mnblink')?.classList.remove('on');C.fly=0;
-    later(700,()=>{if(live()&&S.sc?.b===AP_K.b2)scGo(1)})})}   // round 158: the peek comes on its own
+    later(700,()=>nrGo(()=>live()&&S.sc?.b===AP_K.b2,NRS.a?1:0,()=>{const w=()=>{if(!live()||S.sc?.b!==AP_K.b2)return;if(NRS.a)return setTimeout(w,150);NRS.fl=1;scGo(1)};w()}))})}   // round 158: the peek comes on its own
 // the peek: the closet opens a crack and Bill looks out (👀); when his line is read, everyone tiptoes out after him (🤫), down the hallway,
 // along the window, down past the TV and into the bedroom; the friends never notice; the bedroom door shuts behind the last one
 function apPeek(run,live,later,typed){const A=AP_A,C=S.sc,cl=$('#apcls'),ks=['bill',...(S.apPl||[]).map(id=>'p:'+id)];C.fly=1;
@@ -11708,6 +11753,7 @@ function kqDraftHTML(){const K=S.kq,D=K.dr,i=D.picks.length,cp=person(D.ord[i]),
    <div class="kqwl dr">${D.W.map(w=>{const p=by[w]&&person(by[w]);return `<div class="${p?'took':done?'eyal':''}"><img src="img/wl-${w}.webp" alt=""><b>${esc(kqWName(w))}</b>${p?`<span class="kqby">${avHead(p,30)}${esc(p.name)}</span>`:done?`<span class="kqby">${ll('אייל','Eyal')}</span>`:''}</div>`}).join('')}</div>`}
 function kqPaint(){const K=S.kq,cv=$('#cv');if(!K||cur()?.kind!=='kq'||!cv)return;const Q=KQ[K.q];let h='';
   const head=t=>`<div class="kqhead"><b>POKÉ QUIZ</b><span>${t}</span></div>`;
+  if(K.ph==='intro'&&KQ.length===6)nrX('quiz-1','eyal');if(K.ph==='q'&&Q?.q?.[0]==='מי הפוקימון הזה?')nrX('quiz-who','eyal');
   if(K.ph==='intro'&&!ROOM.legacy){h=head('');gcShow('quiz',gcard('quiz',[],{go:0,pics:[['quiz-1'+gcL(),ll(`<b>${KQ.length} שאלות</b>על המסך`,`<b>${KQ.length} questions</b>on the screen`)],['quiz-2'+gcL(),ll('<b>עונים בטלפון</b>הכי מהיר שצדק מקבל אולטרה בול','<b>Answer on your phone</b>the fastest right answer gets an Ultra Ball')]],balls:[[3,ll('נכון','right')],[1,ll('הכי מהיר','fastest')]]}))}
   else if(K.ph==='intro0')h=head('')+`<div class="kqmid"><p class="kqbig">${ll('חידון פוקימון! 6 שאלות','A Pokémon quiz! 6 questions')}</p><p class="kqsub">${ll('עונים בטלפון. תשובה נכונה = פוקה בול, הכי מהיר שצדק = אולטרה בול.','Answer on your phone. A right answer = a Poké Ball, the fastest right answer = an Ultra Ball.')}</p><div class="kqrace sm">${[3,1].map(i=>`<div><img src="img/${QBALL[i][0]}.webp" alt=""><b>${QBALL[i][2]}</b></div>`).join('')}</div></div>`;
   else if(K.ph==='q'||K.ph==='rev'){const rev=K.ph==='rev',n=Object.keys(K.seen[K.q]||{}).length,f=rev&&person(K.fast[K.q]);
@@ -12345,7 +12391,7 @@ function egGuessEnd(){const E=S.eg,k=egP(E.cards[E.flips[0]])[0],f=E.turn;
   right.forEach(i=>{const t=E.teams[i],b=i===took?(took===f?1:2):3;t.b.push(b);t.pts+=4-b});E.res={k,took,right,steal:took!==f};egLeague();
   const c=albEvoId(k);if(c&&k!=='none')albGive(Object.fromEntries(right.flatMap(i=>egM(E.teams[i]).map(id=>[id,[c]]))));sfx('sfx-caught-mon');egBill()}
 function egLeague(){const o={};S.eg.teams.forEach(t=>egM(t).forEach(id=>o[id]=t.pts));leagueSet('pq-evo',o)}
-function egBill(){const E=S.eg,r=E.res,x=LL(EG_BILL[r.k]);E.took[r.k]=r.took<0?9:r.took;egSave();egStep('res',(S.fastOn?.6:1)*Math.max(10000,2500+x.length*85),egAfter);egShow(r.k)}
+function egBill(){const E=S.eg,r=E.res;nrX('ev-'+r.k,'bill');const x=LL(EG_BILL[r.k]);E.took[r.k]=r.took<0?9:r.took;egSave();egStep('res',(S.fastOn?.6:1)*Math.max(10000,2500+x.length*85),egAfter);egShow(r.k)}
 function egAfter(){const E=S.eg,L=egLeft();E.res=null;music('mus-ecruteak',{vol:.18});if(!L.length)return egFin();
   if(L.length===1&&Object.keys(E.cast).length>1){E.bonus=1;E.flips=[];const j=E.cards.findIndex((c,n)=>!egGone(n));return egStep('bonus',2600,()=>{E.flips=[j];sfx('sfx-flip',.9);egStep('flip',750,()=>egRead(j))})}
   egTurn((E.turn+1)%E.teams.length)}
@@ -13658,7 +13704,7 @@ function tlPlan(L,b){const Ln=TK[L.id].lines[b],txt=ll(Ln[1],Ln[2]),marks=tlMark
   cues.forEach(c=>tlList(L.t,c).filter(X=>!seen[c]?.has(X)).forEach(X=>{last+=450;P.push({cue:c,X,at:Math.max(900,last),k:null})}));
   return {txt,marks,P}}
 // one of Turo's lines: type it, and play its clashes word by word
-function tlLine(b,anim){const L=S.tl,el=$('#tlx');if(!el)return;rdTint();clearInterval(S.tlT);el.classList.remove('done');const pl=tlPlan(L,b);L.hit=new Set();
+function tlLine(b,anim){const L=S.tl,el=$('#tlx');if(!el)return;rdTint();nrTkL(b,anim);clearInterval(S.tlT);el.classList.remove('done');const pl=tlPlan(L,b);L.hit=new Set();
   if(!anim){el.innerHTML='<span>'+tlHTML(pl.txt,pl.marks,1e9)+'</span>';el.classList.add('done');L.typing=0;return}
   L.typing=1;let i=0;el.innerHTML='';sfx('sfx-a',.25);
   S.tlT=setInterval(()=>{if(!el.isConnected){clearInterval(S.tlT);return}i+=2;el.innerHTML='<span>'+tlHTML(pl.txt,pl.marks,i,L.hit)+'</span>';if(i>=pl.txt.length){clearInterval(S.tlT);el.classList.add('done');L.typing=0}},30);
@@ -13799,7 +13845,7 @@ function plIdle(){const L=S.pl;if(!L?.st||!$('#plt')){clearInterval(S.plIT);retu
 function plMarks(id,b,txt){const ms=TKM[id]?.[b]||[],out=[];let p=0;const lt=/[א-תA-Za-z]/;
   ms.forEach((m,k)=>{const w=m[EN?3:2],i=txt.indexOf(w,p);if(i<0)return;let a=i,e=i+w.length;while(a>p&&lt.test(txt[a-1]))a--;while(e<txt.length&&lt.test(txt[e]))e++;p=e;out.push({k,cue:m[0],col:PL_COL[m[1]]||'#422D39',s:a,e})});return out}
 function plHTML(txt,marks,n,hit){let h='',p=0;n=Math.min(n,txt.length);for(const m of marks){if(m.s>=n)break;h+=esc(txt.slice(p,m.s))+`<span class="tlwd${hit?.has(m.k)?' hit':''}" style="--tc:${m.col}">${esc(txt.slice(m.s,Math.min(m.e,n)))}</span>`;p=Math.min(m.e,n)}return h+esc(txt.slice(p,n))}
-function plLine(b,anim){const L=S.pl,el=$('#plx');if(!el)return;rdTint();clearInterval(S.plT);el.classList.remove('done');const Ln=TK[L.id].lines[b],txt=ll(Ln[1],Ln[2]),marks=plMarks(L.id,b,txt);L.hit=new Set();
+function plLine(b,anim){const L=S.pl,el=$('#plx');if(!el)return;rdTint();nrTkL(b,anim);clearInterval(S.plT);el.classList.remove('done');const Ln=TK[L.id].lines[b],txt=ll(Ln[1],Ln[2]),marks=plMarks(L.id,b,txt);L.hit=new Set();
   if(!anim){el.innerHTML='<span>'+plHTML(txt,marks,1e9)+'</span>';el.classList.add('done');L.typing=0;return}
   L.typing=1;let i=0;el.innerHTML='';sfx('sfx-a',.25);
   S.plT=setInterval(()=>{if(!el.isConnected){clearInterval(S.plT);return}i+=2;el.innerHTML='<span>'+plHTML(txt,marks,i,L.hit)+'</span>';if(i>=txt.length){clearInterval(S.plT);el.classList.add('done');L.typing=0}},30);
@@ -15016,6 +15062,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 245 · 26/12 23:53';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 246 · 28/12 09:05';document.body.appendChild(t)}
 boot();
 </script>
