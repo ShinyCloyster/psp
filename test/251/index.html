@@ -665,7 +665,16 @@ body:not(.en) section[id^="x-round-"]>div:first-child{padding-bottom:140px}   /*
 .dmph{position:relative;width:274px;height:540px;border:8px solid #0C1233;outline:4px solid #F2C94C;border-radius:34px;overflow:hidden;box-sizing:border-box;background:var(--night)}.dmph>.dmpp{position:absolute;left:0;top:0;width:330px;height:670px;padding:7px 10px 4px;box-sizing:border-box;transform:scale(.7818);transform-origin:0 0;color:var(--cream);font:400 16px/1.5 var(--body);text-align:start}
 .dmfg{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.55);border:4px solid #E5484D;box-sizing:border-box;opacity:0;transition:left .45s ease-in-out,top .45s ease-in-out,opacity .25s;z-index:5}.dmfg.on{opacity:1}.dmfg.tap{animation:dmtap .35s}@keyframes dmtap{40%{transform:scale(.6);background:#E5484D}}
 .dmst{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;justify-content:center;min-width:0}.gcard .dmst li{padding:14px 18px;border-radius:18px;border:4px solid #5B3F4F;font-size:26px;line-height:1.28;opacity:.6;transition:opacity .3s,background .3s,border-color .3s}.gcard .dmst li::before{content:none}.dmst li b{display:block;font:400 37px/1.12 var(--display);color:#F2C94C;margin-bottom:4px}.gcard .dmst li.on{opacity:1;border-color:#F2C94C;background:#61344D}.gcard .dmst li.tip{opacity:1;border:0;background:#D99A00;color:#fff;font-weight:700;font-size:23px;padding:10px 16px}
-.gcdm+ul{display:none}.en .dmst{gap:10px}.en.gcard .dmst li,.en .gcard .dmst li{font-size:22px;line-height:1.22;padding:10px 16px}.en .dmst li b{font-size:32px}.en .gcard .dmst li.tip{font-size:20px;padding:8px 14px}
+.gcard .gcdm+ul{display:none!important}
+/* the other games' demos */
+.gcdm .twseat.lect,.gcdm .ofgym .gpm{display:none}.gcdm .st{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden}
+.dmgb{display:flex;flex-direction:column;gap:14px;height:100%}.dmgs{position:relative;height:262px;border:6px solid #60515A;border-radius:10px 10px 26px 10px;overflow:hidden;background:#3C7A52}.dmgs .lk2{position:absolute;inset:0;overflow:hidden}.dmpad .gb{margin:0;padding:14px 6px;box-shadow:none;zoom:.84}
+.gcdm .st.bz.bzg{background:#2B1923}.gcdm .qbgot{display:none}.gcdm .kqq{font-size:60px;margin:34px 0 30px}.gcdm .kqopts{gap:22px}.gcdm .kqopt{min-height:170px}.gcdm .kqopt b{font-size:50px}.gcdm .kqopt i{font-size:58px}.gcdm .kqcount{font-size:40px;margin-top:30px}.gcdm .kqhead span{font-size:36px}
+.dmrk{background:#25151E}.dmrkb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;image-rendering:pixelated}.dmrk .rkdu{top:60px;left:50px;right:50px;height:960px;padding:34px 40px}.dmrk .rkdubd{zoom:1.6}.dmrk .rkduh{zoom:1.4}.gcdm .rdph~p.muted{display:none}.dmrk .rkduft{font-size:34px}.dmrk .rkdum h2{font-size:36px}
+.qbnum.dmvl{display:flex;align-items:center;justify-content:center;gap:12px;font:900 44px 'Rubik',Arial;color:#422D39;direction:ltr}.dmvl img{width:64px;height:64px;image-rendering:pixelated}.dmpp>.mzroot{width:100%;height:100%;max-width:none}.dmbk{width:100%;height:100%;border-radius:18px}
+/* the example's success = the pair, the way and who took it; no lecturer and no explanation (Eyal, round 251) */
+.gcdm .egpf,.gcdm .egms,.gcdm .egbi,.gcdm .egsb{display:none}.gcdm .egst .egbig.r{left:360px;right:360px;top:150px;width:1200px;height:560px;transform:scale(1.25)}.gcdm .egst .egrb{left:460px;right:460px;top:800px;width:1000px}
+.en .dmst{gap:10px}.en.gcard .dmst li,.en .gcard .dmst li{font-size:22px;line-height:1.22;padding:10px 16px}.en .dmst li b{font-size:32px}.en .gcard .dmst li.tip{font-size:20px;padding:8px 14px}
 .gcrd .dmbar{display:block;width:460px;height:16px;border-radius:8px;background:#5B3F4F;overflow:hidden}.gcrd .dmbar i{display:block;height:100%;width:0;background:#F2C94C}.gcrd.lock figure b{visibility:hidden}.gcrd p bdi.dmcd{color:#F2C94C}
 .gcpha.lock{background:#5B3F4F;animation:none}
 /* round 227: the evolution memory game (screen .egst, phone .ep) */
@@ -3712,7 +3721,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1798454551';
+const BUILDV='1798456907';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -3997,11 +4006,11 @@ function castLabHTML(L,part){
   const rooms=L.filter(r=>r.code!==LEGACY_ROOM&&r.status!=='closed');
   const wName=k=>(CAST.worlds.find(w=>w[0]===k)||[k,k])[1],ch=id=>CAST.chars[id];
   const head=`<div class="card"><h2 style="margin:0 0 4px">🎭 ליהוק הדמויות</h2>
-   <p class="muted" style="margin:0 0 10px;font-size:14px">73 מושבים: 18 סוגים × 3, ו-6 סטטים × 2 קטבים, ו-7 דרכי התפתחות. בוחרים עולמות, והמערכת משבצת לפי הציון: כל דמות פעם אחת, ראשי לפני נוסף, ציון 5 ומטה רק אם אין ברירה, ועולם נותן עד 6 דמויות. 📌 ששת החברים יושבים במקומות קבועים בכל ערב.</p>
+   <p class="muted" style="margin:0 0 10px;font-size:14px">73 מושבים: 18 סוגים × 3, ו-6 סטטים × 2 קטבים, ו-7 דרכי התפתחות. בוחרים עולמות, והמערכת משבצת לפי הציון: כל דמות פעם אחת, ראשי לפני נוסף, ציון 5 ומטה רק אם אין ברירה, ועולם נותן עד 6 דמויות. חברים לא משתתפים בניחושים: דרכם מסבירים את המשחקים, והקלפים שלהם מחכים בהליכות ובחפיסות.</p>
    <label class="lab-l" for="cs-room">לאיזה ערב?</label>
    <select id="cs-room" onchange="castPickRoom(this.value)"><option value="">רק לנסות (לא נשמר)</option>${rooms.map(r=>`<option value="${esc(r.code)}" ${C.room===r.code?'selected':''}>${esc(r.subject||'')} · ${esc(r.code)}${r.rehearsal?' · 🧪':''}</option>`).join('')}</select>
    <p class="np-h" style="margin-top:12px">עולמות התוכן <small class="muted">(${C.worlds.length} מתוך ${CAST.worlds.length})</small></p>
-   <div class="cstw">${CAST.worlds.map(([k,he])=>`<button class="${C.worlds.includes(k)?'on':''}" data-cw="${k}" ${k==='friends'?'title="חברים בכל ערב: דרכו מדגימים סוגים, סטטים והתפתחות"':''}>${k==='friends'?'🔒 ':C.worlds.includes(k)?'✓ ':''}${esc(he)}</button>`).join('')}</div>
+   <div class="cstw">${CAST.worlds.map(([k,he])=>`<button class="${C.worlds.includes(k)?'on':''}" data-cw="${k}" ${k==='friends'?'title="חברים בכל ערב, בהסברים ובאלבום, ולא בניחושים"':''}>${k==='friends'?'🔒 ':C.worlds.includes(k)?'✓ ':''}${esc(he)}</button>`).join('')}</div>
    <div class="row" style="gap:8px;margin-top:12px"><button class="btn grow" data-crun="1">🎲 שבץ אוטומטית</button><button class="btn ghost small" data-call="1">${C.worlds.length===CAST.worlds.length?'נקה הכול (חוץ מחברים)':'בחר הכול'}</button></div>
    ${C.room&&C.seats?`<p class="muted" style="font-size:12px;margin:8px 0 0">${C.saved?'✓ נשמר לערב '+esc(C.room)+'. השקפים של הסוגים, הסטטים וההתפתחות יציגו את הליהוק הזה.':'שומר…'}</p>`:''}</div>`;
   // round 94: THE BANK. Every world with all of its characters (not only who got a seat): how many there are, which dimensions they can take
@@ -4026,10 +4035,10 @@ function castLabHTML(L,part){
   const rep=`<div class="cstrep ${empties.length?'bad':'ok'}"><b>${empties.length?`⚠️ ${got} מתוך ${need} מושבים מלאים`:`✅ כל ${need} המושבים מלאים, בלי כפילויות`}</b>
    <br>ציון ממוצע לליהוק: <b>${bkCastSc(S2)??'—'}</b>${empties.length?`<br>חסר: ${empties.map(esc).join(' · ')}<br><small>כדאי להוסיף עולם, או לשבץ ידנית דמות עם מימד נוסף.</small>`:''}${low.length?`<br><span class="cstlow">גיבוי אחרון (ציון 5 ומטה): ${low.map(esc).join(' · ')}</span>`:''}</div>`;
   const seat=(d,i)=>{const id=(S2[d]||[])[i],on=C.sel===d+'|'+i;if(!id)return `<button class="cseat empty ${on?'on':''}" data-cs="${d}|${i}">ריק<small>לחיצה לבחירה</small></button>`;
-    const r=castRow(id,d)||[];return `<button class="cseat ${on?'on':''}" data-cs="${d}|${i}"><img src="img/ch/${id}.webp" alt=""><b>${castPinned(d,id)?'📌 ':''}${esc(ch(id).n[0])}</b><small>${esc(wName(wOf(id)))}${ch(id).ws?' 🔀':''}</small><em class="${r[3]<=5?'low':''}">${r[3]}${r[2]==='S'?' · נוסף':''}</em></button>`};
+    const r=castRow(id,d)||[];return `<button class="cseat ${on?'on':''}" data-cs="${d}|${i}"><img src="img/ch/${id}.webp" alt=""><b>${esc(ch(id).n[0])}</b><small>${esc(wName(wOf(id)))}${ch(id).ws?' 🔀':''}</small><em class="${r[3]<=5?'low':''}">${r[3]}${r[2]==='S'?' · נוסף':''}</em></button>`};
   const cands=d=>{if(!C.sel||C.sel.split('|')[0]!==d)return '';const [dd,ii]=C.sel.split('|'),cur=(S2[dd]||[])[+ii],W=new Set(C.worlds);
     const where=id=>Object.entries(S2).find(([x,L2])=>(L2||[]).includes(id));
-    const rs=CAST.rows.filter(r=>r[1]===d&&castWs(r[0]).some(w=>W.has(w))).sort((a,b)=>b[3]-a[3]||(a[2]==='P'?-1:1));
+    const rs=CAST.rows.filter(r=>!isFr(r[0])&&r[1]===d&&castWs(r[0]).some(w=>W.has(w))).sort((a,b)=>b[3]-a[3]||(a[2]==='P'?-1:1));
     return `<div class="cstc"><small class="muted">מי יכול לשבת ב${esc(castDimHe(d))}? (מהעולמות שנבחרו)</small>${rs.map(r=>{const w=where(r[0]);
       return `<button class="${r[0]===cur?'here':''}" data-cc="${r[0]}"><img src="img/ch/${r[0]}.webp" alt=""><span>${esc(ch(r[0]).n[0])} · ${r[3]}${r[2]==='S'?' · נוסף':''}<small>${esc(castWs(r[0]).filter(x=>W.has(x)).map(wName).join(' / '))}${w?` · ${w[0]===d?'יושב כאן':'יושב ב'+esc(castDimHe(w[0]))+', יעבור לכאן'}`:' · פנוי'}</small></span></button>`}).join('')||'<p class="muted">אין אף אחד בעולמות שנבחרו.</p>'}
       ${cur?`<button class="cx" data-cx="1">רוקן את המושב</button>`:''}</div>`};
@@ -4046,7 +4055,7 @@ async function castPickRoom(code){const C=S.cs;C.room=code;C.sel=null;C.saved=fa
 async function castLabClick(b){const C=S.cs;if(!C)return false;const ds=b.dataset;if(chrLabClick(b))return true;
   if(ds.hlw){if(!document.getElementById('albcel')&&!document.querySelector('.albnew'))albCelebrate(ds.hlw,null,true);return true}
   if(ds.rdauto&&C.rd){C.rd.roles={...Object.fromEntries(RD_KEYS.map(k=>[k,''])),...rdAuto(C.rd.ppl,C.rd.sj,C.room+Date.now())};rdLabSave();return true}
-  if(ds.cw){if(ds.cw==='friends'){toast('חברים נמצא בכל ערב: דרכו מדגימים את הסוגים, הסטטים וההתפתחות');return true}const i=C.worlds.indexOf(ds.cw);if(i>=0)C.worlds.splice(i,1);else C.worlds.push(ds.cw);C.worlds.sort((a,b)=>CAST.worlds.findIndex(w=>w[0]===a)-CAST.worlds.findIndex(w=>w[0]===b));roomsView();return true}
+  if(ds.cw){if(ds.cw==='friends'){toast('חברים נמצא בכל ערב, בהסברים ובאלבום, ולא בניחושים');return true}const i=C.worlds.indexOf(ds.cw);if(i>=0)C.worlds.splice(i,1);else C.worlds.push(ds.cw);C.worlds.sort((a,b)=>CAST.worlds.findIndex(w=>w[0]===a)-CAST.worlds.findIndex(w=>w[0]===b));roomsView();return true}
   if(ds.call){C.worlds=castW(C.worlds.length===CAST.worlds.length?[]:null);roomsView();return true}
   if(ds.shpull){castSheetPull();return true}if(ds.shsave){castSheetSave();return true}if(ds.shx){C.sh=null;roomsView();return true}
   if(ds.crun){C.seats=castSolveAlbum(C.worlds);C.sel=null;roomsView();castSave();return true}
@@ -4352,8 +4361,8 @@ function l2AlbModel(){if(!CAST||!CARDS)return null;const key=JSON.stringify(cast
   ids.forEach(id=>{const w=castWOf(id)||CARDS.chars[id].w;(W[w]=W[w]||[]).push(id)});
   const seats=castSeats()||{},used=new Set(),pref=i=>{const k=ALB_WALK_PREF.indexOf(i);return k<0?99:k},order=Object.keys(CAST.chars);
   Object.values(seats).flat().forEach(i=>{if(!i)return;used.add(i);(CAST.chars[i]?.ev||[]).forEach(e=>used.add(e))});
-  const walk=w=>Object.keys(CARDS.chars).filter(i=>{const c=CARDS.chars[i];return c.w===w&&!c.holo&&!c.basic&&!used.has(i)&&!/-[ab]$/.test(i)&&pkOK(i)}).sort((a,b)=>pref(a)-pref(b)||order.indexOf(a)-order.indexOf(b)).slice(0,Math.max(0,ALB_PER-W[w].length));
-  const worlds=CAST.worlds.map(x=>x[0]).filter(w=>W[w]).map(w=>({w,ids:W[w],walk:walk(w),holo:pkOK(CARDS.worlds[w]?.holo)?CARDS.worlds[w].holo:null}));
+  const walk=w=>Object.keys(CARDS.chars).filter(i=>{const c=CARDS.chars[i];return c.w===w&&!c.holo&&!c.basic&&!used.has(i)&&!/-[ab]$/.test(i)&&pkOK(i)}).sort((a,b)=>pref(a)-pref(b)||order.indexOf(a)-order.indexOf(b)).slice(0,Math.max(0,ALB_PER-(W[w]||[]).length));
+  const worlds=CAST.worlds.map(x=>x[0]).filter(w=>W[w]||w==='friends').map(w=>({w,ids:W[w]||[],walk:walk(w),holo:pkOK(CARDS.worlds[w]?.holo)?CARDS.worlds[w].holo:null}));
   return S.lbAlb={key,worlds,n:worlds.reduce((s,x)=>s+x.ids.length+x.walk.length,0)}}
 function lbAlbum(){const M=l2AlbModel();if(!M)return '<p class="l2mut">טוען את הקלפים…</p>';const dn=!!S.lbDown;
   const pg=x=>{const P=CARDS.worlds[x.w],he=lbWName(x.w),all=[...x.ids.map(i=>[i,0]),...x.walk.map(i=>[i,1])];
@@ -7155,7 +7164,7 @@ function lkRelease(L,p,P,i,now){const on=document.querySelector('#lkcam .lkon'),
 function lkRideAll(L){lkPpl().forEach(p=>{const P=L.pos[p.id];if(!P||P.ride!=null||!lkAv(p))return;P.path=null;P.mon=null;const g=P.goal;if(g){const c=lkC(...g.w);P.to=null;P.x=c[0];P.y=c[1];P.d=g.d}P.ride=lkSurfM(p.id);P.rel=2})}
 function lakeAtLake(){const L=S.lake;lkRideAll(L);lkPhase('free','',1);if(ROOM.legacy)lkOakBox(1);else lkCard()}
 // round 211: on the water, the game card instead of Oak's second box (the red one's 5 stays a surprise)
-const lkCard=()=>{S.lake.card=1;nrX('lake-card','oak');gcShow('lake',gcard('lake',[],{cls:'gm',go:0,pics:[['lake-1',ll('<b>מתקרבים</b>ומסתובבים אל הגיאראדוס','<b>Get close</b>and face the Gyarados')],['lake-2',ll('<b>לוחצים A</b>וזורקים פוקה בול. אחד לכל סיבוב','<b>Press A</b>to throw a Poké Ball. One catch a round')]],balls:[[1,ll('ראשון','1st')],[2,ll('שני','2nd')],[3,ll('שלישי','3rd')]]}))};
+const lkCard=()=>{S.lake.card=1;nrX('lake-card','oak');gcShow('lake',gcard('lake',[],{cls:'gm',go:0,demo:'lake',balls:[[1,ll('ראשון','1st')],[2,ll('שני','2nd')],[3,ll('שלישי','3rd')]]}))};
 function lakeHTML(){const pp=lkPpl().map(p=>`<div class="lkp" id="lkp-${p.id}"><div class="lkq"><b>${esc(p.name)}</b><span class="lki"><i class="lks" data-s=""></i></span></div></div>`).join('');
   return `<div class="st lake lk2"><div class="lkcam" id="lkcam" style="width:${LK.W}px;height:${LK.H}px"><div class="lkw" id="lkw"><img src="img/lake2.webp?v=244" alt="" style="width:${LK.W}px;height:${LK.H}px"></div><div class="lkon"><div id="lkg" style="display:none;width:${LK.gd}px;height:${LK.gd}px;background-size:${LK.gd*4}px ${LK.gd*4}px"></div><div class="lkp lkoak" id="lkoak" style="display:none"><div class="lkq"><b>${ll('פרופסור אוק','Prof. Oak')}</b><span class="lki"><i class="lks" style="${oakStyle()}"></i></span></div></div>${pp}</div></div><div class="lktop"></div><div id="lkoffs"></div><p class="lkeb" dir="ltr">LAKE OF RAGE</p><h2 class="lkti">${ll('אגם הזעם','The Lake of Rage')}</h2><p class="lkc" id="lkc" dir="ltr"></p><div class="lkbox" id="lkbox"></div><div class="lkdone" id="lkdone"></div>${trioHTML(0)}</div>`}
 function lkSz(i){const k=1.6*LK.k;i.style.width=Math.round(i.naturalWidth*k)+'px';i.style.height=Math.round(i.naturalHeight*k)+'px'}
@@ -8306,7 +8315,7 @@ function scBeats(id){const cf=SC[id],nT=scRoute().filter(s=>s.t).length;
 const eyTrOn=()=>ROOM.legacy||S.assets?.chars?.eyTr===true; // round 154: default OUT; the admin screen's plan turns it on
 function scStage(B,b){for(let i=b;i>=0;i--)if(B[i].st)return {st:B[i].st,at:i};return {st:'gym',at:0}}
 function scEnter(it,atEnd){NRS.nx='';scEnter0(it,atEnd);try{if(!atEnd&&S.sc?.id===it.id&&!NRS.a&&NRS.nx!==S.sc.b){NRS.fl=0;nrBeat(it.id,scBeats(it.id)[S.sc.b]?.st,true)}}catch(e){}}
-function scEnter0(it,atEnd){if(SC[it.id]?.gc&&!ROOM.legacy){const g=SC[it.id].gc;setTimeout(()=>{if(cur()?.id===it.id&&(S.sc?.b||0)===0)gcShow(g,gcard(g,['!'+GC_OP()],{go:0,pics:[['types-1'+gcL(),ll('<b>דמות ראשונה</b>ניחוש נכון שווה הכי הרבה','<b>First character</b>a right guess is worth the most')],['types-2'+gcL(),ll('<b>עוד שתיים</b>קל יותר, אבל פחות נקודות','<b>Two more</b>easier, but fewer points')],['types-3'+gcL(),ll('<b>בטלפון</b>ניחוש אחד לכל סוג. האחרון: בונוס, בלי ניחוש','<b>On your phone</b>one guess per type. The last one: a bonus, no guessing')]],balls:gcBalls3()}))},400)}const n=scBeats(it.id).length;S.sc={id:it.id,b:atEnd?n-1:0,run:(S.sc?.run||0)+1};if(SC[it.id].lgx){lgxEnter(it,atEnd);return}if(SC[it.id].ep){epEnter(it,atEnd);return}if(SC[it.id].rk){rkEnter(it,atEnd);return}if(SC[it.id].hl){hlEnter(it,atEnd);return}if(SC[it.id].moon){mnEnter(it,atEnd);return}if(SC[it.id].ex){exEnter(it,atEnd);return}if(SC[it.id].xt){xtEnter(it,atEnd);return}if(SC[it.id].bs){bsEnter(it,atEnd);return}if(SC[it.id].mg){mgEnter(it,atEnd);return}if(SC[it.id].pv){pvEnter(it,atEnd);return}if(SC[it.id].ap){apEnter(it,atEnd);return}if(SC[it.id].lake){lsBuild(it,!atEnd);lsApply(S.sc.b,!atEnd);if(!atEnd&&SC[it.id].lake!=='par')music(SC[it.id].lake==='sci'?'mus-surfing':null,{vol:.16});gamePub();return}scBuild(it,!atEnd);scApply(S.sc.b,!atEnd,true);if(!atEnd&&!SC[it.id].mid&&!SC[it.id].rules)music('mus-badge',{loop:false,vol:.4});else if(!atEnd&&SC[it.id].mid)music(null)}
+function scEnter0(it,atEnd){if(SC[it.id]?.gc&&!ROOM.legacy){const g=SC[it.id].gc;setTimeout(()=>{if(cur()?.id===it.id&&(S.sc?.b||0)===0)gcShow(g,gcard(g,['!'+GC_OP()],{go:0,demo:'types1',balls:gcBalls3()}))},400)}const n=scBeats(it.id).length;S.sc={id:it.id,b:atEnd?n-1:0,run:(S.sc?.run||0)+1};if(SC[it.id].lgx){lgxEnter(it,atEnd);return}if(SC[it.id].ep){epEnter(it,atEnd);return}if(SC[it.id].rk){rkEnter(it,atEnd);return}if(SC[it.id].hl){hlEnter(it,atEnd);return}if(SC[it.id].moon){mnEnter(it,atEnd);return}if(SC[it.id].ex){exEnter(it,atEnd);return}if(SC[it.id].xt){xtEnter(it,atEnd);return}if(SC[it.id].bs){bsEnter(it,atEnd);return}if(SC[it.id].mg){mgEnter(it,atEnd);return}if(SC[it.id].pv){pvEnter(it,atEnd);return}if(SC[it.id].ap){apEnter(it,atEnd);return}if(SC[it.id].lake){lsBuild(it,!atEnd);lsApply(S.sc.b,!atEnd);if(!atEnd&&SC[it.id].lake!=='par')music(SC[it.id].lake==='sci'?'mus-surfing':null,{vol:.16});gamePub();return}scBuild(it,!atEnd);scApply(S.sc.b,!atEnd,true);if(!atEnd&&!SC[it.id].mid&&!SC[it.id].rules)music('mus-badge',{loop:false,vol:.4});else if(!atEnd&&SC[it.id].mid)music(null)}
 // the town of the last walk before here (a rules scene comes after a save point, where the mini map's own lookup stops)
 function scTownBack(){for(let i=POS;i>=0;i--)if(SEQ[i].kind==='town'){const L=TW_LEGS[SEQ[i].id]||[];return L[L.length-1]?.town||null}return null}
 function scBuild(it,fresh){const cf=SC[it.id],cv=$('#cv'),tb=cf.rules?scTownBack():null,G=tb?(TOWN[TOWN.gymOf?.[tb]]||TOWN.gym):twGymOf(),A=scParts(cf),R=scRoute(),M=SC_M;
@@ -10153,7 +10162,7 @@ function rkSbPaint(){const m=$('#lsmap');if(!m)return;const on=(S.sc?.b??0)>=RK_
   if(!e){m.insertAdjacentHTML('beforeend','<div class="rksb" id="rksb" dir="ltr"></div>');e=$('#rksb')}const s=rkDuScore(),h=`<b class="r">🚀 ${s.r}</b><i>:</i><b class="w">${s.w} 🌍</b>`;if(e.innerHTML!==h)e.innerHTML=h}
 // round 250 (Eyal): who is on each team, inside the card's red header (it used to be on a second, nearly identical screen)
 function rkGcTeams(D){return `<div class="gctm">${['r','w'].map(t=>{const L=(t==='r'?D.r:D.w).map(person).filter(Boolean);return `<div class="${t}${L.length>6?' many':''}"><b>${t==='r'?'🚀':'🌍'} ${RK_TN(t)}</b><span>${L.map(p=>`<figure>${avHead(p,L.length>6?44:56)}<figcaption>${esc(p.name)}</figcaption></figure>`).join('')||`<small>${ll('אין משתתפים','nobody')}</small>`}</span></div>`}).join('')}</div>`}
-function rkDuPaint(){const st=$('#scst');if(!st)return;let el=$('#rkdu');const D=S.rk?.duel;if(!ROOM.legacy){if(D&&D.n===0)gcShow('rk',gcard('rk',[],{go:0,hd:rkGcTeams(D),pics:[['rk-1'+gcL(),ll('<b>האיבי החסר</b>מצאתם? לוחצים ראשונים','<b>The missing Eevee</b>found it? Press first')],['rk-2'+gcL(),ll('<b>ההימור</b>מי ינצח בקרב?','<b>The bet</b>who wins the battle?')],['rk-3'+gcL(),ll('<b>2013</b>מה לא קרה באותה שנה?','<b>2013</b>what did not happen that year?')]],bonus:ll('ניצחון = 5 פוקה בולים לכל אחד בקבוצה. לחיצה שגויה = הקבוצה השנייה מנצחת','A win = 5 Poké Balls for everyone on the team. A wrong press = the other team wins')+`</p><p class="gcrk">🚀 ${ll('אם צוות רוקט ינצחו, המזימה שלהם תצליח!','If Team Rocket win, their scheme succeeds!')}`}));else gcHide('rk')}rkSbPaint();if(!D||(D.n===0&&!ROOM.legacy)){el?.remove();return}
+function rkDuPaint(){const st=$('#scst');if(!st)return;let el=$('#rkdu');const D=S.rk?.duel;if(!ROOM.legacy){if(D&&D.n===0)gcShow('rk',gcard('rk',[],{go:0,hd:rkGcTeams(D),demo:'rk'}));else gcHide('rk')}rkSbPaint();if(!D||(D.n===0&&!ROOM.legacy)){el?.remove();return}
   if(!el){st.insertAdjacentHTML('beforeend','<div class="rkdu in" id="rkdu"></div>');el=$('#rkdu')}
   const k=[D.n,D.ph,D.cz,rkDuSt(D),D.by,D.win,D.pick,D.sid,(D.r||[]).join(),(D.w||[]).join(),EN].join('|');if(el.dataset.k!==k){el.dataset.k=k;el.innerHTML=rkDuHTML(D)}rkDuClock()}
 function rkDuHTML(D){const sc=rkDuScore(),done=D.ph==='done';
@@ -11652,9 +11661,9 @@ function ofrList(){return gamePlayers().filter(p=>p.role!=='self'&&!isPresenter(
 function ofrEnter(){S.ofr=S.ofr&&S.ofr.eve===S.state?.eve?S.ofr:{i:-1,eve:S.state?.eve};S.ofr.on=null;ofrPaint()}
 // the friends' intros: everyone sits in the Pewter Gym; on their turn a friend gets up, walks to the stage, faces everyone, and walks back to their seat after
 const OFK=3.5;
-function ofrGym(){const G=TOWN.gym,k=OFK,c=G.t*k,W=G.w*k,H=G.h*k,at=(x,y)=>`left:${(x+.5)*c}px;top:${(y+.95)*c}px`;
+function ofrGym(PP){const G=TOWN.gym,k=OFK,c=G.t*k,W=G.w*k,H=G.h*k,at=(x,y)=>`left:${(x+.5)*c}px;top:${(y+.95)*c}px`;
   // everyone sits, the subject too (only the friends come up to the stage, ofrList); same seats as the mini map
-  const P=gamePlayers().filter(p=>!isPresenter(p)).slice(0,G.seats.length);
+  const P=(PP||gamePlayers().filter(p=>!isPresenter(p))).slice(0,G.seats.length);
   return `<div class="ofgym${ROOM.legacy?'':' g1'}" style="width:${W}px;height:${H}px"><img class="twgimg" src="${G.img}" alt="" style="width:${W}px;height:${H}px;left:0;top:0">${lectHTML(G,k,at,G.lect[0],G.lect[1])}`+
     P.map((p,i)=>{const[x,y]=G.seats[i],n=twAv(p);return `<div class="twseat ofp" data-p="${p.id}" data-x="${x}" data-y="${y}" data-sx="${x}" data-sy="${y}" style="${at(x,y)};z-index:${Math.round(y*10)}"><i class="lks" style="${owStyle(n)};background-position:${owPos(n,'u',0)};transform:scale(${(k/2).toFixed(3)})"></i><b class="ofnm">${esc(p.name)}</b></div>`}).join('')+gpHTML(G.img,P,c,Math.round(30*k*(G.cs||1)),0,0,10)+`</div>`}
 // round 237 (Eyal): along whole tiles, round the boulders and whoever sits (Pewter's free tiles = GP's), and always at the depth of the row they are on
@@ -11809,8 +11818,10 @@ function gcBots(g,key){botIds().forEach(id=>setTimeout(()=>{if(S.gcKey===key&&$(
 // game starts by itself, the ring row shows who hasn't pressed. The host's click always starts at once. It is drawn by the game's own functions.
 const DM={},GC_WAIT=25000;
 function dmHTML(k){const D=DM[k];return `<div class="gcdm" data-dm="${k}"><div class="dmtv"><div class="dmsc"></div></div><div class="dmph"><div class="dmpp" dir="${EN?'ltr':'rtl'}"></div><i class="dmfg"></i></div><ol class="dmst">${D.steps().map(([b,t])=>`<li class="dms"><b>${b}</b>${t}</li>`).join('')}${D.tip?`<li class="tip">${D.tip()}</li>`:''}</ol></div>`}
-function dmStart(){const el=$('#gcov .gcdm');if(!el)return;const D=DM[el.dataset.dm],st=S.dm={el,key:S.gcKey,i:0,n:0,t0:performance.now(),q:x=>el.querySelector(x)};D.init(st);
-  const iv=setInterval(()=>{if(S.dm!==st||S.gcKey!==st.key||!el.isConnected){clearInterval(iv);return}const now=performance.now(),t=now-st.t0;
+function dmStart(){const el=$('#gcov .gcdm');if(!el)return;S.dm?.kill?.();const D=DM[el.dataset.dm],st=S.dm={el,key:S.gcKey,i:0,n:0,t0:performance.now(),q:x=>el.querySelector(x)};D.init(st);
+  const iv=setInterval(()=>{if(S.dm!==st||S.gcKey!==st.key||!el.isConnected){clearInterval(iv);st.kill?.();return}const now=performance.now();
+    // a demo that waits for its files: the clock stands; if they never come, A still opens
+    if(D.rdy&&!D.rdy()){st.t0=now;st.w0=st.w0||now;if(now-st.w0>8000)dmOpen();return}const t=now-st.t0;
     while(st.i<D.at.length&&D.at[st.i][0]<=t)D.at[st.i++][1](st);D.tick?.(st,t);
     if(S.gcLock){const b=$('#gcrd .dmbar i');if(b)b.style.width=Math.min(100,t/D.T*100)+'%'}
     else if(S.gcEnd){const left=S.gcEnd-Date.now(),c=$('#gcrd .dmcd'),s=String(Math.max(0,Math.ceil(left/1000)));if(c&&c.textContent!==s)c.textContent=s;if(left<=0&&S.gcGo!==S.gcKey&&gcPpl().length)gcGo1()}
@@ -11821,10 +11832,10 @@ function dmOpen(){if(!S.gcLock)return;S.gcLock=false;S.gcEnd=Date.now()+GC_WAIT;
 function dmDo(o,ppl,f){const K=Object.keys(o),was=K.map(k=>S[k]);DMP=ppl;K.forEach(k=>S[k]=o[k]);try{return f()}finally{K.forEach((k,i)=>S[k]=was[i]);DMP=null}}
 const dmStep=(st,n)=>st.el.querySelectorAll('.dms').forEach((e,i)=>e.classList.toggle('on',i===n));
 // the finger on the phone: moves onto an element; tap = the press
-function dmFing(st,sel,n){const f=st.q('.dmfg'),e=sel&&st.el.querySelectorAll('.dmpp '+sel)[n||0];if(!e){f.classList.remove('on');return}const a=st.q('.dmph').getBoundingClientRect(),r=e.getBoundingClientRect(),k=258/(a.width*258/274);
+function dmFing(st,sel,n){const f=st.q('.dmfg'),e=typeof sel==='string'?st.el.querySelectorAll('.dmpp '+sel)[n||0]:sel;if(!e){f.classList.remove('on');return}const a=st.q('.dmph').getBoundingClientRect(),r=e.getBoundingClientRect?.()||e,k=258/(a.width*258/274);
   f.style.left=(r.left+r.width/2-a.left)*k-8+'px';f.style.top=(r.top+r.height*.95-a.top)*k-8+'px';f.classList.add('on')}
 function dmTap(st){const f=st.q('.dmfg');f.classList.remove('tap');void f.offsetWidth;f.classList.add('tap')}
-function gcHide(g){if(g&&S.gcG!==g)return;S.dm=null;S.gcLock=false;S.gcEnd=0;const had=S.gcVs||$('#gcov')||$('#gcvs');S.gcVs=null;S.gcKey=(S.gcKey||0)+1;$('#gcvs')?.remove();gcOv('');
+function gcHide(g){if(g&&S.gcG!==g)return;S.dm?.kill?.();S.dm=null;S.gcLock=false;S.gcEnd=0;const had=S.gcVs||$('#gcov')||$('#gcvs');S.gcVs=null;S.gcKey=(S.gcKey||0)+1;$('#gcvs')?.remove();gcOv('');
   {const m=S.gcMus;S.gcMus=null;if(m&&BGM.cur==='mus-trainer')music(...m)}   // round 217: the battle theme played until now; here comes what the scene asked for
   if(had&&isScreen()){try{S.db.doc('stage/gc').set({g:null,t:Date.now()})}catch(e){}}}
 function gcPoll(){if(!S.gcVs||!S.gcK||!isScreen()||!$('#gcrd'))return;gcPpl().forEach(p=>{if(S.gIn?.[p.id]?.gr===S.gcK)gcReady(S.gcG,p.id)})}
@@ -11898,7 +11909,7 @@ function kqDraftHTML(){const K=S.kq,D=K.dr,i=D.picks.length,cp=person(D.ord[i]),
 function kqPaint(){const K=S.kq,cv=$('#cv');if(!K||cur()?.kind!=='kq'||!cv)return;const Q=KQ[K.q];let h='';
   const head=t=>`<div class="kqhead"><b>POKÉ QUIZ</b><span>${t}</span></div>`;
   if(K.ph==='intro'&&KQ.length===6)nrX('quiz-1','eyal');if(K.ph==='q'&&Q?.q?.[0]==='מי הפוקימון הזה?')nrX('quiz-who','eyal');
-  if(K.ph==='intro'&&!ROOM.legacy){h=head('');gcShow('quiz',gcard('quiz',[],{go:0,pics:[['quiz-1'+gcL(),ll(`<b>${KQ.length} שאלות</b>על המסך`,`<b>${KQ.length} questions</b>on the screen`)],['quiz-2'+gcL(),ll('<b>עונים בטלפון</b>הכי מהיר שצדק מקבל אולטרה בול','<b>Answer on your phone</b>the fastest right answer gets an Ultra Ball')]],balls:[[3,ll('נכון','right')],[1,ll('הכי מהיר','fastest')]]}))}
+  if(K.ph==='intro'&&!ROOM.legacy){h=head('');gcShow('quiz',gcard('quiz',[],{go:0,demo:'quiz',balls:[[3,ll('נכון','right')],[1,ll('הכי מהיר','fastest')]]}))}
   else if(K.ph==='intro0')h=head('')+`<div class="kqmid"><p class="kqbig">${ll('חידון פוקימון! 6 שאלות','A Pokémon quiz! 6 questions')}</p><p class="kqsub">${ll('עונים בטלפון. תשובה נכונה = פוקה בול, הכי מהיר שצדק = אולטרה בול.','Answer on your phone. A right answer = a Poké Ball, the fastest right answer = an Ultra Ball.')}</p><div class="kqrace sm">${[3,1].map(i=>`<div><img src="img/${QBALL[i][0]}.webp" alt=""><b>${QBALL[i][2]}</b></div>`).join('')}</div></div>`;
   else if(K.ph==='q'||K.ph==='rev'){const rev=K.ph==='rev',n=Object.keys(K.seen[K.q]||{}).length,f=rev&&person(K.fast[K.q]);
     h=head(ll(`שאלה ${K.q+1} מתוך ${KQ.length}`,`Question ${K.q+1} of ${KQ.length}`))+`<h2 class="kqq">${esc(LL(Q.q))}</h2>${Q.img?`<img class="kqimg${rev?'':' sil'}" src="img/${Q.img}.webp" alt="">`:''}
@@ -11991,8 +12002,8 @@ function lakePhone(me,G){const head=`<p class="eyebrow">LAKE OF RAGE</p>`;if(G.p
   const B=(d,t)=>`<button class="lkb lk-${d}" data-d="${d}" onpointerdown="lakeDir('${d}',event)" onpointerup="lakeStop(event)" onpointercancel="lakeStop(event)" onpointerleave="lakeStop(event)" oncontextmenu="return false">${t}</button>`;
   const my=(S.myG||{}).av,tk=new Set(Object.entries(S.gIn||{}).filter(([id,x])=>id!==S.me&&x?.av!=null).map(([,x])=>x.av)),pick=G.pick&&!pChr(person(S.me))?`<p style="margin:0 0 6px;font-weight:700">${my!=null?ll('הדמות שלך. אפשר להחליף:','Your character. You can still change it:'):ll('בחרו דמות:','Pick your character:')}</p><div class="lkav">${Array.from({length:LK_MINI},(_,i)=>!lkFree(i)&&my!==i?'':`<button class="${my===i?'on':''}${tk.has(i)?' tk':''}" onclick="lakeAv(${i})"><img src="img/mini/${i}.png" alt=""></button>`).join('')}</div>`:'';
   const rdy=G.card&&((G.rdy||[]).includes(me.id)||gcMine());
-  const gc=G.card?gcPh('lake',ll('אחד לכל אחד בכל סיבוב: הראשון 3, השני 2, השלישי 1.','One catch each per round: the first gets 3, the second 2, the third 1.'),1)+`<p class="gcphr${rdy?' ok':''}">${rdy?ll('✓ מוכנים! מחכים לשאר…','✓ Ready! Waiting for the rest…'):ll('🅰️ לחצו A כשאתם מוכנים!','🅰️ Press A when you are ready!')}</p>`:'';
-  const pad=()=>G.card&&!rdy?gbPad().replace('gbbtn gb-a','gbbtn gb-a gcpulse'):gbPad();
+  const gc=G.card?gcPh('lake',ll('אחד לכל אחד בכל סיבוב: הראשון 3, השני 2, השלישי 1.','One catch each per round: the first gets 3, the second 2, the third 1.'),1)+`<p class="gcphr${rdy?' ok':''}">${S.gc?.w&&!S.gc.o?ll('🔒 צופים בהסבר. A ייפתח בסופו','🔒 Watch how it works. A opens when it ends'):rdy?ll('✓ מוכנים! מחכים לשאר…','✓ Ready! Waiting for the rest…'):ll('🅰️ לחצו A כשאתם מוכנים!','🅰️ Press A when you are ready!')}</p>`:'';
+  const pad=()=>G.card&&!rdy&&!(S.gc?.w&&!S.gc.o)?gbPad().replace('gbbtn gb-a','gbbtn gb-a gcpulse'):gbPad();
   if(mirOk()&&!pick)return gc+mirView(me,ll('תפסו את הגיאראדוס! מתקרבים, מסתובבים אליו ולוחצים A','Catch the Gyarados! Get close, face it, press A'))+pad();
   return (gc||head)+pick+`<h1 style="margin:${G.pick?14:0}px 0 6px;font-size:26px">${ll('תפסו את הגיאראדוס!','Catch the Gyarados!')}</h1><p class="muted" style="margin:0 0 14px">${ll('מחזיקים חץ כדי ללכת. מתקרבים עד שתי משבצות, מסתובבים אליו, ולוחצים A כדי לזרוק פוקה בול.','Hold an arrow to walk. Get within two tiles, face it, and press A to throw a Poké Ball.')}</p>${pad()}`}
 
@@ -12429,8 +12440,7 @@ const mzCard=root=>(id,w)=>{w=Math.round(w);const n='c-'+id+'-'+w;if(root()&&![.
 function mzHush(){const a=S.mzA;S.mzA=null;if(a){a.onended=a.onerror=null;audioFree(a)}}
 function mzEnter(){const cv=$('#cv'),eve=S.state?.eve||'';cv.innerHTML='<div class="mzst"></div>';nrdLoad();castLoad();const again=()=>setTimeout(()=>{if(mzOn()&&!S.mz?.H)mzEnter()},400);mzLoad().catch(()=>{});
   if(S.mz&&S.mz.eve!==eve)mzKill();if(!window.MZ||!CAST||!CARDS||!NRD||!NRV||!castSeats())return again();S.mz=S.mz||{eve,H:null};const M=S.mz;music('mus-fr-jump',{vol:.18,resume:true});
-  if(!M.H){let sv=null,aw=null;try{const o=JSON.parse(localStorage.getItem(mzLS())||'null');if(o?.eve===eve)sv=o.s,aw=o.aw}catch(e){}if(sv)mzStart(sv,aw);else sfx('sfx-door',.6),gcShow('stats',gcard('stats',[],{go:0,pics:[['stats-1',ll('<b>הרץ</b>מביא מפתח, או זוג: ▲ ו-▼','<b>The runner</b>brings a key, or a pair: ▲ and ▼')],['stats-2',ll('<b>המנחש</b>מציץ בתיבות, פותח ומנחש סטט','<b>The guesser</b>peeks, opens and guesses the stat')],['stats-3',ll('<b>המרכיב</b>בונה את הפאזל מהחלקים','<b>The builder</b>puts the puzzle together')]],
-    bonus:ll('שישה קלפים + פאזל שלם = ניצחון. דברו ביניכם!','Six cards + a whole puzzle = you win. Talk to each other!')}),'mz')}
+  if(!M.H){let sv=null,aw=null;try{const o=JSON.parse(localStorage.getItem(mzLS())||'null');if(o?.eve===eve)sv=o.s,aw=o.aw}catch(e){}if(sv)mzStart(sv,aw);else sfx('sfx-door',.6),gcShow('stats',gcard('stats',[],{go:0,demo:'stats'}),'mz')}
   else{$('.mzst').appendChild(M.H.root);M.H.repaint()}gamePub()}
 // round 238 (Eyal): the Mansion gives cards and points like every game. A card a team wins goes into the album of everybody in it; 2 points
 // a card (up to 12) and 6 more for the team that finishes the puzzle = 18, the maximum on the games board. Read from the game's own state on
@@ -12633,7 +12643,7 @@ function egPhone(me,G){if(G.ph==='intro')return gcPh('evo',ll('שבעה זוגו
   const wrap=(ti2,b)=>`<div class="ep" style="--c:${D[2]};--l:${D[3]}"><div class="eph">${ic(D[4],34)}<b>${LL(D[1])}</b><span>${G.ph==='cap'?'':cap?ll(gx('★ אתה הקפטן','★ את הקפטנית'),'★ Captain'):ll('קפטן: ','Captain: ')+cn}</span><em>${T.p}</em></div><div class="epi"><h2>${ti2}</h2>${b}</div></div>`;
   if(G.ph==='cap'){const m=S.myG?.egc?.e===G.e?S.myG.egc.v:null,v=T.f||'rot';return wrap(ll('מי הקפטן שלכם?','Who’s your captain?'),`<div class="epc"><button class="${v==='rot'?'on':''}" onclick="egCapSet('rot')"><i>↻</i>${ll('מתחלף בכל תור','Changes every turn')}</button>${T.m.map(id=>{const p=person(id);return p?`<button class="${v===id?'on':''}" onclick="egCapSet('${id}')">${avHead(p,44)}${esc(p.name)}</button>`:''}).join('')}</div><p class="muted">${ll('הקפטן הופך קלפים, בוחר תשובות ומציץ. כל השאר ממליצים.','The captain flips cards, picks the answers and peeks. Everyone else suggests.')}</p>`)}
   if(G.ph==='done')return wrap(ll('המשחק נגמר!','Game over!'),`<p style="font-size:22px">${ll(`${LL(D[1])}: ${T.p} נק׳ לכל אחד`,`${LL(D[1])}: ${T.p} ${T.p===1?'pt':'pts'} each`)}</p>`);
-  if(G.ph==='res'||G.ph==='nobody'){const r=G.res||{};return wrap(G.ph==='nobody'?ll('אף אחד לא צדק. הדרך עדיין סוד','Nobody was right. The way is still a secret'):r.bn?ll('הזוג האחרון: בונוס','The last pair: a bonus'):r.took===ti?(r.st?ll('גנבתם את הזוג! 2 נק׳','You stole the pair! 2 pts'):ll('צדקתם! 3 נק׳ והזוג שלכם','Right! 3 pts and the pair is yours')):r.right?.includes(ti)?ll('צדקתם! נק׳ אחת','Right! 1 pt'):ll('לא הפעם','Not this time'),r.k?`<div class="epw one"><div class="on">${ic(egW(r.k)[3],44)}<div><b>${LL(egW(r.k)[1])}</b><small>${LL(egW(r.k)[2])}</small></div></div></div><p class="muted">${ll('ביל מסביר על המסך','Bill explains on the screen')}</p>`:'')}
+  if(G.ph==='res'||G.ph==='nobody'){const r=G.res||{};return wrap(G.ph==='nobody'?ll('אף אחד לא צדק. הדרך עדיין סוד','Nobody was right. The way is still a secret'):r.bn?ll('הזוג האחרון: בונוס','The last pair: a bonus'):r.took===ti?(r.st?ll('גנבתם את הזוג! 2 נק׳','You stole the pair! 2 pts'):ll('צדקתם! 3 נק׳ והזוג שלכם','Right! 3 pts and the pair is yours')):r.right?.includes(ti)?ll('צדקתם! נק׳ אחת','Right! 1 pt'):ll('לא הפעם','Not this time'),r.k?`<div class="epw one"><div class="on">${ic(egW(r.k)[3],44)}<div><b>${LL(egW(r.k)[1])}</b><small>${LL(egW(r.k)[2])}</small></div></div></div>${S.dmCw?'':`<p class="muted">${ll('ביל מסביר על המסך','Bill explains on the screen')}</p>`}`:'')}
   if(G.ph==='guess'){const my=S.myG?.egg?.g===G.t?S.myG.egg:null,sel=my?.v,sg=k=>T.m.filter(id=>id!==me.id&&G.sug[id]===k).map(id=>`<em${id===T.c?' class="c"':''}>${id===T.c?ll('הקפטן ','Captain '):''}<bdi>${esc(person(id)?.name||'')}</bdi></em>`).join('');
     const o=Object.values(G.op).sort((a,b)=>a.a-b.a);return wrap(ll('איך קרתה ההתפתחות?','How did they evolve?'),`<div class="ep2">${o.map(x=>egCard(x.id,106)).join('<i>←</i>')}</div><div class="epw">${EG_W.map(w=>{const d=G.ways[w[0]]!=null;return `<button ${d?'disabled':''} class="${sel===w[0]?'on':''}${d?' off':''}" onclick="egGs('${w[0]}')">${ic(w[3],36)}<div><b>${LL(w[1])}</b><small>${d?ll('כבר נמצא','Already found'):LL(w[2])}</small>${d?'':sg(w[0])}</div></button>`}).join('')}</div>${cap?(sel?`<p class="epl">✓ ${ll('בחרתם: ','You chose: ')}${LL(egW(sel)[1])}<small>${ll('אפשר עוד לשנות','You can still change it')}</small></p>`:`<p class="epl w">${ll('אתם הקפטן: ההחלטה שלכם','You’re the captain: it’s your call')}</p>`):`<p class="muted">${ll(`אתם ממליצים, וההחלטה של ${cn}`,`You suggest, ${cn} decides`)}</p>`}`)}
   const pk=G.pk&&G.pk.t===ti?G.pk:null,sg={};if(mine)T.m.forEach(id=>{if(id!==me.id&&G.sug[id]!=null)(sg[G.sug[id]]=sg[G.sug[id]]||[]).push(person(id)?.name||'')});const mys=!cap&&S.myG?.egs?.t===G.t&&S.myG.egs.n===G.n?S.myG.egs.i:null,turn=G.ph==='turn';
@@ -12653,9 +12663,7 @@ DM.evo={T:18400,steps:()=>[[ll('הופכים שני קלפים','Flip two cards'
   fresh(st){const ks=EG_W.map(w=>w[0]),o=ks.filter(k=>k!=='trade').flatMap(k=>[k+'-b',k+'-a']);o.splice(this.A,0,'trade-b');o.splice(this.B,0,'trade-a');
     st.E={eve:'dm',ph:'turn',cast:Object.fromEntries(ks.map(k=>[k,'rachel'])),cards:o,teams:[0,1,2].map(i=>({k:i,m:['_d'+i*2,'_d'+(i*2+1)],fix:'_d'+i*2,ci:0,pk:2,pts:0,b:[]})),turn:0,tid:1,gid:1,flips:[],seen:{},know:{},took:{},done:{},g:{},end:Date.now()+20000};st.sel=null;st.my=null;st.sug={}},
   draw(st){const E=st.E,root=st.q('.egst');dmDo({eg:E,me:'_d0',myG:st.my?{egg:{g:E.tid,v:st.my}}:{},egL:null,intro:null,dmCw:33},st.P,()=>{EGR=root;try{egPaint()}finally{EGR=null}
-      const G=egDoc();G.sug=st.sug;S.game=G;egL(G).sel=st.sel;st.q('.dmpp').innerHTML=egPhone(person('_d0'),G)});
-    if(E.ph==='res'){const x=root.querySelector('.sctx');if(x)x.innerHTML=`<b>${esc(LL(egW('trade')[1]))}: </b>${esc(LL(EG_BILL.trade))}`;const b=root.querySelector('.egms'),D=PL_DRAFT['ev-trade'],n=D.evo.length;b.innerHTML=D.evo.map((e,j)=>tlMonHTML(e[0],j)).join('');[...b.children].forEach((m,j)=>{const x=870/n*(j+.5);m.style.left=(EN?90+x:960-x)+'px';m.style.top=(j%2?664:636)+'px'})}},
-  evo(st,k){const M=[...st.q('.egms').children];if(k)M.forEach(m=>m.classList.add('wh'));else PL_DRAFT['ev-trade'].evo.forEach((e,j)=>{const m=M[j];if(!m)return;if(e[1]!=null)m.style.backgroundPosition=`0 ${-(TL_MI[e[1]]*4+1)*tlPx(e[1])}px`;m.classList.remove('wh')})},
+      const G=egDoc();G.sug=st.sug;S.game=G;egL(G).sel=st.sel;st.q('.dmpp').innerHTML=egPhone(person('_d0'),G)});},
   tick(st){const E=st.E;if(!E||E.ph!=='turn'&&E.ph!=='guess')return;const l=E.end-Date.now(),s=String(Math.max(0,Math.ceil(l/1000)));st.q('.egst').querySelectorAll('.egck').forEach(e=>{if(e.textContent!==s)e.textContent=s});st.q('.egclk')?.style.setProperty('--p',Math.max(0,Math.min(100,l/100))+'%')}};
 {const D=DM.evo,go=(st,o,n)=>{Object.assign(st.E,o);if(n!=null)dmStep(st,n);D.draw(st)},card=n=>st=>dmFing(st,'.epg>*',n),sel=n=>st=>{dmTap(st);st.sel=n;D.draw(st)},btn=st=>dmFing(st,'.epb'),
     flip=f=>st=>{dmTap(st);st.sel=null;go(st,{ph:'flip',flips:f})},read=i=>st=>{dmFing(st);const c=st.E.cards[i];go(st,{ph:'read',rd:{i,v:egV(c)?.[1]||'ash',a:0}})},way=k=>st=>dmFing(st,'.epw>*',EG_W.findIndex(w=>w[0]===k)),
@@ -12663,7 +12671,106 @@ DM.evo={T:18400,steps:()=>[[ll('הופכים שני קלפים','Flip two cards'
   D.at=[[0,st=>{D.fresh(st);dmFing(st);go(st,{},0)}],[600,card(D.A)],[1200,sel(D.A)],[1700,btn],[2250,flip([D.A])],[2850,read(D.A)],[5000,st=>go(st,{ph:'turn',rd:null,end:Date.now()+15000})],
     [5300,card(D.B)],[5900,sel(D.B)],[6300,btn],[6850,flip([D.A,D.B])],[7450,read(D.B)],[9700,st=>go(st,{ph:'guess',rd:null,tid:2,gid:2,end:Date.now()+10000},1)],
     [10500,way('level')],[11100,say(0,'level')],[11500,say(1,'friend')],[11900,st=>{st.sug={_d1:'trade'};D.draw(st)}],[12500,way('trade')],[13200,say(0,'trade')],[13600,say(2,'trade')],
-    [14700,st=>{dmFing(st);const E=st.E;E.teams[0].pts=3;E.teams[0].b=[1];E.teams[2].pts=1;E.teams[2].b=[3];E.took={trade:0};go(st,{ph:'res',res:{k:'trade',took:0,right:[0,2],steal:false}},2)}],[16000,st=>D.evo(st,1)],[16500,st=>D.evo(st,0)]]}
+    [14700,st=>{dmFing(st);const E=st.E;E.teams[0].pts=3;E.teams[0].b=[1];E.teams[2].pts=1;E.teams[2].b=[3];E.took={trade:0};go(st,{ph:'res',res:{k:'trade',took:0,right:[0,2],steal:false}},2)}]]}
+// ----- the other games' explanations (Eyal approved the evolution one, 27 Dec 2026): little text, no lecturer, Friends only, nothing from tonight's own rounds -----
+const dmWho=st=>{st.P=Object.fromEntries(['ash','misty','brock','gary','may','dawn'].map((c,i)=>['_d'+i,{id:'_d'+i,name:LL(chr(c)?.n||['','']),chr:c}]))},dmDir=()=>`dir="${EN?'ltr':'rtl'}"`,
+  // the game's own ids belong to the real game under the card: inside a demo they become data-id
+  dmNoId=h=>h.replace(/ id="/g,' data-id="');
+// THE QUIZ: a question, one tap, the fastest right answer
+DM.quiz={T:10600,steps:()=>[[ll('שאלה על המסך','A question on the screen'),ll('ארבע תשובות, גם על המסך וגם בטלפון.','Four answers, on the screen and on the phone.')],
+    [ll('לוחצים בטלפון','Tap on the phone'),ll('הלחיצה הראשונה ננעלת, אי אפשר לשנות.','The first tap locks. No changing it.')],
+    [ll('הכי מהיר מרוויח','The fastest wins more'),ll('כל מי שצדק מקבל כדור. המהיר ביותר: אולטרה בול.','Everyone right gets a ball. The fastest: an Ultra Ball.')]],
+  Q:{q:['מי תמיד שואל <bdi dir="ltr">“How you doin’?”</bdi>','Who always asks “How you doin’?”'],o:[['רוס','Ross'],['ג׳ואי','Joey'],['פיבי','Phoebe'],['צ׳נדלר','Chandler']],a:1},
+  init(st){dmWho(st);st.q('.dmsc').innerHTML=`<div class="st bz bzg kqg q" ${dmDir()}><div>${dmNoId(ofrGym(Object.values(st.P)))}</div><div class="bzside kqside"></div></div>`},
+  draw(st){const Q=this.Q,A=st.a,rev=st.rev,n=Object.keys(A).length,cnt=[0,0,0,0];Object.values(A).forEach(v=>cnt[v]++);
+    st.q('.kqside').innerHTML=`<div class="kqhead"><b>POKÉ QUIZ</b><span>${ll('דוגמה','Example')}</span></div><h2 class="kqq">${LL(Q.q)}</h2><div class="kqopts">${Q.o.map((o,i)=>`<div class="kqopt${rev?i===Q.a?' win':' lose':''}" style="--c:${KQ_COL[i][0]}"><i>${KQ_COL[i][1]}</i><b>${LL(o)}</b>${rev?`<em>${cnt[i]}</em>`:''}</div>`).join('')}</div><p class="kqcount">${rev?ll(`⚡ ${st.P._d0.name} הכי מהיר · ${cnt[Q.a]} צדקו`,`⚡ ${st.P._d0.name} was fastest · ${cnt[Q.a]} right`):ll(`${n} ענו`,`${n} answered`)}</p>${rev?'':'<div class="kqclock"><b></b></div>'}`;
+    st.el.querySelectorAll('.ofp').forEach(e=>{const v=A[e.dataset.p],t=v==null?'':rev?e.dataset.p==='_d0'?'⚡':v===Q.a?'✔':'✘':'…',b=e.querySelector('.bzb');if((b?.textContent||'')===t)return;b?.remove();if(t)e.insertAdjacentHTML('beforeend',`<i class="bzb${rev&&v===Q.a?' em':''}">${t}</i>`)});
+    const eb='<p class="eyebrow">POKÉ QUIZ</p>',m=A._d0;
+    st.q('.dmpp').innerHTML=eb+(rev?`<div class="kqres ok"><b>${ll('⚡ הכי מהיר!','⚡ Fastest!')}</b><img src="img/${QBALL[1][0]}.webp" alt=""><span>${ll('התשובה','The answer')}: ${LL(Q.o[Q.a])}</span></div>`
+      :`<h1 style="font-size:24px">${LL(Q.q)}</h1>`+(m!=null?`<div class="kqpick" style="--c:${KQ_COL[m][0]}"><i>${KQ_COL[m][1]}</i>${LL(Q.o[m])}</div><p class="muted">${ll('נעול. מחכים לכולם…','Locked in. Waiting for everyone…')}</p>`:`<div class="kqpb">${Q.o.map((o,i)=>`<button style="--c:${KQ_COL[i][0]}"><i>${KQ_COL[i][1]}</i>${LL(o)}</button>`).join('')}</div>`))},
+  tick(st,t){const c=st.q('.kqclock b'),v=String(Math.max(0,20-Math.floor(t/1000)));if(c&&c.textContent!==v)c.textContent=v}};
+{const D=DM.quiz,a=(i,v)=>st=>{st.a['_d'+i]=v;D.draw(st)};
+  D.at=[[0,st=>{st.a={};st.rev=0;dmFing(st);dmStep(st,0);D.draw(st)}],[1900,st=>{dmStep(st,1);dmFing(st,'.kqpb>*',1)}],[2700,st=>{dmTap(st);a(0,1)(st)}],[3100,st=>dmFing(st)],[3400,a(2,1)],[3900,a(1,3)],[4400,a(4,1)],[4800,a(3,1)],[5300,a(5,0)],
+    [6200,st=>{st.rev=1;dmStep(st,2);D.draw(st)}]]}
+// THE LAKE: get close, face it, throw. A small piece of the real lake, drawn twice: whole on the screen, following you on the phone
+DM.lake={T:11200,steps:()=>[[ll('מתקרבים','Get close'),ll('שטים עם החצים. הגיאראדוס בורח!','Ride with the arrows. The Gyarados runs away!')],
+    [ll('פונים אליו','Face it'),ll('הכדור עף שתי משבצות, לכיוון שאליו אתם פונים.','The ball flies two tiles, the way you are facing.')],
+    [ll('זורקים עם A','Throw with A'),ll('תופסים אחד בכל סיבוב. מי שתפס ראשון מקבל הכי הרבה.','One catch per round. Whoever catches first gets the most.')]],
+  // [ms, x, y, facing]: everybody's tiles over the run, straight lines in between
+  W:{me:[[0,38,37,'r'],[1500,38,37,'r'],[3000,43,37,'r'],[3700,43,37,'u'],[4700,43,34,'u'],[5700,43,34,'u'],[5900,43,34,'r']],b:[[0,51,38,'l'],[1200,51,38,'u'],[2800,51,33,'l'],[3800,48,33,'u'],[4600,48,31,'l'],[7600,48,31,'l'],[8800,45,31,'l']],c:[[0,33,35,'r'],[2400,33,35,'r'],[4200,37,35,'r'],[7600,37,35,'r'],[8800,40,35,'r']],
+    g:[[0,46,37,'l'],[2300,46,37,'u'],[3100,46,34,'u'],[3900,46,34,'l'],[4300,45,34,'l']],g2:[[0,54,34,'d'],[2500,54,37,'l'],[6000,49,37,'l'],[11000,41,37,'l']]},
+  at1(L,t){let i=L.length-1;while(i&&L[i][0]>t)i--;const a=L[i],b=L[i+1];if(!b)return[a[1],a[2],a[3],0];const k=(t-a[0])/(b[0]-a[0]),mv=a[1]!==b[1]||a[2]!==b[2];return[a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k,mv?(b[1]>a[1]?'r':b[1]<a[1]?'l':b[2]>a[2]?'d':'u'):a[3],mv]},
+  init(st){dmWho(st);const w=`<div class="lkcam dmlk" style="width:${LK.W}px;height:${LK.H}px"><div class="lkw"><img src="img/lake2.webp?v=244" alt="" style="width:${LK.W}px;height:${LK.H}px"></div><div class="lkon">${['g','g2'].map(k=>`<div class="lkgy" data-k="${k}" style="width:${LK.gd}px;height:${LK.gd}px;background-image:url(img/gy-sheet.png);background-size:${LK.gd*4}px ${LK.gd*4}px"></div>`).join('')}${[['me','_d0'],['b','_d1'],['c','_d2']].map(([k,p])=>`<div class="lkp rd" data-k="${k}"><div class="lkrm"><i></i></div><div class="lkq"><b>${st.P[p].name}</b><span class="lki"><i class="lks" style="${owStyle(twAv(st.P[p]))}"></i></span></div></div>`).join('')}<img class="lkball" src="img/it-poke-ball.webp" alt="" style="opacity:0"></div></div>`;
+    st.q('.dmsc').innerHTML=`<div class="st lake lk2">${w}</div>`;st.q('.dmpp').innerHTML=`<div class="dmgb"><div class="dmgs"><div class="lk2">${w}</div></div><div class="dmpad"></div></div>`;
+    st.pad=(d,a)=>{st.q('.dmpad').innerHTML=dmDo({padD:d},null,gbPad).replace('gbbtn gb-a','gbbtn gb-a'+(a?' hot':''))};st.pad('')},
+  tick(st,t){const c=LK.t,me=this.at1(this.W.me,t),f=Math.floor(t/260)%2;
+    st.el.querySelectorAll('.dmlk').forEach((cam,i)=>{const z=i?1:2.35,vw=i?298:1920,vh=i?250:1080,cx=i?me[0]+.5:45.5,cy=i?me[1]+.3:35;cam.style.transform=`scale(${z}) translate(${(vw/2/z-cx*c).toFixed(1)}px,${(vh/2/z-cy*c).toFixed(1)}px)`;
+      cam.querySelectorAll('[data-k]').forEach(e=>{const k=e.dataset.k,[x,y,d,mv]=this.at1(this.W[k],t),X=Math.round((x+.5)*c),Y=Math.round((y+.5)*c);
+        if(k[0]==='g'){const row={l:1,r:2,d:0,u:3}[d];e.style.display=k==='g'&&st.got?'none':'';e.style.transform=`translate(${X}px,${Y}px) translate(-50%,-62%)`;e.style.backgroundPosition=`${-Math.floor(t/150)%4*LK.gd}px ${-row*LK.gd}px`;return}
+        e.style.transform=`translate(${X}px,${Math.round(Y+LK.th*.38)}px)`;const r=e.querySelector('.lkrm i'),m={me:13,b:4,c:7}[k],s=e.querySelector('.lks'),n=twAv(st.P[{me:'_d0',b:'_d1',c:'_d2'}[k]]);
+        r.style.backgroundPosition=`${-f*64}px ${-(m*4+(d==='u'?0:d==='d'?1:2))*64}px`;r.style.transform=d==='r'?'scaleX(-1)':'';s.style.backgroundPosition=owPos(n,d,0)});
+      const b=cam.querySelector('.lkball'),k=(t-7100)/420;if(st.thr&&k>=0){const g=Math.min(1,k);b.style.opacity=st.got&&t>8300?0:1;b.style.transform=`translate(${Math.round((43.5+2*g)*c)}px,${Math.round(34.5*c-Math.sin(Math.PI*g)*26)}px) translate(-50%,-50%)`}else b.style.opacity=0})}};
+{const D=DM.lake,arr=d=>st=>{dmFing(st,'.gb-'+d);},hold=d=>st=>{dmTap(st);st.pad(d)},off=st=>st.pad('');
+  D.at=[[0,st=>{st.got=0;st.thr=0;st.el.querySelectorAll('.lkplus').forEach(e=>e.remove());st.pad('');dmFing(st);dmStep(st,0)}],[700,arr('r')],[1450,hold('r')],[3000,off],[3100,arr('u')],[3650,hold('u')],[4700,off],[4900,st=>{dmStep(st,1);dmFing(st,'.gb-r')}],[5700,hold('r')],[6000,off],
+    [6200,st=>{dmStep(st,2);st.pad('',1);dmFing(st,'.gb-a')}],[7050,st=>{dmTap(st);st.thr=1}],[7540,st=>{st.pad('');st.el.querySelectorAll('.lkball').forEach(b=>{b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit')});st.got=1}],
+    [7700,st=>{dmFing(st);st.el.querySelectorAll('.lkp[data-k=me]').forEach(e=>e.insertAdjacentHTML('beforeend',`<i class="lkplus"><img src="img/${QBALL[1][0]}.webp" alt=""><bdi dir="ltr">+3</bdi></i>`))}]]}
+// TEAM ROCKET: two teams, the first press on either side decides. The game's own duel board with a Friends question (RK_DU[9], only here)
+RK_DU[9]={ti:['מה ג׳ואי לא מוכן לחלוק עם אף אחד?','What does Joey never share with anyone?'],o:[['בגדים','Clothes'],['אוכל','Food'],['סודות','Secrets'],['כורסה','His armchair']],ans:1};
+DM.rk={T:11800,steps:()=>[[ll('צוות מול צוות','Team against team'),ll('שלושה דו־קרבים. בכל אחד שאלה אחרת.','Three duels, a different question in each.')],
+    [ll('הלחיצה הראשונה קובעת','The first press decides'),ll('לכל הקבוצה יש תשובה אחת. דברו ביניכם!','One answer for the whole team. Talk to each other!')],
+    [ll('צדקתם? ניצחתם','Right? You win'),ll('טעיתם? הקבוצה השנייה מנצחת.','Wrong? The other team wins.')]],
+  tip:()=>ll('ניצחון = 5 פוקה בולים לכל אחד בקבוצה','A win = 5 Poké Balls for everyone on the team'),
+  init(st){dmWho(st);st.q('.dmsc').innerHTML=`<div class="st dmrk" ${dmDir()}><img class="dmrkb" src="img/rk-corner.webp" alt=""><div class="rkdu"></div></div>`},
+  draw(st){const D=st.D;dmDo({rk:{duel:D,res:{}},myG:{},game:null},st.P,()=>{const fix=h=>dmNoId(h).replace(/(דו־קרב 9 מתוך 3|דו־קרב 9\/3)/,'דוגמה').replace(/(DUEL 9 OF 3|Duel 9\/3)/,'EXAMPLE').replace(/<button class="rkdag"[\s\S]*?<\/button>/,'');
+      st.q('.rkdu').innerHTML=fix(rkDuHTML(D));st.q('.dmpp').innerHTML=fix(rkDuPhone(person('_d0'),{...D,sc:{r:0,w:0}}))});this.tick(st,st.lt||0)},
+  tick(st,t){st.lt=t;const b=st.q('[data-id=rkdub]'),c=st.q('[data-id=rkduc]');if(!b||st.D.ph!=='run')return;const l=Math.max(0,20-t/1000);b.style.width=l*5+'%';const s=String(Math.ceil(l));if(c.textContent!==s)c.textContent=s}};
+{const D=DM.rk;D.at=[[0,st=>{st.D={n:9,ph:'run',cz:0,r:['_d3','_d4','_d5'],w:['_d0','_d1','_d2'],by:null,pick:null,win:null,sid:1};dmFing(st);dmStep(st,0);D.draw(st)}],[2600,st=>dmStep(st,1)],[4300,st=>dmFing(st,'.rdo',1)],[5300,st=>{dmTap(st);Object.assign(st.D,{ph:'done',by:'w',pick:1,win:'w'});setTimeout(()=>{if(S.dm===st){dmFing(st);dmStep(st,2);D.draw(st)}},250)}]]}
+// THE TYPES, both halves (types1 Ross, types2 Monica): one card, one guess, what each card is worth
+{const mk=(id,t,o)=>({T:12600,steps:o.steps,tip:o.tip,id,t,
+  init(st){dmWho(st);st.opts=qbTypesCourse(t);if(!st.opts.includes(t))st.opts=[...st.opts,t]},
+  fresh(st){const HH=Math.round(QB_T.HW*1.1963),X=qbTX(),SH=Math.round(QB_T.SW*1.1963),pl=Object.values(st.P);st.f={bx:QB_T.HX,by:QB_T.top+HH+38,hy:QB_T.top+Math.round(HH*.6)};
+    const top=[0,1,2].map(i=>`<div class="qbph" data-i="${i}" style="left:${X[i]}px;top:${QB_T.ST}px;width:${QB_T.SW}px;height:${SH}px"><b>${i+1}</b></div><b class="qbnum on dmvl" style="left:${X[i]}px;width:${QB_T.SW}px;top:${QB_T.ST+SH+12}px"><img src="img/${QBALL[i+1][0]}.webp" alt=""><bdi dir="ltr">+${3-i}</bdi></b>`).join('');
+    const cards=[0,1,2].map(i=>`<div class="qbk" data-i="${i}">${i?`<div class="pkf" style="width:${QB_T.HW}px;height:${HH}px"><img class="dmbk" src="img/card-back.webp" alt=""></div>`:pkFlip(id,{w:QB_T.HW,fl:true})}</div>`).join('');
+    st.q('.dmsc').innerHTML=dmNoId(qbShell({foe:st.f,pfw:720,pl,rd:[],panel:{top:QB_T.top+HH+92,name:ll('מי הסוג?','Who\'s that type?'),cnt:'',dots:'<i></i><i></i><i></i>'},top,foeHTML:cards,dlg:'',menu:qbMenuHTML(st.opts.map(x=>({k:x,ic:qIcon(x,44),b:esc(TYPE_HE[x])})))}));
+    st.my=null;st.cn=0;st.rev=0;st.h=0;this.place(st);this.phone(st)},
+  place(st){const X=qbTX(),sc=QB_T.SW/QB_T.HW;st.el.querySelectorAll('.qbk').forEach(k=>{const i=+k.dataset.i,h=i===st.h;k.classList.toggle('hero',h);k.style.transform=h?`translate(${QB_T.HX-QB_T.HW/2}px,${QB_T.top}px)`:`translate(${X[i]}px,${QB_T.ST}px) scale(${sc})`});st.el.querySelectorAll('.qbph').forEach(e=>e.classList.toggle('on',+e.dataset.i===st.h));st.el.querySelectorAll('[data-id=qbdots] i').forEach((d,j)=>d.className=j<st.cn-1||st.rev?'done':j===st.cn-1?'on':'')},
+  phone(st){st.q('.dmpp').innerHTML=dmDo({quiz:{type:t,n:st.cn,open:st.opts,scores:st.rev?{_d0:3}:{},revealed:st.rev},myQ:st.my?{[t]:st.my}:{}},st.P,()=>quizView(person('_d0')))},
+  ball(st,i,n){const P=qbPlaces(6)[i],F=st.f,x=F.bx+(i-2.5)*54,b=document.createElement('img');b.className='qbball';b.dataset.i=i;b.src=`img/${QBALL[n][0]}.webp`;b.style.left=x+'px';b.style.top=F.by+'px';st.q('[data-id=qbbl]').appendChild(b);
+    const A=(X,Y,r,k)=>`translate(${X-x}px,${Y-F.by}px) rotate(${r}deg) scale(${k})`,x0=P.x+P.h*.18,y0=P.y-P.h*.62;b.animate([{transform:A(x0,y0,0,.8)},{transform:A((x0+x)/2,Math.min(y0,F.by)-260,420,1.1),offset:.5},{transform:A(x,F.hy,720,1),offset:.75},{transform:'none'}],{duration:880,easing:'ease-out'});
+    const m=st.el.querySelectorAll('.qbnm .qbpb')[i];if(m){m.src=b.src;m.classList.add('on')}},
+  tick(st,t){const e=st.q('[data-id=qbhb]'),p=st.q('[data-id=qbhp]');if(!e)return;const a=o.t2,fr=st.rev?0:t<900?1:t<a?1-(t-900)/(a-900)/3:2/3-(t-a)/6000/3,b=t<a?1:2;e.style.width=Math.max(0,fr*100).toFixed(1)+'%';if(p.dataset.b!==String(b))p.dataset.b=b}});
+ const run=(D,o)=>{const t=D.t,thr=(i,n)=>st=>D.ball(st,i,n);D.at=[[0,st=>{D.fresh(st);dmFing(st);dmStep(st,0)}],[900,st=>{st.cn=1;st.q('.qbk[data-i="0"] .pkf').dataset.b='show';st.q('[data-id=qbhn]').textContent=LL(CAST.chars[D.id].n);const w=qbWhy(D.id,t);st.q('[data-id=qbdlg]').innerHTML=`<p${qbFs(w)}>${esc(w)}</p>`;D.place(st);D.phone(st)}],
+    [3200,st=>{dmStep(st,1);dmFing(st,'.qgrid>*',[...st.el.querySelectorAll('.qgrid>*')].findIndex(e=>e.dataset.qt===t))}],[4000,st=>{dmTap(st);st.my={g:t,n:1};D.ball(st,0,1);setTimeout(()=>{if(S.dm===st){dmFing(st);D.phone(st)}},350)}],[4700,thr(2,1)],[5300,thr(4,1)],
+    [o.t2,st=>{st.cn=2;st.h=1;D.place(st);D.phone(st);st.q('[data-id=qbhn]').textContent=ll('הדמות השנייה','The second character');st.q('[data-id=qbdlg]').innerHTML=`<p>${ll('הניחוש עכשיו שווה פחות','A guess is worth less now')}</p>`}],[o.t2+700,thr(1,2)],[o.t2+1200,thr(3,2)],
+    [8600,st=>{st.rev=1;st.h=0;st.q('[data-id=qbhn]').textContent=LL(CAST.chars[D.id].n);dmStep(st,2);D.place(st);D.phone(st);const g=st.q('[data-id=qbbg2]');g.style.backgroundImage=`url(img/bb-${t}.webp)`;g.classList.add('on');st.el.querySelectorAll('.qbpf').forEach(im=>im.src=`img/bp-${t}.png`);
+      const ok=[0,2,4,1];st.q('[data-id=qbdlg]').innerHTML=`<b class="qbrv">${qIcon(t,64)} ${ll(`זה סוג ${TYPE_HE[t]}!`,`It's ${t[0].toUpperCase()+t.slice(1)} type!`)}</b>`;st.el.querySelectorAll('.qbo').forEach(e=>e.classList.toggle('hit',e.dataset.o===t));
+      st.el.querySelectorAll('.qbball').forEach(b=>b.classList.add(ok.includes(+b.dataset.i)?'got':'out'));st.q('[data-id=qbbl]').insertAdjacentHTML('beforeend',`<div class="qbgot" style="left:${st.f.bx}px;top:${st.f.by-70}px"><b>${ll('נתפס!','Gotcha!')}</b></div>`)}]]};
+ const o1={t2:6500,steps:()=>[[ll('שלוש דמויות, סוג אחד','Three characters, one type'),ll('הקלפים מתהפכים אחד אחד. מה משותף להן?','The cards turn over one by one. What do they share?')],[ll('ניחוש אחד בלבד','One guess only'),ll('בוחרים סוג בטלפון. אי אפשר לשנות.','Pick a type on the phone. No changing it.')],[ll('מוקדם יותר = יותר','Earlier = more'),ll('מי שזיהה כבר מהקלף הראשון מקבל הכי הרבה.','Get it from the first card for the most points.')]],tip:()=>ll('התיאור קובע, לא ההיכרות. מותר לא להסכים!','The description counts, not how well you know them. Feel free to disagree!')},
+   o2={t2:6500,steps:()=>[[ll('אותם כללים, סוגים חדשים','Same rules, new types'),ll('שלוש דמויות, סוג אחד. מה משותף להן?','Three characters, one type. What do they share?')],[ll('ניחוש אחד בלבד','One guess only'),ll('בוחרים סוג בטלפון. אי אפשר לשנות.','Pick a type on the phone. No changing it.')],[ll('מוקדם יותר = יותר','Earlier = more'),ll('הסוג האחרון: בונוס, בלי ניחוש.','The last type: a bonus, no guessing.')]],tip:o1.tip};
+ [['types1','ross','psychic',o1],['types2','monica','steel',o2]].forEach(([k,id,t,o])=>{DM[k]=mk(id,t,o);DM[k].t2=o.t2;run(DM[k],o)})}
+// THE MANSION: the game itself, small and scripted: one team, a step = a role, and the phone of the one who holds it
+DM.stats={T:15600,rdy:()=>!!window.MZ,steps:()=>[[ll('הרץ מביא מפתח','The runner brings a key'),ll('מחליקים עם החצים עד המפתח, ומשם לחור ברצפה.','Slide with the arrows to a key, then to a hole in the floor.')],
+    [ll('המנחש פותח תיבה','The guesser opens a chest'),ll('על איזה סטט הדמות גבוהה או נמוכה?','Which stat is this character high or low on?')],
+    [ll('המרכיב בונה פאזל','The builder does the puzzle'),ll('כל קלף שזכיתם בו נותן 4 חלקים.','Every card you win gives 4 pieces.')]],
+  tip:()=>ll('6 קלפים + פאזל שלם = ניצחון. דברו ביניכם!','6 cards + a whole puzzle = you win. Talk to each other!'),
+  init(st){dmWho(st);mzLoad().catch(()=>{});st.kill=()=>{st.H?.kill();st.F?.forEach(f=>f.kill());st.H=st.F=null}},
+  fresh(st){st.kill();st.dr=null;const ids=Object.keys(st.P),as=f=>dmDo({},st.P,f),row=CAST.rows.find(r=>r[0]==='joey'&&r[1]==='spe-'),tx=row?[row[4],row[5]]:['',''];
+    const cards=['hp','atk','def','spa','spd','spe'].flatMap(k=>[true,false].map(up=>({id:'joey',k,up,t:tx,s:0})));
+    const o={L:EN?'en':'he',base:'mz/',k:1,sheet:p=>as(()=>mzSheet(p)),head:p=>as(()=>mzHead(p)),sfx:()=>{}};
+    const H=st.H=MZ.Host({...o,id:'demo'+Math.random(),players:ids.map(id=>({id,n:st.P[id].name})),isBot:()=>false,cards,seats:[[[ids[0]],[ids[1]],[ids[2]]],[[ids[3]],[ids[4]],[ids[5]]]],card:mzCard(()=>H?.root),pub:d=>st.F?.forEach(f=>f.got(d))});
+    H.S.deck=[0,1,2,3,4,5,11,7,8,9,10,6];H.S.seen[6]=1;[[21,17],[9,19]].forEach(([x,y],i)=>Object.assign(H.R()[i],{x,y}));H.next();st.n1=0;
+    st.F=ids.slice(0,3).map((me,i)=>{const f=MZ.Phone({...o,me,send:l=>st.H===H&&H.moves(me,JSON.parse(JSON.stringify(l))),card:mzCard(()=>f?.root)}),e=f.root.shadowRoot.querySelector('#scr');e.getBoundingClientRect=()=>({left:0,top:0,width:e.offsetWidth,height:e.offsetHeight});return f});
+    st.q('.dmsc').replaceChildren(H.root);H.again();this.show(st,0)},
+  show(st,i){dmFing(st);dmStep(st,i);st.r=i;st.q('.dmpp').replaceChildren(st.F[i].root)},
+  sh:(st,q)=>st.F[st.r].root.shadowRoot.querySelector(q),
+  tick(st,t){if(!st.H)return;st.H.S.pz[0].forEach(p=>{if(p&&!p.q){p.q=1;p.r=3;st.H.again()}});const d=st.dr;if(!d)return;const p=st.F[2].dbg().pz?.[d.i];if(!p)return;const c=this.sh(st,'#pzc'),b=c.getBoundingClientRect(),w=c.offsetWidth,h=c.offsetHeight,z=b.width/w,u=Math.min(w/6.3,h/6.6),ox=(w/u-6)/2;
+    if(d.x0==null){d.x0=p.x;d.y0=p.y;d.t=t}const k=Math.max(0,Math.min(1,(t-d.t-650)/650)),e=k*k*(3-2*k),x1=d.i%6+.5,y1=(d.i/6|0)+.5;if(t-d.t>350&&!d.r){d.r=1;p.r=4;p.rt=performance.now();dmTap(st)}p.x=d.x0+(x1-d.x0)*e;p.y=d.y0+(y1-d.y0)*e;p.z=1e6;
+    dmFing(st,{left:b.left+(ox+p.x)*u*z,top:b.top+(.2+p.y)*u*z,width:0,height:0});if(k===1){st.dr=null;st.H.moves('_d2',[[++st.n1,'p',d.i,x1,y1,0]])}}};
+{const D=DM.stats,on=f=>st=>{if(st.H)f(st)},sl=(t,d)=>[[t-260,on(st=>dmFing(st,D.sh(st,`#dp [data-d="${d}"]`)))],[t,on(st=>{dmTap(st);st.H.moves('_d0',[[++st.nr,'s',d]])})]],wk=(t,x,d)=>[t,on(st=>st.H.moves('_d1',[[++st.nw,'m',x,3,d]]))],
+  tap=(t,q,f)=>[[t-450,on(st=>dmFing(st,D.sh(st,q)))],[t,on(st=>{dmTap(st);f?f(st):D.sh(st,q)?.dispatchEvent(new MouseEvent('click',{bubbles:true}))/* not composed: it stays inside the little phone, a page click is the host's Next */})]],drag=(t,j)=>[t,on(st=>{const L=st.H.S.pz[0].map((p,i)=>p&&!p.ok?i:-1).filter(i=>i>=0);if(L.length)st.dr={i:L[0]}})];
+  D.at=[[0,st=>{st.nw=st.nr=0;D.fresh(st)}],...sl(1100,3),...sl(2000,1),...sl(2650,2),...sl(3150,1),...sl(3500,2),...sl(4000,0),...sl(4850,2),...[8,7,6,5,4].map((x,i)=>wk(3600+i*170,x,1)),
+    [5500,on(st=>D.show(st,1))],wk(5700,3,1),wk(5900,2,1),wk(6100,1,1),wk(6350,1,3),...tap(7100,'#A',st=>st.F[1].A()),...tap(8300,'#gu [data-k="spe"]'),...tap(9200,'#gu [data-ok]'),
+    [10900,on(st=>{st.H.next();D.show(st,2)})],drag(11700,0),drag(13300,1)].sort((a,b)=>a[0]-b[0])}
 // rehearsal bots: they remember most of what was open
 function egBots(B,once,put){const E=S.eg;if(!E)return;const free=E.cards.map((_,i)=>i).filter(i=>!egGone(i)&&!E.flips.includes(i));
   if(E.ph==='turn'){const c=egCap(E.turn);if(B.includes(c))once('egt'+E.tid+'/'+E.flips.length,(S.fastOn?900:1800)+Math.random()*2600,()=>{if(E.ph!=='turn')return;const kn=i=>E.know[i],mate=(i)=>free.find(j=>j!==i&&kn(j)&&egP(kn(j))[0]===egP(kn(i)||'?')[0]);let i;
@@ -12966,7 +13073,7 @@ function bkHealth(){const out=[],def=CAST.def||{},seen={};
       else if(r[3]<=6)out.push(['ch',`<b>${esc(bkNm(i))}</b> בברירת המחדל ב${esc(lbDimHe(d))} עם ציון ${r[3]} בלבד`,`img/ch/${i}.webp`,'ch|'+i,'לדמות'])})});
   {const fs=frCast(def,null)||{},sw=castSWOf(fs,null),cnt={};Object.values(fs).flat().forEach(i=>{if(!i)return;const w=sw[i]||CAST.chars[i]?.w;(cnt[w]=cnt[w]||[]).push(i)});
    Object.entries(cnt).forEach(([w,L])=>{if(L.length>6)out.push(['w',`<b>${esc(lbWName(w))}</b>: ${L.length} דמויות בברירת המחדל, ובעמוד האלבום יש 6 מקומות (${L.map(bkNm).map(esc).join(', ')})`,`img/wi-${w}.webp`,'seats|','למושבים'])});
-   Object.entries(def).forEach(([d,L])=>(L||[]).forEach(i=>{if(i&&!(fs[d]||[]).includes(i))out.push(['ch',`<b>${esc(bkNm(i))}</b> לא נכנס ל${esc(lbDimHe(d))}: המושב שמור לדמות מ"חברים" שיושבת שם קבוע`,`img/ch/${i}.webp`,'ch|'+i,'לדמות'])}))}
+   Object.entries(def).forEach(([d,L])=>(L||[]).forEach(i=>{if(i&&!(fs[d]||[]).includes(i))out.push(['ch',`<b>${esc(bkNm(i))}</b> לא נכנס ל${esc(lbDimHe(d))}: הדמויות של "חברים" לא משתתפות בניחושים`,`img/ch/${i}.webp`,'ch|'+i,'לדמות'])}))}
   Object.entries(seen).forEach(([i,L])=>{if(L.length>1)out.push(['ch',`<b>${esc(bkNm(i))}</b> יושב פעמיים בברירת המחדל (${L.map(lbDimHe).map(esc).join(', ')})`,`img/ch/${i}.webp`,'ch|'+i,'לדמות'])});
   const rs=[...CAST.rows],long=rs.filter(r=>bkWords(r[4])>20),noEn=rs.filter(r=>!r[5]||!r[4]),ov=CAST_OV||{},stale=Object.entries({...(ov.rows||{}),...(ov.add||{})}).filter(([k,v])=>v&&v.stale&&!v.off).map(([k])=>k.split('|'));
   const lst=(L,f)=>L.slice(0,5).map(f).join(', ')+(L.length>5?` ועוד ${L.length-5}`:'');
@@ -13055,34 +13162,20 @@ function castSWOf(seats,worlds){if(!seats||!CAST)return {};const W=castW(worlds)
 function castWOf(id){if(!CAST||!id)return null;const b=String(id).replace(/-[ab]$/,''),c=CAST.chars[b];if(!c)return null;const s=castSeats();
   return (s&&castSWOf(s,S.assets?.cast?.worlds)[b])||c.w}
 function castSeats(){if(!CAST||ROOM.legacy)return null;const c=S.assets?.cast;return frCast(c?.seats||CAST.def,c?.worlds)}
-// round 142: FRIENDS IS IN EVERY EVENING (Eyal: its six show the types, the stats and the evolution ways), so it can't be left out
-// anywhere: the Lab keeps it on, castSolveAlbum adds it, and every room (also one cast earlier) gets the six on fixed seats.
-// round 129e: Joey is the warm-up of the stats game (low Sp. Atk, op-4's cabinet scene); round 141: Chandler the high pole of the
-// same round; Rachel opens the evolution game (trade, after ap-8); round 142: Ross opens the types game (Psychic, after the couch
-// scene pv-3, where he plays Espeon) and takes Doctor Strange's seat (Eyal: Strange and Ross both "think inside their head");
-// Monica (Steel) and Phoebe (Flying) were already in Eyal's cast. [seat, who, who leaves for them first, shown first among the type's three]
-const FR_PIN=[['psychic','ross','strange',1],['spa-','joey'],['spa+','chandler'],['trade','rachel'],['steel','monica'],['flying','phoebe']];
+// round 251 (Eyal): FRIENDS ARE OUT OF THE GUESSES. Their six show how every game works (the live explanations, DM), so a guess about them would
+// be given away. The world stays in every evening's ALBUM: its six cards come from the walks and the packs (albModel), with Janice as its holo.
+// (Rounds 129e-250 did the opposite: the six sat on fixed seats.) Rooms cast earlier are fixed on the way in: each of the six hands their seat to
+// FR_SUB if free, else to the best free fit.
+const FR_SUB={'psychic|ross':'strange','spa-|joey':'peterg','spa+|chandler':'tyrion','trade|rachel':'harry','steel|monica':'thatcher','flying|phoebe':'jasmine'};
+const isFr=id=>CAST?.chars[id]?.w==='friends';
 const castW=W=>{const L=(W||CAST.worlds.map(w=>w[0])).slice();if(!L.includes('friends'))L.push('friends');return L.sort((a,b)=>CAST.worlds.findIndex(w=>w[0]===a)-CAST.worlds.findIndex(w=>w[0]===b))};
-const castPinned=(d,id)=>FR_PIN.some(p=>p[0]===d&&p[1]===id);
-// a type's three cards in the order they are shown: a pinned "first" (Ross) leads, then the best fit
-const castCmp=t=>(x,y)=>(FR_PIN.some(p=>p[3]&&p[0]===t&&p[1]===y)-FR_PIN.some(p=>p[3]&&p[0]===t&&p[1]===x))||(castRow(y,t)?.[3]||0)-(castRow(x,t)?.[3]||0);
-function frCast(seats,worlds){if(!seats)return seats;const W=castW(worlds);
-  const pins=FR_PIN.filter(([d,id])=>CAST.chars[id]&&CAST.dims[d]);
-  if(pins.every(([d,id,drop])=>(seats[d]||[]).includes(id)&&!(drop&&(seats[d]||[]).includes(drop))))return seats;
-  const key=JSON.stringify([seats,W]);if(S.frCastK===key)return S.frCastV;const out={};Object.entries(seats).forEach(([k,v])=>out[k]=(v||[]).slice());
-  // the one who makes room for a pin (Strange) leaves even when the solver already seated the pin elsewhere in the type: the best free fit takes his place
-  const freeFit=(d,w)=>{const used=new Set(Object.values(out).flat());return CAST.rows.filter(r=>r[1]===d&&!used.has(r[0])&&(!w||castInW(r[0],W))).sort((x,y)=>y[3]-x[3]||(x[2]==='P'?-1:1))[0]?.[0]};
-  pins.forEach(([dim,id,drop])=>{const L=out[dim]||(out[dim]=[]);if(L.includes(id)){const j=drop?L.indexOf(drop):-1;if(j>=0){const r=freeFit(dim,1)||freeFit(dim);if(r)L[j]=r}return}const n=CAST.dims[dim][3],d=Object.keys(out).find(k=>k!==dim&&out[k].includes(id));
-    // who leaves the seat: an empty place first, then the named one (Strange), then the weakest who isn't pinned
-    let old=null,slot=L.findIndex(x=>!x);if(slot<0&&L.length<n)slot=L.length;
-    if(slot<0){old=drop&&L.includes(drop)?drop:L.filter(x=>!castPinned(dim,x)).sort((x,y)=>(castRow(x,dim)?.[3]||0)-(castRow(y,dim)?.[3]||0))[0];slot=L.indexOf(old)}
-    if(slot<0)return;L[slot]=id;
-    if(!d)return;const used=new Set(Object.values(out).flat()),cnt={};Object.entries(out).forEach(([k,v])=>k!=='none'&&v.forEach(x=>{const w=castWs(x).find(y=>W.includes(y))||CAST.chars[x]?.w;if(w)cnt[w]=(cnt[w]||0)+1}));
-    let rep=old&&castRow(old,d)&&!used.has(old)?old:null;
-    // the best free character for the seat: the room's worlds first (a world under 6 first), else any world (Move Mastery has only two)
-    const full=id=>castWs(id).filter(w=>W.includes(w)).every(w=>(cnt[w]||0)>=6),pick=all=>CAST.rows.filter(r=>r[1]===d&&!used.has(r[0])&&(all||castInW(r[0],W))).sort((x,y)=>full(x[0])-full(y[0])||y[3]-x[3]||(x[2]==='P'?-1:1))[0]?.[0];
-    if(!rep)rep=pick(false)||pick(true)||null;
-    const i=out[d].indexOf(id);if(rep)out[d][i]=rep;else out[d].splice(i,1)});
+// a type's three cards in the order they are shown: the best fit first
+const castCmp=t=>(x,y)=>(castRow(y,t)?.[3]||0)-(castRow(x,t)?.[3]||0);
+function frCast(seats,worlds){if(!seats||!Object.values(seats).some(L=>(L||[]).some(isFr)))return seats;
+  const W=castW(worlds).filter(w=>w!=='friends'),key=JSON.stringify([seats,W]);if(S.frCastK===key)return S.frCastV;const out={};Object.entries(seats).forEach(([k,v])=>out[k]=(v||[]).slice());
+  Object.entries(out).forEach(([d,L])=>L.forEach((id,i)=>{if(!isFr(id))return;L[i]=null;const used=new Set(Object.values(out).flat()),n={},sw=castSWOf(out,W);Object.values(sw).forEach(w=>n[w]=(n[w]||0)+1);
+    const free=x=>CAST.chars[x]&&!used.has(x)&&!isFr(x)&&castRow(x,d),room=x=>castWs(x).some(w=>W.includes(w)&&(n[w]||0)<ALB_PER),ev=x=>CAST.dims[d]?.[0]==='evo'&&!!(CAST.chars[x].ev&&CAST.evt?.[x+'|'+d]),sub=FR_SUB[d+'|'+id];
+    L[i]=sub&&free(sub)&&castInW(sub,W)?sub:CAST.rows.filter(r=>r[1]===d&&free(r[0])).map(r=>r[0]).sort((x,y)=>castInW(y,W)-castInW(x,W)||ev(y)-ev(x)||room(y)-room(x)||castRow(y,d)[3]-castRow(x,d)[3])[0]||null}));
   S.frCastK=key;S.frCastV=out;return out}
 // a card = the old frame picture with the round photo on top (frame: n-* neutral, c-<type>-* in the type's colour)
 function castCard(id,frame,st,attrs){return `<div class="chc" ${attrs||''} style="position:relative;${st||''}"><img src="img/${frame}.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"><img src="img/ch/${id}.webp" alt="${esc(LL(CAST.chars[id]?.n||['','']))}" style="position:absolute;left:11.4%;top:11.4%;width:77.2%;height:77.2%;border-radius:50%"></div>`}
@@ -13175,8 +13268,8 @@ function castSolve(worlds,o){o=o||{};const W=new Set(worlds),C=CAST.chars,sk=new
 // worlds with fewer get the rest as cards picked up on the walks (albWalkIds). Everstone (none) is outside the worlds and the album:
 // its character is picked first (best score) and doesn't count for the world cap or the show rule.
 const ALB_PER=6,ALB_EVB=300;
-function castSolveAlbum(worlds){const C=CAST.chars,W=castW(worlds),ev=CAST.rows.filter(r=>r[1]==='none'&&castInW(r[0],W)).sort((a,b)=>b[3]-a[3]||(a[2]==='P'?-1:1));
-  const none=ev[0]?.[0]||null,seats=castSolve(W,{cap:ALB_PER,skip:none?[none]:[],no:['none']});seats.none=none?[none]:[];return JSON.parse(JSON.stringify(frCast(seats,W)))}
+function castSolveAlbum(worlds){const C=CAST.chars,W=castW(worlds).filter(w=>w!=='friends'),ev=CAST.rows.filter(r=>r[1]==='none'&&!isFr(r[0])&&castInW(r[0],W)).sort((a,b)=>b[3]-a[3]||(a[2]==='P'?-1:1));
+  const none=ev[0]?.[0]||null,seats=castSolve(W,{cap:ALB_PER,skip:[...(none?[none]:[]),...Object.keys(C).filter(isFr)],no:['none']});seats.none=none?[none]:[];return JSON.parse(JSON.stringify(seats))}
 // ===== round 91: THE CARD ALBUM (new rooms with a cast; ERI1 has none). Spec: handoff/PSP-album-spec.md =====
 // Every friend and the subject (not the host) collects, for a RIGHT guess only: types = all three of the type's cards (however many
 // were face up when you guessed; Eyal, round 92); stats = both cards of the pair; evolution = the
@@ -13194,8 +13287,8 @@ function albModel(){if(!albOn())return null;const B=S.bonus&&S.bonus.eve===(S.st
   // round 92: Everstone is out of the album (Eyal); a world with fewer than 6 cards in the games is topped up by cards lying on the walks
   const seats=castSeats()||{},used=new Set(),pref=i=>{const k=ALB_WALK_PREF.indexOf(i);return k<0?99:k},order=Object.keys(CAST.chars);
   Object.values(seats).flat().forEach(i=>{if(!i)return;used.add(i);(CAST.chars[i]?.ev||[]).forEach(e=>used.add(e))});
-  const walk=w=>Object.keys(CARDS.chars).filter(i=>{const c=CARDS.chars[i];return c.w===w&&!c.holo&&!c.basic&&!used.has(i)&&!/-[ab]$/.test(i)&&pkOK(i)}).sort((a,b)=>pref(a)-pref(b)||order.indexOf(a)-order.indexOf(b)).slice(0,Math.max(0,ALB_PER-W[w].length));
-  const worlds=CAST.worlds.map(x=>x[0]).filter(w=>W[w]).map(w=>({w,ids:W[w],walk:walk(w),holo:pkOK(CARDS.worlds[w]?.holo)?CARDS.worlds[w].holo:null}));
+  const walk=w=>Object.keys(CARDS.chars).filter(i=>{const c=CARDS.chars[i];return c.w===w&&!c.holo&&!c.basic&&!used.has(i)&&!/-[ab]$/.test(i)&&pkOK(i)}).sort((a,b)=>pref(a)-pref(b)||order.indexOf(a)-order.indexOf(b)).slice(0,Math.max(0,ALB_PER-(W[w]||[]).length));
+  const worlds=CAST.worlds.map(x=>x[0]).filter(w=>W[w]||w==='friends').map(w=>({w,ids:W[w]||[],walk:walk(w),holo:pkOK(CARDS.worlds[w]?.holo)?CARDS.worlds[w].holo:null}));
   return S.albM={key,worlds,ever:null,n:worlds.reduce((s,x)=>s+x.ids.length+x.walk.length,0),bonus:B?{w:'bonus',ids:B.cards.map(x=>'_b_'+x.k),walk:[],holo:'_subj',bonus:true}:null}}
 // the walk cards: who (Eyal's picks first), and which town each lies in (round robin over the arrival maps, Pallet excluded)
 const ALB_WALK_PREF=['rapunzel','harry','gandalf','arya','ross','tony','morty','che','thatcher','biden','messi','serena'];
@@ -13790,7 +13883,7 @@ function qbSync(){const ids=qbOnTypes();if(!ids){if(S.qb?.k==='t')qbOff();return
   if(b!==B.b){B.b=b;if(inst)T.classList.add('nt');qbTypesPlace(b,rev,inst);
     $('#qbhn').textContent=b?LL(CAST.chars[ids[b-1]].n):bnsQ(it.id)?bnsTx(3):ll('מי הסוג?','Who\'s that type?');document.querySelectorAll('#qbdots i').forEach((d,j)=>{d.className=j<b-1||rev?'done':j===b-1?'on':''});
     $('#qbdlg').innerHTML=qbTypesDlg(t,b?ids[b-1]:null)}
-  {const all=qbTypesCourse(t);if(b===0&&!rev&&qT2First(it.id))gcShow('types2',gcard('types2',['!'+GC_OP()],{pics:[['types2-1'+gcL(),ll(`<b>עוד ${all.length} סוגים, אותם כללים</b>3 דמויות לכל סוג, ניחוש אחד. הסוג האחרון: בונוס, בלי ניחוש`,`<b>${all.length} more types, the same rules</b>3 characters per type, one guess. The last type: a bonus, no guessing`)]],balls:gcBalls3()}));else gcHide('types2')}
+  {const all=qbTypesCourse(t);if(b===0&&!rev&&qT2First(it.id))gcShow('types2',gcard('types2',['!'+GC_OP()],{demo:'types2',balls:gcBalls3()}));else gcHide('types2')}
   if(!bnsQ(it.id))Q.players.forEach(p=>{const g=G[p.id]?.[t];if(g&&!B.thrown[p.id])qbThrow(p.id,Math.min(3,Math.max(1,g.n||3)),inst)});
   if(rev&&!B.rev){if(inst)T.classList.add('nt');qbTypesPlace(b,true,inst);qbTerrain(t,inst);
     const ok={};if(bnsQ(it.id)){if(!inst)bnsHop()}else Q.players.forEach(p=>{const g=G[p.id]?.[t];if(g&&g.g===t)ok[p.id]=Math.min(3,Math.max(1,g.n||3))});
@@ -15268,6 +15361,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 251 · 28/12 12:42';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 251 · 28/12 13:21';document.body.appendChild(t)}
 boot();
 </script>
