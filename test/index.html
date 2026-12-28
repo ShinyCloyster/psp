@@ -3695,7 +3695,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1798441508';
+const BUILDV='1798448554';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -6560,7 +6560,7 @@ function qPlaceClock(){const el=$('#qclock'),cv=$('#cv');if(!el||!cv)return;cons
   const cr=cv.getBoundingClientRect(),k=cr.width/1920||1,r=t.getBoundingClientRect();if(t.classList.contains('pkf')){el.style.left=Math.round((r.left-cr.left)/k-170)+'px';el.style.top=Math.round((r.top-cr.top)/k+60)+'px';return}el.style.left=Math.round((r.right-cr.left)/k-100)+'px';el.style.top=Math.round((r.top-cr.top)/k-55)+'px'}
 function qAdvance(){const n=buildOrders().length;if(!S.qAuto)return;
   if(BUILD<3){BUILD++;applyBuilds();if($('#cv .pkf.fl'))sfx('sfx-flip',.8);S.qAuto.next=Date.now()+qDur()*1000;S.qAuto.len=qDur();qPlaceClock();quizSync()}
-  else{BUILD=n;applyBuilds();qAutoStop();sfx('sfx-dex-page-added');quizSync();const id=cur()?.id;if(bnsQ(id))bnsNext(id)}}
+  else{BUILD=n;applyBuilds();qAutoStop();sfx('sfx-dex-page-added');quizSync();const id=cur()?.id;if(bnsQ(id))bnsNext(id);nrRev()}}
 function qAutoStart(){qAutoStop();{const d=bnsQ(cur()?.id)?qDur():QD[0];S.qAuto={pos:POS,next:Date.now()+d*1000,len:d}}
   $('#cv').insertAdjacentHTML('beforeend','<div id="qclock" class="qclock"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="qcb"/><circle cx="50" cy="50" r="44" class="qcf" pathLength="100"/></svg><b></b><span></span></div>');
   qPlaceClock();
@@ -6655,7 +6655,7 @@ function bgKey(){const it=cur();if(!it||ROOM.legacy)return '';if(it.kind==='town
   if(it.id==='cover')return 'pallet';if(it.kind==='hof'||it.kind==='awards'||/^(x-finale|x-league|mw-gate)$/.test(it.id))return 'hall';if(it.id==='closing')return '';if(/^s-(lake|lsci|lth|lpar|pika)$/.test(it.id))return 'lake';
   return BG_TOWN[SC[it.id]?.town]||BG_TOWN[scTownBack()]||'pallet'}
 function cvBg(){const cv=$('#cv'),k=isScreen()?bgKey():'';if(!cv)return;if(!k){delete cv.dataset.bg;return}if(cv.dataset.bg!==k){cv.dataset.bg=k;cv.style.setProperty('--bgi',`url(img/bg-${k}.webp)`)}}
-function show(fresh,atEnd){if(S.gcPos!==POS){S.gcPos=POS;S.gcDone={};if(S.gcVs)gcHide()}{const rb=$('#roombadge'),it=SEQ[POS];if(rb){rb.style.display=(it?.kind==='cmt'||it?.kind==='hof'||it?.kind==='awards'||it?.id==='closing'||/^x-round-/.test(it?.id||''))?'none':'';rb.classList.toggle('mini',!(it?.id==='cover'||it?.id==='agenda'||it?.kind==='lake'))}}
+function show(fresh,atEnd){NRS.nx='';if(S.gcPos!==POS){S.gcPos=POS;S.gcDone={};if(S.gcVs)gcHide()}{const rb=$('#roombadge'),it=SEQ[POS];if(rb){rb.style.display=(it?.kind==='cmt'||it?.kind==='hof'||it?.kind==='awards'||it?.id==='closing'||/^x-round-/.test(it?.id||''))?'none':'';rb.classList.toggle('mini',!(it?.id==='cover'||it?.id==='agenda'||it?.kind==='lake'))}}
   const it=cur();if(!it)return;store.set('psp-pos',POS);
   try{qbPreload()}catch(e){}
   if(it.id==='d-battle')typesPour();
@@ -6720,7 +6720,7 @@ function go(d){
     if(d>0&&it.id==='c-thinkers'&&S.cmt?.ph==='pick'&&S.cmt.at==='th'){glHold();return}
     if(it.id==='c-thinkers')setTimeout(gamePub,0);
     if(/^q-/.test(it.id)&&S.qAuto&&d>0&&BUILD<n){qAdvance();return}
-    if(d>0&&BUILD<n){BUILD++;applyBuilds();if(/^q-/.test(it.id)&&BUILD===1){qAutoStart();if($('#cv .pkf.fl'))sfx('sfx-flip',.8)}quizSync();if(it.id.startsWith('q-')&&BUILD===n)sfx('sfx-dex-page-added');return}
+    if(d>0&&BUILD<n){BUILD++;applyBuilds();if(/^q-/.test(it.id)&&BUILD===1){qAutoStart();if($('#cv .pkf.fl'))sfx('sfx-flip',.8)}quizSync();if(it.id.startsWith('q-')&&BUILD===n){sfx('sfx-dex-page-added');nrRev()}return}
     if(d<0&&BUILD>0){qAutoStop();BUILD--;applyBuilds();quizSync();return}
   }
   if(it.kind==='hof'){ if(hofStep(d))return; }
@@ -8057,8 +8057,8 @@ function tkEnter(it,atEnd){const cv=$('#cv'),sec=cv.querySelector('section');if(
 function tkApply(b,anim){const C=S.tk,L=TK[C.id].lines[b],tin=$('#tkin');if(!tin)return;const cs=(L[0]||'').split('+').filter(Boolean),on=cs.some(c=>tin.querySelector(`.tkrow[data-tk="${c}"]`));
   tin.classList.toggle('dim',on);tin.querySelectorAll('.tkrow').forEach(e=>e.classList.toggle('hl',on&&cs.includes(e.dataset.tk)));
   const t=ll(L[1],L[2]),el=$('#sctx');rdTint();nrTkL(b,anim);clearInterval(S.scT);el.classList.remove('done');
-  if(!anim){el.textContent=t;el.classList.add('done');C.typing=0;return}
-  C.typing=1;let i=0;el.textContent='';sfx('sfx-a',.25);S.scT=setInterval(()=>{if(!el.isConnected){clearInterval(S.scT);return}i+=2;el.textContent=t.slice(0,i);if(i>=t.length){clearInterval(S.scT);el.classList.add('done');C.typing=0}},30)}
+  if(!anim){el.textContent=t;el.classList.add('done');el.classList.toggle('noar',tkNoArrow());C.typing=0;return}
+  C.typing=1;let i=0;el.textContent='';sfx('sfx-a',.25);S.scT=setInterval(()=>{if(!el.isConnected){clearInterval(S.scT);return}i+=2;el.textContent=t.slice(0,i);if(i>=t.length){clearInterval(S.scT);el.classList.add('done');el.classList.toggle('noar',tkNoArrow());C.typing=0}},30)}
 // a click while typing finishes the line; otherwise the next line (or back); past the ends the deck moves on
 function tkGo(d){const it=cur(),C=S.tk;if(S.pl&&S.pl.id===it?.id&&$('#plt'))return plGo(d);if(S.tl&&S.tl.id===it?.id&&$('#tlt'))return tlGo(d);if(!C||C.id!==it?.id)return false;
   if(d>0&&C.typing){tkApply(C.b,false);return true}
@@ -8357,18 +8357,21 @@ function scFlyTile(t,run){const C=S.sc,vis=$('#scvis');if(!$('#scbar0')||!t)retu
 // round 156 (Eyal): the ▼ shows only when the next line really waits for a click. Hidden on a line that moves on by itself (a timer, the narrator,
 // an attack), while the phones are still answering, and while the beat's animation is still playing (a click there only finishes it).
 // An empty box never shows it (CSS :empty). Checked every 200 ms on the screen, so it appears the moment its wait is over.
-function scNoArrow(){const C=S.sc,id=C?.id;if(!C||cur()?.id!==id||!SC[id])return false;if(C.fly)return true;
+function scNoArrow(){const C=S.sc,id=C?.id;if(!C||cur()?.id!==id||!SC[id])return false;if(C.fly||C.out)return true;
   const B=scBeats(id),b=C.b,k=B[b]?.st,cf=SC[id];if(!B[b])return false;
   {const e=nrAt(id,b);if(!nrMuted()&&((NRS.a&&NRS.k===b)||NRS.nx===b)&&(e?(e[3]?nrFlow(id,b):e[2]==='next'||(e[2]==='chain'&&nrChain(id))||nrAt(id,b+1)?.[3]):NRS.nx===b))return true}   // only while the narrator really plays it
   if(cf.mg&&['wild','q','wait'].includes(k))return true;             // Mew at the gate
   if(cf.rules&&cf.wild&&k==='wild')return true;                      // "Wild questions appeared!" goes into the round by itself
   if(id==='s-moon'){if(k==='rage')return true;if(k==='when'&&S.mn?.ph==='run')return true}
   if(id==='s-lth'){if(k==='q')return true;if(k==='run'&&S.why?.ph==='run')return true}
+  if(id==='ap-8'&&k==='b2')return true;                              // round 247: Bill's line in the hall: he goes on tiptoe by himself
   if(id==='cu-4'&&b<=1)return true;                                  // the star sign / house lines move on once everyone answered
   if(cf.rk){const o=rkOpt(b),D=S.rk?.duel;if(o==='auto'||o==='rage')return true;
     if(o==='pick'&&S.rk?.pk&&S.rk.pk.ph!=='open')return true;if(D&&D.b===b&&(D.ph==='run'||D.ph==='guess'))return true}
   return false}
-setInterval(()=>{try{if(!isScreen())return;const el=document.getElementById('sctx');if(el)el.classList.toggle('noar',scNoArrow());lgpArrow()}catch(e){}},200);
+// round 247 (Eyal): the same rule in the explanation slides (types, stats, evolution): no ▼ while a recorded line goes on by itself or the fight is still playing
+function tkNoArrow(){const id=cur()?.id,C=TK[id]&&[S.tl,S.pl,S.tk].find(x=>x?.id===id);return !!C&&(!!C.out||!!C.busy||(!nrMuted()&&NRS.nx==='tk'+id+C.b))}
+setInterval(()=>{try{if(!isScreen())return;const el=document.getElementById('sctx');if(el)el.classList.toggle('noar',scNoArrow()||tkNoArrow());['tlx','plx'].forEach(k=>document.getElementById(k)?.classList.toggle('noar',tkNoArrow()));lgpArrow()}catch(e){}},200);
 function scType(t,anim){t=prTx(t);S.scLine=String(t||'').replace(/⁣/g,'');S.scLineN=(S.scLineN||0)+1;if(isScreen())setTimeout(()=>{try{cpCastPub()}catch(e){}},0);const el=$('#sctx'),C=S.sc;clearInterval(S.scT);el.classList.remove('done');if(!anim){el.textContent=t;el.classList.add('done');try{el.classList.toggle('noar',scNoArrow())}catch(e){};$('#scst')?.classList.remove('talk');return}
   C.typing=1;let i=0;el.textContent='';sfx('sfx-a',.25);$('#scst')?.classList.add('talk');S.scT=setInterval(()=>{if(!el.isConnected){clearInterval(S.scT);return}i+=2;el.textContent=t.slice(0,i);if(i>=t.length){clearInterval(S.scT);el.classList.add('done');try{el.classList.toggle('noar',scNoArrow())}catch(e){};C.typing=0;$('#scst')?.classList.remove('talk')}},30)}
 // a click while the line is typing or Dragonite is flying finishes it at once; otherwise the next beat (or back)
@@ -8957,12 +8960,13 @@ function nrPass(sc,b){const x=scBeats(sc)[b],t=String(x?.t||'').trim();if(!x)ret
 // does the next line come by itself after beat b? (the next slide too, when it is a scene that opens with a recorded line)
 function nrFlow(sc,b){const n=scBeats(sc).length;if((NR_STOP[sc]||[]).includes(scBeats(sc)[b]?.st)&&!(sc==='cu-4'&&b>1))return 0;let nb=b+1;while(nb<n&&((sc==='rk-4'&&rkHide(nb))||(!nrAt(sc,nb)&&nrPass(sc,nb))))nb++;
   return nb<n?(nrAt(sc,nb)?1:0):SC[sc].wild?0:nrNextSc()}
-const nrNextSc=()=>{const x=SEQ[POS+1];return x?.kind==='scene'&&SC[x.id]&&nrAt(x.id,0)?2:0};
+// round 247: also into a course's summary or the lake when they are recorded, and into the types quiz (it starts by itself)
+const nrNextSc=()=>{const x=SEQ[POS+1],m=x?.id.match(/^x-sum-(\d)$/);return x?.kind==='scene'?(SC[x.id]&&nrAt(x.id,0)?2:0):/^q-/.test(x?.id||'')||(x?.kind==='lake'&&NRI['lake-0']&&!EN&&!nrMuted()&&rdV('oak')==='rec')||(m&&NRI[x.id+'-a']&&(!NRI[x.id+'-a'][2]||subjectName()==='מריה')&&!EN&&!nrMuted()&&!skipSet().size&&rdV(RD_PR[m[1]-1])==='rec')?2:0};
 // go on once the text and the walk are done
 function nrGo(live,ms,f){clearTimeout(NRS.t);let n=0;const t=()=>{if(!live())return;const C=[S.sc,S.tl,S.pl,S.tk].find(x=>x?.id===cur()?.id)||{};if((C.typing||C.fly||C.busy)&&n++<300){NRS.t=setTimeout(t,80);return}f()};NRS.t=setTimeout(t,ms)}
 // one clip: a = the audio; live() = still the same line; end() after it
-function nrClip(e,k,live,end){const a=audioNew('nr/'+e[0]+'.mp3?v='+BUILDV);a.volume=1;NRS.a=a;NRS.k=k;let ok=false;a.onplaying=()=>{ok=true};a.ontimeupdate=()=>{if(NRS.a===a&&!live())nrStop()};a.onerror=()=>{if(NRS.a===a)nrStop()};
-  a.onended=()=>{if(NRS.a!==a)return;nrStop();if(live())end()};a.play().catch(()=>{if(NRS.a===a)nrStop()});NRS.to=setTimeout(()=>{if(NRS.a===a&&!ok)nrStop()},2500)}
+function nrClip(e,k,live,end){const a=audioNew('nr/'+e[0]+'.mp3?v='+BUILDV);a.volume=1;NRS.a=a;NRS.k=k;let ok=false;a.onplaying=()=>{ok=true};a.ontimeupdate=()=>{if(NRS.a===a&&!live())nrStop()};const no=()=>{if(NRS.a===a){nrStop();NRS.nx=''}};a.onerror=no;
+  a.onended=()=>{if(NRS.a!==a)return;nrStop();if(live())end()};a.play().catch(no);NRS.to=setTimeout(()=>{if(!ok)no()},2500)}
 const nrPre=e=>{if(e)try{const a=new Audio();a.preload='auto';a.src='nr/'+e[0]+'.mp3?v='+BUILDV;NRS.pre=a}catch(x){}};
 // a recorded professor's or Friend's line in a scene: it starts with its text (after the walk in, or the game's opening splash)
 function nrBeatH(sc,b,e){const run=S.sc.run,t0=Date.now(),st=scBeats(sc)[b].st,live=()=>S.sc?.id===sc&&S.sc.run===run&&S.sc.b===b&&cur()?.id===sc;nrPre(nrAt(sc,b+1));NRS.nx=b;
@@ -8970,8 +8974,13 @@ function nrBeatH(sc,b,e){const run=S.sc.run,t0=Date.now(),st=scBeats(sc)[b].st,l
     nrClip(e,b,live,()=>{const f=nrFlow(sc,b);if(!f){NRS.nx='';return}NRS.nx=b;const lol=sc==='rk-4'&&rkOpt(b)==='lol'?1100:0;
       nrGo(live,Math.max(f===2?900:260+lol,(NR_MIN[sc+st]||0)-(Date.now()-t0)),()=>{if(f===2)return go(1);NRS.fl=1;scGo(1)})})};go1();return true}
 // a line of an explanation slide
-function nrTkL(b,anim){if(!isScreen()||ROOM.legacy||!anim)return;const id=cur()?.id,T=TK[id];nrStop();if(!T||nrMuted()||rdV(T.who)!=='rec')return;const e=nrTk(T.lines[b]?.[1]);if(!e)return;const C=()=>[S.tl,S.pl,S.tk].find(x=>x?.id===id),live=()=>cur()?.id===id&&C()?.b===b&&!C()?.out,nx=T.lines[b+1];
-  nrPre(nx&&nrTk(nx[1]));nrClip(e,'tk'+b,live,()=>{const f=nx?(nrTk(nx[1])?1:0):nrNextSc();if(f)nrGo(live,f===2?900:300,()=>go(1))})}
+function nrTkL(b,anim){if(!isScreen()||ROOM.legacy||!anim)return;const id=cur()?.id,T=TK[id];nrStop();NRS.nx='';if(!nrTkOn(id,b))return;const e=nrTk(T.lines[b][1]);const C=()=>[S.tl,S.pl,S.tk].find(x=>x?.id===id),live=()=>cur()?.id===id&&C()?.b===b&&!C()?.out,nx=T.lines[b+1],f=nx?nrTkOn(id,b+1):1;if(f)NRS.nx='tk'+id+b;
+  nrPre(nx&&nrTk(nx[1]));nrClip(e,'tk'+b,live,()=>{if(f)nrGo(live,nx?300:900,()=>go(1))})}
+const nrTkOn=(id,b)=>{const T=TK[id];return !!T?.lines[b]&&!nrMuted()&&rdV(T.who)==='rec'&&!!nrTk(T.lines[b][1])};
+// round 247 (Eyal): the reveal of a guess stays a moment (who was right, the points) and the recorded explanation comes by itself
+function nrRev(){const id=cur()?.id,k=POS,nx=SEQ[k+1]?.id;if(!isScreen()||ROOM.legacy||bnsQ(id)||!jtPair(id,nx)||!nrTkOn(nx,0))return;
+  setTimeout(()=>{if(POS===k&&cur()?.id===id&&nrTkOn(nx,0)&&(/^q-/.test(id)?BUILD===buildOrders().length:S.pq?.revealed))go(1)},NR_REV)}
+const NR_REV=4200;
 // what is said outside the scenes: once each time the slide is entered
 function nrX(id,who,end){if(EN||ROOM.legacy||!isScreen()||nrMuted())return;const e=NRI[id],p=POS;if(!e||NRS.x===id+p||rdV(who)!=='rec'||(e[2]&&subjectName()!=='מריה'))return;NRS.x=id+p;nrStop();nrClip(e,id,()=>POS===p,()=>end?.())}
 function nrSum(id){const n=id.slice(-1);if(!skipSet().size)nrX('x-sum-'+n+'-a',RD_PR[n-1],()=>nrGo(()=>cur()?.id===id,500,()=>nrX('x-sum-'+n+'-b',RD_PR[n-1])))}
@@ -8990,7 +8999,7 @@ function nrBeat(sc,k,stepIn){nrStop();NRS.nx='';NRS.x='';const fl=NRS.fl,b=S.sc?
   NRS.to=setTimeout(()=>{if(NRS.a===a&&!ok)nrStop()},1500);
   return true}
 function nrChain(sc){const n=scBeats(sc).length;let nb=(S.sc?.b??-1)+1;if(sc==='rk-4')while(nb<n&&rkHide(nb))nb++;return nb<n&&!!nrAt(sc,nb)}
-function nrToggle(){const off=!nrMuted();try{localStorage.setItem('psp-nr-off',off?'1':'0')}catch(e){}if(off)nrStop();
+function nrToggle(){const off=!nrMuted();try{localStorage.setItem('psp-nr-off',off?'1':'0')}catch(e){}if(off){nrStop();NRS.nx=''}
   toast(off?ll('כל ההקלטות מושתקות','All recordings muted'):ll('ההקלטות פועלות','Recordings on'));try{const it=cur();if(S.sc&&it?.id===S.sc.id)scApply(S.sc.b,false)}catch(e){}}
 // the questionnaire's narrated sentence: the speaker is the questionnaire itself (a pixel microphone), not the friend
 const NR_MIC='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 26" shape-rendering="crispEdges"><rect x="5" y="1" width="6" height="11" fill="#422D39"/><rect x="6" y="2" width="4" height="9" fill="#8A93B8"/><rect x="6" y="3" width="1" height="1" fill="#E8ECF8"/><rect x="6" y="5" width="4" height="1" fill="#826073"/><rect x="6" y="7" width="4" height="1" fill="#826073"/><rect x="6" y="9" width="4" height="1" fill="#826073"/><rect x="3" y="8" width="1" height="5" fill="#422D39"/><rect x="12" y="8" width="1" height="5" fill="#422D39"/><rect x="4" y="13" width="8" height="1" fill="#422D39"/><rect x="7" y="14" width="2" height="6" fill="#422D39"/><rect x="4" y="20" width="8" height="2" fill="#422D39"/><rect x="5" y="20" width="6" height="1" fill="#E5484D"/></svg>');
@@ -13463,7 +13472,7 @@ function pqClock(){clearInterval(S.pqT);S.pqT=setInterval(()=>{const Q=S.pq;if(!
     if(Q.bonus){if(Date.now()>Q.end&&!(crdLeft()>.2&&Date.now()<Q.end+8000))pqReveal()}else if(Date.now()>Q.end)pqReveal();else{const ps=gamePlayers();if(ps.length&&ps.every(p=>S.gIn?.[p.id]?.['p'+Q.key+'-'+Q.i])&&!Q.cutAt){Q.cutAt=1;const w=Math.max(Q_ALL,crdLeft())*1000;if(Q.end-Date.now()>w){Q.end=Date.now()+w;gamePub()}}}}},200)}
 // round 85: once everyone has answered a stats/evolution round, the clock drops to 4 s (like the types quiz), so the last hint can still be read
 function pqStep(){const Q=S.pq;if(Q.revealed||Q.done)return;pqReveal()}
-function pqReveal(){const Q=S.pq,it=pqItem(),id=Q.key+'-'+Q.i;Q.revealed=true;Q.revAt=Date.now();S.pqRev=S.pqRev||{};if(S.pqRev[Q.slide]){Q.got=S.pqRev[Q.slide];pqPaint();gamePub();return}S.pqRev[Q.slide]=Q.got;
+function pqReveal(){const Q=S.pq,it=pqItem(),id=Q.key+'-'+Q.i;Q.revealed=true;nrRev();Q.revAt=Date.now();S.pqRev=S.pqRev||{};if(S.pqRev[Q.slide]){Q.got=S.pqRev[Q.slide];pqPaint();gamePub();return}S.pqRev[Q.slide]=Q.got;
   if(!Q.bonus)gamePlayers().forEach(p=>{const g=S.gIn?.[p.id]?.['p'+id];if(g&&g.v===it.k){const n=Q.at?.[p.id]||g.n||3;Q.scores[p.id]=(Q.scores[p.id]||0)+(4-n);Q.got.push([p.id,n]);const H=(S.pqHist=S.pqHist||{})[Q.key]||(S.pqHist[Q.key]={});(H[p.id]=H[p.id]||[]).push(n)}});
   // Dec 11: without its summary slide (pq-stats is dropped in new rooms) the game's last round puts the points in the league (they never got there)
   {const pre=Q.key==='pq-stats'?'pq-st-':'pq-ev-';if(SEQ.filter(x=>x.id.startsWith(pre)).pop()?.id===Q.slide&&!SEQ.some(x=>x.id===Q.key))leagueSet(Q.key,{...Q.scores})}
@@ -13705,9 +13714,9 @@ function tlPlan(L,b){const Ln=TK[L.id].lines[b],txt=ll(Ln[1],Ln[2]),marks=tlMark
   return {txt,marks,P}}
 // one of Turo's lines: type it, and play its clashes word by word
 function tlLine(b,anim){const L=S.tl,el=$('#tlx');if(!el)return;rdTint();nrTkL(b,anim);clearInterval(S.tlT);el.classList.remove('done');const pl=tlPlan(L,b);L.hit=new Set();
-  if(!anim){el.innerHTML='<span>'+tlHTML(pl.txt,pl.marks,1e9)+'</span>';el.classList.add('done');L.typing=0;return}
+  if(!anim){el.innerHTML='<span>'+tlHTML(pl.txt,pl.marks,1e9)+'</span>';el.classList.add('done');el.classList.toggle('noar',tkNoArrow());L.typing=0;return}
   L.typing=1;let i=0;el.innerHTML='';sfx('sfx-a',.25);
-  S.tlT=setInterval(()=>{if(!el.isConnected){clearInterval(S.tlT);return}i+=2;el.innerHTML='<span>'+tlHTML(pl.txt,pl.marks,i,L.hit)+'</span>';if(i>=pl.txt.length){clearInterval(S.tlT);el.classList.add('done');L.typing=0}},30);
+  S.tlT=setInterval(()=>{if(!el.isConnected){clearInterval(S.tlT);return}i+=2;el.innerHTML='<span>'+tlHTML(pl.txt,pl.marks,i,L.hit)+'</span>';if(i>=pl.txt.length){clearInterval(S.tlT);el.classList.add('done');el.classList.toggle('noar',tkNoArrow());L.typing=0}},30);
   const tok=++L.tok;L.busy=pl.P.length>0;if(L.busy)tlClash(pl,tok)}
 const tlCen=k=>{const r=k.getBoundingClientRect(),p=$('#tlt').getBoundingClientRect(),z=p.width/1920;return {x:(r.left+r.width/2-p.left)/z,y:(r.top+r.height/2-p.top)/z}};
 function tlAt(ms,tok,fn){setTimeout(()=>{if(S.tl&&S.tl.tok===tok&&$('#tlt'))fn()},ms)}
@@ -13846,9 +13855,9 @@ function plMarks(id,b,txt){const ms=TKM[id]?.[b]||[],out=[];let p=0;const lt=/[�
   ms.forEach((m,k)=>{const w=m[EN?3:2],i=txt.indexOf(w,p);if(i<0)return;let a=i,e=i+w.length;while(a>p&&lt.test(txt[a-1]))a--;while(e<txt.length&&lt.test(txt[e]))e++;p=e;out.push({k,cue:m[0],col:PL_COL[m[1]]||'#422D39',s:a,e})});return out}
 function plHTML(txt,marks,n,hit){let h='',p=0;n=Math.min(n,txt.length);for(const m of marks){if(m.s>=n)break;h+=esc(txt.slice(p,m.s))+`<span class="tlwd${hit?.has(m.k)?' hit':''}" style="--tc:${m.col}">${esc(txt.slice(m.s,Math.min(m.e,n)))}</span>`;p=Math.min(m.e,n)}return h+esc(txt.slice(p,n))}
 function plLine(b,anim){const L=S.pl,el=$('#plx');if(!el)return;rdTint();nrTkL(b,anim);clearInterval(S.plT);el.classList.remove('done');const Ln=TK[L.id].lines[b],txt=ll(Ln[1],Ln[2]),marks=plMarks(L.id,b,txt);L.hit=new Set();
-  if(!anim){el.innerHTML='<span>'+plHTML(txt,marks,1e9)+'</span>';el.classList.add('done');L.typing=0;return}
+  if(!anim){el.innerHTML='<span>'+plHTML(txt,marks,1e9)+'</span>';el.classList.add('done');el.classList.toggle('noar',tkNoArrow());L.typing=0;return}
   L.typing=1;let i=0;el.innerHTML='';sfx('sfx-a',.25);
-  S.plT=setInterval(()=>{if(!el.isConnected){clearInterval(S.plT);return}i+=2;el.innerHTML='<span>'+plHTML(txt,marks,i,L.hit)+'</span>';if(i>=txt.length){clearInterval(S.plT);el.classList.add('done');L.typing=0}},30);
+  S.plT=setInterval(()=>{if(!el.isConnected){clearInterval(S.plT);return}i+=2;el.innerHTML='<span>'+plHTML(txt,marks,i,L.hit)+'</span>';if(i>=txt.length){clearInterval(S.plT);el.classList.add('done');el.classList.toggle('noar',tkNoArrow());L.typing=0}},30);
   const tok=++L.tok,acts=marks.filter(m=>m.cue);L.busy=acts.length>0;let end=0;
   acts.forEach(m=>{const at=Math.max(700,Math.round((m.s+m.e)/2*TL_PACE()));const hit=()=>{L.hit.add(m.k)};
     if(m.cue==='up'||m.cue==='dn'){plAt(at,tok,()=>{hit();plStat(m.cue)});end=Math.max(end,at+1900)}
@@ -15062,6 +15071,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 246 · 28/12 09:05';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 247 · 28/12 11:02';document.body.appendChild(t)}
 boot();
 </script>
