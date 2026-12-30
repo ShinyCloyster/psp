@@ -3790,7 +3790,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1798596191';
+const BUILDV='1798610294';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -9408,7 +9408,7 @@ const rdTeamBtn=(id,lab)=>id===rdSj()?`<span class="rdtm no">${ll('הנבדק','
 const rdReads=id=>RD_VK.filter(k=>rdOne(k)&&rdPid(k)===id).map(rdName).concat([...new Set(crdAll().map(e=>e.w))].filter(w=>rdPid('w:'+w)===id).map(kqWName));
 // ---- the page
 const rdWorlds=()=>RDX?(CAST?.worlds||[]).map(w=>w[0]):[...new Set(crdAll().map(e=>e.w))].sort((a,b)=>kqWName(a).localeCompare(kqWName(b),EN?'en':'he'));
-const rdGroups=()=>[['pr',ll('הפרופסורים','The professors'),RD_PR.filter(rdOne)],['rk',ll('צוות רוקט','Team Rocket'),RD_RK],['fr',ll('חברים','Friends'),RD_FR.concat('fq')],['gl',ll('דמויות פוקימון','Pokémon characters'),RD_GL],['cd',ll('הקלפים, לפי עולם','The cards, by world'),rdWorlds().map(w=>'w:'+w)]];
+const rdGroups=()=>[['pr',ll('הפרופסורים','The professors'),RD_PR.filter(rdOne)],['gl',ll('דמויות מפוקימון','Pokémon characters'),RD_GL.concat(RD_RK)],['fr',ll('חברים','Friends'),RD_FR.concat('fq')],['cd',ll('הקלפים, בקולות של דמויות פוקימון','The cards, in the Pokémon characters’ voices'),rdWorlds().map(w=>'w:'+w)]];
 const rdNm=k=>k.startsWith('w:')?kqWName(k.slice(2)):rdName(k);
 const rdPic=(k,h)=>k.startsWith('w:')?`<img class="rdfc" src="img/wl-${esc(k.slice(2))}.webp" alt="" style="height:${h}px">`:rdFace(k,h);
 function rdSub(k){const c=rdCnt(k),w=k.startsWith('w:'),i=RD_PR.indexOf(k),n=w?(RDX?'':c.n===1?ll('קלף אחד','1 card'):ll(`${c.n} קלפים`,`${c.n} cards`)):c.n===1?ll('משפט אחד','1 line'):ll(`${c.n} משפטים`,`${c.n} lines`);
@@ -9437,7 +9437,7 @@ function rdBarHTML(lab){const L=lab?1:0,U=rdU(),G=rdGroups().filter(x=>x[2].leng
 function rdCastHTML(lab){const L=lab?1:0,U=rdU(),f=U.f.size;
   const G=rdGroups().map(([g,t,all])=>{const ks=rdShown(all);if(!ks.length)return '';const op=rdOpenG(g),done=U.sel&&ks.every(k=>U.sel.has(k)),pk=U.sel?ks.filter(k=>U.sel.has(k)).length:0;
     return `<section class="rdgr${op?' op':''}" data-g="${g}"><button type="button" class="rdgh" aria-expanded="${op}" onclick="rdFold('${g}',${L})"><span><b>${t}</b><small>${f?ll(`${ks.length} מתוך ${all.length}`,`${ks.length} of ${all.length}`):esc(rdGSum(all))}${pk?' · '+ll(`נבחרו ${pk}`,`${pk} picked`):''}</small></span><i></i></button>
-      ${op?`<div class="rdga"><button type="button" onclick="${U.sel?`rdPickG('${g}',${L})`:`rdSheet('g:${g}',${L})`}">${U.sel?(done?ll('לבטל את הסימון','Unmark them'):ll('לסמן את כולם','Mark them all')):f?ll(`לשנות את המוצגים (${ks.filter(k=>k!=='fq').length})`,`Change the ones shown (${ks.filter(k=>k!=='fq').length})`):ll('לשנות את כולם','Change all')}</button></div>${ks.map(k=>rdRowHTML(k,lab)).join('')}`:''}</section>`}),c1=G.slice(0,3).join(''),c2=G.slice(3).join('');  // fixed columns, so folding never moves a group to the other one
+      ${op?`<div class="rdga"><button type="button" onclick="${U.sel?`rdPickG('${g}',${L})`:`rdSheet('g:${g}',${L})`}">${U.sel?(done?ll('לבטל את הסימון','Unmark them'):ll('לסמן את כולם','Mark them all')):f?ll(`לשנות את המוצגים (${ks.filter(k=>k!=='fq').length})`,`Change the ones shown (${ks.filter(k=>k!=='fq').length})`):ll('לשנות את כולם','Change all')}</button></div>${ks.map(k=>rdRowHTML(k,lab)).join('')}`:''}</section>`}),c1=G.slice(0,2).join(''),c2=G.slice(2).join('');  // fixed columns, so folding never moves a group to the other one
   return `${rdBarHTML(lab)}${c1||c2?`<div class="rdgs">${c1&&`<div>${c1}</div>`}${c2&&`<div>${c2}</div>`}</div>`:`<p class="muted rdft">${ll('אין כרגע אף דמות כזאת.','No character like that right now.')}</p>`}${U.sel?`<div class="rdpk"><b>${U.sel.size?ll(U.sel.size===1?'נבחר אחד':`נבחרו ${U.sel.size}`,`${U.sel.size} picked`):ll('מסמנים דמויות','Mark characters')}</b><button type="button" class="btn small" ${U.sel.size?'':'disabled'} onclick="rdSheet('m',${L})">${ll('לבחור קול','Choose a voice')}</button></div>`:''}`}
 // what is read now and next (the host's phone and the gear)
 function rdNowV(){const C=isScreen()?S.castD:S.cast;if(!C)return null;if(C.card){const f=x=>x&&{n:LL(x.n),v:x.v==='rec'&&!x.rc?'none':x.v,t:ll(x.he,x.en)},N=C.card.now||[];return {now:f(N.find(x=>x.v==='')||N[0]),next:f(C.card.next)}}
@@ -15868,6 +15868,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 261 · 30/12 04:03';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 262 · 30/12 07:58';document.body.appendChild(t)}
 boot();
 </script>
