@@ -379,6 +379,7 @@ body.labday #app{padding:0}
 
 .labnew{width:100%}.labempty{color:var(--mist);text-align:center;font-size:14px;margin:18px 0}.labnote{margin:0;font-size:14px;color:var(--mist);background:var(--night2);border:1px dashed var(--line);border-radius:12px;padding:10px 12px}
 .cst{display:flex;flex-direction:column;gap:12px}.cst select{width:100%;min-height:44px;font:inherit;font-size:16px;background:var(--night3);border:1px solid var(--line);border-radius:10px;color:var(--cream);padding:8px 10px}
+.cv1 summary{cursor:pointer;padding:12px 0;border-top:1px solid var(--line);font-weight:600}.cvrw{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}.cvn{flex:1 1 150px;min-width:0}.cvn b,.cvn small{display:block}.cvn small{opacity:.75;font-size:12px}.cvs{display:flex;flex-wrap:wrap;gap:8px}.cvo{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}.cvo.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}.cvo button{border:0;background:none;color:inherit;font:inherit;font-size:14px;min-height:44px;padding:4px 10px;cursor:pointer}.cvb{display:flex;align-items:center;gap:7px;min-width:86px}.cvb:disabled{cursor:default;opacity:1}.cvo.on .cvb{font-weight:700}.cvb img{height:36px;width:30px;object-fit:contain}.cvo .cvp{border-inline-start:1px solid var(--line);font-size:13px;min-width:62px}
 .cstw{display:flex;flex-wrap:wrap;gap:6px}.cstw button{border:1px solid var(--line);background:var(--night3);color:var(--mist);border-radius:999px;padding:7px 11px;font:inherit;font-size:14px;cursor:pointer}.cstw button.on{background:rgba(242,201,76,.16);border-color:var(--gold);color:var(--cream)}
 .cstrep{border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5}.cstrep.ok{background:rgba(91,196,138,.14);border:1px solid rgba(91,196,138,.5)}.cstrep.bad{background:rgba(229,72,77,.14);border:1px solid rgba(229,72,77,.6)}
 .cstrep b{font-size:16px}.cstlow{color:#F2C94C}
@@ -3790,7 +3791,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1798610294';
+const BUILDV='1798614145';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -4097,7 +4098,7 @@ function castLabHTML(L,part){
   const holo=`<div class="card"><h3 style="margin:0 0 4px">✦ קלפי ההולו</h3><p class="muted" style="margin:0 0 8px;font-size:13px">הקלף השביעי של כל עולם, למי שאוסף את כל השישה בערב. לחיצה על קלף מפעילה את אנימציית העולם שהושלם, כמו בטלפון.${CAST.worlds.filter(([k])=>!CARDS?.worlds?.[k]?.holo).length?` <b>${CAST.worlds.filter(([k])=>!CARDS?.worlds?.[k]?.holo).length} עולמות עוד בלי הולו.</b>`:''}</p>
     <div class="hlg">${CAST.worlds.map(([k,he])=>{const h=CARDS?.worlds?.[k]?.holo;return `<button class="hlc${h?'':' none'}" data-hlw="${k}">${h?pkFlip(h,{w:118}):`<div class="hlnone"><img src="img/card-back.webp" alt=""><b>אין עדיין הולו</b></div>`}<b>${esc(he)}</b><small>${h?esc(CARDS.chars[h].en)+(CARDS.chars[h].ph?' · בלי תמונה':''):'רק האנימציה'}${ALB_TH[k]?'':' · אנימציה כללית'}</small></button>`}).join('')}</div></div>`;
   if(part==='bank')return `<div class="cst">${bank}</div>`;if(part==='holo')return `<div class="cst">${holo}</div>`;
-  const CR=part==='seats'?'':null,H=part==='room'||part==='seats'?head.replace(/<h2[\s\S]*?<\/h2>/,'').replace(/<label class="lab-l" for="cs-room">[\s\S]*?<\/select>/,''):head,BH=part==='room'||part==='seats'||part==='tool'?'':bank+holo,CH=CR===''?'':chrLabHTML(C)+rdLabHTML(C);
+  const CR=part==='seats'?'':null,H=part==='room'||part==='seats'?head.replace(/<h2[\s\S]*?<\/h2>/,'').replace(/<label class="lab-l" for="cs-room">[\s\S]*?<\/select>/,''):head,BH=part==='room'||part==='seats'||part==='tool'?'':bank+holo,CH=(CR===''?'':chrLabHTML(C)+rdLabHTML(C))+cvLabHTML(C);
   if(!C.seats)return `<div class="cst">${H}${CH}${BH}</div>`;
   const S2=C.seats,all=Object.entries(CAST.dims),need=all.reduce((a,[d,v])=>a+v[3],0),empties=[],low=[];let got=0;
   all.forEach(([d,v])=>{const L2=S2[d]||[];got+=L2.filter(Boolean).length;for(let i=0;i<v[3];i++)if(!L2[i])empties.push(castDimHe(d));L2.forEach(id=>{const r=id&&castRow(id,d);if(r&&r[3]<=5)low.push(`${ch(id).n[0]} (${castDimHe(d)}, ${r[3]})`)})});
@@ -9365,13 +9366,22 @@ function rdLineV(x){if(TK[x.sc]?rdV(x.w)==='rec'&&!!nrTk(x.he):nrLn(x.sc,[x.k,x.
   return ks.every(k=>RD_VK.includes(k)&&rdV(k)==='none')?'none':''}
 // ---- recorded card definitions
 let NRD=null,NRD_P=null;const NRP=EN?'nr/en/':'nr/';   // round 231: English rooms have their own files; there a card's file = the character's name, then the definition
-function nrdLoad(){if(!NRD_P)NRD_P=fetch(NRP+'d.json?v='+BUILDV).then(r=>r.ok?r.json():{}).catch(()=>({})).then(d=>{NRD=d;rdHostFill()});fetch(NRP+'dv.json?v='+BUILDV).then(r=>r.ok?r.json():{}).catch(()=>({})).then(d=>{NRV=d});return NRD_P}
+function nrdLoad(){if(!NRD_P)NRD_P=fetch(NRP+'d.json?v='+BUILDV).then(r=>r.ok?r.json():{}).catch(()=>({})).then(async d=>{await cvLoad(EN);NRD=d;rdHostFill()});fetch(NRP+'dv.json?v='+BUILDV).then(r=>r.ok?r.json():{}).catch(()=>({})).then(d=>{NRV=d});return NRD_P}
 // round 217 (Eyal): while a recorded card is read, the Pokémon character whose voice it is stands beside the panel, small (nr/dv.json: {"id|dim": voice}, made by
 // recording/card_voices.py from the recordings' list; a card that gets a recording gets its reader there too). A card nobody recorded shows no one.
+// round 263 (Eyal): A WORLD'S SECOND VOICE. nr/alt.json (and nr/en/alt.json; recording/alt_build.py) = {base:{world:voice}, sm:{world:a card to listen to},
+// v:{voice:{w:[worlds], d:{"id|dim":[sec, home world]}, ev:{"id|dim|b":[sec, home world]}}}}, files in alt/<voice>/d|ev/. The evening's choice (the Lab's casting):
+// setup/<code>~asset-roles `vo` {world: voice}; nothing chosen = the base voice. crdAlt decides for the sound, its length and the figure beside the card.
+const CVA={},cvP=en=>en?'nr/en/':'nr/';function cvLoad(en){const k=en?1:0;return CVA['p'+k]||(CVA['p'+k]=fetch(cvP(en)+'alt.json?v='+BUILDV).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{CVA[k]=d}))}
+const cvA=en=>CVA[(en??EN)?1:0],cvAll=(w,en)=>{const A=cvA(en);return A?.base[w]?[A.base[w],...Object.keys(A.v).filter(v=>A.v[v].w.includes(w))]:[]};
+const cvOf=(w,en)=>{const v=rdA()?.vo?.[w],L=cvAll(w,en);return L.includes(v)?v:L[0]||''},cvNm=v=>rdName({jessie:'jes',james:'jam',meowth:'meo'}[v]||v);
+const crdFn=k=>{const [i,d,h]=k.split('|');return (h?'ev/':'d/')+i+'-'+d.replace('+','p').replace('-','m')+(h?'-'+h:'')+'.mp3'};
+function crdAlt(key,ev){const V=rdA()?.vo,A=cvA();if(!V||!A||ROOM.legacy)return null;for(const v in A.v){const x=A.v[v][ev?'ev':'d'][key];if(x&&V[x[1]]===v)return {s:x[0],v,f:NRP+'alt/'+v+'/'+crdFn(key)}}return null}
+const crdV=key=>crdAlt(key)?.v||NRV?.[key]||'';
 let NRV=null;const CRD_IMG={ash:'ash',misty:'misty',brock:'brock',gary:'gary',jenny:'jenny',joy:'nurse',jessie:'jessie',james:'james',meowth:'meowth'};
-function crdFace(){{const c=CRN.a&&CRN.e?.id;document.querySelectorAll('#tyst .tyhc.two').forEach(x=>x.classList.toggle('dim',!!c&&x.dataset.id!==c))}const e=CRN.a&&CRN.e,v=e&&NRV?.[e.id+'|'+e.d],cv=$('#cv'),el=$('#crdvo');if(!v||!CRD_IMG[v]||!cv||!$('#qbhp')){if(el&&!el.classList.contains('out')){el.classList.add('out');setTimeout(()=>el.remove(),350)}return}
+function crdFace(){{const c=CRN.a&&CRN.e?.id;document.querySelectorAll('#tyst .tyhc.two').forEach(x=>x.classList.toggle('dim',!!c&&x.dataset.id!==c))}const e=CRN.a&&CRN.e,v=e&&crdV(e.id+'|'+e.d),cv=$('#cv'),el=$('#crdvo');if(!v||!CRD_IMG[v]||!cv||!$('#qbhp')){if(el&&!el.classList.contains('out')){el.classList.add('out');setTimeout(()=>el.remove(),350)}return}
   if(el?.dataset.v===v&&!el.classList.contains('out'))return;el?.remove();const b=$('#qbhp'),R=b.getBoundingClientRect(),C=cv.getBoundingClientRect(),z=C.width/1920||1,K=document.querySelector(`#tyst .tyhc.two[data-id="${e.id}"]`),k=K?.getBoundingClientRect();b.parentElement.insertAdjacentHTML('beforeend',`<img id="crdvo" class="crdvo" data-v="${v}" src="img/tr-${CRD_IMG[v]}.webp" alt="" style="left:${Math.round(k?(k.left+k.width/2-C.left)/z:(R.left-C.left)/z+14)}px;top:${Math.round((R.top-C.top)/z-(k?146:172))}px;z-index:40${k?';height:150px;translate:-50% 0':''}">`)}
-const crdSec=e=>(e&&NRD?.[e.id+'|'+e.d])||0,crdFile=e=>NRP+'d/'+e.id+'-'+e.d.replace('+','p').replace('-','m')+'.mp3';
+const crdSec=e=>(e&&(crdAlt(e.id+'|'+e.d)?.s||NRD?.[e.id+'|'+e.d]))||0,crdFile=e=>{const k=e.id+'|'+e.d;return crdAlt(k)?.f||NRP+crdFn(k)};
 const crdRec=e=>rdV('w:'+e.w)==='rec'&&!nrMuted()?crdSec(e):0;
 // how long card k of a types round is read, and what is left of the reading now (seconds): the "everyone guessed" clock waits for it
 function crdSecAt(k){const id=cur()?.id,e=crdAll().find(x=>x.sid===id&&x.k===k);return e?crdRec(e):0}
@@ -9397,7 +9407,7 @@ function rdPut(ks,v){const A=rdA()||{},cast={...(A.cast||{})};let R=A.roles?{...
     else if(f&&v!=='rec'&&v!=='none'){delete cast[k];R=R||rdRoles();R[k]=v}else cast[k]=v});
   rdStore(cast,R)}
 function rdStore(cast,R){if(RDX){RDX.cast=cast;if(R)RDX.roles=R;rdLabSave();return}if(!S.db)return;
-  const d={cast,at:Date.now()};if(R)d.roles=R;S.assets=S.assets||{};S.assets.roles=d;S.db.doc('setup/asset-roles').set(d).then(()=>toast(ll('נשמר','Saved'))).catch(()=>toast(ll('לא נשמר','Not saved')));rdHostFill();try{rdFab()}catch(e){}}
+  const d={cast,at:Date.now()};if(R)d.roles=R;if(S.assets?.roles?.vo)d.vo=S.assets.roles.vo;S.assets=S.assets||{};S.assets.roles=d;S.db.doc('setup/asset-roles').set(d).then(()=>toast(ll('נשמר','Saved'))).catch(()=>toast(ll('לא נשמר','Not saved')));rdHostFill();try{rdFab()}catch(e){}}
 // ---- the duel team (course 4): up to three participants, chosen in "people"; the subject is never one of them
 const rdTeam=()=>{const R=rdRoles();return RD_RK.map(k=>R[k]).filter(Boolean)};
 function rdTeamTog(id,lab){rdIn(lab,()=>{const R=rdRoles(),T=rdTeam();
@@ -9412,7 +9422,8 @@ const rdGroups=()=>[['pr',ll('הפרופסורים','The professors'),RD_PR.filt
 const rdNm=k=>k.startsWith('w:')?kqWName(k.slice(2)):rdName(k);
 const rdPic=(k,h)=>k.startsWith('w:')?`<img class="rdfc" src="img/wl-${esc(k.slice(2))}.webp" alt="" style="height:${h}px">`:rdFace(k,h);
 function rdSub(k){const c=rdCnt(k),w=k.startsWith('w:'),i=RD_PR.indexOf(k),n=w?(RDX?'':c.n===1?ll('קלף אחד','1 card'):ll(`${c.n} קלפים`,`${c.n} cards`)):c.n===1?ll('משפט אחד','1 line'):ll(`${c.n} משפטים`,`${c.n} lines`);
-  const ps=rdSame(k).map(q=>RD_PR.indexOf(q)+1).join(', ');return [i>=0?(ps.length>1?ll('חלקים '+ps,'Parts '+ps):ll('חלק '+ps,'Part '+ps)):'',n,RDX&&w?'':c.r===0?(i>=0?'':ll('אין הקלטות','no recordings')):c.r>=c.n?(c.n===1?ll('מוקלט','recorded'):ll('הכול מוקלט','all recorded')):ll(`${c.r} מוקלטים`,`${c.r} recorded`)].filter(Boolean).join(' · ')}
+  const ps=rdSame(k).map(q=>RD_PR.indexOf(q)+1).join(', ');return [w?cvSay(k.slice(2)):'',i>=0?(ps.length>1?ll('חלקים '+ps,'Parts '+ps):ll('חלק '+ps,'Part '+ps)):'',n,RDX&&w?'':c.r===0?(i>=0?'':ll('אין הקלטות','no recordings')):c.r>=c.n?(c.n===1?ll('מוקלט','recorded'):ll('הכול מוקלט','all recorded')):ll(`${c.r} מוקלטים`,`${c.r} recorded`)].filter(Boolean).join(' · ')}
+const cvEn=()=>RDX?RDX.st?.lang==='en':EN,cvSay=w=>{const v=cvOf(w,cvEn());return v?ll('בקול של ','Voice: ')+cvNm(v):''};
 const rdVName=v=>v==='rec'?ll('קול מוקלט','Recorded'):v==='none'?ll('אף אחד','Nobody'):v?(rdPer(v)?.name||'?'):ll('המנחה','The host');
 const rdVCls=v=>v==='rec'?'rec':v==='none'?'none':v?'pl':'host';
 function rdRowHTML(k,lab){const U=rdU(),on=U.sel?.has(k),v=rdV(k),away=!lab&&rdPid(k)&&S.joinedLoaded&&!S.joined?.has(v);
@@ -9467,13 +9478,21 @@ function rdSheetHTML(k){const m=k==='m',g=m||k.startsWith('g:'),ks=rdShK(k),vs=n
     ${rdPpl().length?`<p class="rdgt">${ll('או משתתף','Or a participant')}</p><div class="rdpp">${rdPpl().map(p=>`<button type="button" class="${v===p.id?'on':''}" data-rv="${esc(p.id)}">${esc(p.name)}</button>`).join('')}</div>`:''}
     <button type="button" class="rddf" data-rv="def">${k==='g:fr'?ll('חזרה לחלוקה המקורית','Back to the original casting'):ll('חזרה לברירת המחדל','Back to the default')}</button></div>`}
 // ---- the Lab
+// round 263: in the casting, who reads each world's cards (the recorded voices; "who reads" still decides whether a recording plays at all)
+function cvLabHTML(C){if(!C.room||!C.rd)return '';const en=C.rd.st?.lang==='en';if(!cvA(en)){if(!CVA['p'+(en?1:0)])cvLoad(en).then(()=>{if(labOn())roomsView()});return ''}
+  return rdIn(1,()=>{const W=CAST.worlds.filter(([w])=>C.worlds.includes(w)&&cvAll(w,en).length).map(([w,he])=>[w,he,cvAll(w,en)]).sort((a,b)=>(b[2].length>1)-(a[2].length>1)),n=W.filter(x=>x[2].length>1).length;
+    const row=([w,he,L])=>{const on=cvOf(w,en),off=rdV('w:'+w);return `<div class="cvrw" data-w="${w}"><span class="cvn"><b>${esc(he)}</b>${off!=='rec'?`<small>הערב: ${esc(off==='none'?'אף אחד לא מקריא':rdVName(off)+' במקום ההקלטה')}</small>`:''}</span><span class="cvs">${L.map(v=>`<span class="cvo${v===on?' on':''}"><button type="button" class="cvb" ${L.length>1?`aria-pressed="${v===on}" onclick="cvPick('${w}','${v}')"`:'disabled'}><img src="img/tr-${CRD_IMG[v]}.webp" alt="">${esc(cvNm(v))}</button><button type="button" class="cvp" data-cv="${w}|${v}" onclick="cvPlay('${w}','${v}',${en?1:0})">${S.cvK===w+'|'+v?'עצירה':'דוגמה'}</button></span>`).join('')}</span></div>`};
+    return `<div class="card cvc"><h3 style="margin:0 0 4px">הקולות של העולמות</h3><p class="muted" style="margin:0 0 10px;font-size:13px">מי מהדמויות מפוקימון מקריאה את הקלפים של כל עולם, ומופיעה לידם על המסך. ${n?'הדוגמה היא אותו קלף בשני הקולות. ':''}${C.rd.saved?'נשמר לערב הזה.':'שומר…'}</p>${W.slice(0,n).map(row).join('')}${W.length>n?`<details class="cv1"><summary>עולמות עם קול אחד (${W.length-n})</summary>${W.slice(n).map(row).join('')}</details>`:''}</div>`})}
+function cvPick(w,v){const C=S.cs;if(!C?.rd)return;const V=C.rd.vo||(C.rd.vo={}),en=C.rd.st?.lang==='en';if(v===cvAll(w,en)[0])delete V[w];else V[w]=v;rdLabSave()}
+function cvPlay(w,v,en){const k=w+'|'+v,same=S.cvK===k,A=cvA(!!en),q=A.sm[w],end=()=>{S.cvK='';cvMark()};try{S.rdAu?.pause()}catch(x){}S.cvK='';if(!same){const a=S.rdAu=new Audio(cvP(en)+(v===A.base[w]?'':'alt/'+v+'/')+crdFn(q)+'?v='+BUILDV);S.cvK=k;a.onended=()=>{if(S.rdAu===a)end()};a.play().catch(()=>{if(S.rdAu===a){end();toast('ההקלטה לא נטענה')}})}cvMark()}
+const cvMark=()=>document.querySelectorAll('[data-cv]').forEach(b=>{b.textContent=b.dataset.cv===S.cvK?'עצירה':'דוגמה'});
 function rdLabHTML(C){if(!C.room)return '';if(!C.rd)return `<div class="card"><p class="muted" style="margin:0">טוען את תפקידי ההקראה…</p></div>`;if(!NRD)nrdLoad();
   return rdIn(1,()=>{const L=C.rd.ppl.map(p=>{const ks=RD_VK.filter(k=>rdOne(k)&&rdPid(k)===p.id),ws=rdWorlds().filter(w=>rdPid('w:'+w)===p.id);return `<div class="rdlp"><b><bdi>${esc(p.name)}</bdi></b><span>${ks.map(k=>`${esc(rdName(k))} ${rdCnt(k).n}`).concat(ws.map(w=>esc(kqWName(w)))).join(' · ')||'<span class="muted">בלי תפקיד הקראה</span>'}</span>${rdTeamBtn(p.id,1)}</div>`}).join('');
     return `<div class="sun rdlab"><p class="muted" style="margin:0 0 10px;font-size:13px">אותו מסך כמו ״מי מקריא״ בשלט. מי שמקריא רואה את השורות שלו בטלפון.</p>${rdCastHTML(1)}<section class="rdgr" style="margin-top:12px"><header><b>לפי משתתף, ומי צוות רוקט בקרבות</b><button type="button" data-rdauto="1">חלוקה חדשה</button></header>${L}</section></div>`})}
 async function rdLabLoad(code){const C=S.cs;C.rd=null;if(!code)return;const [st,su,ro]=await Promise.all([rawOnce('state/'+code),rawOnce('setup/'+code),rawOnce('setup/'+code+'~asset-roles')]);
   if(S.cs?.room!==code)return;const pres=String(st?.presenter||'').trim(),all=su?.roster||[],ppl=all.filter(p=>p&&p.id&&!p.remote&&!p.host&&!(pres&&String(p.name||'').trim()===pres)),sj=all.find(p=>p.role==='self')?.id;
-  C.rd={ppl,sj,roles:{...Object.fromEntries(RD_KEYS.map(k=>[k,''])),...(ro?.roles||rdAuto(ppl,sj,code))},cast:{...(ro?.cast||{})},st,saved:!!ro};if(!ro)await rdLabSave();else if(labOn())roomsView()}
-async function rdLabSave(){const C=S.cs;if(!C?.room||!C.rd)return;C.rd.saved=false;try{await S.db.raw.doc('setup/'+C.room+'~asset-roles').set({roles:C.rd.roles,cast:C.rd.cast||{},at:Date.now()});C.rd.saved=true}catch(e){console.error(e);toast('לא נשמר')}if(labOn())roomsView()}
+  C.rd={ppl,sj,roles:{...Object.fromEntries(RD_KEYS.map(k=>[k,''])),...(ro?.roles||rdAuto(ppl,sj,code))},cast:{...(ro?.cast||{})},vo:{...(ro?.vo||{})},st,saved:!!ro};if(!ro)await rdLabSave();else if(labOn())roomsView()}
+async function rdLabSave(){const C=S.cs;if(!C?.room||!C.rd)return;C.rd.saved=false;try{await S.db.raw.doc('setup/'+C.room+'~asset-roles').set({roles:C.rd.roles,cast:C.rd.cast||{},vo:C.rd.vo||{},at:Date.now()});C.rd.saved=true}catch(e){console.error(e);toast('לא נשמר')}if(labOn())roomsView()}
 
 // ---------- round 118: THE EVENING'S CHARACTERS (casting professors, trainers and participants in the Lab's 🎭 tab) ----------
 // One registry, CHR (written by app/chars_build.py): every character's name, walking sheet (the mini) and big sprite, always together.
@@ -12567,7 +12586,7 @@ const mzLS=()=>'psp-mz-'+ROOM.code,mzOn=()=>cur()?.kind==='mz',mzKey=()=>ROOM.co
 // tonight's card for each stat and pole; an empty seat takes the best card of that pole that isn't in the game
 function mzCards(){const seats=castSeats()||{},out=[],used=new Set(Object.values(seats).flat());for(const k of ['hp','atk','def','spa','spd','spe'])for(const u of ['+','-']){let id=seats[k+u]?.[0];if(!id||!pkOK(id)||!castRow(id,k+u)){id=CAST.rows.filter(r=>r[1]===k+u&&pkOK(r[0])&&!used.has(r[0])).sort((a,b)=>b[3]-a[3])[0]?.[0];if(!id)return null}used.add(id);
   const r=castRow(id,k+u),s=nrMuted()||rdPid('w:'+castWOf(id))?0:crdSec({id,d:k+u});   // recorded, unless a participant was given this world to read
-  out.push({id,k,up:u==='+',t:[r[4]||r[5]||'',r[5]||r[4]||''],s:s||0,v:s?NRV?.[id+'|'+k+u]||'':''})}return out}
+  out.push({id,k,up:u==='+',t:[r[4]||r[5]||'',r[5]||r[4]||''],s:s||0,v:s?crdV(id+'|'+k+u):''})}return out}
 // a player's walking sheet for the game (mz.js puts every character exactly in the middle of its tile)
 const MZ_SH={},mzNum=id=>/^\d+$/.test(String(id))&&+id<LK_MINI;   // a plain numbered character lives in ow-sheet and is not in CHR
 function mzSheet(pid){const p=person(pid);let id=p?twAv0(p):null;if(id!=null&&mzNum(id)&&!MZ_SH['x'+id]);else if(id==null||!chrSheet(id)||MZ_SH['x'+id]){if(!MZ_SH['x'+id]&&performance.now()<(S.mzT0=S.mzT0||performance.now())+3000)return null;id=[...String(pid)].reduce((s,c)=>(s*31+c.charCodeAt(0))>>>0,7)%LK_MINI}
@@ -12648,7 +12667,7 @@ let EGV=null;const egVLoad=()=>{if(!EGV){EGV={};fetch(NRP+'ev.json?v='+BUILDV).t
 // who plays: the evening's cast; a seat whose character has no before/after (an evening cast before this round) gets the best one who has
 function egCast(){const s=castSeats()||{},C=CAST?.chars||{},used=new Set(),seated=new Set(Object.values(s).flat()),out={},ok=(id,k)=>{const e=C[id]?.ev;return !!(CAST.evt?.[id+'|'+k]&&e&&pkOK(e[0])&&pkOK(e[1])&&!used.has(id))};
   ['special','level','trade','friend','none','item','move'].forEach(k=>{let id=s[k]?.[0];if(!id||!ok(id,k))id=(CAST?.rows||[]).filter(r=>r[1]===k&&ok(r[0],k)).sort((a,b)=>seated.has(a[0])-seated.has(b[0])||b[3]-a[3])[0]?.[0];if(id){out[k]=id;used.add(id)}});return out}
-const egP=c=>c.split('-'),egId=c=>{const [k,s]=egP(c);return CAST.chars[S.eg.cast[k]].ev[s==='a'?1:0]},/* round 230 (Eyal): the two halves are one sentence: 'before…' '…after' */egTx=c=>{const [k,s]=egP(c),a=s==='a';return CAST.evt[S.eg.cast[k]+'|'+k][a?1:0].map(t=>a?'…'+t.replace(/^(…|\.\.\.)\s*/,''):t.replace(/\s*(…|\.+)$/,'')+'…')},egV=c=>{const [k,s]=egP(c);return EGV?.[S.eg.cast[k]+'|'+k+'|'+s]},
+const egP=c=>c.split('-'),egId=c=>{const [k,s]=egP(c);return CAST.chars[S.eg.cast[k]].ev[s==='a'?1:0]},/* round 230 (Eyal): the two halves are one sentence: 'before…' '…after' */egTx=c=>{const [k,s]=egP(c),a=s==='a';return CAST.evt[S.eg.cast[k]+'|'+k][a?1:0].map(t=>a?'…'+t.replace(/^(…|\.\.\.)\s*/,''):t.replace(/\s*(…|\.+)$/,'')+'…')},egV=c=>{const [k,s]=egP(c);const q=S.eg.cast[k]+'|'+k+'|'+s,a=crdAlt(q,1);return a?[a.s,a.v,a.f]:EGV?.[q]},
   egBA=c=>c.endsWith('-a')?ll('אחרי','After'):ll('לפני','Before'),egNm=k=>LL(CAST.chars[S.eg.cast[k]].n);
 const egM=t=>t.m.filter(id=>person(id)),egCap=i=>{const t=S.eg.teams[i],m=egM(t);return t.fix&&m.includes(t.fix)?t.fix:m[t.ci%(m.length||1)]||null};
 const egLeft=()=>Object.keys(S.eg.cast).filter(k=>S.eg.took[k]==null),egGone=i=>S.eg.took[egP(S.eg.cards[i])[0]]!=null;
@@ -12684,7 +12703,7 @@ function egRead(i){const E=S.eg,c=E.cards[i],first=!E.seen[c],v=egV(c),x=LL(egTx
   // round 228 (8, Eyal): a card that was already read only turns over in its place, nothing big on the screen
   if(!first){E.rd=null;return egStep('read',1400,egReadEnd)}
   E.rd={i,v:v?.[1]||'',a:sec?1:0};
-  let ms=Math.max(3400,1500+x.length*75);if(E.rd.a){ms=Math.max(3000,sec*1000+1100);egHush();const [k,s]=egP(c),a=S.egA=audioNew(`${NRP}ev/${E.cast[k]}-${k}-${s}.mp3?v=`+BUILDV);a.volume=1;setTimeout(()=>{if(S.egA===a)a.play().catch(()=>{})},350)}
+  let ms=Math.max(3400,1500+x.length*75);if(E.rd.a){ms=Math.max(3000,sec*1000+1100);egHush();const [k,s]=egP(c),a=S.egA=audioNew((v[2]||`${NRP}ev/${E.cast[k]}-${k}-${s}.mp3`)+'?v='+BUILDV);a.volume=1;setTimeout(()=>{if(S.egA===a)a.play().catch(()=>{})},350)}
   egStep('read',ms,egReadEnd)}
 function egReadEnd(){const E=S.eg;egHush();E.rd=null;
   if(E.bonus){if(E.flips.length<2){const j=E.cards.findIndex((c,n)=>!egGone(n)&&!E.flips.includes(n));E.flips.push(j);sfx('sfx-flip',.9);return egStep('flip',750,()=>egRead(j))}const k=egP(E.cards[E.flips[0]])[0];E.res={k,took:-1,right:[],bonus:1};const c=albEvoId(k);if(c&&k!=='none')albGive(Object.fromEntries(E.teams.flatMap(t=>egM(t).map(id=>[id,[c]]))));return egBill()}
@@ -15868,6 +15887,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 262 · 30/12 07:58';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 263 · 30/12 09:02';document.body.appendChild(t)}
 boot();
 </script>
