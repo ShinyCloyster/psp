@@ -3791,7 +3791,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1798632870';
+const BUILDV='1798644882';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -5306,7 +5306,7 @@ function phoneView(){
   earlyMerge(me);
   if(roomClosed()){const a=answersOf(me.id);return a&&Object.keys(a).length?cardView(me):`<p class="eyebrow">PSP · RESULTS</p><h1>${ll(`אין כאן תשובות של ${esc(me.name)}`,`No answers here from ${esc(me.name)}`)}</h1><p class="muted">${ll(`החדר כבר נסגר.`,`The room is already closed.`)}</p>${switchLink(me)}${deepBtn()}`}
   if(me.role==='self'&&(S.intro?.live||(!S.setup&&S.view!=='setup')||(S.view!=='setup'&&S.joinedLoaded&&!eveDone('hi')&&pgGet('hi'))))return introView();
-  if(me.role!=='self'&&!me.host&&(S.intro?.live||(S.joinedLoaded&&(!S.joinedG?.[me.id]||S.joinedHi?.[me.id]===0||S.hiPend===me.id||(isRehearsal()&&S.stateLoaded!==false&&S.state&&!eveDone('hi'))))))return introView();   // round 188b: hi 0 = took over a trial bot
+  if(me.role!=='self'&&!me.host&&(S.intro?.live||(S.joinedLoaded&&!hiOver()&&(!S.joinedG?.[me.id]||S.joinedHi?.[me.id]===0||S.hiPend===me.id||(isRehearsal()&&S.stateLoaded!==false&&S.state&&!eveDone('hi'))))))return introView();   // round 188b: hi 0 = took over a trial bot
   if(labRoute(me))return labView();   // round 188: Oak's Lab, right after the opening
   if(me.role==='self'&&(!S.setup||S.view==='setup'))return setupView();
   const trSeg=/^tr\d$/.test(S.deck?.seg||'')?S.deck.seg:null;
@@ -5610,9 +5610,33 @@ function mirCare(force){if(isScreen()||!S.db||!ROOM.code||ROOM.legacy||!S.me||do
   if(!person(S.me)||S.intro?.live||S.lab?.live)return;if(now-(S.nrAt||0)>(force?3000:75000)){S.nrAt=now;S.db.doc('stage/g-'+S.me).set({nr:now},{merge:true}).catch(()=>{})}}
 setInterval(()=>{try{mirCare()}catch(e){}},3000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>{try{mirCare()}catch(e){}},1500)});
+// round 267 (Eyal: hammering A zoomed the phone in and nothing brought it back): NO ZOOM ON A PLAYER'S PHONE. iPhones ignore touch-action when the button
+// under the finger is redrawn between two taps, so the taps themselves are caught: a touch on the pad never becomes a gesture, the second of two quick taps is
+// clicked by us and not by the browser, two fingers don't pinch. The listeners sit on the touched element too: a button that was redrawn is out of the page and
+// its events no longer reach the document. Whoever is zoomed anyway goes back by itself: first the viewport tag, then the page at a new address (a plain
+// reload keeps the zoom), and everything goes on from the same line.
+const NZ={t:0,x:0,y:0,sx:0,sy:0,mv:0,n:0,at:0,k:0};
+const nzOn=()=>!isScreen()&&!['admin','assets','card','host'].includes(hashParts().mode),nzField=t=>!!t?.closest?.('input,textarea,select,[contenteditable]');
+function nzTouch(e){if(e._nz||!nzOn())return;e._nz=1;const t=e.target?.nodeType===3?e.target.parentElement:e.target,c=e.changedTouches[0],no=()=>{if(e.cancelable)e.preventDefault()};if(!t||!c||nzField(t))return;
+  const pad=t.closest?.('.gb')&&!t.closest('.gbsel');
+  if(e.type==='touchstart'){NZ.sx=c.clientX;NZ.sy=c.clientY;NZ.mv=e.touches.length>1?1:0;if(pad)no();return}
+  if(e.type==='touchmove'){if(Math.hypot(c.clientX-NZ.sx,c.clientY-NZ.sy)>10)NZ.mv=1;if(pad||e.touches.length>1)no();return}
+  const now=Date.now(),near=now-NZ.t<400&&Math.hypot(c.clientX-NZ.x,c.clientY-NZ.y)<60;NZ.t=now;NZ.x=c.clientX;NZ.y=c.clientY;
+  if(pad){no();return}if(!near||NZ.mv||!e.cancelable||t.closest?.('a,label,video'))return;
+  no();if(t.isConnected&&!t.closest(':disabled'))t.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window,clientX:c.clientX,clientY:c.clientY}))}
+['touchstart','touchmove','touchend'].forEach(k=>document.addEventListener(k,nzTouch,{capture:true,passive:false}));
+document.addEventListener('pointerdown',e=>{const t=e.target;if(e.pointerType==='mouse'||!t?.addEventListener||t._nzl)return;t._nzl=1;['touchstart','touchmove','touchend'].forEach(k=>t.addEventListener(k,nzTouch,{passive:false}))},true);
+['gesturestart','gesturechange','dblclick'].forEach(k=>document.addEventListener(k,e=>{if(nzOn()&&!nzField(e.target))e.preventDefault()},{capture:true,passive:false}));
+function nzMeta(){const m=document.querySelector('meta[name=viewport]');if(m)m.content='width=device-width, initial-scale=1, minimum-scale=1, maximum-scale='+(NZ.k++%2?'1.0001':'1')+', user-scalable=no, viewport-fit=cover'}
+// the same page at a new address: the only load that forgets the zoom
+function nzFresh(){const u=new URL(location.href);u.searchParams.delete('reset');u.searchParams.set('z',Date.now().toString(36));location.replace(u.href)}
+const nzScale=()=>window.visualViewport?.scale||1;
+if(!isScreen()&&nzOn())nzMeta();
+setInterval(()=>{if(!nzOn()||document.hidden||nzField(document.activeElement)||nzScale()<1.03){NZ.n=0;return}NZ.n++;if(NZ.n<5){nzMeta();return}
+  let l=0;try{l=+sessionStorage.getItem('psp-nz')||0;if(Date.now()-l<20000)return;sessionStorage.setItem('psp-nz',Date.now())}catch(x){return}nzFresh()},600);
 addEventListener('pageshow',e=>{if(e.persisted&&!isScreen()&&ROOM.code&&S.me)location.reload()});   // a page the browser froze and brought back holds dead connections
 // the bag's button: everything again from the server; the name, the room and what was already done stay
-function syncNow(){const go=()=>location.reload();try{S.nrAt=0;mirCare(1)}catch(e){}toast(ll('מסנכרן…','Syncing…'));setTimeout(go,700)}
+function syncNow(){const go=()=>nzScale()>1.03?nzFresh():location.reload();try{S.nrAt=0;mirCare(1)}catch(e){}toast(ll('מסנכרן…','Syncing…'));setTimeout(go,700)}
 function mirOk(){return !ROOM.legacy&&!mirOld()&&!!S.mir?.D&&!!S.mir.D.a&&Object.keys(S.mir.D.a).length>0}
 // the phone: the Game Boy's screen (or a small window while waiting inside a game), the spoken line typed at the bottom
 function mirView(me,note,cls){return `<div class="mir${cls?' '+cls:''}" id="mir"><div class="mirw" id="mirw"></div><b class="mirnm" id="mirnm"></b>${note?`<p class="mirnote">${note}</p>`:''}<div class="mircap" id="mircap" hidden><b></b><p></p></div></div>`}
@@ -5925,7 +5949,7 @@ function introAdvance(){
   if(sc.ask==='done'&&sc.end&&!I.shrink&&document.querySelector('.gbp-me')){I.shrink=1;render();sfx('sfx-ball-poof',.5);setTimeout(introAdvance,950);return}   // round 157: the trainer shrinks into their character
   if(sc.ask==='done'){
     const g=I.g||'m';S.joinedG={...(S.joinedG||{}),[S.me]:g};S.joinSent=true;
-    S.hiPend=null;eveSet('hi');pgSet('hi',null);(S.joinedHi=S.joinedHi||{})[S.me]=1;S.db.doc('joined/'+S.me).set({at:new Date().toISOString(),gender:g,hi:1},{merge:true}).catch(()=>{});
+    S.hiPend=null;S.hiOver=eveK('hi');(S.joinedHi=S.joinedHi||{})[S.me]=1;S.db.doc('joined/'+S.me).set({at:new Date().toISOString(),gender:g,hi:1},{merge:true}).catch(()=>{});eveSet('hi');pgSet('hi',null);
     S.intro=null;S.view='';render();
   }
 }
@@ -15135,6 +15159,9 @@ const eveK=k=>`psp-${k}-${ROOM.code}-${S.state?.eve||''}-${S.me}`,eveDone=k=>{co
   eveSet=k=>{try{localStorage.setItem(eveK(k),'1')}catch(x){}const e=String(S.state?.eve||'');if(!e||!S.me||!isRehearsal()||isScreen())return;((S.joinedEv=S.joinedEv||{})[S.me]=S.joinedEv[S.me]||{})[k]=e;S.db?.doc('joined/'+S.me).set({ev:{[k]:e}},{merge:true}).catch(()=>{})};
 // round 250: WHERE you are in Oak's opening and in the lab, not only that you finished: a phone that loads the page again (pulled down to refresh, thrown
 // out of memory, the browser closed) goes on from the same line. Kept on this phone at every line, and on the server (joined/<id>.pg) at every step
+// round 267: this phone finished Oak's opening tonight: nothing starts it again. Every write gives its own snapshot, so right after the last line
+// the server's copy still says 'not yet' (hi:0, no gender) for a moment, and the router used to believe it: the whole opening ran a second time
+const hiOver=()=>eveLoc('hi')||S.hiOver===eveK('hi');
 const eveLoc=k=>{try{return !!localStorage.getItem(eveK(k))}catch(x){return false}},PG_SRV={};
 function pgGet(k){const e=String(S.state?.eve||'');if(!e||!S.me||isScreen())return null;try{const v=JSON.parse(localStorage.getItem(eveK('pg-'+k))||'null');if(v)return v}catch(x){}
   const v=S.joinedPg?.[S.me]?.[k];if(!v||v.e!==e||eveLoc(k))return null;try{return JSON.parse(v.v)}catch(x){return null}}
@@ -15919,6 +15946,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 266 · 30/12 14:14';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 267 · 30/12 17:34';document.body.appendChild(t)}
 boot();
 </script>
