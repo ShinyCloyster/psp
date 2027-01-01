@@ -3834,7 +3834,7 @@ const countIds=units=>units.reduce((s,u)=>s+u.ids.length,0);
 const answeredIn=(units,ans)=>units.reduce((s,u)=>s+u.ids.filter(id=>id in ans).length,0);
 
 // ---------- state ----------
-const BUILDV='1798781984';
+const BUILDV='1798782428';
 // round 121 (Eyal ran the screen on an iPhone: half the sounds never played): iPhones play a sound only from an <audio> element that
 // was created/loaded inside a tap, and older iOS plays no Ogg. Every sound now takes an element from a pool made on a tap (topped up on
 // every tap, like Howler's HTML5 pool), returned when done; Ogg files have .mp3 twins (cries/, mus-*); the screen asks for one tap first.
@@ -5978,7 +5978,7 @@ function phNow(){const it=cur();if(!it)return '';const m=it.id.match(/^t-([a-z]+
 function phTick(){if(!isScreen()||ROOM.legacy||!S.db||!S.stageSeen)return;const k=phNow();if(k===S.phNowK)return;S.phNowK=k;if(!k||!PHK.has(k))return;const D=S.phSent||(S.phSent={});if(D[k]&&Date.now()-D[k]<6e5)return;if(!Object.values(S.intros||{}).some(v=>phL(v).includes(k)))return;D[k]=Date.now();S.db.doc('stage/phn').set({k,t:D[k]}).catch(()=>{})}
 setInterval(()=>{try{phTick()}catch(e){}},300);
 function phGot(d){if(isScreen())return;const first=S.phSeen===undefined,was=S.phSeen;S.phSeen=d?.t||0;if(first||!d||was===d.t||!phL(S.intros?.[S.me]).includes(d.k))return;phPop(d.k)}
-function phPop(k){document.getElementById('phpop')?.remove();const d=document.createElement('button'),self=person(S.me)?.role==='self';d.id='phpop';d.dir=EN?'ltr':'rtl';d.innerHTML=`${phI(k,46)}<span><small>${ll('בתחילת הערב בחרת','At the start of the evening you picked')}</small><b>״${esc(phT(k,self))}״</b><u>${ll('וזה בדיוק','And that is exactly')} ${esc(phD(k))}</u></span>`;d.onclick=()=>d.remove();document.body.appendChild(d);try{sfx('sfx-dex-page-added',.5);navigator.vibrate?.([20,40,20])}catch(e){}setTimeout(()=>d.remove(),8000)}
+function phPop(k){document.getElementById('phpop')?.remove();const d=document.createElement('button'),self=person(S.me)?.role==='self';d.id='phpop';d.dir=EN?'ltr':'rtl';d.innerHTML=`${phI(k,46)}<span><small>${ll('בתחילת הערב בחרת','At the start of the evening you picked')}</small><b>${ll('״','“')}${esc(phT(k,self))}${ll('״','”')}</b><u>${ll('וזה בדיוק','And that is exactly')} ${esc(phD(k))}</u></span>`;d.onclick=()=>d.remove();document.body.appendChild(d);try{sfx('sfx-dex-page-added',.5);navigator.vibrate?.([20,40,20])}catch(e){}setTimeout(()=>d.remove(),8000)}
 // everyone's picks: [key, how many friends], the most picked first
 function phTop(){const o={};roster().forEach(p=>{if(p.role==='self'||isPresenter(p))return;phL(S.intros?.[p.id]).forEach(k=>o[k]=(o[k]||0)+1)});return Object.entries(o).sort((a,b)=>b[1]-a[1]||PHR.findIndex(x=>x[0]===a[0])-PHR.findIndex(x=>x[0]===b[0]))}
 // the Hall of Fame: the phrases of the start of the evening and what each one stood for
@@ -12048,7 +12048,7 @@ function lectAside(el,away){if(!el||el.classList.contains('away')===away)return;
   img.src=`img/lect-eyal-${side}0.png`;el._w=setInterval(()=>{i++;img.src=`img/lect-eyal-${side}${[1,0,2,0][i%4]}.png`},140);
   el._t=setTimeout(()=>{clearInterval(el._w);img.src=away?'img/lect-eyal-r0.png':'img/lect-eyal.png'},ROOM.legacy?1100:600)}
 function ofrPaint(){const box=$('#ofr');if(!box||!S.ofr)return;const L=ofrList(),i=S.ofr.i,p=L[i],n=esc(subjectName());
-  const rel=q=>esc(q.relation||ROLES[q.role]||ll('חבר/ה','friend')),it=p&&(S.intros?.[p.id]||{}),from=[(it?.f||'').trim(),it?.y?ll(`${yearsTxt(it.y)} ביחד`,`${yearsTxt(it.y)} together`):''].filter(Boolean).join(' · '),said=(it?.s||'').trim(),ph=p?phL(it):[],tp=p?[]:phTop().slice(0,5);
+  const rel=q=>esc(q.relation||ROLES[q.role]||ll('חבר/ה','friend')),it=p&&(S.intros?.[p.id]||{}),from=[(it?.f||'').trim(),it?.y?ll(`${yearsTxt(it.y)} ביחד`,`${yearsTxt(it.y)} together`):''].filter(Boolean).join(' · '),said=(it?.s||'').trim(),ph=p?phL(it):[];
   // round 157: everyone's years together, at the end
   const yrs=L.reduce((a,q)=>a+(+S.intros?.[q.id]?.y||0),0);
   box.closest('section')?.classList.add('ofsec');
@@ -12056,7 +12056,7 @@ function ofrPaint(){const box=$('#ofr');if(!box||!S.ofr)return;const L=ofrList()
   ofrStage(p);$('#ofcw').innerHTML=(p?`<div class="ofcard2" key="${p.id}"><div class="ofhead"><div class="ofav2">${avFull(p,240)}</div><div class="oftx2"><p class="ofno">TRAINER ${i+1}/${L.length}</p><b dir="auto">${esc(p.name)}</b><span dir="${EN?'ltr':'rtl'}">${rel(p)}${from?` · <bdi>${esc(from)}</bdi>`:''}</span></div></div>
       ${ph.length?`<div class="ofph${ph.length>4?' sm':''}" style="${pSty(p)}" dir="${EN?'ltr':'rtl'}">${ph.map((k,j)=>`<b style="animation-delay:${(.25+j*.18).toFixed(2)}s">${esc(phT(k))}</b>`).join('')}</div>`:''}<div ${ph.length&&!said?'hidden ':''}class="ofsay${said?'':' empty'}${pHex(p)?' pcf':''}" style="${pSty(p)}" dir="${said?'auto':(EN?'ltr':'rtl')}">${said?esc(said):ll(`מה הכי מתאר את ${n}?`,`What describes ${n} best?`)}</div>
 </div>`
-    :`<div class="ofcard2 wait"><div class="ofsay" dir="${EN?'ltr':'rtl'}">${i<0?ll('לחיצה: הראשון עולה לבמה.','Click: the first one takes the stage.'):ll('כולם הציגו את עצמם!','Everyone has introduced themselves!')}</div>${i>=0&&yrs>0?`<p class="ofyrs${ROOM.legacy?'':' nw'}" dir="${EN?'ltr':'rtl'}">${ll(`ביחד, החבר׳ה פה מכירים את ${n} <b>${yearsTxt(yrs)}</b>.`,`Together, the people here have known ${n} for <b>${yearsTxt(yrs)}</b>.`)}</p>`:''}${i>=0&&tp.length?`<p class="ofyrs nw oftp" dir="${EN?'ltr':'rtl'}">${ll(`מה שהכי חזר על ${n}:`,`What came up most about ${n}:`)}</p><div class="ofph top" dir="${EN?'ltr':'rtl'}">${tp.map(([k,c],j)=>`<b style="animation-delay:${(.3+j*.25).toFixed(2)}s">${esc(phT(k))}<i>×${c}</i></b>`).join('')}</div>`:''}</div>`);
+    :`<div class="ofcard2 wait"><div class="ofsay" dir="${EN?'ltr':'rtl'}">${i<0?ll('לחיצה: הראשון עולה לבמה.','Click: the first one takes the stage.'):ll('כולם הציגו את עצמם!','Everyone has introduced themselves!')}</div>${i>=0&&yrs>0?`<p class="ofyrs${ROOM.legacy?'':' nw'}" dir="${EN?'ltr':'rtl'}">${ll(`ביחד, החבר׳ה פה מכירים את ${n} <b>${yearsTxt(yrs)}</b>.`,`Together, the people here have known ${n} for <b>${yearsTxt(yrs)}</b>.`)}</p>`:''}</div>`);
   clearInterval(S.ofrT);if(p)sfx('sfx-dex-page-added');
   gamePub()}
 // round 87: one more click after the last friend: they walk back to their seat and Eyal walks back to his spot (no jump on the next slide)
@@ -16103,6 +16103,6 @@ async function resetAll(){
   await setState({open:0,closed:[],result:null,revealed:false,mew:{status:'none'},eve:Date.now()});
   S.answers={};S.ai='';S.tgrid=null;toast('הערב אופס: אותם משתתפים, מההתחלה');renderPanel();if(isScreen())show(true);
 }
-if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 269 · 01/01 07:39';document.body.appendChild(t)}
+if(/\/test\//.test(location.pathname)){const t=document.createElement('div');t.id='testbadge';t.textContent='TEST · 269b · 01/01 07:47';document.body.appendChild(t)}
 boot();
 </script>
